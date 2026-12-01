@@ -1,11 +1,14 @@
-# EGA 中文译校与续作工程 — 第二十五版
+# EGA 中文译校与续作工程 · 第二十六版
 
-当前项目位于 current/EGA_v25/。先读取其中的 CONTINUE_HERE.md、PROGRESS.md、HANDOVER_STATE.json、SOURCE_MAP.md、ARTIFACTS.json 和 PENDING_ISSUES.md。
+当前工程位于 `current/EGA_v26/`。本版完成第五卷预备手稿附录17.16《光滑二次型》16.1–16.14的逐段法英回校，含本对话和 Dot 的既有工程材料。合订本1,206页，累计核查报告579页。正式EGA IV主体仍在待译范围。
 
-本版从第二十四版发布提交 5d3cffa5a589c6c6780dc2163f4ea0d3a85e1e5f 接续，逐段回校第五卷预备手稿第二篇§17，涵盖IV.17.15、15.1–15.7及作者末记。法文物理112–115、160、159、158页；英文物理73页中部至77页末。六个旧模块保留原字节，新模块在原位置接替。40份已整合Dot模块各输入一次，所有前版档案和Dot原包继续保留；此前未找回的7个早期原ZIP仍须标明。
+- [合订本 PDF](current/EGA_v26/main.pdf) · [单文件 TeX](current/EGA_v26/single.tex)
+- [核查报告 PDF](current/EGA_v26/report.pdf) · [报告 TeX](current/EGA_v26/report_single.tex)
+- [接续入口](current/EGA_v26/CONTINUE_HERE.md) · [进度](current/EGA_v26/PROGRESS.md) · [底本对应页](current/EGA_v26/SOURCE_MAP.md)
 
-下一处为附录17.16“光滑二次型”的16.1，法文物理161页、英文78页。已有候选译文 current/EGA_v25/continuations/v18_batch069.tex。先对照原页和实际旧源码。正式EGA IV主体仍从 EGAIV.1.pdf 物理221页提要、222–223页章首及223页(1.1.1)接续。
+下一处是第三篇§0，法文物理151页、英文物理86页，从标题、纲目和导言起。完整版本与含Dot的历史归档见本版GitHub Release。
+# EGA 第二十六版接续
 
-确证错误正文订正，原读法、出处、理由及补条件在脚注/报告。难辨与未完成稿按原样标注。保持真实ctexbook默认字体和版心，实际编译、渲染检查，并以本轮文件证据记录。继承材料、Dot原包、历史回执均不回写。用户授权上传此同一公开仓库，无须重复询问。
+先读 CONTINUE_HERE.md 及 PROGRESS、SOURCE_MAP、PENDING_ISSUES、HANDOVER_STATE、ARTIFACTS，并核验实际源码。下一处为第三篇§0的标题、四项纲目及导言。法文扫描物理151页起，导言续至152页；英文物理86页起。现有候选为 continuations/v18_batch073.tex。
 
-本轮交付含1204页合订正文、571页核查报告、对应单文件TeX、当前工程及全库续作包。全套材料尚未完成。发布标签和实际校验以仓库回执和Release附件为准。编译方法见当前项目README.md。
+沿用真实ctexbook默认格式与已有数学术语。完整保留段落、证明、公式、图及附注。正文订正确证错误，原读法与推理置于脚注；难辨处明标。保留旧工程及 Dot 原件。实际重编及版面核验后才报告。

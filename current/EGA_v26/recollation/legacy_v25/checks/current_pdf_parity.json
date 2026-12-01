@@ -1,0 +1,35 @@
+{
+  "edition": 25,
+  "renderer": "PyMuPDF 1.26.6",
+  "dpi": 72,
+  "pairs": {
+    "book_modular_vs_single": {
+      "pass": true,
+      "left_pages": 1204,
+      "right_pages": 1204,
+      "left_sha256": "058350e34b326431c497fa74993cbd1ec00879df6d66c3826d9557b7fc1af9d9",
+      "right_sha256": "e52c6304af63c54ec79ccfa4db3bf453b7b1b8193fd02d778e6fb05be239ef1e",
+      "left_raster_digest": "9bdd43fa4cd6955d505ef6c6eac44372bb873a944e833b9cd5d66b2245b7bb3f",
+      "mismatches": {
+        "text": [],
+        "page_size": [],
+        "pixels": []
+      }
+    },
+    "report_modular_vs_single": {
+      "pass": true,
+      "left_pages": 571,
+      "right_pages": 571,
+      "left_sha256": "714fd18d27186ee2cdbbd834bb86f1a7a5fcb1d544ec32035e06e3bde374b11d",
+      "right_sha256": "59af5274de7023fb3b629ff57c41255d638d0e5df60311fb085577ebb9affc3f",
+      "left_raster_digest": "6f6ea3fd86230a05cbd69a2cff40ee42be2e8cf27ab2c6ed0f83ae4dca3e7e6c",
+      "mismatches": {
+        "text": [],
+        "page_size": [],
+        "pixels": []
+      }
+    }
+  },
+  "pass": true,
+  "elapsed_seconds": 25.956
+}

@@ -1,0 +1,12 @@
+% V25 original-source recollation. Source map in recollation/v25.
+\subsection*{15.1　光滑型}
+\begingroup
+\def\OO{\mathcal O}\def\m{\mathfrak m}\def\mm{\mathfrak m}\def\Sym{\operatorname{Sym}}
+设$S$为预概形，$E$为$S$上的有限型局部自由模，$\varphi$为$\Sym^n(E)$的一个截面，也就是$E^\vee$上的一个“$n$次型”，其中$n\ge0$。在$E$处处正秩时，给出$\varphi$等价于给出$P=\mathbb P(E)$上的$\OO_P(n)$的一个截面（参见第三章；秩零且$n=0$时，对称零次幂仍为$\OO_S$，但$P$为空），因而定义$P$的一个子预概形$V(\varphi)$。
+
+若$V(\varphi)$在$S$上光滑，且对每个$s\in S$都有$V(\varphi)_s\ne P_s$（在$E_s$正秩时，等价于$\varphi(s)\in\Sym_{k(s)}^n(E\otimes k(s))$不为零），就称$\varphi$为\emph{光滑型}。\footnote{原文未在括注中明列正秩条件。秩零时$P_s$为空，故两纤维相等；特别当$n=0$时，不能以标量非零替代纤维不等。}立刻可见：$\varphi$光滑当且仅当每个$s\in S$处的$\varphi(s)$都光滑（这归结到基底为一个域的谱的情形）；而光滑型的概念在变更基域时不变（所以特别可以归结到代数闭的基域）。这两项可合述如下：若$S'\to S$为满射态射，则$\varphi$光滑当且仅当它在$S'$上的拉回$\varphi'$光滑。
+
+当然，若$E$为环$A$上的有限型投射模，且$\varphi\in\Sym_A^n(E)$，则称$\varphi$光滑，若……。\footnote{法文第114页与英译第75页均有省略号，照原文保留。}当$E=A^{r+1}$、$r\ge0$时，给出$\varphi$等价于给出变量$X_0,\ldots,X_r$中的一个$n$次齐次多项式。由雅可比判据立得：$\varphi$光滑，当且仅当$\varphi$与各$\partial\varphi/\partial X_i$生成的理想含有增广理想$(X_0,\ldots,X_r)$的某个幂，亦即含有每个变量$X_i$的某个幂。\footnote{法114在“光滑”判据前另有似涉及$n$的短手插，不能确定不等号与问号。下边注可辨“$\OO_S$的可逆截面”，语句前半未能辨清。若这两处是在提醒$n=0$，此时正秩情形判据仍成立，且恰要求常数截面为单位。这里不以该数学解释代填手写原句。}
+
+更确切地说，由$\varphi$和各$\partial\varphi/\partial X_i$生成的齐次理想所定义的$\mathbb P_A^r$的子预概形，其底层点集恰由$V(\varphi)$中不满足“在该点相对$\Spec(A)$光滑且相对维数为$r-1$”的点组成。\footnote{法文第115页明确写$r-1$。原句辨认其点集，未另给所谓非光滑子概形的概形结构。}
+\endgroup

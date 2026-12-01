@@ -1,0 +1,63 @@
+{
+  "edition": 26,
+  "base_commit": "78137682c94582aac57502f8797f05c88707e322",
+  "full_translation_complete": false,
+  "verified_scope": "第五卷预备手稿附录17.16《光滑二次型》16.1至16.14（含16.11.1、16.11.2及作者按语）。法文扫描物理161至171页，Aiello 英译物理78至85页。16.14的末句落在法国扫描最后一页。",
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGA5_francais.pdf",
+      "bytes": 16097021,
+      "sha256": "24cf8204184b58b18a46e5f63ecc36d6e791b3c8c96a09daac93de96ebd8e830"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAVaiello.pdf",
+      "bytes": 677332,
+      "sha256": "23a20ef32fd16a1bd623c0c08ac080d04fc94f248de12133b713a19d6b0330d9"
+    }
+  ],
+  "source_physical_pages": {
+    "fr": [
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171
+    ],
+    "en": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85
+    ]
+  },
+  "next": {
+    "unit": "第三篇 §0 标题、纲目及导言",
+    "fr_physical": 151,
+    "en_physical": 86,
+    "candidate": "continuations/v18_batch073.tex"
+  },
+  "independent_branch": "正式EGA IV 主体，法文 EGAIV.1.pdf 物理221起",
+  "qa": {
+    "book_pages": 1206,
+    "audit_pages": 579,
+    "contents_parity_pages": 1785,
+    "visually_inspected": 31,
+    "base_records_verified": 11099,
+    "inherited_tex_unchanged": 219,
+    "distinct_dot_modules_or_their_replacements": 40
+  },
+  "pending": "PENDING_ISSUES.md",
+  "project_build": "bash build.sh --verify-single",
+  "release_tag": "v26-20261201",
+  "remote_evidence": "See actual tag, release, and EDITION_26_IMPORT.json."
+}
