@@ -290,7 +290,17 @@ jobs:
               if name in initial:
                   verify_asset(initial[name], local, checksum)
               elif release['draft']:
-                  subprocess.run(['gh', 'release', 'upload', tag, str(local), '--repo', repo], check=True)
+                  from urllib.parse import quote
+                  target = f"https://uploads.github.com/repos/{repo}/releases/{release['id']}/assets?name={quote(name, safe='')}"
+                  response = subprocess.check_output([
+                      'curl', '--silent', '--show-error', '--fail-with-body', '--request', 'POST',
+                      '--header', 'Authorization: Bearer ' + os.environ['GH_TOKEN'],
+                      '--header', 'Accept: application/vnd.github+json',
+                      '--header', 'Content-Type: application/octet-stream',
+                      '--data-binary', '@' + str(local), target,
+                  ])
+                  uploaded = json.loads(response)
+                  verify_asset(uploaded, local, checksum)
               else:
                   raise SystemExit('Already published release is missing ' + name)
           final = inventory()
