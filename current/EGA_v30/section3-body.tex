@@ -1,0 +1,591 @@
+% BEGIN s31
+% EGA IV.2, PDF 33–36, pages imprimées 36–39 ; IV.4, Err_IV, 17.
+\section{相伴素循环与准素分解}
+本节主要把 Bourbaki《交换代数》第 IV 章中关于模的结果改用预概形的语言表述，叙述紧随该章。以下概念似乎主要是在局部诺特预概形的情形才有意义。
+
+\Needspace{6\baselineskip}
+\subsection{与一个模相伴的素循环}
+
+\egas{3.1.1}{定义}
+设 $X$ 为预概形，$\F$ 为拟凝聚 $\OO_X$-模。若 $\OO_x$ 的极大理想 $\mathfrak m_x$ 与 $\OO_x$-模 $\F_x$ 相伴，即 $\mathfrak m_x$ 是 $\F_x$ 中某个元素的零化理想，就称点 $x\in X$ \emph{与 $\F$ 相伴}。用 $\operatorname{Ass}(\F)$ 表示 $X$ 中与 $\F$ 相伴的点的集合。若 $X$ 的一个不可约闭子集 $Z$ 的泛点与 $\F$ 相伴，就称 $Z$ 为\emph{与 $\F$ 相伴的素循环}。当 $\F=\OO_X$ 时，也称与 $\F$ 相伴的点（相应地，素循环）为与预概形 $X$ 相伴的点（相应地，素循环）。
+
+若与 $\F$（相应地，$X$）相伴的一个素循环真包含于另一个与 $\F$（相应地，$X$）相伴的素循环中，即它在这些循环的集合中并非极大元，就称这一相伴素循环为\emph{嵌入的}。
+
+若 $X$ 局部诺特，则 $X$ 的不可约分支恰是与 $X$ 相伴的极大（即非嵌入）素循环。显然，若 $x\in\operatorname{Ass}(\F)$，则 $\F_x\ne0$，换言之，
+\[
+ \operatorname{Ass}(\F)\subseteq\Supp(\F).
+ \tag{3.1.1.1}
+\]
+若 $x\in X$ 与 $\F$ 相伴，则对 $x$ 的任意开邻域 $U$，它也与 $\F|_U$ 相伴。反过来，只要它对某一个这样的邻域与 $\F|_U$ 相伴，它就与 $\F$ 相伴。最后，拟凝聚 $\OO_X$-模 $\F$ 是否有嵌入相伴素循环，是一个局部问题。事实上，若 $y,z\in\operatorname{Ass}(\F)$ 且 $y\in\overline{\{z\}}$，则 $y$ 的每个邻域都包含 $z$。
+
+\egas{3.1.2}{命题}
+设 $A$ 为诺特环，$M$ 为 $A$-模，$X=\Spec(A)$，$\F=\widetilde M$。点 $x\in X$ 与 $\F$ 相伴的充要条件是，$A$ 中对应的素理想 $\mathfrak j_x$ 与模 $M$ 相伴，即 $\mathfrak j_x$ 是某个元素 $f\in M$ 的零化理想。
+
+这是定义（3.1.1）与 Bourbaki《交换代数》第 IV 章第 1 节第 2 目命题 5 的推论应用于 $S=A\setminus\mathfrak j_x$ 的结果。
+
+\egas{3.1.3}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为拟凝聚 $\OO_X$-模，$x$ 为 $X$ 中的一点，$Z$ 为 $X$ 中以 $\overline{\{x\}}$ 为底空间的约化闭子预概形（I，5.2.1）。以下条件等价。
+\begin{enumerate}[label={},leftmargin=2.5em]
+\item[a)] $x\in\operatorname{Ass}(\F)$。
+\item[b)] 存在 $x$ 的开邻域 $U$ 及截面 $f\in\Gamma(U,\F)$，使得 $U\cap Z=\Supp(\OO_U f)$。
+\item[b$'$)] 存在 $x$ 的开邻域 $U$ 及截面 $f\in\Gamma(U,\F)$，使得 $U\cap Z$ 是 $\Supp(\OO_U f)$ 的一个不可约分支。
+\item[c)] 存在 $x$ 的开邻域 $U$ 及 $\F|_U$ 的一个子模，使该子模同构于 $\OO_Z|_U$（这里把 $\OO_Z$ 与 $\OO_X$ 的一个商等同）。
+\item[c$'$)] 存在 $x$ 的开邻域 $U$ 及 $\F|_U$ 的一个凝聚子模 $\G$，使得 $U\cap Z$ 是 $\Supp(\G)$ 的一个不可约分支。
+\end{enumerate}
+显然 c) 蕴含 b)，只须取 $f$ 为 $\Gamma(U,\F)$ 中与 $\OO_Z|_U$ 的单位截面相对应的元素。由于 $U\cap Z$ 不可约（$0_{\mathrm I}$，2.1.6），b) 蕴含 b$'$)。又因 $\OO_X$ 凝聚（$0_{\mathrm I}$，5.3.4），$\OO_U f$ 是凝聚模，故 b$'$) 蕴含 c$'$)。为证 c$'$) 蕴含 a)，可设 $U=X=\Spec(A)$ 仿射，因而 $A$ 诺特，并设 $\F=\widetilde M$、$\G=\widetilde N$，其中 $M$ 为 $A$-模，$N$ 为 $M$ 的有限型子模。按素理想的包含关系，$\Supp(\G)$ 的极小元对应于 $V(\Ann(N))$ 的极大点（$0_{\mathrm I}$，1.7.4），亦即 $\operatorname{Ass}(N)$ 的极小元（Bourbaki《交换代数》第 IV 章第 1 节第 3 目命题 7 的推论 1）。由于 $\operatorname{Ass}(N)\subseteq\operatorname{Ass}(M)=\operatorname{Ass}(\F)$，便得到 a)。最后，由（3.1.2）知 a) 蕴含 c)。仍取 $X$ 仿射、$\F=\widetilde M$，并沿用（3.1.2）的记号，取零化理想为 $\mathfrak j_x$ 的 $f\in M$。于是 $Z$ 由 $\mathfrak j_x$ 定义，且 $Af\simeq A/\mathfrak j_x$。\transnote{原印第37页末句作“由理想 $fA$ 定义的 $Z$”。据（3.1.2），$f$ 是模 $M$ 的元素，$Af\subseteq M$ 是循环子模，定义 $Z$ 的理想为 $\Ann_A(f)=\mathfrak j_x$。}
+
+\egas{3.1.4}{推论}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。与 $\F$ 相伴的极大素循环恰是 $\Supp(\F)$ 的不可约分支。这些分支的泛点恰是使 $\OO_x$-模 $\F_x$ 非零且具有有限长度的点 $x\in X$。
+
+事实上，若 $x$ 是 $\Supp(\F)$ 的一个不可约分支 $Z$ 的泛点，由（3.1.3）中 a) 与 c$'$) 的等价性，得 $x\in\operatorname{Ass}(\F)$，所以 $Z$ 是与 $\F$ 相伴的素循环。由（3.1.1.1）知它必为极大元。反之，因为每个这样的分支均已与 $\F$ 相伴，由（3.1.1.1）即得极大相伴素循环必为分支。最后一个断言显然是局部的，由 Bourbaki《交换代数》第 IV 章第 2 节第 5 目命题 7 的推论 2 得出。
+
+\egas{3.1.5}{推论}
+设 $X$ 为局部诺特预概形，$\F$ 为拟凝聚 $\OO_X$-模。$\F=0$ 的充要条件是 $\operatorname{Ass}(\F)=\varnothing$。
+
+这是局部问题，故归结到 $X$ 仿射的情形，结论即由（3.1.2）与 Bourbaki《交换代数》第 IV 章第 1 节第 1 目命题 2 的推论 1 得出。
+
+\egas{3.1.6}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。则 $\operatorname{Ass}(\F)$ 局部有限，即 $X$ 的每个点都有一个邻域，它与 $\operatorname{Ass}(\F)$ 的交为有限集。
+
+只须考虑 $X$ 仿射、因而诺特的情形，此时结论由（3.1.2）与 Bourbaki《交换代数》第 IV 章第 1 节第 4 目定理 2 的推论得出。
+
+\egas{3.1.7}{命题}
+设 $X$ 为预概形。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 若 $0\to\F'\to\F\to\F''\to0$ 为拟凝聚 $\OO_X$-模的正合列，则
+\[
+ \operatorname{Ass}(\F')\subseteq\operatorname{Ass}(\F)
+ \subseteq\operatorname{Ass}(\F')\cup\operatorname{Ass}(\F'').
+\]
+\item 设 $\F$ 为拟凝聚 $\OO_X$-模，$(\F_\alpha)$ 为 $\F$ 的一族拟凝聚 $\OO_X$-子模，其并为 $\F$。则 $\operatorname{Ass}(\F)=\bigcup_\alpha\operatorname{Ass}(\F_\alpha)$。
+\item 对任意一族拟凝聚 $\OO_X$-模 $(\F_\alpha)$，均有
+$\operatorname{Ass}(\bigoplus_\alpha\F_\alpha)=\bigcup_\alpha\operatorname{Ass}(\F_\alpha)$。
+\end{enumerate}
+取茎即归结到模的相应命题（Bourbaki，同上，第 1 节第 1 目的公式（1）、命题 3 及命题 3 的推论 1）。
+
+\egas{3.1.8}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为拟凝聚 $\OO_X$-模，$U$ 为 $X$ 的一个开集，$\mathscr J$ 为 $\OO_X$ 的凝聚理想，其定义的闭子预概形以 $X\setminus U$ 为底空间。以下条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $\operatorname{Ass}(\F)\subseteq U$。
+\item 对任意仿射开集 $V\subseteq X$，$\F$ 在 $V$ 上的截面只要限制到 $V\cap U$ 为零，它自身就为零。
+\item 典范同态 $\F\to\shHom_{\OO_X}(\mathscr J,\F)$ 为单射。
+\end{enumerate}
+问题是局部的，可设 $X=\Spec(A)$ 仿射，$A$ 为诺特环，$\F=\widetilde M$，其中 $M$ 为 $A$-模，并设 $\mathscr J=\widetilde I$，其中 $I$ 为 $A$ 的理想。同态 $M\to\Hom_A(I,M)$ 把 $m\in M$ 映为 $I\to M$ 的同态 $x\mapsto xm$。它不是单射恰好意味着存在非零的 $m\in M$ 使 $Im=0$。
+
+先证 c) 蕴含 a)。倘若 $\operatorname{Ass}(\F)$ 与 $X\setminus U$ 相交，则有包含 $I$ 的素理想 $\mathfrak p\in\operatorname{Ass}(M)$，从而 $M$ 中存在 $m\ne0$ 使得 $Im=0$。再证 b) 蕴含 c)。若有 $m\ne0$ 满足 $Im=0$，则对任一不包含 $I$ 的素理想 $\mathfrak q$，可取 $a\in I\setminus\mathfrak q$。由 $am=0$ 知 $m$ 在 $M_{\mathfrak q}$ 中的典范像为零。因此 $m$ 是 $\F$ 在 $X$ 上的一个非零截面，其在 $U$ 上的限制为零，与 b) 矛盾。
+
+最后证 a) 蕴含 b)。先注意典范同态
+\[
+ M\longrightarrow\prod_{\mathfrak p\in\operatorname{Ass}(M)}M_{\mathfrak p}
+\]
+为单射。事实上，设 $N$ 为其核，则 $\operatorname{Ass}(N)\subseteq\operatorname{Ass}(M)$。若存在 $\mathfrak p\in\operatorname{Ass}(N)$，则可取 $n\in N$，其零化理想为 $\mathfrak p$。但由 $N$ 的定义，有 $s\notin\mathfrak p$ 使 $sn=0$，矛盾。故 $\operatorname{Ass}(N)=\varnothing$，从而 $N=0$。现在，若满足 a)，而 $m\in M$ 所给的截面在 $U$ 上的限制为零，则对每个 $\mathfrak p\in\operatorname{Ass}(M)$，$m$ 在 $M_{\mathfrak p}$ 中的典范像都为零，故 $m=0$。证毕。
+
+\egas{3.1.9}{推论}
+设 $X$ 为局部诺特预概形，$\F$ 为拟凝聚 $\OO_X$-模，$f$ 为 $\OO_X$ 在 $X$ 上的截面。$f$ 为 $\F$-正则截面（0，15.2.2）的充要条件是 $\operatorname{Ass}(\F)\subseteq X_f$。
+
+事实上，$f$ 为 $\F$-正则恰好意味着典范同态 $\F\to\shHom_{\OO_X}(f\OO_X,\F)$ 为单射，对理想 $\mathscr J=f\OO_X$ 应用（3.1.8）即可。
+
+\egas{3.1.10}{命题}
+设 $X,Y$ 为局部诺特预概形，$f:X\to Y$ 为整态射。对任意拟凝聚 $\OO_X$-模 $\F$，都有 $f(\operatorname{Ass}(\F))=\operatorname{Ass}(f_*\F)$。
+
+问题在 $Y$ 上是局部的，且 $f$ 仿射，故立即归结到 $Y$ 仿射的情形，即以下引理。
+
+\egas{3.1.10.1}{引理}
+设 $A,B$ 为两个诺特环，$\rho:A\to B$ 为使 $B$ 成为整 $A$-代数的环同态，$M$ 为 $B$-模。则 $\operatorname{Ass}(M_{[\rho]})$ 中的素理想 $\mathfrak p$ 恰为各素理想 $\mathfrak q\in\operatorname{Ass}(M)$ 在 $\rho$ 下的原像，其中 $M_{[\rho]}$ 为沿 $\rho$ 限制标量所得的 $A$-模。
+
+事实上，若 $\mathfrak q\in\operatorname{Ass}(M)$，则 $\mathfrak q$ 是某个 $x\in M$ 在 $B$ 中的零化理想，于是 $\rho^{-1}(\mathfrak q)$ 是 $x$ 在 $A$ 中的零化理想。反过来，设 $\mathfrak p\in\operatorname{Ass}(M_{[\rho]})$，则有 $x\in M$，其在 $B$ 中的零化理想 $\mathfrak b$ 满足 $\rho^{-1}(\mathfrak b)=\mathfrak p$。由 Cohen--Seidenberg 第一定理，存在 $B$ 的一个素理想 $\mathfrak q$，它包含 $\mathfrak b$ 且原像为 $\mathfrak p$（Bourbaki《交换代数》第 V 章第 2 节第 1 目定理 1 的推论 2）。在包含 $\mathfrak b$ 且包含于 $\mathfrak q$ 的素理想中取一个极小元以代替 $\mathfrak q$，其原像仍为 $\mathfrak p$。故可设 $\mathfrak q$ 本身就在 $\mathfrak b$ 上极小。由于 $Bx\subseteq M$ 同构于 $B/\mathfrak b$，有 $\mathfrak q\in\operatorname{Ass}(B/\mathfrak b)\subseteq\operatorname{Ass}(M)$（Bourbaki《交换代数》第 IV 章第 1 节第 4 目定理 2）。
+
+\noindent\textbf{作者增补。}第四卷第四部分《勘误与增补（清单三）》B 部第 17 项指定在引理（3.1.10.1）的证明之后补入以下（3.1.10.2）至（3.1.10.5）。
+
+\egas{3.1.10.2}{附注}
+设 $f:X\to Y$ 为拟紧且拟分离的态射，$\F$ 为拟凝聚 $\OO_X$-模，因而 $f_*\F$ 为拟凝聚 $\OO_Y$-模（1.7.4）。则有
+\[
+ \operatorname{Ass}(f_*\F)\subseteq f(X).
+ \tag{3.1.10.3}
+\]
+若 $X$ 局部诺特，更有
+\[
+ \operatorname{Ass}(f_*\F)\subseteq f(\operatorname{Ass}(\F)).
+ \tag{3.1.10.4}
+\]
+
+事实上，设 $y\in\operatorname{Ass}(f_*\F)$。由于态射 $\Spec(\OO_{Y,y})\to Y$ 平坦，由（2.3.1）知 $(f_*\F)_y$ 可等同于 $(f'_*\F')_y$，其中
+\[
+ f':X\times_Y\Spec(\OO_{Y,y})\longrightarrow\Spec(\OO_{Y,y})
+\]
+由 $f$ 经基变换得到，且 $\F'=\F\otimes_{\OO_Y}\OO_{Y,y}$。由（I，3.6.5）及 $\operatorname{Ass}(\F)$ 的定义，为证（3.1.10.3）与（3.1.10.4），可将 $Y$ 换为 $\Spec(\OO_{Y,y})$，并将 $f,\F$ 分别换为 $f',\F'$。按定义，存在非零元素 $t_y\in(f_*\F)_y$，其零化理想为 $\mathfrak m_y$。由于 $Y$ 为局部概形且 $y$ 为其闭点，$(f_*\F)_y$ 等同于 $\Gamma(Y,f_*\F)$，因此 $t_y$ 也可等同于截面 $s\in\Gamma(X,\F)$。截面 $s$ 在 $\OO_X$ 中的零化理想包含 $\mathfrak m_y\OO_X$，故 $s$ 的支集（即使 $s_x\ne0$ 的各点 $x\in X$ 的集合）包含于 $f^{-1}(y)$（$0_{\mathrm I}$，1.7.4）。若该纤维为空，则 $s=0$，矛盾。若 $X$ 还局部诺特，则 $\F$ 的凝聚 $\OO_X$-子模 $\OO_X s$ 非零，故 $\operatorname{Ass}(\OO_X s)\ne\varnothing$（3.1.5）。然而
+\[
+ \operatorname{Ass}(\OO_X s)\subseteq\Supp(\OO_X s)\subseteq f^{-1}(y),
+ \qquad
+ \operatorname{Ass}(\OO_X s)\subseteq\operatorname{Ass}(\F)
+\]
+（后一包含见（3.1.7）），故 $y\in f(\operatorname{Ass}(\F))$。
+
+\egap{3.1.10.5}
+即使 $f$ 是固有态射，也未必有 $f(\operatorname{Ass}(\F))\subseteq\operatorname{Ass}(f_*\F)$。取 $Y$ 为域 $k$ 的谱，$X$ 为 $k$ 上的射影空间，例如 $\PP^1_k$。则 $\F=\OO_X(-1)$ 是非零凝聚 $\OO_X$-模，而 $\Gamma(X,\F)=0$（III，2.1.13）。因而 $\operatorname{Ass}(f_*\F)=\varnothing$，同时 $\operatorname{Ass}(\F)\ne\varnothing$。
+
+\egas{3.1.11}{推论}
+在（3.1.10）的假设下，若 $f_*\F$ 没有嵌入相伴素循环，则 $\F$ 也没有嵌入相伴素循环。
+
+设 $f_*\F$ 没有嵌入相伴素循环。若 $A$ 是域 $k$ 上的整代数，则 $A$ 的每个素理想都极大（Bourbaki《交换代数》第 V 章第 2 节第 1 目命题 1）。由此及（I，6.2.2），$f$ 的纤维均为离散空间。若 $x,x'$ 为 $\operatorname{Ass}(\F)$ 中的两个不同点，且 $f(x)=f(x')$，则两点均不在另一点的闭包内。若 $f(x)\ne f(x')$，由（3.1.10）和假设，$f(x),f(x')$ 均不在另一点的闭包内，故 $x,x'$ 也如此。
+
+\egas{3.1.12}{附注}
+在（3.1.10）的假设下，$\F$ 可以没有嵌入相伴素循环，而 $f_*\F$ 却有。譬如，取域 $k$ 上的仿射直线 $Y=\Spec(k[T])$，取 $X$ 为 $X_1=Y$ 与 $X_2=\Spec(k)$ 的不交和，态射 $X_2\to Y$ 对应于典范同态 $k[T]\to k[T]/\mathfrak m$，其中 $\mathfrak m$ 为极大理想 $(T)$。由 $X_1$ 上的恒等与这个态射给出的 $f:X\to Y$ 显然有限。取 $\F=\OO_X$，则 $\F$ 没有嵌入相伴素循环，但 $f_*\F=\widetilde M$，其中 $M$ 为 $k[T]$-模 $k[T]$ 与 $k$ 的直和，故 $\operatorname{Ass}(M)$ 由 $Y$ 的泛点 $(0)$ 和点 $\mathfrak m$ 组成。
+
+\egas{3.1.13}{命题}
+设 $X$ 为局部诺特预概形，$U$ 为 $X$ 的开集，$i:U\to X$ 为典范嵌入。对任意拟凝聚 $\OO_U$-模 $\F$，均有 $\operatorname{Ass}(i_*\F)=\operatorname{Ass}(\F)$，其中两边都视作 $X$ 的子集。
+
+回忆 $i_*\F$ 为拟凝聚 $\OO_X$-模（1.2.2 和 1.7.4）。由于 $(i_*\F)|_U=\F$，有 $\operatorname{Ass}(i_*\F)\cap U=\operatorname{Ass}(\F)$，因而只须证明 $\operatorname{Ass}(i_*\F)\subseteq U$。根据（3.1.8），这就是说，对 $X$ 的每个仿射开集 $V$，$i_*\F$ 在 $V$ 上的任何截面，若在 $U\cap V$ 上为零，则自身为零。这由下列等式立即得出：
+\[
+ \Gamma(V,i_*\F)=\Gamma(U\cap V,\F)=\Gamma(U\cap V,i_*\F).
+\]
+% END s31
+
+% BEGIN s32
+% EGA IV, deuxième partie (1965), pages imprimées 40–43.
+% (3.2.9) : EGA IV, quatrième partie (1967), Errata et addenda, liste 3, B, 18, p. 349.
+\Needspace{6\baselineskip}
+\subsection{无冗余分解}
+
+\egas{3.2.1}{命题}
+设 $X$ 是局部诺特预概形，$U$ 是 $X$ 的稠密开集。下列条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $X$ 约化。
+\item 在 $U$ 上诱导的子预概形约化，且 $X$ 没有嵌入素循环。
+\item $X$ 没有嵌入素循环，且对 $X$ 的每个不可约分支的泛点 $x$，有 $\operatorname{length}(\OO_x)=1$。
+\end{enumerate}
+此时 $X$ 的相伴素循环恰为 $X$ 的不可约分支。
+
+若 $X$ 约化，显然在 $U$ 上诱导的子预概形也约化。由于嵌入素循环的存在性是局部问题，可设 $X=\Spec(A)$ 仿射，其中 $A$ 诺特。若 $A$ 约化，则 $A$ 的极小素理想给出 $(0)$ 的一个约化准素分解（Bourbaki，《交换代数》，第IV章，§2，第5目，命题10），且恰为 $\Ass(A)$ 的元素。因此 $A$ 没有嵌入相伴素理想，故 a) 蕴含 b)。由 b) 立即得 c)，因为 $X$ 的每个不可约分支的泛点 $x$ 都在 $U$ 中，从而 $\OO_x$ 是域。最后证明 c) 蕴含 a)。设 $\mathscr N$ 是 $\OO_X$ 的幂零根理想，它是凝聚理想。由假设，$\Supp(\mathscr N)$ 不含 $X$ 的任何不可约分支的泛点。若 $\Supp(\mathscr N)$ 非空，取这个闭集的一个极大点 $x$，则由判据（3.1.3，c$'$）知 $x\in\Ass(\OO_X)$。于是 $\overline{\{x\}}$ 是 $X$ 的嵌入素循环，与假设矛盾。故 $\mathscr N=0$。
+
+\egas{3.2.2}{定义}
+设 $X$ 是局部诺特预概形，$\F$ 是凝聚 $\OO_X$-模。若 $\F$ 满足下列两个条件，就称它为\emph{约化}的。
+\begin{enumerate}[label=\arabic*°]
+\item $\F$ 没有嵌入相伴素循环。
+\item 对 $\Supp(\F)$ 的每个极大点 $x$，有 $\operatorname{length}(\F_x)=1$。
+\end{enumerate}
+条件 1° 的意思是，$\F$ 的相伴素循环恰为 $\Supp(\F)$ 的不可约分支（3.1.4）；条件 2° 的意思是，对每个这样的分支的泛点 $x$ 都有 $\operatorname{length}(\F_x)=1$。
+
+在 $X$ 仿射的情形，这一定义特别给出了诺特环 $A$ 上的\emph{约化模}的概念。若有限型 $A$-模 $M$ 没有嵌入相伴素理想，且对每个 $\mathfrak p\in\Ass(M)$ 有 $\operatorname{length}_{A_{\mathfrak p}}(M_{\mathfrak p})=1$，就称 $M$ 约化。回到局部诺特预概形 $X$ 及凝聚 $\OO_X$-模 $\F$ 的情形。若 $\F_x$ 是约化的 $\OO_x$-模，就称 $\F$ \emph{在点 $x\in X$ 处约化}。这也就是说，在局部概形 $\Spec(\OO_x)$ 上，$\widetilde{\F_x}$ 约化。等价地，$x$ 不属于 $\F$ 的任何嵌入相伴素循环，并且对 $\Supp(\F)$ 中满足 $x\in\overline{\{z\}}$ 的每个极大点 $z$，都有 $\operatorname{length}(\F_z)=1$。显然，若凝聚 $\OO_X$-模 $\F$ 约化，则它在 $X$ 的每一点处都约化。反过来，若 $\F$ 在 $x$ 处约化，则 $x$ 有一个开邻域 $U$，使 $\F|_U$ 为约化的 $\OO_U$-模。可取 $U$ 不与任何嵌入相伴素循环相交，并避开泛点处长度不为一的支集分支；这些闭集组成局部有限族，且均不含 $x$。\transnote{原文在选择 $U$ 时只提到避开嵌入相伴素循环。为使条件 2° 在整个 $U$ 上也成立，还需避开泛点处长度不为一的分支。}
+$\OO_X$ 在 $x$ 处约化，等价于 $X$ 在 $x$ 处约化。
+
+\egas{3.2.3}{命题}
+设 $X$ 是局部诺特预概形，$U$ 是 $X$ 的开集，$\F$ 是凝聚 $\OO_X$-模，使得 $U\cap\Supp(\F)$ 在 $\Supp(\F)$ 中稠密。下列条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $\F$ 约化。
+\item $\F|_U$ 约化，且 $\F$ 没有嵌入相伴素循环。
+\item 存在 $X$ 的约化闭子预概形 $X'$，以及凝聚 $\OO_{X'}$-模 $\F'$，它无挠且在 $X'$ 的每个不可约分支上秩为一，并且若 $j:X'\to X$ 是典范嵌入，则 $j_*(\F')=\F$。
+\end{enumerate}
+此外，当这些条件成立时，$X'$ 由 $\OO_X$ 中 $\F$ 的零化理想 $\mathscr J$ 定义。
+
+为证 c) 蕴含 a)，由（3.1.3）可归结到 $X'=X$ 为整预概形且泛点为 $x$ 的情形。还可假设 $X=\Spec(A)$ 仿射，$\F=\widetilde M$，其中 $A$ 是整环，$M$ 是无挠秩一 $A$-模。由于 $M$ 的每个非零元素的零化理想都是零，有 $\Ass(\F)=\{x\}$，且 $\F_x$ 同构于 $\OO_x$，即 $A$ 的分式域，所以定义（3.2.2）的两个条件都成立。
+
+嵌入相伴素循环的存在性是局部问题。若 $\F$ 没有这样的循环，且 $U\cap\Supp(\F)$ 在 $\Supp(\F)$ 中稠密，则显然 $\Ass(\F)=\Ass(\F|_U)$，故 a) 与 b) 等价。若 a) 成立，以 $\Supp(\F)$ 为底空间取 $X$ 的约化闭子预概形 $X'$（I，5.2.1），令 $\F'=j^*\F$。每个 $x\in\Ass(\F)$ 必为 $X'$ 的极大点。由于 $\operatorname{length}(\F_x)=1$，$\F'_x$ 同构于 $\F_x$，从而同构于域 $k(x)=\OO_{X',x}$。因此 $\F'$ 无挠且秩为一（I，7.4.6 和 7.4.2）。\transnote{具体地，若 $\mathscr I$ 定义 $X'$，则 $\mathscr I\F$ 在 $\F$ 的各相伴点处为零。又有 $\Ass(\mathscr I\F)\subseteq\Ass(\F)$，故 $\mathscr I\F=0$，从而 $j_*j^*\F=\F$。}最后，对每个 $y\in X'$，$\OO_{X',y}$-模 $\F'_y$ 的零化理想均为零，于是得到关于 $\mathscr J$ 的断言。
+
+\egas{3.2.4}{定义}
+设 $X$ 是局部诺特预概形，$\F$ 是拟凝聚 $\OO_X$-模。若 $\Ass(\F)$ 只含一个元素 $x$，就称 $\F$ 为\emph{无冗余}的；若此外 $\F$ 是有限型且约化（即 $\operatorname{length}(\F_x)=1$），就称 $\F$ 为\emph{整}的。若拟凝聚 $\OO_X$-模 $\F$ 的拟凝聚子模 $\G$ 满足 $\F/\G$ 无冗余，就称 $\G$ 在 $\F$ 中是\emph{准素}的。
+
+在 $X$ 仿射的情形，这一定义特别给出了诺特环 $A$ 上的\emph{整模}的概念。称 $A$-模 $M$ 为整的，是指 $M$ 为有限型准素模（即 $\Ass(M)$ 只含一个素理想 $\mathfrak p$），且 $\operatorname{length}_{A_{\mathfrak p}}(M_{\mathfrak p})=1$。回到任意局部诺特预概形 $X$ 与凝聚 $\OO_X$-模 $\F$ 的情形。若 $\F_x$ 是整 $\OO_x$-模，就称 $\F$ \emph{在点 $x\in X$ 处整}。换言之，$x$ 恰属于 $\F$ 的一个相伴素循环（它必非嵌入），且在该循环的泛点 $z$ 有 $\operatorname{length}(\F_z)=1$。显然，若凝聚 $\OO_X$-模 $\F$ 整，则它在其支集的每一点处都整。反过来，若 $\F$ 在 $x$ 处整，则 $x$ 有一个开邻域 $U$，使 $\F|_U$ 是整 $\OO_U$-模。事实上，可用（3.2.2）使 $\F|_U$ 约化，并取 $U$ 避开其余相伴素循环。\transnote{原印说“在 $X$ 的每一点处都整”，又说反向只需使邻域上的限制约化。在支集之外 $\F_x=0$，而零模没有相伴点，不符合本定义。反向取邻域时还要使其中仅余一个相伴素循环，这可由局部有限性做到。}
+
+若 $\OO_X$ 无冗余，就称局部诺特预概形 $X$ 为\emph{无冗余}的（这蕴含 $X$ 不可约）。$X$ 为整预概形的充要条件是 $\OO_X$ 作为 $\OO_X$-模是整的（I，2.1.8 和 3.2.1）。若 $\OO_X$ 在点 $x$ 处整，即环 $\OO_x$ 是整环，就称 $X$ \emph{在 $x$ 处整}。若定义 $X$ 的闭子预概形 $Y$ 的理想 $\mathscr J$ 在 $\OO_X$ 中准素，就称 $Y$ 在 $X$ 中\emph{准素}。
+
+\egas{3.2.5}{定义}
+设 $X$ 是局部诺特预概形，$\F$ 是凝聚 $\OO_X$-模。$\F$ 的一个\emph{无冗余分解}是指它的一族 $\OO_X$-商模 $(\F_\alpha)_{\alpha\in I}$，满足各 $\F_\alpha$ 无冗余，支集族 $(\Supp(\F_\alpha))_{\alpha\in I}$ 局部有限，且典范同态 $\F\to\bigoplus_{\alpha\in I}\F_\alpha$ 为单射。若各集合 $\Ass(\F_\alpha)$ 两两不同，且对 $I$ 的任意真子集 $J$，子族 $(\F_\alpha)_{\alpha\in J}$ 都不是 $\F$ 的无冗余分解，就称该分解为\emph{约化}的。
+
+若 $(\F_\alpha)_{\alpha\in I}$ 是 $\F$ 的无冗余分解（相应地，约化无冗余分解），且 $\F_\alpha=\F/\G_\alpha$，则也称 $\F$ 的 $\OO_X$-子模族 $(\G_\alpha)_{\alpha\in I}$ 为 $\F$ 中零子模的一个\emph{准素分解}。注意，典范同态 $\F\to\bigoplus_{\alpha\in I}\F_\alpha$ 为单射等价于 $\bigcap_{\alpha\in I}\G_\alpha=0$。
+
+若 $(\F_\alpha)$ 为 $\F$ 的无冗余分解，则它约化的充要条件是各 $\Ass(\F_\alpha)$ 两两不同且都包含在 $\Ass(\F)$ 中。在此情形下，若对每个 $\alpha\in I$ 写 $\Ass(\F_\alpha)=\{x_\alpha\}$，则 $\alpha\mapsto x_\alpha$ 给出 $I$ 到 $\Ass(\F)$ 的双射。这些性质都是局部的，故由 Bourbaki《交换代数》第IV章 §2 第3目命题4得出。
+
+\egas{3.2.6}{命题}
+设 $X$ 是局部诺特预概形，$\F$ 是凝聚 $\OO_X$-模。则存在一个由凝聚 $\OO_X$-模组成的约化无冗余分解 $(\F^{(x)})_{x\in\Ass(\F)}$，使得对每个 $x\in\Ass(\F)$，有 $\Ass(\F^{(x)})=\{x\}$。对每个 $\overline{\{x\}}$ 非嵌入的相伴点 $x$，$\F^{(x)}$ 唯一确定，它是典范同态 $\F\to j_*(j^*\F)$ 的像，其中 $j:\Spec(\OO_{X,x})\to X$ 为典范态射。\transnote{原印在此取 $i:\Spec(k(x))\to X$，写作 $\operatorname{im}(\F\to i_*i^*\F)$。局部化给出正确公式：仿射上，孤立准素分量的核为 $\ker(M\to M_{\mathfrak p})$。换成剩余域则还要模去 $\mathfrak p M_{\mathfrak p}$，会丢失信息。例如对 $A=k[\epsilon]/(\epsilon^2)$、$X=\Spec(A)$、$\F=\OO_X$，唯一相伴点非嵌入，唯一分量是 $\OO_X$，而原印公式的像只有 $k$。}
+
+对每个 $x\in\Ass(\F)$，取 $x$ 的仿射开邻域 $U=\Spec(A)$，写 $\F|_U=\widetilde M$，其中 $M$ 为有限型 $A$-模。由 Bourbaki《交换代数》第IV章 §1 第1目命题4，存在 $M$ 的子模 $N$，使得若 $P=M/N$，则 $\Ass(P)=\{x\}$ 且 $\Ass(N)=\Ass(M)\setminus\{x\}$。令 $\G=\widetilde P$，它是拟凝聚 $\OO_U$-模。记典范开浸入为 $j:U\to X$，记对应于满同态 $M\to P$ 的满同态为 $u:j^*\F\to\G$。由此得 $j_*(u):j_*(j^*\F)\to j_*\G$，再作复合，得同态
+\[
+ v:\F\xrightarrow{\rho_{\F}}j_*(j^*\F)\xrightarrow{j_*(u)}j_*\G ,
+\]
+它在 $U$ 上的限制是 $u$。以 $\F^{(x)}$ 记 $\F$ 在这个同态下的像，它是凝聚 $\OO_X$-模（I，6.1.1）。由（3.1.13）有 $\Ass(j_*\G)=\{x\}$，又由于 $\F^{(x)}\ne0$，由（3.1.7）亦有 $\Ass(\F^{(x)})=\{x\}$。此外，令 $\mathscr N^{(x)}=\ker v$，则 $\mathscr N^{(x)}|_U=\widetilde N$，故 $x\notin\Ass(\mathscr N^{(x)})$。
+
+因此同态 $\F\to\bigoplus_{x\in\Ass(\F)}\F^{(x)}$ 是单射。事实上，它的核 $\mathscr H$ 包含在所有 $\mathscr N^{(x)}$ 中，故 $\Ass(\mathscr H)$ 包含在各 $\Ass(\mathscr N^{(x)})$ 的交中，而此交为空。因此由（3.1.5），$\mathscr H=0$。考虑到 $\Ass(\F)$ 的局部有限性（3.1.6），$(\F^{(x)})_{x\in\Ass(\F)}$ 即为满足所述条件的约化无冗余分解。当 $\overline{\{x\}}$ 非嵌入时，$\F^{(x)}$ 的刻画由 Bourbaki《交换代数》第IV章 §2 第3目命题5得出，因为问题是局部的，并可应用（I，1.6.7）。
+
+\egas{3.2.7}{推论}
+在（3.2.6）的假设下，若 $\F$ 没有嵌入相伴素循环，则 $\F$ 只有一个约化无冗余分解。
+
+\egas{3.2.8}{推论}
+设 $X$ 是诺特预概形，$\F$ 是凝聚 $\OO_X$-模。则 $\F$ 有一个由凝聚 $\OO_X$-模组成的有限滤过
+\[
+ \F=\F_0\supseteq\F_1\supseteq\cdots\supseteq\F_n=0 ,
+\]
+使得各 $\F_i/\F_{i+1}$ 或为零，或无冗余，且 $\Ass(\F_i/\F_{i+1})\subseteq\Ass(\F)$。
+
+事实上，由（3.2.6），$\F$ 同构于有限直和 $\bigoplus_{j=1}^{n}\G_j$ 的一个 $\OO_X$-子模，其中各 $\G_j$ 均凝聚且无冗余。由于 $\G_j$ 的每个拟凝聚 $\OO_X$-子模或为零，或无冗余（3.1.7），取
+\[
+ \F_i=\F\cap\left(\bigoplus_{j=1}^{n-i}\G_j\right)
+\]
+即满足要求，因为 $\F_i/\F_{i+1}$ 同构于 $\G_{n-i}$ 的一个凝聚 $\OO_X$-子模。
+
+\egas{3.2.9}{附注（1967年增补）}
+\emph{第四部分《勘误与增补，清单三》B 部第18项，印刷第349页，指定在第二部分第43页（3.2.8）之后补入下文。}
+
+对预概形 $X$ 的每一点 $s$，以 $i_s:\Spec(k(s))\to X$ 记典范态射，它是拟紧单态射。对每个 $k(s)$-模 $G(s)$，把它视为 $\Spec(k(s))$ 上的模，则 $(i_s)_*(G(s))$ 是拟凝聚 $\OO_X$-模（1.7.4）。直接验证可知，该层在 $x\notin\overline{\{s\}}$ 处的茎为零，在 $x\in\overline{\{s\}}$ 处的茎同构于 $G(s)$。若 $X$ 局部诺特，且 $G(s)$ 非零、长度有限，则 $\Ass((i_s)_*G(s))=\{s\}$，即 $(i_s)_*G(s)$ 无冗余。\transnote{原文此句只写“长度有限”。零商的相伴点集为空。下文谈无冗余分解时，若容许某些 $G(s)=0$，应先删去这些指标。这里译为“茎”的原词是 \textit{fibre}；其值在 $x$ 处按 $\OO_{X,x}\to k(s)$ 看作 $\OO_{X,x}$-模。}
+
+现设 $X$ 局部诺特，$\F$ 是凝聚 $\OO_X$-模。另设 $S$ 为 $X$ 的一个离散子集。对每个 $s\in S$，置 $\F(s)=i_s^*\F$，这是一个 $k(s)$-模；取 $\F(s)$ 的一个有限长度商模 $G(s)$。于是得到典范同态
+\[
+ u:\F\longrightarrow\bigoplus_{s\in S}(i_s)_*(\F(s))
+       \longrightarrow\bigoplus_{s\in S}(i_s)_*(G(s)).
+\]
+原增补称这是凝聚 $\OO_X$-模的同态，理由是离散集 $S$ 在 $X$ 中局部有限。\transnote{直和的各项一般只拟凝聚。例如 $X=\Spec(k[t])$、$s$ 为泛点时，$(i_s)_*k(s)$ 对应 $k[t]$-模 $k(t)$，它不是有限型模。不过 $S$ 的局部有限性保证上述同态取值于直和；因 $X$ 局部诺特且 $\F$ 凝聚，$u$ 的像的确凝聚。}
+令 $\mathscr H=\ker u$，则 $\G=\F/\mathscr H$ 是凝聚 $\OO_X$-模，且由 $u$ 诱导单同态
+\[
+ v:\G\longrightarrow\bigoplus_{s\in S}(i_s)_*(G(s)).
+\]
+若以 $\G^{(s)}$ 记 $\G$ 在 $(i_s)_*(G(s))$ 中的像，则原增补称 $(\G^{(s)})_{s\in S}$ 是无冗余分解，且当各 $G(s)$ 均非零时，这个分解是约化的，并有 $\Ass(\G)=S$（因而 $\G$ 没有嵌入相伴素循环）。
+
+原增补据此给出如下双射断言。令 $S$ 遍历 $X$ 中满足对每个 $s\in S$ 有 $\F(s)\ne0$ 的离散子集；对每个这样的 $S$，令 $(G(s))_{s\in S}$ 遍历各 $\F(s)$ 的非零有限长度商模族。则对应 $(G(s))_{s\in S}\mapsto\G$ 被断言为到 $\F$ 的所有无嵌入素循环的凝聚 $\OO_X$-商模的双射，逆对应把每个 $\G$ 对应到它的约化无冗余分解。\transnote{此双射按原文的剩余域纤维并不满射。取 $A=k[\epsilon]/(\epsilon^2)$、$X=\Spec(A)$、$\F=\OO_X$。唯一点 $s$ 给出 $\F(s)=k$，但 $\F$ 的恒等商 $\OO_X$ 也没有嵌入素循环，且其长度为二，无法由 $k$ 的商得到。要容纳一般情形，应在每个 $s$ 取茎 $\F_s$ 的非零有限长度 $\OO_{X,s}$-商，而非只取 $\F(s)$ 的商。事实上，若 $\G$ 无嵌入素循环，则在每个 $s\in\Ass(\G)$，$\G_s$ 的支集在局部谱中仅有闭点，故长度有限；由（3.2.6）的局部化公式，这些茎作为 $\F_s$ 的商唯一恢复各分量。反过来，给定这样的离散族，在 $\Spec(\OO_{X,s})$ 上取相应商模层并沿典范态射直接像，取 $\F$ 在这些直接像的直和中的像即可。离散性使各分量在其余指标的茎为零；在指标 $s$ 的茎处得到的正是指定商模。}
+% END s32
+
+% BEGIN s33
+% EGA IV.2，物理40--42页（印刷43--45页）。
+\Needspace{6\baselineskip}
+\subsection{与平坦性的关系}
+
+\egas{3.3.1}{命题}
+设 $f:X\to Y$ 为态射，$\mathcal F$ 为拟凝聚且 $f$-平坦的 $\mathcal O_X$-模，$\mathcal E$ 为拟凝聚 $\mathcal O_Y$-模。对每个 $y\in Y$，置 $\mathcal F_y=\mathcal F\otimes_{\mathcal O_Y} k(y)$。则
+\begin{equation}
+ \operatorname{Ass}(\mathcal E\otimes_{\mathcal O_Y}\mathcal F)
+ \supseteq \bigcup_{y\in\operatorname{Ass}(\mathcal E)}
+                 \operatorname{Ass}(\mathcal F_y).
+ \tag{3.3.1.1}
+\end{equation}
+当 $Y$ 局部诺特时，两端相等。
+
+这里 $\mathcal F_y$ 是纤维 $f^{-1}(y)$ 上的层，而该纤维按（I，3.6.1）视为 $X$ 的子空间。问题在 $X$ 和 $Y$ 上都是局部的，故可归结到 $X$、$Y$ 均仿射的情形。此时命题已见布尔巴基《交换代数》第IV章，§2，第6目，定理2。
+
+\egas{3.3.2}{推论}
+设 $Y$ 为没有嵌入相伴素循环的局部诺特预概形，$f:X\to Y$ 为态射，$\mathcal F$ 为拟凝聚且 $f$-平坦的 $\mathcal O_X$-模。则对每个 $x\in\operatorname{Ass}(\mathcal F)$，$f(x)$ 都是 $Y$ 的极大点。
+
+在（3.3.1）中取 $\mathcal E=\mathcal O_Y$ 即可，因为依假设，$\operatorname{Ass}(\mathcal O_Y)$ 恰为 $Y$ 的极大点集。
+
+\egas{3.3.3}{推论}
+在（3.3.1）的假设下，再设 $X$ 和 $Y$ 都局部诺特，$\mathcal E$ 和 $\mathcal F$ 都凝聚。则下列条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $\mathcal E\otimes_Y\mathcal F$ 没有嵌入相伴素循环。
+\item 对每个 $y\in\operatorname{Ass}(\mathcal E)\cap f(\operatorname{Supp}(\mathcal F))$，$\overline{\{y\}}$ 是 $\mathcal E$ 的非嵌入相伴素循环，且 $\mathcal F_y$ 没有嵌入相伴素循环。
+\end{enumerate}
+
+先设 a) 成立。由假设，$\mathcal E\otimes_Y\mathcal F$ 是凝聚 $\mathcal O_X$-模（$0_{\rm I}$，5.3.11、5.3.5），从而其相伴素循环恰为 $\operatorname{Supp}(\mathcal E\otimes_Y\mathcal F)$ 的不可约分支（3.1.4）。对这个支集的每个极大点 $x$，由（2.5.5），$y=f(x)$ 是 $\operatorname{Supp}(\mathcal E)$ 的极大点，$x$ 是 $\operatorname{Supp}(\mathcal F_y)$ 的极大点。若 $y\in f(\operatorname{Supp}(\mathcal F))$，则 $\mathcal F_y\ne0$（I，9.1.13）。结合（3.3.1）可知，$\operatorname{Ass}(\mathcal E)\cap f(\operatorname{Supp}(\mathcal F))$ 中每一点都是 $\operatorname{Supp}(\mathcal E\otimes_Y\mathcal F)$ 的某个极大点在 $f$ 下的像，而且 $\operatorname{Ass}(\mathcal F_y)$ 中每一点都是该纤维支集的极大点。这就证明了 b)。
+
+反过来设 b) 成立。取 $\operatorname{Ass}(\mathcal E\otimes_Y\mathcal F)$ 中的两个不同点 $z,z'$，证明二者均不属于另一点的闭包。若 $f(z)=f(z')=y$，则由（3.3.1），$y\in\operatorname{Ass}(\mathcal E)$ 且 $z,z'\in\operatorname{Ass}(\mathcal F_y)$，故 $y\in f(\operatorname{Supp}(\mathcal F))$。依假设，$z,z'$ 在 $f^{-1}(y)$ 中均不属于另一点的闭包，因而在 $X$ 中亦然。若 $y=f(z)$ 和 $y'=f(z')$ 不同，则它们都属于 $\operatorname{Ass}(\mathcal E)\cap f(\operatorname{Supp}(\mathcal F))$，所以在 $Y$ 中均不属于另一点的闭包。由 $f$ 的连续性，$z,z'$ 在 $X$ 中亦然。
+
+\egas{3.3.4}{命题}
+设 $X,Y$ 为局部诺特预概形，$f:X\to Y$ 为态射，$\mathcal E$ 为凝聚 $\mathcal O_Y$-模，$\mathcal F$ 为凝聚且 $f$-平坦的 $\mathcal O_X$-模。\cmt{IV2-3.3.4}{原印把 $\mathcal E$ 写成 $\mathcal O_X$-模。由（3.3.1）、下文的茎 $\mathcal E_y$ 以及张量积的底空间，订为 $\mathcal O_Y$-模。}下列条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $\mathcal E\otimes_Y\mathcal F$ 是约化的（3.2.2）。
+\item 对每个 $y\in\operatorname{Ass}(\mathcal E)\cap f(\operatorname{Supp}(\mathcal F))$，$\overline{\{y\}}$ 是 $\mathcal E$ 的非嵌入相伴素循环，$\operatorname{long}(\mathcal E_y)=1$，且 $\mathcal F_y$ 是约化的。
+\end{enumerate}
+
+设 a) 成立。由（3.3.3）已知，对 b) 中的每个 $y$，$\overline{\{y\}}$ 是 $\mathcal E$ 的非嵌入相伴素循环，且 $\mathcal F_y$ 没有嵌入相伴素循环。又由（2.5.5），对每个 $x\in\operatorname{Ass}(\mathcal E\otimes_Y\mathcal F)\cap f^{-1}(y)$，有
+\[
+ 1=\operatorname{long}\bigl((\mathcal E\otimes_Y\mathcal F)_x\bigr)
+  =\operatorname{long}(\mathcal E_y)\,
+   \operatorname{long}\bigl((\mathcal F_y)_x\bigr).
+\]
+故 $\operatorname{long}(\mathcal E_y)=\operatorname{long}((\mathcal F_y)_x)=1$，这就证明了 b)。
+
+反过来设 b) 成立。由（3.3.1）、（3.3.3）已知，每个 $x\in\operatorname{Ass}(\mathcal E\otimes_Y\mathcal F)$ 都是 $\operatorname{Supp}(\mathcal E\otimes_Y\mathcal F)$ 的极大点，且 $y=f(x)$ 是 $\operatorname{Supp}(\mathcal E)$ 的极大点，$x$ 是 $\operatorname{Supp}(\mathcal F_y)$ 的极大点。再由假设和（2.5.5），$\operatorname{long}((\mathcal E\otimes_Y\mathcal F)_x)=1$，故 a) 成立。
+
+\egas{3.3.5}{推论}
+设 $X,Y$ 为局部诺特预概形，$f:X\to Y$ 为平坦态射。若 $Y$ 在 $f(X)$ 的各点约化，并且对每个 $y\in f(X)$，纤维 $f^{-1}(y)$ 都是约化的 $k(y)$-预概形，则 $X$ 约化。
+
+幂零根层 $\mathcal N_Y$ 凝聚，故 $Y$ 的约化点组成开集（$0_{\rm I}$，5.2.2）。因这个开集包含 $f(X)$，可将问题归结到 $Y$ 约化的情形。对 $\mathcal E=\mathcal O_Y$、$\mathcal F=\mathcal O_X$ 应用（3.3.4）即可。\cmt{IV2-3.3.5}{原印结句将第二个层也写成 $\mathcal O_Y$；由（3.3.4）中 $\mathcal F$ 的底空间及本推论的结论，订为 $\mathcal O_X$。}
+
+\egas{3.3.6}{命题}
+设 $f:X\to S$、$g:Y\to S$ 为两个态射，$\mathcal F$ 为拟凝聚 $\mathcal O_X$-模，$\mathcal G$ 为拟凝聚 $\mathcal O_Y$-模。假设
+\begin{enumerate}[label=\arabic*$^\circ$]
+\item $\mathcal G$ 是 $g$-平坦的；
+\item $X$ 局部诺特，且对每个 $s\in S$，$g^{-1}(s)$ 局部诺特（若 $Y$ 也局部诺特，后一要求即满足）。
+\end{enumerate}
+置 $Z=X\times_S Y$。对每对满足 $f(x)=g(y)=s$ 的点 $x\in X$、$y\in Y$，令 $T_{x,y}=\Spec\bigl(k(x)\otimes_{k(s)} k(y)\bigr)$，并以 $I_{x,y}$ 表示 $\operatorname{Ass}(\mathcal O_{T_{x,y}})$ 在典范单态射 $T_{x,y}\to Z$ 下的像（I，3.4.9）。对 $s\in S$ 记 $\mathcal G_s=\mathcal G\otimes_{\mathcal O_S}k(s)$。则
+\begin{equation}
+ \operatorname{Ass}(\mathcal F\otimes_S\mathcal G)=
+ \bigcup_{x\in\operatorname{Ass}(\mathcal F)}
+ \left(\bigcup_{y\in\operatorname{Ass}(\mathcal G_{f(x)})} I_{x,y}\right).
+ \tag{3.3.6.1}
+\end{equation}
+
+令 $p:Z\to X$、$q:Z\to Y$ 为典范投影，于是有交换图
+\[
+\begin{tikzcd}
+ X\arrow[d,"f"'] & Z\arrow[l,"p"']\arrow[d,"q"]\\
+ S & Y\arrow[l,"g"]
+\end{tikzcd}
+\]
+置 $\mathcal G'=q^*\mathcal G$，于是 $\mathcal F\otimes_S\mathcal G=\mathcal F\otimes_X\mathcal G'$。因 $\mathcal G'$ 是 $p$-平坦的（2.1.4），由（3.3.1）得
+\begin{equation}
+ \operatorname{Ass}(\mathcal F\otimes_S\mathcal G)
+ =\bigcup_{x\in\operatorname{Ass}(\mathcal F)}\operatorname{Ass}(\mathcal G'_x),
+ \qquad \mathcal G'_x=\mathcal G'\otimes_{\mathcal O_X}k(x).
+ \tag{3.3.6.2}
+\end{equation}
+若 $s=f(x)$，则 $\mathcal G'_x=\mathcal G_s\otimes_{k(s)}k(x)$，且 $p^{-1}(x)=g^{-1}(s)\otimes_{k(s)}k(x)$。又因域 $k(x)$ 是平坦 $k(s)$-模，态射 $p^{-1}(x)\to g^{-1}(s)$ 平坦（2.1.4）。对这个态射应用（3.3.1），得到
+\begin{equation}
+ \operatorname{Ass}(\mathcal G'_x)=
+ \bigcup_{y\in\operatorname{Ass}(\mathcal G_s)}
+             \operatorname{Ass}(\mathcal O_{T_{x,y}}),
+ \tag{3.3.6.3}
+\end{equation}
+命题得证。
+
+若略去假设 $2^\circ$，由（3.3.1）仍可得到包含关系
+\begin{equation}
+ \operatorname{Ass}(\mathcal F\otimes_S\mathcal G)\supseteq
+ \bigcup_{x\in\operatorname{Ass}(\mathcal F)}
+ \left(\bigcup_{y\in\operatorname{Ass}(\mathcal G_{f(x)})} I_{x,y}\right).
+ \tag{3.3.6.4}
+\end{equation}
+
+\egas{3.3.7}{推论}
+在（3.3.6）的假设下，再设 $S$ 局部诺特，且 $f(\operatorname{Ass}(\mathcal F))\subseteq\operatorname{Ass}(\mathcal O_S)$。则
+\begin{equation}
+ \operatorname{Ass}(\mathcal F\otimes_S\mathcal G)
+ =\bigcup_{(x,y)\in C} I_{x,y},
+ \tag{3.3.7.1}
+\end{equation}
+其中 $C$ 为满足 $x\in\operatorname{Ass}(\mathcal F)$、$y\in\operatorname{Ass}(\mathcal G)$、$f(x)=g(y)$ 的点对 $(x,y)$ 所成的集合。
+
+事实上，给定 $y\in Y$，置 $s=g(y)$。由于 $\mathcal G$ 是 $g$-平坦的，由（3.3.1）知，$s\in\operatorname{Ass}(\mathcal O_S)$ 且 $y\in\operatorname{Ass}(\mathcal G_s)$ 的充要条件是 $y\in\operatorname{Ass}(\mathcal G)$。结论遂由（3.3.6.1）得出。
+
+\egas{3.3.8}{注记}
+后面将看到（4.2.2），在（3.3.6）的假设下，$T_{x,y}$ 没有嵌入相伴素循环。由此可得，若 $\mathcal F$ 和各个 $\mathcal G_s$ 都没有嵌入相伴素循环，则 $\mathcal F\otimes_S\mathcal G$ 也没有嵌入相伴素循环。\cmt{IV2-3.3.8}{原印此处预述后文时略去一项假设。所引（4.2.2）以及作出后一推论的（4.2.3）均明确要求各 $T_{x,y}$ 局部诺特。}
+
+\egas{3.3.9}{推论}
+在（3.3.7）的条件下，若 $q:X\times_S Y\to Y$ 为典范投影，则
+\begin{equation}
+ q\bigl(\operatorname{Ass}(\mathcal F\otimes_S\mathcal G)\bigr)
+ \subseteq\operatorname{Ass}(\mathcal G).
+ \tag{3.3.9.1}
+\end{equation}
+事实上，对每个 $(x,y)\in C$ 都有 $q(I_{x,y})\subseteq\{y\}\subseteq\operatorname{Ass}(\mathcal G)$，由（3.3.7.1）即得。\cmt{IV2-3.3.9}{原印作 $(x,y)\in Z$、$q(I_{x,y})=\{y\}$。这里的指标集是（3.3.7）的 $C$。投影在 $T_{x,y}$ 上恒取值 $y$，所以一定有上述包含关系。当 $I_{x,y}$ 非空时才有等号；本推论未假设 $T_{x,y}$ 局部诺特。}
+% END s33
+
+% BEGIN s341
+% EGA IV.2，PDF物理43–45页，印刷46–48页。下一物理页由（3.4.2）开头。
+\Needspace{6\baselineskip}
+\subsection{层 \texorpdfstring{$\mathcal F/t\mathcal F$}{F/tF} 的性质}
+
+\egas{3.4.1}{命题}
+设 $X$ 为局部诺特预概形，$t$ 为 $\mathcal O_X$ 在 $X$ 上的截面，$Y$ 为 $\mathcal O_X$ 的理想 $t\mathcal O_X$ 所定义的闭子预概形。
+设 $\mathcal F$ 为凝聚 $\mathcal O_X$-模，$S$ 为以 $\operatorname{Supp}(\mathcal F)$ 为底空间的 $X$ 的约化闭子预概形。
+令 $(S_i)$ 为以 $S$ 的各不可约分支为底空间的 $X$ 的约化闭子预概形族，记 $S_i$ 的泛点为 $s_i$。
+最后，设 $Z$ 为 $\operatorname{Supp}(\mathcal F/t\mathcal F)=S\cap Y$ 的一个不可约分支，$z$ 为其泛点。
+\begin{enumerate}[label=(\roman*)]
+\item 对每个满足 $Z\subseteq S_i$ 的 $i$，$Z$ 是 $S_i\cap Y$ 的一个不可约分支。
+\item 若 $Z$ 不等于任何一个 $S_i$，则有
+\begin{equation}
+ \operatorname{long}\bigl((\mathcal F/t\mathcal F)_z\bigr)
+ \ \geq\sum_i\operatorname{long}(\mathcal F_{s_i}),
+ \tag{3.4.1.1}
+\end{equation}
+其中右侧遍及所有满足 $Z\subseteq S_i$ 的指标 $i$ 求和。
+\item 设 $Z$ 不等于任何一个 $S_i$。式（3.4.1.1）两端相等的充要条件是下列两个条件同时成立：
+\begin{enumerate}[leftmargin=2.6em]
+\item[$\alpha$)] $t_z$ 是 $\mathcal F_z$-正则元（$0$，15.1.4）。
+\item[$\beta$)] 对每个满足 $Z\subseteq S_i$ 的 $i$，芽 $t_z$ 在 $\mathcal O_{S_i,z}$ 中的典范像生成这个环的极大理想
+（从而 $\mathcal O_{S_i,z}$ 是离散赋值环，$t_z$ 的像是它的一个一致化元）。
+\end{enumerate}
+\end{enumerate}
+
+（i）令 $j:Y\to X$ 为典范嵌入，则
+$\mathcal F/t\mathcal F=\mathcal F\otimes_{\mathcal O_X}\mathcal O_Y=j^*\mathcal F$；
+所以 $\operatorname{Supp}(\mathcal F/t\mathcal F)=j^{-1}(S)=S\cap Y$（I，9.1.13），由此即得断言。
+\cmt{IV-3.4.1a}{此处沿用闭浸入下的通常约定，把 $Y$ 上的模与其在 $X$ 上的直像相识别。若 $Z\subseteq S_i$，任何包含 $Z$ 的 $S_i\cap Y$ 的不可约闭子集也包含于 $S\cap Y$，由 $Z$ 的极大性知它只能等于 $Z$。}
+
+（ii）与（iii）　在各 $s_i$ 中，对应于 $Z\subseteq S_i$ 的正是那些属于 $\Spec(\mathcal O_{X,z})$ 的点。
+因此可以用 $\Spec(\mathcal O_{X,z})$ 代替 $X$。置 $M=\mathcal F_z$，便可设 $\mathcal F=\widetilde M$，
+而 $\mathcal F_{s_i}=M_{\mathfrak p_i}$，其中 $\mathfrak p_i$ 对应于支集的各极小点。
+因 $M$ 为有限型 $\mathcal O_{X,z}$-模，若 $\mathfrak a$ 为 $M$ 在 $\mathcal O_{X,z}$ 中的零化理想，
+并置 $S'=\Spec(\mathcal O_{X,z}/\mathfrak a)$，则 $S=S'_{\mathrm{red}}$（$0_{\mathrm I}$，1.7.4）。
+将 $M$ 视为 $\mathcal O_{X,z}$-模或视为 $(\mathcal O_{X,z}/\mathfrak a)$-模，式（3.4.1.1）两端的值均不变。
+所以最后可以用 $S'=\Spec(A)$ 代替 $X$，其中 $A$ 为诺特局部环，$M$ 为忠实 $A$-模。
+\cmt{IV-3.4.1b}{法文在除以零化理想之前就将 $\mathfrak p_i$ 称为 $\mathcal O_{X,z}$ 的极小理想；一般应是包含 $\mathfrak a$ 的极小素理想。传到商环 $A$ 后，这些素理想的像才是 $A$ 的全部极小素理想。}
+因为 $Z$ 在 $S$ 中闭，$Z$ 不等于任何 $S_i$ 意味着各 $s_i$ 都不属于 $Z$，所以 $\dim A>0$。
+又因 $z$ 是 $S\cap V(t)$ 的不可约分支 $Z$ 的泛点，局部化以后 $A/tA$ 为零维环，亦即为阿廷局部环。
+问题因而归结到下述引理。
+
+\egas{3.4.1.2}{引理}
+设 $A$ 是维数大于零的诺特局部环，$\mathfrak p_i$ 为其各极小素理想，$\mathfrak m$ 为其极大理想，
+$t\in\mathfrak m$ 且 $A/tA$ 为阿廷环。对每个有限型 $A$-模 $M$，均有
+\begin{equation}
+ \operatorname{long}(M/tM)\ \geq\sum_i\operatorname{long}(M_{\mathfrak p_i}).
+ \tag{3.4.1.3}
+\end{equation}
+式（3.4.1.3）两端相等的充要条件是：
+\begin{enumerate}[leftmargin=2.6em]
+\item[$\alpha$)] $t$ 是 $M$-正则元；
+\item[$\beta$)] 对每个使 $M_{\mathfrak p_i}\ne0$ 的 $i$，$t$ 在 $A/\mathfrak p_i$ 中的像生成这个环的极大理想
+（从而 $A/\mathfrak p_i$ 是离散赋值环）。
+\end{enumerate}
+
+由于 $A$ 的维数非零而 $A/tA$ 为阿廷环，必有 $\dim A=1$（$0$，16.3.4），
+且对所有 $i$ 都有 $t\notin\mathfrak p_i$。主理想 $(t)$ 是 $A$ 的定义理想，故包含极大理想 $\mathfrak m$ 的某个幂。
+令 $N$ 为 $M$ 中被 $t$ 的某个幂零化的元素构成的子模。按上面的说明，这等价于被 $\mathfrak m$ 的某个幂零化。
+置 $P=M/N$，则 $t$ 是 $P$-正则元。事实上，若 $x\in M$ 且 $tx\in N$，则对某个整数 $k$ 有 $t^k(tx)=0$，因而 $x\in N$。
+这时要用到下面的引理。
+
+\egas{3.4.1.4}{引理}
+设 $A$ 为环，$0\to M'\to M\to M''\to0$ 为 $A$-模的正合列。若 $t\in A$ 是 $M''$-正则元，则序列
+\[
+ 0\longrightarrow M'/tM'\longrightarrow M/tM\longrightarrow M''/tM''\longrightarrow0
+\]
+正合。
+
+因为 $M/tM=M\otimes_A(A/tA)$，只须证明在 $M'/tM'$ 处正合。
+若 $x'\in M'$ 在 $M$ 中的像 $x$ 满足 $x=ty$，其中 $y\in M$，则 $x,y$ 在 $M''$ 中的像 $x'',y''$ 满足 $x''=ty''$。
+但 $x''=0$，于是由假设知 $y''=0$。所以 $y$ 是某个 $y'\in M'$ 的像；
+由 $x=ty$ 和 $M'\to M$ 单射得到 $x'=ty'$。
+
+由此引理得到
+\begin{equation}
+ \operatorname{long}(M/tM)=\operatorname{long}(N/tN)+\operatorname{long}(P/tP).
+ \tag{3.4.1.5}
+\end{equation}
+另一方面，对每个 $i$，因 $t\notin\mathfrak p_i$，有 $N_{\mathfrak p_i}=0$，故 $M_{\mathfrak p_i}=P_{\mathfrak p_i}$。
+因此，只须对 $P$ 证明（3.4.1.3），便能对 $M$ 得到该不等式。
+若（3.4.1.3）对 $M$ 是等式，则由 $P$ 的不等式及（3.4.1.5），必有 $\operatorname{long}(N/tN)=0$。
+于是 $N/tN=0$，再由 $N$ 有限生成及中山引理得到 $N=0$。而 $N=0$ 就意味着 $t$ 是 $M$-正则元。
+所以可设 $M=P$，即已知 $t$ 是 $M$-正则元。这蕴含 $\mathfrak m\notin\operatorname{Ass}(M)$，
+因为 $t\in\mathfrak m$ 不能零化 $M$ 的任何非零元素。由于 $\dim A=1$，必有
+$\operatorname{Ass}(M)\subseteq\{\mathfrak p_i\}_i$。
+
+对 $n=\sum_i\operatorname{long}(M_{\mathfrak p_i})$ 作归纳。若 $n=0$，则所有 $M_{\mathfrak p_i}$ 均为零，
+从而各 $\mathfrak p_i$ 都不属于 $\operatorname{Ass}(M)$，故 $M=0$。于是（3.4.1.3）两端均为零，
+（3.4.1.2）的条件 $\beta$) 自然成立。若 $n>0$，沿用（3.4.1）证明开头的推理，还可设 $M$ 为忠实 $A$-模；
+从而对每个 $i$ 有 $M_{\mathfrak p_i}\ne0$（Bourbaki，《交换代数》，第II章，§2，第2目，命题4的推论2），
+因而 $\operatorname{Ass}(M)=\{\mathfrak p_i\}_i$。
+
+先设 $n=1$。此时 $A$ 只有一个极小素理想 $\mathfrak p$；$M_{\mathfrak p}$ 长度为一，
+意即它作为 $A_{\mathfrak p}$-模同构于剩余域 $k=A_{\mathfrak p}/\mathfrak p A_{\mathfrak p}$。
+故 $\mathfrak p A_{\mathfrak p}$ 零化 $M_{\mathfrak p}$，
+从而 $\mathfrak p$ 是 $M$ 的零化理想（Bourbaki，《交换代数》，第II章，§2，第4目，公式（9））。
+由于 $M$ 忠实，$\mathfrak p=0$，故 $A$ 是整环。
+由 $M\ne0$ 及中山引理有 $M/tM\ne0$，从而 $\operatorname{long}(M/tM)\geq1$，这就证明了此情形的（3.4.1.3）。
+若 $\operatorname{long}(M/tM)=1$，则 $M$ 必为循环模（Bourbaki，《交换代数》，第II章，§3，第2目，命题4的推论2），
+所以同构于某个商模 $A/\mathfrak b$。由忠实性知 $\mathfrak b=0$，从而 $M\simeq A$。
+因 $\operatorname{long}(A/tA)=1$，必有 $tA=\mathfrak m$。又 $A$ 是诺特局部整环，
+故 $A$ 是离散赋值环（Bourbaki，《交换代数》，第VI章，§3，第6目，命题9），其一致化元为 $t$。
+反之，若 $A$ 为离散赋值环，$t$ 为其一致化元，$\operatorname{long}(M_{\mathfrak p})=1$ 且 $t$ 是 $M$-正则元，
+则 $M$ 无挠。由于 $M$ 有限生成且秩为一，它同构于 $A$ 的一个非零子模，因而同构于 $A$ 本身；
+所以 $\operatorname{long}(M/tM)=\operatorname{long}(A/tA)=1$。
+
+现设 $n\geq2$。存在正合列
+\[
+ 0\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow0
+\]
+使 $M'\ne0$、$M''\ne0$ 且 $\operatorname{Ass}(M)=\operatorname{Ass}(M')\cup\operatorname{Ass}(M'')$。
+事实上，若 $\operatorname{Ass}(M)$ 含有不止一个元素，这由 Bourbaki《交换代数》第IV章、§1、第1目、命题4得到；
+若 $\operatorname{Ass}(M)$ 只有一个素理想，则它必为 $A$ 的唯一极小素理想 $\mathfrak p$。
+此时按假设 $\operatorname{long}(M_{\mathfrak p})\geq2$，取 $M_{\mathfrak p}$ 的一个既非零又非全体的子模，
+令 $M'$ 为它在 $M$ 中的逆像即可。因 $t$ 是 $M$-正则元，$t$ 不属于 $\operatorname{Ass}(M)$ 中的任何素理想
+（Bourbaki，《交换代数》，第IV章，§1，第1目，命题2的推论2）。由同一理由，$t$ 既是 $M'$-正则元，又是 $M''$-正则元。
+根据后一性质及（3.4.1.4），序列
+\[
+ 0\longrightarrow M'/tM'\longrightarrow M/tM\longrightarrow M''/tM''\longrightarrow0
+\]
+正合。另一方面，对每个 $i$，序列
+\[
+ 0\longrightarrow M'_{\mathfrak p_i}\longrightarrow M_{\mathfrak p_i}\longrightarrow M''_{\mathfrak p_i}\longrightarrow0
+\]
+也正合。因此
+\[
+\begin{aligned}
+ \operatorname{long}(M/tM)&=\operatorname{long}(M'/tM')+\operatorname{long}(M''/tM''),\\
+ \operatorname{long}(M_{\mathfrak p_i})&=\operatorname{long}(M'_{\mathfrak p_i})+\operatorname{long}(M''_{\mathfrak p_i}).
+\end{aligned}
+\]
+归纳假设遂给出不等式（3.4.1.3）。此外，两端相等当且仅当 $M'$ 与 $M''$ 的相应不等式分别取等号。
+由归纳假设，这等价于对所有满足 $M'_{\mathfrak p_i}\ne0$ 或 $M''_{\mathfrak p_i}\ne0$ 的 $\mathfrak p_i$ 成立条件 $\beta$)；
+而这些恰是使 $M_{\mathfrak p_i}\ne0$ 的素理想。证毕。
+% END s341
+
+% BEGIN s342
+\egas{3.4.2}{推论}
+在（3.4.1）的一般假设下，设 $Z$ 不等于任何一个 $S_i$，且
+$\operatorname{long}\bigl((\mathscr F/t\mathscr F)_z\bigr)=1$。则恰有一个 $S_i$ 包含 $Z$，对这个 $i$ 有 $\operatorname{long}(\mathscr F_{s_i})=1$。此外，$\mathscr O_{S_i,z}$ 是离散赋值环，$t_z$ 在其中的像是一致化元，而且 $t_z$ 是 $\mathscr F_z$-正则元。
+
+此时（3.4.1.1）两端相等，故结论由（3.4.1）得出。
+
+\egas{3.4.3}{命题}
+设 $X$ 为局部诺特预概形，$t$ 为 $\mathscr O_X$ 在 $X$ 上的截面，$Y$ 为 $\mathscr O_X$ 的理想 $t\mathscr O_X$ 所定义的闭子预概形。设 $\mathscr F$ 为凝聚 $\mathscr O_X$-模，$T$ 为 $\mathscr F$ 的一个相伴素循环，$T'$ 为 $T\cap Y$ 的一个不可约分支，$x$ 为 $T'$ 的泛点。若 $t_x$ 是 $\mathscr F_x$-正则元，则
+$x\in\operatorname{Ass}(\mathscr F/t\mathscr F)$。
+
+如同（3.4.1）的证明，可归结到 $X=\operatorname{Spec}(\mathscr O_x)$ 的情形。此时结合（3.1.2），命题即由（0，16.4.6.3）得出。
+
+\egas{3.4.4}{命题}
+设 $X$ 为局部诺特预概形，$t$ 为 $\mathscr O_X$ 在 $X$ 上的截面，$Y$ 为 $\mathscr O_X$ 的理想 $t\mathscr O_X$ 所定义的闭子预概形。设 $\mathscr F$ 为凝聚 $\mathscr O_X$-模，$(S_i)$ 为 $\operatorname{Supp}(\mathscr F)$ 的不可约分支族。设 $y\in Y$，且 $t_y$ 是 $\mathscr F_y$-正则元，$\mathscr F/t\mathscr F$ 的嵌入相伴素循环都不包含 $y$。则 $\operatorname{Supp}(\mathscr F/t\mathscr F)$ 中包含 $y$ 的不可约分支恰为各 $S_i\cap Y$ 中包含 $y$ 的不可约分支，而且 $\mathscr F$ 中包含 $y$ 的相伴素循环都是非嵌入的。
+
+先证后一断言。设 $T\supseteq T_1$ 为 $\mathscr F$ 的两个相伴素循环，二者都包含 $y$。若 $x$ 为 $T\cap Y$ 中包含 $y$ 的一个不可约分支的泛点，则 $x$ 是 $y$ 的一般化点，属于 $y$ 的每个邻域。由 $t_y$ 是 $\mathscr F_y$-正则元可知 $t_x$ 是 $\mathscr F_x$-正则元（0，15.2.4），故由（3.4.3），$x\in\operatorname{Ass}(\mathscr F/t\mathscr F)$。取 $T_1\cap Y$ 中包含 $y$ 的一个不可约分支的泛点 $x_1$，再取 $T\cap Y$ 中包含 $x_1$ 的一个不可约分支的泛点 $x$。由刚才所证，$x_1$ 和 $x$ 都属于 $\operatorname{Ass}(\mathscr F/t\mathscr F)$。由于 $x_1\in\overline{\{x\}}$，由假设得 $x_1=x$。
+
+仍以 $T,T_1$ 表示 $X$ 中分别以 $T,T_1$ 为底空间的整闭子预概形。置 $A=\mathscr O_{T,x}$、$A_1=\mathscr O_{T_1,x}$，则 $A_1=A/\mathfrak p$，其中 $\mathfrak p$ 是 $A$ 的素理想。由 $x,x_1$ 的定义，$A/tA$ 和 $A_1/tA_1$ 都是阿廷环。另一方面，上面已见 $t_x$ 是 $\mathscr F_x$-正则元，故 $x$ 不属于 $\operatorname{Ass}(\mathscr F)$，从而 $A_1$ 不是阿廷环。因此 $\dim A=\dim A_1=1$，这就推出 $\mathfrak p=0$ 及 $A=A_1$（0，16.1.2.2）。由于 $\operatorname{Spec}(A)$ 和 $\operatorname{Spec}(A_1)$ 的像分别在 $T$ 和 $T_1$ 中稠密，故 $T=T_1$。
+
+因此，包含 $y$ 的那些 $S_i$ 就是 $\mathscr F$ 中包含 $y$ 的全部相伴素循环。若 $x$ 是 $S_i\cap Y$ 中包含 $y$ 的一个不可约分支的泛点，则再由（0，15.2.4）可知 $t_x$ 是 $\mathscr F_x$-正则元，故由（3.4.3），$x\in\operatorname{Ass}(\mathscr F/t\mathscr F)$。这就证明了第一条断言。
+
+\egas{3.4.5}{命题}
+设 $X$ 为局部诺特预概形，$t$ 为 $\mathscr O_X$ 在 $X$ 上的截面，$Y$ 为 $\mathscr O_X$ 的理想 $t\mathscr O_X$ 所定义的闭子预概形。设 $\mathscr F$ 为凝聚 $\mathscr O_X$-模，$y\in Y$。若 $t_y$ 是 $\mathscr F_y$-正则元，且 $\mathscr F/t\mathscr F$ 在 $y$ 处是整的（3.2.4），则 $\mathscr F$ 在 $y$ 处也是整的。
+
+由（3.4.4），只须证明 $y$ 只属于 $\operatorname{Supp}(\mathscr F)$ 的一个不可约分支，且若 $s$ 是这个分支的泛点，则 $\operatorname{long}(\mathscr F_s)=1$。依假设，$y$ 只属于 $\operatorname{Supp}(\mathscr F/t\mathscr F)$ 的一个不可约分支，且在其泛点 $z$ 有 $\operatorname{long}\bigl((\mathscr F/t\mathscr F)_z\bigr)=1$。故结论由（3.4.2）得出。
+
+\egas{3.4.6}{命题}
+在（3.4.1）的假设下，设 $x\in Y$。假设包含 $x$ 的那些 $S_i$ 没有一个包含在 $Y$ 中，且 $\mathscr F/t\mathscr F$ 在 $x$ 处是约化的（3.2.2）。则 $t_x$ 是 $\mathscr F_x$-正则元，且 $\mathscr F$ 在 $x$ 处是约化的。此外，若 $z_j$ 是 $\operatorname{Supp}(\mathscr F/t\mathscr F)$ 中包含 $x$ 的一个不可约分支的泛点，则 $z_j$ 只属于一个 $S_i$，而 $\mathscr O_{S_i,z_j}$ 是离散赋值环，$t_{z_j}$ 在其中的像是一致化元。
+
+将以下引理用于环 $\mathscr O_x$，就得到 $t_x$ 的 $\mathscr F_x$-正则性。
+
+\egas{3.4.6.1}{引理}
+设 $A$ 为诺特环，$M$ 为有限型 $A$-模，$\mathfrak p_i$ 为 $\operatorname{Supp}(M)$ 的极小元，$t\in A$。若 $t$ 不属于任何一个 $\mathfrak p_i$，且 $M/tM$ 为约化 $A$-模（3.2.2），则 $t$ 是 $M$-正则元。
+
+每个 $\mathfrak p\in\operatorname{Supp}(M)$ 都包含某个 $\mathfrak p_i$。由于 $t$ 不属于任何 $\mathfrak p_i$，在 $M_{\mathfrak p}$ 上乘以 $t$ 的自同态不是幂零的（布尔巴基《交换代数》第 IV 章 §1 第 4 目命题 9 的推论）。令 $N$ 为 $M$ 中被 $t$ 的某个幂零化的元素所成的子模，置 $P=M/N$。我们证明 $N=0$。由于 $t$ 是 $P$-正则元，由（3.4.1.4）有正合列
+\[
+ 0\longrightarrow N/tN\longrightarrow M/tM\longrightarrow P/tP\longrightarrow 0.
+\]
+由于 $N$ 有限生成，$t$ 的某个幂零化整个 $N$，故只须证明 $N/tN=0$。而 $N/tN$ 是 $M/tM$ 的子模，故只须对每个 $\mathfrak p\in\operatorname{Ass}(M/tM)$ 证明 $(N/tN)_{\mathfrak p}=0$，也就是证明同态
+\[
+ u_{\mathfrak p}:(M/tM)_{\mathfrak p}\longrightarrow (P/tP)_{\mathfrak p}
+\]
+为双射。事实上 $(P/tP)_{\mathfrak p}\ne0$。因为 $\mathfrak p\in\operatorname{Supp}(M/tM)=\operatorname{Supp}(M)\cap V(t)$（$0_{\mathrm I}$，1.7.5），$t$ 在 $A_{\mathfrak p}$ 中的像属于极大理想 $\mathfrak pA_{\mathfrak p}$。若有 $P_{\mathfrak p}=tP_{\mathfrak p}$，则中山引理给出 $P_{\mathfrak p}=0$，从而 $M_{\mathfrak p}=N_{\mathfrak p}$，在 $M_{\mathfrak p}$ 上乘以 $t$ 的自同态便是幂零的。这与开头的观察矛盾，因为 $\mathfrak p\in\operatorname{Supp}(M)$。最后，由 $M/tM$ 约化可知 $\operatorname{long}\bigl((M/tM)_{\mathfrak p}\bigr)=1$；既然 $(P/tP)_{\mathfrak p}\ne0$，满同态 $u_{\mathfrak p}$ 必为双射。引理得证。
+
+回到命题。依假设，$\mathscr F/t\mathscr F$ 的嵌入相伴素循环都不包含 $x$。由（3.4.4），$\mathscr F$ 的嵌入相伴素循环也都不包含 $x$。另一方面，对 $\operatorname{Supp}(\mathscr F/t\mathscr F)$ 中包含 $x$ 的不可约分支应用（3.4.2），即见对每个包含 $x$ 的 $S_i$ 都有 $\operatorname{long}(\mathscr F_{s_i})=1$。这就证明 $\mathscr F_x$ 约化。命题最后的断言也由（3.4.2）得出。
+
+\egas{3.4.7}{推论}
+设 $A$ 为诺特局部环，$\mathfrak m$ 为其极大理想，$M$ 为有限型 $A$-模。设 $\mathfrak m$ 的元素族 $(x_i)_{1\le i\le k}$ 构成 $M$ 的一个参数系的一部分（0，16.3.6）。若 $A$-模
+\[
+ N=M\bigg/\sum_{i=1}^{k}x_iM
+\]
+是整的（3.2.4），则 $M$ 是整的，且序列 $(x_i)_{1\le i\le k}$ 是 $M$-正则序列。
+
+对 $k$ 归纳，即归结到 $k=1$ 的情形。写 $x=x_1$。因为 $x$ 属于 $M$ 的一个参数系，故 $\dim N=\dim M-1$（0，16.3.7）。置 $n=\dim N$。于是 $\operatorname{Supp}(M)$ 有一个极小元 $\mathfrak p$ 使 $\dim(M/\mathfrak pM)=n+1$（0，16.3.4）。对每个整数 $j>0$，同样有 $\dim(M/\mathfrak p^j M)=n+1$（0，16.3.5），而且 $x$ 属于 $M/\mathfrak p^jM$ 的一个参数系（0，16.3.5）。因此，若置 $M'=M/\mathfrak p^jM$、$N'=M'/xM'$，便有 $\dim N'=n$。
+
+显然有满同态 $v:N\to N'$。我们证明 $v$ 为双射。令 $P=\ker(v)$，则 $\operatorname{Ass}(P)\subseteq\operatorname{Ass}(N)$。由于 $N$ 是整的，若 $P\ne0$，则 $\operatorname{Ass}(P)$ 和 $\operatorname{Ass}(N)$ 都只有一个点 $\mathfrak q$；它是 $\operatorname{Supp}(N)$ 的泛点。\cmt{IV-3.4.7}{原印第 51 页作 $\operatorname{Ass}(N)=\operatorname{Supp}(N)$。由（3.2.4），准确的关系是 $\operatorname{Ass}(N)=\{\mathfrak q\}$ 且 $\operatorname{Supp}(N)=V(\mathfrak q)$。}但 $\dim N'=\dim N$，因此 $N'_{\mathfrak q}\ne0$。又 $\operatorname{long}(N_{\mathfrak q})=1$ 且 $N_{\mathfrak q}\to N'_{\mathfrak q}$ 为满射，所以 $\operatorname{long}(N'_{\mathfrak q})=1$。这样便有 $P_{\mathfrak q}=0$，与 $\mathfrak q\in\operatorname{Ass}(P)$ 矛盾，故 $v$ 是双射。
+
+于是 $N'\simeq N$ 是整的。$N'$ 的支集等于 $\operatorname{Supp}(M)\cap V(x)$，它不能包含 $\operatorname{Supp}(M')$，而由构造可知后一个集合不可约。由于 $M'/xM'$ 是整的，因而也是约化的，由（3.4.6）可知 $x$ 是 $M'$-正则元。因此对每个正整数 $j$，在 $M$ 上的自同态 $z\mapsto xz$ 的核都包含在 $\mathfrak p^jM\subseteq\mathfrak m^jM$ 中，故此核为零（$0_{\mathrm I}$，7.3.5）。这就证明 $x$ 是 $M$-正则元。再用（3.4.5），即得 $M$ 是整的。
+
+\egas{3.4.8}{附注}
+若把（3.4.7）中的“整的”换成“约化的”，相应的命题未必成立。例如，设 $C=K[X,Y,Z]$ 为域 $K$ 上的多项式环，令 $\mathfrak p=CZ$、$\mathfrak q=CX^2+CY$，取商环 $B=C/\mathfrak p\mathfrak q$，并以 $A$ 表示 $B$ 在极大理想 $(CX+CY+CZ)B$ 处的局部环。令 $x,z$ 表示 $X,Z$ 在 $A$ 中的典范像，则 $xz\ne0$ 而 $x^2z^2=0$。另一方面，商环的局部表示为\cmt{IV-3.4.8}{原印将右边写成 $K[Y,Z]/(YZ)$。按本例 $A$ 的定义，还须在 $(Y,Z)$ 的像处局部化。}
+
+\[
+ A/xA\simeq\bigl(K[Y,Z]/(YZ)\bigr)_{(Y,Z)}.
+\]
+故 $\dim(A/xA)=1$，而 $\dim A=2$，所以 $x$ 属于 $A$ 的一个参数系（0，16.3.4）。这里 $A/xA$ 是约化环，而 $A$ 不是约化环。
+
+\egas{3.4.9}{命题}
+设 $A$ 为诺特环，$M$ 为有限型 $A$-模，$f\in A$ 是 $M$-正则元，且 $M/fM$ 没有嵌入相伴素理想。设 $\mathfrak p_i$（$1\le i\le m$）为 $M/fM$ 的全部相伴素理想。则对每个整数 $n>0$，子模 $f^n M$ 是各 $f^nM_{\mathfrak p_i}$ 在典范映射 $M\to M_{\mathfrak p_i}$（$1\le i\le m$）下的逆像之交。
+
+只须证明这些 $\mathfrak p_i$ 也恰为 $M/f^nM$ 的相伴素理想。因为一旦如此，$f^nM$ 关于各 $\mathfrak p_i$ 的饱和就是 $f^nM$ 在 $M$ 中的约化准素分解（在此必唯一）的各个子模。由（3.1.7）有
+\[
+\begin{aligned}
+ \operatorname{Ass}(f^{n-1}M/f^nM)
+ &\subseteq \operatorname{Ass}(M/f^nM)\\
+ &\subseteq \operatorname{Ass}(M/f^{n-1}M)
+       \cup\operatorname{Ass}(f^{n-1}M/f^nM).
+\end{aligned}
+\]
+由于 $f$ 是 $M$-正则元，$f^{n-1}M/f^nM$ 同构于 $M/fM$。现在只须对 $n$ 归纳。
+% END s342
+
