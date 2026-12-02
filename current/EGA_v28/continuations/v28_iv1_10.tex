@@ -1,0 +1,63 @@
+% EGA IV，第一分册，PDF 物理248–249，印刷249–250。
+\subsection{对开态射的应用}
+\egas{1.10.1}{定理}
+设 $X$ 为预概形，$E$ 为 $X$ 的一个ind-可构造子集（1.9.4），$x$ 为 $X$ 的一点。则 $x$ 为 $E$ 的内点，当且仅当 $x$ 的每个一般化点 $x'$（$0_{\mathrm I}$，2.1.2）均属于 $E$，也就是说（I，2.4.2），当且仅当
+\[
+    \Spec(\mathcal O_{X,x})\subseteq E.
+\]
+
+该条件显然必要，因为 $x$ 的每个邻域都含有 $x$ 的所有一般化点。为证明充分性，显然只需考察 $X=\Spec(A)$ 为仿射概形的情形，其中 $x$ 对应于 $A$ 的一个素理想 $\mathfrak p$。由（1.9.5，(ix)），存在仿射概形 $X'=\Spec(A')$ 和态射 $f:X'\to X$，使得 $f(X')=X\setminus E$。置 $Y=\Spec(\mathcal O_{X,x})$ 及 $Y'=X'\times_XY$。由（I，3.6.5），假设意味着 $Y'=\varnothing$，亦即 $A'\otimes_A A_{\mathfrak p}=0$。由于
+\[
+    A_{\mathfrak p}=\varinjlim_{t\in A\setminus\mathfrak p}A_t
+\]
+（$0_{\mathrm I}$，1.4.5），而归纳极限与张量积交换，故 $\varinjlim_t A'_t=0$。因此，由（1.9.1），存在 $t\in A\setminus\mathfrak p$，使 $A'_t=0$。于是 $D(t)$ 是 $X$ 中包含在 $E$ 内的 $x$ 的开邻域。
+
+\egas{1.10.2}{推论}
+设 $f:X\to Y$ 是局部有限表示态射，$y\in Y$。则 $y$ 为 $f(X)$ 的内点，当且仅当 $y$ 的每个一般化点 $y'$ 都属于 $f(X)$。
+
+事实上，由（1.9.5，(viii)），$f(X)$ 是 $Y$ 中的ind-可构造子集，因而只须应用（1.10.1）。
+
+设 $f:X\to Y$ 为连续映射。若 $X$ 中 $x$ 的每个邻域在 $f$ 下的像均为 $Y$ 中 $f(x)$ 的邻域，则称 $f$ \emph{在点 $x\in X$ 处是开的}。
+
+\egas{1.10.3}{命题}
+设 $f:X\to Y$ 为态射，$x\in X$，$y=f(x)$。考虑下列条件。
+\begin{enumerate}[leftmargin=3em]
+\item[a)] $f$ 在点 $x$ 处是开的。
+\item[b)] 对 $y$ 的每个一般化点 $y'$，存在 $x$ 的一个一般化点 $x'$，使得 $f(x')=y'$。
+\item[b$'$)] $\Spec(\mathcal O_{X,x})$ 在 $f$ 下的像是 $\Spec(\mathcal O_{Y,y})$。
+\item[c)] 对 $Y$ 的每个含 $y$ 的不可约闭子集 $Y'$，$X'=f^{-1}(Y')$ 有一个含 $x$ 且支配 $Y'$ 的不可约分支。
+\end{enumerate}
+则有蕴含关系 $\mathrm{a)}\Rightarrow\mathrm{b)}\Leftrightarrow\mathrm{b')}\Leftrightarrow\mathrm{c)}$。若再假设 $f$ 局部有限表示，则这四个条件等价。
+
+由一般化点的定义，$\Spec(\mathcal O_{X,x})$ 在 $f$ 下的像总包含在 $\Spec(\mathcal O_{Y,y})$ 中，因此 b) 与 b$'$) 等价。显然 c) 蕴含 b)。事实上，若 $y'$ 是 $y$ 的一个一般化点，则 $Y'=\overline{\{y'\}}$ 是 $Y$ 中含 $y$ 的不可约子集。若 $x'$ 是 $f^{-1}(Y')$ 中某个含 $x$ 且支配 $Y'$ 的不可约分支的泛点，则 $f(x')=y'$（$0_{\mathrm I}$，2.1.5），且 $x'$ 是 $x$ 的一个一般化点。反过来，b) 蕴含 c)。事实上，设 $y'$ 为 $Y'$ 的泛点，取 $x$ 的一个一般化点 $x'$ 使得 $f(x')=y'$，又取 $f^{-1}(Y')$ 中含 $x'$（因而也含 $x$）的一个不可约分支 $Z'$。由于单点 $f(x')$ 已在 $Y'$ 中稠密，$f(Z')$ 当然也在 $Y'$ 中稠密。
+
+为证明 a) 蕴含 b$'$)，显然只需考察 $X=\Spec(B)$、$Y=\Spec(A)$ 均为仿射概形的情形。此时 $x$ 对应于 $B$ 的一个素理想 $\mathfrak q$，从而
+\[
+    \mathcal O_{X,x}=B_{\mathfrak q}
+       =\varinjlim_{t\in B\setminus\mathfrak q} B_t .
+\]
+于是由（1.9.2），有
+\[
+    f\bigl(\Spec(\mathcal O_{X,x})\bigr)
+       =\bigcap_t f\bigl(\Spec(B_t)\bigr)
+       =\bigcap_t f\bigl(D(t)\bigr).
+\]
+由假设，对每个 $t\in B\setminus\mathfrak q$，$y$ 均为 $f(D(t))$ 的内点，因而 $f(D(t))$ 含有 $\Spec(\mathcal O_{Y,y})$。故
+\[
+    \Spec(\mathcal O_{Y,y})\subseteq f\bigl(\Spec(\mathcal O_{X,x})\bigr),
+\]
+这便证明了所需的断言。最后，若 $f$ 局部有限表示，则将（1.10.2）应用于 $f$ 在 $x$ 的任意开邻域 $U$ 上的限制 $U\to Y$，即得 b) 蕴含 a)。
+
+\egas{1.10.4}{推论}
+设 $f:X\to Y$ 为态射。考虑下列条件。
+\begin{enumerate}[leftmargin=3em]
+\item[a)] $f$ 是开的。
+\item[b)] 对每个 $x\in X$ 及 $y=f(x)$ 的每个一般化点 $y'$，存在 $x$ 的一个一般化点 $x'$，使得 $f(x')=y'$。
+\item[b$'$)] 对每个 $x\in X$，$\Spec(\mathcal O_{X,x})$ 在 $f$ 下的像是 $\Spec(\mathcal O_{Y,f(x)})$。
+\item[c)] 对 $Y$ 的每个不可约闭子集 $Y'$，$f^{-1}(Y')$ 的每个不可约分支都支配 $Y'$。
+\end{enumerate}
+则有蕴含关系 $\mathrm{a)}\Rightarrow\mathrm{b)}\Leftrightarrow\mathrm{b')}\Leftrightarrow\mathrm{c)}$。若再假设 $f$ 局部有限表示，则这四个条件等价。
+
+称 $f$ 是开的，就是说 $f$ 在每一点 $x\in X$ 处都是开的。因此，a) $\Rightarrow$ b) $\Leftrightarrow$ b$'$) 由（1.10.3）中相应的蕴含关系得出；$f$ 局部有限表示时的蕴含 b) $\Rightarrow$ a) 也是如此。蕴含 c) $\Rightarrow$ b) 同样来自（1.10.3）中的相应蕴含。最后证明 b) 蕴含 c)。设 $x'$ 为 $f^{-1}(Y')$ 的一个不可约分支的泛点。我们证明 $y'=f(x')$ 是 $Y'$ 的泛点。设 $y''$ 是 $y'$ 在 $Y'$ 中的一个一般化点。\cmt{V28-IV-110-01}{原文只说“$y'$ 的一个一般化点”。下一句要用 $x''\in f^{-1}(Y')$，故此处的一般化是在 $Y'$ 内取的。特别可以取 $y''$ 为 $Y'$ 的泛点。} 由假设，存在 $x'$ 的一个一般化点 $x''$，使得 $f(x'')=y''$。因 $x''\in f^{-1}(Y')$，必有 $x''=x'$，故 $y''=y'$。证毕。
+
+\begin{flushright}\textit{（待续。）}\end{flushright}

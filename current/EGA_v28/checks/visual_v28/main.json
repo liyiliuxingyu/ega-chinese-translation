@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "edition": 28,
+  "document": "main",
+  "pdf": {
+    "path": "main.pdf",
+    "sha256": "495b79c9f74b5586dd8ee953ed81eb2fa8368ebb3a25d6c226415437f11187cf"
+  },
+  "reviewer": "Codex · 原页图像目视复核",
+  "review_method": "actual_image_view",
+  "rendering": {
+    "renderer": "PyMuPDF",
+    "scale": 1.45
+  },
+  "pages": [
+    {
+      "physical_page": 947,
+      "topic": "第四章 §1.2，拟分离态射及交换图",
+      "image": "checks/visual_v28/main_947.png",
+      "image_sha256": "0cb2d83ea635cb387933f9649d3f7f53a0846d9926a02c4789c53346175fe850",
+      "verdict": "pass",
+      "notes": "印刷页 927 的定义（1.2.1）和命题（1.2.2）六项分明。底部交换图全部位于版心，水平箭头 i、Δ_g 与左右竖箭头 π、f×_Z f 的标记可区分。"
+    },
+    {
+      "physical_page": 961,
+      "topic": "第四章 §1.8，逆像、可构造集的仿射表示及 Chevalley 定理",
+      "image": "checks/visual_v28/main_961.png",
+      "image_sha256": "91c1373ed91969c69f88ef9148886a9b8157cb35a65f0fa3c445af1b02da96ff",
+      "verdict": "pass",
+      "notes": "印刷页 941 上命题（1.8.2）、引理（1.8.3）与 Chevalley 定理（1.8.4）依次出现，可构造集、逆像和纤维积的行内公式清楚。定理标题与陈述同页，证明自然接下。"
+    },
+    {
+      "physical_page": 1124,
+      "topic": "第五卷预备手稿第三篇 §3，固定点与首条校记",
+      "image": "checks/visual_v28/main_1124.png",
+      "image_sha256": "7249f1be4f66423baf406e45f519c193986c0276a1f737195070f8a25de4142b",
+      "verdict": "pass",
+      "notes": "印刷页 1104 顶部为第三篇第3节；非固定点集的投影式以及通向 Div 的两条箭头独立排出。文末四条脚注与正文由短横线隔开，法文斜体与行内上下标可辨。"
+    },
+    {
+      "physical_page": 1142,
+      "topic": "第三篇命题4.4原述与译者校订",
+      "image": "checks/visual_v28/main_1142.png",
+      "image_sha256": "a1897719951356aa105ae0012c44b5faa1c96ea026176622a6135e7f40dd1a08",
+      "verdict": "pass",
+      "notes": "印刷页 1122 的原述末段接“译者校订 b) 与 c)”，前后层级明确。A+div(f)、E′=hE 与 A′=A−div(h) 三式均完整，作者说明与四条脚注排于其后。"
+    },
+    {
+      "physical_page": 1227,
+      "topic": "正式第四卷第一分册记号索引首表",
+      "image": "checks/visual_v28/main_1227.png",
+      "image_sha256": "58d9590ebc2d4b80cb4dc0fdfa8008859313d5f9a4c676dfa334847b1caea4c7",
+      "verdict": "pass",
+      "notes": "印刷页 1207 的分册索引起页，章名、底本位置、记号索引及其两列表头分层。dim、codim、局部环及双模条目所跨行与右侧条号清楚分开，底本位置末尾为一个句号。"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
-# EGA 中文译校与续作工程 · 第二十七版
+# EGA 中文译校与续作工程 · 第二十八版
 
-本版逐段回校第五卷预备手稿第三篇第0至2节，从第0节标题、纲目及导言至定理（2.13）证明末。 正文1,208页，累计报告587页。工程保留本对话和 Dot 的既有译校成果与历史记录。
+正式第四章现连续译至第一分册末（1.10.4），含章首、103个编号条目、证明、两种原索引与原目录。第五卷预备手稿第三篇第3、4节已校至末段，并校订书信、手写提纲和异扫。合订本1254页，累计报告593页。全套译校仍在进行。
 
-- [合订本 PDF](current/EGA_v27/main.pdf) · [单文件 TeX](current/EGA_v27/single.tex)
-- [译校报告 PDF](current/EGA_v27/report.pdf) · [报告 TeX](current/EGA_v27/report_single.tex)
-- [工程接续入口](current/EGA_v27/CONTINUE_HERE.md) · [底本对应页](current/EGA_v27/SOURCE_MAP.md) · [进度](current/EGA_v27/PROGRESS.md)
+- [中文合订本 PDF](current/EGA_v28/main.pdf) · [单文件 TeX](current/EGA_v28/single.tex)
+- [累计译校报告 PDF](current/EGA_v28/report.pdf) · [报告单文件 TeX](current/EGA_v28/report_single.tex)
+- [新版接续入口](current/EGA_v28/CONTINUE_HERE.md) · [底本页码](current/EGA_v28/SOURCE_MAP.md) · [核查记录](current/EGA_v28/recollation/v28) · [未决处](current/EGA_v28/PENDING_ISSUES.md)
 
-第三篇第3节「除子的线性系与到射影丛的态射」。法文影印本物理第126页（手写页码133）先有一段划去的草稿，随后开始讨论不动点。英文物理第97页从保留正文开始。对应旧译为 continuations/v18_batch077.tex。 正式 EGA IV 主体另待续译。
+正式第四章第二分册，EGAIV.2.pdf 物理第2页（原印第5页），先译第2节“基变换与平坦性”的导言，再接第2.1小节（2.1.1）。第2至21节、后续分册书末资料和历版明确列出的未决事项仍待完成。

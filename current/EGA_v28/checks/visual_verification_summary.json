@@ -1,0 +1,87 @@
+{
+  "edition": 28,
+  "pass": true,
+  "errors": [],
+  "final_pdf_sha256": {
+    "main": "495b79c9f74b5586dd8ee953ed81eb2fa8368ebb3a25d6c226415437f11187cf",
+    "report": "90a0b1ec554f4358b19358c69445c8b7befa4d2c9aa4b1b3959f692481dc97dd"
+  },
+  "review_plan": "checks/visual_review_plan.json",
+  "actual_reviewed_distinct_pages": {
+    "main": [
+      947,
+      961,
+      1124,
+      1142,
+      1227
+    ],
+    "report": [
+      23
+    ]
+  },
+  "actual_reviewed_distinct_page_count": 6,
+  "records": [
+    {
+      "document": "main",
+      "physical_page": 947,
+      "review_record": "checks/visual_v28/main.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/main_947.png",
+      "image_sha256": "0cb2d83ea635cb387933f9649d3f7f53a0846d9926a02c4789c53346175fe850",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    },
+    {
+      "document": "main",
+      "physical_page": 961,
+      "review_record": "checks/visual_v28/main.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/main_961.png",
+      "image_sha256": "91c1373ed91969c69f88ef9148886a9b8157cb35a65f0fa3c445af1b02da96ff",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    },
+    {
+      "document": "main",
+      "physical_page": 1124,
+      "review_record": "checks/visual_v28/main.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/main_1124.png",
+      "image_sha256": "7249f1be4f66423baf406e45f519c193986c0276a1f737195070f8a25de4142b",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    },
+    {
+      "document": "main",
+      "physical_page": 1142,
+      "review_record": "checks/visual_v28/main.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/main_1142.png",
+      "image_sha256": "a1897719951356aa105ae0012c44b5faa1c96ea026176622a6135e7f40dd1a08",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    },
+    {
+      "document": "main",
+      "physical_page": 1227,
+      "review_record": "checks/visual_v28/main.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/main_1227.png",
+      "image_sha256": "58d9590ebc2d4b80cb4dc0fdfa8008859313d5f9a4c676dfa334847b1caea4c7",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    },
+    {
+      "document": "report",
+      "physical_page": 23,
+      "review_record": "checks/visual_v28/report.json",
+      "reviewer": "Codex · 原页图像目视复核",
+      "image": "checks/visual_v28/report_23.png",
+      "image_sha256": "dad4f135d6d318c6ae4ecc4f39f76eba333c628c6ff88cec6fb2ea29cfd829a7",
+      "scale": 1.45,
+      "pixels_match_final_pdf_page": true
+    }
+  ],
+  "whole_book_human_page_by_page_review": false,
+  "scope": "Only explicitly recorded actual image views, with exact final-PDF binding and re-rendered pixel equality. This tool does not itself visually review pages or infer reviews from old records. All-page modular/single parity is separate."
+}

@@ -1,0 +1,102 @@
+% EGA IV.1，PDF 物理第240--245页，分册页241--246。
+\subsection{pro-可构造集与 ind-可构造集}
+
+\egas{1.9.1}{引理}
+设 $(A_\alpha)_{\alpha\in I}$ 是环的归纳系，其指标集 $I$ 向右滤过，且 $A=\varinjlim_\alpha A_\alpha$。则 $A=0$ 当且仅当存在指标 $\gamma$ 使 $A_\gamma=0$；此时对所有 $\beta\geq\gamma$ 都有 $A_\beta=0$。
+
+事实上，对任意 $\alpha\in I$，典范同态 $\varphi_\alpha:A_\alpha\to A$ 把单位元映为单位元。说 $A=0$，就是说 $\varphi_\alpha(1)=0$，亦即 $\varphi_\alpha(1)=\varphi_\alpha(0)$。这等价于存在某个 $\gamma\geq\alpha$，使同态 $\varphi_{\gamma\alpha}:A_\alpha\to A_\gamma$ 满足 $\varphi_{\gamma\alpha}(1)=\varphi_{\gamma\alpha}(0)$；最后一个等式又等价于 $A_\gamma=0$。引理得证。
+
+\egas{1.9.2}{命题}
+设 $B$ 为环，$(A_\alpha)_{\alpha\in I}$ 是 $B$-代数的归纳系，其指标集 $I$ 向右滤过，令 $A=\varinjlim_\alpha A_\alpha$。置 $Y=\Spec B$、$X_\alpha=\Spec A_\alpha$、$X=\Spec A$，以 $u:X\to Y$、$u_\alpha:X_\alpha\to Y$ 表示分别对应于结构同态 $B\to A$、$B\to A_\alpha$ 的态射。则：
+\begin{enumerate}[label=(\roman*)]
+\item $X=\varnothing$ 当且仅当存在 $\gamma\in I$ 使 $X_\gamma=\varnothing$。此时对所有 $\alpha\geq\gamma$ 都有 $X_\alpha=\varnothing$。
+\item 有等式
+\begin{equation}u(X)=\bigcap_{\alpha\in I}u_\alpha(X_\alpha).\tag{1.9.2.1}\end{equation}
+\end{enumerate}
+断言（i）就是（1.9.1）的几何表述。为证（ii），注意对每个 $\alpha$，$u$ 都分解为 $X\to X_\alpha\xrightarrow{u_\alpha}Y$，故（1.9.2.1）的左端包含在右端中。反之，设 $y\in Y\setminus u(X)$，则 $u^{-1}(y)=\varnothing$。而 $u^{-1}(y)$ 是 $k(y)$-预概形 $\Spec(A\otimes_B k(y))$ 的底空间。在 $B$-模范畴中归纳极限与张量积交换，故 $A\otimes_B k(y)$ 是环的归纳系 $A_\alpha\otimes_B k(y)$ 的归纳极限。由（1.9.1）存在 $\alpha$ 使 $A_\alpha\otimes_B k(y)=0$，即 $u_\alpha^{-1}(y)=\varnothing$，所以 $y\notin u_\alpha(X_\alpha)$。证毕。
+
+\egas{1.9.3}{命题}
+设 $X$ 为拟紧、拟分离的预概形，$E$ 为 $X$ 的子集，$(X_\alpha)_{\alpha\in I}$ 为 $X$ 的仿射开覆盖；对每个 $\alpha\in I$ 置 $E_\alpha=E\cap X_\alpha$。下列条件等价。
+\begin{description}
+\item[a)] 存在拟紧态射 $f:X'\to X$，使 $E=f(X')$。
+\item[a$'$)] 对每个 $\alpha$，存在拟紧态射 $f_\alpha:X'_\alpha\to X_\alpha$，使 $E_\alpha=f_\alpha(X'_\alpha)$。
+\item[a$''$)] 对每个 $\alpha$，存在仿射概形 $X'_\alpha$ 及态射 $f_\alpha:X'_\alpha\to X_\alpha$，使 $f_\alpha(X'_\alpha)=E_\alpha$。
+\item[b)] $E$ 是 $X$ 的一族可构造子集的交。
+\item[b$'$)] $F=X\setminus E$ 是 $X$ 的一族可构造子集的并。
+\end{description}
+显然 b) 与 b$'$) 等价。由 a) 得 a$'$)，只需取 $X'_\alpha$ 为 $X'$ 在开集 $f^{-1}(X_\alpha)$ 上诱导的预概形，取 $f_\alpha$ 为 $f$ 的限制。为从 a$'$) 得到 a$''$)，注意 $X'_\alpha$ 是有限个仿射开集 $X''_{\alpha\lambda}$（$\lambda\in L$）的并。取这些 $X''_{\alpha\lambda}$ 的不交和 $X''_\alpha$，它是仿射概形。令 $g_\alpha:X''_\alpha\to X'_\alpha$ 在各个 $X''_{\alpha\lambda}$ 上等于相应的包含映射，并置 $f'_\alpha=f_\alpha\circ g_\alpha$。由于 $g_\alpha$ 满射，有 $E_\alpha=f'_\alpha(X''_\alpha)$。\cmt{IV-1-1.9.3-a}{原印本未明说此处的指标集 $L$ 可取为有限集。因为 $f_\alpha$ 拟紧且 $X_\alpha$ 仿射，$X'_\alpha$ 拟紧，可取有限仿射开覆盖；这也保证了上述不交和是仿射概形。}
+为从 a$''$) 得到 a)，取 $I$ 的有限子集 $J$，使 $(X_\alpha)_{\alpha\in J}$ 覆盖 $X$。令 $X'$ 为 $(X'_\alpha)_{\alpha\in J}$ 的不交和，以 $j_\alpha:X_\alpha\to X$ 表示典范包含态射，并令 $f:X'\to X$ 在每个 $X'_\alpha$ 上等于 $j_\alpha\circ f_\alpha$。因为 $E$ 是各 $E\cap X_\alpha$（$\alpha\in J$）的并，所以 $E=f(X')$。还须证 $f$ 拟紧。由 $X$ 拟分离可知 $j_\alpha$ 拟紧（1.2.7），故 $j_\alpha\circ f_\alpha$ 拟紧（1.1.1，1.1.2），进而 $f$ 拟紧（1.1.6）。
+
+剩下须证 a$''$) 与 b) 等价。先证明 a$''$) 蕴含 b)。仍取有限子集 $J\subset I$ 使 $(X_\alpha)_{\alpha\in J}$ 覆盖 $X$。只须证明对每个 $\alpha\in J$，$E_\alpha$ 是 $X_\alpha$ 的一族可构造子集 $F_{\alpha\lambda}$（$\lambda\in L_\alpha$）的交。事实上，$X$ 拟分离，故每个 $X_\alpha$ 在 $X$ 中逆紧（1.2.7），因而每个 $F_{\alpha\lambda}$ 在 $X$ 中也可构造（$0_{\mathrm{III}}$，9.1.8，ii）。又 $E=\bigcup_{\alpha\in J}E_\alpha$，故 $E$ 是有限并 $\bigcup_{\alpha\in J}F_{\alpha,\lambda(\alpha)}$ 的交，交遍所有选取 $\lambda(\alpha)\in L_\alpha$ 的方式。这些并在 $X$ 中可构造，所言即得。于是可以设 $X=\Spec A$，$E=f(X')$，其中 $X'=\Spec A'$ 仿射，且 $f:X'\to X$ 对应于环同态 $A\to A'$。
+
+注意 $A'$ 是其有限型 $A$-子代数 $A'_\lambda$ 按包含关系组成的系的归纳极限。令 $X'_\lambda=\Spec A'_\lambda$，则 $f$ 分解为 $X'\to X'_\lambda\xrightarrow{f_\lambda} X$；由（1.9.2，ii），有 $f(X')=\bigcap_\lambda f_\lambda(X'_\lambda)$。若每个 $f_\lambda(X'_\lambda)$ 都是 $X$ 中若干可构造子集的交，$f(X')$ 也如此。因此只须考虑 $A'$ 是有限型 $A$-代数的情形。为此有以下引理。
+
+\egas{1.9.3.1}{引理}
+设 $A$ 是环，$A'$ 是有限型 $A$-代数。则 $A'$ 与某个滤过归纳极限 $\varinjlim_\mu A''_\mu$ 作为 $A$-代数同构，其中各 $A''_\mu$ 都是有限表示的 $A$-代数（1.4.1）。
+
+事实上，可写 $A'=B/\mathfrak J$，其中 $B=A[T_1,\ldots,T_n]$，$\mathfrak J$ 是 $B$ 的理想。包含于 $\mathfrak J$ 的有限生成理想 $\mathfrak J'_\mu$ 按包含关系排序，其归纳极限为 $\mathfrak J$。在 $B$-模范畴中，滤过归纳极限是正合函子，故 $A'\simeq\varinjlim_\mu B/\mathfrak J'_\mu$，同构为 $A$-代数同构。
+
+现在如上论证便可进一步归约到 $A'$ 是有限表示 $A$-代数的情形。这时由舍瓦莱定理（1.8.4）及（1.8.1），\cmt{IV-1.9.3}{原印引（1.8.5），该推论要求底预概形为诺特。这里的 $A$ 任意；有限表示态射可用（1.8.4）得到局部可构造性，再在拟紧仿射底上用（1.8.1）。}$f(X')$ 在 $X$ 中可构造。这就证明了 b)。
+
+最后证明 b) 蕴含 a$''$)。设 $E$ 是 $X$ 中一族可构造子集 $(G_\lambda)_{\lambda\in L}$ 的交，则每个 $E_\alpha$ 都是 $G_\lambda\cap X_\alpha$ 的交，而这些交集在 $X_\alpha$ 中可构造（$0_{\mathrm{III}}$，9.1.8，i）。故可归约到 $X=\Spec A$ 仿射的情形。由（1.8.3），对每个 $\lambda\in L$ 存在态射 $f_\lambda:X'_\lambda\to X$，其中 $X'_\lambda=\Spec A'_\lambda$ 仿射，且 $f_\lambda(X'_\lambda)=G_\lambda$。因此只须证明下述引理。
+
+\egas{1.9.3.2}{引理}
+设 $(A'_\lambda)_{\lambda\in L}$ 是一族 $A$-代数，$X=\Spec A$，$X'_\lambda=\Spec A'_\lambda$，$f_\lambda:X'_\lambda\to X$ 为结构态射。对 $L$ 的每个有限子集 $J$，置 $A'_J=\bigotimes_{\lambda\in J}A'_\lambda$（$A$-代数的张量积），$X'_J=\Spec A'_J$，并以 $f_J:X'_J\to X$ 表示结构态射。于是
+\[
+ f_J(X'_J)=\bigcap_{\lambda\in J}f_\lambda(X'_\lambda).
+\]
+令 $A'=\varinjlim_J A'_J$，其中 $J$ 遍历 $L$ 的有限子集所成的滤过指标集；置 $X'=\Spec A'$，以 $f:X'\to X$ 表示结构态射，则
+\[
+ f(X')=\bigcap_{\lambda\in L} f_\lambda(X'_\lambda).
+\]
+第一个断言由（I，3.4.7）得到。第二个断言由（1.9.2，ii）得到，因为它给出 $f(X')=\bigcap_J f_J(X'_J)$。
+
+\egas{1.9.4}{定义}
+设 $X$ 为拓扑空间。若对每个 $x\in X$，都存在 $x$ 在 $X$ 中的开邻域 $U$，使 $E\cap U$ 是 $U$ 中一族局部可构造子集的交（相应地，并），则称子集 $E$ 在 $X$ 中是\emph{pro-可构造}的（相应地，\emph{ind-可构造}的）。
+
+考虑到（1.2.7）及（$0_{\mathrm{III}}$，9.1.8，9.1.12），命题（1.9.3）的各等价条件就是说 $E$ 在 $X$ 中 pro-可构造，因为在（1.9.3）的假设下，$X$ 的局部可构造子集恰好是其可构造子集。
+
+\egas{1.9.5}{命题}
+设 $X$ 为预概形。
+\begin{enumerate}[label=(\roman*)]
+\item $X$ 的子集 $E$ 是 pro-可构造的，当且仅当 $X\setminus E$ 是 ind-可构造的。
+\item $X$ 的 pro-可构造子集的有限并和任意交都是 pro-可构造的。$X$ 的 ind-可构造子集的有限交和任意并都是 ind-可构造的。
+\item $X$ 的局部可构造子集的任意交（相应地，任意并）是 pro-可构造的（相应地，ind-可构造的）。反之，若 $X$ 拟紧且拟分离，则 $X$ 的每个 pro-可构造子集（相应地，每个 ind-可构造子集）都是 $X$ 中一族可构造子集的交（相应地，并）。
+\item 设 $(U_\alpha)$ 为 $X$ 的开覆盖。子集 $E$ 在 $X$ 中 pro-可构造（相应地，ind-可构造）的充要条件是，对每个 $\alpha$，$E\cap U_\alpha$ 在 $U_\alpha$ 中 pro-可构造（相应地，ind-可构造）。
+\item $X$ 的每个 pro-可构造子集 $E$ 都在 $X$ 中逆紧。$X$ 的局部闭子集 $E$ 在 $X$ 中逆紧的充要条件是它在 $X$ 中 pro-可构造。
+\item 设 $f:X'\to X$ 为预概形态射。对 $X$ 中的每个 pro-可构造子集（相应地，ind-可构造子集）$E$，$f^{-1}(E)$ 在 $X'$ 中 pro-可构造（相应地，ind-可构造）。
+\item 设 $f:X'\to X$ 为拟紧态射。对 $X'$ 中每个 pro-可构造子集 $E'$，$f(E')$ 在 $X$ 中 pro-可构造。特别地，$f(X')$ 在 $X$ 中 pro-可构造。
+\item 设 $f:X'\to X$ 为局部有限表示态射。对 $X'$ 中每个 ind-可构造子集 $E'$，$f(E')$ 在 $X$ 中 ind-可构造。特别地，$f(X')$ 在 $X$ 中 ind-可构造。
+\item 假设 $X$ 拟紧且拟分离。$X$ 的子集 $E$ 是 pro-可构造的，当且仅当存在仿射概形 $X'$ 和态射 $f:X'\to X$（必为拟紧态射），使 $E=f(X')$。
+\end{enumerate}
+性质（i）、（ii）、（iv）以及（iii）的第一个断言来自定义（1.9.4），对任意拓扑空间都成立。这里只需用交、并之间的分配律，以及如下事实：若 $T$ 在 $X$ 中局部可构造，则对 $X$ 的任意开集 $U$，$T\cap U$ 在 $U$ 中局部可构造。若 $X$ 拟紧且拟分离，$E$ 在 $X$ 中 pro-可构造，则有一个有限仿射开覆盖 $(U_i)$，使得每个 $E\cap U_i$ 都是 $U_i$ 中一族可构造子集 $M_{i\lambda}$（$\lambda\in L_i$）的交。由（1.2.7）及（$0_{\mathrm{III}}$，9.1.8，ii），各 $M_{i\lambda}$ 在 $X$ 中也可构造。于是 $E$ 是各个有限并 $\bigcup_i M_{i,\lambda(i)}$（对每个 $i$ 选 $\lambda(i)\in L_i$）的交，而这些并是在 $X$ 中可构造的子集。这就证明了（iii）的第二个断言。由（iii）和（1.9.3）即得（ix）。为证（v）的第一个断言，可限于 $X$ 仿射的情形，此时只须证明 $E$ 拟紧（$0_{\mathrm{III}}$，9.1.1）。此时 $X$ 拟分离，故由（ix）存在拟紧态射 $f:X'\to X$ 使 $E=f(X')$。由于 $X'$ 拟紧，其在连续映射下的像 $E$ 也拟紧。
+
+为证明（vi），由（iv）可以设 $X$ 仿射，此时结论由（iii）和（1.8.2）得到。
+
+同样，为证（vii），可以设 $X$ 仿射。于是 $X'$ 是有限个仿射开集 $X'_i$ 的并，且 $f(E')$ 是各 $f(E'\cap X'_i)$ 的并。由（ii），可以进一步设 $X'$ 仿射。此时由（ix），有 $E'=g(X'')$，其中 $g:X''\to X'$ 为拟紧态射，于是 $f(E')=f(g(X''))$。由于 $f\circ g$ 拟紧，故 $f(E')$ 是 pro-可构造的。\cmt{IV-1-1.9.5-vii}{分册第245页末式后印为 $g\circ f$。由本段的箭头 $X''\xrightarrow{g}X'\xrightarrow{f}X$ 及像 $f(g(X''))$ 确定复合次序为 $f\circ g$。}
+
+利用（vii）即可证明（v）的第二个断言。设 $E$ 在 $X$ 中局部闭且逆紧，取 $X$ 的一个以 $E$ 为底空间的子预概形（I，5.2.1）。由假设，典范浸入 $j:E\to X$ 拟紧；由（vii）可知 $E=j(E)$ 在 $X$ 中 pro-可构造。
+
+最后，为证（viii），仍可设 $X$ 仿射。取 $X'$ 的一个仿射开覆盖 $(X'_\alpha)$，使得 $E'\cap X'_\alpha$ 是 $X'_\alpha$ 的可构造子集的并（见（iii）、（iv））。则 $f(E')$ 是各 $f(E'\cap X'_\alpha)$ 的并。由舍瓦莱定理（1.8.4），每个 $f(E'\cap X'_\alpha)$ 都是 $X$ 中若干可构造子集的并，故得结论。
+
+\egas{1.9.6}{例}
+预概形 $X$ 的每个有限子集都是 pro-可构造的。事实上，由（1.9.5，ii）只须考察单点集 $\{x\}$。它是 $\Spec k(x)$ 在拟紧的典范态射 $\Spec k(x)\to X$ 下的像，由（1.9.5，vii）即得结论。另一方面，单点集 $\{x\}$ 未必是 ind-可构造的。例如，设 $A$ 为有无穷多个极大理想的诺特整环，$x$ 为 $X=\Spec A$ 的泛点。若 $\{x\}$ 在 $X$ 中 ind-可构造，则依（1.9.5，iii）它在 $X$ 中可构造，从而包含 $X$ 的一个非空开集（$0_{\mathrm{III}}$，9.2.2）。但由阿廷--泰特定理（$0$，16.3.3），这与 $A$ 有无穷多个极大理想的假设矛盾。
+
+由（1.9.5，v），预概形 $X$ 的每个闭子集 $Y$ 都是 pro-可构造的。因此 $X$ 的每个开子集都是 ind-可构造的；但开子集 $U$ 只有在 $X$ 中逆紧时才可能是 pro-可构造的，这也由（1.9.5，v）得出。
+
+最后，若 $X$ 为诺特预概形，则它拟分离（1.2.8）。于是由（1.9.5，iii）和（$0_{\mathrm{III}}$，9.1.7）可知，$X$ 中的 ind-可构造子集恰为其局部闭子集的任意并。
+
+\egas{1.9.7}{定理}
+设 $X$ 为拟紧预概形，$E$ 是 $X$ 的 ind-可构造子集，$(F_\lambda)_{\lambda\in L}$ 是一族 pro-可构造子集，且 $\bigcap_{\lambda\in L}F_\lambda\subseteq E$。则 $L$ 有一个有限子集 $J$，使 $\bigcap_{\lambda\in J}F_\lambda\subseteq E$。
+
+注意集合 $F=X\setminus E$ 及各 $F\cap F_\lambda$ 都是 pro-可构造的，故只须证明下述推论。
+
+\egas{1.9.8}{推论}
+设 $X$ 为拟紧预概形，$(F_\lambda)_{\lambda\in L}$ 是 $X$ 的一族 pro-可构造子集，其交为空。则存在交为空的有限子族 $(F_\lambda)_{\lambda\in J}$。
+
+用有限个仿射开集覆盖 $X$ 并应用（1.9.5，iv），可归约到 $X$ 仿射的情形。由（1.9.5，ix），可写 $F_\lambda=f_\lambda(X'_\lambda)$，其中 $X'_\lambda=\Spec A'_\lambda$ 仿射，$f_\lambda:X'_\lambda\to X$ 为态射。沿用（1.9.3.2）的记号，由假设 $f(X')=\varnothing$，从而 $X'=\varnothing$。于是由（1.9.2，i），存在 $L$ 的有限子集 $J$ 使 $X'_J=\varnothing$。故 $f_J(X'_J)=\bigcap_{\lambda\in J}F_\lambda=\varnothing$。
+
+\egas{1.9.9}{推论}
+设 $X$ 为拟紧预概形，$F$ 是 $X$ 的 pro-可构造子集，$(E_\lambda)_{\lambda\in L}$ 是 $X$ 的一族 ind-可构造子集，且 $F\subseteq\bigcup_{\lambda\in L}E_\lambda$。则 $L$ 有一个有限子集 $J$，使 $F\subseteq\bigcup_{\lambda\in J}E_\lambda$。特别地，$X$ 的每个由 ind-可构造子集组成的覆盖都有有限子覆盖。
+
+在（1.9.7）中取补集即得。

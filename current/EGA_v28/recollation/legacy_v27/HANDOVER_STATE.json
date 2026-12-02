@@ -1,0 +1,71 @@
+{
+  "edition": 27,
+  "base_commit": "e5a2a1f57743ca507633aff1d57bfb0621e47e42",
+  "full_translation_complete": false,
+  "verified_scope": "第五卷预备手稿第三篇第0至2节，从第0节标题、纲目及导言至定理（2.13）证明末。",
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGA5_francais.pdf",
+      "bytes": 16097021,
+      "sha256": "24cf8204184b58b18a46e5f63ecc36d6e791b3c8c96a09daac93de96ebd8e830"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAVaiello.pdf",
+      "bytes": 677332,
+      "sha256": "23a20ef32fd16a1bd623c0c08ac080d04fc94f248de12133b713a19d6b0330d9"
+    }
+  ],
+  "source_physical_pages": {
+    "fr": [
+      151,
+      152,
+      157,
+      154,
+      155,
+      156,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125
+    ],
+    "en": [
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ]
+  },
+  "next": {
+    "unit": "第三篇 §3 除子的线性系与到射影丛的态射",
+    "fr_physical": 126,
+    "fr_handwritten": 133,
+    "en_physical": 97,
+    "candidate": "continuations/v18_batch077.tex"
+  },
+  "independent_branch": "正式EGA IV 主体，法文 EGAIV.1.pdf 物理221起",
+  "qa": {
+    "book_pages": 1208,
+    "audit_pages": 587,
+    "contents_parity_pages": 1795,
+    "visually_inspected": 35,
+    "base_records_verified": 12807,
+    "inherited_tex_unchanged": 226,
+    "distinct_dot_modules_or_their_replacements": 40
+  },
+  "pending": "PENDING_ISSUES.md",
+  "project_build": "bash build.sh --verify-single",
+  "release_tag": "v27-20261201"
+}

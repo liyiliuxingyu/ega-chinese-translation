@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "edition": 28,
+  "document": "report",
+  "pdf": {
+    "path": "report.pdf",
+    "sha256": "90a0b1ec554f4358b19358c69445c8b7befa4d2c9aa4b1b3959f692481dc97dd"
+  },
+  "reviewer": "Codex · 原页图像目视复核",
+  "review_method": "actual_image_view",
+  "rendering": {
+    "renderer": "PyMuPDF",
+    "scale": 1.45
+  },
+  "pages": [
+    {
+      "physical_page": 23,
+      "topic": "第二十八版译校核查记录第一章及对照表",
+      "image": "checks/visual_v28/report_23.png",
+      "image_sha256": "dad4f135d6d318c6ae4ecc4f39f76eba333c628c6ff88cec6fb2ea29cfd829a7",
+      "verdict": "pass",
+      "notes": "报告正文印刷页 1 的章名分两行居中；“正式第四章的起讫与版本”之后，三列表格的原条目、核对内容及 PDF 物理页逐行对应；表头与页码均在版心内。"
+    }
+  ]
+}

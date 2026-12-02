@@ -1,0 +1,174 @@
+% EGA IV, première partie, PDF 221–227, jusqu’à la fin de (1.2.9).
+\renewcommand{\newscope}{IV-1}
+\setcounter{chapter}{3}
+\chapter{概形与概形态射的局部研究}
+\begin{center}\textbf{内容提要}\end{center}
+\begin{enumerate}[label=\S\,\arabic*.,leftmargin=3.1em,itemsep=0pt]
+\item 相对有限性条件。预概形中的可构造集。
+\item 基变换与平坦性。
+\item 相伴素循环与准素分解。
+\item 预概形的基域变换。
+\item 预概形中的维数与深度。
+\item 局部诺特预概形之间的平坦态射。
+\item 对诺特局部环与其完备化之间关系的应用。卓越环。
+\item 预概形的射影极限。
+\item 可构造性质。
+\item 雅各布森预概形。
+\item 有限表示的平坦态射的拓扑性质。平坦性的局部判据。\origfootnote{第11至21节的次序与内容只是暂定，在发表前可能有所更改。}
+\item 有限表示的平坦态射的纤维研究。
+\item 等维态射。
+\item 普遍开态射。
+\item 普遍开态射的纤维研究。
+\item 微分不变量。微分光滑态射。
+\item 光滑态射、非分歧态射、平展态射。
+\item 平展态射的补充。亨泽尔局部环与严格局部环。
+\item 正则浸入与法向平坦性。
+\item 亚纯函数与伪态射。
+\item 除子。\transnote{第18至21节的节名采用第四卷第四部分《勘误与增补（清单三）》第16项的正式订正。第一部分原印第18节止于“亨泽尔局部环”，第19至21节依次作“正则浸入与横截正则浸入”“超平面截面与泛投影”“无穷小延拓”。}
+\end{enumerate}
+
+对本章讨论的问题，先作如下说明。
+
+\noindent\textit{a)} 这些问题的共同点在于，它们都涉及预概形或态射的\emph{局部性质}，即在一点处、在一条纤维的各点处，或在一点或一条纤维的某个未指定的邻域内考察的性质。这些性质通常是拓扑的、微分的或维数方面的（即涉及维数和深度），并与所考察各点处的局部环的性质相联系。一个典型的问题是，给定态射 $f:X\to Y$ 和点 $x\in X$，求 $X$ 在 $x$ 处的性质、$Y$ 在 $y=f(x)$ 处的性质以及纤维 $X_y=f^{-1}(y)$ 在 $x$ 处的性质之间的关系。另一个问题是确定下述点集的拓扑性质（例如它是否可构造，是否为开集或闭集）：使 $X$ 在 $x$ 处具有某个性质的点 $x\in X$，或使经过 $x$ 的纤维 $X_{f(x)}$ 在 $x$ 处具有某个性质的点 $x\in X$。同样，我们也要考察以下点集的拓扑性质：使 $X$ 在纤维 $X_y$ 的每一点都具有某个性质的点 $y\in Y$，或使该纤维本身具有某个性质的点 $y\in Y$。
+
+\noindent\textit{b)} 对以后各章最重要的概念是局部有限表示的平坦态射，以及作为其特殊情形的光滑态射和平展态射。\transnote{第一部分原印为“有限表示”，据第四卷第四部分《勘误与增补（清单三）》第16项改为“局部有限表示”。下段“可以看作预备材料”亦从同项所订语句。}严格说来，对它们以及有关问题的详细研究从第11节开始。
+
+\noindent\textit{c)} 第1至10节可以看作预备材料，其中发展了三类方法。本章其余各节以及以后的各章都要用到这些方法。
+
+\noindent\textit{c1)} 第1至4节从几个方面考察基变换，尤其考察它与有限性条件或平坦性条件的关系。这里开始介绍下降方法的最初步形式（与此方法有关的“有效性”问题将在第V章研究）。
+
+\noindent\textit{c2)} 第5至7节的中心是可以称为“诺特方法”的一类方法。所考察的预概形始终假定为局部诺特的，而对态射一般不加任何有限性条件。这主要是因为，维数和深度这两个概念几乎只有对诺特局部环才便于运用。第7节给出了诺特局部环的一套较为精细的理论，本章后续部分很少用到它。
+
+\noindent\textit{c3)} 第8至10节尤其给出一种方法，可以去掉对预概形所加的诺特性假设，代之以对所考察的态射施加适当的有限性假设，即“有限表示”。这种替换的好处在于，对态射所加的假设在基变换下保持，而对预概形所加的诺特性假设没有这一性质。这种过渡一方面借助预概形的射影极限，把一个问题归结为在诺特性假设下考察同一个问题；另一方面，则系统地使用可构造集。后者有两点好处：在任意态射下取逆像或在有限表示态射下取正像都保持可构造性，并且在局部诺特预概形中，可构造集的拓扑性质便于处理。用这些方法，往往还可以归结到更特殊的诺特环，例如有限型 $\mathbf Z$-代数。正是在这里，第7节所研究的“卓越”环的性质起着决定作用。此外，即便不考虑消去诺特性假设的问题，第8至10节的这些方法本身很初等，在几乎所有应用中都经常用到。
+
+\section{相对有限性条件。预概形中的可构造集}
+本节重述并补充（I，6.3及6.6）中关于预概形态射 $f:X\to Y$ 的“有限性条件”的论述。就 $X$ 而言，整体性的“有限性”概念主要有两个，即拟紧态射（定义见 I，6.6.1）与拟分离态射；局部性的“有限性”概念也有两个，即局部有限型态射（定义见 I，6.6.2）与局部有限表示态射。把这些局部概念同前述整体概念结合起来，便得到有限型态射（定义见 I，6.3.1）与有限表示态射。为方便读者，本节将重述（I，6.3及6.6）中列举的主要性质，证明仍请参阅第I章相应各条。
+
+在（1.8）和（1.9）中，我们将在预概形的范围内，利用上述有限性概念，补充（$0_{\mathrm{III}}$，§9）中关于可构造集的结果。
+
+\subsection{拟紧态射}
+\egas{1.1.1}{定义}
+若拓扑空间 $X$ 到拓扑空间 $Y$ 的连续映射 $f$ 是拟紧的（$0_{\mathrm{III}}$，9.1.1），即若 $Y$ 的每个拟紧开集 $U$ 的逆像 $f^{-1}(U)$ 都拟紧，则称预概形态射 $f:X\to Y$ 是\emph{拟紧}的（参见 I，6.6.1）。
+
+若 $\mathfrak B$ 是由仿射开集组成的 $Y$ 的一个拓扑基，则 $f$ 拟紧的充要条件是，对每个 $V\in\mathfrak B$，$f^{-1}(V)$ 都是有限个仿射开集的并。例如，若 $Y$ 仿射而 $X$ 拟紧，则每个态射 $f:X\to Y$ 都拟紧（I，6.6.1）。
+
+若态射 $f:X\to Y$ 拟紧，则显然，对 $Y$ 的每个开集 $V$，$f$ 在 $f^{-1}(V)$ 上的限制都是拟紧态射 $f^{-1}(V)\to V$。反过来，若 $(U_\alpha)$ 是 $Y$ 的开覆盖，而态射 $f:X\to Y$ 的各个限制 $f^{-1}(U_\alpha)\to U_\alpha$ 均拟紧，则 $f$ 拟紧。因而，设 $f:X\to Y$ 是两个 $S$-预概形之间的 $S$-态射，$g,h$ 分别为 $X,Y$ 的结构态射。若 $S$ 有开覆盖 $(S_\lambda)$，使 $f$ 的各个限制 $g^{-1}(S_\lambda)\to h^{-1}(S_\lambda)$ 均拟紧，则 $f$ 拟紧。
+
+\egas{1.1.2}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 若浸入 $X\to Y$ 是闭浸入，或 $Y$ 的底空间局部诺特，或 $X$ 的底空间诺特，则该浸入拟紧。
+\item 两个拟紧态射的复合拟紧。
+\item 若 $f:X\to Y$ 是拟紧 $S$-态射，则对基预概形的任意扩张 $g:S'\to S$，$f_{(S')}:X_{(S')}\to Y_{(S')}$ 也拟紧。
+\item 若 $f:X\to X'$ 和 $g:Y\to Y'$ 是两个拟紧 $S$-态射，则 $f\times_Sg:X\times_SY\to X'\times_SY'$ 拟紧。
+\item 设 $f:X\to Y$、$g:Y\to Z$ 是两个态射，其复合 $g\circ f$ 拟紧。若 $g$ 分离，或 $X$ 的底空间局部诺特，则 $f$ 拟紧。
+\item 态射 $f$ 拟紧的充要条件是 $f_{\mathrm{red}}$ 拟紧。
+\end{enumerate}
+证明见（I，6.6.4）。还应注意，断言（vi）也由以下更一般的命题得出。
+
+\egas{1.1.3}{命题}
+设 $f:X\to Y$、$g:Y\to Z$ 是两个态射。若 $g\circ f$ 拟紧且 $f$ 满射，则 $g$ 拟紧。
+
+事实上，对 $Z$ 中任一拟紧开集 $V$，由假设 $f^{-1}(g^{-1}(V))$ 拟紧。由于 $f$ 满射，有 $g^{-1}(V)=f(f^{-1}(g^{-1}(V)))$，故 $g^{-1}(V)$ 拟紧。
+
+\egas{1.1.4}{推论}
+设 $f:X\to Y$、$g:Y'\to Y$ 是两个态射，令 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。若 $g$ 拟紧且满射，则 $f'$ 拟紧足以推出 $f$ 拟紧。相应地，若 $g$ 满射，则 $f'$ 支配足以推出 $f$ 支配。
+
+设 $g':X'\to X$ 为典范投影。由（I，3.5.2），$g'$ 满射，并且 $f\circ g'=g\circ f'$。若 $f'$ 拟紧（相应地，支配），则因 $g$ 拟紧（1.1.2）（相应地，满射），$g\circ f'$ 也拟紧（相应地，支配）。所以 $f\circ g'$ 拟紧（相应地，支配）。又因 $g'$ 满射，故 $f$ 拟紧（1.1.3）（相应地，支配）。
+
+为简便起见，把预概形 $X$ 的任一不可约分支的泛点称为 $X$ 的一个\emph{极大点}。若 $X=\Spec(A)$ 仿射，则 $X$ 的极大点就是 $A$ 的极小素理想。
+
+\egas{1.1.5}{命题}
+设 $f:X\to Y$ 为拟紧态射。以下条件等价。
+\begin{enumerate}[label=\alph*)]
+\item $f$ 支配。
+\item 对 $Y$ 的每个极大点 $y$，有 $f^{-1}(y)\ne\varnothing$。
+\item 对 $Y$ 的每个极大点 $y$，$f^{-1}(y)$ 中含有 $X$ 的一个极大点。
+\end{enumerate}
+条件 a) 与 c) 的等价性已在（I，6.6.5）中证明。显然 c) 蕴含 b)。反过来，若 $X'$ 是 $X$ 的一个与 $f^{-1}(y)$ 相交的不可约分支，则 $f(X')$ 不可约且含 $y$，从而包含在 $Y$ 的不可约分支 $Y'=\overline{\{y\}}$ 中（$0_{\mathrm I}$，2.1.6）。因此，若 $x$ 是 $X'$ 的泛点，就必有 $f(x)=y$（$0_{\mathrm I}$，2.1.5），故 b) 蕴含 c)。
+
+\egas{1.1.6}{命题}
+设 $f':X'\to Y$ 和 $f'':X''\to Y$ 为两个态射，$X$ 为预概形的和 $X'\amalg X''$，而 $f:X\to Y$ 是在 $X'$ 上等于 $f'$、在 $X''$ 上等于 $f''$ 的态射。则 $f$ 拟紧的充要条件是 $f'$ 与 $f''$ 都拟紧。
+
+这由定义立即得到。
+
+\subsection{拟分离态射}
+\egas{1.2.1}{定义}
+设 $X,Y$ 为两个预概形。若对角态射
+\[
+  \Delta_f=(1_X,1_X)_Y:X\longrightarrow X\times_Y X
+\]
+拟紧，则称态射 $f:X\to Y$ \emph{拟分离}，或称 $X$ \emph{在 $Y$ 上拟分离}。若预概形 $X$ 在 $\Spec(\mathbf Z)$ 上拟分离，则称 $X$ \emph{拟分离}。
+
+由定义，每个分离态射都拟分离，因为 $\Delta_f$ 是闭浸入（1.1.2，i）。每个概形 $X$ 都是拟分离预概形，因为它在 $\Spec(\mathbf Z)$ 上分离（I，5.4.1）。
+
+\egas{1.2.2}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 每个预概形单态射 $f:X\to Y$ 都拟分离，特别地，每个浸入都拟分离。
+\item 若 $f:X\to Y$ 和 $g:Y\to Z$ 是两个拟分离态射，则 $g\circ f:X\to Z$ 拟分离。
+\item 设 $X,Y$ 为两个 $S$-预概形，$f:X\to Y$ 为拟分离 $S$-态射。则对任意基变换 $g:S'\to S$，态射 $f_{(S')}:X_{(S')}\to Y_{(S')}$ 拟分离。
+\item 若 $f:X\to Y$ 和 $f':X'\to Y'$ 是拟分离 $S$-态射，则 $f\times_S f':X\times_S X'\to Y\times_S Y'$ 拟分离。
+\item 若两个态射 $f:X\to Y$、$g:Y\to Z$ 的复合 $g\circ f$ 拟分离，则 $f$ 拟分离。
+\item 若 $f:X\to Y$ 为拟分离态射，则 $f_{\mathrm{red}}:X_{\mathrm{red}}\to Y_{\mathrm{red}}$ 拟分离。
+\end{enumerate}
+由（I，5.5.12），只须证明（i）、（ii）和（iii）。断言（i）显然，因为每个单态射都分离（I，5.5.1）。对（iii），可立即归结到 $Y=S$ 的情形（I，3.3.11）。此时由 $\Delta_{f_{(S')}}=(\Delta_f)_{(S')}$（I，5.3.4）和（1.1.2，iii）即得所求。为证明（ii），考虑 $X\times_Y X$ 到 $X$ 的两个投影 $p,q$。令 $i=(p,q)_Z$，则有交换图
+\[
+\begin{tikzcd}[column sep=large]
+ X\times_Y X \arrow[r,"i"] \arrow[d,"\pi"'] & X\times_Z X \arrow[d,"f\times_Z f"] \\
+ Y \arrow[r,"\Delta_g"'] & Y\times_Z Y .
+\end{tikzcd}
+\]
+这里 $\pi$ 是结构态射。由此图可把 $X\times_Y X$ 认作两个 $(Y\times_Z Y)$-预概形 $Y$ 与 $X\times_Z X$ 的积（I，5.3.5）。若 $g$ 拟分离，则 $\Delta_g$ 拟紧，故 $i$ 也拟紧（1.1.2，iii）。若 $f$ 也拟分离，则 $\Delta_f$ 拟紧，因而 $i\circ\Delta_f$ 也拟紧（1.1.2，ii）。而这个复合就是 $\Delta_{g\circ f}$。
+
+\egas{1.2.3}{推论}
+\begin{enumerate}[label=(\roman*)]
+\item 若预概形 $X$ 拟分离，则任意态射 $f:X\to Y$ 拟分离。
+\item 设 $Y$ 为拟分离预概形。态射 $f:X\to Y$ 拟分离的充要条件是预概形 $X$ 拟分离。
+\end{enumerate}
+把（1.2.2，ii、v）用于 $X,Y$ 及 $\Spec(\mathbf Z)$，即得这两个结论。
+
+\egas{1.2.4}{命题}
+设 $f:X\to Y$ 为态射，$g:Y\to Z$ 为拟分离态射。若 $g\circ f$ 拟紧，则 $f$ 也拟紧。
+
+由（I，5.3.13），$f$ 为复合 $X\xrightarrow{\Gamma_f}X\times_Z Y\xrightarrow{\mathrm{pr}_2}Y$。另一方面，$\mathrm{pr}_2$ 可认作 $(g\circ f)\times_Z 1_Y$（I，3.3.4），故当 $g\circ f$ 拟紧时，$\mathrm{pr}_2$ 也拟紧（1.1.2，iv）。最后有交换图
+\begin{equation}
+\begin{tikzcd}[column sep=large]
+ X \arrow[r,"\Gamma_f"] \arrow[d,"f"'] & X\times_Z Y \arrow[d,"f\times 1_Y"] \\
+ Y \arrow[r,"\Delta_g"'] & Y\times_Z Y .
+\end{tikzcd}\tag{1.2.4.1}
+\end{equation}
+这个图把 $X$ 确定为两个 $(Y\times_Z Y)$-预概形 $Y$ 与 $X\times_Z Y$ 的积（I，5.3.7）。由于按假设 $\Delta_g$ 拟紧，$\Gamma_f$ 也拟紧（1.1.2，iii），故由（1.1.2，ii）即得结论。
+
+\egas{1.2.5}{命题}
+设 $f:X\to Y$、$g:Y'\to Y$ 是两个态射，令 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。若 $g$ 拟紧且满射，而 $f'$ 拟分离，则 $f$ 拟分离。
+
+事实上，有 $X'\times_{Y'}X'=(X\times_Y X)_{(Y')}$ 及 $\Delta_{f'}=(\Delta_f)_{(Y')}$（I，5.3.4）。投影 $X'\times_{Y'}X'\to X\times_Y X$ 既拟紧（1.1.2，iii）又满射（I，3.5.2）。因此，由（I，3.3.11），可应用（1.1.4），由 $\Delta_{f'}$ 拟紧推出 $\Delta_f$ 拟紧。
+
+\egas{1.2.6}{命题}
+设 $f:X\to Y$ 为态射，$(U_\alpha)$ 是 $Y$ 的开覆盖，各 $U_\alpha$ 上的诱导预概形均拟分离。则 $f$ 拟分离的充要条件是 $X$ 在各开集 $f^{-1}(U_\alpha)$ 上的诱导预概形均拟分离。
+
+置 $X_\alpha=f^{-1}(U_\alpha)$。在 $X\times_Y X$ 中，$U_\alpha$ 的逆像是 $X_\alpha\times_{U_\alpha}X_\alpha$。若记 $f$ 的限制 $X_\alpha\to U_\alpha$ 为 $f_\alpha$，则 $\Delta_f$ 的限制 $X_\alpha\to X_\alpha\times_{U_\alpha}X_\alpha$ 正是 $\Delta_{f_\alpha}$。由定义（1.2.1）以及拟紧态射的局部性（1.1.1），$f$ 拟分离的充要条件是各个 $f_\alpha$ 均拟分离。而按假设 $U_\alpha\to\Spec(\mathbf Z)$ 拟分离，故 $f_\alpha$ 拟分离与复合 $X_\alpha\xrightarrow{f_\alpha}U_\alpha\to\Spec(\mathbf Z)$ 拟分离等价（1.2.2，ii、v），命题得证。
+
+所以，为了检验一个态射是否拟分离，问题归结为给出一个预概形拟分离的判据。
+
+\egas{1.2.7}{命题}
+设 $X$ 为预概形，$(U_\alpha)$ 是由拟紧开集组成的 $X$ 的覆盖。以下性质等价。
+\begin{enumerate}[label=\alph*)]
+\item $X$ 拟分离。
+\item 对 $X$ 的每个拟紧开集 $U$，典范浸入 $U\to X$ 拟紧（即 $U$ 在 $X$ 中逆紧）。
+\item[\textit{b$'$)}] $X$ 的任意两个拟紧开集之交拟紧。
+\item[\textit{c)}] 对任意一对指标 $(\alpha,\beta)$，交 $U_\alpha\cap U_\beta$ 拟紧。
+\end{enumerate}
+由拟紧态射的定义，b) 与 b$'$) 显然等价。由于拟紧开集是有限个仿射开集的并，对 $X$ 的两个拟紧开集 $U,V$，$U\times_{\mathbf Z} V$ 是 $X\times_{\mathbf Z} X$ 的拟紧开集（I，3.2.7），在 $\Delta_X$ 下的逆像为 $U\cap V$，故 a) 蕴含 b$'$)。显然 b$'$) 蕴含 c)。最后，若 c) 成立，则各 $U_\alpha\times_{\mathbf Z} U_\beta$ 组成 $X\times_{\mathbf Z}X$ 的拟紧开覆盖。要使态射 $\Delta_X:X\to X\times_{\mathbf Z}X$ 拟紧，只须各 $U_\alpha\times_{\mathbf Z}U_\beta$ 在 $\Delta_X$ 下的逆像 $U_\alpha\cap U_\beta$ 拟紧（1.1.1），所以 c) 蕴含 a)。
+
+\egas{1.2.8}{推论}
+底空间局部诺特的预概形 $X$（例如局部诺特预概形）都是拟分离的。此时每个态射 $f:X\to Y$ 都拟分离。
+
+\egas{1.2.9}{命题}
+设 $X',X''$ 为两个预概形，$X=X'\amalg X''$ 为其和，又设 $f':X'\to Y$、$f'':X''\to Y$ 为两个态射，$f:X\to Y$ 在 $X'$ 上等于 $f'$，在 $X''$ 上等于 $f''$。则 $f$ 拟分离的充要条件是 $f',f''$ 都拟分离。
+
+事实上，$X\times_Y X$ 是以下四个预概形的和：
+\[
+ X'\times_Y X',\qquad X'\times_Y X'',\qquad
+ X''\times_Y X',\qquad X''\times_Y X''.
+\]
+而 $\Delta_f$ 是在 $X'$ 上等于 $\Delta_{f'}$、在 $X''$ 上等于 $\Delta_{f''}$ 的态射。因此命题由定义立即得出。

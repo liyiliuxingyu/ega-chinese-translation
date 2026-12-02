@@ -1,0 +1,76 @@
+{
+  "edition": 28,
+  "base_commit": "c52546a327af953394bbcfe6c1382ce492dd0a59",
+  "full_translation_complete": false,
+  "verified_scope": "正式《EGA IV》第一分册章首、§1.1–1.10（至1.10.4证明末）、分册扉页与书末资料；第五卷预备手稿第三篇§§3–4、书信、提纲及卷首异扫的回校。",
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGAIV.1.pdf",
+      "bytes": 28307372,
+      "sha256": "03f02142aef3df09f13f416ac3f78bd898213df894ed3fd86b25f91697256bda"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGA5_francais.pdf",
+      "bytes": 16097021,
+      "sha256": "24cf8204184b58b18a46e5f63ecc36d6e791b3c8c96a09daac93de96ebd8e830"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAVaiello.pdf",
+      "bytes": 677332,
+      "sha256": "23a20ef32fd16a1bd623c0c08ac080d04fc94f248de12133b713a19d6b0330d9"
+    }
+  ],
+  "formal": {
+    "source": "EGAIV.1.pdf",
+    "new_chapter_physical_pages": [
+      221,
+      249
+    ],
+    "end": "1.10.4 证明末、待续",
+    "numbered_items": 103,
+    "backmatter_physical_pages": [
+      250,
+      258
+    ],
+    "printed_front_material": [
+      1,
+      3
+    ],
+    "base_chapter_zero_physical_pages": [
+      4,
+      220
+    ]
+  },
+  "manuscript": {
+    "section_3_and_4_fr_physical": [
+      126,
+      147
+    ],
+    "section_3_and_4_en_physical": [
+      97,
+      111
+    ],
+    "letter_fr": [
+      148,
+      149
+    ],
+    "outline": 150,
+    "alternate_front_scan": 153
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.2.pdf",
+    "physical_page": 2,
+    "printed_page": 5,
+    "unit": "第2节 基变换与平坦性；先译导言，再译（2.1.1）"
+  },
+  "qa": {
+    "book_pages": 1254,
+    "report_pages": 593,
+    "paired_pages": 1847,
+    "visually_inspected": 6,
+    "inherited_modules": 233,
+    "dot_units_once": 40
+  },
+  "pending": "PENDING_ISSUES.md",
+  "project_build": "bash build.sh --verify-single"
+}

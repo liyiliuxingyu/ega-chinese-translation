@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "edition": 28,
+  "scope": "本版指定页面目视抽查，页码为 PDF 物理页。",
+  "required_pages": {
+    "main": [
+      947,
+      961,
+      1124,
+      1142,
+      1227
+    ],
+    "report": [
+      23
+    ]
+  },
+  "review_records": [
+    "checks/visual_v28/main.json",
+    "checks/visual_v28/report.json"
+  ]
+}
