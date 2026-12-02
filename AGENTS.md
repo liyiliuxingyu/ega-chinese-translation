@@ -1,12 +1,14 @@
-# EGA 中文译校与续作工程 · 第二十九版
+# EGA 中文译校与续作工程 · 第三十版
 
-正式第四章已经译完第2节《基变换与平坦性》，至推论（2.8.6）证明末。新译对应第二分册原印第5–35页。1292页的合订本自PDF物理第976页接入本节，另有40页的独立单行本。
+第四章第二分册第3节《相伴素循环与准素分解》已从无编号导言连续译至命题（3.4.9）证明末。初刊四个小节共39个主编号条目及4个附属引理，并收入第四分册的两项正式增补。连同增补共有13个编号公式，另有（3.3.6）的交换图。原印、作者后出修订和译者对数学问题的说明分别标明。
 
-- [中文合订本 PDF](current/EGA_v29/main.pdf) · [合订本独立 TeX](current/EGA_v29/single.tex)
-- [第2节单行本 PDF](current/EGA_v29/section2.pdf) · [单行本独立 TeX](current/EGA_v29/section2.tex) · [可编辑正文](current/EGA_v29/section2-body.tex)
-- [接续入口](current/EGA_v29/CONTINUE_HERE.md) · [底本页码](current/EGA_v29/SOURCE_MAP.md) · [本版校勘记录](current/EGA_v29/COLLATION.md) · [未决事项](current/EGA_v29/PENDING_ISSUES.md)
-- [第28版累计校勘报告](current/EGA_v28/report.pdf) · [第28版历史工程包](https://github.com/liyiliuxingyu/ega-chinese-translation/releases/tag/v28-20261202)
+合订本共1312页，新增正文位于PDF物理第1011至1031页。第3节单行本共24页。两份 PDF 均使用 XeLaTeX 三遍编译，条号与公式号检查见 CHECKS.json，抽页目检数据见 VISUAL.json。
 
-下一处为 EGAIV.2.pdf 物理第33页（分册原印第36页）。从第3节“相伴素循环与准素分解”的导言起，随后为第3.1小节及定义（3.1.1）。 全套译校尚未完成。
+下一处为第二分册 EGAIV.2.pdf 物理第49页（原印第52页）的第4节“代数预概形的基域变换”。从第4.1小节“代数预概形的维数”的标题、两段导言接起，再译定义（4.1.1）。
 
-先读 current/EGA_v29 目录中的 CONTINUE_HERE.md、HANDOVER_STATE.json、SOURCE_MAP.md、PROGRESS.md 和 PENDING_ISSUES.md。沿用 ctexbook、既有术语和原编号，保留底本原注、公式、图及证明。逐项区分原书、作者正式勘误与译者校订。
+- [合订本 PDF](current/EGA_v30/main.pdf) · [独立 TeX](current/EGA_v30/single.tex)
+- [第3节单行本 PDF](current/EGA_v30/section3.pdf) · [可编辑 TeX 正文](current/EGA_v30/section3-body.tex) · [单行本独立 TeX](current/EGA_v30/section3.tex)
+- [接续入口](current/EGA_v30/CONTINUE_HERE.md) · [底本页码](current/EGA_v30/SOURCE_MAP.md) · [逐页校勘](current/EGA_v30/COLLATION.md) · [未决事项](current/EGA_v30/PENDING_ISSUES.md)
+- [第29版的第2节译本](current/EGA_v29/section2.pdf) · [第28版累计校勘报告](current/EGA_v28/report.pdf)
+
+先读 current/EGA_v30 下的 CONTINUE_HERE.md、SOURCE_MAP.md、HANDOVER_STATE.json、PROGRESS.md 和 PENDING_ISSUES.md，再与未发布成果核对。沿用 ctexbook、既有术语与原编号，保留证明、公式、图、原注与缺文标注，区分后出勘误与译者订正。
