@@ -238,18 +238,16 @@ jobs:
                       raise SystemExit('Downloaded checksum mismatch: ' + local.name)
 
           verify_tag(create=True)
-          matches = [r for r in all_rows('releases?per_page=100') if r['tag_name'] == tag]
-          if len(matches) > 1:
-              raise SystemExit('Ambiguous release')
-          release = matches[0] if matches else api(
-              'releases', '-X', 'POST', '-f', 'tag_name=' + tag, '-f', 'target_commitish=' + commit,
-              '-f', 'name=EGA 中文译校合订本 · 第二十八版', '-F', 'draft=true',
-              '-f', 'body=正式 EGA IV 第一分册第四章正文第1节及卷末索引、目录已译入合订本。第五卷预备手稿第三篇第3、4节、致迪厄多内书信及邻接手稿已回校。续作工程附三份底本、合订本、单文件 TeX 和译校报告。'
-              '完整工程含历史档案与 Dot；下载全部 .part 分片后，按 RESTORE_FULL_ZIP.txt 合并并核对整包 SHA-256。')
+          releases = all_rows('releases?per_page=100')
+          matches = [r for r in releases if r['tag_name'] == tag]
+          if not matches:
+              matches = [r for r in releases if r['draft']
+                         and r['name'] == 'EGA 中文译校合订本 · 第二十八版'
+                         and r['tag_name'].startswith('untagged-')]
+          if len(matches) != 1:
+              raise SystemExit('Cannot identify a unique edition-28 release')
+          release = matches[0]
           endpoint = 'releases/' + str(release['id'])
-          if release['draft']:
-              api(endpoint, '-X', 'PATCH', '-f', 'name=EGA 中文译校合订本 · 第二十八版',
-                  '-f', 'body=正式 EGA IV 第一分册第四章第1节、卷末索引与目录，及预备手稿第三篇第3、4节、书信与邻页回校。工程包附三份底本。完整历史工程分片可按 RESTORE_FULL_ZIP.txt 还原和校验。')
           expected = {p.name: (p, digest(p)) for p in exports.iterdir()}
 
           overlay_name = 'EGA-v28-overlay-20261202.zip'
@@ -310,7 +308,8 @@ jobs:
               verify_asset(final[name], local, checksum)
           verify_tag()
           if release['draft']:
-              api(endpoint, '-X', 'PATCH', '-F', 'draft=false')
+              api(endpoint, '-X', 'PATCH', '-f', 'tag_name=' + tag,
+                  '-f', 'target_commitish=' + commit, '-F', 'draft=false')
           published = api(endpoint)
           if published['draft'] or published['tag_name'] != tag:
               raise SystemExit('Publication was not confirmed')
