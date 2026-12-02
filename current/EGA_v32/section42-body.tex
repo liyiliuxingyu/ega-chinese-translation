@@ -1,0 +1,105 @@
+\subsection{代数预概形上的相伴素循环}
+
+\egas{4.2.1}{命题}
+设 $K,L$ 是域 $k$ 的两个扩域，且 $K\otimes_k L$ 为诺特环。则 $K\otimes_k L$ 的相伴素理想都是极小素理想。若 $E$ 是在这样一个素理想处的局部环的剩余域，则
+\begin{equation}
+ \operatorname{deg.tr}_K E=\operatorname{deg.tr}_k L,\qquad
+ \operatorname{deg.tr}_L E=\operatorname{deg.tr}_k K,\tag{4.2.1.1}
+\end{equation}
+从而
+\begin{equation}
+ \operatorname{deg.tr}_k E=\operatorname{deg.tr}_k K+\operatorname{deg.tr}_k L.\tag{4.2.1.2}
+\end{equation}
+
+已知 $K$ 是某个纯超越扩域 $K'=k(\mathbf t)$ 的代数扩张，其中 $\mathbf t=(t_\alpha)_{\alpha\in I}$ 为一族不定元。环 $k[\mathbf t]\otimes_k L=L[\mathbf t]$ 是整环，所以它的一个分式环 $K'\otimes_k L$ 也是整环，且后者的分式域为 $L(\mathbf t)$。有如下由典范同态组成的交换图：
+\begin{equation}
+\begin{tikzcd}[row sep=large]
+ K\arrow[r] & K\otimes_k L\arrow[r] & K\otimes_{K'} L(\mathbf t) \\
+ K'\arrow[r]\arrow[u] & K'\otimes_k L\arrow[r]\arrow[u] & L(\mathbf t)\arrow[u] \\
+ k\arrow[r]\arrow[u] & L\arrow[u] &
+\end{tikzcd}\tag{4.2.1.3}
+\end{equation}
+由于 $K$ 在 $K'$ 上忠实平坦，$K\otimes_k L=K\otimes_{K'}(K'\otimes_k L)$ 在 $K'\otimes_k L$ 上忠实平坦，所以 $K'\otimes_k L$ 为诺特环（$0_{\rm I}$，6.5.2）。此外，$K'\otimes_k L$ 可视为 $K\otimes_k L$ 的子环。$K\otimes_k L$ 的一个相伴素理想 $\mathfrak p$ 在 $K'\otimes_k L$ 上的收缩为零理想，因为 $K'\otimes_k L$ 的非零元在 $K\otimes_k L$ 中不是零因子（$0_{\rm I}$，6.3.4；Bourbaki《交换代数》第IV章 §1 第1目命题2的推论3）。又因 $K$ 在 $K'$ 上代数，$K\otimes_k L$ 在 $K'\otimes_k L$ 上整。在 $K'\otimes_k L$ 上收缩为零的不同素理想彼此不能包含（同书第V章 §2 第1目命题1的推论1），这就证明了第一个断言（同书第IV章 §1 第3目命题7的推论1）。
+
+此外，$\mathfrak p$ 的剩余域 $E$ 在 $K'\otimes_k L$ 的零理想的剩余域 $L(\mathbf t)$ 上代数。因此
+\[
+ \operatorname{deg.tr}_L E=\operatorname{deg.tr}_L L(\mathbf t)
+ =\operatorname{Card}(I)=\operatorname{deg.tr}_k K.
+\]
+这给出（4.2.1.1）的第二式。交换 $K,L$ 即得第一式，进而得（4.2.1.2）。\footnote{作者后出勘误，见第四分册《勘误与增补》清单三A，原印346页（IV，4.2.1）条。第二分册原印55页证明末的两个下标 $k$ 均改为 $L$，并互换“第一”与“第二”。命题陈述中的（4.2.1.1）照原印。}
+
+\egas{4.2.1.4}{附注（作者后出增补）}
+在（4.2.1）的假设下，还有
+\begin{equation}
+ \dim(K\otimes_k L)=\inf(\operatorname{deg.tr}_k K,\operatorname{deg.tr}_k L).\tag{4.2.1.5}
+\end{equation}
+若 $K,L$ 的超越次数均为无限基数（可以是任意无限基数），左端应取为 $+\infty$。这里的维数依（0，16.1.1）定义。\footnote{本附注、公式及以下证明均出自第四分册清单三B第19项，原印349至350页。作者指定插在第二分册原印55页（4.2.1）证明之后。}
+
+事实上，不妨设 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$。先设 $\operatorname{deg.tr}_k K=n<+\infty$。（4.2.1）的证明表明 $K\otimes_k L$ 是 $K'\otimes_k L$ 的整扩张，因而两者维数相等（0，16.1.5）。所以只需考虑 $K=k(T_1,\ldots,T_n)$ 的情形。\transnote{增补原印349页末作 $K=k[T_1,\ldots,T_n]$。此处以纯超越域代替 $K$，下一句又取多项式环的局部化，故据上下文改用圆括号。}
+此时 $K\otimes_k L$ 是 $k[T_1,\ldots,T_n]\otimes_k L=L[T_1,\ldots,T_n]$ 的一个分式环；后者的维数为 $n$（5.5.4），故 $\dim(K\otimes_k L)\leq n$（0，16.1.3.1）。为了证明等号，只须证明 $\Spec(L[T_1,\ldots,T_n])$ 中有一个属于 $\Spec(K\otimes_k L)$ 的 $L$-有理点（5.2.3），亦即存在一个 $L$-同态 $u:K\otimes_k L\to L$（I，1.7.4）。由张量积的定义，这等价于存在一个 $k$-同态 $v:K\to L$，而这显然由超越次数的不等式得出。
+
+若 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$ 且两者均为无限基数，同理可见 $\Spec(L[\mathbf t])$ 中有一个属于 $\Spec(K\otimes_k L)$ 的有理点。每个从 $L[\mathbf t]$ 到 $L$ 的 $L$-同态的核都是一个极大理想，由形如 $(t_\alpha-a_\alpha)_{\alpha\in I}$ 的一族元素生成，其中 $a_\alpha\in L$。这样的极大理想包含相异素理想的一个无限严格降链。因此 $L[\mathbf t]$ 在该点的局部环非诺特且维数无限。它也是 $K\otimes_k L$ 的一个局部环，故后者非诺特且维数无限。\transnote{此段先在纯超越情形论证。任选可数多个不同指标，依次取对应差元前 $m$ 个所生成的理想，在该点局部化后仍成严格升链，故局部环非诺特；取无穷尾族生成的素理想即得原文所述降链。回到原来的 $K$，整扩张保持维数，诺特性则可沿上述忠实平坦同态下降。因而双无限情形也说明（4.2.1）的诺特假设在此不能成立。}
+
+\egas{4.2.2}{推论}
+在（3.3.6）的假设下，若各预概形 $T_{x,y}$ 局部诺特，则它们均无嵌入相伴素循环。
+
+\egas{4.2.3}{推论}
+在（3.3.6）（分别地，（3.3.7））的假设下，设各 $T_{x,y}$ 局部诺特。若 $\F$ 及所有 $\G_s$（$s\in S$）（分别地，$\F$ 与 $\G$）均无嵌入相伴素循环，则 $\F\otimes_S\G$ 也无嵌入相伴素循环。
+
+这由（4.2.2）、（3.3.2）以及（3.3.6）的证明得出。特别地，由于域 $k$ 上的每一个预概形都在 $k$ 上平坦，我们也就证明了下列命题的第（i）项。
+
+\egas{4.2.4}{命题}
+设 $k$ 为域，$X,Y$ 为局部诺特的两个 $k$-预概形，且 $X\times_k Y$ 局部诺特。再设 $X,Y$ 都是整的。则：
+\begin{enumerate}[label=(\roman*)]
+\item $X\times_k Y$ 无嵌入相伴素循环。它的每个不可约分支都支配 $X$ 和 $Y$。这些分支与 $\Spec(R(X)\otimes_k R(Y))$ 的不可约分支（亦即 $R(X)\otimes_k R(Y)$ 的极小素理想）一一对应，其中 $R(X),R(Y)$ 分别为 $X,Y$ 的有理函数域。
+\item 若把 $X\times_k Y$ 的极大点 $z$ 与 $R(X)\otimes_k R(Y)$ 的相应极小素理想 $\mathfrak p$ 对应起来，则局部环 $\OO_{X\times_k Y,z}$ 同构于局部化 $(R(X)\otimes_k R(Y))_{\mathfrak p}$。特别地，若 $R(X)$ 或 $R(Y)$ 在 $k$ 上可分，则 $X\times_k Y$ 约化。
+\item 若 $X,Y$ 又都在 $k$ 上局部有限型，则 $X\times_k Y$ 的每个不可约分支的维数都等于 $\dim X+\dim Y$。
+\end{enumerate}
+由（4.2.1.2）结合（i）、（ii）即得（iii）。为证明（ii），显然可设 $X=\Spec(A),Y=\Spec(B)$ 为仿射概形，因而 $A,B$ 是整环，分式域分别为 $K=R(X),L=R(Y)$。由（i），$A\otimes_k B$ 的任一极小素理想 $\mathfrak q$ 都是 $K\otimes_k L$ 的一个极小素理想 $\mathfrak p$ 在 $A\otimes_k B$ 上的收缩。由于 $K\otimes_k L$ 是 $A\otimes_k B$ 的分式环，由（$0_{\rm I}$，1.2.5）得 $(A\otimes_k B)_{\mathfrak q}\simeq(K\otimes_k L)_{\mathfrak p}$。
+
+最后，例如设 $R(Y)$ 在 $k$ 上可分。已知 $R(X)\otimes_k R(Y)$ 约化（Bourbaki《代数》第VIII章 §7 第3目定理1），所以 $X\times_k Y$ 在各极大点的局部环也约化。由（3.2.1）即得 $X\times_k Y$ 约化。
+
+\egas{4.2.5}{命题}
+设 $k$ 为域，$X,Y$ 为局部诺特的 $k$-预概形，$\F$ 为拟凝聚 $\OO_X$-模，$\G$ 为拟凝聚 $\OO_Y$-模。令 $(Z'_\lambda)$、$(Z''_\mu)$ 分别为 $\F$、$\G$ 的相伴素循环族，仍以 $Z'_\lambda$、$Z''_\mu$ 表示分别以这些素循环为底空间的 $X$、$Y$ 的约化子预概形。若各 $Z'_\lambda\times_k Z''_\mu$ 局部诺特，则其不可约分支 $Z_{\lambda\mu\nu}$ 都支配 $Z'_\lambda$ 和 $Z''_\mu$，且 $(Z_{\lambda\mu\nu})$ 正是 $\F\otimes_k\G$ 的所有互异相伴素循环所成的族。
+
+只须将（4.2.4）用于乘积 $\Spec(k(x))\times_k\Spec(k(y))$。
+
+特别地，有如下推论。
+
+\egas{4.2.6}{推论}
+设 $k$ 为域，$X,Y$ 为局部诺特的两个 $k$-预概形，且 $X\times_k Y$ 局部诺特。令 $(Z'_\lambda)$、$(Z''_\mu)$ 分别为以 $X$、$Y$ 的不可约分支为底空间的约化子预概形族。则各 $Z'_\lambda\times_k Z''_\mu$ 的不可约分支 $Z_{\lambda\mu\nu}$ 都支配 $Z'_\lambda$ 和 $Z''_\mu$，而 $(Z_{\lambda\mu\nu})$ 正是 $X\times_k Y$ 的不可约分支族。
+
+事实上，可以只考察 $X,Y$ 都约化的情形（I，5.1.8）。此时 $X$（分别地，$Y$）的不可约分支就是 $\OO_X$（分别地，$\OO_Y$）的相伴素循环（3.2.1）。将（4.2.5）用于 $\F=\OO_X,\G=\OO_Y$，并注意依定义 $\OO_X\otimes_k\OO_Y=\OO_{X\times_k Y}$。由假设，$\OO_X$ 与 $\OO_Y$ 无嵌入相伴素循环，故 $\OO_X\otimes_k\OO_Y$ 亦然（4.2.3），推论得证。
+
+现将上述结果用于 $Y$ 是 $k$ 的一个扩域 $K$ 的谱的情形。
+
+\egas{4.2.7}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域，且 $X\otimes_k K$ 局部诺特。设 $\F$ 为拟凝聚 $\OO_X$-模，$x'$ 为 $X\otimes_k K$ 的一点，$x$ 为它在 $X$ 中的像。
+\begin{enumerate}[label=(\roman*)]
+\item 设 $(Z_\lambda)$ 为以 $\F$ 的相伴素循环为底空间的 $X$ 的约化子预概形族。则各 $Z_\lambda\otimes_k K$ 的不可约分支 $Z_{\lambda\mu}$ 就是 $\F\otimes_k K$ 的相伴素循环，且 $Z_{\lambda\mu}$ 支配 $Z_\lambda$。此外，$Z_{\lambda\mu}$ 为嵌入的充要条件是 $Z_\lambda$ 为嵌入的。
+\item $x$ 属于 $\F$ 的某个嵌入相伴素循环的充要条件是 $x'$ 属于 $\F\otimes_k K$ 的某个嵌入相伴素循环。$\F$ 无嵌入相伴素循环的充要条件是 $\F\otimes_k K$ 无嵌入相伴素循环。
+\item 使 $x\in Z_\lambda$ 的指标 $\lambda$，恰好是那些存在 $\mu$ 使 $x'\in Z_{\lambda\mu}$ 的指标。特别地，若 $x'$ 只属于 $\F\otimes_k K$ 的一个相伴素循环，则 $x$ 只属于 $\F$ 的一个相伴素循环。
+\item 若 $X$ 在 $k$ 上局部有限型，则 $\dim Z_{\lambda\mu}=\dim Z_\lambda$。
+\end{enumerate}
+注意，由假设可知 $X$ 本身也局部诺特（2.2.13 与 2.2.14）。取 $Y=\Spec(K)$、$\G=\OO_Y$，由（4.2.5）与（4.2.3）的证明得（i）。（ii）与（iii）由（i）及（2.3.5）得出。最后，（iv）是（4.2.4，iii）的特例。\transnote{原文在此引用（4.2.4，iii）。若 $K/k$ 任意，$\Spec(K)$ 未必在 $k$ 上局部有限型，且左端维数以 $K$ 为基域。可直接设 $\eta$ 为 $Z_\lambda$ 的泛点，$\xi$ 为 $Z_{\lambda\mu}$ 的泛点。依（4.2.4，i–ii），$k(\xi)$ 是 $k(\eta)\otimes_k K$ 的一个极小素理想的剩余域。由（4.2.1.1）得 $\operatorname{deg.tr}_K k(\xi)=\operatorname{deg.tr}_k k(\eta)$，再用（4.1.1）即得所述等式。}
+
+\egas{4.2.8}{推论}
+若 $X$ 在 $k$ 上局部有限型，则 $\F$ 与 $\F\otimes_k K$ 的相伴素循环的维数所成的集合相同；$X$ 与 $X\otimes_k K$ 的不可约分支的维数所成的集合也相同。
+
+\egas{4.2.9}{命题}
+在（4.2.5）的假设下，再设 $\F,\G$ 均凝聚。令 $(\F_\lambda)_{\lambda\in L}$、$(\G_\mu)_{\mu\in M}$ 分别为 $\F,\G$ 的无冗余分解。对每一对 $(\lambda,\mu)\in L\times M$，取 $\F_\lambda\otimes_k\G_\mu$ 的一个约化无冗余分解 $(\mathscr H_{\lambda\mu\nu})_{\nu\in S(\lambda,\mu)}$，其中 $S(\lambda,\mu)=\Ass(\F_\lambda\otimes_k\G_\mu)$（3.2.5）。则遍及一切三元组 $(\lambda,\mu,\nu)$ 的族 $(\mathscr H_{\lambda\mu\nu})$ 是 $\F\otimes_k\G$ 的无冗余分解；若 $(\F_\lambda)$、$(\G_\mu)$ 均约化，则此分解也约化。
+
+注意 $\F\otimes_k\G$ 与各 $\F_\lambda\otimes_k\G_\mu$ 均凝聚，且每个 $\F_\lambda\otimes_k\G_\mu$ 可视为 $\F\otimes_k\G$ 的一个商。依定义，各 $\mathscr H_{\lambda\mu\nu}$ 可视为 $\F_\lambda\otimes_k\G_\mu$ 的凝聚商，因而也是 $\F\otimes_k\G$ 的凝聚商。各 $\mathscr H_{\lambda\mu\nu}$ 的支集组成局部有限族。事实上，$\Supp(\F_\lambda\otimes_k\G_\mu)$ 包含在 $\Supp(\F_\lambda)\times_k\Supp(\G_\mu)$ 的底空间中（这里两个因子表示相应的约化闭子预概形）。给定 $\lambda,\mu$，依假设各 $\mathscr H_{\lambda\mu\nu}$ 的支集族局部有限，而 $(\Supp(\F_\lambda))$ 与 $(\Supp(\G_\mu))$ 也都局部有限，断言即得。
+
+为证 $(\mathscr H_{\lambda\mu\nu})$ 是无冗余分解，只须证明从 $\F\otimes_k\G$ 到 $\bigoplus_{\lambda,\mu,\nu}\mathscr H_{\lambda\mu\nu}$ 的典范同态为单射。它是下列同态的复合：
+\[
+ \F\otimes_k\G\longrightarrow
+ \bigoplus_{\lambda,\mu}(\F_\lambda\otimes_k\G_\mu)
+ \longrightarrow\bigoplus_{\lambda,\mu,\nu}\mathscr H_{\lambda\mu\nu}.
+\]
+第二个依定义为单射。第一个也是单射，因为它正是典范单同态 $\F\to\bigoplus_\lambda\F_\lambda$ 和 $\G\to\bigoplus_\mu\G_\mu$ 的张量积（注意 $\F,\G$ 都在 $k$ 上平坦）。最后，若 $(\F_\lambda)$ 和 $(\G_\mu)$ 都约化，可以取 $L=\Ass(\F)$、$M=\Ass(\G)$。各 $\Ass(\F_\lambda\otimes_k\G_\mu)$ 依（4.2.2）组成 $\Ass(\F\otimes_k\G)$ 的一个划分，故此时各 $\mathscr H_{\lambda\mu\nu}$ 给出约化分解（参看（3.2.5））。
+
+\egas{4.2.10}{推论}
+在（4.2.7）的假设下，再设 $\F$ 凝聚，并令 $(\F_\lambda)_{\lambda\in L}$ 是 $\F$ 的一个无冗余分解。对每个 $\lambda\in L$，取 $\F_\lambda\otimes_k K$ 的一个约化无冗余分解 $(\F_{\lambda\mu})_{\mu\in\Ass(\F_\lambda\otimes_k K)}$。则 $(\F_{\lambda\mu})$ 是 $\F\otimes_k K$ 的一个无冗余分解。若 $(\F_\lambda)$ 约化，则此分解也约化。
+
+在（4.2.9）中取 $Y=\Spec(K)$、$\G=\OO_Y=K$，并取 $M$ 为单元素集，即得结论。
