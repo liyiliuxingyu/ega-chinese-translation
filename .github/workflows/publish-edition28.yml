@@ -1,0 +1,313 @@
+name: Publish the verified EGA Chinese translation, edition 28
+on:
+  push:
+    branches: [main]
+    paths:
+      - EDITION_28_IMPORT.json
+      - .github/workflows/publish-edition28.yml
+  workflow_dispatch:
+    inputs:
+      recover_import:
+        description: Retry verified import on its bootstrap commit only
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-edition28
+  cancel-in-progress: false
+
+jobs:
+  import_verified_edition:
+    if: github.repository == 'liyiliuxingyu/ega-chinese-translation' && github.ref == 'refs/heads/main' && (github.event_name == 'push' && github.event.before == 'c52546a327af953394bbcfe6c1382ce492dd0a59' || github.event_name == 'workflow_dispatch' && github.event.inputs.recover_import == 'true')
+    outputs:
+      edition_commit: ${{ steps.import_content.outputs.edition_commit }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE: c52546a327af953394bbcfe6c1382ce492dd0a59
+      OVERLAY_HASH: a05dbda3355a2ff5b86386852dfc6a98f031b50f66aef96a07f875c409b7fdd2
+      OVERLAY_BYTES: '23345076'
+      NEW_MANIFEST_HASH: facd6ddc6b0b60da68c4493837894614abcfb026a6ca3dcefbb310a6c0c75ea2
+      PAYLOAD_INDEX_HASH: db087108b13c434e08f003f4612b7224e244b1537021febf3b1a8bbf63034c66
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Verify the draft package and add only edition 28
+        id: import_content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/publish-edition28.yml
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, stat, subprocess, tempfile, zipfile
+          from pathlib import Path
+          root=Path.cwd()
+          base=os.environ['BASE']
+          tag='v28-20261202'
+          prefix='current/EGA_v28/'
+          prior_prefix='current/EGA_v27/'
+          allowed_root={'AGENTS.md','CONTINUE_HERE.md','README.md','tools/package_edition28.py'}
+          manifest='REPOSITORY_MANIFEST.json'
+          receipt='EDITION_28_IMPORT.json'
+          repo=os.environ['GITHUB_REPOSITORY']
+          name='EGA-v28-overlay-20261202.zip'
+          def pages(endpoint):
+              raw=subprocess.check_output(['gh','api','repos/'+repo+'/'+endpoint,'--paginate','--slurp'])
+              return [item for page in json.loads(raw) for item in page]
+          def sha(p):
+              with p.open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
+          def safe(n):
+              p=Path(n)
+              return (not p.is_absolute() and '..' not in p.parts and '.git' not in [k.lower() for k in p.parts]
+                      and p.as_posix()==n and chr(92) not in n and n and n!='.')
+          releases=pages('releases?per_page=100')
+          draft,=[r for r in releases if r['tag_name']==tag and r['draft']]
+          asset,=[a for a in pages('releases/'+str(draft['id'])+'/assets?per_page=100') if a['name']==name]
+          assert asset['state']=='uploaded' and asset['size']==int(os.environ['OVERLAY_BYTES'])
+          old=json.loads(Path(manifest).read_text())
+          orig={r['path']:r for r in old['files']}
+          with tempfile.TemporaryDirectory() as tmp:
+              blob=Path(tmp)/name
+              with blob.open('xb') as output:
+                  subprocess.run(['gh','api','-H','Accept: application/octet-stream','repos/'+repo+'/releases/assets/'+str(asset['id'])],stdout=output,check=True)
+              assert blob.stat().st_size==asset['size'] and sha(blob)==os.environ['OVERLAY_HASH']
+              with zipfile.ZipFile(blob) as z:
+                  names=z.namelist(); assert len(set(names))==len(names)
+                  assert all(safe(n) and (n.startswith(prefix) or n in allowed_root|{manifest}) for n in names)
+                  assert hashlib.sha256(z.read(manifest)).hexdigest()==os.environ['NEW_MANIFEST_HASH']
+                  new=json.loads(z.read(manifest))
+                  assert new['baseline_commit']==base and new['baseline_manifest_sha256']==sha(Path(manifest))
+                  rows={r['path']:r for r in new['files']}
+                  assert len(rows)==len(new['files'])
+                  assert all(p in rows and rows[p]==r for p,r in orig.items() if p not in allowed_root)
+                  assert all(safe(n) and (n in orig or n in allowed_root or n.startswith(prefix)) for n in rows)
+                  assert set(names)-{manifest}<=set(rows)
+                  assert not Path(prefix).exists() and not Path(receipt).exists()
+                  for n in rows:
+                      if n.startswith(prefix) and n not in names:
+                          previous=Path(prior_prefix+n[len(prefix):])
+                          if not previous.is_file() or previous.is_symlink():
+                              raise ValueError('Missing base-project member: '+n)
+                          p=Path(n);p.parent.mkdir(parents=True,exist_ok=True)
+                          shutil.copy2(previous,p)
+                  for info in z.infolist():
+                      n=info.filename;p=Path(n);p.parent.mkdir(parents=True,exist_ok=True)
+                      assert not p.is_symlink() and all(not q.is_symlink() for q in p.parents)
+                      with z.open(info) as fr,p.open('wb') as to: shutil.copyfileobj(fr,to)
+                      p.chmod(0o755 if info.external_attr>>16 & 0o111 else 0o644)
+          for n,r in rows.items():
+              p=Path(n)
+              assert not p.is_symlink() and p.is_file() and p.stat().st_size==r['size'] and sha(p)==r['sha256'],n
+          Path(receipt).write_text(json.dumps({'edition':28,'parent_baseline':base,'bootstrap_commit':os.environ['GITHUB_SHA'],'release_tag':tag,'overlay_sha256':os.environ['OVERLAY_HASH'],'manifest_sha256':sha(Path(manifest)),'expected_payload_index_sha256':os.environ['PAYLOAD_INDEX_HASH'],'repository_payloads_checked':len(rows),'current_project_files':sum(n.startswith(prefix) for n in rows),'inherited_base_payloads_verified_locally':len(orig)},indent=2)+'\n')
+          subprocess.run(['git','add','--force','--',prefix,*sorted(allowed_root),manifest,receipt],check=True)
+          tracked=set(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')[:-1])
+          assert tracked == set(rows)|set(new['allowed_publication_metadata'])|{manifest}
+          omitted={b'EDITION_28_IMPORT.json',b'.github/workflows/publish-edition28.yml'}
+          stage=subprocess.check_output(['git','ls-files','--stage','-z']).split(b'\0')
+          frozen=b''.join(entry+b'\0' for entry in stage if entry and entry.split(b'\t',1)[1] not in omitted)
+          assert hashlib.sha256(frozen).hexdigest()==os.environ['PAYLOAD_INDEX_HASH'], 'Staged modes, blobs or paths differ'
+          PY
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish edition 28: EGA IV first instalment, Chapter IV Section 1 and indexes; preparatory notes, systems of divisors, letter and outline"
+          git push origin HEAD:refs/heads/main
+          echo "edition_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: import_verified_edition
+    if: always() && !cancelled() && github.repository == 'liyiliuxingyu/ega-chinese-translation' && github.ref == 'refs/heads/main' && (needs.import_verified_edition.result == 'success' || needs.import_verified_edition.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BASE_COMMIT: c52546a327af953394bbcfe6c1382ce492dd0a59
+      RELEASE_TAG: v28-20261202
+      SELECTED_COMMIT: ${{ needs.import_verified_edition.outputs.edition_commit || github.sha }}
+    steps:
+      - name: Check out the main revision that requested publication
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SELECTED_COMMIT }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the edition commit and verify the exact tracked inventory
+        run: |
+          set -euo pipefail
+          mapfile -t versions < <(git log --format=%H --diff-filter=A "$SELECTED_COMMIT" -- EDITION_28_IMPORT.json)
+          [[ ${#versions[@]} == 1 ]] || { echo "No unique edition-28 receipt commit"; exit 1; }
+          commit="${versions[0]}"
+          git merge-base --is-ancestor "$BASE_COMMIT" "$commit"
+          git merge-base --is-ancestor "$commit" "$SELECTED_COMMIT"
+          git checkout --detach "$commit"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          manifest = json.loads(Path('REPOSITORY_MANIFEST.json').read_text())
+          base = os.environ['BASE_COMMIT']
+          prior = subprocess.check_output(['git', 'show', base + ':REPOSITORY_MANIFEST.json'])
+          if manifest['baseline_commit'] != base or hashlib.sha256(prior).hexdigest() != manifest['baseline_manifest_sha256']:
+              raise SystemExit('Previous manifest or base commit does not match')
+          receipt = json.loads(Path('EDITION_28_IMPORT.json').read_text())
+          if (receipt.get('edition') != 28 or receipt.get('parent_baseline') != base
+                  or receipt.get('manifest_sha256') != hashlib.sha256(Path('REPOSITORY_MANIFEST.json').read_bytes()).hexdigest()):
+              raise SystemExit('Wrong edition receipt')
+          excluded={b'EDITION_28_IMPORT.json',b'.github/workflows/publish-edition28.yml'}
+          entries=subprocess.check_output(['git','ls-files','--stage','-z']).split(b'\0')
+          frozen=b''.join(entry+b'\0' for entry in entries if entry and entry.split(b'\t',1)[1] not in excluded)
+          if hashlib.sha256(frozen).hexdigest()!=receipt['expected_payload_index_sha256']:
+              raise SystemExit('Frozen import verification failed')
+          expected = {r['path'] for r in manifest['files']} | set(manifest['allowed_publication_metadata']) | {'REPOSITORY_MANIFEST.json'}
+          tracked = set(subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')[:-1])
+          if expected != tracked:
+              raise SystemExit(f'Inventory mismatch: extra={sorted(tracked-expected)[:10]}, missing={sorted(expected-tracked)[:10]}')
+          PY
+          echo "EDITION_COMMIT=$commit" >> "$GITHUB_ENV"
+          echo "EXPORT_DIR=$RUNNER_TEMP/ega-release-v28" >> "$GITHUB_ENV"
+
+      - name: Verify the repository and build both packages, exports and checksums
+        run: |
+          set -euo pipefail
+          python3 tools/package_edition28.py --root . --output "$EXPORT_DIR" --full
+          (cd "$EXPORT_DIR" && sha256sum -c SHA256SUMS.txt)
+
+      - name: Pin the tag, upload missing assets to the draft, verify, and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          prefix = f'repos/{repo}/'
+          tag = os.environ['RELEASE_TAG']
+          commit = os.environ['EDITION_COMMIT']
+          exports = Path(os.environ['EXPORT_DIR'])
+
+          def api(endpoint, *options):
+              raw = subprocess.check_output(['gh', 'api', prefix + endpoint, *options])
+              return json.loads(raw)
+
+          def all_rows(endpoint):
+              return [row for page in api(endpoint, '--paginate', '--slurp') for row in page]
+
+          def verify_tag(create=False):
+              refs = api(f'git/matching-refs/tags/{tag}')
+              exact = [r for r in refs if r['ref'] == f'refs/tags/{tag}']
+              if not exact and create:
+                  api('git/refs', '-X', 'POST', '-f', f'ref=refs/tags/{tag}', '-f', f'sha={commit}')
+                  return verify_tag()
+              if len(exact) != 1:
+                  raise SystemExit('Cannot establish unique release tag')
+              obj = exact[0]['object']
+              while obj['type'] == 'tag':
+                  obj = api('git/tags/' + obj['sha'])['object']
+              if obj['type'] != 'commit' or obj['sha'] != commit:
+                  raise SystemExit('Existing release tag is bound to a different object')
+
+          def digest(p):
+              with p.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+          def verify_asset(asset, local, local_hash):
+              if asset['state'] != 'uploaded' or asset['size'] != local.stat().st_size:
+                  raise SystemExit('Uploaded size/state mismatch: ' + local.name)
+              remote_hash = asset.get('digest')
+              if remote_hash:
+                  if remote_hash.lower() != 'sha256:' + local_hash:
+                      raise SystemExit('Uploaded checksum mismatch: ' + local.name)
+                  return
+              with tempfile.TemporaryFile() as stream:
+                  subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream',
+                                  prefix + 'releases/assets/' + str(asset['id'])], stdout=stream, check=True)
+                  stream.seek(0)
+                  if hashlib.file_digest(stream, 'sha256').hexdigest() != local_hash:
+                      raise SystemExit('Downloaded checksum mismatch: ' + local.name)
+
+          verify_tag(create=True)
+          matches = [r for r in all_rows('releases?per_page=100') if r['tag_name'] == tag]
+          if len(matches) > 1:
+              raise SystemExit('Ambiguous release')
+          release = matches[0] if matches else api(
+              'releases', '-X', 'POST', '-f', 'tag_name=' + tag, '-f', 'target_commitish=' + commit,
+              '-f', 'name=EGA 中文译校合订本 · 第二十八版', '-F', 'draft=true',
+              '-f', 'body=正式 EGA IV 第一分册第四章正文第1节及卷末索引、目录已译入合订本。第五卷预备手稿第三篇第3、4节、致迪厄多内书信及邻接手稿已回校。续作工程附三份底本、合订本、单文件 TeX 和译校报告。'
+              '完整工程含历史档案与 Dot；下载全部 .part 分片后，按 RESTORE_FULL_ZIP.txt 合并并核对整包 SHA-256。')
+          endpoint = 'releases/' + str(release['id'])
+          if release['draft']:
+              api(endpoint, '-X', 'PATCH', '-f', 'name=EGA 中文译校合订本 · 第二十八版',
+                  '-f', 'body=正式 EGA IV 第一分册第四章第1节、卷末索引与目录，及预备手稿第三篇第3、4节、书信与邻页回校。工程包附三份底本。完整历史工程分片可按 RESTORE_FULL_ZIP.txt 还原和校验。')
+          expected = {p.name: (p, digest(p)) for p in exports.iterdir()}
+
+          overlay_name = 'EGA-v28-overlay-20261202.zip'
+          receipt = json.loads(Path('EDITION_28_IMPORT.json').read_text())
+
+          def verify_overlay(asset):
+              digest = receipt.get('overlay_sha256')
+              if not isinstance(digest, str) or len(digest) != 64 or set(digest) - set('0123456789abcdef'):
+                  raise SystemExit('The edition receipt does not authenticate the draft overlay')
+              if asset['state'] != 'uploaded' or asset['size'] <= 0:
+                  raise SystemExit('Draft overlay incomplete')
+              advertised = asset.get('digest')
+              if advertised:
+                  if advertised.lower() != 'sha256:' + digest:
+                      raise SystemExit('Draft overlay digest mismatch')
+              else:
+                  with tempfile.TemporaryFile() as stream:
+                      subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream',
+                                      prefix + 'releases/assets/' + str(asset['id'])], stdout=stream, check=True)
+                      stream.seek(0)
+                      if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+                          raise SystemExit('Draft overlay download digest mismatch')
+
+          def inventory():
+              rows = all_rows(endpoint + '/assets?per_page=100')
+              mapped = {r['name']: r for r in rows}
+              if len(mapped) != len(rows):
+                  raise SystemExit('Duplicate release assets')
+              if overlay_name not in mapped:
+                  raise SystemExit('Verified import overlay is missing from the release')
+              verify_overlay(mapped.pop(overlay_name))
+              if not set(mapped) <= set(expected):
+                  raise SystemExit('Unrecognized release assets')
+              return mapped
+
+          initial = inventory()
+          for name, (local, checksum) in sorted(expected.items()):
+              if name in initial:
+                  verify_asset(initial[name], local, checksum)
+              elif release['draft']:
+                  subprocess.run(['gh', 'release', 'upload', tag, str(local), '--repo', repo], check=True)
+              else:
+                  raise SystemExit('Already published release is missing ' + name)
+          final = inventory()
+          if set(final) != set(expected):
+              raise SystemExit('Incomplete release inventory')
+          for name, (local, checksum) in expected.items():
+              verify_asset(final[name], local, checksum)
+          verify_tag()
+          if release['draft']:
+              api(endpoint, '-X', 'PATCH', '-F', 'draft=false')
+          published = api(endpoint)
+          if published['draft'] or published['tag_name'] != tag:
+              raise SystemExit('Publication was not confirmed')
+          verify_tag()
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f"Published [{tag}]({published['html_url']}) at `{commit}`.\n\n")
+              summary.write('| Asset | Bytes | SHA-256 |\n|---|---:|---|\n')
+              for name, (local, checksum) in sorted(expected.items()):
+                  summary.write(f'| `{name}` | {local.stat().st_size} | `{checksum}` |\n')
+          PY
