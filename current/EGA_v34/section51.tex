@@ -1,0 +1,317 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：预概形的维数},pdfsubject={第四章第二分册第5.1小节全译}}
+\title{代数几何基础\\[.7em]第四章第二分册\\[.7em]预概形的维数}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第三十四版}
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{3}
+\chapter{概形与概形态射的局部研究（续）}
+\setcounter{section}{4}
+
+\renewcommand{\newscope}{IV-5}
+\section{局部诺特预概形的维数、深度与正则性}
+本节用几何语言重述第0章第16、17节中所讲的交换代数概念与结果，并作若干技术上的补充。
+
+\subsection{预概形的维数}
+\egap{5.1.1}
+设 $A$ 为环，$\mathfrak a$ 为 $A$ 的理想。回顾（0，16.1），由环的维数理论中的定义（0，16.1.1）和拓扑空间的组合维数理论中的定义（0，14.1.2），有下列关系：
+\begin{align}
+\dim(\Spec A)&=\dim A,\tag{5.1.1.1}\\
+\dim V(\mathfrak a)&=\dim(A/\mathfrak a),\tag{5.1.1.2}\\
+\codim(V(\mathfrak a),\Spec A)&=\operatorname{ht}(\mathfrak a).\tag{5.1.1.3}
+\end{align}
+\egap{5.1.1.4} $\Spec A$ 是悬链空间，当且仅当 $A$ 是悬链环。
+\egap{5.1.1.5} $\Spec A$ 等维，当且仅当 $A$ 等维，也当且仅当对 $A$ 的各极小素理想 $\mathfrak p_\alpha$，各环 $A/\mathfrak p_\alpha$ 的维数全都相等。
+\egap{5.1.1.6} $\Spec A$ 等余维，当且仅当 $A$ 等余维，也当且仅当 $A$ 的所有极大理想的高度相同。
+
+回顾一下，若 $\Spec A$ 双等维，则称诺特环 $A$ \emph{双等维}；也就是说，$\Spec A$ 诺特，且 $A$ 等维、等余维、悬链并具有有限维数。\transnote{此处“也就是说”沿用原印。关于这组条件与所有极大链等长之间的区别，参见本译本（0，14.3.3）后的校注。}
+
+\egas{5.1.2}{命题}
+设 $X$ 为预概形，$Y$ 为 $X$ 的不可约闭子集，$y$ 为 $Y$ 的泛点。则
+\begin{equation}\codim(Y,X)=\dim(\OO_{X,y}).\tag{5.1.2.1}\end{equation}
+事实上（I，2.4.2），$X$ 中含 $y$ 的不可约闭子集与 $\Spec(\OO_{X,y})$ 的不可约闭子集有典范的一一对应，因而与 $\OO_{X,y}$ 的素理想一一对应。（5.1.2.1）遂由定义得出。
+
+特别地，又得到如下事实：$X$ 的不可约分支的泛点恰为满足 $\dim(\OO_x)=0$ 的点 $x\in X$（I，1.1.14）。
+
+\egas{5.1.3}{推论}
+对预概形 $X$ 的每个闭子集 $Y$，有
+\begin{equation}\codim(Y,X)=\inf_{y\in Y}\dim(\OO_{X,y}).\tag{5.1.3.1}\end{equation}
+此外，若 $X$ 局部诺特，则对每个 $x\in Y$，有
+\begin{equation}\codim_x(Y,X)=\inf_{\substack{y\in Y\\x\in\overline{\{y\}}}}\dim(\OO_{X,y}).\tag{5.1.3.2}\end{equation}
+事实上，（5.1.3.2）由（5.1.3.1）和（0，14.2.6）得出。
+
+此推论使我们可以对预概形 $X$ 的任意子集 $Y$，将 $Y$ 在 $X$ 中的\emph{余维数} $\codim(Y,X)$ 定义为（5.1.3.1）的右端。
+
+\egas{5.1.4}{命题}
+对任意预概形 $X$，有
+\begin{equation}\dim X=\sup_{x\in X}\dim(\OO_x).\tag{5.1.4.1}\end{equation}
+若 $X$ 的每个不可约闭子集均含有闭点，则还有
+\begin{equation}\dim X=\sup_{x\in F}\dim(\OO_x),\tag{5.1.4.2}\end{equation}
+其中 $F$ 是 $X$ 的所有闭点组成的集合。
+
+只须注意（I，2.4.2），$X$ 的不可约闭子集链对应于 $X$ 的某个局部概形的不可约闭子集链，两者在所取局部概形中一一对应；若 $X$ 的每个不可约闭子集都含有闭点，显然可只考察 $X$ 在闭点处的局部概形。
+
+当 $X$ 拟紧时，$X$ 的每个不可约闭子集都含有一个闭点（$0_{\rm I}$，2.1.3）；稍后将看到，当 $X$ 局部诺特时亦然（5.1.11）。
+
+\egas{5.1.5}{推论}
+预概形 $X$ 为悬链的充要条件是，对每个 $x\in X$，局部环 $\OO_x$ 为悬链环。再设 $X$ 的每个不可约闭子集都含有一个闭点，则要使 $X$ 悬链，只须对 $X$ 的每个闭点 $x$，$\OO_x$ 为悬链环。
+
+论证与（5.1.4）相同，因为这里要比较的是端点相同的不可约闭子集链。
+
+\egap{5.1.6}
+现在来考察与诺特性假设有关的较特殊的性质。
+
+回顾（0，16.2.3），非零诺特局部环 $A$ 的维数有限，等于 $A$ 的定义理想所需生成元个数的最小值。于是，对 $A$ 的每个素理想 $\mathfrak p$，其高度等于 $\dim(A_{\mathfrak p})$，因而也是有限的。这些性质连同（5.1.2）、（5.1.3）和（5.1.4）给出如下命题。
+
+\egas{5.1.7}{命题}
+对局部诺特预概形 $X$ 的每个非空闭子集 $Y$，$\codim(Y,X)$ 有限。若 $X$ 诺特且仿射，$Y$ 为 $X$ 的不可约闭子集，则 $\codim(Y,X)$ 等于具有下列性质的 $\OO_X$ 在 $X$ 上的截面 $s_i$ 的最少个数：$Y$ 是所有满足对每个 $i$ 都有 $s_i(x)=0$ 的 $x\in X$ 所成集合的一个不可约分支。
+
+\egas{5.1.8}{推论}
+设 $X$ 为局部诺特预概形，$\mathscr L$ 为可逆 $\OO_X$-模，$f$ 为 $\mathscr L$ 在 $X$ 上的截面。设 $Z$ 为满足 $f(x)=0$ 的 $x\in X$ 所成的集合。则 $Z$ 的每个不可约分支在 $X$ 中的余维数均 $\leq1$；若 $Z$ 不包含 $X$ 的任何不可约分支，则该余维数等于 $1$。
+
+可只考察 $\mathscr L=\OO_X$ 的情形。若 $y$ 为 $Z$ 的一个不可约分支 $Y$ 的泛点，则 $\OO_{X,y}$ 的理想 $(f_y)$ 必使 $\OO_{X,y}/(f_y)$ 只有一个素理想。这就是说，$f_y$ 生成诺特局部环 $\OO_{X,y}$ 的一个定义理想。因此 $\codim(Y,X)\leq1$（5.1.7）。若 $Z$ 不包含 $X$ 的任何不可约分支，由（0，14.2.1）知 $\codim(Y,X)=0$ 不可能成立。
+
+\egas{5.1.9}{命题}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的闭子集。若 $x\in Y$ 且 $\OO_{X,x}$ 为悬链环，则有
+\begin{equation}\begin{aligned}
+\codim_x(Y,X)&=\dim(\OO_{X,x})-\codim(\overline{\{x\}},Y)\\
+&=\dim(\OO_{X,x})-\dim(\OO_{Y,x}).
+\end{aligned}\tag{5.1.9.1}\end{equation}
+设 $Y_i$（$1\leq i\leq n$）为 $Y$ 中含 $x$ 的不可约分支（因 $Y$ 局部诺特，这样的分支个数有限），记 $y_i$ 为 $Y_i$ 的泛点。置 $A=\OO_{X,x}$，记 $\mathfrak p_i$ 为与 $Y_i\cap\Spec A$ 对应的 $A$ 的素理想。$Y$ 中含 $x$ 的不可约闭子集与那些包含某个 $\mathfrak p_i$ 的 $A$ 的素理想一一对应。所以 $\dim(\OO_{Y,x})=\sup_i\dim(A/\mathfrak p_i)$。另一方面，$\OO_{X,y_i}=A_{\mathfrak p_i}$，而由关于 $A$ 的假设得到
+$\dim A=\dim(A/\mathfrak p_i)+\dim(A_{\mathfrak p_i})$（0，16.1.4）。于是结论来自关系
+$\codim_x(Y,X)=\inf_i\dim(\OO_{X,y_i})$（（5.1.2）与（0，14.2.6））。
+\transnote{陈述及论证照原印。仅有悬链性不足以推出上述维数加法。取 $A=(k[u,v,w]/(uv,uw))_{(u,v,w)}$，$X=\Spec A$，$x$ 为闭点。此环为多项式环的商再局部化，故悬链；其极小素理想为 $(u)$ 与 $\mathfrak p=(v,w)$，对应商环的维数分别为 2 与 1。取 $Y=V(\mathfrak p)$，则左端为 0，右端为 $2-1=1$。若补充局部环 $A$ 等维，则可从任一极小素理想经 $\mathfrak p_i$ 到极大理想比较饱和链（取包含于 $\mathfrak p_i$ 的极小素理想），原论证即成立。}
+
+\egas{5.1.10}{命题}
+（i）在任意预概形 $X$ 中，每个非空局部可构子集 $E$ 都含有一点 $x$，使 $\{x\}$ 为 $X$ 的局部闭子集；等价地，$x$ 是 $\overline{\{x\}}$ 的孤立点。
+
+（ii）设 $X$ 为局部诺特预概形，$x\in X$，且 $\{x\}$ 在 $X$ 中局部闭。则 $\dim\overline{\{x\}}\leq1$。因而 $\overline{\{x\}}$ 中每个异于 $x$ 的点 $y$ 都在 $X$ 中闭。
+
+（i）这是下列引理的特例。
+
+\egas{5.1.10.1}{引理}
+设拓扑空间 $X$ 具有如下性质：对 $X$ 的每个非空局部闭子集 $Z$，存在 $Z$ 的一个子集 $Z'$，它在 $X$ 中局部闭（等价地，在 $Z$ 中局部闭），且存在一点 $x\in Z'$ 在 $Z'$ 中闭。则 $X$ 的每个非空局部闭子集 $Z$ 都含有一点 $x$，使 $x$ 在 $\overline{\{x\}}$ 中孤立。
+
+事实上，取 $Z$ 的局部闭子集 $Z'\subseteq Z$ 和在 $Z'$ 中闭的点 $x\in Z'$。存在 $x$ 在 $X$ 中的开邻域 $U$ 使 $Z'\cap U$ 在 $U$ 中闭，所以 $x$ 也在 $U$ 中闭。这就是说 $U\cap\overline{\{x\}}=\{x\}$，亦即 $x$ 在其闭包中孤立。
+
+这个引理适用于任一预概形 $X$ 的底空间，因为此时 $Z$ 本身也是一个预概形的底空间（I，5.2.1）。只须取 $Z$ 的一个非空仿射开集作为 $Z'$；它是拟紧的 Kolmogoroff 空间，因而含有闭点（$0_{\rm I}$，2.1.3）。\transnote{为将引理用于（i）的 $E$，在与 $E$ 相交的适当仿射开邻域中，把可构集写成有限个局部闭集的并，取一个非空项即可。}
+
+（ii）取以 $\overline{\{x\}}$ 为底空间的 $X$ 的约化子预概形 $Z$。假设意味着 $\{x\}$ 在 $Z$ 中开，故对每个 $z\in Z$，$\Spec(\OO_{Z,z})$ 的泛点 $x$ 在该谱中孤立。而 $A=\OO_{Z,z}$ 是诺特局部整环，上述假设意味着存在 $f\in A$ 使 $A_f$ 为域；已知这蕴含 $\dim A\leq1$（0，16.3.3）。对每个 $z\in Z$ 均有 $\dim(\OO_{Z,z})\leq1$，故确有 $\dim Z\leq1$。
+
+\egas{5.1.11}{推论}
+若 $X$ 为局部诺特预概形，则 $X$ 的每个非空闭子集都含有闭点。
+
+事实上，$X$ 的每个闭子集都是可构的（$0_{\rm III}$，9.1.1 与 9.1.5），只须应用（5.1.10）。\transnote{按局部表述，只需闭集局部可构。若（5.1.10，i）所得的 $x$ 不闭，可在该闭集内取其严格特殊化，再用（ii）。}
+
+\egap{5.1.12}
+设 $X$ 为预概形，$\F$ 为有限型拟凝聚 $\OO_X$-模，$S=\Supp(\F)$ 为其支集，它在 $X$ 中闭（$0_{\rm I}$，5.2.2）。对每个 $x\in X$，把 $\Supp(\F_x)$ 看作局部概形 $\Spec(\OO_x)$ 的闭子集。依定义（0，16.1.7），有 $\dim(\F_x)=\dim(\Supp(\F_x))$。而
+\[
+\Supp(\F_x)=S\cap\Spec(\OO_{X,x})=\Spec(\OO_{S,x}),
+\]
+其中最末一项里的 $S$ 表示以 $S$ 为底空间的 $X$ 的任一闭子预概形。注意，$\Spec(\OO_{S,x})$ 的不可约分支分别为 $\Spec(\OO_{X,x})$ 与 $S$ 中含 $x$ 的不可约分支的交，且与后者一一对应。因此，由（5.1.1.1）有
+\begin{equation}\dim(\F_x)=\dim(\OO_{S,x}).\tag{5.1.12.1}\end{equation}
+若 $X$ 局部诺特，则由（5.1.2）还有
+\begin{equation}\dim(\F_x)=\codim(\overline{\{x\}},S).\tag{5.1.12.2}\end{equation}
+\transnote{以 $\OO_{S,x}$ 表示 $S$ 在 $x$ 的局部环，及以 $\overline{\{x\}}$ 为 $S$ 的闭子集时，应取 $x\in S$。支集外有 $\F_x=0$，它的支集为空。}
+
+若 $\F_x$ 是等维的 $\OO_{X,x}$-模，即 $\Supp(\F_x)$ 作为 $\Spec(\OO_{X,x})$ 的闭子集等维（0，16.1.7），则称 $\F$ \emph{在点 $x\in X$ 处等维}；等价地，环 $\OO_{S,x}$ 等维。
+
+称支集 $\Supp(\F)$ 的维数为 $\F$ 的\emph{维数}，记作 $\dim(\F)$。由（5.1.4）与（5.1.12.1）得
+\begin{equation}\dim(\F)=\sup_{x\in X}\dim(\F_x).\tag{5.1.12.3}\end{equation}
+若 $X=\Spec A$ 为仿射概形，且 $\F=\widetilde M$，其中 $M$ 为有限型 $A$-模，则由（0，16.1.7）与（5.1.4）有 $\dim(\F)=\dim M$。
+
+\egas{5.1.13}{命题}
+设 $X$ 为预概形，$\F$ 为有限型拟凝聚 $\OO_X$-模，$x$ 为 $X$ 的一点，$x'$ 为 $x$ 在 $X$ 中的一个一般化。则
+\begin{equation}\dim(\F_{x'})\leq\dim(\F_x).\tag{5.1.13.1}\end{equation}
+这立即由（5.1.12.1）及定义得出。
+\end{document}
