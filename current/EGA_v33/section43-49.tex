@@ -1,0 +1,943 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：代数预概形的基域变换（续）},pdfsubject={第四章第二分册第4.3至4.9小节全译}}
+\title{代数几何基础\\[.7em]第四章第二分册\\[.7em]代数预概形的基域变换（续）}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第三十三版}
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{3}
+\chapter{概形与概形态射的局部研究（续）}
+\setcounter{section}{3}
+\section{代数预概形的基域变换}
+\setcounter{subsection}{2}
+\renewcommand{\newscope}{IV-4}
+\subsection{关于域的张量积的回顾}
+
+为方便读者，这里回顾域的张量积的若干性质，后面几个小节将用到这些性质。关于证明，参见文献 [1]。
+
+\egas{4.3.1}{}
+回顾一下，若域 $L$ 是域 $k$ 的扩域，而 $L$ 中所含的 $k$ 的最大可分代数扩域就是 $k$ 本身，就称 $L$ 为 $k$ 的\emph{准素扩张}。
+
+\egas{4.3.2}{命题}
+设 $K,L$ 为域 $k$ 的两个扩域。若 $L$ 为 $k$ 的准素扩张，则 $\Spec(L\otimes_k K)$ 不可约，且若 $\zeta$ 为其泛点，则 $k(\zeta)$ 为 $K$ 的准素扩张。反过来，若对 $k$ 的每个有限可分扩域 $K$，$\Spec(L\otimes_k K)$ 都不可约，则 $L$ 为 $k$ 的准素扩张。
+
+证明见文献 [1]，第14-03至14-06页。
+
+\egas{4.3.3}{推论}
+若 $k$ 可分闭（即它的代数闭包在 $k$ 上纯不可分），则对 $k$ 的任意两个扩域 $K,L$，$\Spec(L\otimes_k K)$ 都不可约。逆命题也成立。
+
+这立即由（4.3.2）得出。
+
+\egas{4.3.4}{推论}
+设 $L$ 为域 $k$ 的一个扩域，$L_s$ 为 $L$ 中所含的 $k$ 的最大可分代数扩域（有时称为 $k$ 在 $L$ 中的\emph{可分代数闭包}）。假设 $L_s$ 在 $k$ 上次数有限，并设 $K$ 为包含 $L_s$ 的 $k$ 的一个 Galois 扩域。则 $\Spec(L\otimes_k K)$ 有 $[L_s:k]$ 个不可约分支，并且是这些分支的不交和。这些分支的泛点处的剩余域都是 $K$ 的准素扩张。
+
+事实上，有 $L\otimes_k K=L\otimes_{L_s}(L_s\otimes_k K)$。已知 $L_s\otimes_k K$ 同构于 $[L_s:k]$ 个域的直积，其中每个域都同构于 $K$（Bourbaki《代数》第VIII章 §7 第3目定理1的推论2）。因此 $L\otimes_k K$ 同构于 $[L_s:k]$ 个环的直积，其中每个环都同构于 $L\otimes_{L_s}K$。由于 $L$ 为 $L_s$ 的准素扩张，结论由（4.3.2）得出。
+
+\egas{4.3.5}{命题}
+设 $K,L$ 为域 $k$ 的两个扩域。若 $L$ 为 $k$ 的可分扩张，则环 $L\otimes_k K$ 约化。反过来，若对 $k$ 的每个有限纯不可分扩域 $K$，环 $L\otimes_k K$ 都约化，则 $L$ 为 $k$ 的可分扩张。
+
+证明见 Bourbaki《代数》第VIII章 §7 第3目定理1。
+
+\egas{4.3.6}{推论}
+若 $k$ 为完美域，则对 $k$ 的任意两个扩域 $K,L$，$K\otimes_k L$ 都约化。逆命题也成立。
+
+这立即由（4.3.5）得出。
+
+\egas{4.3.7}{推论}
+设 $L$ 为 $k$ 的可分扩域，$K$ 为 $k$ 的扩域，且 $K,L$ 中至少一个在 $k$ 上有限。则半局部环 $L\otimes_k K$ 的各剩余域都是 $K$ 的可分扩张。
+
+事实上，已知 $L\otimes_k K$ 是这些剩余域 $E_i$ 的直积。因此，对 $K$ 的任意扩域 $K'$，$L\otimes_k K'$ 同构于各环 $E_i\otimes_K K'$ 的直积。由于 $L\otimes_k K'$ 约化，依（4.3.5），各 $E_i$ 在 $K$ 上可分。
+
+\egas{4.3.8}{推论}
+若 $K,L$ 为 $k$ 的两个有限可分扩域，则 $K\otimes_k L$ 是有限多个 $k$ 的可分扩域的直积。
+
+\egas{4.3.9}{命题}
+若 $k$ 代数闭，则对 $k$ 的任意两个扩域 $K,L$，$L\otimes_k K$ 都是整环。逆命题也成立。
+
+这是（4.3.3）和（4.3.6）的推论，因为既完美又可分闭的域是代数闭域。
+
+\subsection{代数闭域上的不可约预概形和连通预概形}
+
+\egas{4.4.1}{}
+设 $k$ 是域，$X$ 是 $k$-预概形，$K$ 是 $k$ 的扩域。态射 $\Spec(K)\to\Spec(k)$ 忠实平坦、拟紧且普遍开（2.4.9），因而投影态射 $p:X\otimes_k K\to X$ 也具有这些性质（2.2.13）。由（2.3.5），$X\otimes_k K$ 的每个不可约分支都支配 $X$ 的一个不可约分支；又因 $p$ 满射，$X$ 的每个不可约分支都被 $X\otimes_k K$ 的某个不可约分支支配。于是 $p$ 诱导从 $X\otimes_k K$ 的不可约分支集到 $X$ 的不可约分支集的满射。同样，由于 $p$ 连续且满射，$X$ 的每个连通分支都是 $X\otimes_k K$ 的若干连通分支之并在 $p$ 下的像，从而也有从 $X\otimes_k K$ 的连通分支集到 $X$ 的连通分支集的满射。
+
+由此可见，$X\otimes_k K$ 的每个不可约（相应地，连通）分支 $Z'$ 都包含在唯一一个形如 $p^{-1}(Z)$ 的集合中，其中 $Z$ 是 $X$ 的不可约（相应地，连通）分支。对于 $X$ 的每一个以 $Z$ 为底空间的子预概形（仍记为 $Z$），$Z'$ 都是 $Z\otimes_k K$ 的一个不可约（相应地，连通）分支。特别地，若 $X\otimes_k K$ 的不可约分支数 $n$（相应地，连通分支数 $n'$）有限，则 $X$ 的不可约分支数 $\leq n$（相应地，连通分支数 $\leq n'$）。当 $X$ 在 $k$ 上有限型时，所述有限性成立，因为这时 $X\otimes_k K$ 在 $K$ 上有限型，从而是诺特的。上述数目等于 $n$（相应地，$n'$），就是说，对 $X$ 的每个以不可约（相应地，连通）分支为底空间的约化子预概形 $Z$，$Z\otimes_k K$ 仍不可约（相应地，连通）（I，5.1.8）。因此，在上述有限性情形，$X\otimes_k K$ 的不可约（相应地，连通）分支数与 $K$ 无关的充要条件是，对 $X$ 的每个不可约（相应地，连通）分支 $Z$ 以及 $k$ 的每一扩域 $K$，$Z\otimes_k K$ 都不可约（相应地，连通）。\transnote{这里的计数判据承接前面的有限性条件。若原分支数无限，基数相等未必能检出一个分支的分裂。例如，取实数域上可数多个 $\Spec(\mathbb R)$ 与一个 $\Spec(\mathbb C)$ 的不交并。基域扩张后，分支数始终为可数无穷，但扩张到 $\mathbb C$ 时最后一个分支分裂为两个。}
+
+特别地，若 $X\otimes_k K$ 不可约（相应地，连通），则 $X$ 亦然（仅由 $p$ 满射就能得出这一点）。同样，若 $X\otimes_k K$ 约化（相应地，整），则因 $p$ 忠实平坦，$X$ 也约化（相应地，整）（2.1.13）。
+
+在本小节和下一小节中，我们将进一步研究 $K$ 变化时 $X\otimes_k K$ 的不可约分支（相应地，连通分支）。以上论述已经表明，随着扩域 $K$ 增大，这些分支的数目单调不减。
+
+\egas{4.4.2}{引理}
+设 $X',X$ 为两个拓扑空间，$f:X'\to X$ 为连续映射。假设满足以下条件：
+\begin{enumerate}[label=(\roman*)]
+\item $f$ 是满的开映射（相应地，$X$ 典范地等同于 $X'$ 对 $f$ 所定义的等价关系的商空间）。\footnote{作者后出勘误，第四分册《勘误与增补》清单三A，原印346页（IV，4.4.2）条：第二分册原印59页末行的商空间取自 $X'$，该处原印为 $X$。}
+\item 对每个 $x\in X$，纤维 $f^{-1}(x)$ 不可约（相应地，连通）。
+\end{enumerate}
+则 $X'$ 不可约（相应地，连通）的充要条件是 $X$ 不可约（相应地，连通）。
+
+连通性的断言就是 Bourbaki《一般拓扑学》第I章第3版 §11 第3目命题7。现在证明不可约性的断言。由于 $f$ 满射，条件的必要性显然，只需证其充分性。设 $X'_1,X'_2$ 为 $X'$ 的两个闭子集，且 $X'=X'_1\cup X'_2$。对 $i=1,2$，令 $X_i$ 为满足 $f^{-1}(x)\subseteq X'_i$ 的点 $x\in X$ 所成的集合。于是
+\[
+X_i=X\setminus f(X'\setminus X'_i).
+\]
+因 $f$ 是开映射，$X_i$ 为 $X$ 的闭子集（$i=1,2$）。另一方面，对任意 $x\in X$，由假设，$f^{-1}(x)$ 不可约，且它是两个闭子集 $X'_1\cap f^{-1}(x)$ 与 $X'_2\cap f^{-1}(x)$ 的并。这两者必有一个等于整个 $f^{-1}(x)$，也就是说，$x\in X_1$ 或 $x\in X_2$。因而 $X=X_1\cup X_2$，而 $X$ 依假设不可约，故 $X=X_1$ 或 $X=X_2$，从而 $X'=X'_1$ 或 $X'=X'_2$。
+
+\egas{4.4.3}{附注}
+若 $X$ 的拓扑并非 $X'$ 的拓扑对 $f$ 所定义的等价关系的商拓扑，则即使 $X$ 和所有纤维 $f^{-1}(x)$ 都不可约，$X'$ 也可能不连通。例如，取 $X$ 为一个不可约概形（可以取代数闭域 $k$ 上的仿射直线 $\Spec(k[T])$），取 $X$ 的一个闭点 $x_0$，令 $X'$ 为 $\{x_0\}$ 与 $X$ 的开子空间 $X\setminus\{x_0\}$ 的拓扑和。同样，若把“$f$ 为开映射”的假设换成“$f$ 为闭映射”（甚至“$f$ 固有”），虽然此时 $X$ 的拓扑确为 $X'$ 的拓扑对 $f$ 所定义的等价关系的商拓扑，仍可能 $X$ 和所有纤维 $f^{-1}(x)$ 都不可约而 $X'$ 可约。仍取 $X$ 为 $k$ 上的仿射直线，以 $P$ 表示 $k$ 上的射影直线，置 $S=X\times_k P$。令 $x_0$ 为 $X$ 的一个闭点，$t_0$ 为 $P$ 的一个闭点，$p:S\to X$ 和 $q:S\to P$ 为两个投影。取 $X'$ 为以闭集 $p^{-1}(x_0)\cup q^{-1}(t_0)$ 为底空间的约化子预概形，取 $f$ 为 $p$ 在 $X'$ 上的限制。则 $f$ 是固有态射，而 $X'$ 可约。
+
+\egas{4.4.4}{定理}
+设 $k$ 是代数闭域，$X$ 是 $k$-预概形。若 $X$ 不可约（相应地，连通），则对 $k$ 的任意扩域 $K$，$X\otimes_k K$ 也不可约（相应地，连通）。
+
+事实上，由（4.4.1）已知态射 $p:X\otimes_k K\to X$ 忠实平坦且开。为了应用引理（4.4.2），只须对每个 $x\in X$ 验证纤维 $p^{-1}(x)$ 不可约。而 $k(x)$-预概形 $p^{-1}(x)$ 同构于 $\Spec(k(x)\otimes_k K)$（I，3.6.2），故由关于 $k$ 的假设及（4.3.9）可知该纤维是整的。
+
+\egas{4.4.5}{推论}
+设 $k$ 为代数闭域，$X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域，$p:X\otimes_k K\to X$ 为典范投影。若 $Z$ 是 $X$ 的一个不可约（相应地，连通）子集，则 $p^{-1}(Z)$ 不可约（相应地，连通）。特别地，若 $X_0$ 是 $X$ 的一个包含 $Z$ 的不可约分支（相应地，包含 $Z$ 的连通分支），则 $p^{-1}(X_0)$ 是 $X\otimes_k K$ 的一个包含 $p^{-1}(Z)$ 的不可约（相应地，连通）分支。
+
+在第一断言中用 $X_0$ 代替 $Z$，并结合（4.4.1），即得第二断言。为证第一断言，令 $X'$ 为 $X\otimes_k K$ 的底空间，令 $Z'=p^{-1}(Z)$。投影 $p$ 在 $X'$ 上定义的等价关系 $R$ 是开的，所以它在饱和子集 $Z'$ 上诱导的等价关系 $R_{Z'}$ 也是开的，且 $Z$ 等同于商空间 $Z'/R_{Z'}$（Bourbaki《一般拓扑学》第I章第3版 §5 第2目命题4）。于是可对 $Z$ 和 $Z'$ 应用引理（4.4.2），即得（4.4.5）的第一断言。\transnote{本句末尾原印61页作（4.4.4）。正在证明的是（4.4.5）中关于任意子集 $Z$ 的第一断言，故据上下文改读。}
+
+\egas{4.4.6}{推论}
+沿用（4.4.5）的假设和记号，映射 $Z\longmapsto p^{-1}(Z)$ 给出从 $X$ 的不可约分支集（相应地，连通分支集）到 $X\otimes_k K$ 的不可约分支集（相应地，连通分支集）的双射，其逆双射为 $Z'\longmapsto p(Z')$。
+
+\subsection{几何不可约预概形与几何连通预概形}
+
+\egas{4.5.1}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$\Omega$ 为 $k$ 的代数闭扩域。令 $n$（相应地，$n'$）为 $X\otimes_k\Omega$ 的不可约分支集（相应地，连通分支集）的基数。这个数与所选的代数闭扩域 $\Omega$ 无关。此外，对 $k$ 的每一个扩域 $K$，$X\otimes_k K$ 的不可约分支集（相应地，连通分支集）的基数至多为 $n$（相应地，$n'$）。
+
+事实上，$k$ 的两个代数闭扩域 $\Omega,\Omega'$ 总可视作 $k$ 的同一扩域 $E$ 的子扩域。对 $X\otimes_k\Omega$、$X\otimes_k\Omega'$ 及 $\Omega,\Omega'$ 的共同扩域 $E$ 应用（4.4.6），便得第一个断言。取 $\Omega$ 为 $K$ 的一个代数闭扩域，再用（4.4.1），即得第二个断言。
+
+\egas{4.5.2}{定义}
+（4.5.1）中的基数 $n$（相应地，$n'$）称为 $X$（相对于 $k$）的\emph{不可约分支的几何数目}（相应地，\emph{连通分支的几何数目}）。若 $n=1$（相应地，$n'\leq 1$），则称 $X$ 为\emph{几何不可约}（相应地，\emph{几何连通}）的 $k$-预概形。
+
+我们由此重新得到（III，4.3.4）在特殊情形下给出的定义。依（4.5.1），下列性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $X$ 几何不可约（相应地，几何连通）。
+\item 存在 $k$ 的一个代数闭扩域 $\Omega$，使 $X\otimes_k\Omega$ 不可约（相应地，连通）。
+\item 对 $k$ 的每个扩域 $K$，$X\otimes_k K$ 不可约（相应地，连通）。
+\end{enumerate}
+
+\egas{4.5.3}{}
+设 $X$ 为 $k$-预概形，$Z$ 为 $X$ 的局部闭子集。仍以 $Z$ 表示以此集合为底空间的任一 $X$ 的子预概形（I，5.2.1）。由（I，5.1.8），对 $k$ 的扩域 $K$，$Z\otimes_k K$ 的不可约分支（相应地，连通分支）的数目，与以 $Z$ 为底空间的子预概形结构的选择无关。因此，把 $Z$ 的不可约分支（相应地，连通分支）的几何数目定义为以 $Z$ 为底空间的任一 $X$ 的子预概形的相应几何数目。
+
+\egas{4.5.4}{命题}
+设 $X,Y$ 为两个 $k$-预概形，$f:X\to Y$ 为满射的 $k$-态射。若 $X$ 几何不可约（相应地，几何连通），则 $Y$ 亦然。
+
+事实上，对 $k$ 的每个扩域 $K$，$f_{(K)}:X_{(K)}\to Y_{(K)}$ 为满射（I，3.5.2）。依假设 $X_{(K)}$ 不可约（相应地，连通），所以 $Y_{(K)}$ 亦然。
+
+\egas{4.5.5}{定义}
+称预概形态射 $f:X\to Y$ 为\emph{不可约的}（相应地，\emph{连通的}），如果对每个 $y\in Y$，$k(y)$-预概形 $f^{-1}(y)$ 几何不可约（相应地，几何连通）。
+
+\egas{4.5.6}{命题}
+（i）设 $X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域。则 $X_{(K)}$ 相对于 $K$ 的不可约分支（相应地，连通分支）的几何数目，等于 $X$ 相对于 $k$ 的相应几何数目。特别地，$K$-预概形 $X_{(K)}$ 几何不可约（相应地，几何连通）的充要条件是 $k$-预概形 $X$ 具有相应性质。
+
+（ii）设 $f:X\to Y$、$g:Y'\to Y$ 为两个态射，置 $X'=X_{(Y')}=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。若 $f$ 不可约（相应地，连通），则 $f'$ 亦然。若 $g$ 满射，则逆命题也成立。
+
+（i）若 $\Omega$ 为 $K$ 的代数闭扩域，则 $X\otimes_k\Omega=X_{(K)}\otimes_K\Omega$，故得所证。
+
+（ii）对每个 $y'\in Y'$，置 $y=g(y')$，则 $f'^{-1}(y')=f^{-1}(y)\otimes_{k(y)}k(y')$（I，3.6.4）。故两个断言均由（i）得出。
+
+\egas{4.5.7}{命题}
+设 $f:X\to Y$ 为满射的不可约态射（相应地，满射的连通态射），$g:Y'\to Y$ 为态射，并置 $X'=X\times_Y Y'$。再设 $Y'$ 不可约（相应地，连通），且 $f$ 普遍开（相应地，$f$ 平坦且拟紧，或普遍开，或普遍闭）。则 $X'$ 不可约（相应地，连通）。
+
+这里所涉及的 $f$ 的性质都在基变换下保持，故可只考察 $Y'=Y$ 的情形。这时应用（4.4.2）并计及（2.3.12）即可。
+
+\egas{4.5.8}{推论}
+设 $X,Y$ 为两个 $k$-预概形。
+
+（i）若 $X$ 几何不可约（相应地，几何连通），且 $Y$ 不可约（相应地，连通），则 $X\times_kY$ 不可约（相应地，连通）。
+
+（ii）若 $X,Y$ 都几何不可约（相应地，几何连通），则 $X\times_kY$ 亦然。
+
+（i）结构态射 $X\to\Spec(k)$ 满射且普遍开（2.4.9），并且不可约（相应地，连通）。故应用（4.5.7）即可。\transnote{在连通情形，依（4.5.2）允许 $X$ 为空。若 $X$ 为空，乘积为空，因而连通；原文的满射论证用于 $X$ 非空时。}
+
+（ii）若 $\Omega$ 是 $k$ 的一个代数闭扩域，则 $(X\times_kY)_{(\Omega)}=X_{(\Omega)}\times_{\Omega}Y_{(\Omega)}$（I，3.3.10）。由假设及（4.5.6），$X_{(\Omega)}$ 和 $Y_{(\Omega)}$ 均为几何不可约（相应地，几何连通）的 $\Omega$-预概形，故应用（i）即可。
+
+\egas{4.5.9}{命题}
+设 $X$ 为 $k$-预概形。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item $X$ 几何不可约，亦即对 $k$ 的每个扩域 $K$，$X\otimes_k K$ 不可约。
+\item 对 $k$ 的每个有限可分扩域 $K$，$X\otimes_k K$ 不可约。
+\item $X$ 不可约，且若 $x$ 是它的泛点，则 $k(x)$ 是 $k$ 的准素扩张。
+\end{enumerate}
+显然 a）蕴含 b）。为证 b）蕴含 c），考虑 $k$ 的一个有限可分扩域 $K$，令 $p:X\otimes_k K\to X$ 为典范投影。$X\otimes_k K$ 的极大点恰为纤维 $p^{-1}(x)=\Spec(k(x)\otimes_k K)$ 的极大点（（2.3.4）及（$0_{\rm I}$，2.1.8））。由（4.3.2），对 $k$ 的每个有限可分扩域 $K$，该纤维不可约，等价于 $k(x)$ 是 $k$ 的准素扩张。\transnote{原印63页首段此处作 $k(y)$；此段仅定义了 $X$ 的泛点 $x$，依命题及前式读作 $k(x)$。在 b）中取 $K=k$ 即知 $X$ 不可约。}
+反之，若 c）成立，同样的论证结合（4.3.2）表明，对 $k$ 的每个扩域 $K$，$X\otimes_k K$ 不可约。因此 c）蕴含 a）。
+
+\egas{4.5.10}{推论}
+设 $X$ 为不可约的 $k$-预概形，$x$ 为它的泛点，$k'$ 为 $k$ 在 $k(x)$ 中的可分代数闭包，$k''$ 为包含 $k'$ 的 $k$ 的伽罗瓦扩域（次数可以有限，也可以无限）。假设 $k'$ 在 $k$ 上有限，则 $X\otimes_k k''$ 的各不可约分支均几何不可约，其数目为 $[k':k]$，这也是 $X$ 的不可约分支的几何数目。
+
+如在（4.5.9）中一样，只须考察纤维 $\Spec(k(x)\otimes_k k'')$ 的极大点。由（4.3.4），这样的点有 $[k':k]$ 个，且这些点的剩余域（也就是 $X\otimes_k k''$ 在这些点的剩余域）都是 $k''$ 的准素扩张。结合（4.5.9），即得推论。
+
+\egas{4.5.11}{推论}
+设 $X$ 为 $k$-预概形，仅有有限多个极大点 $x_i$（$1\leq i\leq r$），并设对每个 $i$，$k$ 在 $k(x_i)$ 中的可分代数闭包 $k'_i$ 在 $k$ 上的次数有限。则存在 $k$ 的有限可分扩域 $L$，使 $X\otimes_k L$ 的各不可约分支均几何不可约。其数目等于 $\sum_i[k'_i:k]$，即 $X$ 的不可约分支的几何数目。
+
+由（2.3.4）及（$0_{\rm I}$，2.1.8）应用于 $X$ 的各不可约分支和它们在 $X\otimes_k L$ 中的逆像，$X\otimes_k L$ 的极大点就是各个纤维 $\Spec(k(x_i)\otimes_k L)$ 的极大点。故只须取 $L$ 为包含各 $k'_i$ 的 $k$ 的一个有限伽罗瓦扩域，再应用（4.5.10）。
+
+特别地，（4.5.11）适用于 $k$ 上任何有限型预概形 $X$。事实上，这时 $X$ 诺特，从而只有有限多个不可约分支，且每个 $k(x_i)$ 都是 $k$ 的有限生成扩域，故 $k$ 在 $k(x_i)$ 中的代数闭包也是有限生成的（[1]，第6-06页引理5）。
+
+\egas{4.5.12}{附注}
+（i）（4.5.2）所定义的概念依赖于基域 $k$。为行文简便，在需要指明基域时，可用“$k$-不可约”（相应地，“$k$-连通”）代替“相对于 $k$ 几何不可约”（相应地，“相对于 $k$ 几何连通”）。要注意，这一在概形理论中十分自然的术语与魏尔的术语恰好相反。魏尔所说的“$k$-不可约”（相应地，“$k$-连通”“$k$-正规”等）指预概形 $X$ 的某种内在性质，与取作“基域”的 $k$ 无关（亦即与所选态射 $X\to\Spec(k)$ 无关）。对于这些性质，我们只说 $X$ 不可约（相应地，连通、正规等）。另一方面，魏尔以“绝对不可约”“绝对连通”“绝对正规”等词指预概形 $X\otimes_k\Omega$ 的相应性质，其中 $\Omega$ 是 $k$ 的一个适当的代数闭扩域。
+
+其术语的缘由在于所取的观点不同。对魏尔而言，“代数簇” $V$ 首先是给定在一个代数闭域 $\Omega$ 上的几何对象。给定一个较小的“定义域” $k$（即给定一个 $k$ 上的概形，经基域扩张到 $\Omega$ 后定义 $V$），对他而言是附加结构，而且在某种意义上是次要的。因此，他在“绝对”或“内在”与“相对于 $k$”之间所作的区分，恰好与我们的相反。\footnote{原注：扎里斯基的观点已较接近我们的观点，他的术语通常与这里引入的术语相容。}
+以下我们将避免使用可能引起混淆的“绝对”一词。在采用上述简略术语（它与通行用语有出入）时，我们将引（4.5.12）以免发生歧义。
+
+（ii）对于 $k$-预概形 $X$ 几何不可约，（4.5.9）给出了一个“双有理”判据，亦即只依赖于泛点的剩余域的判据。对于 $X$ 几何连通，没有类似的判据。例如，取
+\[
+ X=\Spec\bigl(\mathbb R[[T,U]]/(T^2+U^2)\bigr),
+\]
+其中 $T,U$ 是不定元。$X$ 是一个整的 $\mathbb R$-概形，且容易验证它的有理函数域 $k(x)$ 是 $\mathbb C((T))$。$X\otimes_{\mathbb R}\mathbb C$ 分解为两个不可约分支（两条“迷向直线”），它们有一个公共点，即 $\mathbb C[[T,U]]$ 的极大理想 $(T)+(U)$ 在 $\mathbb C[[T,U]]/(T^2+U^2)$ 中的像。因此 $X\otimes_{\mathbb R}\mathbb C$ 连通。令 $X'$ 为 $X$ 中对应于 $\mathbb R[[T,U]]$ 的极大理想 $(T)+(U)$ 的闭点的开补集。则 $X'\otimes_{\mathbb R}\mathbb C$ 不连通，尽管 $X$ 与 $X'$ 有同一个有理函数域。
+
+\egas{4.5.13}{命题}
+设 $X,Y$ 为两个 $k$-预概形，$f:Y\to X$ 为 $k$-态射。设 $Y$ 几何连通且非空，$X$ 连通。则 $X$ 几何连通。
+
+令 $\Omega$ 为 $k$ 的一个代数闭包，$X'=X_{(\Omega)}$、$Y'=Y_{(\Omega)}$、$f'=f_{(\Omega)}:Y'\to X'$。须证 $X'$ 连通。任取 $X'$ 的非空既开又闭子集 $U'$。注意态射 $p:X'\to X$ 和 $q:Y'\to Y$ 为开态射（2.4.10），且由于 $\Omega$ 是 $k$ 的代数扩域，它们也是闭态射（II，6.1.10）。因此 $U=p(U')$ 在 $X$ 中非空且既开又闭，故等于 $X$。因 $Y$ 非空，由（I，3.4.7）知 $V'=f'^{-1}(U')$ 非空。它又是 $Y'$ 的既开又闭子集，而依假设 $Y'$ 连通，故 $V'=Y'$。由此即得 $U'=X'$。否则将同一论证用于既开又闭集 $X'\setminus U'$，便会得到 $f'^{-1}(X'\setminus U')=Y'$，这与 $Y'$ 非空矛盾。
+
+\egas{4.5.13.1}{推论}
+（i）设 $X,Y$ 为两个 $k$-预概形，$f:Y\to X$ 为 $k$-态射。若 $Y$ 几何连通且非空，则 $X$ 中包含 $f(Y)$ 的连通分支 $X_0$ 几何连通。
+
+（ii）设 $X$ 为 $k$-预概形。若 $Y$ 是 $X$ 的一个几何不可约的不可约分支，则 $X$ 中包含 $Y$ 的连通分支 $X_0$ 几何连通。
+
+（i）可以假设 $Y$ 约化。于是 $f$ 分解为 $Y\xrightarrow{g}X_0\xrightarrow{j} X$，这里 $X_0$ 表示以 $X_0$ 为底空间的 $X$ 的约化子预概形（I，5.2.2）。将（4.5.13）用于 $g$ 即可。
+
+（ii）在 $Y$ 上取以它为底空间的子预概形结构，并注意 $Y$ 当然也几何连通，故对典范嵌入 $Y\to X$ 应用（i）即可。
+
+\egas{4.5.14}{推论}
+设 $X$ 为 $k$-预概形。若 $x\in X$ 且 $k(x)$ 是 $k$ 的准素扩张（特别地，若 $x$ 是 $X$ 的有理点），则 $X$ 中 $x$ 所在的连通分支几何连通。
+
+只须对 $Y=\Spec(k(x))$ 及典范态射 $Y\to X$ 应用（4.5.13.1），并注意由（4.5.9）知 $Y$ 几何不可约。
+
+\egas{4.5.15}{命题}
+设 $X$ 为 $k$-预概形，$x$ 为 $X$ 的一点，$k'$ 为 $k$ 在 $k(x)$ 中的可分代数闭包。假设（i）$X$ 连通；（ii）$k'$ 是 $k$ 的有限扩域。
+
+则 $X$ 的连通分支的几何数目至多为 $[k':k]$。若 $k''$ 是包含 $k'$ 的 $k$ 的有限伽罗瓦扩域，则 $X\otimes_k k''$ 的各连通分支均几何连通。
+
+注意，若 $X$ 在 $k$ 上局部有限型，则条件（ii）成立。
+
+由（ii），存在包含 $k'$ 的 $k$ 的有限伽罗瓦扩域 $k''$。置 $X''=X\otimes_k k''$。投影 $p:X''\to X$ 忠实平坦且有限，故为闭态射（II，6.1.10）。所以 $X''$ 的每个连通分支 $X''_\alpha$ 在 $p$ 下的像等于 $X$（2.3.6，ii），从而 $X''_\alpha$ 含有一点 $x''_\alpha\in p^{-1}(x)$。\transnote{原文所引（2.3.6）对底空间的不可约分支族有局部有限假设；此处也可直接论证。有限扩域的投影 $p$ 既开又闭，故 $X''$ 的每个非空既开又闭集都映满连通的 $X$。于是由非空既开又闭集构成的任何有限分割，其块数不超过有限纤维 $p^{-1}(x)$ 的点数。取块数最大的一个分割，则每块连通，故这些块就是连通分支，且各自映满 $X$。}
+但 $p^{-1}(x)$ 的点数等于 $\Spec(k(x)\otimes_k k'')$ 的不可约分支数（I，3.4.9），即 $[k':k]$（4.3.4）。所以 $X''$ 的连通分支数至多为 $[k':k]$。对每个 $x''_\alpha\in p^{-1}(x)$，由（4.3.4）及（I，3.4.9），$k(x''_\alpha)$ 是 $k''$ 的准素扩张。\transnote{原印65页在这里引（4.3.5）；给出这些剩余域为准素扩张的结论在（4.3.4），正文依所用命题改引。}
+故可将（4.5.14）用于 $x''_\alpha$ 及 $X''$，得 $X''$ 的所有连通分支均几何连通。
+
+\egas{4.5.16}{推论}
+设 $X$ 为 $k$-预概形，$(X_\alpha)$ 为它的连通分支族，对每个 $\alpha$ 取 $x_\alpha\in X_\alpha$。假设（i）族 $(X_\alpha)$ 有限；（ii）对每个 $\alpha$，$k$ 在 $k(x_\alpha)$ 中的可分代数闭包 $k'_\alpha$ 是 $k$ 的有限扩域。
+
+则 $X$ 的连通分支的几何数目至多为 $\sum_\alpha[k'_\alpha:k]$，且存在 $k$ 的有限可分扩域 $k''$，使 $X\otimes_k k''$ 的各连通分支均几何连通。
+
+由（i），$X$ 的各连通分支是开集。因此，只须将（4.5.15）应用于 $X$ 在各开集 $X_\alpha$ 上诱导的子预概形。要得到所求扩域 $k''$，取包含所有 $k'_\alpha$ 的 $k$ 的一个有限伽罗瓦扩域即可。
+
+\egas{4.5.17}{推论}
+设 $k$-预概形 $X$ 含有一点 $x$，使 $k$ 在 $k(x)$ 中的可分代数闭包在 $k$ 上有限。则 $X$ 几何连通的充要条件是，对 $k$ 的每个有限可分扩域 $K$，$X\otimes_k K$ 连通。
+
+\egas{4.5.18}{附注}
+我们将在第8节（8.4.5）看到，将（4.5.17）陈述中的假设换为 $X$ 拟紧，其结论仍成立。
+
+\egas{4.5.19}{命题}
+设 $X$ 为 $k$-预概形，$Z$ 为 $X$ 的子集，$k'$ 为 $k$ 的一个代数闭扩域，$X'=X\otimes_k k'$，$p:X'\to X$ 为典范投影。假设 $X'$ 中恰有一个不可约分支 $X'_0$ 包含 $Z'=p^{-1}(Z)$。则 $X'_0=p^{-1}(X_0)$，其中 $X_0=p(X'_0)$ 是 $X$ 的一个包含 $Z$ 的不可约分支，且 $X_0$ 几何不可约。若进一步假设 $X'_0$ 是 $X'$ 中唯一与 $Z'$ 相交的不可约分支，则 $X_0$ 是 $X$ 中唯一与 $Z$ 相交的不可约分支。
+
+为证明 $X'_0=p^{-1}(X_0)$，我们将应用下列引理。
+
+\egas{4.5.19.1}{引理}
+设 $T,T'$ 为两个预概形，$p:T'\to T$ 为态射。考虑预概形 $T''=T'\times_T T'$，令 $p_1,p_2:T''\to T'$ 为两个典范投影。$T'$ 的一个子集 $U'$ 可写成 $p^{-1}(U)$（$U\subseteq T$）的充要条件是 $p_1^{-1}(U')=p_2^{-1}(U')$。
+
+依定义，结构态射 $q:T''\to T$ 等于 $p\circ p_1$ 也等于 $p\circ p_2$，故该条件是必要的。反之，设此条件成立。任取 $u'\in U'$ 及 $t'\in p^{-1}(p(u'))$。由于 $p(t')=p(u')$，存在 $t''\in T''$ 满足 $p_1(t'')=u'$、$p_2(t'')=t'$（I，3.4.7）。因此 $t''\in p_1^{-1}(U')=p_2^{-1}(U')$，故 $t'=p_2(t'')\in U'$，引理得证。
+
+现已证明引理。为证 $X'_0=p^{-1}(X_0)$，构造相对于态射 $p:X'\to X$ 的乘积 $X''=X'\times_X X'$。以 $p_1,p_2$ 表示由 $X''$ 到 $X'$ 的两个典范投影，则所要证明的是 $p_1^{-1}(X'_0)=p_2^{-1}(X'_0)$。置 $S=\Spec(k)$、$S'=\Spec(k')$。注意，若 $S''=S'\times_S S'=\Spec(k'\otimes_k k')$，则亦可写 $X''=X'\times_{S'}S''$。令 $\varphi'':X''\to S''$ 为结构态射。只须证明对每个 $s''\in S''$ 均有
+\[
+ p_1^{-1}(X'_0)\cap\varphi''^{-1}(s'')
+ =p_2^{-1}(X'_0)\cap\varphi''^{-1}(s'').
+\]
+置 $T=\Spec(k(s''))$、$U=X''\times_{S''}T=\varphi''^{-1}(s'')$，令 $v:U\to X''$ 为典范投影。所须证明的就是 $U$ 的两个不可约分支 $U_1=v^{-1}(p_1^{-1}(X'_0))$、$U_2=v^{-1}(p_2^{-1}(X'_0))$（4.4.5）相同。有图
+\begin{equation}
+\begin{tikzcd}[column sep=large]
+ X\arrow[d] & X'\arrow[l,"p"']\arrow[d] &
+ X''\arrow[l,shift right=.75ex,"p_1"']\arrow[l,shift left=.75ex,"p_2"]\arrow[d,"\varphi''"] & U\arrow[l,"v"']\arrow[d]\\
+ S & S'\arrow[l] & S''\arrow[l,shift right=.75ex]\arrow[l,shift left=.75ex] & T\arrow[l]
+\end{tikzcd}\tag{4.5.19.2}
+\end{equation}
+依构造，$U_1$ 与 $U_2$ 都包含 $w^{-1}(Z)$，其中
+\[
+ w=p\circ p_1\circ v=p\circ p_2\circ v.
+\]
+
+取 $k'$ 与 $k(s'')$ 的一个共同扩域 $K$，使得若置 $P=\Spec(K)$，则下列左图交换。置 $Q=X\otimes_k K$，则相应的右图也交换：
+\[
+\begin{tikzcd}
+ S'\arrow[d] & P\arrow[l]\arrow[d]\\
+ S & T\arrow[l]
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}
+ X'\arrow[d,"p"'] & Q\arrow[l,"q"']\arrow[d,"r"]\\
+ X & U\arrow[l,"w"]
+\end{tikzcd}
+\]
+因而 $Q$ 的两个不可约分支 $r^{-1}(U_1)$、$r^{-1}(U_2)$（4.4.5）都包含 $q^{-1}(Z')$。又由（4.4.5），其像 $q(r^{-1}(U_1))$ 与 $q(r^{-1}(U_2))$ 都是 $X'$ 的包含 $Z'$ 的不可约分支。因此这两个像均等于 $X'_0$。由（4.4.5）知 $r^{-1}(U_1)=r^{-1}(U_2)$，最终有 $U_1=U_2$。
+
+由于 $p$ 满射，且 $X'_0$ 支配 $X$ 的一个不可约分支，$X_0=p(X'_0)$ 是 $X$ 的一个包含 $Z$ 的不可约分支。又因 $p^{-1}(X_0)$ 是 $X'$ 的一个不可约分支，故 $X_0$ 几何不可约。
+
+为证最后一个断言，设 $X_1$ 是 $X$ 的另一个与 $Z$ 相交的不可约分支。取 $z\in Z\cap X_1$，可知 $X'$ 有一个与 $Z'$ 相交且支配 $X_1$ 的不可约分支（2.3.5）。但依假设 $X'_0$ 是 $X'$ 中唯一与 $Z'$ 相交的不可约分支，故必有 $X_1=X_0$。
+
+\egas{4.5.19.3}{推论（作者后出增补）}
+设 $k$ 为域，$X$ 是 $k$ 上有限型的不可约预概形，且 $X$ 不是几何不可约的。则 $X$ 有一个在 $X$ 中无处稠密的闭子集 $Y$，包含一切使 $k(x)$ 在 $k$ 上纯不可分的点 $x\in X$，特别是包含 $X$ 的所有 $k$-有理点。\footnote{作者后出增补，见第四分册《勘误与增补》清单三B第20项，原印350页。原指示为将此推论及证明插在第二分册原印67页（4.5.19）之后。}
+
+设 $k'$ 为 $k$ 的一个代数闭包，$X'=X\otimes_k k'$，$p:X'\to X$ 为典范投影。若 $x\in X$ 且 $k(x)$ 在 $k$ 上纯不可分，则 $x$ 上方只有一个点 $x'\in X'$（I，3.4.9）。此点必属于 $X'$ 的至少两个不同的不可约分支。否则由（4.5.19）将推出 $X$ 几何不可约，与假设矛盾。令 $X'_i$（$1\leq i\leq n$）为诺特预概形 $X'$ 的各不可约分支。对 $1\leq i<j\leq n$，置 $X'_{ij}=X'_i\cap X'_j$。集合
+\[
+ Y=p\Bigl(\bigcup_{i<j} X'_{ij}\Bigr)
+\]
+即满足要求。事实上，由于 $p$ 为整态射，且各 $X'_{ij}$ 在 $X'$ 中闭，故 $Y$ 在 $X$ 中闭。另一方面，若 $\xi$ 为 $X$ 的泛点，则 $p^{-1}(\xi)$ 离散，且由各 $X'_i$ 的泛点组成（4.5.11），故与任何 $X'_{ij}$ 均不相交。因此闭集 $Y$ 无处稠密。
+
+\egas{4.5.20}{附注}
+$Z'$ 只包含在 $X'$ 的一个不可约分支 $X'_0$ 中，这一事实并不蕴含 $X_0=p(X'_0)$ 是 $X$ 中唯一包含 $Z$ 的不可约分支。事实上，取 $k=\mathbb R$、$k'=\mathbb C$，以
+\[
+ X_1=\Spec\bigl(\mathbb R[S,T]/(S^2+T^2+1)\bigr),\qquad
+ X_2=\Spec(\mathbb C[T])
+\]
+各取一个非泛点，沿这两个点粘合得到一个 $k$-概形 $X$。\footnote{原注：预概形的“粘合”技术将在第V章详细展开。对于这里考虑的代数曲线情形，可参阅[38]，第68至71页。}
+这两条曲线在各自每个闭点处的局部环的剩余域均同构于 $\mathbb C$。$X_1,X_2$ 可识别为 $X$ 的两个不可约分支。令 $x$ 为它们的公共点，则 $p^{-1}(x)$ 由两个不同的点 $y',z'$ 组成。$p^{-1}(X_1)$ 不可约，而 $p^{-1}(X_2)$ 是 $X'$ 的两个不可约分支 $Y',Z'$ 的不交和，且 $y'\in Y'$、$z'\in Z'$。因此，$p^{-1}(x)$ 全部包含在其中的不可约分支在 $X'$ 中只有一个。
+
+\egas{4.5.21}{命题}
+设 $k$ 为可分闭域，$k'$ 为 $k$ 的一个代数闭包。对每个 $k$-预概形 $X$，典范投影 $X\otimes_k k'\to X$ 是普遍同胚。特别地，$X$ 的各不可约分支（相应地，连通分支）均几何不可约（相应地，几何连通）。
+
+依定义，$k'$ 是 $k$ 的纯不可分扩域。态射 $\Spec(k')\to\Spec(k)$ 整、满射且根式，故第一个断言由（2.4.5，i）得出。结合（4.5.1），即得第二个断言。
+
+\subsection{几何约化的代数预概形}
+
+\egas{4.6.1}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$\Omega$ 为 $k$ 的一个本身是完美域的扩域。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item 对每个约化的 $k$-预概形 $S$，$X\times_k S$ 约化。
+\item 对 $k$ 的每个扩域 $K$，$X\otimes_k K$ 约化。
+\item $X\otimes_k\Omega$ 约化。
+\item 对 $k$ 的每个有限纯不可分扩域 $k'$，$X\otimes_k k'$ 约化。
+\item $X$ 约化，并且对 $X$ 的每个不可约分支 $X_\alpha$，若 $x_\alpha$ 为其泛点，则 $k(x_\alpha)$ 是 $k$ 的可分扩域。
+\end{enumerate}
+显然 a) $\Rightarrow$ b) $\Rightarrow$ c)。因可把 $k'$ 视为 $\Omega$ 的子扩域，由（4.4.1）可知 c) 蕴含 d)。证明 d) 蕴含 e)。取 $k'=k$，首先得到 $X$ 约化。为证 $k(x_\alpha)$ 在 $k$ 上可分，只须证明对每个有限纯不可分扩域 $k'/k$，环 $k(x_\alpha)\otimes_k k'$ 约化（4.3.5）。可设 $X=\Spec(A)$ 为仿射概形，其中 $A$ 是约化 $k$-代数。此时由假设，$A\otimes_k k'$ 约化（I，5.1.4）；$k(x_\alpha)\otimes_k k'$ 是它的一个分式环，因而约化（$0_{\rm I}$，1.2.8）。
+
+最后，为证 e) 蕴含 a)，可设 $X=\Spec(A)$、$S=\Spec(B)$ 均为仿射概形，其中 $A,B$ 是 $k$-代数。各域 $k(x_\alpha)$ 是商环 $A/\mathfrak p_\alpha$ 的分式域，这里 $\mathfrak p_\alpha=\mathfrak j_{x_\alpha}$ 是 $A$ 的各个极小素理想。因按假设 $\bigcap_\alpha\mathfrak p_\alpha=0$，$A$ 嵌入 $\prod_\alpha A/\mathfrak p_\alpha$，从而嵌入 $\prod_\alpha k(x_\alpha)$。同理可把 $B$ 视为某些 $k$ 的扩域的直积 $\prod_\beta L_\beta$ 的子代数。因此 $A\otimes_k B$ 可视为
+\[
+  \Bigl(\prod_\alpha k(x_\alpha)\Bigr)\otimes_k
+  \Bigl(\prod_\beta L_\beta\Bigr)
+\]
+的子代数；此张量积本身又可视为 $\prod_{\alpha,\beta}(k(x_\alpha)\otimes_k L_\beta)$ 的子代数（Bourbaki《代数》第II章，第3版，§7 第7目命题15）。由假设，各 $k(x_\alpha)\otimes_k L_\beta$ 约化（4.3.5），故 $A\otimes_k B$ 也约化。
+
+\egas{4.6.2}{定义}
+若（4.6.1）的等价条件 a) 至 e) 成立，就称 $X$ 在 $k$ 上\emph{可分}（或\emph{几何约化}，或\emph{普遍约化}）。若对 $k$ 的每个扩域 $K$，$X\otimes_k K$ 都整，就称 $k$-预概形 $X$ 在 $k$ 上\emph{几何整}。依（4.6.1），这等价于说 $X$ 在 $k$ 上可分且几何不可约。
+
+若 $\Spec(A)$ 在 $k$ 上可分，就称交换 $k$-代数 $A$ \emph{可分}，即对 $k$ 的每个扩域 $K$，环 $A_{(K)}=A\otimes_k K$ 都约化。注意，当 $A$ 在 $k$ 上的秩有限时，这与 Bourbaki《代数》第VIII章 §7 第5目定义1一致（见同处命题7的推论）。一般情形下两定义有别，因为一个 $k$-代数即使是整环，其根基也可能非零。\transnote{末句的“根基”指 Jacobson 根基。例如局部整环 $k[T]_{(T)}$ 的 Jacobson 根基是 $(T)$，其幂零根基则是零。}
+
+\egas{4.6.3}{推论}
+设 $X$ 为整 $k$-预概形。$X$ 在 $k$ 上几何约化（分别地，几何整）的充要条件是其有理函数域 $R(X)$ 是 $k$ 的可分扩域（分别地，可分且准素的扩域）。
+这立即由（4.5.9）及（4.6.1）得出。
+
+\egas{4.6.4}{推论}
+设 $X$ 为约化的 $k$-预概形。则对每个可分扩域 $k'/k$，$X'=X\otimes_k k'$ 都约化。
+只须在（4.6.1）中用 $\Spec(k')$ 代替 $X$，用 $X$ 代替 $S$，并应用 a) 与 e) 的等价性。
+
+\egas{4.6.5}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 设 $X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域。$X$ 在 $k$ 上几何约化（分别地，几何整）的充要条件是 $X\otimes_k K$ 在 $K$ 上几何约化（分别地，几何整）。
+\item 设 $X,Y$ 为两个 $k$-预概形。若二者在 $k$ 上都几何约化（分别地，都几何整），则 $X\times_k Y$ 亦然。
+\end{enumerate}
+（i）直接来自定义和（4.4.1）。为证（ii）中关于可分性的部分，取 $k$ 的一个代数闭扩域 $\Omega$，则 $(X\times_k Y)\otimes_k\Omega=X\times_k(Y\otimes_k\Omega)$。由于 $Y\otimes_k\Omega$ 约化，依（4.6.1，a），$X\times_k(Y\otimes_k\Omega)$ 也约化。（ii）的其余部分由此及（4.5.8，ii）得出。
+
+\egas{4.6.6}{命题}
+设 $X$ 为有限型 $k$-预概形。存在 $k$ 的一个有限纯不可分扩域 $k'$，使 $(X_{(k')})_{\rm red}$ 在 $k'$ 上几何约化。
+
+因 $X$ 可用有限多个仿射开集 $U_i$ 覆盖，故可约化到 $X$ 仿射的情形。事实上，若对每个 $i$ 都有有限纯不可分扩域 $k_i/k$，使 $(U_i\otimes_k k_i)_{\rm red}$ 在 $k_i$ 上几何约化，则可设这些 $k_i$ 均包含在同一有限纯不可分扩域 $k'/k$ 中。依（I，5.1.8），$(U_i\otimes_k k')_{\rm red}$ 可与 $(U_i\otimes_k k_i)_{\rm red}\otimes_{k_i}k'$ 等同，故由假设它在 $k'$ 上几何约化，因而 $(X\otimes_k k')_{\rm red}$ 亦然。
+
+现设 $X=\Spec(A)$，其中 $A$ 为有限型 $k$-代数，并令 $\Omega$ 为 $k$ 的一个代数闭包。以 $\mathfrak N'$ 记 $A\otimes_k\Omega$ 的幂零根基。由于 $A\otimes_k\Omega$ 是诺特环，理想 $\mathfrak N'$ 由有限多个元素 $y_i=\sum_j x_{ij}\otimes\xi_{ij}$ 生成，其中 $x_{ij}\in A$、$\xi_{ij}\in\Omega$。令 $K$ 为 $\Omega/k$ 中包含所有 $\xi_{ij}$ 的一个有限子扩域，并令 $\mathfrak N$ 为 $A\otimes_k K$ 中由各 $y_i$ 生成的理想，这里把 $A\otimes_k K$ 视为 $A\otimes_k\Omega$ 的子环。显然每个 $y_i$ 在 $A\otimes_k K$ 中幂零。另一方面，因 $\mathfrak N\otimes_K\Omega=\mathfrak N'$，故 $\mathfrak N'\cap(A\otimes_k K)=\mathfrak N$，从而 $\mathfrak N$ 包含 $A\otimes_k K$ 的幂零根基，所以两者相等。由于
+\[
+ (A\otimes_k\Omega)/\mathfrak N'=\bigl((A\otimes_k K)/\mathfrak N\bigr)\otimes_K\Omega ,
+\]
+可见 $(X\otimes_k K)_{\rm red}\otimes_K\Omega$ 约化，因而（4.6.1）$(X_{(K)})_{\rm red}$ 在 $K$ 上几何约化。以 $K$ 在 $\Omega$ 中生成的 $k$ 的准伽罗瓦扩域代替 $K$，由（I，5.1.8）可知，还可设 $K/k$ 准伽罗瓦。因此存在有限纯不可分扩域 $k'/k$，使 $K$ 是 $k'$ 的可分扩域（Bourbaki《代数》第V章 §10 第9目命题14）。由（I，5.1.8），$(X_{(k')})_{\rm red}\otimes_{k'}K$ 同构于 $(X_{(K)})_{\rm red}$，因而几何约化；由（4.6.5，i），$(X_{(k')})_{\rm red}$ 也几何约化。
+
+\egas{4.6.7}{推论}
+若 $K$ 是 $k$ 的有限生成扩域，则存在有限纯不可分扩域 $k'/k$，使半局部环 $K\otimes_k k'$ 的各剩余域在 $k'$ 上可分。
+取一个以 $K$ 为分式域的有限型 $k$-代数 $A$，对 $X=\Spec(A)$ 应用（4.6.6）即可。
+
+\egas{4.6.8}{推论}
+设 $X$ 为有限型 $k$-预概形。存在有限扩域 $k'/k$，使 $(X_{(k')})_{\rm red}$ 在 $k'$ 上几何约化，$X_{(k')}$ 的各不可约分支几何不可约，且 $X_{(k')}$ 的各连通分支几何连通。
+这立即由（4.6.6）、（4.5.10）及（4.5.15）得出。
+
+\egas{4.6.9}{定义}
+设 $k$ 为域，$X$ 为 $k$-预概形，$x\in X$。若对每个扩域 $k'/k$ 以及 $X'=X\otimes_k k'$ 中位于 $x$ 之上的每一点 $x'$，$X'$ 在 $x'$ 处约化（分别地，整），即 $\OO_{X',x'}$ 约化（分别地，是整环），就称 $X$ 在 $x$ 处在 $k$ 上\emph{几何约化}（或\emph{可分}）（分别地，\emph{几何逐点整}）。若 $X$ 在其每一点处都几何逐点整，就称 $X$ \emph{几何逐点整}。这就是说，对每个扩域 $k'/k$，$X\otimes_k k'$ 的所有局部环都是整环（此时也称 $X\otimes_k k'$ \emph{逐点整}）。
+
+注意，$X$ 在 $k$ 上几何约化（4.6.2）的充要条件是它在每一点 $x\in X$ 处在 $k$ 上几何约化。
+
+\egas{4.6.10}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$k'$ 为 $k$ 的扩域，$x'$ 为 $X'=X\otimes_k k'$ 的一点，$x$ 为它在 $X$ 中的像。$X$ 在 $x$ 处在 $k$ 上几何约化（分别地，几何逐点整）的充要条件是 $X'$ 在 $x'$ 处在 $k'$ 上具有相应的性质。特别地，$X$ 在 $k$ 上几何逐点整的充要条件是 $X'$ 在 $k'$ 上几何逐点整。
+
+只须证明第一项断言。必要性显然，现证充分性。设 $X'$ 在 $x'$ 处在 $k'$ 上几何约化（分别地，几何逐点整）；须证 $X$ 在 $x$ 处在 $k$ 上亦然，即对每个扩域 $k''/k$ 和 $X''=X\otimes_k k''$ 中位于 $x$ 之上的每一点 $x''$，$\OO_{X'',x''}$ 约化（分别地，是整环）。在 $X'\times_X X''$ 中存在一点 $z$，其两投影分别为 $x'$ 与 $x''$（I，3.4.7）。以 $s$ 记 $z$ 在 $\Spec(k'\otimes_k k'')$ 中的像（I，3.4.9），置 $K=k(s)$、$Z=X\otimes_k K$，于是可把 $K$ 看成 $k'$ 和 $k''$ 的一个合成域，且可把 $z$ 看成 $Z$ 的一点，在 $X'$、$X''$ 中的像分别为 $x'$、$x''$。由 $X'$ 在 $x'$ 处在 $k'$ 上的假设，环 $\OO_{Z,z}$ 约化（分别地，是整环）。由于 $\OO_{Z,z}$ 是忠实平坦的 $\OO_{X'',x''}$-模，$\OO_{X'',x''}$ 也约化（分别地，是整环）（$0_{\rm I}$，6.5.1）。
+
+\egas{4.6.11}{推论}
+设 $k$ 是完美域（分别地，代数闭域）。$X$ 在 $x$ 处在 $k$ 上几何约化（分别地，几何逐点整）的充要条件是 $\OO_{X,x}$ 约化（分别地，是整环）。
+
+必要性显然。反过来，若该条件成立，则对每个扩域 $k'/k$，$\Spec(\OO_{X,x})\otimes_k k'$ 约化（4.6.4）（分别地，整（4.4.4））。所以对 $X'=X\otimes_k k'$ 中位于 $x$ 之上的每一点 $x'$，局部环 $\OO_{X',x'}$ 同构于 $\Spec(\OO_{X,x})\otimes_k k'$ 的一个局部环，故约化（分别地，是整环）。
+
+\egas{4.6.12}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$x\in X$，$\Omega$ 为 $k$ 的一个本身是完美域的扩域。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item $X$ 在 $x$ 处在 $k$ 上几何约化，即对每个扩域 $k'/k$ 和 $X'=X\otimes_k k'$ 中位于 $x$ 之上的每一点 $x'$，$\OO_{X',x'}$ 约化。
+\item $X\otimes_k\Omega$ 在 $x$ 之上的某一点处约化。
+\item 对每个有限纯不可分扩域 $k'/k$，$X'=X\otimes_k k'$ 在 $x$ 之上的唯一一点处约化。
+\item $\Spec(\OO_{X,x})$ 在 $k$ 上几何约化。
+\item $\OO_{X,x}$ 约化，并且对 $X$ 中包含 $x$ 的每个不可约分支 $Z$，若 $z$ 为其泛点，则 $k(z)$ 是 $k$ 的可分扩域。
+\end{enumerate}
+蕴含关系 d) $\Rightarrow$ a) $\Rightarrow$ b) $\Rightarrow$ c) 都是直接的。对最后一步，须用（4.6.10）、（4.6.11）及 $k$ 的每个纯不可分扩域都同构于 $\Omega/k$ 的一个子扩域这一事实。现证 c) 蕴含 d)。依（4.6.1），只须证明对每个有限纯不可分扩域 $k'/k$，$\OO_{X,x}\otimes_k k'$ 约化。但此环正是 $X'=X\otimes_k k'$ 在 $x$ 之上的唯一一点 $x'$ 处的局部环（I，3.5.8 与 3.5.7），依 c) 它约化。最后，把（4.6.1）中的 b) 与 e) 用于 $\Spec(\OO_{X,x})$，就得到此处 d) 与 e) 的等价性，因为 $X$ 中包含 $x$ 的不可约分支与 $\Spec(\OO_{X,x})$ 的不可约分支一一对应（I，2.4.2）。
+
+\egas{4.6.13}{推论}
+在（4.6.12）的假设下，再设 $X$ 局部诺特。则（4.6.12）的条件 a) 至 e) 也等价于下述条件：
+
+\noindent f) $x$ 有一个在 $k$ 上几何约化的开邻域 $U$。
+
+此条件显然蕴含 $X$ 在 $x$ 处在 $k$ 上几何约化。反之，若后者成立，因 $\OO_{X,x}$ 约化，存在 $x$ 在 $X$ 中的一个约化开邻域 $U$（I，6.1.13）。将 $U$ 取得足够小，还可使它与 $X$ 的每个不包含 $x$ 的不可约分支都不相交。于是由判据（4.6.12，e）并结合（4.6.1，e），可知 $U$ 在 $k$ 上几何约化。
+
+由（4.6.13），当 $X$ 局部诺特时，所有使 $X$ 在该点处在 $k$ 上几何约化的点 $x\in X$ 构成一个开集，它就是 $X$ 在 $k$ 上几何约化的最大开集。
+
+\egas{4.6.14}{}
+由（4.6.10）和（4.6.11），若 $\Omega$ 是 $k$ 的一个代数闭扩域，则 $X$ 在 $x$ 处几何逐点整，等价于 $X\otimes_k\Omega$ 在 $x$ 之上的某一点处整。
+
+$X$ 在 $x$ 处几何逐点整的必要条件是：$X$ 在 $x$ 处整，并且，若 $z$ 是 $X$ 中包含 $x$ 的唯一不可约分支的泛点，则 $k(z)$ 为 $k$ 的可分扩域。这由（4.6.10）得出。例（4.5.12，ii）表明这些条件并不充分。一个充分而非必要的条件是：$X$ 在 $x$ 处几何约化，并且 $x$ 只属于 $X$ 的一个不可约分支，而该分支几何不可约。若 $X$ 还局部诺特，则此时 $x$ 在 $X$ 中有一个几何整的开邻域。
+
+回顾，局部诺特预概形若逐点整，便局部整（I，6.1.13）。因此，若 $k$-预概形 $X$ 在 $k$ 上局部有限型且在 $k$ 上几何逐点整，则对每个扩域 $k'/k$，$X\otimes_k k'$ 局部整（在此情形也称 $X$ \emph{几何局部整}）。
+
+\egas{4.6.15}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 设 $k$ 为域，$X$ 为有限型 $k$-预概形。$X$ 几何逐点整的充要条件是它几何约化，并且它的不可约分支的几何个数等于它的连通分支的几何个数。
+\item 设 $X$ 为 $k$ 上局部有限型的预概形。若 $X$ 在一点 $x$ 处几何逐点整，则 $x$ 有一个几何逐点整的开邻域 $U$。换言之，$X$ 中使 $X$ 在该点处几何逐点整的点 $x$ 构成 $X$ 的开集。
+\end{enumerate}
+（i）给定一个代数闭扩域 $\Omega/k$，$X_{(\Omega)}$ 逐点整（或局部整，由于 $X_{(\Omega)}$ 诺特，两者等价）的充要条件是它约化且连通分支数等于不可约分支数（I，6.1.10）。再应用（4.5.1）、（4.6.1）及（4.6.14）的第一段即得。
+
+（ii）问题在 $X$ 上是局部的，可设 $X$ 在 $k$ 上有限型。又知 $x$ 在 $X$ 中有一个几何约化的开邻域（4.6.13），故可设 $X$ 几何约化。此时存在有限扩域 $k'/k$，使 $X'=X\otimes_k k'$ 约化，且各不可约分支都几何不可约（4.6.8）。令 $p:X'\to X$ 为典范投影，它是有限满射态射。以 $x'_j$（$1\leq j\leq r$）记 $p^{-1}(x)$ 的各点。依假设，$X'$ 在每个 $x'_j$ 处整，所以每个 $x'_j$ 在 $X'$ 中有一个整的开邻域 $V'_j$。由于 $p$ 是闭映射（II，6.1.10），且各 $p(V'_j)$ 都是 $x$ 的邻域，存在 $x$ 的开邻域 $U$，使 $p^{-1}(U)$ 包含在各 $V'_j$ 的并中。因此 $p^{-1}(U)$ 在每一点处整，故局部整。\transnote{原文在此由 $p$ 闭引出各 $p(V'_j)$ 为邻域。取 $U=X\setminus p(X'\setminus\bigcup_j V'_j)$ 即直接由闭性得到所需开邻域。各 $p(V'_j)$ 本身是开邻域，也可由此处的平坦有限表示投影是开映射得到。}
+故 $p^{-1}(U)$ 的不可约分支都是开集，两两不交，而且它们几何不可约（4.5.9）；由（i），$p^{-1}(U)=U\otimes_k k'$ 几何逐点整，再由定义，$U$ 也几何逐点整。
+
+\egas{4.6.16}{命题}
+设 $k$ 为域，$X$ 为局部诺特的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item 对每个有限生成扩域 $k'/k$，置 $X'=X\otimes_k k'$，则 $\F'=\F\otimes_k k'$ 是约化 $\OO_{X'}$-模（3.2.2）。
+\item 对每个有限纯不可分扩域 $k'/k$，$\F'$ 是约化 $\OO_{X'}$-模。
+\item $\F$ 约化，且若 $\mathscr J$ 是 $\OO_X$ 中零化 $\F$ 的理想层，则由 $\mathscr J$ 定义的闭子预概形在 $k$ 上几何约化。
+\end{enumerate}
+若 $X$ 在 $k$ 上局部有限型，上述各条件还等价于下述条件：
+
+\noindent d) 对每个扩域 $k'/k$（或对某个代数闭扩域 $k'/k$），$\F'$ 是约化 $\OO_{X'}$-模。
+
+显然 a) 蕴含 b)。由 b) 首先得到 $\F$ 约化。依（3.2.3），这就是说，若 $Y$ 为 $\OO_X$ 中 $\F$ 的凝聚零化理想层 $\mathscr J$ 所定义的闭子预概形，则 $Y$ 约化，且存在一个无挠凝聚 $\OO_Y$-模 $\G$，它在 $Y$ 的每个不可约分支上的秩为 $1$，并满足 $j_*(\G)=\F$，其中 $j:Y\to X$ 为典范嵌入。对于任意扩域 $k'/k$，因为投影 $X'\to X$ 平坦（2.1.11），$\F'$ 的零化理想层是 $\mathscr J'=\mathscr J\otimes_k k'$。它所定义的 $X'$ 的闭子预概形是 $Y'=Y\otimes_k k'$。若 $j':Y'\to X'$ 为典范嵌入，并置 $\G'=\G\otimes_k k'$，则 $\F'=j'_*(\G')$。再注意，对于使 $X'$ 局部诺特的每个扩域 $k'/k$，$\F'$ 无嵌入相伴素循环（4.2.7）。此外，$Y'$ 的每个极大点 $y'$ 都位于 $Y$ 的某一极大点 $y$ 之上。因 $\G_y\simeq\OO_{Y,y}$，有 $\G'_{y'}\simeq\OO_{Y',y'}$。所以当 $X'$ 局部诺特时，$\F'$ 约化等价于 $Y'$ 约化（3.2.3）。
+
+因此，由（4.6.1，d、b）得到 b) 蕴含 c)，且 c) 蕴含 a)。在 a) 中要求 $k'/k$ 有限生成，只是为了保证 $X'$ 局部诺特。当 $X$ 在 $k$ 上局部有限型时，对 $k$ 的任意扩域 $k'$，$X'$ 都局部诺特；这就证明了在此情形下 d) 与其余条件等价。
+
+\egas{4.6.17}{定义}
+当 $\F$ 满足（4.6.16）的等价条件时，称 $\F$ 在 $k$ 上\emph{几何约化}，或在 $k$ 上\emph{可分}。
+
+\egas{4.6.18}{命题}
+设 $k$ 为域，$X$ 为局部诺特的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item 对每个有限生成扩域 $k'/k$，置 $X'=X\otimes_k k'$，则 $\F'=\F\otimes_k k'$ 是整 $\OO_{X'}$-模（3.2.4）。
+\item 对每个有限扩域 $k'/k$，$\F'$ 是整 $\OO_{X'}$-模。
+\item $\F$ 约化（或整），且若 $\mathscr J$ 是 $\OO_X$ 中 $\F$ 的零化理想层，则由 $\mathscr J$ 定义的闭子预概形几何整。
+\end{enumerate}
+若 $X$ 在 $k$ 上局部有限型，这些条件也等价于下述条件：
+
+\noindent d) 对每个扩域 $k'/k$（或对某个代数闭扩域 $k'/k$），$\F'$ 是整 $\OO_{X'}$-模。
+
+条件 a)、b)、c) 各自都蕴含 $\F$ 整，故 $\Ass(\F)$ 只含一点 $x$，即 $\Supp(\F)$ 的泛点。对每个使 $X'$ 局部诺特的扩域 $k'/k$，$\F'$ 的相伴素循环因而都非嵌入，它们的泛点就是 $\Supp(\F')$ 的极大点，且均位于 $x$ 之上。另一方面，由（4.6.16），a)、b)、c) 各自都蕴含 $\F$ 几何约化。显然 a) 蕴含 b)；而 b) 蕴含 $\Supp(\F)$ 几何不可约（4.5.9），因而蕴含 c)，因为此时由 $\mathscr J$ 所定义的子预概形 $Y$ 几何约化且几何不可约，故几何整。反之，若 $Y$ 几何整，则对每个扩域 $k'/k$，$\Supp(\F')$ 不可约，故若 $X'$ 局部诺特，$\F'$ 就整。这说明 c) 蕴含 a)，且当 $X$ 在 $k$ 上局部有限型时，c) 蕴含 d)。
+
+\egas{4.6.19}{定义}
+当 $\F$ 满足（4.6.18）的等价条件时，称 $\F$ 在 $k$ 上\emph{几何整}。
+
+\egas{4.6.20}{命题}
+设 $k$ 为域，$X$ 为局部诺特的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模。设 $K/k$ 为扩域且 $X\otimes_k K$ 局部诺特。若 $\F$ 在 $k$ 上几何约化（分别地，几何整），则 $\F\otimes_k K$ 在 $K$ 上几何约化（分别地，几何整）。
+
+事实上，对每个有限扩域 $K'/K$，$(X\otimes_k K)\otimes_K K'=X\otimes_k K'$ 局部诺特；而在（4.6.16）和（4.6.18）的证明中已见，由关于 $\F$ 的假设可得 $\F\otimes_k K'$ 约化（分别地，整），结论遂得。
+
+\egas{4.6.21}{命题}
+设 $k$ 为域，$X,Y$ 为局部诺特的两个 $k$-预概形，且 $X\times_k Y$ 局部诺特。设 $\F$ 为凝聚 $\OO_X$-模，$\G$ 为凝聚 $\OO_Y$-模。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $\F$ 几何约化（分别地，几何整）且 $\G$ 约化（分别地，整），则 $\F\otimes_k\G$ 约化（分别地，整）。
+\item 若 $\F,\G$ 都几何约化（分别地，都几何整），则 $\F\otimes_k\G$ 亦然。
+\end{enumerate}
+（i）由（3.2.3）、（4.6.16）和（4.6.18），可只考虑下列情形：$\Supp(\F)=X$、$\Supp(\G)=Y$，$X$ 几何约化（分别地，几何整），$Y$ 约化（分别地，整），$\F,\G$ 都无嵌入相伴素循环，且对 $X$ 的每个极大点 $x$，$\F_x\simeq\OO_x$，对 $Y$ 的每个极大点 $y$，$\G_y\simeq\OO_y$。此时已知 $\F\otimes_k\G$ 无嵌入相伴素循环（4.2.3），其相伴素循环正是 $X\times_k Y$ 的各不可约分支（4.2.5）。故可设 $X,Y$ 不可约。若 $X$ 几何约化而 $Y$ 约化，则已知 $X\times_k Y$ 约化（4.2.4，ii）；若 $X$ 几何整而 $Y$ 整，则 $X\times_k Y$ 还不可约（4.5.8，i），故整。最后，$X\times_k Y$ 的每个极大点 $z$ 都位于 $x$ 与 $y$ 之上，由有关 $\F,\G$ 的假设及（I，9.1.12），$(\F\otimes_k\G)_z\simeq\OO_z$。这就完成了此情形的证明。
+
+（ii）论证类似，只是在此处归结到 $X=\Supp(\F)$、$Y=\Supp(\G)$ 之后，由（4.6.5，ii）可知 $X\times_k Y$ 几何约化（分别地，几何整）。
+
+定义（4.6.18）与（4.6.19）可以局部化。\transnote{此处保留原印的两个编号。关于几何约化模的定义是（4.6.17），其判据为（4.6.16）；关于几何整模的判据和定义分别是（4.6.18）与（4.6.19）。}
+
+\egas{4.6.22}{定义}
+设 $k$ 为域，$X$ 为局部诺特的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模。若对每个有限纯不可分扩域（分别地，每个有限扩域）$k'/k$，$\F\otimes_k k'$ 在 $X\otimes_k k'$ 中位于 $x$ 之上的每一点 $x'$ 处均约化（分别地，整），就称 $\F$ 在点 $x\in X$ 处\emph{几何约化}或\emph{可分}（分别地，\emph{几何逐点整}）；参见（3.2.2）与（3.2.4）。
+
+若 $\F$ 在 $x$ 处约化，则 $x$ 有开邻域 $U$，使 $\F|_U$ 约化（3.2.2）。仿照（4.6.16）的论证可知，$\F$ 在 $x$ 处几何约化，等价于 $\F$ 在 $x$ 处约化且由 $\F$ 的零化理想层 $\mathscr J$ 定义的闭子预概形 $Y$ 在 $x$ 处几何约化。由此可得，$x$ 有开邻域 $U$，使 $\F|_U$ 几何约化（4.6.11）。\transnote{原印引（4.6.11）。此处从点上的几何约化得到几何约化开邻域，直接所用的局部诺特情形是（4.6.13）。若 $x$ 在支集外，$\F$ 在其某邻域上为零，可单独处理。}
+（4.6.16）与（4.6.18）的论证还表明：若 $X$ 在 $k$ 上局部有限型，则 $\F$ 在 $x$ 处几何逐点整，等价于 $\F$ 在 $x$ 处约化且子预概形 $Y$ 在 $x$ 处几何逐点整。
+
+\subsection{代数预概形上准素分解中的重数}
+
+\egas{4.7.1}{引理}
+设 $A,B$ 为局部环，$\mathfrak m$ 为 $A$ 的极大理想，$\rho:A\to B$ 为局部同态。设 $B$ 为平坦 $A$-模，且 $B/\mathfrak mB$ 为有限长度 $B$-模。则 $A$-模 $M$ 有限长的充要条件是 $M_{(B)}=M\otimes_A B$ 作为 $B$-模有限长，并且
+\begin{equation}
+ \operatorname{long}_B(M_{(B)})=\operatorname{long}_A(M)\,\operatorname{long}_B(B/\mathfrak mB).
+ \tag{4.7.1.1}
+\end{equation}
+这是（2.5.5.2）的一个特例。
+
+\egas{4.7.2}{推论}
+设 $A,B$ 为诺特环，$\rho:A\to B$ 为环同态，且 $B$ 为平坦 $A$-模。设 $\mathfrak q$ 为 $B$ 的极小素理想，$\mathfrak p=\rho^{-1}(\mathfrak q)$，$M$ 为有限型 $A$-模。则 $\mathfrak p$ 为 $A$ 的极小素理想，$M_{\mathfrak p}$ 为有限长度 $A_{\mathfrak p}$-模，且
+\begin{equation}
+ \operatorname{long}_{B_{\mathfrak q}}((M_{(B)})_{\mathfrak q})
+ =\operatorname{long}_{A_{\mathfrak p}}(M_{\mathfrak p})\,
+ \operatorname{long}_{B_{\mathfrak q}}(B_{\mathfrak q}/\mathfrak pB_{\mathfrak q}).
+ \tag{4.7.2.1}
+\end{equation}
+事实上，$B_{\mathfrak q}$ 是平坦 $A_{\mathfrak p}$-模（$0_{\rm I}$，6.3.2），同态 $A_{\mathfrak p}\to B_{\mathfrak q}$ 又是局部的，故 $B_{\mathfrak q}$ 是忠实平坦 $A_{\mathfrak p}$-模（$0_{\rm I}$，6.6.2）。由（2.3.5）知 $\mathfrak p$ 在 $A$ 中极小。于是 $A_{\mathfrak p}$ 为阿廷环（Bourbaki《交换代数》第IV章 §2 第5目命题9），故 $M_{\mathfrak p}$ 是有限长度 $A_{\mathfrak p}$-模。（4.7.2.1）遂为（4.7.1.1）的特例。
+
+\egas{4.7.3}{命题}
+设 $k$ 为特征指数为 $p$ 的域，$X$ 为局部诺特的整 $k$-预概形，$K=R(X)$ 为 $X$ 的有理函数域。\footnote{作者后出勘误。第四分册《勘误与增补》清单三A，原印346页（IV，4.7.3）条，将第二分册原印75页的“预概形”改为“$k$-预概形”。}
+设 $k'$ 为 $k$ 的扩域，$(X'_\alpha)$ 为 $X'=X_{(k')}$ 的不可约分支族，$x'_\alpha$ 为 $X'_\alpha$ 的泛点。
+\begin{enumerate}[label=(\roman*)]
+\item 设 $X'$ 局部诺特（当 $X$ 在 $k$ 上局部有限型，或 $k'/k$ 为有限生成扩张时，这一条件成立）。设 $k''$ 为 $k'$ 的任意扩域，$X''=X\otimes_k k''$，$(X''_\beta)$ 为 $X''$ 的不可约分支族，$x''_\beta$ 为 $X''_\beta$ 的泛点。若 $x''_\beta$ 位于 $x'_\alpha$ 之上，则
+\begin{equation}
+ \operatorname{long}(\OO_{x''_\beta})
+ =\operatorname{long}(\OO_{x'_\alpha})\,
+  \operatorname{long}(\OO_{Z'',x''_\beta}),
+ \tag{4.7.3.1}
+\end{equation}
+其中 $Z''=(X'_{\mathrm{red}})\otimes_{k'}k''$。特别地，若 $k''/k'$ 可分且 $Z''$ 局部诺特，则 $\operatorname{long}(\OO_{x''_\beta})=\operatorname{long}(\OO_{x'_\alpha})$。
+\item 若 $X$ 在 $k$ 上局部有限型，或 $k'/k$ 有限生成，则各 $\operatorname{long}(\OO_{x'_\alpha})$ 都是 $p$ 的幂。
+\item 设 $X$ 在 $k$ 上局部有限型。若 $k'$ 为完美域，则各 $\operatorname{long}(\OO_{x'_\alpha})$ 都相等，且只依赖于扩张 $K/k$，与所取完美扩域 $k'$ 无关。此外，存在 $k$ 的有限纯不可分扩域 $k_1$，使得若 $x_1$ 为 $X_1=X\otimes_k k_1$ 的泛点（$X_1$ 不可约），则对所有 $\alpha$ 都有 $\operatorname{long}(\OO_{x'_\alpha})=\operatorname{long}(\OO_{x_1})$。
+\end{enumerate}
+
+（i）回顾（4.2.4），不可约分支 $X'_\alpha$ 只有有限多个，它们与 $K\otimes_k k'$ 的极小素理想 $\mathfrak p_\alpha$ 一一对应，且 $\OO_{x'_\alpha}$ 为阿廷环，同构于 $(K\otimes_k k')_{\mathfrak p_\alpha}$。故这些环只依赖于 $K,k'$ 这两个 $k$ 的扩域（因而在固定 $k'$ 后，对所有有同一有理函数域 $K$ 的整 $k$-预概形都相同）。取 $X'$ 中 $x'_\alpha$ 的仿射邻域的诺特环 $A$，以及 $X''$ 中 $x''_\beta$ 的足够小的仿射邻域的环 $B$，令 $\mathfrak p,\mathfrak q$ 为分别对应于 $x'_\alpha,x''_\beta$ 的极小素理想，取 $M=A$，则由（4.7.2.1）得（4.7.3.1）。注意，$A/\mathfrak p$ 是 $X'_{\mathrm{red}}$ 中 $x'_\alpha$ 的一个仿射邻域的环，且 $B=A\otimes_{k'}k''$。若 $\mathfrak q'=\mathfrak q/\mathfrak p B$，则它是 $B/\mathfrak pB$ 的极小素理想，且
+\[
+ \OO_{Z'',x''_\beta}=(B/\mathfrak pB)_{\mathfrak q'}
+ =B_{\mathfrak q}/\mathfrak pB_{\mathfrak q},
+\]
+这就给出（4.7.3.1）。\transnote{在 $X'$ 中可缩小到避开其他不可约分支的仿射邻域，上方取其整个逆像。对任意 $k''/k'$，$B$ 未必诺特。此时将阿廷局部环 $A_{\mathfrak p}$ 的合成列张量上平坦的 $B_{\mathfrak q}$，各商均为 $B_{\mathfrak q}/\mathfrak pB_{\mathfrak q}$，仍得原乘积公式，允许长度为无穷。}（i）的最后断言来自此时 $Z''$ 约化（4.2.4），故 $\mathfrak pB_{\mathfrak q}=\mathfrak q B_{\mathfrak q}$。
+
+（ii）若 $k'/k$ 有限生成，则有 $k$ 的纯超越扩域 $k'_0$ 使 $k'$ 是 $k'_0$ 的有限扩域。由于 $k'_0/k$ 可分，在（i）中将 $k',k''$ 分别换成 $k,k'_0$，可知能以 $X\otimes_k k'_0$ 替代 $X$，也就是说可设 $k'/k$ 为有限扩张。于是有包含 $k'$ 的有限拟伽罗瓦扩域 $k''/k$。由（4.7.3.1），只须对 $k''$ 证明断言。但 $k''$ 是 $k$ 的某一有限纯不可分扩域 $k_1$ 的可分扩域，故由（i），只需在 $k'=k_1$ 且扩张纯不可分的情形下证明断言。此时已知 $K\otimes_k k_1$ 是只有一个极小素理想的阿廷环（4.3.2）。若 $\overline K$ 为 $K$ 的代数闭包，由（4.7.1.1），$K\otimes_k k_1$ 的长度整除阿廷环 $\overline K\otimes_k k_1$ 的长度。而 $\overline K\otimes_k k_1$ 是阿廷 $\overline K$-代数，只有一个素理想（必为极大理想），模去该理想后的商是 $\overline K$ 的有限扩域，因而必等于 $\overline K$。故 $\overline K\otimes_k k_1$ 的长度等于其在 $\overline K$ 上的秩，即 $[k_1:k]$，这是 $p$ 的幂。
+
+再设 $X$ 在 $k$ 上局部有限型，则对 $k'$ 的任意扩域 $k''$，$X''$ 都局部诺特。取 $k''$ 为 $k'$ 的代数闭扩域，由（4.7.3.1），只须在 $k'$ 代数闭时证明断言。由于此时 $k'$ 是 $k$ 的代数闭包 $\bar k$ 的可分扩域，由（i）又可归结到 $k'=\bar k$ 的情形。以 $X$ 的一个在 $k$ 上有限型的仿射开集替代 $X$，已知存在有限纯不可分扩张 $k_1/k$ 使 $(X\otimes_k k_1)_{\mathrm{red}}$ 在 $k_1$ 上可分（4.6.6），故 $(X\otimes_k k_1)_{\mathrm{red}}\otimes_{k_1}\bar k$ 约化（4.6.4）。由（4.7.3.1）再次归结到 $k'/k$ 有限纯不可分的情形，结论如前。
+
+（iii）注意 $k$ 的任意两个扩域 $k',k''$ 都可嵌入 $k$ 的同一个代数闭扩域中。为证 $k'$ 为完美域时各数 $\operatorname{long}(\OO_{x'_\alpha})$ 所成的集合与所取 $k'$ 无关，只需比较 $k'$ 与 $k'$ 的一个代数闭扩域 $k''$ 的情形。此时 $k''/k'$ 可分，断言由（i）得出。为证各长度都相等，因此可以取 $k'=\bar k$ 为 $k$ 的代数闭包。按（ii）选取 $k$ 的有限纯不可分扩域 $k_1$ 后，各 $x'_\alpha$ 都位于 $X_1=X\otimes_k k_1$ 的唯一泛点之上。由 $k_1$ 的选取，再用（4.7.3.1），便得对一切 $\alpha$ 有 $\operatorname{long}(\OO_{x'_\alpha})=\operatorname{long}(\OO_{x_1})$。
+
+\egas{4.7.4}{定义}
+设 $k$ 为域，$X$ 为整 $k$-预概形，$K$ 为 $X$ 上的有理函数域。称阿廷环 $K\otimes_k k_1$ 的长度的上确界为 $K$（或 $X$）在 $k$ 上的\emph{纯不可分重数}，其中 $k_1$ 遍历 $k$ 的所有有限纯不可分扩域。若 $X$ 的不可约分支的几何个数有限，称这个数为 $K$（或 $X$）在 $k$ 上的\emph{可分重数}；否则定义此重数为 $+\infty$。最后，$K$（或 $X$）在 $k$ 上的\emph{总重数}是 $K$ 在 $k$ 上的纯不可分重数与可分重数的乘积。
+
+注意，设 $p$ 为 $k$ 的特征指数。若 $K$ 在 $k$ 上的纯不可分重数有限，则它是 $p$ 的幂 $q=p^f$，这由（4.7.3，ii）得出。当 $p\ne1$ 时，$f$ 唯一确定，称为 $K$ 在 $k$ 上的\emph{不可分指数}；当 $p=1$ 时，纯不可分重数总是 $1$。
+
+$X$ 在 $k$ 上的纯不可分重数（分别地，可分重数、总重数）为 $1$，意即 $X$ 在 $k$ 上几何约化（分别地，几何不可约、几何整）。
+
+当 $X$ 在 $k$ 上局部有限型时，对 $k$ 的任意完美扩域 $k'$，$X$ 在 $k$ 上的纯不可分重数也等于 $K\otimes_k k'$ 的全分式环 $A$ 在各极小素理想处的局部环 $A_i$ 的共同长度。对 $k$ 的任意代数闭扩域 $\Omega$，$X$ 在 $k$ 上的可分重数等于 $A=K\otimes_k\Omega$ 的极小素理想个数，总重数则为这个 $A$ 在各极小素理想处的局部环 $A_i$ 的长度之和。这三种重数在此情形下都有限。
+
+\egas{4.7.5}{定义}
+设 $k$ 为域，$X$ 为在 $k$ 上局部有限型的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模，$x$ 为 $X$ 中一点，且 $\F_x$ 为有限长度 $\OO_x$-模。称乘积
+\[
+ \lambda_x(\F)=\operatorname{long}_{\OO_x}(\F_x)\,\mu_i(k(x)\mid k)
+\]
+为 $\F$ 在 $x$ 处（相对于 $k$）的\emph{几何长度}，或称为 $x$ 对 $\F$ 的\emph{纯不可分重数}。其中 $\mu_i(k(x)\mid k)$ 为 $k(x)$ 在 $k$ 上的纯不可分重数。
+
+当 $X$ 整而 $x$ 为其泛点时，$\operatorname{long}(\OO_x)=1$，故 $x$ 对 $\OO_X$ 的纯不可分重数即（4.7.4）所定义的 $X$ 在 $k$ 上的纯不可分重数。
+
+\egas{4.7.6}{命题}
+设 $0\to\F'\to\F\to\F''\to0$ 为凝聚 $\OO_X$-模的正合列。若在一点 $x\in X$，$\F$ 的几何长度 $\lambda_x(\F)$ 有定义，则 $\F',\F''$ 在 $x$ 处的几何长度 $\lambda_x(\F'),\lambda_x(\F'')$ 也都有定义，反之亦然。并且
+\begin{equation}
+ \lambda_x(\F)=\lambda_x(\F')+\lambda_x(\F'').\tag{4.7.6.1}
+\end{equation}
+这立即由定义得出，因为 $\operatorname{long}(\F_x)$ 有限当且仅当 $\operatorname{long}(\F'_x)$ 与 $\operatorname{long}(\F''_x)$ 均有限，且 $\operatorname{long}(\F_x)=\operatorname{long}(\F'_x)+\operatorname{long}(\F''_x)$。
+
+\egas{4.7.7}{}
+在（4.7.5）的假设下，使 $\F_x$ 为非零有限长度 $\OO_x$-模的点 $x\in X$ 恰好是 $\Supp(\F)$ 的极大点（见（3.1.2））。由于问题在 $X$ 上是局部的，此结论见 Bourbaki《交换代数》第IV章 §2 第5目命题7的推论2。已知存在以 $\Supp(\F)$ 为底空间的闭子预概形 $Y$ 和凝聚 $\OO_Y$-模 $\G$，使得 $\F=j_*(\G)$，其中 $j:Y\to X$ 为典范嵌入。若 $x$ 为 $Y$ 的极大点，则 $\F$ 与 $\G$ 在 $x$ 处的几何长度相等，因为 $\OO_{X,x}$ 和 $\OO_{Y,x}$ 有相同的剩余域。由此得几何长度的如下刻画。
+
+\egas{4.7.8}{命题}
+在（4.7.5）的假设下，设 $x$ 为 $\Supp(\F)$ 的极大点。取 $k$ 的完美扩域 $k'$，置 $X'=X\otimes_k k'$、$\F'=\F\otimes_k k'$。则对 $\Supp(\F')$ 中每个在 $x$ 之上的极大点 $x'$，$\F$ 在 $x$ 处的几何长度 $\lambda_x(\F)$ 都等于 $\OO_{x'}$-模 $\F'_{x'}$ 的长度。此外，存在 $k$ 的有限纯不可分扩域 $k_1$，使得置 $X_1=X\otimes_k k_1$、$\F_1=\F\otimes_k k_1$ 后，对 $\Supp(\F_1)$ 中每个在 $x$ 之上的极大点 $x_1$，$\lambda_x(\F)$ 都等于 $\OO_{x_1}$-模 $(\F_1)_{x_1}$ 的长度。
+
+由（4.7.7）的说明，只须考虑 $x$ 为 $X$ 的极大点的情形。又因问题在 $X$ 上是局部的，可设 $X=\Spec(A)$ 为仿射诺特概形，$\F=\widetilde M$，其中 $M$ 为有限型 $A$-模。设 $B=A\otimes_k k'$，$\mathfrak p$（分别地，$\mathfrak q$）为 $A$（分别地，$B$）中与 $x$（分别地，$x'$）对应的极小素理想。由公式（4.7.2.1）得
+\[
+ \operatorname{long}_{\OO_{x'}}(\F'_{x'})
+ =\operatorname{long}_{\OO_x}(\F_x)\,
+ \operatorname{long}_{B_{\mathfrak q}}(B_{\mathfrak q}/\mathfrak pB_{\mathfrak q}).
+\]
+由于 $k(x)=A_{\mathfrak p}/\mathfrak pA_{\mathfrak p}$，与（4.7.3）相同的论证表明，右端第二因子等于局部环 $(B/\mathfrak pB)_{\mathfrak q'}$ 的长度，其中 $\mathfrak q'=\mathfrak q/\mathfrak pB$。此环为 $(A/\mathfrak p)\otimes_k k'$ 在一个极小素理想处的局部环，故也是 $k(x)\otimes_k k'$ 的全分式环的一个局部环。按定义，这个环的长度等于 $\mu_i(k(x)\mid k)$，这就给出第一个断言。以 $k_1$ 替代 $k'$，再用（4.7.3，iii），同理得到第二个断言。
+
+若 $x$ 是 $\Supp(\F)$ 的极大点，也称 $\F$ 在 $x$ 处的几何长度为 $\F$ 的极大相伴素循环 $\overline{\{x\}}$ 的\emph{纯不可分重数}。
+
+\egas{4.7.9}{推论}
+在（4.7.5）的假设下，设 $k'$ 为 $k$ 的扩域，$X'=X\otimes_k k'$，$\F'=\F\otimes_k k'$。设 $Z$ 为 $\Supp(\F)$ 的一个不可约分支，$Z'$ 为 $\Supp(\F')$ 的一个支配 $Z$ 的不可约分支（4.2.7）。则 $Z$ 对 $\F$ 的纯不可分重数等于 $Z'$ 对 $\F'$ 的纯不可分重数。
+
+只须取 $k'$ 的一个完美扩域 $k''$，置 $X''=X\otimes_k k''$、$\F''=\F\otimes_k k''$，并在 $\Supp(\F'')$ 中取 $Z'$ 的泛点之上的极大点 $x''$。由（4.7.8），$\operatorname{long}(\F''_{x''})$ 同时等于 $Z$ 和 $Z'$ 的上述重数。
+
+\egas{4.7.10}{命题}
+设 $k$ 为域，$X$ 为在 $k$ 上局部有限型的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模，$x$ 为 $X$ 的一点，$z_i$ 为 $\Supp(\F)$ 中含 $x$ 的各不可约分支的泛点。$\F$ 在 $x$ 处几何约化（4.6.22）的充要条件是 $x$ 不属于 $\F$ 的任何嵌入相伴素循环，且对每个 $i$，$\F$ 在 $z_i$ 处的几何长度 $\lambda_{z_i}(\F)$ 等于 $1$。
+
+先证充分性。若 $k'/k$ 为有限扩张，$x'$ 为 $X'=X\otimes_k k'$ 中 $x$ 之上的一点，且 $\F'=\F\otimes_k k'$，则由（4.2.7）知，$x'$ 不属于 $\F'$ 的任何嵌入相伴素循环。此外，由（4.7.8），在 $\Supp(\F')$ 的每个含 $x'$ 的不可约分支的泛点 $z'_j$，$\F'$ 的几何长度都为 $1$，因为由（2.3.4），这样的点位于某个 $z_i$ 之上。于是更有 $\operatorname{long}(\F'_{z'_j})=1$，这证明 $\F'$ 在 $x'$ 处约化。
+
+反之，先由（4.2.7）知，若对 $k$ 的某个有限扩域 $k'$，$\F'$ 在 $X'$ 中 $x$ 之上的一切点 $x'$ 处都约化，则 $x$ 不属于 $\F$ 的任何嵌入相伴素循环。再对某个 $z_i$ 代替 $x$ 应用（4.7.8），取 $k'$ 为该命题中的 $k_1$，则由 $\F$ 在 $x$ 处几何约化的假设便得 $\lambda_{z_i}(\F)=1$。
+
+\egas{4.7.11}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形，$\F$ 为凝聚 $\OO_X$-模，$k'$ 为 $k$ 的扩域，$X'=X\otimes_k k'$，$\F'=\F\otimes_k k'$，$x$ 为 $X$ 的一点，$x'$ 为 $X'$ 中 $x$ 之上的一点。$\F$ 在 $x$ 处几何约化（分别地，几何逐点整）的充要条件是 $\F'$ 在 $x'$ 处几何约化（分别地，几何逐点整）。
+
+$\Supp(\F')$ 中含 $x'$ 的每个不可约分支都支配 $\Supp(\F)$ 中一个含 $x$ 的不可约分支，反之，后者中的每一个也都由前者中的一个支配（（4.2.7，i）及（2.3.4））。所以关于可分性的断言由（4.2.7，ii）、（4.7.9）及（4.7.10）得出。设 $Y$ 为由 $\F$ 的零化理想 $\mathscr J$ 定义的 $X$ 的闭子预概形，于是 $Y'=Y\otimes_k k'$ 是 $X'$ 中由 $\F'$ 的零化理想 $\mathscr J'=\mathscr J\otimes_k k'$ 定义的闭子预概形。$\F$（分别地，$\F'$）在 $x$（分别地，$x'$）处几何逐点整，意即 $\F$（分别地，$\F'$）在该点几何约化，且 $Y$（分别地，$Y'$）在该点几何逐点整。由已经证明的关于可分性的断言，无论假设 $\F$ 在 $x$ 处几何逐点整，或假设 $\F'$ 在 $x'$ 处几何逐点整，都推出 $x$ 在 $Y$ 中有一个可分的邻域，结论遂由（4.6.10）得出。
+
+\egas{4.7.12}{定义}
+设 $k$ 为域，$X$ 为在 $k$ 上局部有限型的 $k$-预概形，$\F$ 为凝聚 $\OO_X$-模，$x$ 为 $\F$ 的支集的极大点。称 $x$ 对 $\F$ 的纯不可分重数与 $k(x)$ 在 $k$ 上的可分重数的乘积为 $x$（或素循环 $\overline{\{x\}}$）对 $\F$（相对于 $k$）的\emph{总重数}。
+
+换言之，$x$ 对 $\F$ 的总重数是长度 $\operatorname{long}_{\OO_x}(\F_x)$ 与 $k(x)$ 在 $k$ 上的总重数的乘积（4.7.4）。沿用（4.7.11）的记号，$x$ 对 $\F$ 的总重数等于 $\Supp(\F')$ 中 $x$ 之上各极大点 $x'_i$ 对 $\F'$ 的总重数之和。此外，存在 $k$ 的一个有限扩域 $k'$，使 $x$ 对 $\F$ 的总重数等于 $\sum_i\operatorname{long}(\F'_{x'_i})$。
+
+\egas{4.7.13}{命题}
+用（4.7.10）的假设与记号。若 $x$ 只属于 $\F$ 的一个相伴素循环（它必非嵌入），且此循环的泛点 $z$ 对 $\F$ 的总重数为 $1$，则 $\F$ 在 $x$ 处几何逐点整。
+
+事实上，若 $k'/k$ 为有限扩张，$x'$ 为 $X'=X\otimes_k k'$ 中位于 $x$ 之上的一点，且 $\F'=\F\otimes_k k'$，则 $x'$ 只能属于 $\F'$ 的一个相伴素循环，因为由假设，$\Supp(\F')$ 中位于 $z$ 之上的极大点只有一个。此外，由（4.7.10），$\F$ 在 $x$ 处几何约化，结论即得。\transnote{原印80页证明提到 $x'$ 所属的循环时印作 $\F$ 的相伴素循环；其所在空间为 $X'$，故补撇作 $\F'$。}
+
+\subsection{定义域}
+
+\egap{4.8.1}
+给定预概形 $X$，在本小节中用 $\mathfrak S(X)$ 表示 $X$ 的子预概形所成的集合，并照常用 $\mathfrak P(X)$ 表示 $X$ 的底空间的所有子集所成的集合。对任意拟凝聚 $\OO_X$-模 $\F$，用 $\Phi(\F)$ 表示 $\F$ 的拟凝聚 $\OO_X$-子模所成的集合。
+
+\egap{4.8.2}
+设 $k$ 为域，$X,Y$ 为两个 $k$-预概形，$\F,\G$ 为两个拟凝聚 $\OO_X$-模，$K,K'$ 为 $k$ 的两个扩域，且 $K'\subseteq K$。对应于态射 $\Spec(K)\to\Spec(K')$，有如下典范映射：
+\begin{align}
+ \Phi(\F\otimes_k K')&\longrightarrow\Phi(\F\otimes_k K),\tag{4.8.2.1}\\
+ \Hom(\F\otimes_k K',\G\otimes_k K')&\longrightarrow\Hom(\F\otimes_k K,\G\otimes_k K),\tag{4.8.2.2}\\
+ \mathfrak S(X_{(K')})&\longrightarrow\mathfrak S(X_{(K)}),\tag{4.8.2.3}\\
+ \Hom_{K'}(X_{(K')},Y_{(K')})&\longrightarrow\Hom_K(X_{(K)},Y_{(K)}),\tag{4.8.2.4}\\
+ \mathfrak P(X_{(K')})&\longrightarrow\mathfrak P(X_{(K)}).\tag{4.8.2.5}
+\end{align}
+设 $p_X:X_{(K)}\to X_{(K')}$ 为典范投影，则（4.8.2.5）是 $M\mapsto p_X^{-1}(M)$；同理，（4.8.2.3）是 $Z\mapsto p_X^{-1}(Z)=Z\otimes_{K'}K$（I，4.4.1）。（4.8.2.1）是
+\[
+ \HH\longmapsto p_X^*(\HH)=\HH\otimes_{\OO_{X_{(K')}}}\OO_{X_{(K)}} ,
+\]
+（4.8.2.2）是 $u\mapsto p_X^*(u)$，最后（4.8.2.4）是 $f\mapsto f_{(K)}$。
+
+以 $\varepsilon_{K,K'}$ 表示这些典范映射中的任一种。显然，若 $K'',K',K$ 为 $k$ 的三个扩域且 $K''\subseteq K'\subseteq K$，则
+\begin{equation}
+ \varepsilon_{K,K''}=\varepsilon_{K,K'}\circ\varepsilon_{K',K''}.\tag{4.8.2.6}
+\end{equation}
+
+\egas{4.8.3}{命题}
+典范映射（4.8.2.1）至（4.8.2.5）都是单射。
+
+事实上，已知 $p_X$ 忠实平坦且拟紧。由于 $p_X$ 为满射，（4.8.2.5）为单射。（4.8.2.1）的单射性由（2.2.2）得出，（4.8.2.2）的由（2.2.7）得出，（4.8.2.3）的由（2.2.15）得出，最后（4.8.2.4）的由（2.2.16）得出。
+
+\egas{4.8.4}{定义}
+沿用（4.8.2）的记号。称 $\F\otimes_k K$ 的一个拟凝聚 $\OO_{X_{(K)}}$-子模（分别地，一个同态 $\F\otimes_k K\to\G\otimes_k K$，$X_{(K)}$ 的一个子预概形，一个 $K$-态射 $X_{(K)}\to Y_{(K)}$，$X_{(K)}$ 的一个子集）\emph{在 $K'$ 上有定义}，若它属于映射（4.8.2.1）（分别地，（4.8.2.2）、（4.8.2.3）、（4.8.2.4）、（4.8.2.5））的像。这时称 $K'$ 是所考虑对象的一个\emph{定义域}。
+
+显然，对于（4.8.2.1）至（4.8.2.5）这五个映射中任一映射的到达集的每个元素，$K$ 自身都是一个定义域。不过，设 $Z$ 为 $K$-预概形，例如要说一个拟凝聚 $\OO_Z$-模 $\HH$“在 $K$ 的子域 $K'$ 上有定义”，必须已经给定 $K$ 的子域 $k$ 上的一个预概形 $X$，使 $Z$ 以 $X_{(K)}$ 的形式给出，还须把 $\HH$ 作为一个 $\OO_Z$-模的子模给出，而该模已写成 $\F\otimes_k K$ 的形式，其中 $\F$ 是拟凝聚 $\OO_X$-模。对其他概念也有类似的说明。由（4.8.2.6），（4.8.2）中某个映射的到达集的元素若在 $K'$ 上有定义，则它在每个满足 $K'\subseteq K''\subseteq K$ 的域 $K''$ 上也有定义。最后，沿用（4.8.2.6）的记号，若 $K_1$ 是 $K$ 的扩域，则 $\varepsilon_{K,K'}$ 的到达集的一个元素在 $K'$ 上有定义的充要条件是其在 $\varepsilon_{K_1,K}$ 下的像在 $K'$ 上有定义，这是因为
+$\varepsilon_{K_1,K'}=\varepsilon_{K_1,K}\circ\varepsilon_{K,K'}$。
+
+\egas{4.8.5}{命题}
+沿用（4.8.2）的记号，设 $(X_\alpha)$ 为 $X$ 的一个开覆盖。一个元素 $\HH\in\Phi(\F\otimes_k K)$（分别地，$u\in\Hom(\F\otimes_k K,\G\otimes_k K)$，$Z\in\mathfrak S(X_{(K)})$，$M\in\mathfrak P(X_{(K)})$）在 $K'$ 上有定义的充要条件是，对所有 $\alpha$，$\HH|_{(X_\alpha)_{(K)}}$（分别地，$u|_{(X_\alpha)_{(K)}}$，$Z\cap(X_\alpha)_{(K)}$，$M\cap(X_\alpha)_{(K)}$）都在 $K'$ 上有定义。
+
+这直接来自（4.8.2.1）、（4.8.2.2）、（4.8.2.3）及（4.8.2.5）的单射性。例如，设对每个 $\alpha$ 都有 $(\F|_{X_\alpha})\otimes_k K'$ 的拟凝聚 $\OO_{(X_\alpha)_{(K')}}$-子模 $\HH'_\alpha$ 使得 $\HH|_{(X_\alpha)_{(K)}}=\HH'_\alpha\otimes_{K'}K$。则对任意两个指标 $\alpha,\beta$，写 $U=X_\alpha\cap X_\beta$，有
+\[
+ \HH|_{U_{(K)}}=
+ (\HH'_\alpha|_{U_{(K')}})\otimes_{K'}K=
+ (\HH'_\beta|_{U_{(K')}})\otimes_{K'}K .
+\]
+故必有 $\HH'_\alpha|_{U_{(K')}}=\HH'_\beta|_{U_{(K')}}$。于是有 $\F\otimes_k K'$ 的一个拟凝聚 $\OO_{X_{(K')}}$-子模 $\HH'$，使得对每个 $\alpha$ 都有 $\HH'|_{(X_\alpha)_{(K')}}=\HH'_\alpha$，故 $\HH=\HH'\otimes_{K'}K$。其余各情形的论证相同。
+
+\egas{4.8.6}{引理}
+设 $k$ 为域，$K$ 为 $k$ 的扩域，$A$ 为 $k$-代数，$M$ 为 $A$-模，$\overline N$ 为 $M_{(K)}$ 的 $A_{(K)}$-子模，$K'$ 为 $K/k$ 的子扩域。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item $\overline N$ 可写为 $N'\otimes_{K'}K$，其中 $N'$ 是 $M_{(K')}$ 的 $A_{(K')}$-子模。
+\item 置 $X=\Spec(A)$。在 $X_{(K)}=\Spec(A_{(K)})$ 上，拟凝聚 $\OO_{X_{(K)}}$-模 $\widetilde{\overline N}$ 在 $K'$ 上有定义。
+\item $\overline N$ 可写为 $N'\otimes_{K'}K$，其中 $N'$ 是 $M_{(K')}$ 的一个 $K'$-向量子空间。
+\end{enumerate}
+a）与 b）的等价性由（I，1.6.5）立即得出。显然 a）蕴含 c）。反过来，若 c）成立，则在作典范等同后可写 $N'=\overline N\cap M_{(K')}$。依假设，$\overline N$ 和 $M_{(K')}$ 都是 $A_{(K')}$-模，故 $N'$ 也是。
+
+\egas{4.8.7}{推论}
+在（4.8.6）的假设下，使得（4.8.6）的等价条件成立的、包含 $k$ 的 $K$ 的子域中存在一个最小者 $K'$。
+
+只须对条件 c）证明此事，而它由 Bourbaki《代数》第II章第3版 §8 第6目命题6得出。
+
+\egas{4.8.8}{引理}
+沿用（4.8.2）的记号。
+\begin{enumerate}[label=(\roman*)]
+\item 设 $\bar u:\F\otimes_k K\to\G\otimes_k K$ 是 $\OO_{X_{(K)}}$-模同态，$\overline{\HH}\subseteq(\F\otimes_k K)\oplus(\G\otimes_k K)$ 为它的图。$\bar u$ 在 $K'$ 上有定义的充要条件是 $\overline{\HH}$ 在 $K'$ 上有定义。
+\item 设 $\overline Z$ 是 $X_{(K)}$ 的闭子预概形，$\overline{\J}$ 是 $\OO_{X_{(K)}}$ 中定义 $\overline Z$ 的拟凝聚理想。$\overline Z$ 在 $K'$ 上有定义的充要条件是 $\overline{\J}$ 在 $K'$ 上有定义。
+\item 设 $\bar f:X_{(K)}\to Y_{(K)}$ 是 $K$-态射，$\overline Z$ 是 $X_{(K)}\times_K Y_{(K)}$ 中作为 $\bar f$ 的图的子预概形（I，5.3.11）。$\bar f$ 在 $K'$ 上有定义的充要条件是 $\overline Z$ 在 $K'$ 上有定义。
+\end{enumerate}
+断言（ii）由（I，4.4.5）立即得出。（iii）的必要性显然。反之，设 $\overline Z=Z'_{(K)}$，其中 $Z'$ 是 $(X\times_k Y)_{(K')}$ 的子预概形。令 $p':Z'\to X_{(K')}$ 为第一投影在 $Z'$ 上的限制。已知 $p'_{(K)}$ 是预概形的同构，故 $p'$ 也是同构（2.7.1，viii）。这就是说（I，5.3.11），$Z'$ 是一个 $K'$-态射 $f':X_{(K')}\to Y_{(K')}$ 的图，于是 $\bar f=f'_{(K)}$（I，5.3.12）。\transnote{原印82页在此段开头写 $\overline Z=Z'_{(K')}$。由 $Z'$ 的基域为 $K'$ 而 $\overline Z$ 的基域为 $K$，改读 $Z'_{(K)}$。同页本段末等式左端作 $f$，依（iii）陈述及其图的记号读作 $\bar f$。}
+
+最后，为证（i），依（4.8.5）可设 $X=\Spec(A)$ 为仿射概形，$\F=\widetilde M$，$\G=\widetilde N$，其中 $M,N$ 是 $A$-模，并且 $\bar u=\widetilde{\bar v}$，其中 $\bar v:M_{(K)}\to N_{(K)}$ 是 $A_{(K)}$-模同态。设 $\bar v$ 的图具有 $P'_{(K)}$ 的形式，其中 $P'$ 为 $M_{(K')}\oplus N_{(K')}$ 的 $A_{(K')}$-子模。令 $p':P'\to M_{(K')}$ 为第一投影在 $P'$ 上的限制。已知 $p'\otimes1_K$ 是 $A_{(K)}$-模同构，故由忠实平坦性（$0_{\rm I}$，6.4.1），$p'$ 是 $A_{(K')}$-模同构。这表明 $P'$ 是一个 $A_{(K')}$-模同态 $v':M_{(K')}\to N_{(K')}$ 的图，且显然 $\bar v=v'\otimes1_K$。\transnote{原印82页证明末行最后一个恒等映射的下标作 $K'$。这里从 $K'$ 扩张标量至 $K$，正如同一证明前文的 $p'\otimes1_K$，故读作 $K$。}
+
+\egas{4.8.9}{命题}
+设 $k$ 为域，$K$ 为 $k$ 的扩域，$X$ 为 $k$-预概形，$\F$ 为拟凝聚 $\OO_X$-模。设 $\overline{\HH}$ 为 $\F\otimes_k K$ 的一个拟凝聚 $\OO_{X_{(K)}}$-子模。则 $\overline{\HH}$ 有最小定义域。
+
+当 $X$ 仿射时，这个断言就是（4.8.7）。在一般情形下，取 $X$ 的一个仿射开覆盖 $(X_\alpha)$。由上知，对每一 $\alpha$，在包含 $k$ 且使 $\overline{\HH}|_{(X_\alpha)_{(K)}}$ 有定义的 $K$ 的子域中有一个最小者 $K'_\alpha$。依（4.8.5），由各 $K'_\alpha$ 生成的 $K$ 的子域就是 $\overline{\HH}$ 的最小定义域。
+
+\egas{4.8.10}{推论}
+沿用（4.8.9）的记号，再设 $\G$ 为另一个拟凝聚 $\OO_X$-模，$\bar u:\F\otimes_k K\to\G\otimes_k K$ 为 $\OO_{X_{(K)}}$-模同态。则 $\bar u$ 有最小定义域。
+
+事实上，依（4.8.8），这样的域也就是 $\bar u$ 的图的最小定义域，而后者的存在性由（4.8.9）得出。
+
+\egas{4.8.11}{推论}
+设 $k$ 为域，$X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域，$\overline Z$ 为 $X_{(K)}$ 的闭子预概形。则 $\overline Z$ 有最小定义域。
+
+事实上，若 $\overline{\J}$ 是 $\OO_{X_{(K)}}$ 中定义 $\overline Z$ 的拟凝聚理想，则依（4.8.8），这等价于 $\overline{\J}$ 有最小定义域，而后者由（4.8.9）得出。
+
+\egas{4.8.12}{推论}
+设 $k$ 为域，$X,Y$ 为两个 $k$-预概形，其中 $Y$ 分离，$K$ 为 $k$ 的扩域，$\bar f:X_{(K)}\to Y_{(K)}$ 为 $K$-态射。则 $\bar f$ 有最小定义域。
+
+事实上，依（4.8.8），这样的域存在，等价于 $\bar f$ 的图 $\overline Z$ 有最小定义域。由于 $\overline Z$ 是 $(X\times_k Y)_{(K)}$ 的闭子预概形（I，5.4.3），由（4.8.11）知其最小定义域存在。
+
+\egas{4.8.13}{命题}
+在（4.8.11）的假设下，再设 $X$ 在 $k$ 上有限型；在（4.8.9）的假设下，再设 $X$ 在 $k$ 上有限型且 $\F$ 凝聚；在（4.8.10）的假设下，再设 $X$ 在 $k$ 上有限型且 $\F,\G$ 均凝聚；在（4.8.12）的假设下，再设 $X,Y$ 均在 $k$ 上有限型。则 $\overline Z$（分别地，$\overline{\HH}$、$\bar u$、$\bar f$）的最小定义域为 $k$ 的有限生成扩域。
+
+只须处理（4.8.9）的情形。因 $X$ 是有限多个在 $k$ 上有限型的仿射开集之并，又可设 $X$ 仿射。沿用（4.8.6）的记号，问题归结为证明：若 $A$ 是有限型 $k$-代数，$M$ 是有限型 $A$-模，则 $K/k$ 有一个在 $k$ 上有限生成的子扩域 $K'$，满足 a）、b）或 c）的条件（有限生成扩域的任意子扩域仍是有限生成的）。
+取 $A$-模 $M$ 的一组生成元 $(m_i)_{1\leq i\leq n}$。$A$ 为诺特环，$A_{(K)}$ 也是诺特环，\transnote{此处 $A_{(K)}$ 的诺特性用到命题中 $A$ 是有限型 $k$-代数，从而 $A_{(K)}$ 是有限型 $K$-代数。}故 $\overline N$ 是有限型 $A_{(K)}$-模，可以取其有限组生成元 $n_j$（$1\leq j\leq r$），满足
+\[
+ n_j=\sum_i(m_i\otimes1)b_{ij},\qquad b_{ij}\in A_{(K)} .
+\]
+每个 $b_{ij}$ 又可写作 $b_{ij}=\sum_h a_{ijh}\otimes c_{ijh}$，其中 $a_{ijh}\in A$，$c_{ijh}\in K$。显然，在 $k$ 上由这些 $c_{ijh}$ 生成的扩域 $K'$ 即满足要求。
+
+\egas{4.8.14}{命题}
+设 $k$ 为域，$X$ 为有限型 $k$-预概形，$K$ 为 $k$ 的一个扩域，并包含 $k$ 的一个完美扩域。则 $X_{(K)}$ 的闭子预概形 $(X_{(K)})_{\mathrm{red}}$ 的最小定义域是 $k$ 的有限纯不可分扩域。
+
+设 $p$ 为 $k$ 的特征指数。由假设 $K$ 包含 $k'=k^{p^{-\infty}}$。已知 $(X_{(k')})_{\mathrm{red}}$ 在 $k'$ 上几何约化（4.6.1），故 $(X_{(k')})_{\mathrm{red}}\otimes_{k'}K$ 约化，从而等于 $(X_{(K)})_{\mathrm{red}}$（I，5.1.8）。换言之，$k'$ 是 $(X_{(K)})_{\mathrm{red}}$ 的一个定义域。由于 $k'$ 是 $k$ 的代数扩域，结论遂由（4.8.13）得出。
+
+\egas{4.8.15}{附注}
+（i）若不假设 $K$ 包含 $k$ 的一个完美扩域，（4.8.14）的结论就未必成立。例如，设 $k_0$ 是特征 $p>0$ 的域，$k$ 为两个不定元的有理函数域 $k_0(s,t)$，令 $L=k(s^{1/p},t^{1/p})$，$X=\Spec(L)$。另取第三个不定元 $u$，令 $K=k(u,s^{1/p}+ut^{1/p})$。容易验证，$k$ 在 $K$ 中代数闭，且 $L\otimes_k K$ 的幂零根非零，故 $X_{(K)}$ 不约化。由于 $(X_{(K)})_{\mathrm{red}}$ 在 $k$ 上无定义，而 $K$ 中在 $k$ 上次数有限的子扩域只有 $k$ 本身，$(X_{(K)})_{\mathrm{red}}$ 的最小定义域就不可能在 $k$ 上有限。
+
+（ii）给定（4.8.2）的各映射中某一个的到达集的元素，以及 $K$ 的扩域 $K_1$。说所考虑的对象有最小定义域，与说其在 $\varepsilon_{K_1,K}$ 下的像有最小定义子域等价；这两个子域必相同，正如在（4.8.4）中所见。
+
+\subsection{预概形的子集的定义域}
+
+\egas{4.9.1}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域，$\overline T$ 为 $X_{(K)}$ 的闭子集，$K'$ 为 $K/k$ 的中间域。下列条件等价：
+\begin{enumerate}[label={},leftmargin=2.5em]
+\item[a)] $\overline T$ 定义在 $K'$ 上。
+\item[b)] $X_{(K)}$ 的开子集 $\overline U=X_{(K)}\setminus\overline T$ 定义在 $K'$ 上。
+\item[b$'$)] $X_{(K)}$ 在开集 $\overline U$ 上诱导的子预概形定义在 $K'$ 上。
+\item[c)] 存在 $X_{(K)}$ 的一个定义在 $K'$ 上的闭子预概形 $\overline Z$，其底空间为 $\overline T$。
+\end{enumerate}
+设 $g:X_{(K)}\to X_{(K')}$ 为典范投影。说 $\overline T$ 定义在 $K'$ 上，就是说存在 $X_{(K')}$ 的闭子集 $T'$ 使 $\overline T=g^{-1}(T')$。由于对 $X_{(K')}$ 的任一子集 $T'$ 都有
+\[
+g^{-1}(X_{(K')}\setminus T')=X_{(K)}\setminus g^{-1}(T'),
+\]
+故 a)、b)、b$'$) 等价。若以 $\overline T$ 为底空间的 $\overline Z$ 定义在 $K'$ 上，则 $\overline Z=Z'\otimes_{K'}K$，其中 $Z'$ 是 $X_{(K')}$ 的闭子预概形。记其底空间为 $T'$，则已知 $\overline T=g^{-1}(T')$（I，4.4.1），所以 $\overline T$ 定义在 $K'$ 上。反之，为说明 a) 蕴含 c)，只须取 $X_{(K')}$ 的一个以 $T'$ 为底空间的闭子预概形 $Z'$（I，5.2.1），再令 $\overline Z=Z'\otimes_{K'}K$ 即可。\transnote{最后一式原印作 $Z'\otimes_K K'$。由 $Z'$ 定义在 $K'$ 上以及上文同一式，订正扩标量方向。}
+
+\egas{4.9.2}{推论}
+沿用（4.9.1）的记号。设 $K'$ 是 $\overline T$ 的定义域。对任一满足 $k\subseteq K''\subseteq K'$ 且使 $K'/K''$ 纯不可分的域 $K''$，$K''$ 也是 $\overline T$ 的定义域。
+
+只须注意典范投影 $g:X_{(K')}\to X_{(K'')}$ 是整的、满的、根式的态射，因而是同胚（2.4.5）。
+
+\egas{4.9.3}{附注}
+由（4.9.2）可知，$X_{(K)}$ 的闭子集 $\overline T$ 未必有最小定义域。例如，设 $K=k(t)$，其中 $t$ 为不定元，$k$ 为特征 $p>0$ 的完美域。则 $X_{(K)}$ 的闭子集 $\overline F$ 只有在已经定义于 $k$ 上时才可能有最小定义域。事实上，对 $K$ 的任一包含 $k$ 且异于 $k$ 的子域 $K'$，都有 $(K')^p\ne K'$；而 $(K')^p$ 包含 $k$，且 $K'$ 是 $(K')^p$ 的纯不可分扩张，所以若 $K'$ 为 $\overline F$ 的定义域，则 $(K')^p$ 也是。尽管如此，仍有下列命题。
+
+\egas{4.9.4}{命题}
+沿用（4.9.1）的记号，并设 $K/K'$ 可分。$K'$ 为 $\overline T$ 的定义域的充要条件是，它是 $X_{(K)}$ 中以 $\overline T$ 为底空间的约化子预概形的定义域。
+
+由（4.9.1）知该条件显然充分。为证必要性，设 $\overline T=g^{-1}(T')$，其中 $T'$ 为 $X_{(K')}$ 的闭子集；设 $Z'$ 为 $X_{(K')}$ 中以 $T'$ 为底空间的约化子预概形。由判据（4.6.1，e）和关于 $K$ 的假设，
+\[
+\overline Z=Z'\otimes_{K'}K=\Spec(K)\times_{K'}Z'
+\]
+是约化的，且其底空间为 $\overline T$。
+
+\egas{4.9.5}{推论}
+设下列两项假设之一成立：
+
+a) $k$ 的特征为零。
+
+b) $K$ 是 $k$ 的代数扩张，且 $X$ 在 $k$ 上有限型。
+
+则 $X_{(K)}$ 的每个闭子集 $\overline T$ 都有最小定义域；这个域是 $k$ 的可分扩张（在假设 b) 下还是 $k$ 的有限扩张）。
+
+在假设 a) 下，$K$ 在每个子域上都可分。由（4.9.4），$\overline T$ 的各定义域恰为 $X_{(K)}$ 中以 $\overline T$ 为底空间的约化子预概形的各定义域。于是由（4.8.11）即得推论。在假设 b) 下，已知 $K$ 是 $k$ 的一个可分扩域 $K_1$ 的纯不可分扩张。对 $K/k$ 的任一中间域 $K'$，$K'$ 在 $K'\cap K_1$ 上纯不可分。由（4.9.2），$K'$ 为 $\overline T$ 的定义域当且仅当 $K'\cap K_1$ 为其定义域。这样便归结到 $K'=K_1$ 的情形，从而归结到 $K'$ 是 $k$ 的可分代数扩张的情形，论证可如 a) 完成。\transnote{原印此处写 $K'=K_1$。具体地，由 $K/K_1$ 纯不可分，$\overline T$ 下降到 $X_{(K_1)}$ 的唯一闭子集。先在总域 $K_1$ 内求其最小定义域，再对任意原定义域 $K'$ 应用上面的交域判据。由（4.8.13），有限型情形下所得域在 $k$ 上有限生成，又因其代数，故为有限扩张。}
+
+\egas{4.9.6}{命题}
+设 $k$ 为域，$X$ 为 $k$-预概形，$K$ 为 $k$ 的扩域，$\overline U$ 为 $X_{(K)}$ 的既开又闭的子集，$\overline V$ 为其补集。设 $K'$ 为 $K/k$ 的中间域。则下列条件等价：
+\begin{enumerate}[label={},leftmargin=2.5em]
+\item[a)] $K'$ 是 $X_{(K)}$ 的子集 $\overline U$ 的定义域。
+\item[a$'$)] $K'$ 是 $X_{(K)}$ 在开集 $\overline U$ 上诱导的闭子预概形的定义域。
+\item[b)] $K'$ 是 $X_{(K)}$ 的子集 $\overline V$ 的定义域。
+\item[b$'$)] $K'$ 是 $X_{(K)}$ 在开集 $\overline V$ 上诱导的闭子预概形的定义域。
+\end{enumerate}
+显然 a$'$) 蕴含 a)，而由（4.9.1）知 a) 蕴含 b$'$)。由于 $\overline U$ 与 $\overline V$ 的地位对称，b$'$) 蕴含 b)，而 b) 又蕴含 a$'$)，证毕。
+
+\egas{4.9.7}{推论}
+在（4.9.6）的假设下，$X_{(K)}$ 的子集 $\overline U$ 有最小定义域 $K'$。这个 $K'$ 也是 $X_{(K)}$ 的子集 $\overline V$ 以及 $X_{(K)}$ 在开集 $\overline U$、$\overline V$ 上诱导的两个闭子预概形的最小定义域。若 $X$ 又在 $k$ 上有限型，则 $K'$ 是 $k$ 的有限可分扩张。
+
+由（4.9.6）与（4.8.11），只须证明最后一个断言。根据（4.8.15，ii），可只考虑 $K$ 代数闭的情形。记 $K$ 内 $k$ 的代数闭包为 $\overline k$，并以 $W_i$（$1\leq i\leq m$）表示 $X_{(\overline k)}$ 的连通分支。设 $p:X_{(K)}\to X_{(\overline k)}$ 为典范投影；已知各 $p^{-1}(W_i)$ 正是 $X_{(K)}$ 的连通分支（4.4.6）。因此 $\overline U$ 是其中若干分支的并，故定义在 $\overline k$ 上。于是由（4.9.5，b）得出结论。
+\end{document}

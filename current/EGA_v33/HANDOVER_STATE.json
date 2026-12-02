@@ -1,0 +1,73 @@
+{
+  "edition": 33,
+  "parent_head": "9d7c8722f6b0e46acd453dfc545cd9d1bdeec226",
+  "last_verified_public_base_before_publication": "2d08252dacac0419d2bb683d22703eaccc234cee",
+  "full_translation_complete": false,
+  "completed": "第4.3至4.9小节已从域的张量积导言连续译至（4.9.7）证明末。第四章第4节至此接齐。",
+  "source_physical_range": [
+    55,
+    83
+  ],
+  "source_printed_range": [
+    58,
+    86
+  ],
+  "errata_physical_pages": [
+    345,
+    349
+  ],
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGAIV.2.pdf",
+      "sha256": "9588bedb000e9a9f24685c0bb146aa2384209b14b1928b984d81794499d1226b"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAIV.4.pdf",
+      "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f"
+    }
+  ],
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.2.pdf",
+    "physical_page": 83,
+    "printed_page": 86,
+    "unit": "EGAIV.2.pdf 物理第83页（原印第86页），（4.9.7）末段之后的第5节“局部诺特预概形的维数、深度与正则性”节题与导言。随后是第5.1小节“预概形的维数”、（5.1.1）及（5.1.1.1–6）。"
+  },
+  "outputs": {
+    "main": {
+      "pages": 1348,
+      "section_physical_pages": [
+        1038,
+        1068
+      ],
+      "subsection_first_pages": {
+        "4.3": 1038,
+        "4.4": 1040,
+        "4.5": 1042,
+        "4.6": 1049,
+        "4.7": 1057,
+        "4.8": 1062,
+        "4.9": 1066
+      },
+      "pdf_sha256": "277411194fe4a97659a0e65d85caac0f6b6c13f3ea35315bbcea31ad003220dd",
+      "tex_sha256": "2ab994a5d369cf43923d0015adda1c85a340fe9d497dc5b487b6dfd0dc70c557"
+    },
+    "section43-49": {
+      "pages": 35,
+      "section_physical_pages": [
+        5,
+        35
+      ],
+      "subsection_first_pages": {
+        "4.3": 5,
+        "4.4": 6,
+        "4.5": 9,
+        "4.6": 16,
+        "4.7": 23,
+        "4.8": 28,
+        "4.9": 33
+      },
+      "pdf_sha256": "b035b9305784c5bf6048d8ce1a00876078d910317e824b81e251fb7247bc6956",
+      "tex_sha256": "af3c92906d2927200a0a06801f976f89ce9261cbad3df4566aac9696702097c3"
+    }
+  }
+}

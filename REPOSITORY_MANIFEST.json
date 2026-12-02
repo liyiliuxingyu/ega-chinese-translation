@@ -2,11 +2,11 @@
   "schema_version": 3,
   "snapshot_date": "2026-12-02",
   "time_zone": "Asia/Shanghai",
-  "created_at_utc": "2026-12-02T12:08:38.959577+00:00",
+  "created_at_utc": "2026-12-02T12:21:29.156790+00:00",
   "source_cutoff": "2026-11-25T21:08:06.973293+08:00",
-  "scope": "Edition 32, Chapter IV Section 4.2",
-  "baseline_commit": "2d08252dacac0419d2bb683d22703eaccc234cee",
-  "baseline_manifest_sha256": "aed47791a4d845d87e31825dfde43310725e1fbe39fdbd5e75dea0a56cbe58cc",
+  "scope": "Edition 33, IV.2 sections 4.3–4.9",
+  "baseline_commit": "9d7c8722f6b0e46acd453dfc545cd9d1bdeec226",
+  "baseline_manifest_sha256": "28aa40748001b8d1a648681ab6a10e3e98a8d558803aaef4fe261c776817a0c7",
   "allowed_publication_metadata": [
     ".github/workflows/import-20261124.yml",
     ".github/workflows/publish-archive-supplement-20261125.yml",
@@ -43,18 +43,18 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 876,
-      "sha256": "232bec63090c4831003420fa28e3390164a1069bc2503aa904ea078bdde1afd6"
+      "sha256": "68eb531575c3fd2f08b33ce0cd0c1103185a5a29c19c728796d66dfa76600127",
+      "size": 788
     },
     {
       "path": "CONTINUE_HERE.md",
-      "size": 769,
-      "sha256": "ff0cd232f14fefc2658d820e3abbabf00d538de860228def18668e94b106bad7"
+      "sha256": "870298c4802a53ffbcfd206fe088cad6124cda66912a1732bb0fca83c21ea59f",
+      "size": 674
     },
     {
       "path": "README.md",
-      "size": 769,
-      "sha256": "ff0cd232f14fefc2658d820e3abbabf00d538de860228def18668e94b106bad7"
+      "sha256": "870298c4802a53ffbcfd206fe088cad6124cda66912a1732bb0fca83c21ea59f",
+      "size": 674
     },
     {
       "path": "archive_20261121/00_START_HERE/历史恢复工具说明.md",
@@ -79745,6 +79745,91 @@
       "path": "current/EGA_v32/single.tex",
       "size": 3510253,
       "sha256": "8f6c08b4cd7f8effe317ff24bfbec5bd753d4a7641d9861323a28563d1403e7f"
+    },
+    {
+      "path": "current/EGA_v33/CHECKS.json",
+      "sha256": "015057385ddeecace043d3cf6a65b2aacdc055ccc0d7777194af6ded76c10fbd",
+      "size": 2752
+    },
+    {
+      "path": "current/EGA_v33/COLLATION.md",
+      "sha256": "18f6ff6572a3a57940b5b3424017e2972c88de13cfbe9f2005690ff82f73570b",
+      "size": 12033
+    },
+    {
+      "path": "current/EGA_v33/CONTINUE_HERE.md",
+      "sha256": "90aa97ac1eeb8332deabd675a4993a12a1c3ae22770542d80ba766f7f0f84fed",
+      "size": 493
+    },
+    {
+      "path": "current/EGA_v33/HANDOVER_STATE.json",
+      "sha256": "c7a8fe12cc8b627908e0127b0890622e4893e1b79b55ba2ce789fbe5a68f2cb9",
+      "size": 2148
+    },
+    {
+      "path": "current/EGA_v33/PENDING_ISSUES.md",
+      "sha256": "a256667f098d9e95ed0dabb6a202a8bb205a31a0bb51ac013ea89ea6cca8dc41",
+      "size": 1225
+    },
+    {
+      "path": "current/EGA_v33/PROGRESS.md",
+      "sha256": "5b1d2c96160786cdbec548964476b8bbf7c09e63105c28957ba0c56cc6f3ab0d",
+      "size": 420
+    },
+    {
+      "path": "current/EGA_v33/README.md",
+      "sha256": "a29c39e3abea23f4a8ce0c70ce001342ae83f714678b364a6dbb4d4f09f982fa",
+      "size": 825
+    },
+    {
+      "path": "current/EGA_v33/SHA256SUMS.txt",
+      "sha256": "1b3c6241dbfd751f498987d305a798850c5c4dd5405f17599df0ece536a2398c",
+      "size": 1282
+    },
+    {
+      "path": "current/EGA_v33/SOURCE_MAP.md",
+      "sha256": "aaca735a07df03abd5d044873d93b5273754658fd6ff7ef735c9333bb00bf83c",
+      "size": 601
+    },
+    {
+      "path": "current/EGA_v33/build.py",
+      "sha256": "ffda5a6fb2607b6d5429ed8bdf7821521b9990bfcf886accc7c5930c43f64a4b",
+      "size": 3179
+    },
+    {
+      "path": "current/EGA_v33/build.sh",
+      "sha256": "a004faef3f678dd0c2618befddb975f4c513ee12c4be2b8de878364aefe2ff76",
+      "size": 599
+    },
+    {
+      "path": "current/EGA_v33/frontmatter.tex",
+      "sha256": "b0a2796fe80c87ac1f4a96dde6cf3e2d464d73b4a15673fc3a756adf23887a0a",
+      "size": 6869
+    },
+    {
+      "path": "current/EGA_v33/main.pdf",
+      "sha256": "277411194fe4a97659a0e65d85caac0f6b6c13f3ea35315bbcea31ad003220dd",
+      "size": 6545412
+    },
+    {
+      "path": "current/EGA_v33/section43-49-body.tex",
+      "sha256": "1ccfeac8d5204688fdd538263f0a3b6a76cf59c6e46834f2e38f4dea0e377bf6",
+      "size": 90136
+    },
+    {
+      "path": "current/EGA_v33/section43-49.pdf",
+      "sha256": "b035b9305784c5bf6048d8ce1a00876078d910317e824b81e251fb7247bc6956",
+      "size": 423063
+    },
+    {
+      "path": "current/EGA_v33/section43-49.tex",
+      "sha256": "af3c92906d2927200a0a06801f976f89ce9261cbad3df4566aac9696702097c3",
+      "size": 99529
+    },
+    {
+      "path": "current/EGA_v33/single.tex",
+      "sha256": "2ab994a5d369cf43923d0015adda1c85a340fe9d497dc5b487b6dfd0dc70c557",
+      "size": 3600621
     },
     {
       "path": "dot_updates_20261124/ARCHIVE_VERIFY.json",
