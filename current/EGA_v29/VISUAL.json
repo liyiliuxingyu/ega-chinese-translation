@@ -1,0 +1,155 @@
+{
+  "edition": 29,
+  "method": "在完整 PDF 的栅格渲染上人工核对；图、上横线与下标另放大检查。pdf_page 从 1 计数，printed_page 取 PDF 的页号标签。rgb_samples_sha256 为 PyMuPDF 1.26.6、Matrix(1.65,1.65)、RGB、无 alpha、无批注整页像素的 SHA-256。",
+  "files": [
+    {
+      "file": "section2.pdf",
+      "pdf_sha256": "93b394283a5c911ff33d9746c47057d3bee03294c99613737e00b56467086480",
+      "pdf_pages": 40,
+      "samples": [
+        {
+          "pdf_page": 6,
+          "printed_page": "2",
+          "subject": "2.1.5",
+          "observation": "五个对象的位置和箭头方向可辨。水平箭头 g′、g 向左，右列依次为 f′、h，图下方的译注另起。",
+          "rgb_samples_sha256": "457f6c6ffc5d5a16e6f2a9e4c6f04d8bb5c6519dfa280b57032933f3898d4a25"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "7",
+          "subject": "2.2.2.1",
+          "observation": "典范同构的箭头上方有同构号；两端张量积中的结构层下标及逆像、正像符号可辨，式号位于右边。",
+          "rgb_samples_sha256": "708785f6b46481ca38779cf1d597b10024562ce39cb9b72a5a629c635338e967"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "11",
+          "subject": "2.2.16–2.3.1.1",
+          "observation": "Hom 集合间的映射及其元素对应同列展示；2.3 节题之后接引理，基变换同态与右侧式号留有间距。",
+          "rgb_samples_sha256": "d16e2f21982f3a2496cb451ed1106f3dad153aca40858810b48958fb491a8d31"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "16",
+          "subject": "2.3.13–2.3.15",
+          "observation": "方图的上、下箭头向右，两根竖箭头向下；j、π、f×_S f、Δ_Y 标签清楚。2.3.15 的脚注位于页底。",
+          "rgb_samples_sha256": "5b3a1b26cf5255a94f3bd7a9efac30785f5c46147dacc6892e6b1ac048cb5041"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "17",
+          "subject": "§2.4 起首",
+          "observation": "节题与 2.4.1 及 2.4.2 的定义一起出现在本页上部。",
+          "rgb_samples_sha256": "23c721219fd427e7f10a8c5e8c450d15d0eed15da0c5c4a572143a4e18420f79"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "24",
+          "subject": "2.5.8.2–2.5.8.5",
+          "observation": "正合图两行均由零开始；三根向下的箭头依次标 r、s、t。图右侧的式号与上下两行分开。",
+          "rgb_samples_sha256": "283777c983d1a1bbc5029603073bddde27bf6e80c0524dd1e4122af0c1f68b63"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "25",
+          "subject": "2.5.8.5–2.5.8.8",
+          "observation": "正合图的证明在页首接续；2.5.8.6 中的两个同构在同一行。两条译校注在页下方清楚分列。",
+          "rgb_samples_sha256": "d5c83aaf6bc4287415172c89b829e0beb8c2b9f324ad3d60e6d5723d8c568672"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "26",
+          "subject": "2.5.8.8–2.5.8.9",
+          "observation": "左右模的两个张量积公式分行陈列；左模式中 B/R 在张量积的左边，两条译校注在正文下方。",
+          "rgb_samples_sha256": "714292f49ce0639ac3333e6610bc052d798f9003b2eac16af15fcf32e8827ea7"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "32",
+          "subject": "2.7.1",
+          "observation": "三层六对象的图中，两列的 u、u′ 与 h、h′ 竖箭头向下，三个横箭头向左；撇号与箭头清楚可辨。",
+          "rgb_samples_sha256": "0a960d4eeb9c87a76e7d4ffa081c356571e6a3660f36bd48221881cd0e214f0f"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "35",
+          "subject": "2.8.1.1–2.8.3",
+          "observation": "本页四个方图分别完整。末图下行两对象均有独立上横线，u、v、i_*(v)、w 等箭头标签与相邻对象分开。",
+          "rgb_samples_sha256": "5f8d1b45712d794a5f3190ba17fb2c9d8a19e32ed6af15e8f799bf9ec8e31c71"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "36",
+          "subject": "2.8.4.1、2.8.6.1",
+          "observation": "两式左端的两个因子各自加横线，右端各有整根横线跨过张量积或纤维积。撇号、1、2、Y、κ(η) 与右侧式号可辨。",
+          "rgb_samples_sha256": "daeea9e7e28dae62e1eb46a5148a0a79dce375117960ed74b205751965da0315"
+        }
+      ]
+    },
+    {
+      "file": "main.pdf",
+      "pdf_sha256": "fee223153e63966d35f67f6e715698cbc6e1b2ab5414a664ebd443bd22e692cb",
+      "pdf_pages": 1292,
+      "samples": [
+        {
+          "pdf_page": 978,
+          "printed_page": "956",
+          "subject": "2.1.5",
+          "observation": "五对象图完整；g′、g 向左，f、f′、h 向下，图下仍有空间接排正文。",
+          "rgb_samples_sha256": "80815128dcc8a28fbd7ba70dd9fd6fd1f359949a940232189aea670b0a673dfe"
+        },
+        {
+          "pdf_page": 982,
+          "printed_page": "960",
+          "subject": "2.2.2.1",
+          "observation": "同构号骑在箭头上，右端 g′ 的正像和 g′、f′ 的逆像可区分；式号与公式分离。",
+          "rgb_samples_sha256": "58ab9b56535da03582611f74b10d0349041756c3156a6ddb6070bbf3d56b01eb"
+        },
+        {
+          "pdf_page": 991,
+          "printed_page": "969",
+          "subject": "2.3.13",
+          "observation": "纤维积方图中，上标号 j、下标号 Δ_Y 及垂直边的 π、f×_S f 分别贴近相应箭头。",
+          "rgb_samples_sha256": "206bc4bd3bbae9ad3a7f0485365af2694e5128adf0e0fd090b817be0613e2464"
+        },
+        {
+          "pdf_page": 992,
+          "printed_page": "970",
+          "subject": "§2.4 起首",
+          "observation": "本页 2.3.15 之后排 §2.4 节题，下面同时可见 2.4.1 开头、2.4.2 的定义和 2.4.3 的前五项；没有孤题。",
+          "rgb_samples_sha256": "c998dddf11686f6db4ed3a111b5710205e98b275fe22fa7bbfa43a7ec11c7c21"
+        },
+        {
+          "pdf_page": 1000,
+          "printed_page": "978",
+          "subject": "2.5.8.5、2.5.8.6",
+          "observation": "正合图有两行和 r、s、t 三根向下箭头，式号靠右；同页下半部的两个同构及其式号另排。",
+          "rgb_samples_sha256": "3a97ea86f7aaff5effa8190524249fc56cfea2793eb27e68e8c0fde4527ddb41"
+        },
+        {
+          "pdf_page": 1007,
+          "printed_page": "985",
+          "subject": "2.7.1",
+          "observation": "两列上下三层的对象齐全，两个序列的竖箭头均向下，三个横箭头均向左；g′ 与 g 分处不同层。",
+          "rgb_samples_sha256": "c6adc97ccc8618b0abbf84400e319a9d5e029381c66f9069fc03ad43a50800df"
+        },
+        {
+          "pdf_page": 1010,
+          "printed_page": "988",
+          "subject": "2.8.1.1–2.8.3",
+          "observation": "从 M、N 到其标量扩张的方图完整，2.8.3 的第一个方图底边为 v，连同箭头标号排在页脚译校注上方。",
+          "rgb_samples_sha256": "976b7ead7102bb4d2d669661943b67a1e5b30bf9c6b00aa0df153c8d8b1ef6ad"
+        },
+        {
+          "pdf_page": 1011,
+          "printed_page": "989",
+          "subject": "2.8.3–2.8.6.1",
+          "observation": "2.8.3 的另两个方图完整；式 2.8.4.1 和 2.8.6.1 左端均有两根分开的横线，右端只有一根连续的横线。纤维积及外张量积的基底下标和两式的标号可辨。",
+          "rgb_samples_sha256": "b6d522f19cb00defaf4d463a5c3377faeccbf88eb0523ef46b49e21f904e96f8"
+        }
+      ]
+    }
+  ],
+  "record_digest_method": "去除 record_sha256 后，按 UTF-8 序列化 JSON（ensure_ascii=False，sort_keys=True，separators=(\",\",\":\")，无换行），取 SHA-256。",
+  "record_sha256": "31f2f07ce524bbc49d5ca03b0ace665057247ea15c933b485b333699f409a7a8"
+}
