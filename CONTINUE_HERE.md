@@ -1,9 +1,9 @@
-# EGA 中文译校与续作工程 · 第四十版
+# EGA 中文译校与续作工程 · 第四十一版
 
-第四章第三分册从第9节“可构造性质”的节题及导言，连续译至（9.9.6）证明末，含第9.1至9.9小节。回校了（8.10.5，xi）延至（9.3.3）的证明。
+第四章第三分册接译第10节“雅各布森预概形”，从导言至（10.10.5）末，含第10.1至10.10小节及第四分册清单三B第31项增补的（10.4.12）至（10.4.14）。第二分册（6.15.9）所延后的论证已在原印（10.4.10）I 译入。另补第五卷两种独立英译本的题名与书信英注83的疑文。
 
-下一处为 EGAIV.3.pdf 物理第94页、原印第95页页首第10节“雅各布森预概形”及导言，随后是第10.1小节“拓扑空间的甚稠密子集”与（10.1.1）。
+下一处为 EGAIV.3.pdf 物理第115页、原印第116页中部，（10.10.5）末段之后第11节“有限表示平坦态射的拓扑性质。平坦性判据”的节题及导言、原注（1）。导言续至物理116页，接第11.1小节及（11.1.1）。
 
-第三分册第10至15节与书末资料、第四分册及旧卷与第五卷尚待逐项校核。
+第三分册第11至15节与书末资料、第四分册及旧卷与第五卷尚待逐项校核。
 
-[合订本](current/EGA_v40/main.pdf) · [第9节“可构造性质”](current/EGA_v40/section9.pdf) · [可编辑 TeX](current/EGA_v40/single.tex) · [底本页码](current/EGA_v40/SOURCE_MAP.md) · [校勘记录](current/EGA_v40/COLLATION.md) · [13件实存材料清点](current/EGA_v38/INVENTORY.md) · [未决表](current/EGA_v40/PENDING_ISSUES.md)
+[合订本](current/EGA_v41/main.pdf) · [第10节“雅各布森预概形”](current/EGA_v41/section10.pdf) · [可编辑 TeX](current/EGA_v41/single.tex) · [底本页码](current/EGA_v41/SOURCE_MAP.md) · [校勘记录](current/EGA_v41/COLLATION.md) · [13件实存材料清点](current/EGA_v38/INVENTORY.md) · [未决表](current/EGA_v41/PENDING_ISSUES.md)
