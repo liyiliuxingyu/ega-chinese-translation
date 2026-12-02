@@ -1,0 +1,64 @@
+{
+  "edition": 29,
+  "parent_head": "fa71348db6b9f057550bbbda209e45c6c6e731d6",
+  "previous_edition_content_commit": "777e9ee919ed1252fe558abfca3721e7899352d1",
+  "full_translation_complete": false,
+  "new_scope": "正式第四章第二分册第2节全文，从节首导言到（2.8.6）证明末",
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGAIV.2.pdf",
+      "sha256": "9588bedb000e9a9f24685c0bb146aa2384209b14b1928b984d81794499d1226b"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAIV.4.pdf",
+      "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f"
+    }
+  ],
+  "source_physical_range": [
+    2,
+    32
+  ],
+  "source_printed_range": [
+    5,
+    35
+  ],
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.2.pdf",
+    "physical_page": 33,
+    "printed_page": 36,
+    "unit": "第3节导言、§3.1、定义（3.1.1）"
+  },
+  "outputs": {
+    "main": {
+      "pdf_file": "main.pdf",
+      "tex_file": "single.tex",
+      "pdf_sha256": "fee223153e63966d35f67f6e715698cbc6e1b2ab5414a664ebd443bd22e692cb",
+      "tex_sha256": "ad6a5c33a5cce3256e707a54da8303072ac96b35499362ab6b8394a08a395c28",
+      "pages": 1292,
+      "section_physical_page_range": [
+        976,
+        1011
+      ],
+      "xelatex_passes": 3,
+      "last_pass_issues": [],
+      "font_size_substitution_reported": true,
+      "underfull_boxes_reported": true
+    },
+    "section2": {
+      "pdf_file": "section2.pdf",
+      "tex_file": "section2.tex",
+      "pdf_sha256": "93b394283a5c911ff33d9746c47057d3bee03294c99613737e00b56467086480",
+      "tex_sha256": "5724511ff7f7d4b0b711bd9a6b8a514791875c92b8b6d981536ad5641d5b39cb",
+      "pages": 40,
+      "section_physical_page_range": [
+        5,
+        40
+      ],
+      "xelatex_passes": 3,
+      "last_pass_issues": [],
+      "font_size_substitution_reported": true,
+      "underfull_boxes_reported": false
+    }
+  },
+  "pending": "PENDING_ISSUES.md"
+}
