@@ -1,0 +1,73 @@
+\section{代数预概形的基域变换}
+\subsection{代数预概形的维数}
+我们将在第5节展开预概形维数的一般理论。代数预概形的维数理论可以用较初等的方法建立，且有许多特有的性质，所以这里先简述这一理论，叙述独立于一般理论。
+
+若 $K$ 是域而 $L$ 是 $K$ 的扩域，以 $\operatorname{deg.tr}_K L$ 表示 $L$ 在 $K$ 上的超越次数。
+
+\egas{4.1.1}{定义}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形。称下数为 $X$ 的\emph{维数}：
+\begin{equation}
+ \dim X=\sup_x\operatorname{deg.tr}_k k(x),\tag{4.1.1.1}
+\end{equation}
+其中 $x$ 遍历 $X$ 的所有极大点。
+
+我们将在第5节（5.2.2）看到，定义（4.1.1）对于使 $X$ 成为局部有限型预概形的基域 $k$ 的依赖只是表面的；如此定义的数 $\dim X$ 与底空间 $X$ 的维数（定义见（0，14.1.2））一致。显然 $\dim X=\dim X_{\mathrm{red}}$。
+
+注意，每个 $k(x)$ 都是 $k$ 的有限生成扩域（I，6.3.3），故在 $k$ 上的超越次数有限。若 $X$ 非空且在 $k$ 上有限型，则它是诺特的（I，6.3.7），因此只有有限多个不可约分支，故 $\dim X$ 有限且 $\geq0$。由定义（4.1.1）有 $\dim\varnothing=-\infty$。
+
+若以 $(X_\alpha)$ 表示 $X$ 的约化闭子预概形族，其底空间分别为 $X$ 的各个不可约分支（I，5.2.1），则显然
+\begin{equation}
+ \dim X=\sup_\alpha\dim X_\alpha.\tag{4.1.1.2}
+\end{equation}
+这就把维数的计算归结为整预概形（在 $k$ 上局部有限型）的情形。最后，对 $X$ 的任意稠密开集 $U$ 所诱导的子预概形，显然有
+\begin{equation}
+ \dim X=\dim U.\tag{4.1.1.3}
+\end{equation}
+这样，维数这一概念的研究最终归结为 $k$ 上有限型仿射概形的情形。
+
+\egas{4.1.2}{定理}
+设 $X,Y$ 为域 $k$ 上局部有限型的两个预概形，$f:X\to Y$ 为 $k$-态射。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $f$ 拟紧且支配，则 $\dim Y\leq\dim X$。
+\item 若 $f$ 拟有限，则 $\dim X\leq\dim Y$。
+\item 再设 $X$ 在 $k$ 上有限型。$\dim X\geq n$（分别地，$\dim X\leq n$、$\dim X=n$）的充要条件是存在 $X$ 的稠密开集 $U$ 和一个满射的（分别地，有限的、有限且满射的）$k$-态射
+\[
+ g:U\longrightarrow \mathbf V(k^n)=\operatorname{Spec}(k[T_1,\ldots,T_n]).
+\]
+后一个仿射概形也记作 $\mathbf V_k^n$。若 $X$ 是仿射概形，可以取 $U=X$。
+\end{enumerate}
+
+（i）设 $y$ 是 $Y$ 的一个极大点。已知 $f^{-1}(y)$ 含有 $X$ 的一个极大点 $x$（1.1.5）。故 $k(x)$ 是 $k(y)$ 的扩域，于是
+$\operatorname{deg.tr}_k k(y)\leq\operatorname{deg.tr}_k k(x)\leq\dim X$，这就证明了（i）。
+
+（ii）若 $x$ 为 $X$ 的极大点，则 $k(x)$ 是 $k(f(x))$ 的有限扩域（II，6.2.2），因而二者在 $k$ 上的超越次数相等。考虑 $Y$ 中以 $\overline{\{f(x)\}}$ 为底空间的约化闭子预概形，可见只须证明下述推论。
+
+\egas{4.1.2.1}{推论}
+设 $Y$ 是 $k$ 上局部有限型的预概形。对 $Y$ 的任一子预概形 $Z$，有 $\dim Z\leq\dim Y$。再设 $Y$ 的各不可约分支维数相等，则 $Z$ 在 $Y$ 中无处稠密的充要条件是 $\dim Z<\dim Y$。\cmt{IV-4.1.2.1}{后一等价在 $Y$ 非空时成立。若 $Y=Z=\varnothing$，按（4.1.1）的约定，两边维数同为 $-\infty$，但空集无处稠密。原印未单列此边界情形。}
+
+事实上，取 $Z$ 的一个极大点 $z$。先在 $Y$ 中取一个包含 $z$ 的不可约分支，并考虑以它为底空间的约化闭子预概形，即归结为 $Y$ 整且泛点为 $y$ 的情形。再在 $Y$ 中取含 $z$ 的仿射开集，便归结为 $Y=\operatorname{Spec}A$ 仿射且在 $k$ 上有限型、$Z$ 在 $Y$ 中闭的情形。写 $Z=\operatorname{Spec}(A/\mathfrak a)$，其中 $\mathfrak a$ 为整环 $A$ 的真理想。\cmt{IV-4.1.2.1b}{这里计算的是指定点 $z$ 的剩余域超越次数。可先把 $Z$ 换成以 $\overline{\{z\}}$ 为底空间的约化闭子预概形，使 $\mathfrak a$ 为素理想，$z$ 为其泛点；于是下文的 $g(z)$ 确为相应坐标子空间的泛点。}
+
+由正规化引理（Bourbaki，《交换代数》，第V章，§3，第1目，定理1），存在 $A$ 中有限多个在 $k$ 上代数独立的元素 $x_1,\ldots,x_n$，使 $A$ 在 $B=k[x_1,\ldots,x_n]$ 上整，且 $\mathfrak a\cap B$ 由其中的子族 $x_1,\ldots,x_p$ 生成（该子族可为空）。令 $g:Y\to\operatorname{Spec} B=\mathbf V_k^n$ 为典范嵌入 $B\to A$ 对应的有限支配态射。因 $C=B/(\mathfrak a\cap B)\simeq k[x_{p+1},\ldots,x_n]$，$g$ 在 $Z$ 上诱导有限支配态射 $Z\to\mathbf V_k^{n-p}$。于是
+\[
+ \operatorname{deg.tr}_k k(y)=n,\qquad \operatorname{deg.tr}_k k(z)=n-p,
+\]
+因为 $k(y)$、$k(z)$ 分别是 $k(g(y))$、$k(g(z))$ 的有限扩域。这就证明了（4.1.2.1）的第一断言。若 $p=0$，必有 $z=y$，因为 $y$ 是 $Y$ 中映到 $\mathbf V_k^n$ 的泛点的唯一一点。此时 $Z$ 包含 $Y$ 的一个非空开集。反之，若 $p>0$，则必有 $z\ne y$，从而 $\overline{\{z\}}$ 在 $\overline{\{y\}}$ 中无处稠密。（4.1.2.1）得证。
+
+（iii）所列条件的充分性立即来自（i）、（ii）以及（1.5.4，v）。为证必要性，可取 $X$ 的一个稠密开集 $U$，它是两两不交的不可约仿射开集 $U_i$（$1\leq i\leq m$）的并，每个 $U_i$ 含有 $X$ 的一个极大点（$0_{\mathrm I}$，2.1.6）。此外可设 $X$ 约化；若 $X$ 仿射，可以取 $U=X$。\cmt{IV-4.1.2iii}{最后一句须与前面的开集分解分别理解；可约仿射概形的不可约分支未必互不相交。对非空仿射 $X=\operatorname{Spec}A$，直接用有限生成 $k$-代数的诺特正规化得到整嵌入 $k[T_1,\ldots,T_d]\hookrightarrow A$，其中 $d=\dim X$，故有有限满射 $X\to\mathbf V_k^d$。即便先对约化商正规化，提升参数后，因幂零根幂零，模幂零根的整方程取适当幂即给出原环中的整方程。空概形情形由维数约定直接判断。}
+
+与（4.1.2.1）中相同的论证表明，若 $\dim U_i=n_i$，则有有限支配的 $k$-态射 $g_i:U_i\to\mathbf V_k^{n_i}$，它因而是满射（II，6.1.10）。令 $n=\dim X=\sup_i n_i$。对每个 $n_i$，取闭浸入 $h_i:\mathbf V_k^{n_i}\to\mathbf V_k^n$，它对应于典范同态 $k[T_1,\ldots,T_n]\to k[T_1,\ldots,T_{n_i}]$，且在 $n_i=n$ 时为恒等态射。由于 $U$ 是各 $U_i$ 的不交和，取 $g$ 在每个 $U_i$ 上等于 $h_i\circ g_i$，所得态射显然有限且满射。当 $n'\geq n$ 时，将 $g$ 与典范闭浸入 $\mathbf V_k^n\to\mathbf V_k^{n'}$ 复合，就得到有限态射 $U\to\mathbf V_k^{n'}$。当 $n'\leq n$ 时，将 $g$ 与对应于典范嵌入 $k[T_1,\ldots,T_{n'}]\hookrightarrow k[T_1,\ldots,T_n]$ 的投影 $p:\mathbf V_k^n\to\mathbf V_k^{n'}$ 复合即可，因为 $p$ 忠实平坦，从而是满射。
+
+\egas{4.1.3}{附注}
+由推论（4.1.2.1）可见，在式（4.1.1.1）中，也可令 $x$ 遍历 $X$ 的所有点。
+
+\egas{4.1.4}{推论}
+设 $X$ 是域 $k$ 上局部有限型的预概形，$K$ 为 $k$ 的扩域，则 $\dim(X\otimes_k K)=\dim X$。
+
+显然只须考虑 $X$ 在 $k$ 上有限型的情形。此时 $u:X\otimes_k K\to X$ 忠实平坦（2.2.13，i）；故若 $U$ 是 $X$ 的稠密开集，则 $u^{-1}(U)=U\otimes_k K$ 在 $X\otimes_k K$ 中稠密（2.3.10）。若 $g:U\to\mathbf V_k^n$ 有限且满射，则 $g_{(K)}:U\otimes_k K\to\mathbf V_K^n$ 也有限且满射（I，3.5.2及II，6.1.5），推论遂得。
+
+\egas{4.1.5}{推论}
+设 $X,Y$ 为域 $k$ 上局部有限型的两个预概形，则
+\[
+ \dim(X\times_k Y)=\dim X+\dim Y.
+\]
+只须证明：若 $U,V$ 分别是 $x\in X$、$y\in Y$ 的仿射邻域，且 $\operatorname{deg.tr}_k k(x)=m=\dim U$、$\operatorname{deg.tr}_k k(y)=n=\dim V$，则 $\dim(U\times_k V)=m+n$。换言之，由（4.1.2）可以设有有限满射 $f:X\to\mathbf V_k^m$、$g:Y\to\mathbf V_k^n$；于是 $f\times g:X\times_k Y\to\mathbf V_k^{m+n}$ 有限且满射（I，3.5.2及II，6.1.5），推论得证。\cmt{IV-4.1.5}{局部有限型时维数可无上界，而空概形的维数为 $-\infty$。若一因子为空，积也为空，维数直接取 $-\infty$；这一情形无需计算通常未定义的扩展实数和 $-\infty+(+\infty)$。}
