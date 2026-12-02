@@ -1,8 +1,8 @@
-# EGA 中文译校与续作工程 · 第三十六版
+# EGA 中文译校与续作工程 · 第三十七版
 
-正式第四章第二分册第5.5至5.13小节已连续译至（5.13.8）证明末。连同第34、35版，第5节全部译入。
+正式第四章第二分册第6节「局部诺特预概形的平坦态射」已从节题及导言连续译至（6.15.11，ii）末。已收入清单三B第22至24项，并回校第三卷清单二B第22至25项。
 
-下一处为 EGAIV.2.pdf 物理第131页（原印第134页）下部，第6节“局部诺特预概形的平坦态射”节题及跨页导言。物理第132页（原印第135页）先续导言，再到第6.1小节“平坦性与维数”及命题（6.1.1）。
+下一处为 EGAIV.2.pdf 物理第179页（原印182页），（6.15.11，ii）的复数基变换反例之后，第7节「诺特局部环与其完备化的关系。卓越环」节题及同页四段导言。物理第180页（原印183页）才到 §7.1 与定义（7.1.1）。
 
-[合订本](current/EGA_v36/main.pdf) · [§§5.5–5.13 单行本](current/EGA_v36/section55-513.pdf) · [可编辑 TeX](current/EGA_v36/single.tex) · [校勘记录](current/EGA_v36/COLLATION.md) · [未决表](current/EGA_v36/PENDING_ISSUES.md)
+[合订本](current/EGA_v37/main.pdf) · [第6节单行本](current/EGA_v37/section6.pdf) · [可编辑 TeX](current/EGA_v37/single.tex) · [校勘记录](current/EGA_v37/COLLATION.md) · [未决表](current/EGA_v37/PENDING_ISSUES.md)
 先读当前版 SOURCE_MAP.md、HANDOVER_STATE.json 和 PENDING_ISSUES.md，依影印、原序与原编号续作。
