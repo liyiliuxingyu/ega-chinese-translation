@@ -1,13 +1,12 @@
-# EGA 中文译校与续作工程 · 第二十八版
+# EGA 中文译校与续作工程 · 第二十九版
 
-正式第四章现连续译至第一分册末（1.10.4），含章首、103个编号条目、证明、两种原索引与原目录。第五卷预备手稿第三篇第3、4节已校至末段，并校订书信、手写提纲和异扫。合订本1254页，累计报告593页。全套译校仍在进行。
+正式第四章已经译完第2节《基变换与平坦性》，至推论（2.8.6）证明末。新译对应第二分册原印第5–35页。1292页的合订本自PDF物理第976页接入本节，另有40页的独立单行本。
 
-- [中文合订本 PDF](current/EGA_v28/main.pdf) · [单文件 TeX](current/EGA_v28/single.tex)
-- [累计译校报告 PDF](current/EGA_v28/report.pdf) · [报告单文件 TeX](current/EGA_v28/report_single.tex)
-- [新版接续入口](current/EGA_v28/CONTINUE_HERE.md) · [底本页码](current/EGA_v28/SOURCE_MAP.md) · [核查记录](current/EGA_v28/recollation/v28) · [未决处](current/EGA_v28/PENDING_ISSUES.md)
+- [中文合订本 PDF](current/EGA_v29/main.pdf) · [合订本独立 TeX](current/EGA_v29/single.tex)
+- [第2节单行本 PDF](current/EGA_v29/section2.pdf) · [单行本独立 TeX](current/EGA_v29/section2.tex) · [可编辑正文](current/EGA_v29/section2-body.tex)
+- [接续入口](current/EGA_v29/CONTINUE_HERE.md) · [底本页码](current/EGA_v29/SOURCE_MAP.md) · [本版校勘记录](current/EGA_v29/COLLATION.md) · [未决事项](current/EGA_v29/PENDING_ISSUES.md)
+- [第28版累计校勘报告](current/EGA_v28/report.pdf) · [第28版历史工程包](https://github.com/liyiliuxingyu/ega-chinese-translation/releases/tag/v28-20261202)
 
-正式第四章第二分册，EGAIV.2.pdf 物理第2页（原印第5页），先译第2节“基变换与平坦性”的导言，再接第2.1小节（2.1.1）。第2至21节、后续分册书末资料和历版明确列出的未决事项仍待完成。
+下一处为 EGAIV.2.pdf 物理第33页（分册原印第36页）。从第3节“相伴素循环与准素分解”的导言起，随后为第3.1小节及定义（3.1.1）。 全套译校尚未完成。
 
-先读 CONTINUE_HERE.md、SOURCE_MAP.md、PROGRESS.md、PENDING_ISSUES.md 与 HANDOVER_STATE.json。沿用 ctexbook、既有术语与原编号。逐项保留陈述、证明、图、公式、原注与原有疑文，注明勘误的来源。
-
-正式第四章第二分册，EGAIV.2.pdf 物理第2页（原印第5页），先译第2节“基变换与平坦性”的导言，再接第2.1小节（2.1.1）。第2至21节、后续分册书末资料和历版明确列出的未决事项仍待完成。
+先读 current/EGA_v29 目录中的 CONTINUE_HERE.md、HANDOVER_STATE.json、SOURCE_MAP.md、PROGRESS.md 和 PENDING_ISSUES.md。沿用 ctexbook、既有术语和原编号，保留底本原注、公式、图及证明。逐项区分原书、作者正式勘误与译者校订。
