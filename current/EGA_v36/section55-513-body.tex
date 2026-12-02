@@ -1,0 +1,1159 @@
+\subsection{有限型态射的维数公式}
+\egap{5.5.1}
+回顾（0，16.3.9），若 $A,B$ 为两个诺特局部环，$k$ 为 $A$ 的剩余域，$\varphi:A\to B$ 为局部同态，则
+\begin{equation}
+\dim B\leq\dim A+\dim(B\otimes_A k).\tag{5.5.1.1}
+\end{equation}
+由此推出下述命题。
+
+\egas{5.5.2}{命题}
+设 $X,Y$ 为两个局部诺特预概形，$f:X\to Y$ 为态射，$x$ 为 $X$ 的一点，$y=f(x)$。则
+\begin{equation}
+\dim\OO_x\leq\dim\OO_y+\dim(\OO_x\otimes_{\OO_y}k(y)).\tag{5.5.2.1}
+\end{equation}
+特别地，若 $x$ 为纤维 $f^{-1}(y)$ 的极大点，则有
+\begin{equation}
+\dim\OO_x\leq\dim\OO_y,\tag{5.5.2.2}
+\end{equation}
+因为 $\OO_x\otimes_{\OO_y}k(y)=\OO_x/\mathfrak m_y\OO_x$ 是预概形 $f^{-1}(y)$ 在 $x$ 处的局部环，按假设其维数为零。
+
+若假定 $f$ 为有限型态射，则可得到比（5.5.2.1）更精确的公式。
+
+\egas{5.5.3}{命题}
+设 $A$ 为诺特环，$T$ 为不定元，$\mathfrak p$ 为 $A$ 的素理想。则 $\mathfrak p'=\mathfrak p A[T]$ 是 $B=A[T]$ 的素理想，且 $\mathfrak p'\cap A=\mathfrak p$。$B$ 有无穷多个异于 $\mathfrak p'$ 且与 $A$ 的交为 $\mathfrak p$ 的素理想；这些素理想两两互不包含。此外，若 $\mathfrak q$ 为这样的理想，则
+\begin{equation}
+\dim B_{\mathfrak q}=\dim B_{\mathfrak p'}+1=\dim A_{\mathfrak p}+1.\tag{5.5.3.1}
+\end{equation}
+为证明前几个断言，把 $A$ 换成 $A/\mathfrak p$，并注意到 $A[T]/\mathfrak p A[T]=(A/\mathfrak p)[T]$，便立即归结为 $\mathfrak p=0$ 的情形。此时，$B=A[T]$ 中与 $A$ 的交为零的素理想恰为不与整环 $A$ 的乘法子集 $S=A\setminus\{0\}$ 相交的素理想；已知从这些理想组成的集合到 $S^{-1}A[T]=K[T]$ 的素理想集有一个保序双射，其中 $K$ 为 $A$ 的分式域（布尔巴基《交换代数》第II章第2节第5目命题11）。前几个断言由此得出。
+
+此外，由（5.5.1.1）\transnote{原印在此引（5.5.1.2）。上文（5.5.1）仅有公式（5.5.1.1），将其中的局部同态取为 $A_{\mathfrak p}\to B_{\mathfrak q}$ 即得此处的不等式。}得
+\[
+\dim B_{\mathfrak q}\leq\dim A_{\mathfrak p}+\dim(B_{\mathfrak q}/\mathfrak p B_{\mathfrak q}).
+\]
+若 $k$ 为 $A/\mathfrak p$ 的分式域，则 $B_{\mathfrak q}/\mathfrak p B_{\mathfrak q}$ 典范地等同于 $k[T]$ 在与 $\mathfrak q$ 对应的素理想处的局部环，故为离散赋值环，其维数为一。最后，若 $\mathfrak p=\mathfrak p_0\supsetneq\mathfrak p_1\supsetneq\cdots\supsetneq\mathfrak p_m$ 是 $A$ 中以 $\mathfrak p$ 为起点的最长素理想降链，则各 $\mathfrak p_j B$（$0\leq j\leq m$）均为 $B$ 的素理想，两两相异且均包含于 $\mathfrak q$。故 $\dim B_{\mathfrak q}\geq m+1=\dim A_{\mathfrak p}+1$，从而 $\dim B_{\mathfrak q}=\dim A_{\mathfrak p}+1$。这一等式亦可写作 $\operatorname{ht}(\mathfrak q)=\operatorname{ht}(\mathfrak p)+1$。又因 $\mathfrak q\ne\mathfrak p'$，由素理想高度的定义，有
+\[
+\operatorname{ht}(\mathfrak q)\geq\operatorname{ht}(\mathfrak p')+1\geq\operatorname{ht}(\mathfrak p)+1.
+\]
+（5.5.3.1）得证。
+
+\egas{5.5.4}{推论}
+对每个诺特环 $A$，有
+\begin{equation}
+\dim(A[T_1,\ldots,T_r])=\dim A+r,\tag{5.5.4.1}
+\end{equation}
+其中 $T_i$ 为不定元。
+
+应当注意，非诺特局部环中却有满足 $\dim A=1$ 而 $\dim A[T]=3$ 的例子~[30]。
+
+\egas{5.5.5}{推论}
+对每个局部诺特预概形 $X$，$X[T_1,\ldots,T_r]=X\otimes_{\mathbb Z}\mathbb Z[T_1,\ldots,T_r]$（$T_i$ 为不定元）的维数等于 $\dim X+r$。
+
+这是（5.5.4）与（0，14.1.7）的推论。
+
+\egas{5.5.6}{推论}
+在（5.5.3）的假设下，令 $\mathfrak q$ 为 $B=A[T]$ 的一个素理想，满足 $\mathfrak q\cap A=\mathfrak p$；若 $k,k'$ 分别为 $A_{\mathfrak p},B_{\mathfrak q}$ 的剩余域，则
+\begin{equation}
+\dim A_{\mathfrak p}+1=\dim B_{\mathfrak q}+\operatorname{deg.tr}_k k'.\tag{5.5.6.1}
+\end{equation}
+若 $\mathfrak q=\mathfrak pB$，则由（5.5.3.1）得 $\dim B_{\mathfrak q}=\dim A_{\mathfrak p}$，而此时 $k'=k(T)$，故（5.5.6.1）成立。否则，$\dim B_{\mathfrak q}=\dim A_{\mathfrak p}+1$，且 $\mathfrak q$ 对应于 $k[T]$ 的一个非零素理想 $\mathfrak q'$，故 $k'$ 为 $k$ 的代数扩张，仍得（5.5.6.1）。
+
+\egas{5.5.7}{引理}
+设 $A$ 为诺特局部整环，$\mathfrak m$ 为其极大理想，$k$ 为其剩余域。
+
+（i）对每个包含 $A$ 且形如 $B=A[x]$（$x\in B$）的整环 $B$，以及每个满足 $\mathfrak q\cap A=\mathfrak m$ 的 $B$ 的素理想 $\mathfrak q$，有
+\begin{equation}
+\dim A+\operatorname{deg.tr}_A B\geq\dim B_{\mathfrak q}+\operatorname{deg.tr}_k k',\tag{5.5.7.1}
+\end{equation}
+其中 $k'$ 表示 $B_{\mathfrak q}$ 的剩余域，$\operatorname{deg.tr}_A B$ 表示 $B$ 的分式域在 $A$ 的分式域上的超越次数。
+
+（ii）设对 $A[T]$ 的每个满足 $\mathfrak n\cap A=\mathfrak m$ 的极大理想 $\mathfrak n$，环 $(A[T])_{\mathfrak n}$ 都是悬链环。则（5.5.7.1）的两端相等。
+
+（i）若 $x$ 在 $A$ 的分式域上超越，则 $\operatorname{deg.tr}_A B=1$，而（5.5.7）中不等式的两端由（5.5.6）可知相等。否则 $B=A[T]/\mathfrak p$，其中 $\mathfrak p$ 为 $A[T]$ 的一个非零素理想；因 $B$ 包含 $A$，有 $\mathfrak p\cap A=0$。由（5.5.3）得 $\operatorname{ht}(\mathfrak p)=1$。$B$ 的理想 $\mathfrak q$ 形如 $\mathfrak n/\mathfrak p$，其中 $\mathfrak n$ 是 $A[T]$ 中包含 $\mathfrak p$ 且满足 $\mathfrak n\cap A=\mathfrak m$ 的素理想，并有
+\[
+B_{\mathfrak q}=(A[T])_{\mathfrak n}/\mathfrak p(A[T])_{\mathfrak n}.
+\]
+对 $X=\Spec((A[T])_{\mathfrak n})$ 及 $Y=\Spec B_{\mathfrak q}$ 应用（0，16.1.4.1），得到
+\begin{equation}
+\dim((A[T])_{\mathfrak n})\geq\operatorname{ht}(\mathfrak p(A[T])_{\mathfrak n})+\dim B_{\mathfrak q}=1+\dim B_{\mathfrak q},\tag{5.5.7.2}
+\end{equation}
+因为包含于 $\mathfrak n$ 的 $A[T]$ 的素理想与 $(A[T])_{\mathfrak n}$ 的素理想一一对应，从而 $\operatorname{ht}(\mathfrak p(A[T])_{\mathfrak n})=\operatorname{ht}(\mathfrak p)=1$。最后，由于 $B_{\mathfrak q}$ 与 $(A[T])_{\mathfrak n}$ 有相同的剩余域，（5.5.6.1）给出
+\begin{equation}
+\dim((A[T])_{\mathfrak n})=\dim A+1-\operatorname{deg.tr}_k k'.\tag{5.5.7.3}
+\end{equation}
+另一方面，此时 $\operatorname{deg.tr}_A B=0$，于是（5.5.7.1）得证。
+
+（ii）若 $(A[T])_{\mathfrak n}$ 悬链，则（5.5.7.2）的两端相等（0，16.1.4），从而（5.5.7.1）的两端亦相等。\transnote{证明中的 $\mathfrak n$ 只需为素理想。取包含它的任一极大理想 $\mathfrak N$，因 $\mathfrak n\cap A=\mathfrak m$，也有 $\mathfrak N\cap A=\mathfrak m$。由（ii）的假设，$(A[T])_{\mathfrak N}$ 悬链，再局部化即知 $(A[T])_{\mathfrak n}$ 悬链。}
+
+\egas{5.5.8}{定理（维数公式）}
+设 $A$ 为诺特局部整环，$B$ 为包含 $A$ 且作为 $A$-代数为有限型的整环；$\mathfrak q$ 为 $B$ 的一个素理想，使 $\mathfrak q\cap A$ 等于 $A$ 的极大理想 $\mathfrak m$。令 $k,k'$ 分别为 $A,B_{\mathfrak q}$ 的剩余域。则有不等式
+\begin{equation}
+\dim A+\operatorname{deg.tr}_A B\geq\dim B_{\mathfrak q}+\operatorname{deg.tr}_k k'.\tag{5.5.8.1}
+\end{equation}
+此外，若对 $B[T]$ 的每个有限型 $A$-子代数 $A'$ 和 $A'$ 的每个满足 $\mathfrak m'\cap A=\mathfrak m$ 的极大理想 $\mathfrak m'$，$A'_{\mathfrak m'}$ 都是悬链环，则两端相等。
+
+设 $B=A[x_1,\ldots,x_n]$，对 $n$ 作归纳。置 $C=A[x_1,\ldots,x_{n-1}]$，$\mathfrak r=\mathfrak q\cap C$。则 $C_{\mathfrak r}$ 为诺特局部整环；若置 $S=C\setminus\mathfrak r$，$B'=S^{-1}B$，$\mathfrak q'=S^{-1}\mathfrak q$，则有
+\[
+ B_{\mathfrak q}=B'_{\mathfrak q'},\qquad
+ B'=C_{\mathfrak r}[x_n],\qquad
+ \mathfrak q'\cap C_{\mathfrak r}=\mathfrak rC_{\mathfrak r}.
+\]
+此外，$B'$ 和 $C_{\mathfrak r}$ 的分式域分别为 $B$ 和 $C$ 的分式域。故若 $k_1$ 为 $C_{\mathfrak r}$ 的剩余域，则由（5.5.7.1）得
+\begin{equation}
+\dim C_{\mathfrak r}+\operatorname{deg.tr}_C B\geq\dim B_{\mathfrak q}+\operatorname{deg.tr}_{k_1}k'.\tag{5.5.8.2}
+\end{equation}
+另一方面，归纳假设给出
+\begin{equation}
+\dim A+\operatorname{deg.tr}_A C\geq\dim C_{\mathfrak r}+\operatorname{deg.tr}_k k_1.\tag{5.5.8.3}
+\end{equation}
+将（5.5.8.2）与（5.5.8.3）两边分别相加，即得（5.5.8.1）。为证明第二个断言，先注意 $C[T]$ 的每个有限型 $A$-子代数也是 $B[T]$ 的有限型 $A$-子代数。因此由对 $n$ 的归纳，可设（5.5.8.3）的两端相等。另一方面，为证（5.5.8.2）的两端相等，根据（5.5.7），只须验证对 $C_{\mathfrak r}[T]$ 中每个满足 $\mathfrak n\cap C_{\mathfrak r}=\mathfrak rC_{\mathfrak r}$ 的极大理想 $\mathfrak n$，环 $(C_{\mathfrak r}[T])_{\mathfrak n}$ 悬链。现有 $C_{\mathfrak r}[T]=S'^{-1}C[T]$，其中 $S'=C\setminus\mathfrak r$。故 $\mathfrak n$ 形如 $S'^{-1}\mathfrak n'$，其中 $\mathfrak n'$ 为 $C[T]$ 的素理想且 $\mathfrak n'\cap C=\mathfrak r$，从而
+\[
+ (C_{\mathfrak r}[T])_{\mathfrak n}=(C[T])_{\mathfrak n'}.
+\]
+若 $\mathfrak m'$ 为 $C[T]$ 中包含 $\mathfrak n'$ 的极大理想，则 $(C[T])_{\mathfrak n'}$ 是环 $(C[T])_{\mathfrak m'}$ 的一个局部环。后者由假设为悬链环，故 $(C[T])_{\mathfrak n'}$ 亦然（0，16.1.4）。
+
+\subsection{维数公式与普遍悬链环}
+\egas{5.6.1}{命题}
+设 $A$ 为诺特环。下列性质等价。
+
+a）任一多项式环 $A[T_1,\ldots,T_n]$ 都是悬链环。
+
+b）任一有限型 $A$-代数都是悬链环。
+
+c）$A$ 是悬链环，且对每个本质有限型的整局部 $A$-代数 $B'$（1.3.8），都有下式。其中 $\mathfrak p$ 为 $B'$ 的极大理想 $\mathfrak q$ 在 $A$ 中的逆像，$A'$ 为 $A_{\mathfrak p}$ 在 $B'$ 中的像，$k$ 与 $k'$ 分别为 $A'$ 与 $B'$ 的剩余域。
+\begin{equation}
+\dim A'+\operatorname{deg.tr}_{A'}B'=\dim B'+\operatorname{deg.tr}_k k'.\tag{5.6.1.1}
+\end{equation}
+
+由（5.5.8）知 b）蕴含 c）。事实上，$B'$ 是本质有限型的局部 $A'$-代数（1.3.10），故可写为 $B''_{\mathfrak q''}$，其中 $B''$ 为 $B'$ 的有限型 $A'$-子代数，$\mathfrak q''$ 为 $B''$ 中位于 $A'$ 的极大理想 $\mathfrak p'$ 之上的素理想。又因 $B'$ 与 $B''$ 的分式域相同，故 $\operatorname{deg.tr}_{A'}B'=\operatorname{deg.tr}_{A'}B''$。要证（5.6.1.1），只须在假设 b）下证明 $B'[T]$ 的每个有限型 $A'$-子代数 $A_1$ 都是悬链环。事实上，在（5.5.8.1）中以 $A',B'',\mathfrak q''$ 分别代替 $A,B,\mathfrak q$，两端即相等，从而得到（5.6.1.1）。而由假设 b），每个本质有限型 $A$-代数都是悬链环（0，16.1.4），$A_1$ 正是这样的 $A$-代数（1.3.9）。
+
+显然 b）蕴含 a）。反过来，因每个有限型 $A$-代数都是多项式代数的商，故 a）蕴含 b）（0，16.1.4）。
+
+还须证明 c）蕴含 b）。有限型 $A$-代数模其素理想所得的商是有限型整 $A$-代数，故只须证明：若 $B$ 为有限型整 $A$-代数，$\mathfrak q,\mathfrak q'$ 为 $B$ 的两个素理想且 $\mathfrak q'\subset\mathfrak q$，则有（0，16.1.4.2）
+\begin{equation}
+\dim(B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q})+\dim B_{\mathfrak q'}=\dim B_{\mathfrak q}.\tag{5.6.1.2}
+\end{equation}
+设 $\mathfrak p,\mathfrak p'$ 分别为 $\mathfrak q,\mathfrak q'$ 在 $A$ 中的逆像，$\mathfrak n$ 为同态 $A_{\mathfrak p}\to B_{\mathfrak q}$ 的核。因 $A_{\mathfrak p}$ 在 $B_{\mathfrak q}$ 中的像 $A'$ 同构于 $A_{\mathfrak p}/\mathfrak n$，对它和 $B'=B_{\mathfrak q}$ 应用（5.6.1.1），即得
+\begin{equation}
+\dim(A_{\mathfrak p}/\mathfrak n)+\operatorname{deg.tr}_{A_{\mathfrak p}/\mathfrak n}B_{\mathfrak q}
+=\dim B_{\mathfrak q}+\operatorname{deg.tr}_{k(\mathfrak p)}k(\mathfrak q).\tag{5.6.1.3}
+\end{equation}
+另一方面，$A_{\mathfrak p'}\to B_{\mathfrak q'}$ 的核为 $\mathfrak n A_{\mathfrak p'}$。在（5.6.1.1）中分别以 $A_{\mathfrak p'}/\mathfrak n A_{\mathfrak p'}$ 和 $B_{\mathfrak q'}$ 代替 $A'$ 和 $B'$，得到
+\begin{equation}
+\begin{aligned}
+&\dim(A_{\mathfrak p'}/\mathfrak n A_{\mathfrak p'})
+ +\operatorname{deg.tr}_{A_{\mathfrak p'}/\mathfrak n A_{\mathfrak p'}}B_{\mathfrak q'}\\
+&\hspace{3em}=\dim B_{\mathfrak q'}+\operatorname{deg.tr}_{k(\mathfrak p')}k(\mathfrak q').
+\end{aligned}\tag{5.6.1.4}
+\end{equation}
+最后，$B/\mathfrak q'$ 为有限型整 $A$-代数，$\mathfrak q/\mathfrak q'$ 在 $A$ 中的逆像为 $\mathfrak p$，且同态 $A_{\mathfrak p}\to B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q}$ 的核为 $\mathfrak p'A_{\mathfrak p}$。在（5.6.1.1）中分别以 $A_{\mathfrak p}/\mathfrak p'A_{\mathfrak p}$ 和 $B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q}$ 代替 $A'$ 和 $B'$，得到
+\begin{equation}
+\begin{aligned}
+&\dim(A_{\mathfrak p}/\mathfrak p'A_{\mathfrak p})
+ +\operatorname{deg.tr}_{A_{\mathfrak p}/\mathfrak p'A_{\mathfrak p}}(B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q})\\
+&\hspace{3em}=\dim(B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q})+\operatorname{deg.tr}_{k(\mathfrak p)}k(\mathfrak q).
+\end{aligned}\tag{5.6.1.5}
+\end{equation}
+\noindent 此式右端超越次数的下标依作者勘误排印。\footnote{第四分册《勘误与增补》清单三A，原印第346页（IV，5.6.1）条：第二分册原印第98页第16行下标 $k(\mathfrak p($ 订为 $k(\mathfrak p)$。}
+
+现将（5.6.1.4）和（5.6.1.5）两边分别相加。注意 $k(\mathfrak p')$ 与 $k(\mathfrak q')$ 分别为 $A_{\mathfrak p}/\mathfrak p'A_{\mathfrak p}$ 与 $B_{\mathfrak q}/\mathfrak q'B_{\mathfrak q}$ 的分式域。同时，$A_{\mathfrak p'}/\mathfrak n A_{\mathfrak p'}$ 与 $A_{\mathfrak p}/\mathfrak n$ 的分式域相同，$B_{\mathfrak q'}$ 与 $B_{\mathfrak q}$ 的分式域也相同。最后，由 $A$ 的悬链性，有（0，16.1.4.2）
+\[
+\dim(A_{\mathfrak p}/\mathfrak p'A_{\mathfrak p})+\dim(A_{\mathfrak p'}/\mathfrak n A_{\mathfrak p'})=\dim(A_{\mathfrak p}/\mathfrak n).
+\]
+结合以上各点与（5.6.1.3），即得（5.6.1.2）。证毕。
+
+\egas{5.6.2}{定义}
+若诺特环 $A$ 满足（5.6.1）中的等价条件 a）、b）、c），则称 $A$ 为\emph{普遍悬链环}。
+
+\egas{5.6.3}{附注}
+（i）若 $A$ 普遍悬链，则对 $A$ 的任一乘法子集 $S$，环 $S^{-1}A$ 也普遍悬链。这直接由（5.6.1，a）和悬链环的任一分式环仍悬链这一事实得出。反之，若对 $A$ 的每个素理想 $\mathfrak p$，环 $A_{\mathfrak p}$ 都普遍悬链，则 $A$ 普遍悬链。这由（5.6.1，c）得出，只须注意，置 $S=A-\mathfrak p$，则 $S^{-1}B$ 是有限型 $A_{\mathfrak p}$-代数，且 $B_{\mathfrak q}=(S^{-1}B)_{S^{-1}\mathfrak q}$。
+
+（ii）若对每个 $x\in X$，环 $\OO_x$ 都普遍悬链，则称局部诺特预概形 $X$ \emph{普遍悬链}。由（i）可知，环 $A$ 普遍悬链的充要条件是概形 $\Spec A$ 普遍悬链。
+
+（iii）判据（5.6.1，c）只涉及 $A$ 在有限型整 $A$-代数中的像，因而只涉及 $A$ 的整商环。从而，设 $\mathfrak p_i$（$1\le i\le n$）为 $A$ 的各极小素理想，则 $A$ 普遍悬链当且仅当每个 $A/\mathfrak p_i$ 都普遍悬链。由此亦见，局部诺特预概形 $X$ 普遍悬链当且仅当 $X_{\mathrm{red}}$ 普遍悬链。
+
+（iv）由判据（5.6.1，b）及附注（i），若 $A$ 普遍悬链，则每个本质有限型 $A$-代数（1.3.8）也普遍悬链。
+
+\egas{5.6.4}{命题}
+正则环的任一商环都普遍悬链。
+
+由（5.6.3，iv），只须证明正则环 $A$ 普遍悬链。而 $A[T_1,\ldots,T_n]$ 正则（0，17.3.7），从而悬链（0，16.5.12），故由（5.6.1，a）即得结论。
+
+特别地，由 Cohen 定理（0，19.8.8）可知，每个完备诺特局部环都普遍悬链。同样，由于域上的每个有限型代数都是正则环的商，域上的每个局部有限型预概形都普遍悬链。
+
+稍后将看到（6.3.7），（5.6.4）中的“正则环”可换成“Cohen--Macaulay 环”。
+
+\egas{5.6.5}{命题}
+设 $Y$ 为不可约局部诺特预概形，$X$ 为不可约预概形，$f:X\to Y$ 为局部有限型占优态射。设 $\xi,\eta$ 分别为 $X,Y$ 的泛点，置
+\[
+e=\dim f^{-1}(\eta)=\operatorname{deg.tr}_{k(\eta)}k(\xi)
+\]
+（“泛纤维的维数”，参看（$0_{\rm I}$，2.1.8）及（4.1.1））。\footnote{作者后出勘误，第四分册清单三A，原印第346页（IV，5.6.5）条，指定删去第二分册原印第99页第20行 $k(\xi))$ 的第二个右括号。}
+对任一 $x\in X$，置 $y=f(x)$，有
+\begin{align}
+ e+\dim\OO_y&\ge\operatorname{deg.tr}_{k(y)}k(x)+\dim\OO_x,\tag{5.6.5.1}\\
+ \dim\OO_x&\le\dim\OO_y+\dim(\OO_x\otimes_{\OO_y}k(y))-\delta(x),\tag{5.6.5.2}
+\end{align}
+其中 $\delta(x)=\dim_x(f^{-1}(y))-e$。此外，若 $Y$ 普遍悬链，则（5.6.5.1）和（5.6.5.2）均取等号。若又有 $x$ 在 $f^{-1}(y)$ 中闭，则
+\begin{equation}
+\dim\OO_x=\dim\OO_y+e.\tag{5.6.5.3}
+\end{equation}
+
+显然可限于 $X,Y$ 均仿射（因而 $f$ 有限型）且约化（1.5.4）的情形，从而两者均为整概形。因 $f$ 占优，可将 $\OO_y$ 视为 $\OO_x$ 的子环，两环的分式域分别等同于 $k(\eta)$ 与 $k(\xi)$（I，8.2.7）。又 $\OO_x$ 是有限型整 $\OO_y$-代数 $B$ 在某素理想 $\mathfrak q$ 处的局部环（I，3.6.5）。对 $A=\OO_y$、$B$ 及 $\mathfrak q$ 应用（5.5.8.1），即得（5.6.5.1）。又 $\OO_x\otimes_{\OO_y}k(y)=\OO_x/\mathfrak m_y\OO_x$ 正是纤维 $f^{-1}(y)$ 在 $x$ 处的局部环（I，3.6.1）。因 $f^{-1}(y)$ 是域 $k(y)$ 上的有限型预概形，由（5.2.3）有
+\[
+\dim(\OO_x\otimes_{\OO_y}k(y))=\dim_x(f^{-1}(y))-\operatorname{deg.tr}_{k(y)}k(x).
+\]
+因此（5.6.5.2）正是（5.6.5.1）的另一种写法。
+
+$Y$ 普遍悬链时（5.6.5.1）的两端相等，正是对 $A=\OO_y$、$B'=\OO_x$ 应用等式（5.6.1.1）的结果。要证明当 $x$ 在 $f^{-1}(y)$ 中闭时还有（5.6.5.3），只须注意，一般地，$\operatorname{deg.tr}_{k(y)}k(x)$ 等于 $\overline{\{x\}}\cap f^{-1}(y)$ 的维数。这由（5.2.1）应用于以该子空间为底空间的 $f^{-1}(y)$ 的约化闭子预概形得出。
+
+稍后将证明（13.1.1），在（5.6.5）的假设下恒有 $\delta(x)\ge0$，所以在这种情形（5.6.5.2）给出了比（5.5.2.1）更精确的不等式。
+
+\egas{5.6.6}{推论}
+在（5.6.5）的一般假设下，有
+\begin{equation}
+\dim X\le\dim Y+e.\tag{5.6.6.1}
+\end{equation}
+若再设 $Y$ 普遍悬链，则（5.6.6.1）两端相等的充要条件是
+\begin{equation}
+\dim Y=\sup_{y\in f(X)}\dim\OO_y.\tag{5.6.6.2}
+\end{equation}
+特别地，当 $Y$ 在某个域上局部有限型时，（5.6.6.1）的两端相等。
+
+事实上，对 $X$ 的闭点 $x$ 应用（5.6.5.1），并考虑（5.1.4.2）和（5.1.11），便得（5.6.6.1）。另一方面，每个非空纤维 $f^{-1}(y)$ 都含有在该纤维中闭的点 $x$（5.1.11），故若 $Y$ 普遍悬链，则在此点有（5.6.5.3）。让 $x$ 在 $X$ 中遍历使（5.6.5.3）适用的点，对此式两端取上确界，又注意到 $X$ 的每个闭点 $x$ 自然也在 $f^{-1}(f(x))$ 中闭，推论的第二个断言遂由（5.1.4.1）与（5.1.4.2）得出。
+
+为证最后一个断言，注意 $X$ 的泛点有仿射开邻域 $U$，使 $f|_U$ 有限型。故 $f(U)$ 为 $Y$ 中的稠密可构造子集（1.8.5），因而包含 $Y$ 的非空开集，此开集在 $Y$ 中稠密（$0_{\rm III}$，9.2.2）。由 $Y$ 在域上局部有限型的假设，一方面 $Y$ 普遍悬链（5.6.4），另一方面（5.6.6.2）的两端相等（5.2.2及4.1.1.3）。
+
+注意，当 $f$ 为满射时，条件（5.6.6.2）显然成立。
+
+\egas{5.6.7}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$n$ 为整数。若对每个 $y\in Y$ 均有 $\dim f^{-1}(y)\le n$，则
+\begin{equation}
+\dim X\le\dim Y+n.\tag{5.6.7.1}
+\end{equation}
+
+由（0，14.1.7）及（1.5.4），可限于 $X,Y$ 均仿射（因而 $f$ 有限型）且约化的情形。设 $X_i$（$1\le i\le m$）为以 $X$ 的各不可约分支为底空间的约化闭子预概形（因而各 $X_i$ 都是整的）；则 $\dim X=\sup_i\dim X_i$。以 $\overline{f(X_i)}$ 为底空间的 $Y$ 的约化闭子预概形 $Z_i$ 是整的（$0_{\rm I}$，2.1.5）。限制态射 $X_i\to Y$ 分解为 $X_i\xrightarrow{g_i}Z_i\xrightarrow{j_i}Y$，其中 $j_i$ 为典范嵌入（I，5.2.2），$g_i$ 占优且有限型（1.5.4）。对每个 $i$ 均有 $\dim Z_i\le\dim Y$。另一方面，设 $z_i$ 为 $Z_i$ 的泛点，由假设，对每个 $i$ 均有 $\dim g_i^{-1}(z_i)\le n$。故为证（5.6.7.1），只须证对每个 $i$ 都有 $\dim X_i\le\dim Z_i+n$，而这由（5.6.6.1）即得。
+
+\egas{5.6.8}{推论}
+设 $Y$ 为局部诺特预概形，$X$ 为不可约预概形，$f:X\to Y$ 为局部有限型态射，$n$ 为非负整数。假设 $Y$ 普遍悬链，且对每个 $y\in Y$ 均有 $\dim f^{-1}(y)\ge n$（分别地，$\dim f^{-1}(y)=n$）。则
+\begin{equation}
+\dim X\ge\dim Y+n\tag{5.6.8.1}
+\end{equation}
+相应地，在纤维维数均等于 $n$ 时，有
+\begin{equation}
+\dim X=\dim Y+n.\tag{5.6.8.2}
+\end{equation}
+
+由于 $n\ge0$，假设蕴含 $f$ 满，因而 $Y$ 不可约。此外，设 $\eta$ 为 $Y$ 的泛点，则 $\dim f^{-1}(\eta)\ge n$（分别地，$\dim f^{-1}(\eta)=n$）。结论遂由（5.6.6）得出。
+
+\egas{5.6.9}{附注}
+（i）即使 $Y$ 正则、$X$ 不可约，且 $f:X\to Y$ 占优而有限型，（5.6.6.1）的两端也未必相等。取离散赋值环 $A$、其分式域 $K$，令 $Y=\Spec A$、$X=\Spec K$，$f$ 为典范态射，就给出了这样的例子。
+
+（ii）例（5.4.3，i）说明，在（5.6.6）与（5.6.8）中，即使其余假设均得到满足，也不能删去 $X$ 不可约的假设。不过，稍后将看到（10.6.1），在对 $Y$ 加上某些条件时，这种现象不能发生。例如，若 $Y$ 在一个域上或在一个具有无穷多个素理想的戴德金环上局部有限型，这些附加条件就得到满足。
+
+\egas{5.6.10}{命题}
+设 $A$ 为普遍悬链的诺特局部整环，$B$ 为包含 $A$ 且作为 $A$-代数有限的整环。则对 $B$ 的每个极大理想 $\mathfrak n$，均有 $\dim B_{\mathfrak n}=\dim A$。
+
+事实上，$\operatorname{deg.tr}_A B=0$，且 $B_{\mathfrak n}$ 的剩余域 $k'$ 是 $A$ 的剩余域的代数扩张。\transnote{原印作“$A$ 的分式域”。因 $B$ 在 $A$ 上有限，$\mathfrak n$ 收缩为 $A$ 的极大理想 $\mathfrak m$，所以 $k'=B/\mathfrak n$ 在 $A/\mathfrak m$ 上有限。这也正是（5.6.1.1）所用的剩余域扩张，正文据此改读。}由于 $B$ 的每个极大理想均位于 $A$ 的极大理想上方，结论由公式（5.6.1.1）得出。
+
+\egas{5.6.11}{例}
+设 $A$ 为整闭的诺特局部整环。我们已见（0，16.1.6），对包含 $A$ 的每个有限整环 $A$-代数 $B$，（5.6.10）的结论成立。现在则要构造一个悬链的诺特局部整环 $A$，对它（5.6.10）的结论不成立。我们将使用（5.2.5，i）的构造。设 $k_0$ 为域，$k=k_0(S_i\mid i\in\mathbb N)$ 为超越次数无限的纯超越扩张，$V=k[S]_{(S)}$ 为离散赋值环，即多项式环 $k[S]$ 在素理想 $(S)$ 处的局部环。最后，令 $E=V[T]$ 为多项式环。已见 $E$ 的极大理想 $\mathfrak m=(S)+(T)$ 的高度为二，而极大理想 $\mathfrak m'=(ST-1)$ 的高度为一。相应的剩余域分别是 $k(\mathfrak m)=k$ 和 $k(\mathfrak m')=k(S)$，后者为 $V$ 的分式域。由 $k$ 的选法，这两个域同构。
+
+分别用 $\varepsilon,\varepsilon'$ 表示从 $E$ 到 $E/\mathfrak m=k(\mathfrak m)$ 和 $E/\mathfrak m'=k(\mathfrak m')$ 的典范满同态。另取从 $k(\mathfrak m)$ 到 $k(\mathfrak m')$ 的同构 $\sigma$，考虑 $E$ 的子环 $C$，它由满足 $\varepsilon'(x)=\sigma(\varepsilon(x))$ 的所有 $x\in E$ 组成（这是将在第五章中系统研究的“粘合方法”的一个特例）。显然，$\mathfrak n=\mathfrak m\mathfrak m'=\mathfrak m\cap\mathfrak m'$ 是 $C$ 的极大理想，因为 $C/(\mathfrak m\mathfrak m')$ 可等同于 $(E/\mathfrak m)\times(E/\mathfrak m')$ 中由所有 $(z,\sigma(z))$ 组成的子域。我们有 $E=C+C(ST-1)$，亦即 $E$ 是有限 $C$-代数，且显然是 $C$ 的整闭包。再证 $C$ 为诺特环。这将由下述引理得出。
+
+\egas{5.6.11.1}{引理}
+设 $R$ 为环，$S$ 为子环，$\mathfrak K=\operatorname{Ann}_S(R/S)$ 为 $S$ 在 $R$ 中的导理想（即 $S$ 的理想中同时也是 $R$ 的理想的最大者）。
+
+（i）对 $R$ 的每个满足 $\mathfrak I\subseteq\mathfrak K$ 的理想 $\mathfrak I$，从满足 $R\mathfrak L=\mathfrak I$ 的 $S$ 的理想 $\mathfrak L$ 的集合到 $\mathfrak I/\mathfrak K\mathfrak I$ 的所有 $(S/\mathfrak K)$-子模的集合，存在一个严格递增映射。\transnote{原文用介词 \emph{sur}。下证给出的映射是 $\mathfrak L\mapsto\mathfrak L/(\mathfrak K\mathfrak I)$，其像只含原像在 $R$ 中生成 $\mathfrak I$ 的子模。例如令 $R=k[t]/(t^3)$、$S=k+kt^2$，取 $\mathfrak I=\mathfrak K=kt^2$。源集仅含 $\mathfrak I$，而目标还含零子模，故一般不能读作满射。下文只需它保持严格包含。}
+
+（ii）若 $S/\mathfrak K$ 与 $R$ 均为诺特环，且 $R$ 为有限型 $S$-模，则含于 $\mathfrak K$ 中的 $S$ 的理想的每条升链均稳定。\footnote{作者后出勘误。第四分册清单三A（原印第346页）指定将第二分册原印第102页第16行的 $K$ 改作 $\mathfrak K$。}
+
+（i）事实上，由于 $\mathfrak L$ 是 $S$ 的理想，有 $\mathfrak K\mathfrak I=\mathfrak K(R\mathfrak L)=\mathfrak K\mathfrak L\subseteq\mathfrak L$，结论随即得出。
+
+（ii）设 $(\mathfrak L_n)$ 为含于 $\mathfrak K$ 中的 $S$ 的理想的一条升链。因 $R$ 诺特，$R$ 的理想链 $(R\mathfrak L_n)$ 稳定，故可设各 $R\mathfrak L_n$ 全等于同一个 $R$ 的理想 $\mathfrak I$。因 $R$ 诺特，$\mathfrak I/\mathfrak K\mathfrak I$ 为有限型 $R$-模，故亦为有限型 $S$-模，从而为有限型 $(S/\mathfrak K)$-模。但 $S/\mathfrak K$ 诺特，因此 $\mathfrak I/\mathfrak K\mathfrak I$ 是诺特 $(S/\mathfrak K)$-模，结论由（i）得出。
+
+现取 $R=E$、$S=C$ 来应用此引理。显然 $\mathfrak n$ 是 $C$ 在 $E$ 中的导理想。此外，对 $C$ 的每个理想 $\mathfrak a$，$\mathfrak a/(\mathfrak n\cap\mathfrak a)$ 同构于 $(\mathfrak a+\mathfrak n)/\mathfrak n$，从而同构于单 $C$-模 $C/\mathfrak n$ 的一个子模。故只须证明 $C$ 的每个形如 $\mathfrak a\cap\mathfrak n$ 的理想为有限型，而这由（5.6.11.1）得出。
+
+由（0，16.1.5）有 $\dim C=\dim E=2$。取 $A=C_{\mathfrak n}$。置 $U=C-\mathfrak n$，则分式环 $B=U^{-1}E$ 为 $A$ 的整闭包，且为有限型 $A$-模。由于 $\mathfrak m,\mathfrak m'$ 是 $E$ 中包含 $\mathfrak n$ 的仅有的素理想，$B$ 是半局部环，且它在两个极大理想处的局部环分别同构于 $E_{\mathfrak m}$ 与 $E_{\mathfrak m'}$，故分别为二维与一维。从而 $\dim B=2$，因而 $\dim A=2$（0，16.1.5）。由于 $A$ 是二维局部整环，\footnote{作者后出增补。第四分册清单三B第21项（原印第350页）指定在第二分册原印第102页倒数第7行的“整”之后补入“维数为二”。}它必悬链（异于零理想和极大理想的素理想的高度必为一）。然而它不满足（5.6.10）的结论，因而更不可能普遍悬链。
+
+还要指出，$\mathfrak n$ 在 $C$ 中的高度为二；对于 $C$ 中每个高度为一的素理想 $\mathfrak p$，$E$ 在 $\mathfrak p$ 上方恰有一个素理想 $\mathfrak p'$，其高度必为一，且 $C_{\mathfrak p}=E_{\mathfrak p'}$。事实上，$E$ 在 $\mathfrak p$ 上方至少有一个素理想 $\mathfrak p'$，而由 Cohen--Seidenberg 定理，这种理想的高度必为一。此外，$E$ 为有限 $C$-代数，而 $\mathfrak p\not\supseteq\mathfrak n$，故 $C_{\mathfrak p}$ 整闭（布尔巴基《交换代数》第V章第1节第5目命题16的推论5），从而 $E_{\mathfrak p}=C_{\mathfrak p}$，我们的断言由此得证。\transnote{这里原印的 $E_{\mathfrak p}$ 是 $(C\setminus\mathfrak p)^{-1}E$。事实上，可取 $u\in\mathfrak n\setminus\mathfrak p$，由导理想的定义有 $uE\subseteq C$，故该局部化等于 $C_{\mathfrak p}$。}
+
+若一个诺特局部整环满足（5.6.10）的结论，它是否必普遍悬链？这是一个值得研究的问题。永田在文献[33]中作出了肯定的断言，但其证明看来并不完整。
+
+\subsection{深度与性质 \texorpdfstring{$(S_k)$}{(Sk)}}
+\egas{5.7.1}{定义}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。称 $\prof(\F_x)$（相应地，$\coprof(\F_x)$）为 $\F$ 在点 $x\in X$ 处的\emph{深度}（相应地，\emph{余深度}）（0，16.4.5及16.4.9）。称下列数为 $\F$ 的\emph{余深度}：
+\begin{equation}
+\coprof(\F)=\sup_{x\in X}\coprof(\F_x).\tag{5.7.1.1}
+\end{equation}
+\transnote{原印公式号为（7.5.1.1），此处依定义（5.7.1）及本节编号次序改读。}
+
+若 $\F_x$ 为 Cohen--Macaulay $\OO_x$-模，即 $\coprof(\F_x)=0$（0，16.5.1），则称 $\F$ 在点 $x$ 处为 Cohen--Macaulay $\OO_X$-模。若在每一点均如此，换言之，若 $\coprof(\F)=0$，则称 $\F$ 为 Cohen--Macaulay $\OO_X$-模。使 $\OO_x$ 为 Cohen--Macaulay 环的点 $x\in X$，亦称为 $X$ 的 Cohen--Macaulay 点。
+
+称 $\coprof(\OO_X)$ 为 $X$ 的余深度，记作 $\coprof(X)$。若 $\OO_X$ 为 Cohen--Macaulay $\OO_X$-模，换言之，若 $\coprof(X)=0$，则称 $X$ 为 Cohen--Macaulay 预概形。每个零维局部诺特预概形显然都是 Cohen--Macaulay 预概形。说 $\Spec A$ 为 Cohen--Macaulay 概形，意即 $A$ 为 Cohen--Macaulay 环（0，16.5.13）。
+
+\egas{5.7.2}{定义}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模，$k$ 为整数（可正可负）。若对每个 $x\in X$ 都有
+\begin{equation}
+\prof(\F_x)\ge\inf(k,\dim(\F_x)),\tag{5.7.2.1}
+\end{equation}
+则称 $\F$ 具有性质 $(S_k)$。若对 $x$ 在 $X$ 中的每个一般化点 $x'$ 都有
+\begin{equation}
+\prof(\F_{x'})\ge\inf(k,\dim(\F_{x'})),\tag{5.7.2.2}
+\end{equation}
+则称 $\F$ 在点 $x\in X$ 处具有性质 $(S_k)$。
+
+若 $\OO_X$ 满足 $(S_k)$（相应地，在点 $x$ 处满足 $(S_k)$），则称 $X$ 满足 $(S_k)$（相应地，在点 $x$ 处满足 $(S_k)$）。
+
+显然，$\F$ 满足 $(S_k)$ 当且仅当它在 $X$ 的每一点处均满足此性质。若 $U$ 为 $X$ 的开集且 $\F$ 满足 $(S_k)$，则 $\F|U$ 也满足 $(S_k)$。反过来，若 $(U_\alpha)$ 为 $X$ 的开覆盖且对每个 $\alpha$，$\F|U_\alpha$ 均满足 $(S_k)$，则 $\F$ 满足 $(S_k)$。
+
+\egas{5.7.3}{附注}
+（i）回顾当 $\F_x\ne0$ 时恒有 $\prof(\F_x)\le\dim(\F_x)$（0，16.4.5.1）。因此，说 $\F$ 具有 $(S_k)$，就是说除满足 $\dim(\F_x)<k$ 的点之外，均有 $\prof(\F_x)\ge k$，而在前述维数小于 $k$ 的点上有 $\dim(\F_x)=\prof(\F_x)$，即 $\F$ 在这些点处是 Cohen--Macaulay $\OO_X$-模（0，16.5.1）。\transnote{此处关于维数与深度相等的表述限于非零茎。支集外的零模另按（0，16.4.9）约定余深度为零，故仍为 Cohen--Macaulay 模；见下项。} 注意在 $\dim(\F_x)=k$ 的点上也有 $\prof(\F_x)=k$，所以 $\F$ 在这些点处仍为 Cohen--Macaulay $\OO_X$-模。故说 $\F$ 对一切 $k$ 均有 $(S_k)$，就是说 $\F$ 为 Cohen--Macaulay $\OO_X$-模。显然，当 $k'\ge k$ 时，$(S_{k'})$ 蕴含 $(S_k)$；当 $k\le0$ 时，一切凝聚 $\OO_X$-模均有 $(S_k)$。
+
+（ii）检验（5.7.2.1）时，只须考虑 $x\in\Supp(\F)$，因为在其余各点有 $\dim(\F_x)=-\infty$（0，14.1.2）。
+
+（iii）若 $X=\Spec A$，其中 $A$ 为诺特环，且 $\F=\widetilde M$，其中 $M$ 为有限型 $A$-模，则当 $\F$ 具有 $(S_k)$ 时，称 $M$ 具有 $(S_k)$。于是，对任意局部诺特预概形 $X$，说 $\F$ 在点 $x\in X$ 处具有 $(S_k)$，就是说令 $Y=\Spec(\OO_x)$ 时，$\OO_Y$-模 $\widetilde{\F_x}$ 具有 $(S_k)$。注意，仅在 $x$ 处成立的不等式（5.7.2.1）一般并不蕴含对 $x$ 的每个一般化点 $x'$ 都有（5.7.2.2），因为 $\prof(\F_x)$ 与 $\prof(\F_{x'})$ 之间一般没有固定方向的不等关系（0，16.4.6）。
+
+（iv）由定义立即可见，若 $\F$ 在点 $x$ 处满足 $(S_k)$，则在 $x$ 的每个一般化点 $x'$ 处也满足 $(S_k)$。
+
+（v）性质 $(S_k)$ 在 $k=1$ 和 $k=2$ 时尤为重要。$k=2$ 的情形由 Serre 引入，用以表述他的正规性判别法（参看（5.8.5））。\transnote{交叉引用照原印。（5.8.5）给出约化性判别，随后（5.8.6）陈述 Serre 正规性判别。}
+
+（vi）设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的闭子预概形，$j:Y\to X$ 为典范嵌入，$\G$ 为凝聚 $\OO_Y$-模。显然对每个 $x\in Y$，有
+\[
+\dim(\G_x)=\dim((j_*\G)_x),\qquad
+\prof(\G_x)=\prof((j_*\G)_x),
+\]
+从而 $\coprof(\G_x)=\coprof((j_*\G)_x)$。$\G$ 满足 $(S_k)$ 当且仅当 $j_*(\G)$ 满足 $(S_k)$。
+
+\egas{5.7.4}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。置 $S=\Supp(\F)$。对每个 $n\ge0$，以 $Z_n$ 表示所有满足 $\coprof(\F_z)>n$ 的点 $z\in X$ 组成的集合，故 $Z_n\subset S$。
+
+（i）$\F$ 满足 $(S_k)$ 当且仅当对每个 $n\ge0$ 有
+\begin{equation}
+\codim(Z_n,S)>n+k.\tag{5.7.4.1}
+\end{equation}
+（ii）再设各 $Z_n$ 在 $X$ 中闭。则 $\F$ 在 $x\in S$ 处满足 $(S_k)$ 当且仅当对每个 $n\ge0$ 有
+\begin{equation}
+\codim_x(Z_n,S)>n+k.\tag{5.7.4.2}
+\end{equation}
+
+（i）依定义（5.1.3），$\codim(Z_n,S)=\inf_{z\in Z_n}\dim(\OO_{S,z})$。故（5.7.4.1）的意义是（5.1.12.2），对每个 $z\in X$ 和每个 $n\ge0$，关系
+\[
+\dim(\F_z)-\prof(\F_z)\ge n+1
+\]
+蕴含 $\dim(\F_z)\ge n+k+1$。置 $a=\dim(\F_z)$、$b=\prof(\F_z)$，则有 $b\le a$；而对每个 $n\ge0$，由 $b\le a-n-1$ 推得 $k\le a-n-1$，等价于 $b\ge\inf(k,a)$。命题得证。
+
+（ii）论证与（i）相同，惟须将 $z\in X$ 限制为 $x$ 的一般化点，并用到（5.1.3.2）。
+
+\egas{5.7.5}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。$\F$ 满足 $(S_k)$（$k\ge1$）的充要条件是：对一切满足 $0\le r<k$ 的整数 $r$、$X$ 的一切开集 $U$ 以及 $\OO_X$ 在 $U$ 上的截面所成的一切 $(\F|U)$-正则序列 $(f_i)_{1\le i\le r}$，商模
+\[
+(\F|U)\Big/\sum_{i=1}^r f_i(\F|U)
+\]
+均无嵌入相伴素循环。
+
+先证 $k=1$ 的情形。此时命题即说，$\F$ 满足 $(S_1)$ 当且仅当 $\F$ 无嵌入相伴素循环。事实上，$\F$ 满足 $(S_1)$ 是说，在 $\Supp(\F)$ 中满足 $\dim(\F_x)>0$ 的各点均有 $\prof(\F_x)\ge1$（因为在 $\Supp(\F)$ 的其余各点，$\dim(\F_x)=0$，因而 $\prof(\F_x)=0$）。而 $\prof(\F_x)\ge1$ 即极大理想 $\mm_x$ 不与 $\F_x$ 相伴（0，16.4.6，i），亦即 $x$ 不与 $\F$ 相伴（3.1.1）。另一方面，若 $S$ 为 $X$ 的一个以 $\Supp(\F)$ 为底空间的子预概形，则有 $\dim(\F_x)=\dim(\OO_{S,x})$（5.1.12.1）。所以 $\dim(\F_x)>0$ 即 $x$ 不是 $\Supp(\F)$ 的极大点（5.1.2），结论随之得出。
+
+其次，对任意 $k>1$ 证明所述条件的必要性。可限于 $U=X$。根据上述第一部分的论证，对 $k$ 作归纳，只须证明：若 $\F$ 满足 $(S_k)$（$k>1$），且 $f$ 为 $\OO_X$ 在 $X$ 上的一个 $\F$-正则截面，则 $\F/f\F$ 满足 $(S_{k-1})$，即满足（5.7.2.1）中以 $k-1$ 代替 $k$ 所得的条件。事实上，对每个 $x\in X$，$f_x$ 为 $\F_x$-正则元。若它可逆，则 $\F_x/f_x\F_x=0$，结论显然。若 $f_x\in\mm_x$，则已知
+\[
+\prof(\F_x/f_x\F_x)=\prof(\F_x)-1,\qquad
+\dim(\F_x/f_x\F_x)=\dim(\F_x)-1
+\]
+（0，16.4.6，i及16.3.4），断言随即得证。
+
+最后，对 $k>1$ 证明所述条件的充分性。对 $k$ 作归纳。取 $x\in X$，先设 $\dim(\F_x)\ge k$。由归纳假设，$\F$ 满足 $(S_{k-1})$，故 $\prof(\F_x)\ge k-1$。由（0，15.2.4），存在 $x$ 的一个开邻域 $U$ 和 $\OO_X$ 在 $U$ 上的截面所成的一个 $(\F|U)$-正则序列 $(f_i)_{1\le i\le k-1}$，使 $(f_i)_x\in\mm_x$（$1\le i\le k-1$）。由假设，商模
+\[
+\G=(\F|U)\Big/\sum_{i=1}^{k-1} f_i(\F|U)
+\]
+无嵌入相伴素循环。又因 $\dim(\G_x)=\dim(\F_x)-(k-1)\ge1$（0，16.3.4），$x$ 不与 $\G$ 相伴，故 $\prof(\G_x)\ge1$（0，16.4.6）。而 $\prof(\G_x)=\prof(\F_x)-(k-1)$（0，16.4.6），从而 $\prof(\F_x)\ge k$。再设 $\dim(\F_x)=r<k$。由于 $\F$ 满足 $(S_{k-1})$，有 $\prof(\F_x)\ge\inf(k-1,r)=r$，证明完毕。
+
+\egas{5.7.6}{推论}
+设 $\F$ 满足 $(S_k)$（$k\ge1$）。若 $(f_i)_{1\le i\le r}$ 为 $\OO_X$ 在 $X$ 上的截面所成的 $\F$-正则序列，且 $r<k$，则 $\F/\bigl(\sum_{i=1}^r f_i\F\bigr)$ 满足 $(S_{k-r})$。
+
+这立即由（5.7.5）得出。
+
+\egas{5.7.7}{推论}
+$\F$ 满足 $(S_2)$ 的充要条件是：$\F$ 无嵌入相伴素循环，且对 $X$ 的每个开集 $U$ 以及 $\OO_X$ 在 $U$ 上的每个 $(\F|U)$-正则截面 $f$，$(\F|U)/f(\F|U)$ 均无嵌入相伴素循环。
+
+\egas{5.7.8}{附注}
+设 $X$ 为一维局部诺特预概形。由定义（5.7.1）及（5.7.2），以下说法等价：$X$ 为 Cohen--Macaulay 预概形；$X$ 满足 $(S_1)$；对某个 $n\ge1$，$X$ 满足 $(S_n)$。故由（5.7.5），对一维预概形而言，说 $X$ 为 Cohen--Macaulay 预概形，亦等价于说 $X$ 无嵌入相伴素循环。例如，一维局部诺特约化预概形就是 Cohen--Macaulay 预概形。
+
+\egas{5.7.9}{命题}
+设 $A,B$ 为两个诺特环，$\rho:A\to B$ 为环同态，$M$ 为 $B$-模，使得限制标量所得的 $M_{[\rho]}$ 为有限型 $A$-模。设 $\pp$ 为 $A$ 的素理想。在 $\pp$ 上方且属于 $\Supp(M)$ 的 $B$ 的素理想只有有限多个。若 $(\qq_i)_{1\le i\le n}$ 为这些理想，则
+\begin{align}
+\dim_{A_{\pp}}(M_{\pp})&=\sup_i\dim_{B_{\qq_i}}(M_{\qq_i}),\tag{5.7.9.1}\\
+\prof_{A_{\pp}}(M_{\pp})&=\inf_i\prof_{B_{\qq_i}}(M_{\qq_i}).\tag{5.7.9.2}
+\end{align}
+
+设 $\mathfrak b$ 为 $M$ 的零化理想。则 $B/\mathfrak b$ 可视作 $\operatorname{End}_A(M_{[\rho]})$ 的一个 $A$-子模，由于 $A$ 诺特，它是有限型的。因此 $B$ 中位于 $\pp$ 上方且包含 $\mathfrak b$ 的素理想只有有限多个，而它们恰为 $\pp$ 上方属于 $\Supp(M)$ 的素理想。以 $B/\mathfrak b$ 代替 $B$，不改变（5.7.9.1）和（5.7.9.2）的右端（0，16.1.9及16.4.8），故可设 $B$ 为有限 $A$-代数。置 $S=A-\pp$、$B'=S^{-1}B$。则 $B'$ 为诺特半局部环，其极大理想为 $S^{-1}\qq_i$（$1\le i\le n$）；又因 $M_{\pp}$ 为有限型 $A_{\pp}$-模，有 $\dim_{A_{\pp}}(M_{\pp})=\dim_{B'}(M_{\pp})$（0，16.1.9）。这样，（5.7.9.1）便是（0，16.1.7.4）的特例。
+
+为证明（5.7.9.2），如（0，16.4.8）中那样立即可归结为 $\prof_{A_{\pp}}(M_{\pp})=0$ 的情形。与（0，16.4.8）相同的论证表明，$M_{\pp}$ 含有一个有限长度的非零 $B'$-子模，从而含有一个单 $B'$-子模。这样的子模必同构于某个 $B_{\qq_i}$ 的剩余域，故至少存在一个指标 $i$ 使得 $\prof_{B_{\qq_i}}(M_{\qq_i})=0$（0，16.4.6）。证明完毕。
+
+\egas{5.7.10}{推论}
+设（5.7.9）的假设成立，并设 $A$ 为局部环。则 $M$ 为 Cohen--Macaulay $A$-模的充要条件是：对 $A$ 的极大理想上方的所有 $B$ 的素理想 $\qq_i$，$M_{\qq_i}$ 均为 Cohen--Macaulay $B_{\qq_i}$-模，且所有数 $\dim_{B_{\qq_i}}(M_{\qq_i})$ 均相等。\transnote{这里的指标 $\qq_i$ 承接（5.7.9），限于 $\Supp(M)$。若遍取支集外的素理想，维数相等的条件便可能不成立，例如取域 $A$、$B=A\times A$、$M=A$ 并经第一投影定义 $B$ 的作用。$M=0$ 时依（0，16.5.1）约定为 Cohen--Macaulay 模，右端条件为空。}
+
+事实上，据（5.7.9.1）及（5.7.9.2），上述条件等价于关系 $\dim_A(M)=\prof_A(M)$。
+
+\egas{5.7.11}{推论}
+设（5.7.9）的假设成立。
+
+（i）若 $M_{[\rho]}$ 满足 $(S_k)$，则 $M$ 也满足 $(S_k)$。
+
+（ii）设对 $B$ 中每一对满足 $\rho^{-1}(\qq)=\rho^{-1}(\qq')$ 的素理想 $\qq,\qq'$，均有 $\dim_{B_{\qq}}(M_{\qq})=\dim_{B_{\qq'}}(M_{\qq'})$。则若 $M$ 满足 $(S_k)$，$M_{[\rho]}$ 也满足 $(S_k)$。
+
+这立即由（5.7.9.1）、（5.7.9.2）及 $(S_k)$ 的定义得出。
+
+\egap{5.7.12}
+依照（5.7.1）的定义，给定任意诺特环 $A$ 及有限型 $A$-模 $M$，置 $X=\Spec A$，定义 $\coprof_A(M)$ 为
+\[
+\coprof(M)=\sup_{x\in X}\coprof_{A_x}(M_x).
+\]
+稍后将看到（6.11.5），当 $A$ 为诺特局部环时，这一定义与（0，16.4.9）的定义一致。
+
+\egas{5.7.13}{推论}
+设 $A,B$ 为两个诺特环，$\rho:A\to B$ 为环同态，$M$ 为一个 $B$-模，使得 $M_{[\rho]}$ 为有限型 $A$-模。则
+\begin{equation}
+\coprof_A(M_{[\rho]})\ge\coprof_B(M).\tag{5.7.13.1}
+\end{equation}
+这由前一定义及（5.7.9.1）、（5.7.9.2）得出。
+
+\subsection{正则预概形与性质 \texorpdfstring{$(R_k)$}{(Rk)}。Serre 正规性判据}
+\egap{5.8.1}
+回顾（$0_{\rm I}$，4.1.4），若 $\OO_x$ 为正则环，就称环化空间 $(X,\OO_X)$ \emph{在点 $x\in X$ 处正则}。就预概形而言，本章仅在 $X$ 局部诺特时使用这一术语。
+
+\egas{5.8.2}{定义}
+若局部诺特预概形 $X$ 的非正则点所成集合的余维数严格大于 $k$，则称 $X$ \emph{在余维数不超过 $k$ 处正则}，或称 $X$ \emph{具有性质 $(R_k)$}。换言之（5.1.3），对每个 $x\in X$，只要 $\dim\OO_x\le k$，就有 $\OO_x$ 正则。
+
+称 $X$ 正则，意即对每个 $k$，$X$ 都具有性质 $(R_k)$。
+
+若 $X=\Spec A$，其中 $A$ 为诺特环，则当 $X$ 具有性质 $(R_k)$ 时，也称 $A$ 具有此性质。$X$ 正则意即环 $A$ 正则（0，17.3.6）。对任意局部诺特预概形 $X$，若局部环 $\OO_x$ 具有性质 $(R_k)$，就称 $X$ \emph{在点 $x\in X$ 处具有性质 $(R_k)$}。这就是说，对 $x$ 在 $X$ 中的每个一般化点 $x'$，只要 $\dim\OO_{x'}\le k$，$\OO_{x'}$ 就是正则局部环。由（0，17.3.6），$X$ 在点 $x$ 处正则，等价于对每个 $n\ge0$，$X$ 在 $x$ 处满足性质 $(R_n)$。
+
+\egas{5.8.3}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形。则对每个 $x\in X$，$x$ 在 $X$ 中都有一个开邻域同构于某个正则 $k$-概形的子概形。
+
+事实上，$x$ 有一个仿射开邻域 $U$ 同构于形如 $\Spec A$ 的 $k$-概形，其中 $A$ 为有限型 $k$-代数。因而 $A$ 同构于某个多项式代数 $k[T_1,\ldots,T_n]$ 的商，且由（0，17.3.7）知此多项式代数为正则环。
+
+\egap{5.8.4}
+由（5.8.2），$X$ 具有性质 $(R_0)$ 意即对 $X$ 的每个极大点 $x$，环 $\OO_x$ 均为域（0，17.1.4），也就是说 $X$ 在该点约化。$X$ 约化的各点 $x\in X$ 所成的集合 $U$ 是开集，因为 $X$ 的幂零根是凝聚 $\OO_X$-模（I，6.1.1及$0_{\rm I}$，5.2.2）。故 $X$ 具有性质 $(R_0)$ 等价于 $U$ 在 $X$ 中稠密。由此得到如下命题。
+
+\egas{5.8.5}{命题}
+局部诺特预概形 $X$ 约化的充要条件是 $X$ 满足性质 $(S_1)$ 和 $(R_0)$。
+
+计及（5.7.5），此结论由上一条及（3.2.1）得出。
+
+\egas{5.8.6}{定理（Serre 判据）}
+设 $X$ 为局部诺特预概形。$X$ 正规的充要条件是 $X$ 满足性质 $(S_2)$ 和 $(R_1)$，换言之，对每个 $x\in X$，下列条件成立。
+
+（i）若 $\dim\OO_x\le1$，则 $\OO_x$ 正则，即为域或离散赋值环（0，17.1.4）。
+
+（ii）若 $\dim\OO_x\ge2$，则 $\operatorname{prof}(\OO_x)\ge2$。
+
+这些条件是必要的。事实上，$X$ 正规意即对每个 $x\in X$，$\OO_x$ 都是整闭的诺特局部整环。若 $\dim\OO_x=0$，则因 $\OO_x$ 为整环，它必为域。若 $\dim\OO_x=1$，则由（II，7.1.6）知 $\OO_x$ 为离散赋值环。另一方面，对 $\OO_x$ 的每个非零元素 $f_x$，由布尔巴基《交换代数》第VII章第1节第4目命题8知，$\OO_x/f_x\OO_x$ 的各相伴素理想均非嵌入，故 $\OO_x$ 满足 $(S_2)$（5.7.7）。
+
+这些条件也是充分的。首先由（5.8.5）知 $X$ 约化。所论问题是局部的，故还可设 $X=\Spec A$，其中 $A$ 为约化诺特环（I，5.1.4）。若 $R$ 为 $A$ 的全分式环，则 $R$ 为有限多个域的直积，且由（II，6.3.6）知，只须证明 $A$ 在 $R$ 中整闭。设 $h=f/g\in R$ 在 $A$ 上整，其中 $f,g\in A$，且 $g$ 为非零因子。于是有形如
+\begin{equation}
+f^n+\sum_{i=1}^n a_i f^{n-i}g^i=0,\qquad a_i\in A\quad(1\le i\le n)\tag{5.8.6.1}
+\end{equation}
+的关系式。
+
+设 $\mathfrak p$ 为 $A$ 的素理想，且 $\dim A_{\mathfrak p}=1$。记 $f_{\mathfrak p},g_{\mathfrak p}$ 为 $f,g$ 在 $A_{\mathfrak p}$ 中的像。由平坦性（$0_{\rm I}$，5.3.1），$g_{\mathfrak p}$ 在 $A_{\mathfrak p}$ 中仍为非零因子，因此 $f_{\mathfrak p}/g_{\mathfrak p}$ 属于 $A_{\mathfrak p}$ 的全分式环。由（5.8.6.1），此元素在 $A_{\mathfrak p}$ 上整。由于 $A_{\mathfrak p}$ 正则，从而整闭，故 $f_{\mathfrak p}/g_{\mathfrak p}\in A_{\mathfrak p}$，换言之，$(fA)_{\mathfrak p}\subseteq(gA)_{\mathfrak p}$。
+
+又因 $g$ 是 $A$ 中的非零因子，由假设 $(S_2)$ 及（5.7.7），$A/gA$ 的相伴素理想 $\mathfrak p_i$（$1\le i\le n$）均非嵌入。于是 $gA$ 为对应于各 $\mathfrak p_i$ 的准素理想 $\mathfrak q_i$ 之交。依刚才所述，$\mathfrak q_i$ 正是理想 $(gA)_{\mathfrak p_i}$ 在同态 $A\to A_{\mathfrak p_i}$ 下的逆像（布尔巴基《交换代数》第IV章第2节第3目命题5）。由主理想定理（0，16.3.2），对 $1\le i\le n$ 有 $\dim A_{\mathfrak p_i}=1$，从而由前文，对每个 $i$ 都有 $(fA)_{\mathfrak p_i}\subseteq(gA)_{\mathfrak p_i}$。由于 $fA$ 包含于各 $(fA)_{\mathfrak p_i}$（$1\le i\le n$）的逆像之交，便有 $fA\subseteq gA$，即 $f/g\in A$。证毕。
+
+\subsection{\texorpdfstring{$Z$-纯模与 $Z$-闭模}{Z-纯模与 Z-闭模}}
+本小节和下一小节的一部分概念与结果，是第三章局部上同调理论中所展开的概念与结果的特例。为方便读者，在这里给出独立的叙述。
+
+\egap{5.9.1}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 的一个对特殊化稳定的子集。这就是说，对 $Z$ 的任一有限子集 $M$，$M$ 的闭包包含在 $Z$ 中。因此 $Z$ 是 $X$ 的一个递增滤过闭集族 $(Z_\alpha)$ 的并。反过来，这样的并显然对特殊化稳定。
+
+置 $U_\alpha=X-Z_\alpha$，则 $X-Z$ 是递减滤过开集族 $(U_\alpha)$ 的交。设 $i_\alpha:U_\alpha\to X$ 为典范包含。对 $U_\alpha\supset U_\beta$，设 $i_{\alpha\beta}:U_\beta\to U_\alpha$ 为典范包含，因而 $i_\beta=i_\alpha\circ i_{\alpha\beta}$。设 $\F$ 为一个 $\OO_X$-模（未必拟凝聚）。则
+\[
+(i_\beta)_*(\F|U_\beta)=(i_\alpha)_*\bigl((i_{\alpha\beta})_*(\F|U_\beta)\bigr).
+\]
+对典范同态 $\F|U_\alpha\to(i_{\alpha\beta})_*(\F|U_\beta)$（$0_{\rm I}$，4.4.3.2）应用函子 $(i_\alpha)_*$，便得到同态
+\[
+\rho_{\beta\alpha}:(i_\alpha)_*(\F|U_\alpha)\longrightarrow(i_\beta)_*(\F|U_\beta).
+\]
+立即可验，当 $U_\alpha\supset U_\beta\supset U_\gamma$ 时，有 $\rho_{\gamma\alpha}=\rho_{\gamma\beta}\circ\rho_{\beta\alpha}$。换言之，各 $\OO_X$-模 $(i_\alpha)_*(\F|U_\alpha)$ 关于这些同态组成归纳系。置
+\begin{equation}
+\HH^0_{X/Z}(\F)=\varinjlim_\alpha(i_\alpha)_*(\F|U_\alpha).\tag{5.9.1.1}
+\end{equation}
+此 $\OO_X$-模与所选的、以 $Z$ 为并的递增闭集族 $(Z_\alpha)$ 无关。事实上，设 $V$ 为 $X$ 的诺特开集。在 $\OO_V$-模范畴中，函子 $\G\mapsto\Gamma(V,\G)$ 与滤过归纳极限交换（G，II，3.10.1），因而由（5.9.1.1），
+\begin{equation}
+\Gamma(V,\HH^0_{X/Z}(\F))=\varinjlim_\alpha\Gamma(V\cap U_\alpha,\F).\tag{5.9.1.2}
+\end{equation}
+设 $(Z'_\lambda)$ 是另一个以 $Z$ 为并的递增滤过闭集族。于是 $V\cap Z_\alpha$ 是各 $V\cap Z_\alpha\cap Z'_\lambda$ 的并。$V\cap Z_\alpha$ 在 $X$ 中局部闭，故它的每个不可约闭子集都有泛点。固定 $\alpha$ 时，各 $V\cap Z_\alpha\cap Z'_\lambda$ 在 $V\cap Z_\alpha$ 中闭并组成递增滤过族。因此存在 $\lambda$ 使得 $V\cap Z_\alpha\cap Z'_\lambda=V\cap Z_\alpha$（$0_{\rm III}$，9.2.4），即 $V\cap Z_\alpha\subset V\cap Z'_\lambda$。这就证明了递减滤过族 $(V\cap U_\alpha)$ 和 $(V\cap U'_\lambda)$ 彼此共尾，其中 $U'_\lambda=X-Z'_\lambda$。所断言的独立性由（5.9.1.2）得证。
+
+注意 $Z$ 未必可构造。例如，可取 $X=\Spec A$，其中 $A$ 为有无限多个极大理想的诺特整环，并取 $Z$ 为 $X$ 的泛点的补集。
+若 $Z$ 闭，$i:X-Z\to X$ 为典范包含，则
+\begin{equation}
+\HH^0_{X/Z}(\F)=i_*(\F|(X-Z)).\tag{5.9.1.3}
+\end{equation}
+特别地，当 $Z=\varnothing$ 时，有 $\HH^0_{X/Z}(\F)=\F$。
+
+\egas{5.9.2}{命题}
+（i）函子 $\F\mapsto\HH^0_{X/Z}(\F)$ 左正合。
+
+（ii）若 $\F$ 拟凝聚，$\HH^0_{X/Z}(\F)$ 也拟凝聚。
+
+（i）由定义（5.9.1.1）、函子 $(i_\alpha)_*$ 的左正合性以及滤过归纳极限在 $\OO_X$-模范畴中保持正合性得出。（ii）由（I，9.2.2）以及拟凝聚 $\OO_X$-模的归纳极限拟凝聚（I，1.3.9）得出。
+
+\egas{5.9.3}{附注}
+若 $\F$ 为 $\OO_X$-代数，则 $\HH^0_{X/Z}(\F)$ 也是 $\OO_X$-代数（$0_{\rm I}$，4.2.4）。特别地，$\HH^0_{X/Z}(\OO_X)$ 是拟凝聚 $\OO_X$-代数；对每个 $\OO_X$-模 $\F$，$\HH^0_{X/Z}(\F)$ 都是 $\HH^0_{X/Z}(\OO_X)$-模，且当 $\F$ 拟凝聚时它也拟凝聚（I，9.6.1）。更特别地，设 $X=\Spec A$，其中 $A$ 为诺特整环。则 $\HH^0_{X/Z}(\OO_X)$ 是 $\OO_X$-代数 $\widetilde B$，其中
+\begin{equation}
+B=\bigcap_{\mathfrak p\in X-Z}A_{\mathfrak p}.\tag{5.9.3.1}
+\end{equation}
+这由（5.9.1.2）和（I，8.2.1.1）得出。\transnote{当 $X-Z$ 非空时，各局部环在 $A$ 的分式域内取交。若 $Z=X$，由（5.9.1.3）所得为零层，这一边界情形应直接用定义处理。}
+
+\egas{5.9.4}{命题}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$X'$ 为局部诺特预概形，$f:X'\to X$ 为平坦态射。则 $Z'=f^{-1}(Z)$ 对特殊化稳定，并且对每个拟凝聚 $\OO_X$-模 $\F$，有典范同构
+\begin{equation}
+ f^*(\HH^0_{X/Z}(\F))\xrightarrow{\sim}\HH^0_{X'/Z'}(f^*(\F)).\tag{5.9.4.1}
+\end{equation}
+事实上，沿用（5.9.1）的记号，$Z'_\alpha=f^{-1}(Z_\alpha)$ 在 $X'$ 中闭，$Z'$ 是各 $Z'_\alpha$ 的并。置 $U'_\alpha=X'-Z'_\alpha=f^{-1}(U_\alpha)$，则 $(i_\alpha)_{(X')}$ 为典范包含 $i'_\alpha:U'_\alpha\to X'$。由于 $f$ 平坦，由（2.3.1）知，典范同态
+$f^*((i_\alpha)_*(\F|U_\alpha))\to(i'_\alpha)_*(f^*(\F)|U'_\alpha)$ 为双射。对 $\alpha\le\beta$，下图交换：
+\[
+\begin{tikzcd}[column sep=large]
+ f^*((i_\alpha)_*(\F|U_\alpha))\arrow[r,"\sim"]\arrow[d] &
+ (i'_\alpha)_*(f^*(\F)|U'_\alpha)\arrow[d] \\
+ f^*((i_\beta)_*(\F|U_\beta))\arrow[r,"\sim"] &
+ (i'_\beta)_*(f^*(\F)|U'_\beta).
+\end{tikzcd}
+\]
+因此取极限得到典范同构
+\[
+\varinjlim_\alpha f^*((i_\alpha)_*(\F|U_\alpha))
+ \xrightarrow{\sim}\HH^0_{X'/Z'}(f^*(\F)).
+\]
+又因 $f^*$ 与归纳极限交换（$0_{\rm I}$，4.3.2），依定义即得所求同构（5.9.4.1）。\transnote{原印在证明末句引作（5.9.1.1）；该号为归纳极限的定义，所证明的同构编号为（5.9.4.1）。}
+
+\egas{5.9.5}{推论}
+在（5.9.4）的假设下，若 $\HH^0_{X/Z}(\F)$ 凝聚，则 $\HH^0_{X'/Z'}(f^*(\F))$ 也凝聚。当 $f$ 忠实平坦且拟紧时，逆命题成立。
+
+第一条由（5.9.4.1）和（$0_{\rm I}$，5.3.11）得出。第二条相当于说，若 $\HH^0_{X'/Z'}(f^*(\F))$ 为有限型，则 $\HH^0_{X/Z}(\F)$ 也为有限型；这由（5.9.4.1）和（2.5.2）得出。
+
+\egas{5.9.6}{推论}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为拟凝聚 $\OO_X$-模。对每个 $x\in X$，置 $X_x=\Spec\OO_x$、$Z_x=Z\cap X_x$。有函子性的典范同构
+\begin{equation}
+ (\HH^0_{X/Z}(\F))_x\xrightarrow{\sim}\HH^0_{X_x/Z_x}(\widetilde{\F_x}).\tag{5.9.6.1}
+\end{equation}
+只须对平坦的典范态射 $X_x\to X$ 应用（5.9.4），并用（I，1.6.5）。\transnote{在茎的模与仿射局部概形上的层之间，原式省略了相应的识别。作为模同构，右端取 $X_x$ 上的整体截面；拟凝聚层的版本则在左端加上关联层记号。}
+
+\egap{5.9.7}
+沿用（5.9.1）的记号，对每个 $\alpha$ 都有函子性的典范同态 $\F\to(i_\alpha)_*(\F|U_\alpha)$（$0_{\rm I}$，4.4.3.2），这些同态组成归纳系。\transnote{原印此句中 $(i_\alpha)^*$ 的星号排在右上。依（5.9.1.1）此处为开浸入的直像，读作 $(i_\alpha)_*$。}因此取归纳极限得到函子性的典范同态
+\begin{equation}
+ \rho_{X/Z}:\F\longrightarrow\HH^0_{X/Z}(\F).\tag{5.9.7.1}
+\end{equation}
+
+\egas{5.9.8}{命题}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为 $\OO_X$-模。以下性质等价。
+
+a）同态 $\rho_{X/Z}$（5.9.7.1）为单射（相应地，为双射）。
+
+b）对 $X$ 的每个诺特开集 $V$，下列同态为单射（相应地，为双射）：
+\[
+ (\rho_{X/Z})_V:\Gamma(V,\F)\longrightarrow\varinjlim_\alpha\Gamma(V\cap U_\alpha,\F).
+\]
+
+a$'$）对每个包含在 $Z$ 中的 $X$ 的闭子集 $T$，典范同态 $\F\to i_*(\F|(X-T))$（$0_{\rm I}$，4.4.3.2）为单射（相应地，为双射），其中 $i:X-T\to X$ 为典范包含。
+
+b$'$）对上述每个闭子集 $T$ 和 $X$ 的每个诺特开集 $V$，限制同态 $\Gamma(V,\F)\to\Gamma(V\cap(X-T),\F)$ 为单射（相应地，为双射）。
+
+考虑到（5.9.1.2），a）与 b）的等价以及 a$'$）与 b$'$）的等价由函子 $\Gamma$ 的定义及其左正合性得出。对每个上述闭子集 $T$，同态 $(\rho_{X/Z})_V$ 都是复合
+\begin{equation}
+\Gamma(V,\F)\to\Gamma(V\cap(X-T),\F)\to
+\varinjlim_\alpha\Gamma(V\cap U_\alpha,\F).\tag{5.9.8.1}
+\end{equation}
+所以若 $(\rho_{X/Z})_V$ 为单射，则第一箭头也为单射。另一方面，由归纳极限的定义知 b$'$）蕴含 b）。还须证明，若 $\rho_{X/Z}$ 为双射，则 $\Gamma(V,\F)\to\Gamma(V\cap(X-T),\F)$ 也是双射。根据（5.9.8.1），为此只须指出，对包含在 $V$ 中且都含有 $V\cap(X-Z)$ 的两个开集 $U'\subset U$，限制同态 $\Gamma(U,\F)\to\Gamma(U',\F)$ 为单射。\transnote{原印作“都含有 $V\cap Z$”。由（5.9.8.1），这里比较的是在 $V\cap(X-Z)$ 的开邻域上的限制。}但这由 $\rho_{X/Z}$ 的单射性得出，只须在前述论证中以 $U$ 代替 $V$，以 $U'$ 代替 $V\cap(X-T)$。
+
+\egas{5.9.9}{定义}
+在（5.9.8）的假设下，若 $\rho_{X/Z}$ 为单射（相应地，为双射），就称 $\F$ 是 \emph{$Z$-纯的}（相应地，\emph{$Z$-闭的}）。
+
+若 $X=\Spec A$ 为仿射概形，$M$ 为 $A$-模且 $\F=\widetilde M$，当 $\F$ 为 $Z$-纯的（相应地，$Z$-闭的）时，也称 $M$ 为 $Z$-纯的（相应地，$Z$-闭的）。
+
+若按（5.9.6）的记号，$\F_x$ 为 $Z_x$-纯的（相应地，$Z_x$-闭的），则称 $\F$ \emph{在点 $x\in X$ 处}为 $Z$-纯的（相应地，$Z$-闭的）。根据（5.9.6），这相当于说典范同态 $\F_x\to(\HH^0_{X/Z}(\F))_x$ 为单射（相应地，为双射）。\transnote{（5.9.6）针对拟凝聚模；一般层须取在局部概形上的限制层，如（5.9.12，iii）所述。例如取离散赋值环的谱，闭点为 $x$，$Z=\{x\}$，泛点嵌入为 $j$。令 $\F=j_!k(\eta)$ 为泛点剩余域的延零层，则 $\F_x=0$，但 $(j_*k(\eta))_x=k(\eta)$。故此时茎的关联层不能代替限制层。}
+
+注意，由（5.9.8），对每个 $x\in X-Z$，$\F$ 在 $x$ 处都是 $Z$-闭的。
+
+\egas{5.9.10}{推论}
+（i）设 $(V_\lambda)$ 为 $X$ 的一组开覆盖。$\F$ 为 $Z$-纯的（相应地，$Z$-闭的）的充要条件是，对每个 $\lambda$，$\F|V_\lambda$ 都是 $(Z\cap V_\lambda)$-纯的（相应地，$(Z\cap V_\lambda)$-闭的）。
+
+（ii）设 $Z'$ 为 $Z$ 的一个对特殊化稳定的子集。若 $\F$ 为 $Z$-纯的（相应地，$Z$-闭的），则它也是 $Z'$-纯的（相应地，$Z'$-闭的）。
+
+这立即由（5.9.8，b$'$）得出。
+
+\egas{5.9.11}{命题}
+在（5.9.8）的假设下，$\OO_X$-模 $\ker\rho_{X/Z}$ 与 $\operatorname{coker}\rho_{X/Z}$ 的支集都包含在 $Z$ 中，且 $\OO_X$-模 $\HH^0_{X/Z}(\F)$ 是 $Z$-闭的。此外，若 $u:\F\to\F'$ 为 $\OO_X$-模同态且 $\F'$ 为 $Z$-闭的，则 $u$ 唯一地分解为
+\[
+\F\xrightarrow{\rho_{X/Z}}\HH^0_{X/Z}(\F)\xrightarrow{v}\F'.
+\]
+若 $\ker u$ 与 $\operatorname{coker}u$ 的支集还都包含在 $Z$ 中，则 $v$ 为同构。
+
+第一个断言意指，对每个 $x\in X-Z$ 都有
+\[
+ (\ker\rho_{X/Z})_x=(\operatorname{coker}\rho_{X/Z})_x=0,
+\]
+即 $(\rho_{X/Z})_x$ 是双射，亦即 $\F$ 在 $x$ 处是 $Z$-闭的，如上文（5.9.9）所指出。\transnote{原印此处作“$Z$-纯的”，它只对应单射；结合此句的“双射”以及（5.9.9）末句，读作“$Z$-闭的”。}
+
+为证 $\HH^0_{X/Z}(\F)$ 是 $Z$-闭的，只须说明对 $X$ 的每个诺特开集 $V$，
+$\varinjlim_\beta\Gamma(V\cap U_\beta,\HH^0_{X/Z}(\F))$ 等于 $\Gamma(V,\HH^0_{X/Z}(\F))$。依定义，
+\[
+\Gamma(V\cap U_\beta,\HH^0_{X/Z}(\F))=\varinjlim_\alpha\Gamma(V\cap U_\alpha\cap U_\beta,\F).
+\]
+双指标族 $(U_\alpha\cap U_\beta)$ 为递减滤过族，故由（5.9.1）及二重归纳极限定理得到所断言的结论。
+
+再证命题的第二部分。$v$ 的存在性与唯一性由下列事实得出。首先，对每个 $\alpha$，$(i_\alpha)_*(u)$ 是使下图交换的唯一同态：
+\[
+\begin{tikzcd}[column sep=large]
+\F\arrow[r,"u"]\arrow[d]&\F'\arrow[d]\\
+(i_\alpha)_*(\F|U_\alpha)\arrow[r,"{(i_\alpha)_*(u)}"']&(i_\alpha)_*(\F'|U_\alpha).
+\end{tikzcd}
+\]
+其次，有唯一的同态 $w$ 使下列各图交换：
+\[
+\begin{tikzcd}[column sep=large]
+(i_\alpha)_*(\F|U_\alpha)\arrow[r,"{(i_\alpha)_*(u)}"]\arrow[d]&(i_\alpha)_*(\F'|U_\alpha)\arrow[d]\\
+\HH^0_{X/Z}(\F)\arrow[r,"w"']&\HH^0_{X/Z}(\F').
+\end{tikzcd}
+\]
+最后，由假设，$\F'$ 与 $\HH^0_{X/Z}(\F')$ 典范地等同。
+
+还须说明，若 $\ker u$ 和 $\operatorname{coker}u$ 的支集都包含在 $Z$ 中，则 $v$ 为同构。只须证明对每个诺特开集 $V$，对应同态 $\Gamma(V,\HH^0_{X/Z}(\F))\to\Gamma(V,\F')$ 为同构。设截面 $t\in\Gamma(V,\HH^0_{X/Z}(\F))$ 在 $\Gamma(V,\F')$ 中的像为零。对某个 $\alpha$，$t$ 可由 $\Gamma(V\cap U_\alpha,\F)$ 的截面表示。由对 $u$ 的假设，对每个 $y\in V\cap(X-Z)$ 都有 $t_y=0$。因此存在含 $V\cap(X-Z)$ 的开集，使该代表截面在其上的限制为零；依定义，$t$ 即为 $\Gamma(V,\HH^0_{X/Z}(\F))$ 的零元。
+
+现证每个 $s'\in\Gamma(V,\F')$ 都是 $\HH^0_{X/Z}(\F)$ 在 $V$ 上的某个截面的像。由假设，对每个 $x\in V\cap(X-Z)$，$x$ 都有开邻域 $W^{(x)}\subset V$，且 $\F$ 在其上有截面 $s^{(x)}$，经 $u$ 映为 $s'|W^{(x)}$。于是 $s^{(x)}$ 的典范像 $t^{(x)}$ 是 $\HH^0_{X/Z}(\F)$ 的截面，且经 $v$ 也映为 $s'|W^{(x)}$。又因 $v$ 已证为单射，对 $V\cap(X-Z)$ 的任意两点 $x,x'$，$t^{(x)}$ 与 $t^{(x')}$ 在 $W^{(x)}\cap W^{(x')}$ 上的限制相同。因此它们是 $\HH^0_{X/Z}(\F)$ 的同一截面 $t$ 在各开集上的限制，$t$ 定义在 $(X-Z)\cap V$ 的某个开邻域 $U$ 上。由于 $\HH^0_{X/Z}(\F)$ 为 $Z$-闭的，$t$ 唯一地延拓为 $V$ 上的截面，其经 $v$ 的像与 $s'$ 在 $U$ 上的限制相同。由同样的理由（$\F'$ 为 $Z$-闭的），此像便等于 $s'$。
+
+称 $\HH^0_{X/Z}(\F)$ 为 $\F$ 的 \emph{$Z$-闭包}。
+
+\egas{5.9.12}{附注}
+（i）设 $\mathcal C(X)$ 为 $\OO_X$-模范畴，$\mathcal C_Z(X)$ 为其中由支集包含在 $Z$ 中的模构成的子范畴。它是 Gabriel 意义下的局部化子范畴，而函子 $\HH^0_{X/Z}$ 正是 Gabriel 的局部化函子（参见 [27]；由此还可给出（5.9.11）的另一个证明）。当 $Z$ 闭时，令 $i:X-Z\to X$ 为典范包含，函子 $i^*:\mathcal C(X)\to\mathcal C(X-Z)$ 给出范畴等价
+\[
+\mathcal C(X)/\mathcal C_Z(X)\simeq\mathcal C(X-Z).
+\]
+
+（ii）由（5.9.11）知，条件 $\HH^0_{X/Z}(\F)=0$ 等价于 $\Supp(\F)\subset Z$。前者蕴含后者，因为此时 $\rho_{X/Z}$ 的核就是 $\F$。反之，若 $\Supp(\F)\subset Z$，对唯一同态 $u:\F\to0$ 应用（5.9.11）的第二部分，便知对应的同态 $v:\HH^0_{X/Z}(\F)\to0$ 为同构。
+
+（iii）对于每个局部诺特、且每个不可约闭子集恰有一个泛点的环化空间，上述讨论仍有意义。特别地，在局部诺特预概形上，这些讨论也适用于任意阿贝尔群层（将它们看成常值预层 $\mathbb Z$ 所关联的层上的模）。对于每个 $x\in X$，仍有典范同构（5.9.6.1），其中 $\widetilde{\F_x}$ 表示由 $\F$ 在 $X$ 的子空间 $X_x$ 上诱导的层。直接证明立即由定义（5.9.1.2）及二重归纳极限定理得出。
+
+\subsection{性质 \texorpdfstring{$(S_2)$}{(S₂)} 与 \texorpdfstring{$Z$}{Z}-闭包}
+\egap{5.10.1}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模。对 $X$ 的任一子集 $T$，置
+\begin{equation}
+\prof_T(\F)=\inf_{x\in T}\prof(\F_x).\tag{5.10.1.1}
+\end{equation}
+
+\egas{5.10.2}{命题}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为拟凝聚 $\OO_X$-模。下列条件等价：
+
+a）$\F$ 是 $Z$-纯的。
+
+b）$\operatorname{Ass}(\F)$ 与 $Z$ 不相交。
+
+若 $\F$ 又凝聚，则上述条件还等价于
+
+c）$\prof_Z(\F)\geq 1$。
+
+说 $\F$ 是 $Z$-纯的，就是说对 $X$ 的每个诺特开集 $V$ 和每个包含 $X\setminus Z$ 的开集 $U$，限制同态 $\Gamma(V,\F)\to\Gamma(V\cap U,\F)$ 都是单射（5.9.8）。由（3.1.8），这等价于对这些 $V,U$ 有 $V\cap\operatorname{Ass}(\F)\subseteq U$，故 a）与 b）等价。此外，$x\in\operatorname{Ass}(\F)$ 意味着 $\mathfrak m_x$ 中没有 $\F_x$-正则元（3.1.2）。当 $\F$ 凝聚时，这个条件也写作 $\prof(\F_x)=0$。在这种情形，b）与 c）的等价性随即得出。
+
+\egas{5.10.3}{推论}
+设 $0\to\F'\to\F\to\F''\to0$ 是拟凝聚 $\OO_X$-模的正合列。若 $\F$ 是 $Z$-纯的，则 $\F'$ 也是。反过来，若 $\F'$ 与 $\F''$ 都是 $Z$-纯的，则 $\F$ 也是。
+
+这是由拟凝聚 $\OO_X$-模为 $Z$-纯的判据（5.10.2，b）及（3.1.7）得出的。
+
+\egas{5.10.4}{推论}
+设 $\F$ 凝聚。$\F$ 在点 $x\in X$ 处为 $Z$-纯的充要条件是 $\prof_{Z_x}(\widetilde{\F_x})\geq 1$（采用（5.9.6）的记号）。
+
+这由（5.10.2）和（5.9.6）立即得出。
+
+\egas{5.10.5}{定理}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为凝聚 $\OO_X$-模。$\F$ 为 $Z$-闭的充要条件是 $\prof_Z(\F)\geq 2$。
+
+由（5.10.2），可限于 $\F$ 为 $Z$-纯且 $\prof_Z(\F)\geq 1$ 的情形。此外，$\prof_Z(\F)\geq 2$ 等价于对包含在 $Z$ 中的每个闭集 $Z_\alpha$ 都有 $\prof_{Z_\alpha}(\F)\geq 2$。同样，由（5.9.8），$\F$ 为 $Z$-闭等价于它对每个 $\alpha$ 都是 $Z_\alpha$-闭的。因此首先可限于 $Z$ 为闭集的情形。问题是局部的；对每个 $x\in Z$，只须对 $x$ 的一个仿射开邻域 $U$ 上的限制 $\F|_U$ 证明定理，故可设 $X=U$ 仿射。此时 $\operatorname{Ass}(\F)$ 为有限集（3.1.6），且 $\operatorname{Ass}(\F)\subseteq X\setminus Z$。因此存在 $\OO_X$ 在 $X$ 上的截面 $f$，使
+\[
+\operatorname{Ass}(\F)\subseteq X_f\subseteq X\setminus Z
+\]
+（II，4.5.4）。于是 $f$ 是 $\F$-正则的（3.1.9），且对每个 $y\in Z$ 有 $f_y\in\mathfrak m_y$，故
+\[
+\prof(\F_y)=1+\prof(\F_y/f_y\F_y)
+\]
+（0，16.4.6）。因而 $\prof_Z(\F)\geq 2$ 等价于 $\prof_Z(\F/f\F)\geq 1$，亦即 $\F/f\F$ 是 $Z$-纯的（5.10.2）。所以只要证明最后这一性质等价于 $\F$ 为 $Z$-闭的。
+
+考虑正合列 $0\to\F\xrightarrow{f}\F\to\F/f\F\to0$（由假设，乘以 $f$ 的同态 $\F\to\F$ 是单射）。置 $W=X\setminus Z$，有交换图
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+0\arrow[r]&\Gamma(X,\F)\arrow[r,"f"]\arrow[d]&\Gamma(X,\F)\arrow[r]\arrow[d]&\Gamma(X,\F/f\F)\arrow[r]\arrow[d]&0\\
+0\arrow[r]&\Gamma(W,\F)\arrow[r,"f"']&\Gamma(W,\F)\arrow[r]&\Gamma(W,\F/f\F)&{}
+\end{tikzcd}
+\]
+其中两行均正合（$X$ 是仿射的）。若限制同态 $\Gamma(X,\F)\to\Gamma(W,\F)$ 为双射，则由此图知 $\Gamma(X,\F/f\F)\to\Gamma(W,\F/f\F)$ 为单射。故由（5.9.8）知，若 $\F$ 为 $Z$-闭的，则 $\F/f\F$ 为 $Z$-纯的。
+
+反过来，设 $\F/f\F$ 为 $Z$-纯的，并取 $\F$ 在 $W$ 上的一个截面 $s$。因 $X_f\subseteq W$，存在整数 $n>0$，使得 $f^n(s|_{X_f})$ 可延拓为 $\F$ 在 $X$ 上的一个截面 $t$（I，1.4.1）。又因 $t$ 与 $f^n s$ 在 $X_f$ 上的限制相同，且 $\operatorname{Ass}(\F)\subseteq X_f$，由（5.10.2）知 $t|_W=f^n s$。由于 $f$ 是 $\F$-正则的，要证明同态 $\Gamma(X,\F)\to\Gamma(W,\F)$ 为满射从而为双射，只须证明 $t=f^nt'$，其中 $t'\in\Gamma(X,\F)$。而 $t$ 具有这种表示，正是说它在 $\Gamma(X,\F/f^n\F)$ 中的像为零。由于 $f^k\F/f^{k+1}\F$ 同构于 $\F/f\F$，按假设为 $Z$-纯的，故应用（5.10.3）对 $n$ 归纳，可知 $\F/f^n\F$ 为 $Z$-纯的。又按定义，$t|_W=f^n s$ 在 $\Gamma(W,\F/f^n\F)$ 中的像为零，所求结论即得。
+
+\egas{5.10.6}{推论}
+设 $\F$ 为凝聚 $\OO_X$-模。$\F$ 在点 $x$ 处为 $Z$-闭的充要条件是 $\prof_{Z_x}(\widetilde{\F_x})\geq 2$。
+
+这是（5.9.6）与（5.10.5）的推论。
+
+\egas{5.10.7}{定理（Hartshorne）}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的闭子集。假定对每个 $y\in Y$ 都有 $\prof(\OO_{X,y})\geq 2$。则对 $X$ 的每个连通分支 $C$，$C\setminus(C\cap Y)$ 是连通的。
+
+可限于 $X$ 连通的情形。此时由（5.10.5），典范同态 $\OO_X\to i_*(\OO_X|_{X\setminus Y})$ 是双射，其中 $i:X\setminus Y\to X$ 是典范嵌入。因此限制同态 $\Gamma(X,\OO_X)\to\Gamma(X\setminus Y,\OO_X)$ 也是双射。现在应用引理（III，7.8.6.1）即可。
+
+\egas{5.10.8}{推论}
+设 $X$ 为局部诺特预概形，$d$ 为整数，并设对每个 $x\in X$，由 $\dim\OO_x\ge d$ 都可推出 $\prof(\OO_x)\ge2$。若 $X$ 连通，则对 $X$ 的任意两个相异不可约分支 $X',X''$，均存在由 $X$ 的不可约分支组成的序列 $(X_i)_{0\le i\le n}$，使 $X_0=X'$、$X_n=X''$，且对 $1\le i\le n$ 有
+\[
+\codim(X_{i-1}\cap X_i,X)\le d-1.
+\]
+此时称 $X$ \emph{在余维 $\le d-1$ 连通}。
+
+若 $Y$ 为 $X$ 的闭子集且 $\codim(Y,X)\ge d$，则对每个 $y\in Y$ 有 $\dim\OO_{X,y}\ge d$（5.1.3），故 $\prof(\OO_{X,y})\ge2$，由（5.10.7）即知 $X-Y$ 连通。另一方面，$\codim(Y,X)\ge d$ 的充要条件是，每个 $y\in Y$ 都在 $X$ 中有一个开邻域 $V$ 使 $\codim(Y\cap V,V)\ge d$（0，14.2.3）。最后，以 $\mathfrak F$ 表示 $X$ 中余维 $\ge d$ 的所有闭子集构成的集合。则 $\mathfrak F$ 中两个集合的并仍属于 $\mathfrak F$（0，14.2.5），且含于 $\mathfrak F$ 某个成员中的每个闭集也都属于 $\mathfrak F$。我们也说 $\mathfrak F$ 是 $X$ 的闭子集的一个\emph{反滤子}，以此表达这两条性质。推论遂由下述拓扑引理得出。
+
+\egas{5.10.8.1}{引理}
+设 $X$ 是连通的局部诺特拓扑空间，$\mathfrak F$ 是 $X$ 的闭子集的反滤子。假设若 $X$ 的闭子集 $Y$ 满足如下条件，它便属于 $\mathfrak F$：对每个 $y\in Y$，存在 $y$ 在 $X$ 中的开邻域 $V$ 及一个 $Y_y\in\mathfrak F$，使 $V\cap Y=V\cap Y_y$。则下列条件等价。
+
+a）对每个 $Y\in\mathfrak F$，$X-Y$ 连通。
+
+b）若 $X',X''$ 是 $X$ 的两个相异不可约分支，则存在由 $X$ 的不可约分支组成的序列 $(X_i)_{0\le i\le n}$，使 $X_0=X'$、$X_n=X''$，且对 $1\le i\le n$ 有 $X_{i-1}\cap X_i\notin\mathfrak F$。
+
+假设 b）成立。我们证明对每个 $Y\in\mathfrak F$，$U=X-Y$ 连通。若 $U',U''$ 为 $U$ 的两个相异不可约分支，则 $X$ 有两个相异不可约分支 $X',X''$，使 $X'\cap U=U'$ 且 $X''\cap U=U''$（$0_{\rm I}$，2.1.6）。对这两个分支取满足 b）所述性质的序列 $(X_i)$，并对 $1\le i\le n$ 置 $U_i=X_i\cap U$，其中 $U_0=U'$。则 $U_i$ 为 $U$ 的不可约分支（$0_{\rm I}$，2.1.6），且对 $1\le i\le n$ 有 $U_i\cap U_{i-1}\ne\varnothing$，否则便有 $X_i\cap X_{i-1}\subseteq Y$，从而 $X_i\cap X_{i-1}\in\mathfrak F$，这与各 $X_i$ 的选取相矛盾。故 $U$ 连通。
+
+现证 a）蕴含 b）。令 $Y$ 为各交集 $X_\alpha\cap X_\beta$ 的并，其中 $(X_\alpha,X_\beta)$ 遍历 $X$ 的一切相异不可约分支对，并要求 $X_\alpha\cap X_\beta\in\mathfrak F$。每个 $y\in Y$ 在 $X$ 中都有开邻域 $V$ 仅与 $X$ 的有限多个不可约分支相交。由此一方面知 $Y$ 闭，另一方面知 $V\cap Y$ 为 $V$ 与 $\mathfrak F$ 的某个成员之交。故由关于 $\mathfrak F$ 的假设，$Y\in\mathfrak F$，因而 $U=X-Y$ 连通。此外，$Y$ 在 $X$ 中无处稠密。设 $X',X''$ 为 $X$ 的两个相异不可约分支，$U',U''$ 为它们在 $U$ 中的迹，则 $U',U''$ 为 $U$ 的相异不可约分支（$0_{\rm I}$，2.1.6）。考虑具有下述性质的 $U$ 的所有不可约分支 $W$：存在 $U$ 的不可约分支序列 $(U_i)_{0\le i\le n}$，其中 $U_0=U'$、$U_n=W$，且对 $1\le i\le n$ 有 $U_{i-1}\ne U_i$、$U_{i-1}\cap U_i\ne\varnothing$。这些 $W$ 的并在 $U$ 中既开又闭，因为 $U$ 局部诺特，其不可约分支构成局部有限的闭集族。因此存在这样一个序列 $(U_i)$，其末项 $U_n=U''$。令 $X_i$（$0\le i\le n$）为满足 $X_i\cap U=U_i$ 的 $X$ 的不可约分支（$0_{\rm I}$，2.1.6）。由于 $U_{i-1}\ne U_i$，对 $1\le i\le n$ 有 $X_{i-1}\ne X_i$。若其中某个 $i$ 满足 $X_{i-1}\cap X_i\in\mathfrak F$，则由 $Y$ 的定义有 $X_{i-1}\cap X_i\subseteq Y$，从而 $U_{i-1}\cap U_i=\varnothing$，与假设矛盾。引理得证。
+
+注意，若 $X$ 为 Cohen--Macaulay 预概形且 $d\ge2$，则（5.10.8）中关于 $X$ 的深度假设成立。
+
+\egas{5.10.9}{推论}
+若诺特局部环 $A$ 满足 $(S_2)$ 且为悬链环，则 $A$ 等维。
+
+此时 $X=\Spec A$ 满足（5.10.8）的假设，其中 $d=2$。要证 $X$ 的各不可约分支维数相同，由（5.10.8），只须证明当 $X$ 的两个不可约分支 $X',X''$ 满足 $\codim(X'\cap X'',X)=1$ 时，两者维数相同。此时 $X'\cap X''$ 有不可约分支 $Z$ 满足 $\codim(Z,X)=1$。因 $\codim(Z,X)\ge\codim(Z,X')\ge1$，故 $\codim(Z,X')=1$。同理 $\codim(Z,X'')=1$。由 $X$ 的悬链性遂知 $\dim X'=\dim X''$。
+
+\egas{5.10.10}{命题}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为凝聚 $\OO_X$-模，且 $\OO_X$-模 $\mathscr H^0_{X/Z}(\F)$ 凝聚。则有如下结论。
+
+（i）$\prof_Z(\mathscr H^0_{X/Z}(\F))\ge2$。
+
+（ii）对每个 $x\in\operatorname{Ass}(\F)\cap(X-Z)$，有
+\[
+\codim(Z\cap\overline{\{x\}},\overline{\{x\}})\ge2.
+\]
+
+（iii）使 $\prof_{Z_x}(\widetilde{\F_x})\ge2$ 的所有点 $x\in X$ 构成的集合 $U$ 在 $X$ 中开（记号见（5.9.6））。有 $X-U\subseteq Z$，且 $U$ 是使 $\F|_U$ 为 $(Z\cap U)$-闭的最大开集。
+
+简记 $\F'=\mathscr H^0_{X/Z}(\F)$。由（5.9.11）知 $\F'$ 为 $Z$-闭，对 $\F'$ 应用（5.10.5）即得（i）。设 $x\in\operatorname{Ass}(\F)\cap(X-Z)$。因 $\F$ 与 $\F'$ 在 $X-Z$ 上的限制典范同构（5.9.11），故 $x\in\operatorname{Ass}(\F')$。取 $y\in Z\cap\overline{\{x\}}$。$\OO_y$ 中对应于 $x$ 的素理想 $\mathfrak p$ 与 $\OO_y$-模 $\F'_y$ 相伴，故由（i）和（0，16.4.6.2）有
+\[
+2\le\prof(\F'_y)\le\dim(\OO_y/\mathfrak p)
+=\codim(\overline{\{y\}},\overline{\{x\}}),
+\]
+从而得到（ii）。最后，为证（iii），注意 $U$ 是使 $\widetilde{\F_x}$ 为 $Z_x$-闭的点 $x\in X$ 的集合（5.10.5），亦即典范同态 $\F_x\to\F'_x$ 为双射的点集（5.9.6）。故 $U$ 是 $\operatorname{Ker}(\rho_{X/Z})$ 与 $\operatorname{Coker}(\rho_{X/Z})$ 的支集之并的补集。由假设，这两个 $\OO_X$-模均凝聚（$0_{\rm I}$，5.3.4），其支集因而均闭（$0_{\rm I}$，5.2.2）。这就说明 $U$ 开，且 $U$ 显然是使 $\F|_U$ 为 $(Z\cap U)$-闭的最大开集。最后，$X-U\subseteq Z$ 由（5.9.11）得出。
+
+稍后将看到（5.11.1），在最重要的一些情形，反过来由断言（ii）可以推出 $\mathscr H^0_{X/Z}(\F)$ 凝聚。
+
+\egap{5.10.11}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集。已见 $\mathcal A=\mathscr H^0_{X/Z}(\OO_X)$ 为拟凝聚 $\OO_X$-代数（5.9.3）。称 $X$-概形 $X'=\mathbf{Spec}(\mathscr H^0_{X/Z}(\OO_X))$（II，1.3.1）为 $X$ 的 \emph{$Z$-闭包}。此外，对任意 $\OO_X$-模 $\F$，$\mathscr H^0_{X/Z}(\F)$ 是一个 $\mathcal A$-模，且当 $\F$ 为拟凝聚 $\OO_X$-模时它也拟凝聚。在后一种情形，设 $g:X'\to X$ 为结构态射，则存在唯一对应的拟凝聚 $\OO_{X'}$-模 $\F'$（II，1.4.3），使得
+\begin{equation}
+\mathscr H^0_{X/Z}(\F)=g_*(\F').\tag{5.10.11.1}
+\end{equation}
+
+\egas{5.10.12}{命题}
+沿用（5.10.11）的记号。
+
+（i）设 $x\in X$。由 $g$ 经局部化所得的态射
+\[
+X'\times_X X_x\longrightarrow X_x\ (=\Spec(\OO_{X,x}))
+\]
+为同构的充要条件是 $\OO_X$ 在点 $x$ 处为 $Z$-闭（对每个 $x\in X-Z$ 均如此）。
+
+（ii）置 $Z'=g^{-1}(Z)$，并设 $X'$ 局部诺特。则 $\F'$ 为 $Z'$-闭。若 $\F'$ 又为凝聚 $\OO_{X'}$-模，则 $\prof_{Z'}(\F')\ge2$。
+
+（iii）设 $\mathscr H^0_{X/Z}(\OO_X)$ 和 $\mathscr H^0_{X/Z}(\F)$ 均凝聚。则态射 $g:X'\to X$ 有限。同时满足 $\prof_{Z_x}(\widetilde{\OO_x})\ge2$ 和 $\prof_{Z_x}(\widetilde{\F_x})\ge2$ 的点 $x\in X$ 构成的集合 $U$ 在 $X$ 中开，且 $X-U\subseteq Z$。此外，$U$ 是满足下列两个条件的最大开集：$g$ 的限制 $g^{-1}(U)\to U$ 为同构；典范 $g$-态射 $\F\to\F'$ 的限制 $\F|_U\to\F'|_{g^{-1}(U)}$ 为同构。\transnote{本项照原印列假设。所引（5.10.10，iii）另假定 $\F$ 凝聚，（5.10.1）的深度也对凝聚模定义。补上 $\F$ 凝聚即可照原证推出本项。单由两个延拓模凝聚不能推出同构点集开：取 $X=\mathbb A^2_k$，$k$ 为代数闭域，令 $Z$ 为一条直线上所有闭点的集合，$\F=\bigoplus_{z\in Z}k(z)$ 为相应摩天楼层的直和。每个有限子集都在余维二，故由（5.10.5）结构层为 $Z$-闭；而每个局部有限和中的截面均在删去有限多个点后为零，故 $\mathscr H^0_{X/Z}(\F)=0$。此时 $g$ 为恒等，$\F\to0$ 在茎上为同构的点集为 $X-Z$，它含该直线的泛点，却不是开集。}
+
+（i）由定义得出，（iii）是（5.10.10，iii）的直接推论。为证（ii），取包含 $X-Z$ 的开集 $V\subseteq X$ 及其逆像 $V'=g^{-1}(V)$。\transnote{原印第118页倒数第二行作 $Z-X$；依第119页关于 $V_\alpha$ 的条件及（5.9.1），此处改读为 $X-Z$。} 设 $i:V\to X$、$i':V'\to X'$ 为典范嵌入。由（5.10.11.1），典范同态
+\[
+\rho_{X'/Z'}:\F'\longrightarrow i'_*(\F'|_{V'})
+\]
+的直像 $g_*(\rho_{X'/Z'})$ 为典范同态（II，1.4.2）
+\[
+\rho_{X/Z}:\mathscr H^0_{X/Z}(\F)\longrightarrow
+ i_*\bigl(\mathscr H^0_{X/Z}(\F)|_V\bigr).
+\]
+因 $\mathscr H^0_{X/Z}(\F)$ 为 $Z$-闭（5.9.11），故 $\rho_{X/Z}$ 为同构，因而 $\rho_{X'/Z'}$ 也是同构。又 $X'-Z'$ 为滤过开集族 $V'_\alpha=g^{-1}(V_\alpha)$ 的交，其中 $V_\alpha$ 遍历含 $X-Z$ 的滤过开集族，故在 $X'$ 局部诺特时，由（5.9.1）知 $\F'$ 为 $Z'$-闭。
+
+\egap{5.10.13}
+现将以上结果应用于 $Z$ 为集合 $Z^{(n)}(X)$（简记 $Z^{(n)}$）之一的情形。依定义，此集由满足 $\dim\OO_x\ge n$ 的点 $x\in X$ 组成。显然 $Z^{(n)}$ 对特殊化稳定；$X$ 的闭子集 $T$ 含于 $Z^{(n)}$ 的充要条件是 $\codim(T,X)\ge n$。这里我们关注 $n=2$ 的情形。
+
+\egas{5.10.14}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为支集等于 $X$ 的凝聚 $\OO_X$-模。
+
+（i）$\F$ 满足 $(S_1)$ 的充要条件是 $\F$ 为 $Z^{(1)}$-纯的。
+
+（ii）$\F$ 满足 $(S_2)$ 的充要条件是 $\F$ 既为 $Z^{(2)}$-闭的，又为 $Z^{(1)}$-纯的。也可以把条件写成：$\F$ 为 $Z^{(2)}$-闭的，且没有余维数为一的相伴素循环。
+
+（i）$\F$ 具有性质 $(S_1)$ 意即 $\F$ 没有嵌入相伴素循环（5.7.5），也即对每个 $x\in\operatorname{Ass}(\F)$ 均有 $\dim\F_x=0$（3.1.4），亦即 $\dim\OO_x=0$（5.1.12.1）。这等价于 $\operatorname{Ass}(\F)$ 与 $Z^{(1)}$ 不相交，故由（5.10.2）得证。
+
+（ii）$\F$ 为 $Z^{(2)}$-闭的意即 $\operatorname{prof}_{Z^{(2)}}(\F)\ge2$，也就是说，对每个 $x\in X$，只要 $\dim\F_x\ge2$，就有 $\operatorname{prof}(\F_x)\ge2$。由此可见，$(S_2)$ 蕴含 $\F$ 为 $Z^{(2)}$-闭的。它还蕴含 $\F$ 满足 $(S_1)$，从而 $\F$ 没有嵌入相伴素循环（5.7.5）。由于 $\Supp(\F)=X$，这又意味着 $\F$ 的所有相伴素循环的余维数均为零。反过来，设 $\F$ 为 $Z^{(2)}$-闭的，且没有余维数为一的相伴素循环。要证 $\F$ 满足 $(S_2)$，只须证明：若 $x\in X$ 满足 $\dim\F_x=1$（等价地，$\dim\OO_x=1$），则 $\operatorname{prof}(\F_x)=1$。然而由假设，$\dim\OO_x=1$ 蕴含 $x\notin\operatorname{Ass}(\F)$，而后者等价于 $\operatorname{prof}(\F_x)\ne0$，即在这里等价于 $\operatorname{prof}(\F_x)=1$。若 $\F$ 为 $Z^{(1)}$-纯的，从而满足 $(S_1)$，则如上所见，由 $\Supp(\F)=X$ 可知它的所有相伴素循环的余维数均为零，故可应用刚才的论证。
+
+注意，$\F$ 可能是 $Z^{(2)}$-闭的却不满足 $(S_1)$。例如，当 $X$ 的维数为一且有嵌入相伴素循环时，就有这种情形（此时 $Z^{(2)}=\varnothing$，一切 $\OO_X$-模均为 $Z^{(2)}$-闭的）。
+
+回顾一下，在第三章对局部上同调的研究中，对所有 $n\ge1$ 给出了性质 $(S_n)$ 的上同调刻画，推广了（5.10.14）。
+
+\egas{5.10.15}{推论}
+设 $X$ 为局部诺特预概形，$\F$ 为支集等于 $X$ 的凝聚 $\OO_X$-模。假设 $\F$ 没有余维数为一的相伴素循环，且 $\F'=\mathscr H^0_{X/Z^{(2)}}(\F)$ 凝聚。则有下列结论。
+
+（i）$\F'$ 满足性质 $(S_2)$。
+
+（ii）所有使 $\F$ 在 $x$ 处满足 $(S_2)$（5.7.2）的点 $x\in X$ 组成 $X$ 的开集 $U$，且 $\codim(X-U,X)\ge2$。
+
+（i）由（5.9.11）知 $\F'$ 为 $Z^{(2)}$-闭的。又有 $\Supp(\F')=X$，因为 $X$ 的各极大点均属于 $X-Z^{(2)}$，而在这些点有 $\F'_x=\F_x\ne0$，故 $\F'$ 的支集在 $X$ 中稠密。由于 $\F'$ 凝聚，$\Supp(\F')$ 闭，因而等于 $X$。还须验证 $\F'$ 没有余维数为一的相伴素循环。若 $x\in\operatorname{Ass}(\F')$ 且 $\dim\F'_x=\dim\OO_x=1$，则 $x\in X-Z^{(2)}$，从而 $\F'_x=\F_x$，这就给出 $x\in\operatorname{Ass}(\F)$，与假设矛盾。（i）得证。
+
+（ii）采用（5.9.6）的记号，由（I，2.4.2），有 $Z^{(n)}(X_x)=Z^{(n)}(X)\cap X_x$。另一方面，$\F$ 没有余维数为一的相伴素循环的假设，对 $\widetilde{\F_x}$ 也成立。由（5.10.14），$\widetilde{\F_x}$ 满足 $(S_2)$ 的充要条件便是它为 $Z^{(2)}(X_x)$-闭的。断言（ii）因而由（5.10.6）和（5.10.10，iii）得出。
+
+\egas{5.10.16}{命题}
+设 $X$ 为局部诺特预概形，
+\[
+ X'=\Spec\bigl(\mathscr H^0_{X/Z^{(2)}}(\OO_X)\bigr)
+\]
+为其 $Z^{(2)}$-闭包，$g:X'\to X$ 为结构态射。假设 $X$ 没有余维数为一的相伴素循环。
+
+（i）在点 $x\in X$ 处，$X$ 满足 $(S_2)$ 的充要条件是由 $g$ 得到的态射 $X'_x\to X_x$（记号见（5.10.12））是同构。若 $\codim(\overline{\{x\}},X)\le1$，此条件总是成立。
+
+（ii）再设 $g$ 为有限态射（使之成立的充分条件见（5.11.2））。则 $X$ 满足 $(S_2)$ 的点组成开集 $U$，且 $\codim(X-U,X)\ge2$。此外，$U$ 是使 $g$ 的限制 $g^{-1}(U)\to U$ 为同构的最大开集。
+
+（iii）在（ii）的假设下，$X'$ 满足 $(S_2)$，且对每个满足 $\codim(\overline{\{x'\}},X')\le1$ 的点 $x'\in X'$，点 $x=g(x')$ 满足
+\[
+ \codim(\overline{\{x\}},X)=\codim(\overline{\{x'\}},X').
+\]
+
+（iv）仍用（ii）的假设。设 $\F$ 为支集等于 $X$ 的凝聚 $\OO_X$-模，且 $\mathscr H^0_{X/Z^{(2)}}(\F)$ 凝聚。则满足 $g_*(\F')=\mathscr H^0_{X/Z^{(2)}}(\F)$ 的 $\OO_{X'}$-模 $\F'$ 凝聚且满足 $(S_2)$，其支集为 $X'$ 的若干不可约分支的并。\transnote{此处照原印。（ii）的假设排除了 $X$ 的余维一相伴素循环，而（iv）对模 $\F$ 并未作同样的假定。取 $X=\Spec k[t]$，$\F$ 为 $k[t]\oplus k[t]/(t)$ 对应的层。此时 $Z^{(2)}$ 为空，$g$ 为恒等态射，$\F'=\F$ 凝聚且支集为 $X$，但在 $(t)$ 处其维数为一、深度为零，故不满足 $(S_2)$。原证要把（iii）在余维一处的深度推理用于 $\F$，须排除 $\F$ 在此处的相伴点。}
+
+（i）和（ii）列在这里以便查考，它们实质上已证过：事实上（i）由（5.10.12，i）和（5.10.14）得出，（ii）是（5.10.15，ii）的特例。
+
+证明（iii）。置 $x=g(x')$。由于 $g$ 有限，态射 $X'_x\to X_x$ 也有限，因而由（5.4.1），
+\[
+\dim\OO_{X',x'}\le\dim X'_x\le\dim X_x=\dim\OO_{X,x}.
+\]
+先设 $\dim\OO_{X',x'}\le1$。我们断言 $\dim\OO_{X,x}\le1$。否则 $x\in Z^{(2)}$，对 $\OO_X$ 应用（5.10.12，ii）就得到 $\operatorname{prof}(\OO_{X',x'})\ge2$，矛盾。因此 $x\in X-Z^{(2)}$，从而 $\OO_{X',x'}$ 同构于 $\OO_{X,x}$（5.10.12，i），故 $\dim\OO_{X',x'}=\dim\OO_{X,x}$。又因 $X$ 没有余维数为一的相伴素循环，当 $\dim\OO_{X,x}=1$ 时，有 $x\notin\operatorname{Ass}(\OO_X)$，故 $\operatorname{prof}(\OO_{X,x})=1$，从而也有 $\operatorname{prof}(\OO_{X',x'})=1$。现设 $\dim\OO_{X',x'}\ge2$，则 $\dim\OO_{X,x}\ge2$，即 $x\in Z^{(2)}$。由（5.10.12，ii）得 $\operatorname{prof}(\OO_{X',x'})\ge2$。这就证明了（iii）的各断言。
+
+为证（iv），只须在上一论证中将 $\OO_X$ 换为 $\F$。这样便得到 $\F'$ 满足 $(S_2)$，且若 $\dim\F'_{x'}\le1$，则 $\F_x$ 与 $\F'_{x'}$ 双同构。特别地，若 $\dim\F'_{x'}=0$，则 $\dim\F_x=0$，而 $\F$ 的支集为 $X$，故 $\dim\OO_{X,x}=0$，最后得到 $\dim\OO_{X',x'}=0$。由于 $\F'$ 凝聚，其支集为闭集，故 $\Supp(\F')$ 的每个不可约分支都是 $X'$ 的不可约分支。
+
+\egas{5.10.17}{命题}
+设 $A$ 为诺特整环，以 $A^{(1)}$ 表示所有局部环 $A_{\mathfrak p}$ 的交，其中 $\mathfrak p$ 遍历 $A$ 中高度为一的素理想。设 $A^{(1)}$ 为有限 $A$-代数。则有下列结论。
+
+（i）环 $A^{(1)}$ 满足条件 $(S_2)$。
+
+（ii）使典范同态 $A_{\mathfrak p}\to(A^{(1)})_{\mathfrak p}$ 为双射的 $\mathfrak p\in\Spec A$ 组成的集合 $U$，恰好是使 $A_{\mathfrak p}$ 满足 $(S_2)$ 的那些 $\mathfrak p$ 的集合。$U$ 在 $X=\Spec A$ 中开，且 $\codim(X-U,X)\ge2$。
+
+（iii）对 $A$ 的每个乘法子集 $S$，$(S^{-1}A)^{(1)}$ 为有限 $S^{-1}A$-代数。
+
+（iv）设 $B$ 为有限 $A$-代数，且 $B$ 为包含 $A$ 的整环。则 $B^{(1)}$ 为有限 $B$-代数。此外，若 $\mathfrak q$ 为 $B$ 的高度为一的素理想，则 $A$ 中的素理想 $\mathfrak q\cap A$ 的高度为一。
+
+由公式（5.9.3.1）可见，$X'=\Spec A^{(1)}$ 为 $X=\Spec A$ 的 $Z^{(2)}$-闭包。由于 $A$ 没有嵌入相伴素理想，（i）、（ii）是（5.10.16，i、ii、iii）的特例。为证（iii），只须注意 $(S^{-1}A)^{(1)}=S^{-1}A^{(1)}$。这是（5.9.4）的特例：事实上，$S^{-1}A$ 是平坦 $A$-模，其素理想为 $S^{-1}\mathfrak p$，其中 $\mathfrak p\in\Spec A$ 且 $\mathfrak p\cap S=\varnothing$，并有 $\operatorname{ht}(S^{-1}\mathfrak p)=\operatorname{ht}(\mathfrak p)$。由于 $A^{(1)}$ 为有限 $A$-代数，$S^{-1}A^{(1)}$ 为有限 $S^{-1}A$-代数，故得（iii）。
+
+为证（iv），置 $Y=\Spec B$，令 $f:Y\to X$ 为结构态射。因 $f$ 有限，由（5.4.1）知对每个 $y\in Y$ 都有 $\dim\OO_{Y,y}\le\dim\OO_{X,f(y)}$。故置 $T=f^{-1}(Z^{(2)}(X))$，则 $T\supseteq Z^{(2)}(Y)$。我们证明 $\G=\mathscr H^0_{X/Z^{(2)}(X)}(f_*(\OO_Y))$ 凝聚。事实上，视 $B$ 为 $A$-模，有 $f_*(\OO_Y)=\widetilde B$。由于 $B$ 是整的有限 $A$-代数，其分式域在 $A$ 的分式域上有限，从而 $B$ 可嵌入一个有限型自由 $A$-模。因而对适当的 $n$，由（5.9.2，i），$\G$ 是 $\bigl(\mathscr H^0_{X/Z^{(2)}(X)}(\OO_X)\bigr)^n$ 的拟凝聚 $\OO_X$-子模。后者由假设凝聚，故 $\G$ 也凝聚。由定义（5.9.1.2）又知 $\G$ 同构于 $f_*(\mathscr H^0_{Y/T}(\OO_Y))$，故 $\mathscr H^0_{Y/T}(\OO_Y)$ 更是凝聚 $\OO_Y$-模。对 $\OO_Y$ 及 $Y$ 的泛点应用（5.10.10，ii），即得 $\codim(T,Y)\ge2$，也即 $T\subseteq Z^{(2)}(Y)$。最后得到 $T=Z^{(2)}(Y)$。这就证明了（iv）的两个断言。
+
+\subsection{模\texorpdfstring{$\mathscr H^0_{X/Z}(\F)$}{ H⁰(X/Z,F) }的凝聚性判据}
+
+\egas{5.11.1}{命题}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为凝聚 $\OO_X$-模。以 $(x_\alpha)$ 记 $\Ass(\F)\cap(X-Z)$ 中各点。对每个 $\alpha$，令 $Y_\alpha$ 为以 $\overline{\{x_\alpha\}}$ 为底空间的 $X$ 的约化闭子预概形，置 $Z_\alpha=Z\cap\overline{\{x_\alpha\}}$。则下列两条件等价。
+
+a）$\mathscr H^0_{X/Z}(\F)$ 是凝聚 $\OO_X$-模。
+
+b）对每个 $\alpha$，$\mathscr H^0_{Y_\alpha/Z_\alpha}(\OO_{Y_\alpha})$ 是凝聚 $\OO_{Y_\alpha}$-模。
+
+这两个条件蕴含下列条件。
+
+c）对每个 $\alpha$，都有 $\codim(Z_\alpha,Y_\alpha)\ge2$。
+
+此外，若还满足下列性质之一，则 a）、b）、c）三者等价。
+
+（i）$X$ 的每个点都有一个开邻域，同构于一个正则概形的子概形（这时也说 $X$ \emph{局部可浸入一个正则概形}）。
+
+（ii）对每个 $\alpha$，$Y_\alpha$ 普遍悬链（5.6.2），且其正规化（II，6.3.8）$Y'_\alpha$ 在 $Y_\alpha$ 上有限。
+
+所考虑的性质全都在 $X$ 上局部，故可限于 $X=\Spec A$ 仿射、$A$ 为诺特环且 $\F=\widetilde M$ 的情形，其中 $M$ 为有限型 $A$-模。对每个 $\alpha$，若 $h_\alpha:Y_\alpha\to X$ 为典范嵌入，则 $(h_\alpha)_*(\OO_{Y_\alpha})=\G_\alpha$ 是对应于商 $A$-模 $A/\mathfrak j_{x_\alpha}$ 的 $\OO_X$-模。按 $\Ass(\F)$ 的定义，此 $A$-模同构于 $M$ 的一个 $A$-子模。由于 $\mathscr H^0_{X/Z}(\G_\alpha)$ 是 $\mathscr H^0_{X/Z}(\F)$ 的拟凝聚 $\OO_X$-子模（5.9.2），后者凝聚便蕴含前者凝聚。另一方面，由定义（5.9.1.2），$\mathscr H^0_{X/Z}(\G_\alpha)$ 等同于 $\mathscr H^0_{Y_\alpha/Z_\alpha}(\OO_{Y_\alpha})$ 在闭嵌入下的直像。这证明了 a）蕴含 b）。
+
+为证 b）蕴含 a），只须证明 $\F$ 有由凝聚 $\OO_X$-模构成的有限过滤 $(\F_i)_{0\le i\le n}$，其中 $\F_0=\F$，$\F_n=0$，且各 $\mathscr H^0_{X/Z}(\F_i/\F_{i+1})$ 均凝聚。事实上，这可对 $i$ 作降归纳，利用正合列
+\[
+0\longrightarrow\F_{i+1}\longrightarrow\F_i\longrightarrow\F_i/\F_{i+1},
+\]
+以及 $\mathscr H^0_{X/Z}$ 的左正合性（5.9.2），再应用（$0_{\rm I}$，5.3.3）和（I，6.1.1）而得。由（3.2.8），只须在 $\F$ 无冗余时证明 $\mathscr H^0_{X/Z}(\F)$ 凝聚；换言之，此时 $\Ass(M)=\{\mathfrak p\}$ 只有一个元素。现指出下述引理。
+
+\egas{5.11.1.1}{引理}
+设 $A$ 为诺特环，$M$ 为有限型 $A$-模，且 $\Ass(M)=\{\mathfrak p\}$。则 $M$ 有有限过滤 $(M_h)_{0\le h\le m}$，其中 $M_0=M$，$M_m=0$，且 $M_h/M_{h+1}$ 同构于 $A/\mathfrak p$ 的一个子模。
+
+首先，典范同态 $M\to M_{\mathfrak p}=N$ 为单射（布尔巴基《交换代数》第IV章第1节第2目命题6）。置 $B=A_{\mathfrak p}$，$\mathfrak m=\mathfrak p A_{\mathfrak p}$ 为 $B$ 的极大理想。我们有 $\Ass(N)=\{\mathfrak m\}$（同处命题5），且 $N$ 是有限型 $B$-模，故有整数 $r$ 使 $\mathfrak m^rN=0$。对 $0\le j\le r$，置 $N'_j=\mathfrak m^j N$。$N'_j/N'_{j+1}$（$j<r$）为有限型 $(B/\mathfrak m)$-模，而 $B/\mathfrak m$ 是域，故它是有限个同构于 $B/\mathfrak m$ 的子模的直和。换言之，$N$ 有一个有限过滤 $(N_h)_{0\le h\le m}$，其中 $N_m=0$，且 $N_h/N_{h+1}$ 同构于 $B/\mathfrak m$，即 $A/\mathfrak p$ 的分式域。取 $M_h=M\cap N_h$ 就得到所需的过滤，因为 $M_h/M_{h+1}$ 同构于 $N_h/N_{h+1}=B/\mathfrak m$ 的一个有限型 $(A/\mathfrak p)$-子模，而已知这样的子模同构于 $A/\mathfrak p$ 的一个子模。
+
+由过滤 $(M_h)$ 的存在，仿照上述论证，在 b）的假设下，为证 $\mathscr H^0_{X/Z}(\F)$ 凝聚，只须证 $\mathscr H^0_{X/Z}(\mathscr P)$ 凝聚，其中 $\mathscr P=\widetilde{A/\mathfrak p}$，$\mathfrak p$ 为 $M$ 的一个相伴素理想。若 $\mathfrak p=\mathfrak j_y$ 且 $y\in Z$，则因 $Z$ 对特殊化稳定，$\mathscr P$ 的支集为含于 $Z$ 的闭集，故由定义（5.9.1.2）得 $\mathscr H^0_{X/Z}(\mathscr P)=0$。反之，若对某个 $\alpha$ 有 $\mathfrak p=\mathfrak j_{x_\alpha}$，则按定义 $\mathscr P=(h_\alpha)_*(\OO_{Y_\alpha})$。如上所见，$\mathscr H^0_{X/Z}(\mathscr P)$ 与 $\mathscr H^0_{Y_\alpha/Z_\alpha}(\OO_{Y_\alpha})$ 对应，故由 b）可知它凝聚。
+
+已见 a）蕴含 c）（5.10.10，ii）。还须在（i）或（ii）的假设下证明 c）蕴含 b）。注意，若 $X$ 满足（i），则每个 $Y_\alpha$ 亦然。因此只须证明下述推论（5.9.3.1）。
+
+\egas{5.11.2}{推论}
+设 $A$ 为诺特整环，满足下列两假设之一。
+
+（i）$A$ 是某个诺特正则环的商。
+
+（ii）$A$ 普遍悬链，且其整闭包 $A'$ 为有限 $A$-代数。
+
+则环 $A^{(1)}$ 为有限 $A$-代数，其中 $A^{(1)}$ 是各 $A_{\mathfrak p}$ 的交，$\mathfrak p$ 遍历 $A$ 中高度为一的所有素理想。
+
+（i）置 $X=\Spec A$。在假设（i）下，使 $X$ 满足 $(S_2)$ 的点 $x\in X$ 构成 $X$ 的开集 $U$（6.11.2）。\origfootnote{读者可以核实，（6.11.2）的证明不使用（5.11.2）。}\transnote{第四分册清单三A（原印346页）指定给第123页这条脚注中的“5.11.2）”补上左括号。所据第二分册影印在此已可见一对括号。}此外，置 $Z=X-U$，则 $\codim(Z,X)\ge2$。事实上，对满足 $\dim A_x\le1$ 的每个 $x\in X$，其每个一般化点 $x'$ 都满足 $\dim A_{x'}\le1$，且因 $A_{x'}$ 为整环，有 $\operatorname{prof}(A_{x'})\ge1$，故 $X$ 在 $x$ 处满足 $(S_2)$。\transnote{此处深度下界照原印。若 $A_{x'}$ 为域，按（0，16.4.5），深度和维数均为零；一维局部整环的深度才为一。两种情形都满足此处所需的 $(S_2)$ 条件。}故 $Z\subseteq Z^{(2)}$，且
+\[
+\mathscr H^0_{X/Z^{(2)}}(\OO_X)
+=j_*\bigl(\mathscr H^0_{U/Z^{(2)}}(\OO_U)\bigr),
+\]
+其中 $j:U\to X$ 为典范嵌入（5.9.1.2），在 $U$ 上取 $Z^{(2)}$ 与 $U$ 的交。因预概形 $U$ 满足 $(S_2)$，由（5.10.14）得 $\mathscr H^0_{U/Z^{(2)}}(\OO_U)\simeq\OO_U$。另一方面，由 $\codim(Z,X)\ge2$，依第三章第9节，$j_*(\OO_U)$ 是凝聚 $\OO_X$-模。\transnote{“第三章第9节”为原著所引。仓库所收已刊第三章止于第7节，此处保留历史引用。}这就证明了（i）的情形。
+
+（ii）由假设（ii），$A'$ 是整闭诺特整环。因此（布尔巴基《交换代数》第VII章第1节第6目定理4），它等于其局部环 $A'_{\mathfrak p'}$ 的交，其中 $\mathfrak p'$ 遍历 $A'$ 中高度为一的所有素理想。对这样的 $\mathfrak p'$，置 $\mathfrak p=\mathfrak p'\cap A$，$S=A-\mathfrak p$。则 $A'_{\mathfrak p'}$ 为 $S^{-1}A'$ 在素理想 $S^{-1}\mathfrak p'$ 处的局部环，且按假设 $S^{-1}A'$ 为有限 $A_{\mathfrak p}$-代数。由于 $S^{-1}\mathfrak p'$ 位于 $A_{\mathfrak p}$ 的极大理想 $\mathfrak p A_{\mathfrak p}$ 上方，它是 $S^{-1}A'$ 的极大理想。又由假设（ii）及（5.6.3，i），$A_{\mathfrak p}$ 普遍悬链。因此由（5.6.10）得 $\dim A_{\mathfrak p}=\dim A'_{\mathfrak p'}=1$。从而 $A^{(1)}\subseteq A'$。由于 $A'$ 按假设是有限型 $A$-模，且 $A$ 诺特，$A^{(1)}$ 也为有限型 $A$-模。这就证明了（ii）的情形。
+
+\egas{5.11.3}{附注}
+若在（5.11.2）的假设（ii）中只设 $A$ 悬链，则 $A^{(1)}$ 未必仍是有限 $A$-代数。（5.6.11）中构造的悬链局部环 $A$ 就给出了一个例子。其整闭包 $A'$（在（5.6.11）中记为 $B$）是有限 $A$-代数。若 $A^{(1)}$ 也是有限 $A$-代数，由于它含于 $A$ 的分式域，便应含于 $A'$。但另一方面，沿用（5.6.11）的记号，$A$ 中每个高度为一的素理想均形如 $\mathfrak p A$，其中 $\mathfrak p$ 为 $C$ 中高度为一的素理想，且 $A_{\mathfrak p A}=C_{\mathfrak p}$。由（5.6.11）知 $C_{\mathfrak p}=E_{\mathfrak p'}$，其中 $\mathfrak p'$ 为 $E$ 在 $\mathfrak p$ 上方唯一的素理想，故 $A_{\mathfrak p A}$ 整闭，从而包含 $A'$。按定义遂有 $A'\subseteq A^{(1)}$，于是 $A^{(1)}$ 为有限 $A$-代数的假设将推出 $A^{(1)}=A'$。但这不可能，因为 $A'$ 位于 $A$ 的极大理想 $\mathfrak n A$ 上方的两个素理想中，有一个高度为一，而 $\mathfrak n A$ 的高度为二，这就与（5.10.17，iv）矛盾。
+
+\egas{5.11.4}{推论}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 的闭子集，$U=X-Z$，$i:U\to X$ 为典范嵌入，$\F$ 为凝聚 $\OO_U$-模。$i_*(\F)$ 成为凝聚 $\OO_X$-模的一个必要条件是：对每个 $x\in\Ass(\F)$ 都有 $\codim(\overline{\{x\}}\cap Z,\overline{\{x\}})\ge2$。在下列两种情形中，此条件均充分。
+
+（i）预概形 $X$ 局部可浸入一个正则概形。
+
+（ii）预概形 $X$ 普遍悬链且普遍日本（后者按定义是说，每个 $x\in X$ 都有一个仿射开邻域，其环是普遍日本环（0，23.1.1））。
+
+已知（I，9.4.7），$i_*(\F)$ 有一个凝聚 $\OO_X$-子模 $\G$，使得 $\G|_U=\F$。显然，$\Ass(\F)\subseteq\Ass(\G)\subseteq\Ass(i_*(\F))$。而 $\Ass(i_*(\F))=\Ass(\F)$（3.1.13），故 $\Ass(\G)=\Ass(\F)$。对凝聚 $\OO_X$-模 $\G$ 应用（5.11.1）即可，只须注意 $i_*(\F)=\mathscr H^0_{X/Z}(\G)$，且当 $X$ 普遍悬链又普遍日本时，由定义即知（5.11.1）的假设（ii）成立。
+
+\egas{5.11.5}{推论}
+设 $X$ 为局部诺特预概形，$Z$ 为 $X$ 中对特殊化稳定的子集，$\F$ 为凝聚 $\OO_X$-模，满足 $\Ass(\F)\subseteq X-Z$。则条件
+
+a）$\mathscr H^0_{X/Z}(\F)$ 是凝聚 $\OO_X$-模
+
+蕴含下列条件。
+
+d）对 $Z$ 的每个在 $X$ 中闭的子集 $T$（或只要求对并为 $Z$ 的一族按包含关系递增滤过的此类闭集 $T$），$i_*(\F|_{X-T})$ 凝聚，其中 $i:X-T\to X$ 为典范嵌入。
+
+当 $X$ 满足（5.11.1）的假设（i）、（ii）之一时，a）与 d）等价。
+
+注意，由假设及（3.1.13），$\Ass(i_*(\F|_{X-T}))=\Ass(\F)$。故由（5.10.2）知，典范映射
+\[
+i_*(\F|_{X-T})\longrightarrow\mathscr H^0_{X/Z}(\F)
+\]
+均为单射。由此便知 a）蕴含 d）。反过来，由（5.11.1），条件 d）蕴含 $\codim(T\cap Y_\alpha,Y_\alpha)\ge2$，其中记号如（5.11.1）。故 $\codim(Z\cap Y_\alpha,Y_\alpha)\ge2$，因为 $Z$ 是其在 $X$ 中闭的各子集之并。推论的最后一个断言因而由（5.11.1）得出。
+
+\egas{5.11.6}{推论}
+设 $A$ 为诺特环，$X=\Spec A$。考虑下列性质。
+
+a）对 $A$ 的每个整环商 $B$，环 $B^{(1)}$（记号见（5.11.2））都是有限 $B$-代数。
+
+b）对任一凝聚 $\OO_X$-模 $\F$ 以及 $X$ 中任一对特殊化稳定的子集 $Z$，若对每个 $x\in\Ass(\F)\cap(X-Z)$ 均有 $\codim(\overline{\{x\}}\cap Z,\overline{\{x\}})\ge2$，则 $\OO_X$-模 $\mathscr H^0_{X/Z}(\F)$ 凝聚。
+
+c）对 $X$ 的每个闭子集 $T$ 和每个凝聚 $\OO_U$-模 $\G$（其中 $U=X-T$），若对每个 $x\in\Ass(\G)$ 均有 $\codim(\overline{\{x\}}\cap T,\overline{\{x\}})\ge2$，则 $i_*(\G)$ 是凝聚 $\OO_X$-模，其中 $i:U\to X$ 为典范嵌入。
+
+d）对 $A$ 的每个整环商 $B$ 以及 $B$ 中每个高度至少为二的理想 $\mathfrak I$，环 $\bigcap_{\mathfrak p\not\supseteq\mathfrak I} B_{\mathfrak p}$ 都是有限 $B$-代数。
+
+则有下列蕴含关系：
+\[
+\mathrm{a)}\iff\mathrm{b)}\implies\mathrm{c)}\iff\mathrm{d)}.
+\]
+此外，在下列两种情形中，条件 a）、b）、c）、d）均成立。
+
+（i）$A$ 为正则环的商。
+
+（ii）$A$ 普遍悬链且普遍日本。
+
+设 $B=A/\mathfrak q$，其中 $\mathfrak q$ 是 $A$ 的素理想，于是 $Y=\Spec B$ 是 $X$ 的闭子集 $V(\mathfrak q)$。置 $Z=Z^{(2)}(Y)$，它是 $X$ 中对特殊化稳定的子集。因 $B$ 为整环，$\Ass(A/\mathfrak q)$ 只含 $Y$ 的泛点 $\mathfrak q$。若条件 b）成立，可将它用于凝聚 $\OO_X$-模 $\F=\widetilde{A/\mathfrak q}$ 和子集 $Z$。由（5.9.3.1）知 $B^{(1)}$ 为有限型 $A$-模，因而更是有限型 $B$-模。反之，设 a）成立。设 $\F$ 为凝聚 $\OO_X$-模，对每个 $x\in\Ass(\F)\cap(X-Z)$ 都有 $\codim(\overline{\{x\}}\cap Z,\overline{\{x\}})\ge2$。沿用（5.11.1）的记号，对各仿射概形 $Y_\alpha=\Spec B_\alpha$ 均可应用 a），因为 $B_\alpha$ 是 $A$ 的整环商。按假设 $Z_\alpha\subseteq Z^{(2)}(Y_\alpha)$，故由 a），再考虑（5.10.2）及 $\Ass(\OO_{Y_\alpha})$ 只含 $Y_\alpha$ 的泛点，知 $\mathscr H^0_{Y_\alpha/Z_\alpha}(\OO_{Y_\alpha})$ 为凝聚 $\OO_{Y_\alpha}$-模。于是（5.11.1）给出 b）。
+
+为证 c）蕴含 d），像上面一样，把 c）用于 $\F=\widetilde{A/\mathfrak q}$、$Z=V(\mathfrak I)$ 的情形（在开集上取限制）。反过来，再利用（5.11.1）中 a）与 b）的等价性，即证得 d）蕴含 c）。显然，c）是 b）的特例。最后，由普遍悬链环与普遍日本环的定义及（5.11.2），只要 $A$ 满足假设（i）、（ii）之一，则 a）成立，从而其余各条件也都成立。
+
+\egas{5.11.7}{附注}
+（i）在（5.11.5）中，若对 $X$ 不加其他假设，尚不知 d）是否蕴含 a）。稍后将看到（7.2.4），$X$ 为局部概形时确有这一蕴含关系。同样，我们将证明，当 $A$ 为诺特局部环时，（5.11.6）的 a）、b）、c）、d）四个性质等价（7.2.4）。尚不知这一结果能否推广到一切诺特环。
+
+（ii）若 $A$ 满足（5.11.6）的性质 a），则其每个分式环 $S^{-1}A$ 以及每个有限 $A$-代数 $C$ 也都满足该性质。事实上，$S^{-1}A$ 的每个整环商均形如 $S^{-1}(A/\mathfrak q)$，其中 $\mathfrak q$ 是与 $S$ 不相交的 $A$ 的素理想。另一方面，若 $\mathfrak r$ 是 $C$ 的素理想，$\mathfrak p$ 是其在 $A$ 中的原像，则 $C/\mathfrak r$ 是包含 $A/\mathfrak p$ 的整环，且为有限 $(A/\mathfrak p)$-代数。因而我们的断言由（5.10.17，iii、iv）得出。
+
+\subsection{诺特局部环 \texorpdfstring{$A$}{A} 与商环 \texorpdfstring{$A/tA$}{A/tA} 的性质之间的关系}
+在（3.4）中已经看到，$A$ 与 $A/tA$ 在相伴素理想方面的性质之间存在若干关系，两者是否为整环、是否约化之间也有关系。本小节给出这两个环的其他性质之间的关系，它们涉及维数与深度的概念。
+
+\egas{5.12.1}{命题}
+设 $A$ 为诺特局部环，$X=\Spec A$，$t$ 为 $A$ 中属于某个参数系的元素（0，16.3.6）。令 $X_0$ 为 $X$ 的闭子空间 $V(t)$，$X_1$ 为其补开集 $X-X_0$。设 $Z$ 为 $X$ 的子集，且 $Z$ 中每一点的一切特殊化点均属 $Z$。假定 $X$ 双等维（若 $A$ 等维且为正则局部环的商，则此条件成立（0，16.5.12））。置 $Z_0=Z\cap X_0$、$Z_1=Z\cap X_1$，则
+\begin{equation}
+\codim(Z_0,X_0)\le\codim(Z,X)\le\codim(Z_1,X_1).\tag{5.12.1.1}
+\end{equation}
+
+第二个不等式由定义（5.1.3）得出。为证第一个不等式，可以只证 $Z$ 为闭集的情形。事实上，依假设 $Z$ 为闭集 $Z_\alpha$ 的并。若对每个 $\alpha$ 都有 $\codim(X_0\cap Z_\alpha,X_0)\le\codim(Z_\alpha,X)$，则也有
+\begin{align*}
+\codim(Z_0,X_0)
+ &=\inf_\alpha\codim(X_0\cap Z_\alpha,X_0)\\
+ &\le\inf_\alpha\codim(Z_\alpha,X)=\codim(Z,X).
+\end{align*}
+现在设 $Z$ 为闭集，故由（0，14.3.5.1），有 $\codim(Z,X)=\dim X-\dim Z$。另一方面，由（0，16.3.4），$X_0$ 显然悬链、等维，维数为 $\dim X-1$。故也有
+\[
+\codim(Z_0,X_0)=\dim X_0-\dim Z_0=\dim X-1-\dim Z_0.
+\]
+但由（0，16.3.4），$\dim Z_0\ge\dim Z-1$。这就证明了（5.12.1.1）的第一个不等式。
+
+\egas{5.12.2}{命题}
+设 $A$ 为诺特局部环，$M$ 为有限型 $A$-模，$t$ 为属于 $A$ 的极大理想 $\mm$ 的 $M$-正则元，$k\ge1$ 为整数。假设 $A$ 为悬链环。若 $M/tM$ 等维且满足 $(S_k)$，则 $M$ 亦然。
+
+由（$\mathrm{Err}_{\mathrm{III}}$，30）及（5.7.3，vi），可限于 $\Supp(M)=\Spec A=X$ 的情形。置 $X_0=V(t)=\Spec(A/tA)$。按假设 $M/tM$ 满足 $(S_1)$，故无嵌入相伴素理想（5.7.5）。在 $X$ 的闭点（亦为每个非空闭子预概形的闭点）应用（3.4.4），可见 $\Supp(M/tM)$ 的不可约分支恰为各 $Y_i\cap X_0$ 的不可约分支，其中 $Y_i$（$1\le i\le r$）为 $X$ 的各不可约分支。因 $t$ 为 $M$-正则元，$V(t)$ 不含 $X$ 的任何极大点（3.1.8）。故 $Y_i\cap X_0$ 的每个不可约分支在 $Y_i$ 中余维为一（5.1.8）。由于 $X$ 悬链，且按假设 $\Supp(M/tM)$ 的各不可约分支维数相同，由此得出所有 $Y_i$ 也有相同维数，即 $X$ 等维。又因 $A$ 为局部悬链环，$X$ 双等维。
+
+为证 $M$ 满足 $(S_k)$，应用判别法（5.7.4）。沿用该命题的记号，只须验证对每个整数 $n\ge0$ 都有 $\codim(Z_n,X)>n+k$。而由关于 $M/tM$ 的假设及（5.7.4），对每个整数 $n\ge0$ 有 $\codim(Z_n\cap X_0,X_0)>n+k$。如后文（6.11.5）将要证明的，$Z_n$ 中每一点的一切特殊化点仍属 $Z_n$\origfootnote{读者可以核实，（6.11.5）的证明并未用到（5.12.2）。}。由于 $X$ 双等维，且 $t$ 属于 $M$ 的某个参数系（0，16.4.1），因而也属于 $A$ 的某个参数系（由 $\Supp(M)=\Spec A$ 的假设，$M$ 的零化理想幂零），故结论由（5.12.1）得出。
+
+\egas{5.12.3}{附注}
+若在（5.12.2）的陈述中只假设 $M/tM$ 等维，则未必能推出 $M$ 等维。例如，设 $k$ 为域，$B=k[T,U,V]$ 为三个不定元的多项式环，$C$ 为 $B$ 在极大理想 $BT+BU+BV$ 处的局部环，$\pp=CU$、$\qq=CV+C(T+U)$。考虑局部环 $A=C/\pp\qq$。从几何上说，若 $X$ 为 $k$ 上三维仿射空间中由一平面和一条与此平面交于一点 $x$ 的直线组成的闭子预概形，则 $A$ 为 $X$ 在点 $x$ 处的局部环。设 $t,u,v$ 为 $T,U,V$ 在 $A$ 中的典范像。显然 $t$ 在 $A$ 中不是零因子，且 $A/tA$ 同构于 $C_0/\pp_0\qq_0$，其中 $B_0=k[U,V]$，$C_0$ 为 $B_0$ 在极大理想 $B_0U+B_0V$ 处的局部环，$\pp_0=C_0U$，$\qq_0=C_0U+C_0V$（故 $\qq_0$ 为 $C_0$ 的极大理想）。显然 $\Spec(A/tA)$ 不可约且维数为一，$A/tA$ 不满足 $(S_1)$，而 $\Spec A$ 不等维。
+
+\egas{5.12.4}{推论}
+设 $A$ 为诺特局部悬链环，$t$ 为属于 $A$ 的极大理想的正则元，$k\ge1$ 为整数。若 $A/tA$ 满足 $(S_k)$，则 $A$ 亦然。
+
+当 $k=1$ 时，鉴于（5.7.5）对 $(S_1)$ 的解释，推论由（3.4.4）得出。若 $k\ge2$，则由 Hartshorne 的判别法（5.10.9）知 $A/tA$ 等维，因而可应用（5.12.2）。
+
+\egas{5.12.5}{命题}
+设 $A$ 为诺特局部悬链环，$t$ 为 $A$ 中属于极大理想的正则元，$k\ge0$ 为整数。若环 $A/tA$ 约化、等维且满足 $(R_k)$，则环 $A$ 也具有这三个性质。
+
+已经知道 $A$ 约化（3.4.6）。对 $k=1$ 应用（5.12.2），得 $A$ 等维。置 $X=\Spec A$、$X_0=V(t)=\Spec(A/tA)$，令 $Z$ 为 $X$ 不正则的点 $x\in X$ 所成的集合。由（0，17.3.2），$Z$ 中每一点的一切特殊化点均属 $Z$。另一方面，由（0，17.1.8），对每个 $x\in X_0$，若 $X_0$ 在 $x$ 处正则，则 $X$ 在 $x$ 处也正则。故 $X_0$ 不正则的点所成的集合 $Z'_0$ 包含 $Z_0=Z\cap X_0$。由假设得
+\[
+k\le\codim(Z'_0,X_0)\le\codim(Z_0,X_0).
+\]
+\transnote{原印第一个符号为 $\le$。由 $A/tA$ 满足 $(R_k)$ 及（5.8.2）的定义，实际有严格不等式 $k<\codim(Z'_0,X_0)$；下文推出 $(R_k)$ 时须用此强式。}
+又因 $A$ 等维且悬链，据（5.12.1），
+\[
+\codim(Z_0,X_0)\le\codim(Z,X),
+\]
+由此即证 $X$ 满足 $(R_k)$。
+
+\egas{5.12.6}{附注}
+若在（5.12.5）的陈述中只假设 $A/tA$ 约化且满足 $(R_k)$，则未必能推出 $A$ 满足 $(R_k)$。例如，设 $k$ 为域，$P(U,V)$ 为 $k[U,V]$ 中的不可约多项式，使得仿射平面 $\Spec(k[U,V])$ 中由主理想 $(P)$ 定义的曲线 $\Gamma$ 在极大理想 $(U)+(V)$ 所对应的点有奇点。例如 $P(U,V)=U(U^2+V^2)+(U^2-V^2)$，它给出一条有二重点的三次曲线。\transnote{上例可取 $k=\mathbb Q$。在特征二时所列多项式等于 $(U+1)(U+V)^2$，不满足前述不可约假设。} 设 $B=k[T,U,V,W]$ 为四个不定元的多项式环，$C$ 为 $B$ 在极大理想 $BT+BU+BV+BW$ 处的局部环，置
+\[
+\pp=CW+CP(U-T,V),\qquad \qq=CU.
+\]
+考虑局部环 $A=C/\pp\qq$。几何上，若四维仿射空间的闭子预概形 $X$ 由一超平面 $H$ 和一个以曲线 $\Gamma$ 为“底”的二维“柱面” $L$ 组成，且 $L$ 的“奇异直线” $Y$ 不包含在 $H$ 中，则 $A$ 为 $X$ 在 $Y$ 与 $H$ 的交点 $x$ 处的局部环。令 $t$ 为 $T$ 在 $A$ 中的典范像。立即可见 $\Spec(A/tA)$ 只有一个奇点 $x$，它的局部环就是 $A/tA$，此环约化且维数为二。反之，理想 $C(U-T)+CV+CW$ 在 $A$ 中的像定义“奇异直线” $Y$，它的泛点 $y$ 是 $X$ 的一个奇点，且 $\OO_{X,y}$ 的维数为一。换言之，$A/tA$ 约化且满足 $(R_1)$，但 $A$ 不满足 $(R_1)$。
+
+\egas{5.12.7}{推论}
+设 $A$ 为诺特局部悬链环，$t$ 为 $A$ 中属于极大理想的正则元。若 $A/tA$ 为整闭整环，则 $A$ 亦为整闭整环。
+
+由 Serre 判别法（5.8.6）及 $A$ 为局部环，只须证明 $\Spec A$ 满足 $(S_2)$ 和 $(R_1)$。而由关于 $A/tA$ 的假设，据（5.12.5）知 $A$ 满足 $(R_1)$，据（5.12.4）知 $A$ 满足 $(S_2)$。
+
+\egas{5.12.8}{命题（广中引理）}
+设 $A$ 为约化、等维、悬链的诺特局部环。又设对于 $A$ 的每个极小素理想 $\mathfrak q_i$，环 $B_i=A/\mathfrak q_i$ 满足 $B_i^{(1)}$ 是有限 $B_i$-代数（记号见（5.10.17））。例如，$A$ 具有（5.11.6）的性质（i）、（ii）之一时便是如此。设 $t\in A$ 在 $A$ 中不是零因子，且满足下列条件。
+
+（i）$A$-模 $A/tA$ 只有一个非嵌入的相伴素理想 $\mathfrak p$。由主理想定理（0，16.3.2），它的高度必为一，但并不假设它是 $A/tA$ 唯一的相伴素理想。
+
+（ii）$A_{\mathfrak p}$ 的理想 $\mathfrak pA_{\mathfrak p}$ 由 $t/1$ 生成。
+
+（iii）$A/\mathfrak p$ 整闭。
+
+在这些条件下，$A$ 为整闭整环，且 $\mathfrak p=tA$。
+
+置 $Z=V(tA)$。假设（i）表明 $Z$ 是 $X=\Spec A$ 的不可约闭子集，其泛点 $z$ 满足 $\mathfrak j_z=\mathfrak p$。由（ii），诺特局部环 $A_{\mathfrak p}$ 的极大理想 $\mathfrak pA_{\mathfrak p}$ 由一个元素生成。因此 $A_{\mathfrak p}$ 是离散赋值环，$t/1$ 是其素元（布尔巴基《交换代数》第VI章第3节第6目命题9）。$A_{\mathfrak p}/tA_{\mathfrak p}$ 为 $A_{\mathfrak p}$ 的剩余域，故为长度一的 $A_{\mathfrak p}$-模。由（3.4.2），$X$ 的不可约分支中只有一个 $X_i$ 包含 $Z$。对于 $X$ 的每个其他不可约分支 $X_j$，因此有 $\dim(X_j\cap Z)<\dim Z$。另一方面，因 $t$ 不是 $A$ 的零因子，它不属于任何 $\mathfrak q_i$。故由（5.1.8），对每个 $j\ne i$ 有
+\[
+\codim(X_i\cap Z,X_i)=\codim(X_j\cap Z,X_j)=1.
+\]
+由假设 $A$ 双等维，故 $\dim(X_i\cap Z)\ne\dim(X_j\cap Z)$ 将推出 $\dim X_i\ne\dim X_j$（0，14.3.3.1），矛盾。因此 $A$ 只有一个极小素理想，又因 $A$ 约化，可知 $A$ 为整环。
+
+现在注意，$A^{(1)}$ 为有限 $A$-代数，故为诺特半局部环。由主理想定理（0，16.3.2），与 $A^{(1)}/tA^{(1)}$ 相伴的每个非嵌入素理想都具有高度一。对于这样的理想 $\mathfrak r$，由（5.10.17，iv），$\mathfrak r\cap A$ 具有高度一；又因它包含 $tA$，由（i），它只能是 $\mathfrak p$。另一方面，$A^{(1)}$ 包含于 $A$ 的整闭包 $A'$ 中。置 $S=A-\mathfrak p$，则 $A_{\mathfrak p}$ 的整闭包是 $S^{-1}A'$（布尔巴基《交换代数》第V章第1节第5目命题17），故 $S^{-1}A'=A_{\mathfrak p}$，因为 $A_{\mathfrak p}$ 为离散赋值环。由此推出（同书第V章第2节第1目引理1），$A'$ 中仅有一个位于 $\mathfrak p$ 上方的素理想 $\mathfrak p'$，从而 $A^{(1)}$ 中也仅有一个位于 $\mathfrak p$ 上方的素理想 $\mathfrak p^{(1)}$，且
+\[
+A_{\mathfrak p}=A'_{\mathfrak p'}=A^{(1)}_{\mathfrak p^{(1)}}.
+\]
+现在 $A^{(1)}$ 满足 $(S_2)$（5.10.17，i），而 $t$ 在 $A^{(1)}$ 中不是零因子，故 $A^{(1)}/tA^{(1)}$ 没有嵌入的相伴素理想（5.7.7）。因此 $\mathfrak p^{(1)}$ 是与 $A^{(1)}/tA^{(1)}$ 相伴的唯一素理想，即 $tA^{(1)}$ 是 $A^{(1)}$ 的 $\mathfrak p^{(1)}$-准素理想。这又意味着 $tA^{(1)}$ 是 $tA^{(1)}_{\mathfrak p^{(1)}}=tA_{\mathfrak p}$ 在 $A^{(1)}$ 中的原像，而由（ii），后者是 $A_{\mathfrak p}$ 的极大理想。故 $tA^{(1)}=\mathfrak p^{(1)}$ 是 $A^{(1)}$ 的素理想。另一方面，$A^{(1)}/\mathfrak p^{(1)}$ 在 $A/\mathfrak p$ 上有限，且两者有相同的分式域，即 $A^{(1)}_{\mathfrak p^{(1)}}=A_{\mathfrak p}$ 的剩余域。因此由（iii），$A^{(1)}/\mathfrak p^{(1)}$ 就等于 $A/\mathfrak p$。故可写成
+\[
+A^{(1)}=A+\mathfrak p^{(1)}=A+tA^{(1)}.
+\]
+由于 $t$ 属于诺特半局部环 $A^{(1)}$ 的雅可布森根，由中山引理得 $A^{(1)}=A$，故 $\mathfrak p^{(1)}=\mathfrak p=tA$。又因 $A$ 悬链，且由（iii），$A/tA$ 为整闭整环，故（5.12.7）表明 $A$ 整闭。证毕。
+
+\egas{5.12.9}{附注}
+若撤去 $A$ 等维的假设，（5.12.8）的结论即可失效。例如，设 $k$ 为域，$B=k[X,Y,Z]$ 为三个不定元的多项式环，$C=B/(\mathfrak r_1\mathfrak r_2)$，其中 $\mathfrak r_1=BZ$、$\mathfrak r_2=BX+BY$。设 $\mathfrak m=BX+BY+BZ$ 为极大理想，$\mathfrak n=\mathfrak m/(\mathfrak r_1\mathfrak r_2)$ 为它在 $C$ 中的像，$A=C_{\mathfrak n}$ 为相应的局部环。最后，令 $t_0$ 为 $B$ 的元素 $Y+Z$ 在 $C$ 中的像，$t$ 为它在 $A$ 中的像。于是 $\Spec C$ 由平面 $P$ 与一条不包含在 $P$ 中的直线 $D$ 组成，$\Spec(C/t_0 C)$ 的底空间是一条位于 $P$ 内且经过交点 $D\cap P$ 的直线 $D'$。\transnote{这里的直线描述的是底空间。实际有 $C/t_0C\simeq k[X,Y]/(XY,Y^2)$，其中 $Y$ 的类是非零幂零元。}
+环 $A$ 约化且悬链（它是正则环的商），极小素理想 $\mathfrak q_1,\mathfrak q_2$ 是 $\mathfrak r_1,\mathfrak r_2$ 在 $A$ 中生成的理想。$A$-模 $A/tA$ 只有一个非嵌入的相伴素理想 $\mathfrak p$，即 $BY+BZ$ 在 $A$ 中生成的理想；$\mathfrak p A_{\mathfrak p}$ 由 $t/1$ 生成，且 $A/\mathfrak p\simeq k[X]_{(X)}$，但 $A$ 并非整环。\transnote{原印作 $k[X]$；这是将 $C$ 局部化前的商。因 $A=C_{\mathfrak n}$，商环仍须在 $(X)$ 处局部化。两者皆整闭。}
+
+\egas{5.12.10}{推论}
+设 $A$ 为诺特局部整环，满足下列假设之一：
+
+a）$A$ 是正则环的商。
+
+b）$A$ 是普遍悬链环，也是普遍日本环。
+
+令 $(x_i)_{1\le i\le n}$ 为 $A$ 的 $n$ 个元素组成的序列，置 $\mathfrak J=x_1A+\cdots+x_nA$，并假设满足下列条件。
+
+（i）与 $A/\mathfrak J$ 相伴的非嵌入素理想只有一个 $\mathfrak p$，其高度为 $n$。
+
+（ii）$A_{\mathfrak p}$ 的极大理想 $\mathfrak pA_{\mathfrak p}$ 由各 $x_i/1$ 生成（从而 $A_{\mathfrak p}$ 为 $n$ 维正则局部环）。
+
+（iii）$A/\mathfrak p$ 整闭。
+
+则对每个满足 $0\le i\le n$ 的整数 $i$，商环 $A/(x_1A+\cdots+x_iA)$ 整闭且维数为 $\dim A-i$。特别地，$\mathfrak J$ 为素理想，等于 $\mathfrak p$，$A$ 整闭，且 $(x_i)_{1\le i\le n}$ 为 $A$-正则序列。
+
+对 $n$ 作归纳。$n=0$ 时结论显然，$n=1$ 时即广中引理（5.12.8）。因而可设 $n\ge2$。令 $\mathfrak J'=x_1A+\cdots+x_{n-1}A$，$\mathfrak q$ 为在包含 $\mathfrak J'$ 的素理想中极小的一个。则 $\operatorname{ht}(\mathfrak q)\le n-1$（0，16.3.1）。我们证明 $\mathfrak q\subset\mathfrak p$。事实上，若 $\mathfrak p'$ 在 $A$ 的所有包含 $\mathfrak q+x_nA$ 的素理想中极小，则由主理想定理（0，16.3.2），$\mathfrak p'/\mathfrak q$ 在 $A/\mathfrak q$ 中的高度为一。\transnote{这里 $x_n\notin\mathfrak q$，因为否则 $\mathfrak J\subseteq\mathfrak q$，推出 $\mathfrak p\subseteq\mathfrak q$，与 $\operatorname{ht}\mathfrak q\le n-1$ 矛盾。}
+又因 $A$ 悬链（0，16.1.4），$\mathfrak p'$ 的高度至多为 $n$。但它包含 $\mathfrak J$，所以必等于 $\mathfrak p$，从而 $\mathfrak q\subset\mathfrak p$，且 $\mathfrak q$ 是 $A_{\mathfrak p}$ 中某个在包含 $\mathfrak J'A_{\mathfrak p}$ 的素理想中极小的素理想在 $A$ 上的收缩。
+
+由（ii）及（0，17.1.7），$\mathfrak J'A_{\mathfrak p}$ 在 $A_{\mathfrak p}$ 中为素理想，故 $\mathfrak q=A\cap\mathfrak J'A_{\mathfrak p}$ 是与 $A/\mathfrak J'$ 相伴的唯一非嵌入素理想；它的高度为 $n-1$，因为 $\mathfrak J'A_{\mathfrak p}$ 的高度为 $n-1$，而 $\mathfrak q$ 的高度至多为 $n-1$。此外 $\mathfrak q A_{\mathfrak p}=\mathfrak J'A_{\mathfrak p}$，又因 $A_{\mathfrak q}=(A_{\mathfrak p})_{\mathfrak q A_{\mathfrak p}}$，极大理想 $\mathfrak q A_{\mathfrak q}$ 由 $\mathfrak J'$ 生成。由此可见，序列 $(x_i)_{1\le i\le n-1}$ 已满足陈述中的（i）、（ii）。
+
+再证它也满足（iii）。考虑整环 $B=A/\mathfrak q$，并令 $t$ 为 $x_n$ 在 $B$ 中的典范像。显然（参看（5.6.3，iv）），若 $A$ 满足假设 a）（或 b）），则 $B$ 亦然。由于 $x_n\notin\mathfrak q$，有 $t\ne0$。我们证明 $B$ 与 $t$ 满足广中引理的假设。事实上，$B$ 中在包含 $t$ 的素理想中极小的任一素理想 $\mathfrak n$，都是 $A$ 中在包含 $\mathfrak q+x_nA$ 的素理想中极小的某个素理想的像；而上面已见这样的素理想只有 $\mathfrak p$。因为 $B_{\mathfrak n}=A_{\mathfrak p}/\mathfrak q A_{\mathfrak p}$，且 $\mathfrak n B_{\mathfrak n}=\mathfrak p A_{\mathfrak p}/\mathfrak q A_{\mathfrak p}$，由 $\mathfrak q A_{\mathfrak p}=\mathfrak J'A_{\mathfrak p}$ 以及 $\mathfrak p A_{\mathfrak p}$ 由 $\mathfrak J$ 生成，可知 $\mathfrak n B_{\mathfrak n}$ 由 $t$ 生成。最后，$B/\mathfrak n=A/\mathfrak p$ 整闭。由（5.12.8）即得 $B=A/\mathfrak q$ 整闭，且 $\mathfrak p=\mathfrak q+x_nA$。
+
+现用归纳假设，得到对 $0\le i\le n-1$，$A/(x_1A+\cdots+x_iA)$ 整闭且维数为 $\dim A-i$，并且 $\mathfrak q=\mathfrak J'$。于是 $\mathfrak p=\mathfrak J'+x_nA=\mathfrak J$。这就表明 $A/\mathfrak J=A/\mathfrak p$ 整闭。因为 $\dim A_{\mathfrak p}=n$，又因 $A$ 双等维而有 $\dim(A/\mathfrak p)=\dim A-\dim A_{\mathfrak p}$，证明完毕。
+
+\subsection{取归纳极限时保持的性质}
+本小节中，$(A_\alpha,\varphi_{\beta\alpha})$ 始终表示指标集为滤过预序集的环归纳系；置 $A=\varinjlim A_\alpha$，并以 $\varphi_\alpha$ 表示典范同态 $A_\alpha\to A$。
+
+\egas{5.13.1}{命题}
+（i）对每个指标 $\alpha$，设 $\mathfrak a_\alpha$ 为 $A_\alpha$ 的理想，并设对 $\alpha\leq\beta$ 有 $\varphi_{\beta\alpha}(\mathfrak a_\alpha)\subseteq\mathfrak a_\beta$。则各 $\mathfrak a_\alpha$ 在 $\varphi_{\beta\alpha}$ 的限制之下构成归纳系，$\mathfrak a=\varinjlim\mathfrak a_\alpha$ 典范地等同于 $A$ 的一个理想，$A/\mathfrak a$ 典范地等同于 $\varinjlim(A_\alpha/\mathfrak a_\alpha)$。若对 $\alpha\leq\beta$ 还有 $\mathfrak a_\alpha=\varphi_{\beta\alpha}^{-1}(\mathfrak a_\beta)$，则对每个 $\alpha$ 均有 $\mathfrak a_\alpha=\varphi_\alpha^{-1}(\mathfrak a)$。
+
+（ii）反过来，对 $A$ 的任一理想 $\mathfrak a$，若对每个 $\alpha$ 置 $\mathfrak a_\alpha=\varphi_\alpha^{-1}(\mathfrak a)$，则各 $\mathfrak a_\alpha$ 构成归纳系，且 $\mathfrak a=\varinjlim\mathfrak a_\alpha$。
+
+显然（ii）为（i）的特例。（i）中，$\mathfrak a$ 典范地等同于 $A$ 的一个理想，而 $A/\mathfrak a$ 典范地等同于 $\varinjlim(A_\alpha/\mathfrak a_\alpha)$，这来自阿贝尔群范畴中函子 $\varinjlim$ 的正合性。此外，$\mathfrak a$ 是递增族 $\varphi_\alpha(\mathfrak a_\alpha)$ 的并。因此，若 $x_\alpha\in A_\alpha$ 满足 $\varphi_\alpha(x_\alpha)\in\mathfrak a$，则存在 $\beta\geq\alpha$ 及 $y_\beta\in\mathfrak a_\beta$，使得 $\varphi_\alpha(x_\alpha)=\varphi_\beta(y_\beta)$。于是
+\[
+\varphi_\beta(\varphi_{\beta\alpha}(x_\alpha))=\varphi_\beta(y_\beta).
+\]
+故存在 $\gamma\geq\beta$，使得 $\varphi_{\gamma\beta}(\varphi_{\beta\alpha}(x_\alpha))=\varphi_{\gamma\beta}(y_\beta)$，从而 $\varphi_{\gamma\alpha}(x_\alpha)\in\mathfrak a_\gamma$。若有 $\mathfrak a_\alpha=\varphi_{\gamma\alpha}^{-1}(\mathfrak a_\gamma)$，便得 $x_\alpha\in\mathfrak a_\alpha$。
+
+\egas{5.13.2}{推论}
+若 $\mathfrak N_\alpha$ 为 $A_\alpha$ 的幂零根，则 $A$ 的幂零根等同于 $\varinjlim\mathfrak N_\alpha$，而 $A_{\mathrm{red}}$ 等同于 $\varinjlim(A_\alpha)_{\mathrm{red}}$。特别地，若各 $A_\alpha$ 约化，则 $A$ 也约化。
+
+事实上，显然当 $\alpha\leq\beta$ 时有 $\varphi_{\beta\alpha}(\mathfrak N_\alpha)\subseteq\mathfrak N_\beta$，且 $\varinjlim\mathfrak N_\alpha$ 是 $A$ 中每个元素都幂零的理想，\transnote{原印作“幂零理想”（idéal nilpotent）。一般只能断言其每个元素幂零；这已足以推出所需的包含关系。例如环 $k[t_1,t_2,\ldots]/(t_1^2,t_2^2,\ldots)$ 的幂零根包含每个 $t_i$ 的像，而任意有限多个互异 $t_i$ 的乘积非零。}故包含于 $A$ 的幂零根 $\mathfrak N$。反之，若 $x\in\mathfrak N$，则对某个整数 $h$ 有 $x^h=0$。可对某个指标 $\alpha$ 和某个 $x_\alpha\in A_\alpha$ 写成 $x=\varphi_\alpha(x_\alpha)$。关系 $\varphi_\alpha(x_\alpha^h)=0$ 蕴含存在 $\beta\geq\alpha$ 使得 $\varphi_{\beta\alpha}(x_\alpha^h)=0$；亦即，置 $x_\beta=\varphi_{\beta\alpha}(x_\alpha)$，则 $x_\beta^h=0$。故 $x_\beta\in\mathfrak N_\beta$。由于 $x=\varphi_\beta(x_\beta)$，结合（5.13.1）即得推论。
+
+\egas{5.13.3}{命题}
+（i）对每个指标 $\alpha$，设 $\mathfrak p_\alpha$ 为 $A_\alpha$ 的一个素理想，并设当 $\alpha\leq\beta$ 时有 $\varphi_{\beta\alpha}(\mathfrak p_\alpha)\subseteq\mathfrak p_\beta$。则 $\mathfrak p=\varinjlim\mathfrak p_\alpha$ 是 $A$ 的素理想。特别地，若各 $A_\alpha$ 均为整环，则 $A$ 也是整环。
+
+（ii）若当 $\alpha\leq\beta$ 时还有 $\mathfrak p_\alpha=\varphi_{\beta\alpha}^{-1}(\mathfrak p_\beta)$，则 $A_{\mathfrak p}$ 典范地等同于 $\varinjlim (A_\alpha)_{\mathfrak p_\alpha}$。
+
+（iii）若 $A$ 为局部环，$\mathfrak p$ 为其极大理想，且各同态 $\varphi_\alpha$ 都是单射，则置 $\mathfrak p_\alpha=\varphi_\alpha^{-1}(\mathfrak p)$，有 $A=\varinjlim (A_\alpha)_{\mathfrak p_\alpha}$，且同态 $(A_\alpha)_{\mathfrak p_\alpha}\to A$ 均为单射。
+
+（i）的两个断言实际上等价，因为 $A/\mathfrak p=\varinjlim(A_\alpha/\mathfrak p_\alpha)$。故设各 $A_\alpha$ 均为整环，取 $A$ 中两个元素 $x,y$，满足 $xy=0$。则存在一个指标 $\alpha$ 及 $A_\alpha$ 中的元素 $x_\alpha,y_\alpha$，使 $x=\varphi_\alpha(x_\alpha)$，$y=\varphi_\alpha(y_\alpha)$，且 $\varphi_\alpha(x_\alpha y_\alpha)=0$。故存在 $\beta\geq\alpha$，使得置 $x_\beta=\varphi_{\beta\alpha}(x_\alpha)$、$y_\beta=\varphi_{\beta\alpha}(y_\alpha)$ 后有 $x_\beta y_\beta=0$。由于 $A_\beta$ 为整环，$x_\beta=0$ 或 $y_\beta=0$，又 $x=\varphi_\beta(x_\beta)$，$y=\varphi_\beta(y_\beta)$，这就证明了 $A$ 为整环。
+
+现证明（ii）。由假设，各 $A_\alpha\setminus\mathfrak p_\alpha$ 构成 $A_\alpha$ 的乘法子集的归纳系，其归纳极限为 $A\setminus\mathfrak p$。因此局部环 $(A_\alpha)_{\mathfrak p_\alpha}$ 构成一个归纳系（其过渡同态为局部同态）。典范同态 $(A_\alpha)_{\mathfrak p_\alpha}\to A_{\mathfrak p}$ 构成同态的归纳系，它们的归纳极限
+\[
+\psi:\varinjlim (A_\alpha)_{\mathfrak p_\alpha}\longrightarrow A_{\mathfrak p}
+\]
+是满同态。尚需证明 $\psi$ 为单射。设 $x_\alpha\in A_\alpha$，$s_\alpha\in A_\alpha\setminus\mathfrak p_\alpha$，且 $\varphi_\alpha(x_\alpha)/\varphi_\alpha(s_\alpha)=0$ 于 $A_{\mathfrak p}$。则存在 $s'\in A\setminus\mathfrak p$ 使得 $s'\varphi_\alpha(x_\alpha)=0$。必要时增大 $\alpha$，可设 $s'=\varphi_\alpha(s'_\alpha)$，其中 $s'_\alpha\in A_\alpha\setminus\mathfrak p_\alpha$。于是 $\varphi_\alpha(s'_\alpha x_\alpha)=0$。因而存在 $\beta\geq\alpha$，使得 $\varphi_{\beta\alpha}(s'_\alpha x_\alpha)=0$ 于 $A_\beta$。这蕴含在 $(A_\beta)_{\mathfrak p_\beta}$ 中有 $\varphi_{\beta\alpha}(x_\alpha)/\varphi_{\beta\alpha}(s_\alpha)=0$，从而 $x_\alpha/s_\alpha$ 在 $\varinjlim (A_\alpha)_{\mathfrak p_\alpha}$ 中的典范像为零。
+
+最后，（iii）的第一项断言由（ii）及 $A_{\mathfrak p}=A$ 得出。此外，$A_\alpha\setminus\mathfrak p_\alpha$ 的元素在 $A$ 中可逆，故将 $A$ 按这些元素局部化仍得到 $A$；由局部化的平坦性，假设 $\varphi_\alpha$ 为单射便给出 $(A_\alpha)_{\mathfrak p_\alpha}\to A$ 也是单射。
+
+\egas{5.13.4}{推论}
+设各 $A_\alpha$ 均为整环，各 $\varphi_{\beta\alpha}$ 均为单射。若 $A'_\alpha$ 是 $A_\alpha$ 的整闭包，则 $A'=\varinjlim A'_\alpha$ 为 $A$ 的整闭包。特别地，若每个 $A_\alpha$ 均整闭，则 $A$ 亦整闭。若各 $A_\alpha$ 为单支（分别地，几何单支）的局部环（0，23.2.1），且各 $\varphi_{\beta\alpha}$ 为单的局部同态，则 $A$ 单支（分别地，几何单支）。
+
+令 $K_\alpha$ 为 $A_\alpha$ 的分式域。取 $\mathfrak p_\alpha=0$，由（5.13.3，ii），$K=\varinjlim K_\alpha$ 是 $A$ 的分式域，而 $A'=\varinjlim A'_\alpha$ 等同于 $K$ 的一个子环，显然它在 $A$ 上是整的。反之，设 $z\in K$ 满足整方程
+\[
+z^n+\sum_{i=1}^n c_i z^{n-i}=0,\qquad c_i\in A.
+\]
+存在一个指标 $\alpha$、一个 $z_\alpha\in K_\alpha$ 以及一些 $c_{i\alpha}\in A_\alpha$，使 $z$ 和各 $c_i$ 分别为 $z_\alpha$ 和相应的 $c_{i\alpha}$ 的像。故 $z_\alpha\in A'_\alpha$，从而 $z\in A'$。由此立即可知，各 $A_\alpha$ 整闭时 $A$ 也整闭。若各 $A_\alpha$ 为局部环且各 $\varphi_{\beta\alpha}$ 为局部同态，则已知（$0_{\rm III}$，10.3.1.3）$A$ 为局部环；以 $k_\alpha$ 记 $A_\alpha$ 的剩余域，则 $k=\varinjlim k_\alpha$ 是 $A$ 的剩余域。若各 $A'_\alpha$ 为局部环，则 $A'$ 也为局部环，从而 $A$ 单支；若对每个 $\alpha$，$A'_\alpha$ 的剩余域 $k'_\alpha$ 又为 $k_\alpha$ 的纯不可分扩张，则 $A'$ 的剩余域 $k'=\varinjlim k'_\alpha$ 也是 $k$ 的纯不可分扩张，因而 $A$ 几何单支。
+
+\egap{5.13.5}
+若 $\Spec A$ 为正规概形，我们就称环 $A$ \emph{正规}。换言之，对 $A$ 的每个素理想 $\mathfrak p$，$A_{\mathfrak p}$ 都是整闭整环。注意，由此可知 $A$ 约化，且 $\mathfrak p$ 只包含 $A$ 的一个极小素理想 $\mathfrak q$，也就是说 $\mathfrak p$ 只属于 $\Spec A$ 的一个不可约分支。此外，$\mathfrak q$ 为零理想在典范同态 $A\to A_{\mathfrak p}$ 下的逆像，故 $A_{\mathfrak p}$ 同构于 $(A/\mathfrak q)_{\mathfrak p/\mathfrak q}$。这表明整环 $A/\mathfrak q$ 作为整闭环的交也是整闭的（I，8.2.1.1）。若 $A$ 诺特且正规，则 $A$ 是有限多个整闭整环的直积（I，5.1.4）。
+
+\egas{5.13.6}{推论}
+设各 $A_\beta$ 正规，且每当 $\alpha\leq\beta$ 时，$\Spec A_\beta$ 的每个不可约分支都支配 $\Spec A_\alpha$ 的一个不可约分支。则 $A=\varinjlim A_\alpha$ 正规。
+
+事实上，设 $\mathfrak p$ 为 $A$ 的素理想，对每个 $\alpha$ 置 $\mathfrak p_\alpha=\varphi_\alpha^{-1}(\mathfrak p)$。由假设，对每个 $\alpha$，$\mathfrak p_\alpha$ 恰包含 $A_\alpha$ 的一个极小素理想 $\mathfrak q_\alpha$。当 $\alpha\leq\beta$ 时，$\varphi_{\beta\alpha}^{-1}(\mathfrak q_\beta)$ 是 $A_\alpha$ 中包含于 $\mathfrak p_\alpha$ 的极小素理想，故等于 $\mathfrak q_\alpha$。置 $B_\alpha=A_\alpha/\mathfrak q_\alpha$。于是，借由 $\varphi_{\beta\alpha}$ 取商得到的同态 $\varphi'_{\beta\alpha}:B_\alpha\to B_\beta$，各整环 $B_\alpha$ 构成归纳系，且这些同态按定义均为单射。又各 $B_\alpha$ 整闭，故 $B=\varinjlim B_\alpha$ 也整闭（5.13.4）。再置 $\mathfrak p'_\alpha=\mathfrak p_\alpha/\mathfrak q_\alpha$，则 $(B_\alpha)_{\mathfrak p'_\alpha}=(A_\alpha)_{\mathfrak p_\alpha}$。因
+\[
+\varinjlim (B_\alpha)_{\mathfrak p'_\alpha}
+ =\varinjlim (A_\alpha)_{\mathfrak p_\alpha}=A_{\mathfrak p}
+\]
+为 $B$ 在一个素理想处的局部环（5.13.3），它是整闭整环，推论遂得证。
+
+\egas{5.13.7}{命题}
+设各 $A_\alpha$ 正则，且对 $\alpha\leq\beta$，$\varphi_{\beta\alpha}$ 使 $A_\beta$ 成为平坦 $A_\alpha$-模。又设 $A=\varinjlim A_\alpha$ 诺特。则 $A$ 正则。
+
+按定义，只须证明对 $A$ 的每个素理想 $\mathfrak p$，诺特局部环 $A_{\mathfrak p}$ 正则。置 $\mathfrak p_\alpha=\varphi_\alpha^{-1}(\mathfrak p)$，由（5.13.3）有 $\mathfrak p=\varinjlim\mathfrak p_\alpha$，$A_{\mathfrak p}=\varinjlim (A_\alpha)_{\mathfrak p_\alpha}$。按假设各 $(A_\alpha)_{\mathfrak p_\alpha}$ 正则；且对 $\alpha\leq\beta$，$(A_\beta)_{\mathfrak p_\beta}$ 是平坦 $(A_\alpha)_{\mathfrak p_\alpha}$-模（$0_{\rm I}$，6.3.2）。故可归结为各 $A_\alpha$ 与 $A$ 均为局部环的情形。此时要证明 $A$ 正则，只须证明：对两个有限型 $A$-模 $M,N$，存在 $i_0$，使得对 $i\geq i_0$ 有 $\operatorname{Tor}_i^A(M,N)=0$（0，17.3.1及17.2.6）。现有如下引理（其中各 $A_\alpha$ 又可以是任意环）。
+
+\egas{5.13.7.1}{引理}
+对每个有限表示的 $A$-模 $M$，存在指标 $\alpha$ 和有限表示的 $A_\alpha$-模 $M_\alpha$，使 $M$ 同构于 $M_\alpha\otimes_{A_\alpha}A$。
+
+事实上，可设 $M=A^r/P$，其中 $P$ 是 $A^r$ 的有限型 $A$-子模。因 $A^r=\varinjlim A_\alpha^r$ 且 $P$ 有限型，存在指标 $\alpha$ 和 $A_\alpha^r$ 的有限型 $A_\alpha$-子模 $P_\alpha$，使 $P$ 是 $P_\alpha\otimes_{A_\alpha}A$ 的典范像。由张量积的右正合性，$M$ 同构于 $(A_\alpha^r/P_\alpha)\otimes_{A_\alpha}A$。
+
+引理既证，由于 $A$ 诺特，$M,N$ 都是有限表示的。因此写成 $M=M_\alpha\otimes_{A_\alpha}A$、$N=N_\alpha\otimes_{A_\alpha}A$。由假设，$A$ 是平坦 $A_\alpha$-模（$0_{\rm I}$，6.1.2），故有同构（III，6.3.9）
+\[
+\operatorname{Tor}_i^A(M,N)\simeq\operatorname{Tor}_i^{A_\alpha}(M_\alpha,N_\alpha)\otimes_{A_\alpha}A.
+\]
+按假设 $A_\alpha$ 正则，故存在 $i_0$，使得对 $i\geq i_0$ 有 $\operatorname{Tor}_i^{A_\alpha}(M_\alpha,N_\alpha)=0$。证毕。
+
+\egas{5.13.8}{推论}
+设各 $A_\alpha$ 诺特，且对某个整数 $k\geq0$ 均满足性质 $(R_k)$。又设每当 $\alpha\leq\beta$ 时，$\varphi_{\beta\alpha}$ 使 $A_\beta$ 成为平坦 $A_\alpha$-模；设 $A=\varinjlim A_\alpha$ 诺特，且对每个 $\alpha$，$ {}^{a}\varphi_\alpha$ 都是 $\Spec A$ 到 $\Spec A_\alpha$ 的同胚。则 $A$ 满足 $(R_k)$。
+
+事实上，设 $\mathfrak p$ 为 $A$ 的素理想，对每个 $\alpha$ 置 $\mathfrak p_\alpha=\varphi_\alpha^{-1}(\mathfrak p)$，则 $\mathfrak p=\varinjlim\mathfrak p_\alpha$ 且 $A_{\mathfrak p}=\varinjlim (A_\alpha)_{\mathfrak p_\alpha}$（5.13.3）。由（I，2.4.2）及假设，对每个 $\alpha$，态射 $\Spec(A_{\mathfrak p})\to\Spec((A_\alpha)_{\mathfrak p_\alpha})$ 都是满同胚。故对每个 $\alpha$ 均有 $\dim A_{\mathfrak p}=\dim((A_\alpha)_{\mathfrak p_\alpha})$。现设 $\dim A_{\mathfrak p}\leq k$，则 $\dim((A_\alpha)_{\mathfrak p_\alpha})\leq k$，从而由假设知 $(A_\alpha)_{\mathfrak p_\alpha}$ 为正则环。此外，对 $\alpha\leq\beta$，$(A_\beta)_{\mathfrak p_\beta}$ 是平坦 $(A_\alpha)_{\mathfrak p_\alpha}$-模（$0_{\rm I}$，6.3.2）。故由（5.13.7）知 $A_{\mathfrak p}$ 正则，推论得证。
