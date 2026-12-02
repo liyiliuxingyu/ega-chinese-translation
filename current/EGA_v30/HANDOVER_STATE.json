@@ -1,0 +1,79 @@
+{
+  "edition": 30,
+  "base_edition": 29,
+  "parent_head": "6802ec1252f57be0ef3c8620348d9ddf4589d945",
+  "full_translation_complete": false,
+  "new_scope": "正式第四章第二分册第3节导言至（3.4.9）及其证明，并收入第四分册清单三B第17、18项",
+  "sources": [
+    {
+      "path": "archive_20261121/03_sources/EGAIV.2.pdf",
+      "sha256": "9588bedb000e9a9f24685c0bb146aa2384209b14b1928b984d81794499d1226b"
+    },
+    {
+      "path": "archive_20261121/03_sources/EGAIV.4.pdf",
+      "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f"
+    }
+  ],
+  "source_physical_range": [
+    33,
+    48
+  ],
+  "source_printed_range": [
+    36,
+    51
+  ],
+  "later_addenda": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_pages": [
+      347,
+      348
+    ],
+    "printed_pages": [
+      348,
+      349
+    ],
+    "entries": [
+      17,
+      18
+    ]
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.2.pdf",
+    "physical_page": 49,
+    "printed_page": 52,
+    "unit": "第4节节题、第4.1小节标题和两段导言，继以定义（4.1.1）"
+  },
+  "outputs": {
+    "main": {
+      "pdf_file": "main.pdf",
+      "tex_file": "single.tex",
+      "pdf_sha256": "ac3e20dd40b70732bd986b3a2862f4563dd4de4b5ac2cf60045a6a2f5a4745df",
+      "tex_sha256": "e3d4b046d771aaf56de9492d957f7ec7156d3191dead1709207a436fe445555e",
+      "pages": 1312,
+      "section_physical_page_range": [
+        1011,
+        1031
+      ],
+      "xelatex_passes": 3,
+      "last_pass_issues": [],
+      "font_size_substitution_reported": true,
+      "underfull_boxes_reported": true
+    },
+    "section3": {
+      "pdf_file": "section3.pdf",
+      "tex_file": "section3.tex",
+      "pdf_sha256": "69bae8a40bb6c9c48fe85b11b8e7a1a970e2fb42c5543257971c7f679e94efea",
+      "tex_sha256": "862bd2f408f1622e1ad117c07d9aff05f7fed5cf3b393327daa9ef83671d3529",
+      "pages": 24,
+      "section_physical_page_range": [
+        5,
+        24
+      ],
+      "xelatex_passes": 3,
+      "last_pass_issues": [],
+      "font_size_substitution_reported": true,
+      "underfull_boxes_reported": false
+    }
+  },
+  "pending": "PENDING_ISSUES.md"
+}

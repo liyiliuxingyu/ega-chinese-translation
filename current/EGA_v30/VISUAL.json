@@ -1,0 +1,275 @@
+{
+  "edition": 30,
+  "method": "对最终 PDF 书签目标、目录、版心、图式、公式和指定书末位置分别核验。pdf_page 从 1 计数，printed_page 取 PDF 页号标签。rgb_samples_sha256 为 PyMuPDF 1.26.6，Matrix(1.65,1.65)、RGB、无 alpha 和批注的整页像素 SHA-256。",
+  "files": [
+    {
+      "file": "section3.pdf",
+      "pdf_sha256": "69bae8a40bb6c9c48fe85b11b8e7a1a970e2fb42c5543257971c7f679e94efea",
+      "pdf_pages": 24,
+      "bookmarks": [
+        {
+          "level": 2,
+          "title": "§3 相伴素循环与准素分解",
+          "pdf_page": 5,
+          "printed_page": "1"
+        },
+        {
+          "level": 3,
+          "title": "3.1 与一个模相伴的素循环",
+          "pdf_page": 5,
+          "printed_page": "1"
+        },
+        {
+          "level": 3,
+          "title": "3.2 无冗余分解",
+          "pdf_page": 10,
+          "printed_page": "6"
+        },
+        {
+          "level": 3,
+          "title": "3.3 与平坦性的关系",
+          "pdf_page": 15,
+          "printed_page": "11"
+        },
+        {
+          "level": 3,
+          "title": "3.4 层 F/tF 的性质",
+          "pdf_page": 18,
+          "printed_page": "14"
+        }
+      ],
+      "samples": [
+        {
+          "pdf_page": 3,
+          "printed_page": "iii",
+          "subject": "目录",
+          "observation": "四个小节的印刷页号依次为 1、6、11、14；目录标题、引导点、页码排列整齐。",
+          "rgb_samples_sha256": "973190f02c267b8a677c99839f64d6fea8d10749ffc6a74b164bb8acee6eabbf"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "1",
+          "subject": "§3 导言、§3.1、3.1.1.1",
+          "observation": "章题、节题、导言、小节标题和定义 3.1.1 顺序清楚。相伴点集到支集的包含式与右侧式号分开。",
+          "rgb_samples_sha256": "7419e594f372c6f5720bbc9bc81e5a74d4ab8e17442782cc92640005a563e14e"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "4",
+          "subject": "作者增补 Err IV, 17 的位置",
+          "observation": "引理 3.1.10.1 的证明后见粗体“作者增补”，说明指定编号为 3.1.10.2 至 3.1.10.5。",
+          "rgb_samples_sha256": "541017c775a6217032b9c4f53885e65753de5d4bdbdc32c4c27e1b0a8fc9eb4d"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "5",
+          "subject": "作者增补 3.1.10.2–3.1.10.5",
+          "observation": "两个支集和相伴点包含式、右侧编号及随后 3.1.10.5 的反例均完整；结尾后接 3.1.11。",
+          "rgb_samples_sha256": "ec1ce341ec0b1dce5bfc300c243657e5c6abc080ce3877716a54728c98437763"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "6",
+          "subject": "§3.2 起首",
+          "observation": "3.1.13 的证明下方排有 §3.2 节题及命题 3.2.1 的三项条件。",
+          "rgb_samples_sha256": "07385172acb17a5824f46386ad9226ffd0a4e8ff4414ea983f57b3f072a8109d"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "10",
+          "subject": "作者增补 Err IV, 18",
+          "observation": "3.2.8 的证明后紧接“附注（1967 年增补）（3.2.9）”。中段 u 与 v 的直和同态分两行展示，末段和页底译注界限清楚。",
+          "rgb_samples_sha256": "c216fce7b40d7fa3310756d9b047a62ed5d27dd0745b843a52f40ba780a71625"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "11",
+          "subject": "§3.3 起首、3.3.1.1",
+          "observation": "小节标题与命题 3.3.1 同页。3.3.1.1 中的包含号、并号下方的指标及右侧式号可辨。",
+          "rgb_samples_sha256": "d6521c7d176a90fec01ae192dd77d329015c99d1bf805db724fa1e986721afff"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "13",
+          "subject": "3.3.6.1–3.3.6.4、3.3.7.1",
+          "observation": "纤维积方图中水平箭头 p、g 向左，竖箭头 f、q 向下。上下两层并集的范围、括号和各式编号可辨。",
+          "rgb_samples_sha256": "c87c22d7b1fbc2ee0c276e4e584e58ab22a6eb0b51e4f03ecb4c32cebc720f4c"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "14",
+          "subject": "§3.4 起首、3.4.1.1",
+          "observation": "节题与命题 3.4.1 同页。左侧 商层的茎及下标 z、≥、求和号和右侧长度的下标可辨。",
+          "rgb_samples_sha256": "630c62d8b91f4a0717d6837c0f92078a34c73ccfca52056a36f97bf5e355a41f"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "15",
+          "subject": "3.4.1.2–3.4.1.4",
+          "observation": "局部代数长度不等式右侧为求和，下面的等号判据分为 α、β 两项。引理 3.4.1.4 的正合列与正文分行。",
+          "rgb_samples_sha256": "504317c1e87f27edace307dd3df34f665acf69bf4388ab24e838a0a32f3abd93"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "16",
+          "subject": "3.4.1.5",
+          "observation": "本页上部的三个长度用等号与加号联结，式号单置右边；页面下部的短正合列清楚。",
+          "rgb_samples_sha256": "492e16ffacf29d49ffbe457d89b2868346a69d09692ce270671b87590aa980d8"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "20",
+          "subject": "末页 3.4.8–3.4.9",
+          "observation": "局部环反例的等式右边显示 (Y,Z) 处的局部化。最后命题的两个包含关系分两行对齐；归纳结句、页底的局部化译校注完整。",
+          "rgb_samples_sha256": "299f882584988edb7ec4d5bb740ad0b2dabb816b15029cd24eba9e97c6b124d7"
+        }
+      ]
+    },
+    {
+      "file": "main.pdf",
+      "pdf_sha256": "ac3e20dd40b70732bd986b3a2862f4563dd4de4b5ac2cf60045a6a2f5a4745df",
+      "pdf_pages": 1312,
+      "bookmarks": [
+        {
+          "level": 2,
+          "title": "§3 相伴素循环与准素分解",
+          "pdf_page": 1011,
+          "printed_page": "989"
+        },
+        {
+          "level": 3,
+          "title": "3.1 与一个模相伴的素循环",
+          "pdf_page": 1012,
+          "printed_page": "990"
+        },
+        {
+          "level": 3,
+          "title": "3.2 无冗余分解",
+          "pdf_page": 1017,
+          "printed_page": "995"
+        },
+        {
+          "level": 3,
+          "title": "3.3 与平坦性的关系",
+          "pdf_page": 1021,
+          "printed_page": "999"
+        },
+        {
+          "level": 3,
+          "title": "3.4 层 F/tF 的性质",
+          "pdf_page": 1025,
+          "printed_page": "1003"
+        }
+      ],
+      "samples": [
+        {
+          "pdf_page": 1011,
+          "printed_page": "989",
+          "subject": "§3 导言",
+          "observation": "本页续完 §2.8，§3 节题下方保留整段导言。",
+          "rgb_samples_sha256": "85c9b7f32e64f1f55c160374600aa4c7fa811cf8a48429c96cef042ea8f029b8"
+        },
+        {
+          "pdf_page": 1012,
+          "printed_page": "990",
+          "subject": "§3.1 与 3.1.1.1",
+          "observation": "小节题和定义同页，编号包含式与相伴点集、支集均清楚。",
+          "rgb_samples_sha256": "49d82282cc236de2d5be53489388548215d3be5307e2707a05309492703a4047"
+        },
+        {
+          "pdf_page": 1015,
+          "printed_page": "993",
+          "subject": "Err IV, 17",
+          "observation": "作者增补的位置说明在引理之后，3.1.10.2 的两条公式及其编号同页。",
+          "rgb_samples_sha256": "f754f19b20716192727ea350d034e99dfa420dd28c106ea3d19b4d56ffea96eb"
+        },
+        {
+          "pdf_page": 1016,
+          "printed_page": "994",
+          "subject": "Err IV, 17 末段",
+          "observation": "3.1.10.5 的射影空间反例接续上一页，之后回到推论 3.1.11。",
+          "rgb_samples_sha256": "4e04632c9637e3153b616a0e4fb7b1f6eae338eb4330a2bb0b5a1f13c3b8dbf2"
+        },
+        {
+          "pdf_page": 1017,
+          "printed_page": "995",
+          "subject": "§3.2 起首",
+          "observation": "书签落在小节题和命题 3.2.1 所在页，三项条件在一页内。",
+          "rgb_samples_sha256": "8ff4ec5e794b6d2db862eac1275684695c235b10d8d4b7e5a35f4bbba9b5043a"
+        },
+        {
+          "pdf_page": 1020,
+          "printed_page": "998",
+          "subject": "Err IV, 18 起首",
+          "observation": "3.2.8 的证明后接注明 1967 年增补的 3.2.9，定位说明与第一段同页。",
+          "rgb_samples_sha256": "04ea201b800dfc2364b6d8277188ec8f4fbff5ff285464221c31424c30016d67"
+        },
+        {
+          "pdf_page": 1021,
+          "printed_page": "999",
+          "subject": "Err IV, 18 结尾、§3.3",
+          "observation": "两个直和同态 u、v 各自单列。增补最后的双射陈述后接 §3.3 节题、3.3.1 及其带下标并集公式。",
+          "rgb_samples_sha256": "c379be3645cefd20a799c337aa34cc53555ab06c516dada236304edfdc73e71b"
+        },
+        {
+          "pdf_page": 1023,
+          "printed_page": "1001",
+          "subject": "3.3.6.1、3.3.6.2",
+          "observation": "双重并集的括号和指标清楚。方图中 Z 到 X、Y 到 S 的箭头向左，X 到 S、Z 到 Y 的箭头向下，四个标签分别为 p、g、f、q。",
+          "rgb_samples_sha256": "d680264ce0d28f516cd716574a58548a4c497e554df6608dc82fd012e7215676"
+        },
+        {
+          "pdf_page": 1024,
+          "printed_page": "1002",
+          "subject": "3.3.6.3–3.3.9.1",
+          "observation": "开头接续纤维上的并集公式。省去假设后的包含号与双重并集在 3.3.6.4 同行；3.3.9.1 在页面下部。",
+          "rgb_samples_sha256": "c4ae2df0c07c00f464fa91601ea3fde7eea44feef3f25d1fcb29c2e4e5c6dcb3"
+        },
+        {
+          "pdf_page": 1025,
+          "printed_page": "1003",
+          "subject": "§3.4、3.4.1.1",
+          "observation": "节题与命题 3.4.1 同页，商层茎的长度、大于等于号、求和号和右侧式号清楚可辨。",
+          "rgb_samples_sha256": "f5b5203692113ac9747c865e2ab4eb32b60244a57f27657707250c3be0b14c2d"
+        },
+        {
+          "pdf_page": 1026,
+          "printed_page": "1004",
+          "subject": "3.4.1.3–3.4.1.5",
+          "observation": "两条长度公式和两个等号成立条件清楚，辅助引理中的短正合列完整。",
+          "rgb_samples_sha256": "bd471d0b8cde617cda0b67c0f5fbfe28653771875a47a8fa4506e7699905f3cc"
+        },
+        {
+          "pdf_page": 1030,
+          "printed_page": "1008",
+          "subject": "3.4.7–3.4.8",
+          "observation": "包含求和的商模公式位于页首，局部环例子的商环公式处于下半页，译注 2 的上标在陈述局部表示的文字之后。",
+          "rgb_samples_sha256": "fcb256580f3e9476e8d6e6b2c6e29aee1ccfc06972575c6f49d2dc749c9964bc"
+        },
+        {
+          "pdf_page": 1031,
+          "printed_page": "1009",
+          "subject": "3.4.9 与本节最后一页正文",
+          "observation": "命题、证明和两行对齐的相伴素理想包含式完整，末句落在证明正文下方。",
+          "rgb_samples_sha256": "65d7ec83d65edccbaae79516c286c18e72f2ddf6b653754de6df6244bb1dfa33"
+        },
+        {
+          "pdf_page": 1032,
+          "printed_page": "1010",
+          "subject": "双面排版空白页",
+          "observation": "§3 证明结束之后，此页只有页码和章眉。",
+          "rgb_samples_sha256": "de9cb130f952461e6df8b35c208c55ed4f5b6ca399cd432603a07e903b810188"
+        },
+        {
+          "pdf_page": 1033,
+          "printed_page": "1011",
+          "subject": "第四章接续位置",
+          "observation": "接续说明独立成页，准确列出 3.4.9 末、原印 52 页及下一项定义 4.1.1。",
+          "rgb_samples_sha256": "54db03de043cac21e8c36bf3971bbd7030ac9e77fb1905becb12b185fc67fbba"
+        }
+      ]
+    }
+  ],
+  "record_digest_method": "去除 record_sha256 后，按 UTF-8 序列化 JSON（ensure_ascii=False，sort_keys=True，separators=(\",\",\":\")，无换行），取 SHA-256。",
+  "record_sha256": "986727c0ad1a8c6fd860dcd08fe2bc538f0fda91bd40d9512acc25c2d1b23049"
+}
