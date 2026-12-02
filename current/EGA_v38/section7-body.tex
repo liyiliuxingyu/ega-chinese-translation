@@ -1,0 +1,1359 @@
+\section{诺特局部环与其完备化的关系。卓越环}
+本节主要讨论诺特环的若干性质。这些性质通常在取有限型代数或局部化时保持，对最常遇到的环都成立（即 $\mathbb Z$ 上、域上或完备诺特局部环上的有限型代数），但并非对一切诺特环成立。第7.1、7.2小节讨论第一组性质，它们与维数理论，特别是与链条件有关。所考察的性质对于正则诺特环的商全都成立，在这种情形下其证明大多简单且已为人熟知~[30]，故对这类环而言，第7.1、7.2小节的讨论并无特别意义。
+
+第7.3、7.4、7.5小节所研究的性质（它们不依赖于第7.1、7.2小节）则不然。即使对域上或 $\mathbb Z$ 上的有限型代数的局部化，这些性质的证明也多半相当细致，在该情形下大多归功于 Zariski 和 Nagata。经典的例子有以下两个等价关系：
+\[
+ A\text{ 正规}\ \Longleftrightarrow\ \widehat A\text{ 正规},\qquad
+ A\text{ 约化}\ \Longleftrightarrow\ \widehat A\text{ 约化}.
+\]
+我们借助典范态射 $\Spec(\widehat A)\to\Spec A$ 的纤维的性质，并应用第6节的概念与结果，建立一种系统地表述和证明这类性质的方法。这一方法之所以奏效，归根结底在于完备局部环以及由其经局部化或取有限型代数所得的环具有很好的性质。在这方面，Nagata 定理（6.12.7）起着关键作用，它断言对这样的环 $A$，$\Spec A$ 的奇异点集是闭集。就性质的保持而言，技术性较强的正则性判据（0，22.3.4）也起着关键作用。
+
+最后，在第7.6、7.7小节，我们用所得结果研究诺特整环的整闭包的有限性。
+
+请读者注意，第7节中最为细致的那些结果在第四章的后续部分，甚至在以后各章中，用到的地方都很少。
+
+\subsection{形式等维性与形式悬链环}
+\egas{7.1.1}{定义}
+若诺特局部环 $A$ 的完备化 $\widehat A$ 等维（0，16.1.4），则称 $A$ \emph{形式等维}。
+
+\egas{7.1.2}{命题}
+设 $A$ 为诺特局部环，$\mathfrak p_i$（$1\leq i\leq n$）为其各极小素理想。$A$ 形式等维的充要条件是各 $A/\mathfrak p_i$ 均形式等维，且 $A$ 等维（亦即各 $A/\mathfrak p_i$ 有相同的维数）。
+
+事实上，对 $\widehat A$ 的每个素理想 $\mathfrak p'$，$\mathfrak p'\cap A$ 包含某个 $\mathfrak p_i$，因而 $\mathfrak p'$ 包含某个 $\mathfrak p_i\widehat A$。又
+\[
+ \widehat A/\mathfrak p_i\widehat A=(A/\mathfrak p_i)\otimes_A\widehat A
+\]
+为局部环 $A/\mathfrak p_i$ 的完备化（$0_{\rm I}$，7.3.3），故与它有相同维数。因此，$\widehat A$ 的每条极大素理想链典范地等同于某个 $\widehat A/\mathfrak p_i\widehat A$ 的一条极大素理想链，反之亦然，结论随即得出。
+
+\egas{7.1.3}{命题}
+设 $A,A'$ 为两个诺特局部环，$\mathfrak m$ 为 $A$ 的极大理想，$\varphi:A\to A'$ 为局部同态。设 $A'$ 是平坦 $A$-模，且 $A'$ 等维并悬链。则：
+
+（i）$A$ 等维且悬链。
+
+（ii）再设 $\mathfrak m A'$ 为 $A'$ 的定义理想。则对 $A$ 的任一理想 $\mathfrak a$，$A'/\mathfrak a A'$ 等维的充要条件是 $A/\mathfrak a$ 等维。特别地，对 $A$ 的每个素理想 $\mathfrak p$，$A'/\mathfrak p A'$ 均等维。
+
+先证（ii）的第二项断言。置
+\[
+\begin{aligned}
+ X&=\Spec A,& X'&=\Spec A',\\
+ Y&=V(\mathfrak p)=\Spec(A/\mathfrak p),&
+ Y'&=V(\mathfrak p A')=\Spec(A'/\mathfrak p A').
+\end{aligned}
+\]
+若 $f:X'\to X$ 为对应于 $\varphi$ 的态射，则 $Y'$ 也是 $X'$ 的闭子预概形 $f^{-1}(Y)$。由于 $\mathfrak m A'$ 为 $A'$ 的定义理想，由（6.1.3）有
+\begin{equation}
+\dim X=\dim X'.\tag{7.1.3.1}
+\end{equation}
+同样，$\mathfrak m A'/\mathfrak p A'$ 为 $A'/\mathfrak p A'$ 的定义理想，且 $Y'$ 在 $Y$ 上平坦（2.1.4），故由（6.1.3）得
+\begin{equation}
+\dim Y=\dim Y'.\tag{7.1.3.2}
+\end{equation}
+设 $y$ 为 $Y$ 的泛点，$Y'_i$（$1\leq i\leq r$）为 $Y'$ 的各不可约分支，$y'_i$ 为 $Y'_i$ 的泛点。对每个 $i$，有 $f(y'_i)=y$（2.3.4）。另一方面，$y'_i$ 是纤维 $f^{-1}(y)$ 的极大点（$0_{\rm I}$，2.1.8），故
+\[
+ \OO_{X',y'_i}\otimes_{\OO_{X,y}}k(y)=\OO_{X',y'_i}/\mathfrak m_y\OO_{X',y'_i}
+\]
+维数为零；亦即 $\mathfrak m_y\OO_{X',y'_i}$ 为 $\OO_{X',y'_i}$ 的定义理想。再用（6.1.3），得到
+\begin{equation}
+ \dim\OO_{X',y'_i}=\dim\OO_{X,y},\tag{7.1.3.3}
+\end{equation}
+亦即对每个 $i$ 有（5.1.2）
+\begin{equation}
+ \codim(Y'_i,X')=\codim(Y,X).\tag{7.1.3.4}
+\end{equation}
+因 $A'$ 等维且悬链，对每个 $i$ 有（0，14.3.5）
+\begin{equation}
+ \dim X'=\dim Y'_i+\codim(Y'_i,X').\tag{7.1.3.5}
+\end{equation}
+由（7.1.3.1）、（7.1.3.2）、（7.1.3.4）及不等式 $\dim Y'_i\leq\dim Y'$，推出
+\begin{equation}
+ \dim X\leq\dim Y+\codim(Y,X).\tag{7.1.3.6}
+\end{equation}
+由（0，14.2.2.2），此不等式两端相等；而此等式又蕴含对每个 $i$ 有
+\begin{equation}
+ \dim Y'_i=\dim Y'=\dim Y.\tag{7.1.3.7}
+\end{equation}
+这就证明了（ii）的第二项断言。
+
+现证（ii）的第一项断言。令 $\mathfrak p_j$（$1\leq j\leq n$）为 $A$ 中包含 $\mathfrak a$ 的极小素理想（即在包含 $\mathfrak a$ 的素理想中极小），令 $\mathfrak p'_{jh}$（$1\leq h\leq m_j$）为 $A'$ 中在包含 $\mathfrak p_j A'$ 的素理想中极小的素理想。由（2.3.4）知，这些 $\mathfrak p'_{jh}$（$1\leq j\leq n$，对每个 $j$ 有 $1\leq h\leq m_j$）也正是 $A'$ 中在包含 $\mathfrak a A'$ 的素理想中极小的素理想。由前证，对每个 $j$，各环 $A'/\mathfrak p'_{jh}$（$1\leq h\leq m_j$）的维数相同，故均等于 $\dim(A'/\mathfrak p_j A')$，由（7.1.3.2），它又等于 $\dim(A/\mathfrak p_j)$。所以 $A'/\mathfrak a A'$ 等维就是说各 $A/\mathfrak p_j$ 的维数相同，亦即 $A/\mathfrak a$ 等维。
+
+最后证明（i）。在 $A'$ 中取包含 $\mathfrak m A'$ 的素理想中的一个极小元 $\mathfrak r'$，令 $A''=A'_{\mathfrak r'}$。因 $A''$ 是平坦 $A'$-模，它也是平坦 $A$-模。此外，$A''$ 等维且悬链（0，16.1.4），且 $\mathfrak m A''$ 为 $A''$ 的定义理想。故可限于 $\mathfrak m A'$ 为 $A'$ 的定义理想的情形。此时若 $\mathfrak p,\mathfrak q$ 为 $A$ 的两个素理想且 $\mathfrak q\subseteq\mathfrak p$，可对 $A/\mathfrak q$ 和 $A'/\mathfrak q A'$ 应用（ii），因为后者等维且在前者上平坦。令 $Z=\Spec(A/\mathfrak q)$，$Y=\Spec(A/\mathfrak p)$，则有 $\dim Z=\dim Y+\codim(Y,Z)$；另外，由（7.1.3.6）及其后的等号知 $\codim(Y,X)=\dim X-\dim Y$。由于 $X$ 等余维，由这些关系和（0，14.3.3）可知 $X$ 双等维。
+
+\egas{7.1.4}{推论}
+设 $A$ 为形式等维的诺特局部环。则：
+
+（i）$A$ 等维且悬链（亦即双等维）。
+
+（ii）设 $\mathfrak a$ 为 $A$ 的理想。$A/\mathfrak a$ 等维的充要条件是 $A/\mathfrak a$ 形式等维。特别地，对 $A$ 的每个素理想 $\mathfrak p$，$A/\mathfrak p$ 均形式等维。
+
+设 $\mathfrak m$ 为 $A$ 的极大理想，则 $\mathfrak m\widehat A$ 为 $\widehat A$ 的定义理想。由假设，$\widehat A$ 等维，另一方面又知它悬链（5.6.4）。现在对 $A'=\widehat A$ 应用（7.1.3）即可。
+
+\egas{7.1.5}{推论}
+设 $A$ 为诺特局部环，且存在有限型 $A$-模 $M$，它是 Cohen--Macaulay $A$-模，并满足 $\Supp(M)=\Spec A$（例如，$A$ 为 Cohen--Macaulay 环时即如此）。则 $A$ 形式等维。因而由（7.1.4），$A$ 的一个商环 $B$ 形式等维的充要条件是 $B$ 等维。
+
+事实上，$\widehat M=M\otimes_A\widehat A$ 是 Cohen--Macaulay $\widehat A$-模（0，16.5.2），其支集为 $\Spec(\widehat A)$。因而由（0，16.5.4）知 $\widehat A$ 等维。
+
+\egas{7.1.6}{附注}
+我们已经看到（6.3.8），在（7.1.5）的假设下，对 $A$ 的任一商环 $B$，典范态射 $\Spec(\widehat B)\to\Spec B$ 的各纤维都是 Cohen--Macaulay 概形。故由（6.4.3）和（5.7.5），$B$ 没有嵌入相伴素理想的充要条件是 $\widehat B$ 也没有嵌入相伴素理想。
+
+\egas{7.1.7}{引理}
+设 $A$ 为诺特局部环，$\mathfrak p_i$（$1\leq i\leq r$）为其各极小素理想。假定每个环 $A/\mathfrak p_i$ 形式等维。则对 $A$ 的每个素理想 $\mathfrak q$ 和每个满足 $\mathfrak p_i\subseteq\mathfrak q$ 的 $i$，环 $A_{\mathfrak q}/\mathfrak p_i A_{\mathfrak q}$ 形式等维。
+
+由于 $A_{\mathfrak q}/\mathfrak p_i A_{\mathfrak q}$ 为 $A/\mathfrak p_i$ 在素理想 $\mathfrak q/\mathfrak p_i$ 处的局部环，可限于 $A$ 为形式等维整环的情形。置 $A'=\widehat A$，并在 $A'$ 中取包含 $\mathfrak q A'$ 的素理想中的一个极小元 $\mathfrak q'$。令 $B=A_{\mathfrak q}$，则 $B'=A'_{\mathfrak q'}$ 是平坦 $B$-模（$0_{\rm I}$，6.3.2）。置 $C=\widehat B$、$C'=\widehat{B'}$。因 $B'$ 是平坦 $B$-模，已知 $C'$ 是平坦 $C$-模（布尔巴基《交换代数》第III章第5节第4目命题4）。$A'$ 悬链（5.6.4），且按假设等维，故 $B'=A'_{\mathfrak q'}$ 也悬链且等维（0，16.1.4）。此外，由 Cohen 定理（0，19.8.8），$A'$ 同构于某个正则环的商；故 $B'$ 亦然（0，17.3.9）。由（7.1.5）遂得 $C'$ 等维。另一方面，$C'$ 悬链（5.6.4），故由（7.1.3，i）得 $C$ 等维。
+
+\egas{7.1.8}{定理}
+设 $A$ 为诺特局部环。下列条件等价：
+
+a）$A$ 的每个整商环都形式等维。
+
+b）$A$ 对其各极小素理想的商环均形式等维。
+
+c）每个等维且作为 $A$-代数本质有限型（1.3.8）的局部环 $B$ 都形式等维。
+
+显然 c）蕴含 a），而 a）蕴含 b）。另一方面，因 $A$ 的每个素理想都包含 $A$ 的一个极小素理想，由（7.1.4，ii），b）蕴含 a）。尚须证明 a）蕴含 c）。
+
+只须证明 $B$ 对各极小素理想的商环均形式等维（7.1.2）。由于 $B$ 的任一商环仍是本质有限型 $A$-代数（1.3.9），首先可设 $B$ 为整环。若 $\mathfrak q$ 为 $B$ 的极大理想在 $A$ 中的逆像，则已知 $B$ 也是本质有限型 $A_{\mathfrak q}$-代数（1.3.10）；由 a）及（7.1.7），$A_{\mathfrak q}$ 的每个整商环均形式等维。故可设同态 $A\to B$ 为局部同态。此同态的核 $\mathfrak r$ 是 $A$ 的素理想，由 a），$A/\mathfrak r$ 的每个整商环均形式等维。又因 $B$ 是本质有限型 $(A/\mathfrak r)$-代数，可进而设 $A$ 为整环且为 $B$ 的子环。由（1.3.11），$B$ 为形如 $C_{\mathfrak p}$ 的局部环的商，其中 $C=A[T_1,\ldots,T_n]$ 为多项式代数，$\mathfrak p$ 为 $C$ 中在 $A$ 的极大理想 $\mathfrak m$ 上方的素理想。由（7.1.7），只须证明 $C_{\mathfrak p}$ 形式等维，亦即可限于 $B=C_{\mathfrak p}$ 的情形。\transnote{此处原引（7.1.7）。从形式等维局部环 $C_{\mathfrak p}$ 过渡到它的整商环 $B$，直接应用的是（7.1.4，ii）。}
+
+置 $A'=\widehat A$，$C'=A'[T_1,\ldots,T_n]=C\otimes_A A'$。在 $\mathfrak p$ 上方有唯一的 $C'$ 的素理想 $\mathfrak p'$，它在 $A'$ 的极大理想 $\mathfrak m A'$ 上方。\transnote{原印先称在 $\mathfrak m A'$ 上方的素理想唯一，再说“故在 $\mathfrak p$ 上方”。前一条件本身不能保证唯一。由于 $C'/\mathfrak m C'\simeq C/\mathfrak m C$，在指定的 $\mathfrak p$ 上方才有且仅有一个 $\mathfrak p'$，正文依此改读。}置 $B'=C'_{\mathfrak p'}$。同态 $B\to B'$ 是局部同态，并使 $B'$ 成为平坦 $B$-模。于是 $\widehat{B'}$ 是平坦 $\widehat B$-模（布尔巴基《交换代数》第III章第5节第4目命题4）。由于 $\widehat{B'}$ 悬链（5.6.4），只须证明 $\widehat{B'}$ 等维，即可由（7.1.3，i）推出 $\widehat B$ 也等维，从而完成证明。
+
+由 Cohen 定理（0，19.8.8），$A'$ 是正则环的商，故 $B'$ 亦然（0，17.3.9）。由（7.1.5），要证 $B'$ 形式等维，只须证 $B'$ 等维。而为此，只须证 $C'$ 等维，因为 $C'$ 为正则环的商，因而悬链（5.6.4）。\transnote{此处从 $C'$ 到 $C'_{\mathfrak p'}$ 可直接说明。对 $A'$ 的任一极小素理想 $\mathfrak q'$，在 $(A'/\mathfrak q')[T_1,\ldots,T_n]$ 逐次添加不定元并使用（5.5.6.1），得到 $C'_{\mathfrak p'}/\mathfrak q' C'_{\mathfrak p'}$ 的维数等于 $\dim(A'/\mathfrak q')+n-\operatorname{deg.tr}_{k}k(\mathfrak p')$，其中 $k=A'/\mathfrak m A'$。此数与 $\mathfrak q'$ 无关，且每个 $\mathfrak q'C'$ 均包含于 $\mathfrak p'$。这一说明使用了 $\mathfrak p'$ 位于基环闭点上方。}而 $C'$ 的极小素理想恰为 $\mathfrak q'C'$，其中 $\mathfrak q'$ 遍历 $A'$ 的极小素理想（5.5.3），并有
+\[
+ C'/\mathfrak q'C'=(A'/\mathfrak q')[T_1,\ldots,T_n].
+\]
+由假设 $A'$ 等维（因为 $A$ 是整环），故由（5.5.4），$C'$ 也等维。证毕。
+
+\egas{7.1.9}{定义}
+若（7.1.8）的等价条件成立，则称 $A$ 为\emph{形式悬链环}。
+
+由（7.1.2），对诺特局部环而言，形式等维等价于既形式悬链又等维。
+
+\egas{7.1.10}{命题}
+若局部环 $A$ 是 Cohen--Macaulay 局部环的商，则 $A$ 形式悬链。
+
+这由（7.1.8）和对 $A$ 的各整商环应用（7.1.5）立即得出。
+
+\egas{7.1.11}{命题}
+（i）形式悬链的诺特局部环普遍悬链。
+
+（ii）若 $A$ 为形式悬链的诺特局部环，则每个作为 $A$-代数本质有限型的局部环 $B$ 都形式悬链。
+
+（ii）立即得自（7.1.8）的条件 c）及下述事实：若局部环 $C$ 是本质有限型 $B$-代数，则 $C$ 也是本质有限型 $A$-代数（1.3.9）。为证明（i），先注意，由（7.1.8）的条件 b），形式悬链的诺特局部环 $A$ 悬链，因为 $A$ 对各极小素理想的商均悬链（7.1.4）。若 $E$ 为有限型 $A$-代数，则由前述结论及（ii），$E$ 在每个素理想处的局部环都悬链，因而 $E$ 悬链。故 $A$ 普遍悬链。
+
+\egas{7.1.12}{附注}
+（i）反过来，普遍悬链的诺特局部环是否总是形式悬链的，当时尚不清楚。\transnote{这是原印出版时的研究状况。Ratliff 后来证明此逆命题成立；参见 \emph{The Stacks Project}，\href{https://stacks.math.columbia.edu/tag/0AW6}{Tag 0AW6}。}
+
+（ii）一维诺特局部环 $A$ 必等维，因为它的极大理想不能是极小素理想（否则 $A$ 将是零维的）。又因 $\dim\widehat A=1$，可见 $A$ 甚至形式等维，因而更是形式悬链的（故普遍悬链）。反之，在（5.6.11）中定义的二维局部环悬链而不普遍悬链，因而更不形式悬链。
+
+\egas{7.1.13}{推论}
+设 $Y$ 为一维不可约局部诺特预概形，$X$ 为不可约预概形，$f:X\to Y$ 为占优有限型态射，$\xi,\eta$ 分别为 $X,Y$ 的泛点。则对每个 $y\in f(X)$，$f^{-1}(y)$ 的各不可约分支的维数都等于 $\operatorname{deg.tr}_{k(\eta)}k(\xi)$。
+
+由假设，$f^{-1}(\eta)$ 不可约，泛点为 $\xi$，维数为 $\operatorname{deg.tr}_{k(\eta)}k(\xi)$（5.2.1）。因 $Y$ 不可约且维数为一，对每个 $y\ne\eta$，$\dim\OO_y=1$，由（7.1.12，ii），$\OO_y$ 普遍悬链。若 $y\in f(X)$ 为这样的点，且 $z$ 为 $f^{-1}(y)$ 的某个不可约分支 $Z$ 的泛点，则由（5.6.5）有
+\[
+ \dim Z=1+\dim(f^{-1}(\eta))-\dim\OO_{X,z}.
+\]
+但 $\dim\OO_{X,z}\leq\dim\OO_y$（0，16.3.9）；另一方面，由于 $z$ 不是 $X$ 的泛点，$\dim\OO_{X,z}>0$。所以 $\dim\OO_{X,z}=1$，且 $\dim Z=\dim(f^{-1}(\eta))$。
+
+\subsection{严格形式悬链环}
+
+\egas{7.2.1}{记号}
+对于诺特整环 $A$，以 $A^{(1)}$ 表示诸局部环 $A_{\mathfrak p}$ 的交，其中 $\mathfrak p$ 遍历 $A$ 中高度为一的素理想（5.10.17）。若 $A$ 为诺特局部整环，则以 $A^{(\omega)}$ 表示诸 $A_{\mathfrak p}$ 的交，此处 $\mathfrak p$ 遍历 $A$ 中异于极大理想的所有素理想。
+
+若诺特局部环 $A$ 对每个素理想 $\mathfrak p\in\Ass(A)$ 都有 $\dim(A/\mathfrak p)=\dim(A)$，就称 $A$ 为\emph{严格等维}的。这等价于说 $A$ 等维且无嵌入相伴素理想。
+
+\egas{7.2.1.1}{例}
+设 $A$ 为一维诺特局部环。则下列条件等价。
+
+a）$A$ 无嵌入相伴素理想。
+
+a$'$）$\widehat A$ 无嵌入相伴素理想。
+
+b）$A$ 严格等维。
+
+b$'$）$\widehat A$ 严格等维。
+
+c）$A$ 是 Cohen--Macaulay 环。
+
+事实上，a）就是说 $A$ 的极大理想 $\mathfrak m$ 不与 $A$ 相伴，因而 $A$ 的相伴素理想就是 $A$ 的极小素理想，它们均异于 $\mathfrak m$；对这样的理想 $\mathfrak p$，必有 $\dim(A/\mathfrak p)=1$。故 a）蕴含 b）。反之，b）蕴含每个素理想 $\mathfrak p\in\Ass(A)$ 都异于 $\mathfrak m$，故为极小素理想，从而 b）蕴含 a）。对一维局部环，已知 a）和 c）等价（5.7.8）。又因 $A$ 为 Cohen--Macaulay 环等价于 $\widehat A$ 为 Cohen--Macaulay 环（0，16.5.2），且 $\dim(\widehat A)=1$，故 a$'$）与 b$'$）也都等价于 c）。
+
+\egas{7.2.2}{命题}
+设 $A$ 为诺特局部整环。置 $A'=\widehat A$、$X=\Spec(A)$、$X'=\Spec(A')$，以 $f:X'\to X$ 表示典范态射。设 $a$ 为 $X$ 的闭点，$j:X-\{a\}\to X$ 为典范嵌入，$\F$ 为凝聚 $\OO_X$-模，$\F'=f^*(\F)=\F\otimes_{\OO_X}\OO_{X'}$。则下列条件等价。
+
+a）$\OO_X$-模 $j_*(\F|_{X-\{a\}})$ 凝聚。
+
+b）对每个 $x'\in\Ass(\F')$，都有 $\dim(\overline{\{x'\}})\ge2$。\transnote{b）的量词照原印。证明所引（5.11.4）实际只考察 $\F'|_{X'-\{a'\}}$ 的相伴点，故应将量词限于 $x'\in\Ass(\F')-\{a'\}$，其中 $a'$ 为 $X'$ 的闭点。例如取 $A=k[[t]]$、$\F=\widetilde{A/(t)}$，则 a）中的直像为零，b）的原印写法却要求闭点的维数至少为二。按此限制作出的陈述由下证成立。在（7.2.4）中用此命题时，$C$ 为至少二维的局部整环，由平坦性，$\widehat C$ 的相伴点都在 $C$ 的泛点上方，故这一限制不影响该应用。}
+
+事实上，设 $a'$ 为 $X'$ 的闭点，即纤维 $f^{-1}(a)$ 中唯一的点，$j':X'-\{a'\}\to X'$ 为典范嵌入。因 $f$ 忠实平坦且拟紧，$j_*(\F|_{X-\{a\}})$ 凝聚等价于 $j'_*(\F'|_{X'-\{a'\}})$ 凝聚（5.9.5）。另一方面，由 Cohen 定理（0，19.8.8），$A'$ 同构于正则局部环的一个商环，故由（5.11.4）知命题的条件 b）等价于 $j'_*(\F'|_{X'-\{a'\}})$ 凝聚。命题得证。
+
+用 Cohen 定理来应用（5.11.4），实际上经由（5.11.2）用到了第三章的上同调结果。也可以利用 $A'$ 普遍悬链（5.6.4），且由（7.6.5）普遍日本这一事实（后一结果的证明未用（7.2.2））。
+
+\egas{7.2.3}{命题}
+设 $A$ 为诺特局部整环。沿用（7.2.2）的记号，下列条件等价。
+
+a）$A^{(1)}$ 为有限 $A$-代数。
+
+b）对 $X$ 中每个余维数至少为二的闭子集 $T$，设 $i:X-T\to X$ 为典范嵌入，则 $i_*(\OO_{X-T})$ 是凝聚 $\OO_X$-模。
+
+c）对每个 $x'\in\Ass(\OO_{X'})$ 及 $X$ 中每个余维数至少为二的闭子集 $T$，有
+\[
+\codim\bigl(f^{-1}(T)\cap\overline{\{x'\}},\overline{\{x'\}}\bigr)\ge2.
+\]
+
+置 $Z=Z^{(2)}(X)$（5.10.13）、$Z'=f^{-1}(Z)$，它们都是对特殊化稳定的子集。条件 a）、b）分别等价于下述性质：$a_1$）$\mathscr H^0_{X/Z}(\OO_X)$ 凝聚；$b_1$）对 $X$ 中每个余维数至少为二的闭集 $T$，$\mathscr H^0_{X/T}(\OO_X)$ 凝聚。由（5.9.5），后二者又分别等价于：$a'_1$）$\mathscr H^0_{X'/Z'}(\OO_{X'})$ 凝聚；$b'_1$）置 $T'=f^{-1}(T)$，则对 $X$ 中每个余维数至少为二的闭集 $T$，$\mathscr H^0_{X'/T'}(\OO_{X'})$ 凝聚。因 $f$ 平坦，$\Ass(\OO_{X'})$ 的每一点都投到 $X$ 的泛点（3.3.2）；依定义，该泛点不属于 $Z$，故 $\Ass(\OO_{X'})$ 不与 $Z'$ 相交。由 Cohen 定理（0，19.8.8），$A'$ 同构于正则环的一个商环（也可用 $A'$ 普遍日本（7.6.5）），故 $a'_1$）与 $b'_1$）的等价性由（5.11.5）得出。同理，由（5.11.4），$b'_1$）与 c）亦等价。
+
+\egas{7.2.4}{命题}
+设 $A$ 为诺特局部环，置 $X=\Spec(A)$。下列条件等价。
+
+a）对 $A$ 的每个为整环的商环 $B$，环 $B^{(1)}$ 为有限 $B$-代数。
+
+b）对每个凝聚 $\OO_X$-模 $\F$ 和每个对特殊化稳定的子集 $Z$，若对每个 $x\in\Ass(\F)\cap(X-Z)$ 都有 $\codim(\overline{\{x\}}\cap Z,\overline{\{x\}})\ge2$，则 $\OO_X$-模 $\mathscr H^0_{X/Z}(\F)$ 凝聚。
+
+c）对 $X$ 的每个闭子集 $T$ 和每个凝聚 $\OO_U$-模 $\G$（其中 $U=X-T$），若对每个 $x\in\Ass(\G)$ 都有 $\codim(\overline{\{x\}}\cap T,\overline{\{x\}})\ge2$，则 $i_*(\G)$ 是凝聚 $\OO_X$-模，其中 $i:U\to X$ 为典范嵌入。
+
+d）对 $A$ 的每个为整环的商环 $B$ 及 $B$ 中每个高度至少为二的理想 $\mathfrak J$，环 $\displaystyle\bigcap_{\mathfrak p\not\supseteq\mathfrak J} B_{\mathfrak p}$ 为有限 $B$-代数。
+
+e）对 $A$ 的每个为整环的商环 $B$ 及由 $B$ 在素理想 $\mathfrak q$ 处局部化所得的每个维数至少为二的局部环 $C=B_{\mathfrak q}$，环 $C^{(\omega)}$ 为有限 $C$-代数。等价地，设 $Y=\Spec(C)$，$U$ 为 $Y$ 中闭点的补集，$j:U\to Y$ 为典范嵌入，则 $j_*(\OO_U)$ 为凝聚 $\OO_Y$-模。
+
+f）对 $A$ 的每个为整环的商环 $B$、由 $B$ 在素理想 $\mathfrak q$ 处局部化所得的每个维数至少为二的局部环 $C=B_{\mathfrak q}$ 以及每个理想 $\mathfrak r\in\Ass(\widehat C)$，有 $\dim(\widehat C/\mathfrak r)\ge2$。
+
+已知 a）与 b）等价，c）与 d）等价，且 a）蕴含 d）（5.11.6）。在这里对 $A$ 的每个为整环的商环 $B$ 应用（7.2.3），即知 a）与 d）等价，因为由（5.9.3.1），d）正是条件（7.2.3，b）的一个等价表述。对凝聚 $\OO_Y$-模 $\OO_Y$ 本身应用（7.2.2），即得 e）与 f）的等价性。我们已经指出（5.11.7，ii），若 $A$ 满足 a），则每个有限 $A$-代数及 $A$ 的每个分式环亦然。故若 $A$ 满足 a），以 e）的记号，环 $C$ 满足 a），因而也满足 c）。由于 $C$ 为整环且 $\dim(C)\ge2$，可取 $Y=\Spec(C)$ 的闭点为 $T$，对 $C$ 应用 c），这就证明了 a）蕴含 e）。
+
+只须再证 e）蕴含 a）。显然可限于 $A$ 为整环且 $B=A$ 的情形，此时须证 e）蕴含（7.2.3，c）。沿用（7.2.3，c）的记号，取 $y'\in f^{-1}(T)\cap\overline{\{x'\}}$，置 $y=f(y')$、$C=\OO_{X,y}$。因 $y\in T$，由假设有 $\dim(C)\ge2$，故以 e）的记号，$j_*(\OO_U)$ 是凝聚 $\OO_Y$-模。置 $Y'=X'\times_XY$。因 $f:X'\to X$ 平坦，其基变换 $g=f_{(Y)}:Y'\to Y$ 亦平坦。又 $Y'$ 的底空间可与 $f^{-1}(Y)$ 等同（I，3.6.5）；因 $A$ 为整环且 $f$ 平坦，$\Ass(\OO_{X'})$ 含于 $X$ 的泛点上的纤维（3.3.2）。该泛点属于 $Y$，故 $x'\in Y'$。置 $U'=g^{-1}(U)$，令 $j':U'\to Y'$ 为典范嵌入。由于 $j_*(\OO_U)$ 为凝聚 $\OO_Y$-模且 $g$ 平坦，由（5.9.4）得 $j'_*(\OO_{U'})$ 为凝聚 $\OO_{Y'}$-模。又有 $x'\in\Ass(\OO_{U'})$，故由（5.10.10），在 $Y'$ 中有
+\[
+ \codim\bigl(\overline{\{y'\}}\cap\overline{\{x'\}},\overline{\{x'\}}\bigr)\ge2 .
+\]
+因 $y'$ 为 $f^{-1}(T)\cap\overline{\{x'\}}$ 中任一点，在 $X'$ 中确有 $\codim(f^{-1}(T)\cap\overline{\{x'\}},\overline{\{x'\}})\ge2$。证毕。
+
+\egas{7.2.5}{定理}
+设 $A$ 为诺特局部环。下列条件等价。
+
+a）对 $A$ 的每个为整环的商环 $B$，其完备化 $\widehat B$ 严格等维（7.2.1）。
+
+b）$A$ 形式悬链（7.1.9），且典范态射 $\Spec(\widehat A)\to\Spec(A)$ 的各纤维满足 $(S_1)$（即无嵌入相伴素循环）。
+
+c）$A$ 普遍悬链（5.6.2），且对 $A$ 的每个为整环的商环 $B$，环 $B^{(1)}$ 为有限 $B$-代数（参看（7.2.4））。
+
+d）$A$ 普遍悬链，且对 $A$ 的每个为整环的商环 $B$ 及由 $B$ 在素理想 $\mathfrak q$ 处局部化所得的每个维数至少为二的局部环 $C=B_{\mathfrak q}$，环 $C^{(\omega)}$ 为有限 $C$-代数。
+
+e）$A$ 普遍悬链，且对 $A$ 的每个为整环的商环 $B$ 及由 $B$ 在素理想 $\mathfrak q$ 处局部化所得的每个维数至少为二的局部环 $C=B_{\mathfrak q}$，其完备化 $\widehat C$ 满足：$\Spec(\widehat C)$ 没有维数为一的相伴素循环。
+
+此外，若这些条件成立，则对 $A$ 的每个严格等维的商环 $B$，其完备化 $\widehat B$ 也严格等维。
+
+c）、d）、e）的等价性已由（7.2.4）证明。为证 a）与 b）等价，回顾（7.1.9），$A$ 形式悬链就是说，对 $A$ 的每个为整环的商环 $B$，$\widehat B$ 都等维。另一方面，态射 $\Spec(\widehat A)\to\Spec(A)$ 在任一点 $x\in\Spec(A)$ 上的纤维，就是态射 $\Spec(\widehat B)\to\Spec(B)$ 在 $\Spec(B)$ 的泛点 $x$ 上的纤维，其中 $B=A/\mathfrak j_x$。由（3.3.3），该纤维无嵌入相伴素循环等价于 $\widehat B$ 无嵌入相伴素理想。由此得 a）与 b）等价。同一论证表明，若 a）成立，则对 $A$ 的每个无嵌入相伴素理想的商环 $B$，$\widehat B$ 也无嵌入相伴素理想。又因 $A$ 形式悬链，若 $B$ 等维，则 $\widehat B$ 亦然（7.1.8）。这就证明了定理的最后一个断言。
+
+现证 a）蕴含 c）。条件 a）蕴含 $A$ 普遍悬链（7.1.11）。还须证明，对 $A$ 的每个为整环的商环 $B$，$B^{(1)}$ 是有限 $B$-代数。对 $B$ 应用（7.2.3），只须证明：设 $X=\Spec(B)$，$T$ 为 $X$ 中余维数至少为二的闭子集，$X'=\Spec(\widehat B)$，$g:X'\to X$ 为典范态射，则对每个 $x'\in\Ass(\OO_{X'})$ 都有 $\codim(g^{-1}(T)\cap\overline{\{x'\}},\overline{\{x'\}})\ge2$。但由假设，$X'$ 无嵌入相伴素循环，故当 $x'$ 遍历 $\Ass(\OO_{X'})$ 时，$\codim(g^{-1}(T)\cap\overline{\{x'\}},\overline{\{x'\}})$ 的下确界就是 $\codim(g^{-1}(T),X')$。因 $g$ 忠实平坦，由（6.1.4）得
+\[
+\codim(g^{-1}(T),X')=\codim(T,X)\ge2 .
+\]
+
+只须再证 c）蕴含 a）。对 $n=\dim(A)$ 作归纳；$n=0$ 时定理显然。又可限于 $A=B$ 为整环的情形。下设 $n\ge1$，分两步证明。
+
+I）先设 $A$ 满足 $(S_2)$。置 $X=\Spec(A)$、$A'=\widehat A$、$X'=\Spec(A')$，令 $u:X'\to X$ 为典范态射；须证对每个 $x'\in\Ass(\OO_{X'})$ 都有 $\dim(\overline{\{x'\}})=n$。在 $A$ 的极大理想中取非零元 $f$，置 $C=A/fA$。已知 $A/fA$ 满足 $(S_1)$（5.7.6）。又由主理想定理，$A$ 中包含 $f$ 的素理想中极小的那些均有高度一，且 $C$ 为悬链环，故 $C=A/fA$ 严格等维且 $\dim(C)=n-1$。有 $\widehat C=C\otimes_A A'=A'/fA'$，由平坦性，$f$ 是 $A'$-正则元（$0_{\mathrm I}$，6.3.4）。若置 $Y'=V(fA')=\Spec(\widehat C)$，则对 $Y'\cap\overline{\{x'\}}$ 中每个极大点 $y'$，由（3.4.3）有 $y'\in\Ass(\OO_{Y'})$。此外 $y'\ne x'$，因为 $u(x')$ 是 $X$ 的泛点（3.3.2），而 $u(y')\in V(fA)$。由此得（5.1.8）
+\begin{equation}
+\dim(\overline{\{y'\}})=\dim(\overline{\{x'\}})-1 .
+\tag{7.2.5.1}
+\end{equation}
+但商环 $C=A/fA$ 也满足定理的假设 c）（5.6.1 及 5.11.7，ii）。由归纳假设，$\dim(\overline{\{y'\}})=\dim(C)=n-1$；故在此情形，所求的 $\dim(\overline{\{x'\}})=n$ 由（7.2.5.1）得出。
+
+II）一般情形。由假设，环 $A^{(1)}$ 为有限 $A$-代数，故由（5.10.17，i）满足 $(S_2)$；对每个极大理想 $\mathfrak n$，局部环 $(A^{(1)})_{\mathfrak n}$ 亦然。此外，由于 $A$ 普遍悬链，这些局部环（仅有有限多个）的维数均为 $n$（5.6.10）；这些环也满足定理的假设 c）（5.6.1 及 5.11.7，ii）。已知 $A^{(1)}$ 的完备化等于 $\widehat A\otimes_A A^{(1)}$，是各局部环 $(A^{(1)})_{\mathfrak n}$ 的完备化的直积。置 $X_1=\Spec(A^{(1)})$、$X'_1=\Spec(\widehat{A^{(1)}})=X'\times_X X_1$。由上所述及情形 I），对每个 $x'_1\in\Ass(\OO_{X'_1})$，有 $\dim(\overline{\{x'_1\}})=n$。令 $u_1=u_{(X_1)}:X'_1\to X_1$ 为典范态射。由于 $A$ 与 $A^{(1)}$ 有相同的分式域，$X$ 的泛点 $x$ 在投影 $X_1\to X$ 下的逆像仅含 $X_1$ 的泛点 $x_1$，纤维 $u^{-1}(x)$ 在投影 $X'_1\to X'$ 下的逆像就是纤维 $u_1^{-1}(x_1)$，且此投影诱导预概形 $u_1^{-1}(x_1)$ 到 $u^{-1}(x)$ 的同构。于是 $\Ass(\OO_{X'})$（分别地，$\Ass(\OO_{X'_1})$）中的点就是 $u^{-1}(x)$（分别地，$u_1^{-1}(x_1)$）的相伴素循环的泛点（3.3.1）。故对每个 $x'\in\Ass(\OO_{X'})$，在它上方都有一点 $x'_1\in\Ass(\OO_{X'_1})$。设 $Z'$（分别地，$Z'_1$）为 $X'$（分别地，$X'_1$）中以 $\overline{\{x'\}}$（分别地，$\overline{\{x'_1\}}$）为底空间的约化闭子预概形，则投影 $Z'_1\to Z'$ 为有限满态射。故由（5.4.2）有 $\dim(\overline{\{x'\}})=\dim(\overline{\{x'_1\}})=n$。证毕。
+
+\egas{7.2.6}{定义}
+若诺特局部环 $A$ 满足（7.2.5）的等价条件，就称 $A$ 为\emph{严格形式悬链}的。
+
+\egas{7.2.7}{推论}
+设 $A$ 为诺特局部环。若存在有限型 $A$-模 $M$，它是 Cohen--Macaulay $A$-模且 $\operatorname{Supp}(M)=\Spec(A)$，则 $A$ 严格形式悬链。
+
+事实上，$A$ 形式悬链（7.1.5 及 7.1.9）；另一方面，典范态射 $\Spec(\widehat A)\to\Spec(A)$ 的各纤维为 Cohen--Macaulay 预概形（6.3.8），因而自然满足 $(S_1)$。
+
+\egas{7.2.8}{推论}
+若 $A$ 为严格形式悬链的诺特局部环，则每个为本质有限型 $A$-代数的局部环 $B$ 都严格形式悬链。
+
+事实上，$B$ 形式悬链（7.1.11），且由（7.4.4）\footnote{原注：（7.4.4）的证明没有用到推论（7.2.8）。}知 $\Spec(\widehat B)\to\Spec(B)$ 的各纤维满足 $(S_1)$，从而得出结论。
+
+\egas{7.2.9}{推论}
+每个一维诺特局部环都严格形式悬链。
+
+事实上，这样的环 $A$ 的每个为整环的商环 $B$ 都是零维或一维的，故其完备化严格等维（7.2.1.1）。
+
+\egas{7.2.10}{附注}
+（i）由（7.2.7）和（7.2.8），Cohen--Macaulay 局部环的每个商环都严格形式悬链。
+
+满足 $(S_2)$ 的二维诺特局部环严格形式悬链，因为它是 Cohen--Macaulay 环。反之，我们提醒读者，有些二维诺特局部整环并不普遍悬链，因而更不可能严格形式悬链（5.6.11）。
+
+（ii）我们不知道一个形式悬链环（7.1.9）是否必为严格形式悬链环。这是因为，对诺特局部整环 $B$，我们不知道 $\widehat B$ 是否没有嵌入相伴素理想（6.4.3）。我们也不知道，在（7.2.5）的等价条件 c）、d）、e）中，能否将 $A$ 普遍悬链的假设换成 $A$ 悬链的假设；当 $A$ 为 Hensel 环时，可以证明这一替换成立（18.9.6）。\transnote{这里的“不知道”均为作者在本分册出版时对问题状态的陈述。}
+
+\subsection{诺特局部环的形式纤维}
+
+\egap{7.3.1}
+在本小节及其后的两个小节中，我们将考虑如下形式的性质 $\mathbf P(Z,k)$：
+
+「$Z$ 是域 $k$ 上的一个局部诺特预概形，且对每个 $z\in Z$ 都有 $\mathbf Q(\OO_z,k)$。」
+
+这里 $\mathbf Q(A,k)$ 是作为 $k$-代数的诺特局部环 $A$ 的一个性质。我们假定，若 $k'$ 是与 $k$ 同构的域，而 $A'$ 是作为 $k'$-代数的诺特局部环，且 $A'$ 与 $A$ 在此域同构下双同构，则性质 $\mathbf Q(A,k)$ 与 $\mathbf Q(A',k')$ 等价。
+
+若 $X,Y$ 是两个局部诺特预概形，我们称态射 $f:X\to Y$ 为一个 $\mathbf P$-\emph{态射}，如果：
+
+$1^\circ$ $f$ 平坦；
+
+$2^\circ$ 对每个 $y\in Y$，性质 $\mathbf P(f^{-1}(y),k(y))$ 成立。
+
+\egas{7.3.2}{引理}
+设 $X,Y$ 是两个局部诺特预概形，$f:X\to Y$ 是一个态射。下列性质等价：
+
+a）$f$ 是 $\mathbf P$-态射。
+
+b）对每个 $x\in X$，置 $y=f(x)$，则 $\OO_x$ 是平坦 $\OO_y$-模，且性质 $\mathbf Q(\OO_x\otimes_{\OO_y}k(y),k(y))$ 成立。
+
+c）对每个 $x\in X$，置 $y=f(x)$，则同态 $\OO_y\to\OO_x$ 对应的态射 $\Spec(\OO_x)\to\Spec(\OO_y)$ 是 $\mathbf P$-态射。
+
+c$'$）对每个闭点 $x\in X$，态射 $\Spec(\OO_x)\to\Spec(\OO_y)$ 是 $\mathbf P$-态射。
+
+事实上，a）与 b）的等价性来自定义；再考虑（I，2.4.2），由定义同样得到 b）与 c）的等价性。最后，b）与 c$'$）等价，因为对每个 $x\in X$，$\overline{\{x\}}$ 都含有一个闭点（5.1.11）。
+
+\egas{7.3.3}{推论}
+设 $A,B$ 是两个诺特环，$\varphi:A\to B$ 是一个同态，且相应的态射 $\Spec(B)\to\Spec(A)$ 是 $\mathbf P$-态射。那么，对 $A$ 的每个乘法子集 $S$，态射 $\Spec(S^{-1}B)\to\Spec(S^{-1}A)$ 都是 $\mathbf P$-态射。
+
+这是（7.3.2）和（I，1.6.2）的直接推论。
+
+\egap{7.3.4}
+以下恒假定性质 $\mathbf Q$ 使下列三个条件成立：
+
+$(\mathrm P_{\mathrm I})$（传递性）若 $f:X\to Y$ 是正则态射（6.8.1），而 $g:Y\to Z$ 是 $\mathbf P$-态射，则 $g\circ f$ 是 $\mathbf P$-态射。
+
+$(\mathrm P_{\mathrm{II}})$（下降）若 $f:X\to Y$、$g:Y\to Z$ 是局部诺特预概形的态射，$f$ 忠实平坦，且 $g\circ f$ 是 $\mathbf P$-态射，则 $g$ 是 $\mathbf P$-态射。
+
+$(\mathrm P_{\mathrm{III}})$ 对每个域 $k$，性质 $\mathbf P(\Spec(k),k)$ 成立。
+
+\egas{7.3.5}{附注}
+（i）由条件 $(\mathrm P_{\mathrm I})$ 和 $(\mathrm P_{\mathrm{III}})$ 可知，每个正则态射都是 $\mathbf P$-态射。
+
+（ii）注意 $(\mathrm P_{\mathrm I})$（相应地，$(\mathrm P_{\mathrm{II}})$）的假设蕴含 $h=g\circ f$（相应地，$g$）平坦（2.2.13）；另一方面，$(\mathrm P_{\mathrm I})$ 或 $(\mathrm P_{\mathrm{II}})$ 的假设蕴含，对每个 $z\in Z$，$f_z:h^{-1}(z)\to g^{-1}(z)$ 都平坦（2.1.4）。对每个 $y\in g^{-1}(z)$，$f_z^{-1}(y)$ 同构于 $f^{-1}(y)$（I，3.6.4），因而要验证条件 $(\mathrm P_{\mathrm I})$ 和 $(\mathrm P_{\mathrm{II}})$，只须在 $Z$ 为域的谱的情形验证。
+
+（iii）在某些情形下，性质 $\mathbf Q$ 还使下列条件成立：
+
+$(\mathrm P'_{\mathrm I})$ 若 $f:X\to Y$ 和 $g:Y\to Z$ 是两个 $\mathbf P$-态射，则 $g\circ f$ 是 $\mathbf P$-态射。
+
+\egap{7.3.6}
+当性质 $\mathbf P$ 除了 $(\mathrm P_{\mathrm I})$、$(\mathrm P_{\mathrm{II}})$ 和 $(\mathrm P_{\mathrm{III}})$ 以外还满足下列条件时，称它是\emph{几何的}：
+
+$(\mathrm P_{\mathrm{IV}})$（基域的有限生成扩张）若 $\mathbf P(Z,k)$ 成立，则对 $k$ 的每个有限生成扩张 $k'$，$\mathbf P(Z\otimes_k k',k')$ 成立。
+
+\egas{7.3.7}{引理}
+设 $f:X\to Y$ 是局部诺特预概形的 $\mathbf P$-态射，$g:Y'\to Y$ 是局部有限型态射。那么，若 $\mathbf P$ 满足条件 $(\mathrm P_{\mathrm{IV}})$，态射 $f'=f_{(Y')}:X\times_Y Y'\to Y'$ 是 $\mathbf P$-态射。
+
+事实上，对每个 $y'\in Y'$，置 $y=g(y')$，则 $k(y')$ 是 $k(y)$ 的有限生成扩张（I，6.4.11），且 $f'^{-1}(y')=f^{-1}(y)\otimes_{k(y)}k(y')$（I，3.6.4）。于是只须应用 $(\mathrm P_{\mathrm{IV}})$。
+
+\egas{7.3.8}{例}
+下列性质 $\mathbf P(Z,k)$ 满足条件 $(\mathrm P_{\mathrm I})$、$(\mathrm P_{\mathrm{II}})$ 和 $(\mathrm P_{\mathrm{III}})$：
+
+（i）（也记为 $(\mathrm i_n)$）$Z$ 的余深度 $\le n$。
+
+（ii）$Z$ 是 Cohen--Macaulay 预概形。
+
+（iii）（也记为 $(\mathrm{iii}_n)$）$Z$ 满足 $(S_n)$。
+
+（iv）$Z$ 正则。
+
+（v）（也记为 $(\mathrm v_n)$）$Z$ 满足 $(R_n)$。
+
+（vi）$Z$ 约化。
+
+（vii）$Z$ 正规。
+
+对性质（ii）至（vii），这是（6.6.1）的推论；该处实际证明了更强的条件 $(\mathrm P'_{\mathrm I})$。对于（i），由（6.6.2）得到 $(\mathrm P_{\mathrm{II}})$；用（6.6.1，i）中的同一论证，由（6.3.2）和正则预概形的余深度为 $0$ 的事实，得到 $(\mathrm P_{\mathrm I})$。
+
+此外，由（6.7.1）知（i）、（ii）、（iii）是几何性质。根据（6.7.8），下列性质也是几何的：
+
+（iv$'$）$Z$ 几何正则。
+
+（v$'$）（也记为 $(\mathrm v'_n)$）$Z$ 具有几何性质 $(R_n)$。
+
+（vi$'$）$Z$ 几何约化。
+
+（vii$'$）$Z$ 几何正规。
+
+\egas{7.3.9}{附注}
+（i）性质（iv$'$）、$(\mathrm v'_n)$、（vi$'$）、（vii$'$）各自蕴含相应的性质（iv）、$(\mathrm v_n)$、（vi）、（vii）。（iv）蕴含（i）至（vii）的全部性质，而（iv$'$）蕴含（7.3.8）所列的全部性质。还须记得，$(\mathrm i_0)$ 等价于（ii）；$(\mathrm{iii}_1)$ 与 $(\mathrm v_0)$（相应地，$(\mathrm{iii}_1)$ 与 $(\mathrm v'_0)$）同时成立等价于（vi）（相应地，（vi$'$））（5.8.5）；最后，$(\mathrm{iii}_2)$ 与 $(\mathrm v_1)$（相应地，$(\mathrm{iii}_2)$ 与 $(\mathrm v'_1)$）同时成立等价于（vii）（相应地，（vii$'$））（5.8.6）。
+
+（ii）在（7.3.8）的全部例子中，用来定义 $\mathbf P$ 的性质 $\mathbf Q(\OO_z,k)$ 都具有如下特性：对 $Z$ 中 $z$ 的每个一般化点 $z'$，$\mathbf Q(\OO_z,k)$ 蕴含 $\mathbf Q(\OO_{z'},k)$。根据（2.3.4），只须对性质（i）至（vii）验证此事（据（7.3.9，i），甚至只须验证（i）至（v））。对于（iii）和（v），这已包含在定义之中（5.7.2 和 5.8.2）；对于（i），由（6.3.9）可得；最后，对于（ii）和（iv），分别由（0，16.5.10）和（0，17.3.2）可得。
+
+\egap{7.3.10}
+若定义 $\mathbf P$ 的性质 $\mathbf Q(A,k)$ 是一个与 $k$ 无关、且当 $A$ 为域时成立的性质 $\mathbf R(A)$，则称 $\mathbf P(Z,k)$ 为\emph{第一类}性质。若 $\mathbf Q(A,k)$ 具有如下形式，则称 $\mathbf P(Z,k)$ 为\emph{第二类}性质：
+
+「对 $k$ 的每个有限生成扩张 $k'$ 及 $\Spec(A\otimes_k k')$ 中位于 $\Spec(A)$ 的闭点之上的每个点 $z'$，都有 $\mathbf R(\OO_{z'})$。」
+
+这里仍假定当 $A$ 为域时 $\mathbf R(A)$ 成立。显然，在（7.3.8）的例子中，（i）至（vii）为第一类性质，（iv$'$）至（vii$'$）为第二类性质。
+
+在此条件下，重看（6.6.1）与（6.8.3）的论证可知，当 $\mathbf P$ 是由性质 $\mathbf R(A)$ 定义的第一类或第二类性质时，由 $\mathbf R$ 满足以下条件即可推出 $(\mathrm P_{\mathrm I})$ 和 $(\mathrm P_{\mathrm{II}})$：
+
+$(\mathrm R_{\mathrm I})$ 设 $X,Y$ 为两个局部诺特预概形，$f:X\to Y$ 为正则态射。那么，对每个 $x\in X$，$\mathbf R(\OO_{f(x)})$ 蕴含 $\mathbf R(\OO_x)$。
+
+$(\mathrm R_{\mathrm{II}})$ 设 $\varphi:A\to B$ 为诺特局部环间的局部同态，使得 $B$ 为平坦 $A$-模。那么，$\mathbf R(B)$ 蕴含 $\mathbf R(A)$。
+
+此外，由假设，对每个域 $k$ 都有 $\mathbf R(k)$，故有 $(\mathrm P_{\mathrm{III}})$。最后，当 $\mathbf P$ 为第二类性质时，条件 $(\mathrm P_{\mathrm{IV}})$ 来自 $\mathbf P$ 的定义及有限生成扩张的传递性。
+
+\egas{7.3.11}{附注}
+请读者写出与（7.3.8）各例相应的性质 $\mathbf R$，并借助第6节的结果逐一验证条件 $(\mathrm R_{\mathrm I})$ 与 $(\mathrm R_{\mathrm{II}})$。事实上，除（7.3.8）的例（i）外，其余情形的 $\mathbf R$ 还满足下列条件：
+
+$(\mathrm R'_{\mathrm I})$ 设 $X,Y$ 为两个局部诺特预概形，$f:X\to Y$ 为 $\mathbf P$-态射（这里 $\mathbf P$ 为由 $\mathbf R$ 定义的第一类或第二类性质）。那么，对每个 $x\in X$，$\mathbf R(\OO_{f(x)})$ 蕴含 $\mathbf R(\OO_x)$。
+
+（6.6.1）与（6.8.3）的论证表明，若 $\mathbf R$ 满足条件 $(\mathrm R'_{\mathrm I})$ 和 $(\mathrm R_{\mathrm{II}})$，则 $\mathbf P$ 满足条件 $(\mathrm P'_{\mathrm I})$（7.3.5，iii）和 $(\mathrm P_{\mathrm{II}})$。\transnote{原印引作（7.3.4，iii）；条件 $(\mathrm P'_{\mathrm I})$ 列在（7.3.5，iii）。}
+
+\egas{7.3.12}{命题}
+设 $\mathbf P$ 为由性质 $\mathbf R$ 定义的第一类或第二类性质，且 $\mathbf R$ 满足条件 $(\mathrm R_{\mathrm I})$、$(\mathrm R_{\mathrm{II}})$（相应地，$(\mathrm R'_{\mathrm I})$、$(\mathrm R_{\mathrm{II}})$）。对任一局部诺特预概形 $X$，用 $U_{\mathbf R}(X)$ 表示使 $\mathbf R(\OO_x)$ 成立的点 $x\in X$ 的集合。那么，对局部诺特预概形之间的每个正则态射（相应地，每个 $\mathbf P$-态射）$f:X\to Y$，有
+\[
+ U_{\mathbf R}(X)=f^{-1}\bigl(U_{\mathbf R}(Y)\bigr). \tag{7.3.12.1}
+\]
+这是定义的直接推论。
+
+\egap{7.3.13}
+给定一个半局部诺特环 $A$，称典范态射 $f:\Spec(\widehat A)\to\Spec(A)$ 的纤维为 $A$ 的\emph{形式纤维}。因此，对 $A$ 的每个素理想 $\mathfrak p$，在 $\mathfrak p$ 处的形式纤维为概形 $\Spec(\widehat A\otimes_A k(\mathfrak p))$。因为 $A/\mathfrak p$ 的完备化为 $\widehat A/\mathfrak p\widehat A=(A/\mathfrak p)\otimes_A\widehat A$，所以 $A$ 在 $\mathfrak p$ 处的形式纤维也是 $A/\mathfrak p$ 在 $\Spec(A/\mathfrak p)$ 的泛点 $(0)$ 处的形式纤维。\transnote{原印此句称 $A/\mathfrak p$ 为局部环。在这里的一般假设下，$A/\mathfrak p$ 为半局部环，完备化按其 Jacobson 根取。}
+
+设性质 $\mathbf P$ 如（7.3.1）所定义。若对 $\Spec(A)$ 的每一点 $x$ 均有
+\[\mathbf P(f^{-1}(x),k(x)),\]
+则称 $A$ 的形式纤维具有性质 $\mathbf P$，或称 $A$ 为 $\mathbf P$-\emph{环}。由于 $f$ 平坦，这也等价于说 $f$ 是 $\mathbf P$-态射。
+
+\egas{7.3.14}{命题}
+设 $A$ 为半局部诺特环，$\mathfrak m_i$（$1\le i\le r$）为其极大理想，置 $A_i=A_{\mathfrak m_i}$。则 $A$ 为 $\mathbf P$-环的充要条件是每个 $A_i$ 都是 $\mathbf P$-环。
+
+事实上，$\widehat A$ 是各 $\widehat A_i$ 的直积，故 $A$ 在点 $x\in\Spec(A)$ 处的形式纤维为各个满足 $x\in\Spec(A_i)$ 的 $A_i$ 在 $x$ 处的形式纤维之和。
+
+\egas{7.3.15}{命题}
+设 $A$ 为半局部诺特环。
+
+（i）若 $A$ 是 $\mathbf P$-环，则 $A$ 的每个商环都是 $\mathbf P$-环。
+
+（ii）若此外 $\mathbf P$ 满足条件 $(\mathrm P_{\mathrm{IV}})$（7.3.6），则每个有限 $A$-代数都是 $\mathbf P$-环。
+
+对 $A$ 的每个理想 $\mathfrak a$，$\widehat A\otimes_A(A/\mathfrak a)$ 是 $A/\mathfrak a$ 的完备化。因此 $A/\mathfrak a$ 的形式纤维就是 $A$ 在 $V(\mathfrak a)$ 中各点的形式纤维，这就证明了（i）。另一方面，若 $B$ 是有限 $A$-代数，因而为半局部环，则 $\widehat B=B\otimes_A\widehat A$，故（ii）由（7.3.7）可得。
+
+\egas{7.3.16}{命题}
+假设 $\mathbf P$ 是由性质 $\mathbf R$ 定义的第一类（相应地，第二类）性质（7.3.10）。在 $\mathbf P$ 为第二类的情形，再假设下述条件
+
+「对 $k$ 的每个有限扩张 $k'$ 和每个 $z'\in Z\otimes_k k'$，$\mathbf R(\OO_{z'})$ 成立」
+
+蕴含 $\mathbf P(Z,k)$（由（6.7.7）和（4.6.1），（7.3.8）的例（iv$'$）至（vii$'$）满足这项假设）。
+
+设 $A$ 为半局部诺特环。若性质 $\mathbf R$ 满足条件 $(\mathrm R_{\mathrm I})$ 和 $(\mathrm R_{\mathrm{II}})$，则下列性质等价：
+
+a）$A$ 为 $\mathbf P$-环。
+
+b）对 $A$ 的每个为整环的商环 $B$（相应地，每个为整环的有限 $A$-代数 $B$），以及 $\widehat B$ 的每个在 $B$ 中原像为 $(0)$ 的素理想 $\mathfrak q$，$\mathbf R(\widehat B_{\mathfrak q})$ 成立。
+
+若此外 $\mathbf R$ 满足条件 $(\mathrm R'_{\mathrm I})$，则性质 a）、b）还等价于：
+
+c）对 $A$ 的每个商环 $B$（相应地，每个有限 $A$-代数 $B$），置 $Y=\Spec(B)$，$Y'=\Spec(\widehat B)$，设 $g:Y'\to Y$ 为典范态射，则沿用（7.3.12）的记号，有
+\[
+ U_{\mathbf R}(Y')=g^{-1}\bigl(U_{\mathbf R}(Y)\bigr). \tag{7.3.16.1}
+\]
+
+当 $\mathbf P$ 属于第一类时，a）与 b）的等价性是直接的。事实上，我们已经看到，对 $A$ 的每个素理想 $\mathfrak p$，$B=A/\mathfrak p$ 在 $\Spec(B)$ 的泛点 $(0)$ 处的形式纤维就是 $A$ 在点 $\mathfrak p\in\Spec(A)$ 处的形式纤维（7.3.13）。
+
+当 $\mathbf P$ 属于第二类时，a）与 b）的等价性来自下面这个更一般的引理。
+
+\egas{7.3.16.2}{引理}
+设 $A,A'$ 为两个环，$\varphi:A\to A'$ 为同态，$f:\Spec(A')\to\Spec(A)$ 为相应的态射。要使对每个 $x\in\Spec(A)$、$k(x)$ 的每个有限扩张 $k$ 以及 $Z=f^{-1}(x)\otimes_{k(x)}k$ 的每个点 $z$，性质 $\mathbf R(\OO_{Z,z})$ 均成立，充要条件如下：对每个为整环的有限 $A$-代数 $B$，若 $g:\Spec(A'\otimes_A B)\to\Spec(B)$ 是由 $f$ 将基环扩张至 $B$ 所得的态射，而 $T=g^{-1}(\xi)$ 是 $\Spec(B)$ 的泛点 $\xi$ 的纤维，则对每个 $t\in T$，$\mathbf R(\OO_{T,t})$ 成立。
+
+此条件显然必要，因为若 $\xi$ 位于 $\Spec(A)$ 的点 $x$ 之上，则 $k(\xi)$ 是 $k(x)$ 的有限扩张。反过来，任取一点 $x\in\Spec(A)$，设 $k$ 为 $k(x)$ 的有限扩张。记与 $x$ 相应的素理想为 $\mathfrak p$，则 $k(x)$ 为 $A/\mathfrak p$ 的分式域，且 $k$ 在 $k(x)$ 上有一组基，其元素均在 $A/\mathfrak p$ 上整。设 $B$ 为 $k$ 中由这些元素在 $A/\mathfrak p$ 上生成的子环，则 $B$ 为有限 $A$-代数且为整环，$k$ 即为 $\Spec(B)$ 的泛点 $\xi$ 的剩余域 $k(\xi)$。由于 $\xi$ 在 $\Spec(A)$ 中的像为 $x$，纤维 $g^{-1}(\xi)$ 正是 $f^{-1}(x)\otimes_{k(x)}k$。引理证毕。
+
+现在由（7.3.15）与（7.3.12）立即得到 a）蕴含 c）。另一方面，将 c）用于 $B$ 为整环的情形，以 $y$ 表示 $Y=\Spec(B)$ 的泛点，则 $\OO_{Y,y}=k(y)$，故 $y\in U_{\mathbf R}(Y)$，因为对每个域 $k$，$\mathbf R(k)$ 均成立。写出每个 $y'\in g^{-1}(y)$ 均属于 $U_{\mathbf R}(Y')$ 的条件，即得 b），故 c）蕴含 b）。证毕。
+
+\egas{7.3.17}{命题}
+假设性质 $\mathbf R$ 满足条件 $(\mathrm R'_{\mathrm I})$ 和 $(\mathrm R_{\mathrm{II}})$，且 $\mathbf P$ 为由 $\mathbf R$ 定义的第一类（相应地，第二类）性质（7.3.10）。那么，若 $A$ 是 $\mathbf P$-环，则性质 $\mathbf R(A)$ 和 $\mathbf R(\widehat A)$ 等价。
+
+这是以 $Y=\Spec(A)$ 及 $X=\Spec(\widehat A)$ 应用（7.3.12.1）所得的结果。\transnote{$\mathbf R$ 在（7.3.10）中是诺特局部环的性质，故此处 $\mathbf R(A)$ 与 $\mathbf R(\widehat A)$ 按局部环情形理解。对半局部环，可将论断逐一用于其各个极大理想处的局部环。}
+
+\egas{7.3.18}{命题}
+假设 $\mathbf P$ 是由性质 $\mathbf R$ 定义的第一类（相应地，第二类）性质，且 $\mathbf R$ 满足 $(\mathrm R'_{\mathrm I})$、$(\mathrm R_{\mathrm{II}})$ 及下列条件：
+
+$(\mathrm R_{\mathrm{III}})$ 对每个完备诺特局部环 $C$，置 $Z=\Spec(C)$，则集合 $U_{\mathbf R}(Z)$（7.3.12）在 $Z$ 中开。
+
+那么，若 $A$ 是 $\mathbf P$-环，置 $X=\Spec(A)$，则集合 $U_{\mathbf R}(X)$ 在 $X$ 中开。
+
+事实上，置 $X'=\Spec(\widehat A)$，设 $f:X'\to X$ 为典范态射，则 $U_{\mathbf R}(X')=f^{-1}(U_{\mathbf R}(X))$（7.3.12）。由于 $f$ 忠实平坦且拟紧，而由假设 $U_{\mathbf R}(X')$ 在 $X'$ 中开，结论由（2.3.12）可得。
+
+\egas{7.3.19}{附注}
+（i）在（7.3.8）列举的所有例子中，定义 $\mathbf P$ 的性质 $\mathbf R$ 均满足 $(\mathrm R_{\mathrm{III}})$。对（i）、（ii）和（iii），这是（6.11.2）及 Cohen 定理（0，19.8.8）的推论；当 $\mathbf P$ 为（iv）、（iv$'$）、（v）、（v$'$）之一时，这来自（6.12.7）与（6.12.9）；当 $\mathbf P$ 为（vii）、（vii$'$）之一时，则来自（6.12.7）与（6.13.4）。最后，对于（vi）和（vi$'$），（7.3.18）的断言显然成立，因为它对每个局部诺特预概形都成立。
+
+（ii）我们已经指出（6.4.3），当 $\mathbf P$ 是（7.3.8）的性质（ii）或 $(\mathrm{iii}_1)$ 时，我们不知道是否每个诺特局部环都是 $\mathbf P$-环。不过应记得，当 $A$ 是 Cohen--Macaulay 环的商环时，$A$ 的形式纤维都是 Cohen--Macaulay 概形（6.3.8）。
+
+（iii）$\mathbf P$-环概念最有意义的情形，是（7.3.8）中最强的性质（iv$'$）所对应的情形，即形式纤维几何正则的环。域以及更一般的完备诺特局部环，显然具有这一性质。
+
+（iv）设 $A$ 为一维诺特局部环。则 $\Spec(A)$ 由与极大理想 $\mathfrak m$ 对应的闭点 $a$ 和与 $A$ 的极小素理想对应的各极大点 $b_i$（$1\le i\le r$）组成。我们有 $\dim(\widehat A)=1$，且 $\widehat A$ 的极大理想为 $\mathfrak m\widehat A$，所以 $A$ 在点 $a$ 的形式纤维为 $\Spec(k)$，其中 $k=A/\mathfrak m$ 是 $A$ 的剩余域。在每个 $b_i$ 处的形式纤维是一个阿廷环的谱，该环的各剩余域即为 $\Spec(\widehat A)$ 在 $b_i$ 之上的各极大点 $b_{ij}$ 处的剩余域 $L_{ij}$。由于阿廷环是 Cohen--Macaulay 环，可见当 $\mathbf P$ 为（7.3.8）的性质（ii）时，$A$ 是一个 $\mathbf P$-环。此外，由于约化的阿廷环是若干域的直积，下列性质等价（6.7.7）：
+
+a）$A$ 的形式纤维几何约化；
+
+b）$A$ 的形式纤维几何正规；
+
+c）$A$ 的形式纤维几何正则。
+
+此外，当 $A$ 约化时，这些性质还等价于：
+
+d）$\widehat A$ 约化，且对每对 $(i,j)$，$L_{ij}$ 是 $K_i$ 的可分扩张（4.6.1）。\transnote{这里 $K_i$ 表示 $b_i$ 的剩余域，即 $k(b_i)$。}
+
+特别地，若 $A$ 是离散赋值环，$K$ 为其分式域，$\widehat K$ 为 $K$ 关于与 $A$ 对应的一个赋值的完备化（即 $\widehat A$ 的分式域），则 $A$ 的形式纤维几何正则的充要条件是 $\widehat K$ 为 $K$ 的可分扩张。当 $K$ 特征为零时，这个条件总是成立。
+
+\subsection{形式纤维性质的保持性}
+\egap{7.4.1}
+本小节以下始终假设性质 $P$ 具有（7.3.1）中定义的形式，并满足（7.3.4）的条件 $(P_{\rm I})$、$(P_{\rm II})$ 和 $(P_{\rm III})$。还假设用来定义 $P$ 的性质 $Q$ 满足：对 $z$ 在 $Z$ 中的每个一般化点 $z'$，$Q(\OO_z,k)$ 蕴含 $Q(\OO_{z'},k)$。
+
+\egas{7.4.2}{引理}
+设 $A,A'$ 为诺特局部环，$\varphi:A\to A'$ 为局部同态，使 $f={}^{a}\varphi:\Spec A'\to\Spec A$ 为 $P$-态射。若 $A'$ 的形式纤维几何正则，则 $A$ 为 $P$-环。
+
+考虑完备化同态 $\widehat\varphi:\widehat A\to\widehat{A'}$ 及相应的态射 $\widehat f={}^{a}\widehat\varphi$。有交换图
+\[
+\begin{tikzcd}
+\Spec(\widehat A)\arrow[d,"g"'] & \Spec(\widehat{A'})\arrow[l,"\widehat f"']\arrow[d,"g'"]\\
+\Spec A & \Spec A'\arrow[l,"f"]
+\end{tikzcd}
+\]
+其中 $g,g'$ 为典范态射。依假设 $f$ 为 $P$-态射，$g'$ 为正则态射，故由 $(P_{\rm I})$，$f\circ g'=g\circ\widehat f$ 为 $P$-态射。另一方面，$f$ 为 $P$-态射蕴含 $f$ 平坦，故 $\widehat f$ 也平坦（Bourbaki，《交换代数》，第III章第5节第4目命题3的推论）。相应的环同态又是局部同态，故忠实平坦（$0_{\rm I}$，6.6.2）。由 $(P_{\rm II})$ 知 $g$ 为 $P$-态射。
+
+\egas{7.4.3}{推论}
+（i）设 $A$ 为诺特局部 $P$-环，$A'=\widehat A$ 为其完备化。设对 $A'$ 的每个素理想 $\pp'$，$A'_{\pp'}$ 的形式纤维均几何正则。则对 $A$ 的每个素理想 $\pp$，$A_{\pp}$ 均为 $P$-环。
+
+（ii）设 $P$ 满足条件 $(P_{\rm IV})$（7.3.6）。设 $A$ 为诺特局部 $P$-环，$B$ 为本质有限型的局部 $A$-代数，且 $A\to B$ 为局部同态。置 $A'=\widehat A$。令 $\mathfrak n'$ 为 $B'=B\otimes_A A'$ 中同时位于 $B$ 的极大理想与 $A'$ 的极大理想上方的唯一素理想。若 $B'_{\mathfrak n'}$ 的形式纤维几何正则，则 $B$ 为 $P$-环。
+
+（i）依假设，$\Spec A'\to\Spec A$ 为 $P$-态射，故由（7.3.2，b），对 $A$ 的每个素理想 $\pp$ 及 $A'$ 中位于 $\pp$ 上方的每个素理想 $\pp'$，$\Spec A'_{\pp'}\to\Spec A_{\pp}$ 都是 $P$-态射。注意 $\Spec A'\to\Spec A$ 满射，对上述态射应用引理（7.4.2）即可。
+
+（ii）由（7.4.2），只须证明 $\Spec B'_{\mathfrak n'}\to\Spec B$ 为 $P$-态射。有 $B=C_{\mathfrak n}$，其中 $C$ 为有限型 $A$-代数，$\mathfrak n$ 为 $C$ 中位于 $A$ 的极大理想上方的素理想。置 $C'=C\otimes_A A'$，由假设和（7.3.7）知 $\Spec C'\to\Spec C$ 为 $P$-态射。由于 $B'_{\mathfrak n'}$ 为 $C'$ 在 $\mathfrak n$ 上方某个素理想处的局部环，结论由（7.3.2，b）得出。
+
+\egas{7.4.4}{定理}
+对 $P$ 作（7.4.1）中的假设，设 $A$ 为诺特局部 $P$-环。
+
+（i）对 $A$ 的每个素理想 $\pp$，$A_{\pp}$ 为 $P$-环。
+
+（ii）再设 $P$ 满足 $(P_{\rm IV})$。则每个本质有限型的局部 $A$-代数都是 $P$-环。
+
+（i）应用（7.4.3，i），只须说明对 $A'=\widehat A$ 的每个素理想 $\pp'$，$A'_{\pp'}$ 的形式纤维几何正则。这已在（0，22.3.3及22.5.8）中证明。
+
+（ii）设 $B$ 为本质有限型 $A$-代数，且为局部环。令 $\pp$ 为 $B$ 的极大理想在 $A$ 中的原像，则 $B$ 也是本质有限型 $A_{\pp}$-代数（1.3.8）。由（i），可设 $\pp$ 为 $A$ 的极大理想 $\mm$。于是 $B=C_{\qq}$，其中 $C$ 为有限型 $A$-代数，$\qq$ 为 $C$ 中位于 $\mm$ 上方的素理想。取 $C$ 的一个极大理想 $\mathfrak n\supset\qq$（它必在 $\mm$ 上方）。置 $k=A/\mm$，则 $C/\mm C$ 为有限型 $k$-代数，故 $C$ 在极大理想 $\mathfrak n$ 处的剩余域 $k'$ 在 $k$ 上有限（I，6.4.2）。由（i），只须证明 $C_{\mathfrak n}$ 为 $P$-环，因为 $C_{\qq}$ 为 $C_{\mathfrak n}$ 在一素理想处的局部环。我们由此归结为证明下述引理。
+
+\egas{7.4.4.1}{引理}
+设 $A$ 为诺特局部 $P$-环，$k$ 为其剩余域，$C$ 为有限型 $A$-代数，$B$ 为 $C$ 在一个素理想 $\mathfrak n$ 处的局部环，满足：第一，$A\to B$ 为局部同态；第二，$B$ 的剩余域 $k'$ 为 $k$ 的有限扩张。若 $P$ 满足 $(P_{\rm IV})$，则 $B$ 为 $P$-环。
+
+设 $(x_i)_{1\le i\le m}$ 为 $A$-代数 $C$ 的一组生成元。先说明可以对 $m$ 作归纳。令 $C'$ 为 $C$ 中由 $x_1,\ldots,x_{m-1}$ 生成的子代数，$\mathfrak n'=\mathfrak n\cap C'$。同态 $A\to C_{\mathfrak n}$ 分解为 $A\to C'_{\mathfrak n'}\to C_{\mathfrak n}$，且这两个箭头显然都是局部同态。若 $k''$ 为 $C'_{\mathfrak n'}$ 的剩余域，则 $k\to k'$ 也相应分解为 $k\to k''\to k'$，所以 $k''$ 在 $k$ 上有限，$k'$ 在 $k''$ 上有限。由归纳假设，$C'_{\mathfrak n'}$ 为 $P$-环。再令 $S'=C'-\mathfrak n'$，则 $C_{\mathfrak n}$ 是 $S'^{-1}C$ 的一个局部环。由于 $C=C'[x_m]$，有 $S'^{-1}C=C'_{\mathfrak n'}[x_m/1]$，归纳假设便同样给出 $C_{\mathfrak n}$ 为 $P$-环。因此只须考虑 $A$-代数 $C$ 由一个元素 $t$ 生成的情形。
+
+应用（7.4.3，ii）。令 $A'=\widehat A$，取 $B'=B\otimes_A A'$ 在（7.4.3，ii）所述素理想处的局部环；这是 $C\otimes_A A'$ 在 $\mathfrak n$ 上方的一个素理想处的局部环。由于 $A$、$A'$ 有相同的剩余域 $k$，$C\otimes_A A'$ 在该素理想处的剩余域等于 $k'$。\transnote{原印第200页在此将 $B'=B\otimes_A A'$ 本身写为局部环；（7.4.3，ii）实际用的是局部化 $B'_{\mathfrak n'}$。} 再者，$C\otimes_A A'$ 是由一个元素生成的 $A'$-代数。因而由（7.4.3，ii），可限于如下情形来证明（7.4.4.1）：$P$ 为（7.3.8）的性质（iv$'$），$A$ 完备，$C$ 由单个元素 $t$ 生成。
+
+为了证明 $B=C_{\mathfrak n}$ 的形式纤维几何正则，应用判别法（7.3.16，b）。设 $B_1$ 为整环，且为有限 $B$-代数，故可由有限多个在 $B$ 上整的元素生成。将这些元素同乘 $S=C-\mathfrak n$ 中的一个元素后，可设它们在 $C$ 上整。因此可以写 $B_1=S^{-1}C_1$，其中 $C_1$ 为 $B_1$ 中由有限多个在 $C$ 上整的元素生成的 $C$-子代数，故为有限 $C$-代数且为整环。另一方面，$B_1$ 为半局部环。$B_1$ 在任意极大理想处的局部环 $B_2$ 都是 $C_1$ 在一个素理想处的局部环，使得 $A\to B_2$ 为局部同态；而 $B_2$ 的剩余域为 $k'$ 的有限扩张，因而也是 $k$ 的有限扩张。由（7.3.14）及（i），归结为以下问题。设 $C$ 为诺特整环，含有一个由单个元素 $t$ 生成的 $A$-代数 $C_0$ 为子环，并且 $C$ 为有限 $C_0$-代数；$\mathfrak n$ 为 $C$ 中位于 $A$ 的极大理想上方的极大理想，$B=C_{\mathfrak n}$。要证明对 $\widehat B$ 中在 $B$ 内的原像为零的每个素理想 $\qq$，环 $(\widehat B)_{\qq}$ 正则。还可以用 $A$ 在 $C$ 中的像代替 $A$，它是完备局部环（因为是 $A$ 的商环）且为整环。所要的结论由下面这个表面上更一般的引理得出。
+
+\egas{7.4.4.2}{引理}
+设 $A$ 为完备诺特局部整环，$k$ 为其剩余域，$C$ 为包含 $A$ 的整环，且存在 $t\in C$ 使得 $C$ 为有限 $A[t]$-代数。令 $\mathfrak n$ 为 $C$ 中位于 $A$ 的极大理想 $\mm$ 上方的极大理想。置 $B=C_{\mathfrak n}$、$X=\Spec B$、$B'=\widehat B$、$X'=\Spec(\widehat B)$。若 $U=\operatorname{Reg}(X)$、$U'=\operatorname{Reg}(X')$，且 $f:X'\to X$ 为典范态射，则 $f^{-1}(U)\subset U'$。
+
+为从此引理推出（7.4.4.1）所需的断言，只须注意，由于 $B$ 为整环，$X$ 的泛点属于 $U$。
+
+注意，因 $C$ 为有限型 $A$-代数，$\mathfrak n$ 为 $C$ 的极大理想，$C_{\mathfrak n}=B$ 的剩余域 $k'$（也就是 $B'$ 的剩余域）是 $k$ 的有限扩张（I，6.4.11及6.4.2）。
+
+置 $Y=\Spec C$。由（6.12.8）知 $\operatorname{Reg}(Y)$ 在 $Y$ 中开。由于 $X$ 的局部环为 $Y$ 的局部环（I，2.4.2），有 $U=X\cap\operatorname{Reg}(Y)$，故 $U$ 在 $X$ 中开。另一方面，$U'$ 在 $X'$ 中开（6.12.7），故 $S'=X'-U'$ 闭；因而 $S'\cap f^{-1}(U)$ 在 $X'$ 中局部闭。只须证明此集为空。已知若其非空，则其中存在素理想 $\pp'$ 满足 $\dim(B'/\pp')\le1$（5.1.10）。首先，$\pp'$ 不会是 $B'$ 的极大理想 $\mm_B B'$，其中 $\mm_B$ 为 $B$ 的极大理想。否则，$B=B_{\mm_B}$ 正则，故 $B'=\widehat B$ 也正则（0，17.1.5）；于是 $\mm_B B'\in U'$，与假设矛盾。因此必有 $\dim(B'/\pp')=1$。置 $\pp=B\cap\pp'$。依假设 $B_{\pp}$ 正则，而 $B'_{\pp'}$ 不正则。由于 $B'_{\pp'}$ 为平坦 $B_{\pp}$-模，由（6.5.2）知 $f$ 在点 $\pp$ 上的纤维 $Z$ 在 $\pp'$ 处不正则。
+
+说明可以归结为 $\pp=0$。事实上，在一般情形下置 $\qq=\pp\cap C$、$\mathfrak r=\pp\cap A$。则 $C/\qq$ 是有限 $(A/\mathfrak r)[\bar t]$-代数，其中 $\bar t$ 为 $t$ 模 $\qq$ 的剩余类。因 $\pp=\qq B$，$B/\pp$ 等于 $(C/\qq)_{\mathfrak n/\qq}$，且 $\mathfrak n/\qq$ 为 $C/\qq$ 中位于 $A/\mathfrak r$ 的极大理想 $\mm/\mathfrak r$ 上方的极大理想。因此 $A/\mathfrak r$、$C/\qq$ 和 $B/\pp$ 仍满足（7.4.4.2）的假设，而 $B/\pp$ 的完备化为 $B'/\pp B'$；这就证明了所说的归约。于是可设 $\pp=0$，此时 $Z$ 为泛纤维，且同态 $B\to B'/\pp'$ 为单射。置 $V=B'/\pp'$，分两种情形。
+
+I）$V$ 为有限 $A$-代数。由于 $B\subset V$，$B$ 更是有限 $A$-代数，且由于 $A$ 完备，$B$ 也完备（Bourbaki，《交换代数》，第IV章第2节第5目命题9的推论3）。故 $B'=B$、$\pp'=0$，所以 $B'_{\pp'}$ 为域，从而正则，与假设矛盾。
+
+II）$V$ 不是有限 $A$-代数。因局部环 $A$ 完备，这蕴含 $V$ 不是拟有限 $A$-代数（$0_{\rm I}$，7.4.1及7.4.2）。但依假设 $V$ 的剩余域 $k'$ 为 $A$ 的剩余域 $k$ 的有限扩张，故 $\mm V$ 不是 $V$ 的定义理想（$0_{\rm I}$，7.4.4）。因 $V$ 是一维诺特局部整环，零理想是 $V$ 中唯一不是定义理想的真理想，故 $\mm V=0$。而 $A\subset V$ 且 $V$ 为整环，故 $\mm=0$，$A=k$ 为域。先由（0，16.1.5）得 $\dim C\le1$。而 $\dim V=1$，故由
+\[
+\dim V\le\dim B'=\dim B\le\dim C
+\]
+可知 $\dim C=\dim B=\dim B'=\dim(B'/\pp')=1$，从而 $\pp'$ 必为 $B'$ 的极小素理想。因此，只要证明 $B'_{\pp'}$ 为域，或只要证明环 $B'$ 约化，就会再次得到矛盾。由于 $C$ 为有限型 $k$-代数，其整闭包 $C_1$ 为有限 $C$-代数（Bourbaki，《交换代数》，第V章第3节第2目定理2）。置 $S=C-\mathfrak n$，则 $B_1=S^{-1}C_1$ 为 $B$ 的整闭包，所以 $B_1$ 是有限 $B$-代数，从而是半局部诺特的一维整闭整环（0，16.1.5）。若 $\mm_j$（$1\le j\le h$）为其各极大理想，则各 $(B_1)_{\mm_j}$ 为离散赋值环（II，7.1.6），而 $B_1$ 的完备化 $B'_1$ 是各 $(B_1)_{\mm_j}$ 的完备化所得离散赋值环的直积（Bourbaki，《交换代数》，第III章第2节第13目命题18）。因此 $B'_1$ 约化。又因 $B$ 的完备化 $B'$ 是 $B'_1$ 的子环（同书第IV章第2节第5目命题9的推论3），$B'$ 也约化。证毕。
+
+\egas{7.4.5}{推论}
+设性质 $P$ 满足 $(P_{\rm I})$、$(P_{\rm II})$、$(P_{\rm III})$。令 $A$ 为诺特环。以下条件等价：
+
+a）对 $A$ 的每个素理想 $\pp$，$A_{\pp}$ 为 $P$-环。
+
+b）对 $A$ 的每个极大理想 $\mm$，$A_{\mm}$ 为 $P$-环。
+
+若 $P$ 还满足 $(P_{\rm IV})$，则 a）、b）也等价于：
+
+c）对每个有限型 $A$-代数 $B$ 及 $B$ 的每个素理想 $\qq$，$B_{\qq}$ 为 $P$-环。
+
+a）与 b）的等价性由（7.4.4，i）得出，a）与 c）的等价性由（7.4.4，ii）得出。
+
+若（7.4.5）的条件 a）成立，则称 $A$ 为 $P$-环。对于半局部诺特环，当条件 $(P_{\rm I})$、$(P_{\rm II})$、$(P_{\rm III})$ 满足时，这一定义与（7.3.13）的定义一致。环 $\mathbb Z$ 是 $P$-环（7.3.19，iv）；每个完备局部环都是 $P$-环。
+
+\egas{7.4.6}{命题}
+设性质 $P$ 满足 $(P_{\rm I})$、$(P_{\rm II})$ 及 $(P_{\rm III})$。设 $A$ 为诺特环，$\mathfrak J$ 为 $A$ 的理想，$\widehat A$ 为 $A$ 关于 $\mathfrak J$-预进拓扑的分离完备化。若 $A$ 为 $P$-环（7.4.5），则典范态射 $\Spec(\widehat A)\to\Spec A$ 为 $P$-态射。
+
+由（7.3.2，c$'$），只须证明：对 $\widehat A$ 的每个极大理想 $\mathfrak n$，置 $\mm$ 为其在 $A$ 中的原像，则态射 $\Spec((\widehat A)_{\mathfrak n})\to\Spec(A_{\mm})$ 为 $P$-态射。已知（Bourbaki，《交换代数》，第III章第3节第4目命题8），典范同态 $A_{\mm}\to(\widehat A)_{\mathfrak n}$ 为单射，$A_{\mm}$ 上的 $\mm A_{\mm}$-预进拓扑由 $\mathfrak n(\widehat A)_{\mathfrak n}$-预进拓扑诱导，且在此拓扑下 $A_{\mm}$ 在 $(\widehat A)_{\mathfrak n}$ 中稠密。因此 $A_{\mm}$ 关于 $\mm A_{\mm}$-预进拓扑的完备化等同于 $(\widehat A)_{\mathfrak n}$ 关于 $\mathfrak n(\widehat A)_{\mathfrak n}$-预进拓扑的完备化。于是有两个态射
+\[
+\Spec(\widehat{A_{\mm}})\xrightarrow{f}
+\Spec((\widehat A)_{\mathfrak n})\xrightarrow{g}\Spec(A_{\mm}),
+\]
+其中 $f$ 忠实平坦。由假设 $g\circ f$ 为 $P$-态射，故由 $(P_{\rm II})$，$g$ 也是 $P$-态射。
+
+\egas{7.4.7}{推论}
+设 $P$ 满足 $(P_{\rm I})$、$(P'_{\rm I})$、$(P_{\rm II})$、$(P_{\rm III})$ 及 $(P_{\rm IV})$。若 $A$ 为 $P$-环（7.4.5），则典范态射 $\Spec(A[[T_1,\ldots,T_r]])\to\Spec A$ 为 $P$-态射。特别地，若 $A$ 还是整环，$K$ 为其分式域，$\pp$ 为 $B=A[[T_1,\ldots,T_r]]$ 中满足 $\pp\cap A=0$ 的素理想，则性质 $P(B_{\pp},K)$ 成立。
+
+事实上，典范态射 $\Spec B\to\Spec A$ 分解为
+\[
+\Spec(A[[T_1,\ldots,T_r]])\xrightarrow{f}
+\Spec(A[T_1,\ldots,T_r])\xrightarrow{g}\Spec A.
+\]
+显然 $g$ 为正则态射（0，17.3.7）。由（7.4.5），$A[T_1,\ldots,T_r]$ 为 $P$-环，故由（7.4.6）知 $f$ 为 $P$-态射。$g$ 正则，因而也是 $P$-态射（7.3.5，i）；于是由 $(P'_{\rm I})$，$g\circ f$ 亦然。
+
+注意，若将关于 $P$ 满足 $(P'_{\rm I})$ 及每个正则态射均为 $P$-态射的假设，减弱为仅假设当 $g$ 正则且 $f$ 为 $P$-态射时 $g\circ f$ 为 $P$-态射，结论仍成立（该条件在某种意义上与 $(P_{\rm I})$ 对称\transnote{此处原印作 $(P'_{\rm I})$。按（7.3.4）中 $(P_{\rm I})$ 的定义，交换正则态射与 $P$-态射在复合中的次序，所得才是这里所述的弱化条件。}）。
+
+\egas{7.4.8}{附注}
+上述结果提出以下问题。
+
+A）设 $A$ 为完备 Zariski 环，$\mathfrak J$ 为 $A$ 的一个定义理想。若环 $A/\mathfrak J$ 为 $P$-环，$A$ 是否也是 $P$-环？若然，则对每个诺特 $P$-环 $A$ 和 $A$ 的每个理想 $\mathfrak J$，关于 $\mathfrak J$-预进拓扑的分离完备化 $\widehat A$ 也是 $P$-环。
+
+B）设 $k$ 为非离散的完备赋值域。形式幂级数环 $k[[T_1,\ldots,T_n]]$ 中，系数趋于零的级数所成的子环，亦称为限制形式幂级数环 $k\{T_1,\ldots,T_n\}$。这样的环是 $P$-环吗？
+
+\noindent\textbf{作者后出增补（$\mathrm{Err}_{\rm IV}$，25）。}
+（IV，7.4.8，B）原印第203页的问题已由 R. Kiehl 肯定解答，见其文《Ausgezeichnete Ringe der nichtarchimedischen analytischen Geometrie》，将刊于 \textit{Inventiones Mathematicae}。\transnote{据第四分册《勘误与增补》清单三B第25项，原印351页。“将刊”沿用增补发表时的措辞。}
+
+C）若 $A$ 为线性拓扑 $P$-环，$S$ 为 $A$ 的乘法子集，则环 $A\{S^{-1}\}$（$0_{\rm I}$，7.6.1）和 $A_{\{S\}}$（$0_{\rm I}$，7.6.15）是否为 $P$-环？
+
+\subsection{\texorpdfstring{$P$}{P}-态射的一个判据}
+\egap{7.5.0}
+第四章的后文将不用本小节，初读时可以略过。\transnote{此为作者的阅读提示。后文仍用到个别辅助结果：（7.9.7）引用本条记号和（7.5.3），（7.9.8）的证明沿用（7.5.2）的归约思路并调用引理（7.5.1.1），（7.9.9）也用到（7.5.3）。}下文（7.9.8）还将看到，若能使用奇点消解，本小节的结果可以大为加强。
+
+本小节以下考虑性质 $R(A)$，并以 $P(Z,k)$ 表示下列性质：$Z$ 是域 $k$ 上的局部诺特预概形，并且对 $k$ 的每个有限扩张 $k'$，置 $Z'=Z\otimes_k k'$，则对每个 $z'\in Z'$，性质 $R(\OO_{Z',z'})$ 均成立。
+
+\egas{7.5.1}{定理}
+设 $A,B$ 为两个完备诺特局部环，$\mathfrak m$ 为 $A$ 的极大理想，$k=A/\mathfrak m$ 为其剩余域。设局部同态 $\varphi:A\to B$ 满足：
+
+（i）$B$ 的剩余域是 $k$ 的有限扩张；
+
+（ii）$B$ 是平坦 $A$-模。
+
+又设性质 $R(C)$ 满足条件 $(R_{\mathrm{III}})$（7.3.18）和下述条件：
+
+$(R_{\mathrm{IV}})$ 对任一完备诺特局部环在其素理想处的局部化 $C$，以及 $C$ 的极大理想中任一 $C$-正则元 $t$，$R(C/tC)$ 蕴含 $R(C)$。
+
+令 $f={}^{a}\varphi:\Spec B\to\Spec A$。若 $P(\Spec(B\otimes_A k),k)$ 成立，则对每个 $x\in\Spec A$，$P(f^{-1}(x),k(x))$ 成立。换言之，若 $\Spec A$ 的闭点处的纤维具有性质 $P$，则 $f$ 的所有纤维均具有此性质（即 $f$ 是 $P$-态射，见（7.3.1））。
+
+\emph{I）归结为研究泛纤维的局部环。}
+应用引理（7.3.16.2）。只须证明：对每个既有限又为整环的 $A$-代数 $A'$，记其分式域为 $K'$，置 $B'=B\otimes_A A'$，则 $\Spec(B'\otimes_{A'}K')$ 的所有局部环均满足 $R$。环 $A'$（分别地，$B'$）是完备半局部环（$B'$ 是有限 $B$-代数），故是完备局部环的直积。因 $A'$ 为整环，它是局部环。$B'$ 的每个极大理想 $\mathfrak n'$ 都在 $B$ 的极大理想 $\mathfrak n$ 之上，从而也在 $\mathfrak m$ 之上，所以它在 $A'$ 中的原像是 $A'$ 的极大理想 $\mathfrak m'$。$\Spec(B'\otimes_{A'}K')$ 的每个局部环都是 $\Spec B'$ 的局部环，从而是某个 $\Spec B'_{\mathfrak n'}$ 的局部环（位于 $A'$ 的泛点之上），故只须证明 $\Spec(B'_{\mathfrak n'}\otimes_{A'}K')$ 的局部环具有性质 $R$。而 $A'$ 和 $B'_{\mathfrak n'}$ 都是完备诺特局部环，$B'_{\mathfrak n'}$ 的剩余域是 $B$ 的剩余域的有限扩张，从而也是 $k$ 的有限扩张，当然也是 $A'$ 的剩余域 $k'$ 的有限扩张。由此及（2.1.4），$A'$ 和 $B'_{\mathfrak n'}$ 满足陈述中的（i）、（ii）。另一方面，若 $k''$ 是 $k'$ 的有限扩张，则它也是 $k$ 的有限扩张，并且 $\Spec(B'_{\mathfrak n'}\otimes_{A'}k'')$ 的局部环也是 $\Spec(B\otimes_A k'')$ 的局部环。因此假设 $P(\Spec(B\otimes_A k),k)$ 蕴含 $P(\Spec(B'_{\mathfrak n'}\otimes_{A'}k'),k')$。
+
+于是可增设 $A$ 为整环，记其分式域为 $K$，只须证明 $\Spec(B\otimes_A K)$ 的局部环具有性质 $R$。
+
+\emph{II）$\dim A=1$ 的情形。}
+设 $A'$ 为 $A$ 的整闭包。由（0，23.1.6），它是有限 $A$-代数，也是完备局部环。置 $B'=B\otimes_A A'$，则 $B\otimes_A K=B'\otimes_{A'}K$。与 I）相同的论证表明，只须对 $B'$ 的每个极大理想 $\mathfrak n'$ 证明 $B'_{\mathfrak n'}\otimes_{A'}K$ 的局部环满足 $R$。同一论证也表明 $A'$ 和 $B'_{\mathfrak n'}$ 满足（i）、（ii），且 $P(\Spec(B'_{\mathfrak n'}\otimes_{A'}k'),k')$ 成立，其中 $k'$ 是 $A'$ 的剩余域。此外 $\dim A'=1$（0，16.1.5），且 $A'$ 为整闭整环，故它是完备离散赋值环。因此可限于 $A$ 本身已是完备离散赋值环的情形。若 $u$ 是 $A$ 的一个素元，则由 $u$ 是 $A$-正则元及 $B$ 在 $A$ 上平坦，知 $t=\varphi(u)$ 是 $B$ 的极大理想中的 $B$-正则元。假设 $P(\Spec(B\otimes_A k),k)$ 特别给出 $R(B/tB)$，从而由 $(R_{\mathrm{IV}})$ 得 $R(B)$。换言之，$U_R(\Spec B)$ 含 $\Spec B$ 的闭点。由 $(R_{\mathrm{III}})$，$U_R(\Spec B)$ 是开集，且 $\Spec B$ 中含闭点的开集只有全空间，故 $\Spec B$ 的所有局部环均具有性质 $R$，特别是 $\Spec(B\otimes_A K)$ 的局部环如此。
+
+\emph{III）一般情形。}
+$\dim A=0$ 时 $A=k$，结论显然。设 $\dim A\ge1$。由（6.12.7），$\Spec A$ 有非空开集 $V$，其所有点均正则。因 $\dim A\ge1$，$V$ 与 $\Spec A$ 的闭点之补的交 $V'$ 是非空开集，故含 $\Spec A$ 的泛点。只要证明 $f^{-1}(V')\subset U_R(\Spec B)$，命题就随之成立。因此只须证明 $f^{-1}(V')$ 与 $U_R(\Spec B)$ 的补集之交 $Z$ 为空。用反证法。由 $(R_{\mathrm{III}})$，$U_R(\Spec B)$ 是开集，故 $Z$ 在 $\Spec B$ 中局部闭。若 $Z$ 非空，则由（5.1.10）其中有一点 $x$ 满足 $\dim\overline{\{x\}}\le1$。因 $f(x)\in V'$ 与 $\Spec A$ 的闭点不同，$x$ 也与 $\Spec B$ 的闭点不同，故 $\dim\overline{\{x\}}=1$。现证明这不可能，即只要 $\dim\overline{\{x\}}=1$ 且 $f(x)\in V'$，就有 $R(\OO_x)$。换言之，设 $\mathfrak q$ 是 $B$ 的素理想，$\dim(B/\mathfrak q)=1$，$\mathfrak p=\varphi^{-1}(\mathfrak q)\ne\mathfrak m$，且 $A_{\mathfrak p}$ 正则，要证 $R(B_{\mathfrak q})$。
+
+由于 $\mathfrak p\ne\mathfrak m$，$\mathfrak m(B/\mathfrak q)$ 非零，因而是一维局部整环 $B/\mathfrak q$ 的定义理想。又由（i），$B/\mathfrak q$ 的剩余域是 $A/\mathfrak p$ 的剩余域 $k$ 的有限扩张，故 $B/\mathfrak q$ 是拟有限的 $(A/\mathfrak p)$-代数（$0_{\mathrm I}$，7.4.4）。但 $A/\mathfrak p$ 完备，$B/\mathfrak q$ 对 $\mathfrak m$-预进拓扑分离（此拓扑与其局部环拓扑相同），故由（$0_{\mathrm I}$，7.4.1），$B/\mathfrak q$ 是有限 $(A/\mathfrak p)$-代数。又依定义，$A/\mathfrak p\to B/\mathfrak q$ 为单射，由（0，16.1.5）得 $\dim(A/\mathfrak p)=\dim(B/\mathfrak q)=1$。现在可对 $A/\mathfrak p$ 和 $B/\mathfrak p B$ 应用 II）的结果：这两个局部环的剩余域分别与 $A$、$B$ 的相同，$B/\mathfrak p B$ 在 $A/\mathfrak p$ 上平坦，且
+\[
+ (B/\mathfrak pB)\otimes_{A/\mathfrak p}k=B\otimes_Ak=B/\mathfrak mB.
+\]
+于是 $\Spec((B/\mathfrak pB)\otimes_{A/\mathfrak p}k(\mathfrak p))$ 的局部环均满足 $R$，而 $B_{\mathfrak q}/\mathfrak pB_{\mathfrak q}$ 是其中之一。又 $B_{\mathfrak q}$ 是平坦 $A_{\mathfrak p}$-模，$A_{\mathfrak p}$ 正则。现有下列引理。
+
+\egas{7.5.1.1}{引理}
+设 $\mathcal C$ 为诺特局部环范畴的满子范畴，且 $\mathcal C$ 中环的每个商环仍属 $\mathcal C$。设性质 $R(C)$ 满足：若 $C\in\mathcal C$，而 $t$ 是 $C$ 的极大理想中的正则元且 $R(C/tC)$ 成立，则 $R(C)$ 成立。设 $C$ 为正则局部环，$k$ 为其剩余域，$D$ 为属于 $\mathcal C$ 的局部环，$\varphi:C\to D$ 为使 $D$ 成为平坦 $C$-模的局部同态。则若 $R(D\otimes_C k)$ 成立，$R(D)$ 也成立。
+
+对 $n=\dim C$ 归纳。$n=0$ 时 $C=k$，结论由假设即得。取 $C$ 的极大理想 $\mathfrak m$ 中不属于 $\mathfrak m^2$ 的元素 $t$。由（0，17.1.8）及（0，16.3.4），$C/tC$ 正则且 $\dim(C/tC)=n-1$。因 $(D/tD)\otimes_{C/tC}k=D\otimes_C k$，且 $D/tD\in\mathcal C$，由归纳假设得 $R(D/tD)$。又 $t$ 是 $C$-正则元，故由平坦性也是 $D$-正则元（$0_{\mathrm I}$，6.3.4），从而由 $R$ 的假设得 $R(D)$。
+
+为完成（7.5.1）的证明，只须在引理（7.5.1.1）中取 $\mathcal C$ 为完备局部环之谱的局部环所成的范畴，并用假设 $(R_{\mathrm{IV}})$，取 $C=A_{\mathfrak p}$、$D=B_{\mathfrak q}$ 即可。
+
+\egas{7.5.2}{推论}
+设 $A$ 为诺特局部环，$\mathfrak m$ 为其极大理想，$k=A/\mathfrak m$ 为其剩余域，$B$ 为诺特局部环，$\varphi:A\to B$ 为局部同态，且满足：
+
+（i）$B$ 的剩余域是 $k$ 的有限扩张；
+
+（ii）$B$ 是平坦 $A$-模。
+
+又设性质 $R(C)$ 满足条件 $(R_{\mathrm{II}})$（7.3.10）、$(R_{\mathrm{III}})$（7.3.18）及 $(R_{\mathrm{IV}})$（7.5.1）。最后，设性质 $R'(C)$ 满足下列条件：
+
+$(R_{\mathrm V})$ 若 $C,D$ 是两个诺特局部环，$\psi:C\to D$ 是局部同态，并且 $g={}^{a}\psi:\Spec D\to\Spec C$ 是 $P$-态射，则 $R'(C)$ 蕴含 $R(D)$。
+
+假设典范态射 $\Spec\widehat A\to\Spec A$ 是 $P'$-态射，其中由 $R'$ 定义 $P'$，正如在（7.5.0）中由 $R$ 定义 $P$。令 $f={}^{a}\varphi:\Spec B\to\Spec A$，并假设 $P(\Spec(\widehat B\otimes_{\widehat A} k),k)$ 成立。则对每个 $x\in\Spec A$，$P(f^{-1}(x),k(x))$ 成立（即 $f$ 是 $P$-态射）。
+
+\emph{I）归结为研究泛纤维的局部环。}
+仍应用引理（7.3.16.2）。与（7.5.1）中 I）的论证唯一的区别，是这里的 $A'$ 只是半局部整环，未必局部。$B'$ 的每个极大理想 $\mathfrak n'$ 此时在 $A'$ 的某个极大理想 $\mathfrak m'$ 之上。$\Spec(B'\otimes_{A'}K')$ 的每个局部环都是 $\Spec B'$ 的局部环，从而是某个 $\Spec B'_{\mathfrak n'}$ 的局部环（在 $\Spec A'_{\mathfrak m'}$ 的泛点之上），故归结为证明 $\Spec(B'_{\mathfrak n'}\otimes_{A'_{\mathfrak m'}}K')$ 的局部环具有 $R$。由 $P'$ 的定义，若 $P'(Z,k)$ 成立，则对 $k$ 的每个有限扩张 $k'$，$P'(Z\otimes_k k',k')$ 成立；与（7.3.7）相同的论证表明 $A'_{\mathfrak m'}$ 的形式纤维具有 $P'$。如（7.5.1）证明的 I），$A'_{\mathfrak m'}$ 和 $B'_{\mathfrak n'}$ 满足（7.5.2）的条件（i）、（ii）。另一方面，若 $k'$ 为 $A'_{\mathfrak m'}$ 的剩余域，则
+\[
+ P\bigl(\Spec(\widehat{B'_{\mathfrak n'}}\otimes_{\widehat{A'_{\mathfrak m'}}}k'),k'\bigr)
+\]
+成立。事实上，$A'_{\mathfrak m'}$ 的完备化是 $\widehat{A'}=\widehat A\otimes_A A'$ 的一个局部直因子，$B'_{\mathfrak n'}$ 的完备化是
+\[
+ \widehat{B'}=\widehat B\otimes_B B'=\widehat B\otimes_A A'
+ =\widehat B\otimes_{\widehat A}\widehat{A'}
+\]
+的一个局部直因子，故（7.5.1）的 I）的论证给出断言。
+
+因此只须增设 $A$ 为整环，并证明，若 $K$ 为其分式域，则 $\Spec(B\otimes_A K)$ 的局部环具有性质 $R$。
+
+\emph{II）归结为 $A$ 和 $B$ 完备的情形。}
+设 $\xi$ 为 $\Spec A$ 的泛点，$y$ 为 $f^{-1}(\xi)$ 的任一点。要证 $R(\OO_y)$。由 $(R_{\mathrm{II}})$，只须在 $\Spec\widehat B$ 中找到 $y$ 上方的一点 $z$ 使 $R(\OO_z)$ 成立。由关于 $\Spec(\widehat B\otimes_{\widehat A}k)$ 的假设及（7.5.1），态射 $\mathord{}^{a}\widehat\varphi:\Spec\widehat B\to\Spec\widehat A$ 是 $P$-态射。对位于 $y$ 上方的任意 $z\in\Spec\widehat B$（这样的 $z$ 存在，因为 $\widehat B$ 在 $B$ 上忠实平坦），它在 $\Spec\widehat A$ 中的像 $x$ 属于典范态射 $h:\Spec\widehat A\to\Spec A$ 的纤维 $h^{-1}(\xi)$。由对 $A$ 的假设，$R'(\OO_x)$ 成立；从而由 $(R_{\mathrm V})$，$R(\OO_z)$ 成立。证毕。
+
+\egas{7.5.3}{例}
+考虑下列性质 $R(C)$，其中 $C$ 为诺特局部环：
+
+（i）（亦记作 $(\mathrm i_n)$）$\coprof(C)\le n$；
+
+（ii）（亦记作 $(\mathrm{ii}_n)$）$C$ 满足 $(S_n)$；
+
+（iii）$C$ 是 Cohen--Macaulay 环；
+
+（iv）$C$ 是正则环；
+
+（v）（亦记作 $(\mathrm v_n)$）$C$ 是整闭整环，并满足 $(R_n)$；
+
+（vi）$C$ 是整闭整环；
+
+（vii）$C$ 是整环；
+
+（viii）$C$ 约化。
+
+这些性质都满足 $(R_{\mathrm{III}})$，已见（7.3.19，i）。它们也满足 $(R_{\mathrm{IV}})$：对（i），这由（0，16.4.10，ii）得出；对（ii）和（iii），这由（5.12.4）及完备诺特局部环是悬链环（5.6.4）得出；对（iv），这是（0，17.1.8）的特例；对（vii），由（3.4.5）得出；对（viii），由（3.4.6）得出；对（vi），由（5.12.7）及完备诺特局部环是悬链环（5.6.4）得出；最后，对（v），由上述结果及（5.12.5）得出。
+
+因此，当 $R$ 是上述任一性质时，都可应用定理（7.5.1）。另一方面，在（7.3.11）中已经指出，（i）至（viii）都满足 $(R_{\mathrm{II}})$（其中（vii）的验证见（2.1.14））。至于 $(R_{\mathrm V})$，若在其中取 $R'=R$，则 $(R_{\mathrm V})$ 化为（7.3.11）的条件 $(R'_{\mathrm I})$，而（ii）至（vi）及（viii）均满足 $(R'_{\mathrm I})$（7.3.11）。对于（i），由（6.3.2），可取 $R'$ 为「是 Cohen--Macaulay 环」。最后，对（vii），$(R'_{\mathrm I})$ 不再成立，$(R_{\mathrm I})$ 也不成立，例见（6.15.11，ii）或（6.5.5，ii）。不过，若取 $R'$ 为「正则」，则此时 $(R_{\mathrm V})$ 成立。事实上，只须在引理（7.5.1.1）中取 $\mathcal C$ 为所有诺特局部环的范畴，$R(C)$ 为「$C$ 是整环」，由（3.4.5）可作此应用。
+
+由此特别看到，只要假设 $A$ 的形式纤维几何正则（参见（7.8.2）），对（i）至（viii）中任一性质 $R$，推论（7.5.2）的结论均适用。
+
+\egas{7.5.4}{注}
+（i）值得弄清的是，若去掉对 $B$ 的剩余域的有限性假设（i），定理（7.5.1）是否仍然成立。若 $A$ 的剩余域 $k$ 的特征为零，则答案是肯定的，这可由广中的奇点消解结果看出（参见（7.9.8））。特别指出这一问题的如下情形。设 $A,B$ 是两个完备诺特环，$k$ 是 $A$ 的剩余域，$\varphi:A\to B$ 是使 $B$ 成为形式光滑 $A$-代数的局部同态（0，19.3.1），这等价于 $B$ 是平坦 $A$-模且 $B\otimes_A k$ 在 $k$ 上几何正则（0，19.7.1）。那么，态射 $\mathord{}^{a}\varphi:\Spec B\to\Spec A$ 的各纤维是否几何正则？由（7.5.1），若 $B$ 的剩余域 $k'$ 是 $k$ 的有限扩张，答案是肯定的；当 $k'$ 是 $k$ 的有限型扩张时，也可证明答案仍是肯定的。若 $B\otimes_A k$ 是等于 $k$ 的可分闭包的域，则我们不知道答案。
+
+（ii）对有限型 $A$-模 $M$ 和有限型 $B$-模 $N$，还可以陈述一个与（7.5.1）类似的结果，由 $M_x$ 和 $N_y$ 的同类性质推出 $(M\otimes_A N)_y\otimes_{\OO_x} k(y)$ 的性质，其中 $y$ 遍历 $\Spec B$，而 $x=f(y)$。
+
+（iii）当性质 $R$ 满足 $(R'_{\mathrm I})$、$(R_{\mathrm{II}})$、$(R_{\mathrm{III}})$、$(R_{\mathrm{IV}})$，且（7.5.2）的两个假设（i）、（ii）成立时，由 $R(A)$ 及 $P(\Spec(\widehat B\otimes_{\widehat A} k),k)$ 可推出 $R(B)$。\transnote{此处依作者后出勘误，见第四章第四分册《勘误与补遗》第三表 A，原印第346页。第二分册原印第206页倒数第14行的张量积缺底环，作者补为 $\widehat A$。} \transnote{即使依作者勘误补明底环，按上述假设仍不能推出此断言。取 $R$ 为“约化”（7.5.3，viii），并取（6.5.5，i）所引的永田例，其中 $A$ 为正规诺特局部环而 $\widehat A$ 不约化。置 $B=\widehat A$，则局部同态平坦，两剩余域相同，而 $\widehat B\otimes_{\widehat A}k=k$ 几何约化。此时 $R(A)$ 成立，$R(B)$ 却不成立。若另假设 $R(\widehat A)$，则可对完备化同态应用（7.5.1），由 $(R'_{\mathrm I})$ 得 $R(\widehat B)$，再由 $(R_{\mathrm{II}})$ 得 $R(B)$。}
+如（7.5.3）所见，该例中除（i）和（vii）外的各性质都属于这种情形。关于（vii），下列问题的答案似乎仍可能是肯定的。设 $\varphi:A\to B$ 是诺特局部环的局部同态，且 $B$ 在 $A$ 上平坦。假设 $A$ 是完备的、几何单支的整环，且纤维 $\Spec(B\otimes_A k)$（$k$ 为 $A$ 的剩余域）几何局部整，则 $B$ 是否为整环？若 $k$ 的特征为零，利用广中的奇点消解（7.9.8）可以证明这一点。当 $B$ 是本质有限型 $A$-代数（1.3.8）时（参见（11.3.10）和（11.3.11）），或当 $\Spec(B\otimes_A k)$ 几何正规时，亦可证明答案是肯定的（后一情形由（7.5.3）知态射 $\Spec B\to\Spec A$ 正规，故可由（6.15.10）得出结论）。但即使假设 $B$ 的剩余域等于 $A$ 的剩余域且 $B$ 也完备，在一般情形我们仍不知道答案是否肯定。
+
+（iv）考虑性质 $R(C)$：「$C$ 约化、等维且满足 $(R_n)$」。由（5.12.5），此性质满足 $(R_{\mathrm{IV}})$；但尚不知道它是否满足 $(R'_{\mathrm I})$、$(R_{\mathrm{II}})$ 或 $(R_{\mathrm{III}})$，困难在于验证等维性。
+
+本小节以下将用（7.5.1）研究两个同为域 $k$ 上代数的诺特局部环的完备张量积 $A\widehat\otimes_k B$。
+
+\egas{7.5.5}{引理}
+设 $k$ 为域，$A,B$ 为两个含 $k$ 的完备诺特局部环，$A$ 的剩余域是 $k$ 的有限扩张。设 $C$ 为完备张量积 $A\widehat\otimes_k B$（$0_{\mathrm I}$，7.7.5）。则：
+
+（i）$C$ 是完备诺特半局部环；
+
+（ii）$C$ 是平坦 $A$-模，亦是平坦 $B$-模；
+
+（iii）若 $\mathfrak m$ 是 $A$ 的极大理想，则 $\mathfrak mC$ 包含于 $C$ 的雅可布森根，且 $C/\mathfrak mC$ 同构于 $(A/\mathfrak m)\otimes_k B$；
+
+（iv）$C$ 的各局部直因子的剩余域都是 $B$ 的剩余域的有限扩张。
+
+（i）、（iii）和（ii）的第一断言是（0，19.7.1.2）的特例。为证 $C$ 是平坦 $B$-模，注意对每个 $h>0$，$C/\mathfrak m^h C=(A/\mathfrak m^h)\otimes_k B$ 是平坦 $B$-模，因为 $k$ 是域。故只须对 $C$ 的各局部直因子应用（$0_{\mathrm{III}}$，10.2.6）（$C$ 是它们的直积）。最后，若 $\mathfrak n$ 是 $B$ 的极大理想，则 $C$ 的局部直因子的剩余域也就是阿廷环 $(A/\mathfrak m)\otimes_k(B/\mathfrak n)$ 的各局部直因子的剩余域，由假设，它们都是 $B/\mathfrak n$ 的有限扩张。
+
+\egas{7.5.6}{命题}
+设 $k$ 为域，$A,B$ 是含 $k$ 的完备诺特局部环，两者的剩余域均为 $k$ 的有限扩张。又设性质 $R$ 满足 $(R'_{\mathrm I})$、$(R_{\mathrm{III}})$ 和 $(R_{\mathrm{IV}})$（$P$ 依（7.5.0）由 $R$ 定义）。假设 $R(A)$ 及 $P(\Spec B,k)$ 成立（后者意指，对 $k$ 的每个有限扩张 $k'$，若将 $B\otimes_k k'$ 分解为完备局部环 $B'_i$ 的直积，则对每个 $i$，$R(B'_i)$ 成立）。若将 $A\widehat\otimes_k B$ 分解为完备局部环 $C_j$ 的直积，则对每个 $j$，$R(C_j)$ 成立。
+
+由（7.5.5，iii），每个同态 $A\to C_j$ 都是局部同态；由（7.5.5，ii），各 $C_j$ 都是平坦 $A$-模；最后，由（7.5.5，iv），各 $C_j$ 的剩余域都是 $A/\mathfrak m$ 的有限扩张。另一方面，$P(\Spec(C\otimes_A(A/\mathfrak m)),A/\mathfrak m)$ 成立，因为 $C/\mathfrak mC=(A/\mathfrak m)\otimes_k B$，而由 $P$ 的定义和 $A/\mathfrak m$ 是 $k$ 的有限扩张的假设即得断言。因此每个局部同态 $A\to C_j$ 都满足（7.5.1）的所有条件，相应的态射 $\Spec C_j\to\Spec A$ 都是 $P$-态射。由 $(R'_{\mathrm I})$ 和假设 $R(A)$ 即得结论。
+
+\egas{7.5.7}{推论（Chevalley）}
+设 $k$ 是完美域（分别地，代数闭域），$A,B$ 是含 $k$ 的完备诺特局部环，两者的剩余域均为 $k$ 的有限扩张。若 $A,B$ 都约化（分别地，都是整环），则完备张量积 $A\widehat\otimes_k B$ 约化（分别地，是整环）。
+
+\emph{I）}设 $k$ 完美，$A,B$ 约化。以 $A_i$（分别地，$B_j$）表示 $A$（分别地，$B$）模掉各极小素理想所得的商环（$1\le i\le r$，$1\le j\le s$），它们均完备。由假设，$A$（分别地，$B$）可视为各 $A_i$（分别地，各 $B_j$）的直积的子环。由于张量积取在域上，$A\otimes_k B$ 可视为各 $A_i\otimes_k B_j$ 的直积的子环，且容易验证 $A\otimes_k B$ 的张量积拓扑由各 $A_i\otimes_k B_j$ 的拓扑的乘积诱导。因此 $A\widehat\otimes_k B$ 可视为各 $A_i\widehat\otimes_k B_j$ 的直积的子环，从而归结为 $A,B$ 均为整环的情形。设 $A',B'$ 分别是 $A,B$ 的整闭包。由永田有限性定理（0，23.1.6），$A'$（分别地，$B'$）是有限型 $A$-模（分别地，$B$-模），且是完备局部环。此外 $A\widehat\otimes_k B$ 可视为 $A'\widehat\otimes_k B'$ 的子环。事实上，只须证明 $A\widehat\otimes_k B$ 可视为 $A'\widehat\otimes_k B$ 的子环，而后者又可视为 $A'\widehat\otimes_k B'$ 的子环。这由下述引理得出。
+
+\egas{7.5.7.1}{引理}
+设 $A,B$ 为含域 $k$ 的两个完备诺特局部环，两者的剩余域都是 $k$ 的有限扩张。以 $\mathfrak m$ 为 $A$ 的极大理想。对每个有限型 $A$-模 $M$（赋予 $\mathfrak m$-进拓扑），完备张量积 $M\widehat\otimes_k B$（$0_{\mathrm I}$，7.7.1）典范地等同于 $M\otimes_A(A\widehat\otimes_k B)$。
+
+事实上，有典范同构 $M\otimes_k B\xrightarrow{\sim} M\otimes_A(A\otimes_k B)$，因而有典范复合同态
+\[
+ \varphi:M\otimes_k B\xrightarrow{\sim}M\otimes_A(A\otimes_k B)
+ \longrightarrow M\otimes_A(A\widehat\otimes_k B).
+\]
+此同态显然对张量积拓扑连续；又 $M\otimes_A(A\widehat\otimes_k B)$ 分离且完备（（7.5.5）及（$0_{\mathrm I}$，7.7.8）），故完备化给出连续同态
+\[
+ \widehat\varphi:M\widehat\otimes_k B\longrightarrow M\otimes_A(A\widehat\otimes_k B).
+\]
+当 $M$ 是有限型自由模时，此同态显然是双射。取正合列 $L'\to L\to M\to 0$，其中 $L,L'$ 是有限型自由 $A$-模，得到交换图
+\[
+\begin{tikzcd}[column sep=small]
+ L'\widehat\otimes_k B\arrow[r]\arrow[d]&L\widehat\otimes_k B\arrow[r]\arrow[d]&M\widehat\otimes_k B\arrow[r]\arrow[d]&0\\
+ L'\otimes_A(A\widehat\otimes_k B)\arrow[r]&L\otimes_A(A\widehat\otimes_k B)\arrow[r]&M\otimes_A(A\widehat\otimes_k B)\arrow[r]&0 .
+\end{tikzcd}
+\]
+两行均正合（第一行的正合性由完备张量积的定义及（$0_{\mathrm{III}}$，13.2.2）得出）；前两个竖箭头为双射，故第三个亦为双射。
+
+现在，$A$ 是 $A'$ 的子环，而 $A\widehat\otimes_k B$ 是平坦 $A$-模（7.5.5），由此 $A\widehat\otimes_k B$ 就可视为 $A'\otimes_A(A\widehat\otimes_k B)$ 的子环。因此还可假设 $A,B$ 均整闭；又因 $k$ 完美，由（6.7.7，b）知 $\Spec A$、$\Spec B$ 在 $k$ 上几何正规。此时取 $R$ 为（7.5.3）的性质（vi），即可应用（7.5.6）。
+
+\emph{II）}设 $k$ 代数闭，$A,B$ 为整环。与 I）相同的论证仍归结为 $A,B$ 均整闭的情形。此时由（7.5.6），$\Spec(A\widehat\otimes_k B)$ 正规，所以 $A\widehat\otimes_k B$ 是完备整闭局部整环的直积，归根到底只须证明 $A\widehat\otimes_k B$ 是局部环。设 $\mathfrak m,\mathfrak n$ 分别是 $A,B$ 的极大理想；为此只须验证 $(A/\mathfrak m)\otimes_k(B/\mathfrak n)$ 是局部环（见（0，19.7.1.2）的证明）。因 $A/\mathfrak m$ 与 $B/\mathfrak n$ 均为 $k$ 的有限扩张，二者均等于 $k$，结论随即成立。
+
+\egas{7.5.8}{注}
+值得确定的是，在（7.5.7）中，能否以 $\Spec A$ 或 $\Spec B$ 在 $k$ 上几何整的假设，来代替 $k$ 完美或代数闭的假设，或至少换为如下假设：例如 $A$ 为整环，并且含有一个同构于形式幂级数环 $k[[T_1,\ldots,T_n]]$ 的子环 $A_0$，使 $A$ 的分式域 $K$ 在 $A_0$ 的分式域 $K_0$ 上可分。（可证明此条件蕴含 $A$ 在 $k$ 上几何整，而且当 $[k:k^p]$ 有限时，这两个性质等价，其中 $p$ 表示 $k$ 的特征指数。）\transnote{原印括注确作「几何整」。按所列假设，该蕴含有反例。取 $k=\mathbb R$，$A_0=\mathbb R[[T]]$，$A=\mathbb C[[T]]$，则 $K/K_0$ 为可分二次扩张，但 $A\otimes_{\mathbb R}\mathbb C\simeq A\times A$ 不是整环。这里保留作者文字，括注不作已证结论使用。}
+同样，人们也希望得到（7.5.6）及（7.5.7）的变式，放宽对 $A,B$ 的剩余域的有限性假设，例如只假定其中之一是 $k$ 的有限扩张，而另一者任意。
+
+\subsection{应用之一：局部日本环}
+\egas{7.6.1}{命题}
+设 $A$ 为约化诺特局部环，且其形式纤维几何正规。则完备化 $\widehat A$ 约化。$A$ 在其全分式环中的整闭包 $A'$ 为有限 $A$-代数（因而是诺特半局部环），且其完备化 $\widehat{A'}$ 同构于 $\widehat A$ 在自身全分式环中的整闭包。
+
+$A$ 的形式纤维当然也几何约化，故由（7.3.17），$A$ 约化蕴含 $\widehat A$ 约化。设 $\mathfrak p_i$（$1\le i\le n$）为 $A$ 的极小素理想，置 $B_i=A/\mathfrak p_i$。局部环 $B_i$ 的形式纤维仍几何正规（7.3.15），故各 $\widehat B_i$ 也约化。由（0，23.1.7，i），$B_i$ 在其分式域中的整闭包 $B_i'$ 为有限型 $B_i$-模，从而为有限型 $A$-模。又 $A'$ 为各 $B_i'$ 的直积（II，6.3.8），故为有限型 $A$-模。设 $\mathfrak m_j$（$1\le j\le r$）为半局部环 $A'$ 的极大理想。已知 $\widehat{A'}$ 可与各局部环 $A'_{\mathfrak m_j}$ 的完备化 $\widehat{A'_{\mathfrak m_j}}$ 的直积等同（布尔巴基，《交换代数》，第III章第2节第13目，命题19的推论）。由假设和（7.3.15），各 $A'_{\mathfrak m_j}$ 的形式纤维几何正规；按定义 $\Spec A'$ 正规，故各 $\Spec A'_{\mathfrak m_j}$ 亦然。由（7.3.17），对一切 $j$，$\Spec\widehat{A'_{\mathfrak m_j}}$ 正规，故 $\Spec\widehat{A'}$ 正规。
+
+另一方面，因 $A'$ 为有限型 $A$-模，$\widehat{A'}=A'\otimes_A\widehat A$（布尔巴基，《交换代数》，第IV章第2节第5目命题9推论3及第III章第3节第4目定理3）。设 $R$ 为 $A$ 的全分式环。由 $A\subset A'\subset R$ 以及 $\widehat A$ 在 $A$ 上平坦，得 $\widehat A\subset\widehat{A'}\subset R'=R\otimes_A\widehat A$。仍由平坦性，$A$ 的每个正则元都是 $\widehat A$-正则元（$0_{\mathrm I}$，6.3.4）；故 $R'$ 典范地等同于 $\widehat A$ 的全分式环 $R''$ 的子环（布尔巴基，同上，第II章第2节第1目，注7）。$\Spec\widehat{A'}$ 正规且 $\widehat{A'}$ 为有限型 $\widehat A$-模，故 $\widehat{A'}$ 正是 $\widehat A$ 在 $R''$ 中的整闭包。
+
+\egas{7.6.2}{推论}
+在（7.6.1）的假设下，$A'$ 的极大理想 $\mathfrak m_j$ 的集合（即 $\Spec A'$ 中位于 $A$ 的闭点之上的点集）与 $\widehat A$ 的极小素理想 $\mathfrak q_j$ 的集合（即 $\Spec\widehat A$ 的极大点集）有典范的一一对应。在此对应下，$A'_{\mathfrak m_j}$ 的完备化同构于 $\widehat A/\mathfrak q_j$ 的整闭包。
+
+事实上，$\widehat A$ 在其全分式环中的整闭包是各 $\widehat A/\mathfrak q_j$ 的整闭包的直积，而这些整闭包均为完备局部环（0，23.1.6）。
+
+\egas{7.6.3}{推论}
+在（7.6.1）的假设下，$\widehat A$ 为整环当且仅当 $A$ 单支；$\widehat A$ 几何单支当且仅当 $A$ 几何单支。
+
+这是（7.6.2）的特例。
+
+\egas{7.6.4}{定理（扎里斯基--永田）}
+设 $A$ 为诺特半局部环。下列条件等价。
+
+a）对每个约化有限 $A$-代数 $C$，其完备化 $\widehat C$ 约化。
+
+a$'$）对 $A$ 的每个为整环的商环 $B$，若以 $K$ 表示其分式域，则 $\widehat B$ 约化，且 $\widehat B$ 的全分式环的各个分量域 $L_i$ 都是 $K$ 的可分扩张。
+
+a$''$）$A$ 的形式纤维几何约化（即对 $A$ 的每个为整环的商环 $B$，设 $K$ 为其分式域，则 $K$-代数 $\widehat B\otimes_B K$ 可分（4.6.2））。
+
+b）$A$ 的每个为整环的商环 $B$ 都是日本环。
+
+为证 a）蕴含 a$'$），只须验证 $L_i$ 均为 $K$ 的可分扩张，亦即（4.6.1）对 $K$ 的每个有限扩张 $K'$，环 $\widehat B\otimes_B K'$ 约化。$K'$ 作为域扩张可由有限多个在 $B$ 上整的元素生成；它们在 $K'$ 中生成一个有限 $B$-子代数 $B'$，其分式域为 $K'$。由（$0_{\mathrm I}$，7.3.3）及布尔巴基《交换代数》第IV章第2节第5目命题9推论3，有 $\widehat{B'}=\widehat B\otimes_B B'$；由张量积的结合性，$\widehat B\otimes_B K'=\widehat{B'}\otimes_{B'}K'$。因 $B'$ 为有限且为整环的 $A$-代数，a）说明 $\widehat{B'}$ 约化。又 $\widehat{B'}$ 在 $B'$ 上平坦，故 $B'$ 的非零元皆为 $\widehat{B'}$-正则元。于是 $\widehat{B'}\otimes_{B'}K'$ 等同于 $\widehat{B'}$ 的全分式环的一个子环，当然约化。
+
+为证 a$'$）蕴含 a$''$），任取 $x\in X=\Spec A$，设 $Y$ 为 $X$ 中以 $\overline{\{x\}}$ 为底空间且为整概形的闭子概形。则 $Y=\Spec B$，其中 $B$ 为 $A$ 的一个整环商，且 $\Spec\widehat B=Y\times_X\Spec\widehat A$。所以 $A$ 在 $x$ 处的形式纤维与 $B$ 在该点处的形式纤维相同，即为 $\Spec(\widehat B\otimes_B K)$。此概形的局部环正是 $\Spec\widehat B$ 在 $x$ 的纤维中各点的局部环，故由假设 $\widehat B\otimes_B K$ 约化，再由 a$'$）的条件即得此 $K$-代数可分（4.6.1）。
+
+a$''$）蕴含 a），因为由（7.3.15），$C$ 的形式纤维几何约化，而当 $C$ 约化时，$\widehat C$ 亦然（（7.3.17）的特例）。a$'$）蕴含 b）是（0，23.1.7）的特例。
+
+只须再证 b）蕴含 a）。若 $C$ 为有限 $A$-代数，对 $C$ 的每个素理想 $\mathfrak q$，其在 $A$ 中的原像 $\mathfrak p$ 为素理想，$C/\mathfrak q$ 为有限 $(A/\mathfrak p)$-代数，所以由 b），$C$ 的每个整环商都为日本环。因而只须证明，在 b）的假设下，$A$ 的每个整环商的完备化约化。对 $n=\dim A$ 作归纳，$n=0$ 时断言显然。除以各极小素理想 $\mathfrak p_i$，可归约到 $A$ 为整环的情形，因为 $A$ 的每个整环商都是某个 $A/\mathfrak p_i$ 的商。对每个非零素理想 $\mathfrak p$，由归纳假设已知 $A/\mathfrak p$ 的完备化约化，只须证 $\widehat A$ 约化。又按假设 $A$ 的整闭包 $A'$ 为有限型 $A$-模，从而为诺特半局部环，且 $\widehat A$ 等同于 $\widehat{A'}$ 的子环（$0_{\mathrm I}$，7.3.3；布尔巴基，同上，第IV章第2节第5目，命题9推论3）。故只须证 $\widehat{A'}$ 约化。由上述论证 $A'$ 同样满足 b），且其维数也为 $n$（0，16.1.5），故可设 $A$ 整闭。
+
+取 $A$ 的雅各布森根中的非零元 $t$。设 $\mathfrak q_j$（$1\le j\le n$）是包含 $tA$ 的素理想中极小的那些。则有如下性质。\transnote{原印在此重新以 $n$ 表示 $tA$ 上的极小素理想个数，此数无须等于前面归纳所用的维数。}
+
+（i）$t$ 为正则元。
+
+（ii）$A/tA$ 没有嵌入的相伴素理想。
+
+（iii）各 $A_{\mathfrak q_j}$ 为离散赋值环。
+
+（iv）各 $A/\mathfrak q_j$ 的完备化约化。
+
+因 $A$ 为整环且 $t\ne0$，（i）显然。由 $A$ 整闭，$A/tA$ 满足 $(S_1)$，即（5.7.7）它没有嵌入的相伴素理想（布尔巴基，《交换代数》，第VII章第1节第4目命题8）。又由整闭性，各 $A_{\mathfrak q_j}$ 整闭；已知这些环的维数为一（同处），故均为离散赋值环，得（iii）。最后，（iv）由归纳假设得出。定理的证明可归结为下列引理。
+
+\egas{7.6.4.1}{引理（扎里斯基）}
+设 $A$ 为诺特半局部环，$t$ 为其雅各布森根中的元素，并满足上述（i）至（iv）。则 $\widehat A$ 约化。
+
+简记 $A'=\widehat A$，将 $t$ 看作 $A'$ 的元素。由
+$A'/tA'=(A/tA)\otimes_A A'$ 及 $A'$ 在 $A$ 上平坦，依（3.3.1），与 $A'$-模 $A'/tA'$ 相伴的素理想为如下 $\mathfrak q'_{jh}$：它位于 $\mathfrak q_j$ 上方，且在纤维上与 $(A'/tA')\otimes_A k_j$ 相伴，这里 $k_j$ 为 $A/\mathfrak q_j$ 的分式域。\transnote{原印作“与 $k_j$-模……相伴”。按所引（3.3.1），在纤维上取相伴素理想时，作用的环为 $A'\otimes_A k_j$。} $\Spec((A'/tA')\otimes_A k_j)$ 正是 $A$ 在 $\mathfrak q_j$ 处的形式纤维，也是 $A/\mathfrak q_j$ 在其谱的泛点处的形式纤维。由（iv），$A/\mathfrak q_j$ 的完备化 $A'/\mathfrak q_jA'$ 约化，故该泛点上的形式纤维亦约化。此纤维遂没有嵌入的相伴素循环，而它在其各不可约分支的泛点 $\mathfrak q'_{jh}$ 处的局部环都是域（3.2.1）。于是由（3.3.3）和（ii），$A'/tA'$ 没有嵌入的相伴素理想；另一方面，对每个 $h$，理想 $\mathfrak q_j A'_{\mathfrak q'_{jh}}$ 是 $A'_{\mathfrak q'_{jh}}$ 的极大理想。由于 $A_{\mathfrak q_j}$ 是离散赋值环，其极大理想 $\mathfrak q_j A_{\mathfrak q_j}$ 为主理想，故诺特局部环 $A'_{\mathfrak q'_{jh}}$ 的极大理想也主，从而此环为离散赋值环（布尔巴基，《交换代数》，第VI章第3节第6目命题9）。这样，对完备环 $A'$ 已验证（i）至（iv）。\transnote{原印称 $A'$ 为“完备局部环”；按引理假设一般为完备半局部环。此处也可逐一考察其完备局部直积分量。}
+
+因此只须证明，若 $A$ 完备且满足（i）至（iii）（此时（iv）自动成立），则 $A$ 约化。\transnote{事实上 $A/\mathfrak q_j$ 为完备的整环商，故它自身就是约化的完备化。} 由（i）和（ii），若
+$\varphi:A\longrightarrow\prod_{j=1}^n A_{\mathfrak q_j}$ 为典范同态，则对每个 $m\ge1$ 有 $t^mA=\varphi^{-1}(\varphi(t^mA))$（3.4.9）。因 $tA$ 在离散赋值环 $A_{\mathfrak q_j}$ 中生成的理想是极大理想的一个幂 $\mathfrak q_j^{h}A_{\mathfrak q_j}$，可见 $A$ 上的 $(tA)$-预进拓扑是 $\prod_{j=1}^n A_{\mathfrak q_j}$ 的乘积拓扑在 $\varphi$ 下的原像。\transnote{此处“在离散赋值环中的像”须理解为扩张理想。若 $S_j=A\setminus\mathfrak q_j$，对一切 $m$，$(t^m A)$ 的准素分解给出 $t^m A=\bigcap_j(A\cap t^m S_j^{-1}A)$；见（3.4.9）。这些等式给出所述的逆像拓扑。} 因 $t$ 属于 $A$ 的雅各布森根，$(tA)$-预进拓扑分离，故 $\varphi$ 单射。由（iii），各 $A_{\mathfrak q_j}$ 为整环，故其直积约化，从而 $A$ 也约化。证毕。
+
+\egas{7.6.5}{推论}
+设 $A$ 为满足（7.6.4）诸等价条件的诺特半局部环。每个本质有限型的半局部 $A$-代数也满足（7.6.4）的条件。
+
+实际上，（7.6.4）的条件 a$''$）意指 $A$ 为 $\mathbf P$-环，其中 $\mathbf P(Z,k)$ 为“$Z$ 在 $k$ 上几何约化”。故此推论得自一般定理（7.4.4）。
+
+\egas{7.6.6}{推论}
+设 $A$ 为一维诺特半局部整环，$K$ 为其分式域。$A$ 为日本环的充要条件是 $\widehat A$ 约化，且若 $\mathfrak q_j$（$1\le j\le n$）为 $\widehat A$ 的极小素理想，则各整环 $\widehat A/\mathfrak q_j$ 的分式域均为 $K$ 的可分扩张。
+
+事实上，$A$ 的整环商只有 $A$ 本身和一些域，故（7.6.4）的条件 b）等价于 $A$ 为日本环，而 a$'$）等价于陈述中关于 $\widehat A$ 的条件。结论随即得出。
+
+\egas{7.6.7}{注}
+（i）（7.6.6）的等价条件还意指 $A$ 的形式纤维几何正则（7.3.19，iv）。在那里已指出，当 $A$ 为分式域特征为零的离散赋值环时，这个条件成立。
+
+（ii）与（7.6.4）证明前半部相同的推理表明，对诺特半局部环 $A$，下列两个条件等价。
+
+a）对 $A$ 的每个为整环的商环 $B$，其完备化 $\widehat B$ 约化。
+
+a$'$）$A$ 的形式纤维约化。
+
+考虑到（0，23.1.7，i），这两个条件蕴含以下条件。
+
+b）对 $A$ 的每个为整环的商环 $B$，其整闭包为有限 $B$-代数。
+
+当 $A$ 为普遍悬链环时，可以证明 b）反过来蕴含 a）。我们将用不到这一结果。
+
+\subsection{应用之二：普遍日本环}
+\egap{7.7.1}
+回顾（0，23.1.1），若每个有限型整 $A$-代数都是日本环，就称 $A$ 为\emph{普遍日本环}。这等价于说，对每个有限型整 $A$-代数 $B$，$B$ 的整闭包是有限 $B$-代数。
+
+\egas{7.7.2}{定理（Nagata）}
+设 $A$ 为诺特环。以下条件等价。
+
+a）$A$ 是普遍日本环。
+
+b）$A$ 的每一个整商环都是日本环。
+
+c）对 $A$ 的每个极大理想 $\mathfrak m$，$A_{\mathfrak m}$ 的每一个整商环都是日本环。此外，对 $A$ 的每一个整商环 $B$、其分式域 $K$ 的每个有限纯不可分扩张 $K'$，以及 $K'$ 中以 $K'$ 为分式域的每个有限 $B$-子代数 $B'$，均存在 $0\ne f'\in B'$ 使 $B'_{f'}$ 整闭（参见（6.13.7））。
+
+再者，若 $A$ 满足上述条件，则 $A$ 的每个分式环 $S^{-1}A$ 以及每个有限型 $A$-代数也都满足这些条件。
+
+先证 b）蕴含 c）。$A_{\mathfrak m}$ 的每个整商环都是 $A$ 的某个整商环的分式环，因而是日本环（0，23.1.1）。另一方面，$A$ 模其任一素理想所得的商环 $B$ 都是日本环，故 $B'$ 亦然（0，23.1.1）。因此 $\operatorname{Nor}(\Spec B')$ 是开集（6.13.3），从而含有非空开集 $D(f')=\Spec B'_{f'}$。
+
+其次，若 $A$ 满足 c），则每个有限型 $A$-代数 $B$ 也满足 c）。首先，对 $B$ 的每个素理想 $\mathfrak q$，令 $\mathfrak p$ 为 $\mathfrak q$ 在 $A$ 中的原像，置 $S=A-\mathfrak p$，则 $B_{\mathfrak q}$ 是 $S^{-1}B$ 在某个素理想处的局部环。按假设，$A_{\mathfrak p}$ 的每个整商环都是日本环；因 $S^{-1}B$ 是有限型 $A_{\mathfrak p}$-代数，由（7.6.5），$B_{\mathfrak q}$ 的每个整商环也都是日本环。另一方面，设 $C$ 为 $B$ 的整商环，$K$ 为其分式域，$K'$ 为 $K$ 的有限纯不可分扩张，$C'$ 为 $K'$ 中以 $K'$ 为分式域的有限 $C$-子代数。则 $C'$ 是有限型整 $A$-代数。由（6.13.7），$A$ 所满足的假设 c）蕴含 $\Spec C'$ 含有一切点均正规的非空开子集。换言之，有 $0\ne g'\in C'$ 使 $C'_{g'}$ 整闭，断言得证。
+
+由此，要证 a）、b）、c）等价，只须证 c）蕴含 b），甚至只须证对 $A$ 的每个整商环 $B$（分式域记作 $K$），其整闭包 $B'$ 是有限型 $B$-模。条件 c）保证存在 $0\ne f\in B$ 使 $B_f$ 整闭，故 $B$ 满足（6.13.6）的条件（i）。另一方面，$B$ 也满足（6.13.6）的条件（ii）。事实上，对 $B$ 的每个极大理想 $\mathfrak q$，$B_{\mathfrak q}$ 是某个局部环 $A_{\mathfrak p}$ 的商环，其中 $\mathfrak p$ 在 $A$ 中极大；按假设，此整商环 $B_{\mathfrak q}$ 是日本环。\footnote{译者校记：原印作「按假设 $A_{\mathfrak p}$ 是日本环，故 $B_{\mathfrak q}$ 也是」。条件 c）直接断言 $A_{\mathfrak p}$ 的每一个整商环都是日本环，此处即用于 $B_{\mathfrak q}$。}此外，对 $B$ 的每个素理想 $\mathfrak r$，$B_{\mathfrak r}$ 是某个 $B_{\mathfrak q}$ 的分式环，其中 $\mathfrak q$ 为 $B$ 的极大理想，故仍是日本环。这就证明了断言。
+
+又由以上所证，若 $A$ 满足等价条件 a）、b）、c），则每个有限型 $A$-代数亦然。另一方面，若 $A$ 满足 b），则每个分式环 $S^{-1}A$ 亦然，因为 $S^{-1}A$ 的每个整商环都有形式 $S^{-1}A/S^{-1}\mathfrak p$，其中 $\mathfrak p$ 为 $A$ 的素理想；按假设 $A/\mathfrak p$ 是日本环，故 $S^{-1}(A/\mathfrak p)$ 亦然（0，23.1.1）。定理的最后一个断言得证。
+
+\egas{7.7.3}{推论}
+设 $A$ 为满足下述条件的诺特环。
+
+（i）对 $A$ 的每个极大理想 $\mathfrak m$，$A_{\mathfrak m}$ 的形式纤维几何约化。
+
+（ii）（6.12.4）的等价条件成立。
+
+则 $A$ 是普遍日本环。
+
+事实上，由（7.6.4），$A_{\mathfrak m}$ 的每个整商环都是日本环，故由（7.7.2）即得结论。
+
+\egas{7.7.4}{推论}
+分式域的特征为 $0$ 的 Dedekind 环（特别是 $\mathbb Z$）是普遍日本环。形式纤维几何约化的诺特局部环（特别是完备诺特局部环）是普遍日本环。
+
+第一断言来自（7.7.3）、（7.6.7，i）和（6.12.6）；第二断言来自（7.6.4）和（7.7.2）。
+
+\subsection{卓越环}
+\egap{7.8.1}
+本节前面各小节（以及第6.11、6.12、6.13小节）研究了在使用诺特环和诺特预概形时常遇到的一些问题。这些问题可分为以下几类。
+
+A）给定诺特局部环 $A$，$A$ 的性质能否「传递」给其完备化 $\widehat A$？例如，若 $A$ 约化（分别为整环、为整闭整环），则 $\widehat A$ 是否也有相同的性质？这类问题大多同 $A$ 的形式纤维的局部性质有关（回顾，这些纤维就是典范态射 $\Spec\widehat A\to\Spec A$ 的纤维）。与维数概念有关的性质，如等维性，则是例外；在这种情形，起主要作用的是链条件及其各种加强形式。
+
+B）给定局部诺特预概形 $X$（特别是仿射概形 $\Spec A$），局部环 $\OO_x$ 具有某一性质（例如整闭、Cohen--Macaulay 或正则）的点 $x\in X$ 所成的集合是否为开集？
+
+C）给定整环 $A$，$A$ 在其分式域的一个有限扩张中的整闭包是否为有限型 $A$-模？这个问题当然也可用诺特预概形的语言来表述（II，6.3）。
+
+B）类或 C）类问题也可对局部环提出；但一般而言，即便对一个环 $A$ 的每个局部环 $A_{\mathfrak p}$ 都有肯定答案，也不足以使问题对 $A$ 本身有肯定答案（参见（6.13.6））。
+
+还要强调，在研究这些问题时，我们一贯关注的是，其中一个问题的肯定答案在交换代数最重要的两种运算之下是否保持。这两种运算就是局部化与取有限型代数。
+
+对这些问题所得的结果引出了下面这类诺特环的定义；在上述各方面，这类环的性质尽可能好。
+
+\egas{7.8.2}{定义}
+若环 $A$ 为诺特环且满足下列条件，就称 $A$ 为\emph{卓越环}。
+
+（i）$A$ 普遍悬链；等价地（5.6.3，i），对 $A$ 的每个素理想 $\mathfrak p$，$A_{\mathfrak p}$ 普遍悬链。
+
+（ii）对 $A$ 的每个素理想 $\mathfrak p$，$A_{\mathfrak p}$ 的形式纤维几何正则。
+
+（iii）对 $A$ 的每个整商环 $B$ 及 $B$ 的分式域 $K$ 的每个有限纯不可分扩张 $K'$，均存在 $K'$ 中的有限 $B$-子代数 $B'$，它包含 $B$，以 $K'$ 为分式域，且 $\Spec B'$ 的正则点集包含一个非空开集。
+
+用这一术语，第7节以及第6节的一部分的主要结果可概括如下。
+
+\egas{7.8.3}{综述}
+（i）在定义（7.8.2）的条件（i）、（ii）中，只须考察 $A$ 的极大理想 $\mathfrak p$。一个诺特局部环为卓越环，当且仅当它普遍悬链且其形式纤维几何正则。
+
+（ii）若 $A$ 是卓越环，则每个分式环 $S^{-1}A$ 及每个有限型 $A$-代数都是卓越环。
+
+（iii）完备局部环（特别是域）是卓越环。\transnote{此处沿用（7.8.1–2）的诺特假设。}分式域为特征 $0$ 的域的 Dedekind 环（特别是 $\mathbb Z$）是卓越环。
+
+（iv）设 $A$ 为卓越环，$X=\Spec A$。$X$ 上的正则点集 $\operatorname{Reg}(X)$（分别为正规点集 $\operatorname{Nor}(X)$、满足 $(R_n)$ 的点集 $U_{R_n}(X)$）在 $X$ 中开。对每个凝聚 $\OO_X$-模 $\F$，满足 $\coprof(\F_x)\le n$ 的点 $x\in X$ 所成的集合 $U_{C_n}(\F)$（分别为 $\F$ 满足 $(S_n)$ 的点集 $U_{S_n}(\F)$、$\F_x$ 为 Cohen--Macaulay $\OO_x$-模的点集 $\operatorname{CM}(\F)$）在 $X$ 中开。
+
+（v）设 $A$ 为卓越环，$\mathfrak J$ 为 $A$ 的理想，$\widehat A$ 为 $A$ 关于 $\mathfrak J$-预进拓扑的分离完备化。则典范态射 $f:\Spec\widehat A\to\Spec A$ 正则（换言之，它平坦且具有几何正则的纤维）。置 $X=\Spec A$、$X'=\Spec\widehat A$，沿用（iv）的记号，并置 $\F'=\F\otimes_{\OO_X}\OO_{X'}$，则有
+\begin{equation}
+\begin{aligned}
+\operatorname{Reg}(X')&=f^{-1}(\operatorname{Reg}(X)),&
+ U_{C_n}(\F')&=f^{-1}(U_{C_n}(\F)),\\
+\operatorname{Nor}(X')&=f^{-1}(\operatorname{Nor}(X)),&
+ U_{S_n}(\F')&=f^{-1}(U_{S_n}(\F)),\\
+ U_{R_n}(X')&=f^{-1}(U_{R_n}(X)),&
+ \operatorname{CM}(\F')&=f^{-1}(\operatorname{CM}(\F)).
+\end{aligned}
+\tag{7.8.3.1}
+\end{equation}
+特别地，若 $\mathfrak J$ 包含在 $A$ 的雅各布森根中（例如 $A$ 为局部环且 $\mathfrak J$ 为其极大理想），则 $A$ 正则（分别为正规、约化、满足 $(R_n)$、余深度 $\le n$、满足 $(S_n)$、为 Cohen--Macaulay 环）当且仅当 $\widehat A$ 具有同一性质。特别地，$A$ 没有嵌入相伴素理想当且仅当 $\widehat A$ 没有嵌入相伴素理想。
+
+（vi）卓越环 $A$ 是普遍日本环。特别地，若 $A$ 为整环，则 $A$ 在其分式域的任意有限扩张中的整闭包是有限 $A$-代数。
+
+（vii）设 $A$ 为约化卓越局部环。则完备化 $\widehat A$ 约化，$A$ 在其全分式环中的整闭包 $A'$ 是有限 $A$-代数（因而为半局部环），而 $\widehat A$ 在其全分式环中的整闭包同构于 $A'$ 的完备化 $\widehat {A'}$。此外，$\Spec\widehat A$ 的极大点集（即 $\widehat A$ 的极小素理想集）和 $\Spec A'$ 的闭点集（即 $A'$ 的极大理想集）之间有典范的一一对应。局部环 $A$ 单支当且仅当 $\widehat A$ 为整环；$A$ 几何单支当且仅当 $\widehat A$ 几何单支。
+
+（viii）若 $A$ 为卓越整环，则 $A$ 的整闭包是各环 $A_{\mathfrak p}$ 的整闭包之交，其中 $\mathfrak p$ 遍历 $A$ 的一切高度为 $1$ 的素理想。
+
+（ix）设 $A$ 为卓越环，$X=\Spec A$，$Z$ 为 $X$ 的闭子集，$U=X-Z$，$i:U\to X$ 为典范嵌入，$\F$ 为凝聚 $\OO_U$-模。则 $\OO_X$-模 $i_*(\F)$ 凝聚，当且仅当每个 $x\in\operatorname{Ass}(\F)$ 都满足
+\[
+ \codim\bigl(\overline{\{x\}}\cap Z,\overline{\{x\}}\bigr)\ge2.
+\]
+特别地，若 $A$ 为整环且 $\F$ 无挠，则 $i_*(\F)$ 凝聚当且仅当 $\codim(Z,X)\ge2$。\transnote{闭包在 $X$ 中取。这个特例的必要性以 $\F\ne0$ 为前提，证明中用到它有一个相伴点；若 $\F=0$，则 $i_*(\F)=0$ 总是凝聚。原印未单列这一退化情形。}
+
+（x）设 $A$ 为卓越局部环。对 $A$ 的每个整商环 $B$，$\widehat B$ 等维。$A$ 等维当且仅当 $\widehat A$ 等维。
+
+这些结果大多已经证明。
+
+（i）由（5.6.3，i）与（7.4.4，i）得第一断言。由（7.4.4）、（7.3.18）、（6.12.7）和（6.12.4）得第二断言。
+
+（ii）由（5.6.1）、（5.6.3，i）、（7.4.4）和（6.12.4）得出。
+
+（iii）结合（i），第一断言已见于（5.6.4）和（7.4.4）；同样结合（i），第二断言已见于（5.6.4）和（7.3.19，iv）。
+
+（iv）由（6.12.4）、（6.13.5）、（6.12.9）与（6.11.8）并结合（ii）得出。
+
+（v）的第一断言来自（7.4.6）；再分别结合（6.5.1）、（6.5.4）、（6.5.3）、（6.3.5）及（6.4.2），即得等式（7.8.3.1）。（v）的末一断言是性质 $(S_n)$ 在 $n=1$ 时的特例（5.7.5）。
+
+（vi）来自（7.7.3）；（vii）来自（7.6.1）、（7.6.2）和（7.6.3）。为证（viii），注意 $A^{(1)}$ 为 $A_{\mathfrak p}$ 对 $A$ 的所有高度 $1$ 的素理想 $\mathfrak p$ 所取的交，由（vi）、（7.8.2，i）及（5.11.2），此环是有限 $A$-代数。由于 $A$ 的整闭包 $A'$ 是有限 $A$-代数，$A'$ 的高度 $1$ 的素理想恰为位于 $A$ 的高度 $1$ 的素理想之上的素理想（5.10.17，iv）；故结论来自（0，23.2.9）。
+
+（ix）的第一断言由（vi）和（5.11.4）得出。第二断言是其特例，只须注意，当 $\F$ 无挠时，$\operatorname{Ass}(\F)$ 仅由 $\Spec A$ 的泛点构成。最后，为证（x），只须注意，由（ii），$B$ 是卓越局部环。$B$ 普遍悬链，且由（vi）普遍日本，故环 $B^{(1)}$ 是有限 $B$-代数（5.11.2）。由（7.2.5，c），这说明 $A$ 严格形式悬链，从而完成了（x）的证明。
+
+\egas{7.8.4}{附注}
+（i）若考虑仅满足定义（7.8.2）的条件（ii）、（iii）的诺特环 $A$，检查前面的证明即可看出，在（7.8.3）中把“卓越”改为“满足（7.8.2，ii及iii）”之后，该条的（ii）、（iii）、（iv）、（v）、（vi）、（vii）仍然成立。\footnote{第四分册清单三A（原印346页）对第二分册原印216页倒数第10行的引号作了订正。替换“卓越”的是整个短语“满足（7.8.2，ii及iii）”。}
+
+（ii）在（5.6.11）中构造的局部悬链环 $A$ 满足定义（7.8.2）的条件（ii）和（iii），却不满足条件（i）。事实上，$A$ 在极大理想 $\mathfrak n C_{\mathfrak n}$ 处的形式纤维显然几何正则；在 $A$ 的其余素理想 $\pp$ 处，它的形式纤维与环 $E$ 在这些素理想处的形式纤维一致。又 $E$ 为有限型 $V$-代数，$V$ 为离散赋值环，因此若取 $k_0$ 的特征为零，$V$ 就是卓越环（7.8.3，iii）。故 $E$ 为卓越环（7.8.3，ii），这就证明 $A$ 满足（7.8.2，ii）。另一方面，$\Spec A$ 中闭点的补集同构于 $\Spec E$ 的一个开集，其仿射开集是卓越环的谱，因而满足（6.12.4，a）的条件（原引（7.8.3，v））。这说明 $A$ 本身满足（6.12.4，a）的条件，因而也满足（6.12.4，c），即条件（7.8.2，iii）。然而 $A$ 不满足（7.8.2，i），因为我们已见（5.6.11），它不是普遍悬链环。
+
+（iii）定义（7.8.2）的条件（i）可以换成下面的条件（由（5.6.10）看来，此条件似乎较弱）：
+
+（i$'$）对 $A$ 的每个极小素理想 $\pp_i$（$1\le i\le r$），以 $A'_i$ 表示整环 $A_i=A/\pp_i$ 的整闭包。对 $A'_i$ 的每个极大理想 $\mm'$，令 $\mm$ 为 $\mm'$ 在 $A$ 中的原像，则
+\begin{equation}
+\dim(A_{\mm})=\dim\bigl((A'_i)_{\mm'}\bigr).\tag{7.8.4.1}
+\end{equation}
+\transnote{等式照原印。左端取整个局部环的维数，使（i$'$）在不同分支维数不同时强于普遍悬链性。例如取域 $k$，令 $A$ 为 $k[x,y,z]/((x)\cap(y,z))$ 在原点处的局部环。它是域上有限型代数的局部化，依（7.8.3，ii、iii）为卓越环；其维数为二，但一维分支 $A/(y,z)$ 已整闭，右端为一。依（5.6.10）作逐分支比较时，左端应为 $\dim(A_{\mm}/\pp_i A_{\mm})$。本条就原印一般性所称的等价，须受此限制。}
+
+事实上，已经看到（附注（i）），仅在（7.8.2）的假设（ii）、（iii）下，（7.8.3）的（ii）、（v）、（vi）和（vii）的相应结论即成立。先由（vi）和（ii）知各 $A'_i$ 满足（7.8.2，ii及iii）。由（v）知各完备化 $\widehat{(A'_i)_{\mm'}}$ 为整环（且整闭）。现取 $A$ 的任一极大理想 $\mm$。对每个使 $\pp_i\subset\mm$ 的 $i$，由（vi），$A_{\mm}/\pp_i A_{\mm}$ 的整闭包为有限 $(A_{\mm}/\pp_i A_{\mm})$-代数，从而是半局部环。它在各极大理想处的局部环形如 $(A'_i)_{\mm'}$，其中 $\mm'$ 为 $A'_i$ 中位于 $\mm/\pp_i$ 上方的素理想（必为极大理想）。由（vii）、上述结果及（7.8.4.1），完备化 $\widehat{A_{\mm}/\pp_i A_{\mm}}$ 模其各极小素理想的商环都具有相同的维数，等于 $\dim A_{\mm}$。因此（7.1.9及7.1.8，b），$A_{\mm}$ 形式悬链，从而普遍悬链（7.1.11）；故对 $A$ 的每个素理想 $\pp$，$A_{\pp}$ 也普遍悬链（5.6.3，i），$A$ 本身遂亦如此。
+
+特别地，若 $A$ 正规，或更一般地，对每个极大理想 $\mm$，$A_{\mm}$ 均单支，则（i$'$）恒成立，因为 $\mm$ 只可能含有一个极小素理想 $\pp_i$（0，16.1.5）。此时可在定义（7.8.2）中略去（i）。再特别地，若 $A$ 为诺特单支局部环，则它卓越当且仅当它的形式纤维几何正则。
+
+（iv）回顾由（7.2.7），Cohen--Macaulay 局部环的商环（特别是正则局部环的商环）也具有（7.8.3，ix及x）的性质。然而，正则环的商环引人注意之处主要在于其上同调性质（第三章第三部分）。
+
+（v）R. Kiehl 已经证明（见 $\mathrm{Err}_{\rm IV}$，25所引文章），若 $k$ 为非离散的完备赋值域，则在 $k^n$ 中零的一邻域内收敛的幂级数所成的环 $k\{\!\{T_1,\ldots,T_n\}\!\}$ 为卓越环。\footnote{作者后出勘误。第四分册清单三B第26项（原印351页）将初印“我们将在后文（第18节）看到”改为归功于 R. Kiehl，其文题见（7.4.8，B）后的作者增补。}
+
+\noindent\textbf{作者后出增补（$\mathrm{Err}_{\rm IV}$，27）。}
+（vi）设 $A$ 为一维诺特局部整环。则它普遍悬链（7.2.9）；因此由（7.3.19），它卓越当且仅当它的形式纤维几何约化，又等价于其完备化 $\widehat A$ 约化，且 $\widehat A$ 的全分式环的各分量域都是 $A$ 的分式域 $K$ 的可分扩张。由（7.6.4）及（7.7.2），这也等价于说 $A$ 是普遍日本环。当 $A$ 为离散赋值环时，$\widehat A$ 也为离散赋值环；此时 $A$ 卓越就是说 $\widehat A$ 的分式域为 $K$ 的可分扩张。若 $K$ 的特征为零，此条件恒成立。\footnote{第四分册清单三B第27项（原印352页）指定在第二分册原印217页倒数第6行之前插入本项。}
+
+\egap{7.8.5}
+若局部诺特预概形 $X$ 有一个由仿射开集组成的覆盖 $(U_\alpha)$，使各 $U_\alpha$ 的环 $A_\alpha$ 均卓越，则称 $X$ \emph{卓越}；此时每个由仿射开集组成的覆盖 $(U_\alpha)$ 均有此性质。
+
+\egas{7.8.6}{命题}
+设 $X$ 为卓越预概形。
+
+（i）若 $f:X'\to X$ 为局部有限型态射，则 $X'$ 卓越。
+
+（ii）若 $X$ 约化，则其正规化 $X'$（II，6.3.8）在 $X$ 上有限。
+
+（iii）集合 $\operatorname{Reg}(X)$、$\operatorname{Nor}(X)$、$U_{R_n}(X)$ 均在 $X$ 中开；对每个凝聚 $\OO_X$-模 $\F$，$U_{C_n}(\F)$、$U_{S_n}(\F)$ 和 $\operatorname{CM}(\F)$ 也都在 $X$ 中开。
+
+这立即由（7.8.3，ii、vi及iv）得出。还应注意，当 $X$ 为卓越预概形时，（7.8.3，ix）按其原来的表述仍然成立。
+
+\subsection{卓越环与奇点消解}
+
+\egap{7.9.1}
+给定局部诺特约化预概形 $X$，若态射 $f:X'\to X$ 满足 $X'$ 正则且 $f$ 固有、双有理，就称 $f$ 为 $X$ 的\emph{消解态射}。若有这样的态射，就说 $X$ 的奇点可以消解，或简称 $X$ 可以消解。例如，若 $A$ 为一维日本环，则 $X=\Spec(A)$ 可以消解。事实上，令 $X'$ 为 $X$ 的正规化，则态射 $X'\to X$ 有限（因而固有）且双有理，而 $X'$ 的局部环为一维整闭环，故为离散赋值环，从而正则。\transnote{原印在此统称局部环为“一维”。在泛点处，局部环为域，维数为零，亦正则；其余点处的局部环才是离散赋值环。}
+
+\egap{7.9.2}
+显然，若 $X$ 可以消解，则 $X$ 的任意开集上诱导的预概形以及 $X$ 的任意局部预概形 $\Spec(\OO_x)$ 都可以消解（II，5.4.2）。另一方面，若 $X$ 可以消解，显然 $X$ 中有一个处处稠密的开集含于 $\operatorname{Reg}(X)$。由这些观察立即可见，若对 $X$ 的每个为整预概形的闭子预概形 $Y$ 以及其上每个整的 $Y$-预概形 $Y'$，只要 $Y'\to Y$ 有限且根式，$Y'$ 就可以消解，则 $X$ 的各仿射开集满足（7.8.2）的条件（iii）。
+
+另一方面，对于局部概形有如下命题。
+
+\egas{7.9.3}{命题}
+设 $A$ 为约化诺特局部环，且 $\Spec(A)$ 可以消解。则典范态射 $\Spec(\widehat A)\to\Spec(A)$ 在 $\Spec(A)$ 的各极大点上的纤维都正则。
+
+置 $X=\Spec(A)$、$X'=\Spec(\widehat A)$，令 $g:X'\to X$ 为典范态射。设 $f:Y\to X$ 为消解态射，置 $Y'=X'\times_XY$，令 $f':Y'\to X'$、$g':Y'\to Y$ 为典范投影，得到交换图
+\[
+\begin{tikzcd}
+ X'\arrow[d,"g"'] & Y'\arrow[l,"f'"']\arrow[d,"g'"] \\
+ X & Y\arrow[l,"f"]
+\end{tikzcd}
+\]
+
+只须证明预概形 $Y'$ 正则。事实上，由于 $f$ 为双有理且有限型，$X$ 中有一个处处稠密的开集 $U$，使 $f$ 的限制 $f^{-1}(U)\to U$ 为同构，且 $f^{-1}(U)$ 在 $Y$ 中处处稠密（I，6.5.5）。因此分别在 $X'$ 的开集 $g^{-1}(U)$ 与 $Y'$ 的开集 $g'^{-1}(f^{-1}(U))$ 上诱导的预概形同构，由此知 $g^{-1}(U)$ 正则，进而 $g$ 在 $X$ 的各极大点上的纤维正则，因为这些点都属于 $U$。
+
+注意 $f'$ 固有（II，5.4.2），特别地，它有限型，故由 $X'$ 诺特知 $Y'$ 诺特。设 $a'$ 为 $X'$ 的闭点。要证 $Y'$ 正则，只须证明对每个 $y'\in f'^{-1}(a')$，局部环 $\OO_{Y',y'}$ 正则。事实上，这便给出 $f'^{-1}(a')\subseteq\operatorname{Reg}(Y')$。由于 $X'$ 是完备局部环的谱且 $f'$ 有限型，$\operatorname{Reg}(Y')$ 在 $Y'$ 中开（6.12.8）；又因 $f'$ 为闭态射，且 $f'^{-1}(a')\subseteq\operatorname{Reg}(Y')$，故在 $X'$ 中有 $a'$ 的一个邻域 $V'$，使得 $f'^{-1}(V')\subseteq\operatorname{Reg}(Y')$。但 $\widehat A$ 为局部环，必有 $V'=X'$，故 $\operatorname{Reg}(Y')=Y'$，命题即得证。
+
+设 $a$ 为 $X$ 的闭点。则 $g^{-1}(a)=\{a'\}$，且剩余域 $k(a)$ 与 $k(a')$ 同构，故 $g'^{-1}(f^{-1}(a))=f'^{-1}(a')$，而 $g'$ 的限制 $f'^{-1}(a')\to f^{-1}(a)$ 是这两个纤维之间的同构。设 $y=g'(y')$，置 $B=\OO_{Y,y}$，令 $\mathfrak n=\mathfrak m_y$ 为 $B$ 的极大理想。上面的论证表明，（诺特）环 $B'=B\otimes_A\widehat A$ 中在 $\mathfrak n$ 上方只有一个极大理想 $\mathfrak n'$，且 $\OO_{Y',y'}=B'_{\mathfrak n'}$。要证局部环 $B'_{\mathfrak n'}$ 正则，只须证明它的完备化正则（0，17.1.5）。按假设 $B$ 正则，故其完备化 $\widehat B$ 也正则。因此，结论由下述引理得出。
+
+\egas{7.9.3.1}{引理}
+设 $A,B$ 为诺特局部环，$\rho:A\to B$ 为局部同态，且环 $B'=B\otimes_A\widehat A$ 诺特。则对 $B'$ 的每个同时位于 $B$ 的极大理想 $\mathfrak n$ 和 $\widehat A$ 的极大理想上方的极大理想 $\mathfrak n'$，$B$ 与 $B'_{\mathfrak n'}$ 的完备化同构。
+
+设 $\mathfrak m$ 为 $A$ 的极大理想，置 $B''=B'_{\mathfrak n'}$。对每个整数 $h>0$，有
+\[
+ B'/\mathfrak m^h B'=B\otimes_A(\widehat A/\mathfrak m^h\widehat A).
+\]
+但 $\widehat A/\mathfrak m^h\widehat A$ 同构于 $A/\mathfrak m^h$，故 $B'/\mathfrak m^hB'$ 同构于 $B/\mathfrak m^hB$，特别地，它是以 $\mathfrak n'/\mathfrak m^hB'$ 为极大理想的局部环。因而 $B''/\mathfrak m^hB''$ 同构于 $(B'/\mathfrak m^hB')_{\mathfrak n'}$，也就 $B$-同构于 $B'/\mathfrak m^hB'$，最终同构于 $B/\mathfrak m^hB$。特别地，$B''$ 的极大理想等于 $\mathfrak nB''$，且由上所述，$B''/\mathfrak n^h B''$ 同构于 $B/\mathfrak n^h$。因为 $\widehat{B''}=\varprojlim_h(B''/\mathfrak n^h B'')$，故得引理，并得（7.9.3）。
+
+\egas{7.9.4}{推论}
+设 $A$ 为诺特局部环。
+
+（i）若对 $A$ 的每个为整环的商环 $B$，$\Spec(B)$ 都可以消解，则 $A$ 的形式纤维均正则。
+
+（ii）设对 $A$ 的每个为整环的商环 $B$ 以及每个包含 $B$ 的整环 $B'$，只要 $B'$ 是有限 $B$-代数且其分式域在 $B$ 的分式域上纯不可分，$\Spec(B')$ 就可以消解。则 $A$ 的形式纤维均几何正则。
+
+由于 $A$ 的每条形式纤维都是 $A$ 的某个为整环的商环在其谱的泛点上的形式纤维，显然（i）是（7.9.3）的直接推论，而（ii）则由（i）和（6.7.7）得出。
+
+\egas{7.9.5}{命题}
+设 $X$ 为局部诺特预概形，且每个在 $X$ 上有限的整预概形 $Y$ 都可以消解。则 $X$ 的仿射开集的环均满足（7.8.2）的条件（ii）、（iii）。若 $X$ 还普遍悬链（5.6.3）（特别地，若 $X$ 局部可浸入一个正则预概形（5.6.4）），则 $X$ 为卓越预概形（7.8.5）。
+
+这由（7.9.4）和（7.9.2）立即得出。
+
+\egas{7.9.6}{附注}
+（7.9.5）的逆命题有可能成立，也就是说，若 $X$ 约化且 $X$ 的各仿射开集的环都满足（7.8.2）的条件（ii）、（iii），则 $X$ 或许可以消解；因而由（7.4.4）和（6.12.4），每个在 $X$ 上局部有限型的约化预概形也可以消解。至少在限于剩余域的特征皆为零的诺特约化预概形时，这是成立的，如广中最近的结果 [35] 所示。广中陈述其结果时采用的假设过强；实际上，他的论证只需 $X$ 的各仿射开集的环满足（7.8.2）的条件（ii）、（iii），并且各剩余域的特征为零。至于一般情形，迄今只知道如何消解完美域上的二维代数概形 [36]。奇点消解在概形的拓扑研究中正日益重要，尤其是在同调性质与同伦性质方面，这使得卓越环和卓越预概形的范畴特别值得关注。\transnote{此段“最近”“迄今”及下段的推测均按本分册出版时的原文译出。}
+
+还可以就此指出，广中上述著作中较为简单的那部分论证表明，不对剩余域的特征加任何假设，而仅对预概形 $X$ 的各局部环使用（7.8.2）的性质（ii）、（iii），即可将 $X$ 的奇点消解问题化归为 $X=\Spec(A)$、$A$ 为完备诺特局部整环的情形。因此，如果日后的结果推翻上述猜想，从而要求对 $X$ 的各局部环给出限制更强的条件，那么几乎只能通过对完备局部环施加限制来实现这一步；大概会是有关它们的剩余域的条件，也许就是 $[k:k^p]<+\infty$（$p$ 为 $k$ 的特征指数）。
+
+\egap{7.9.7}
+一方面，考虑局部诺特预概形范畴的一个满子范畴 $\mathbf C$；另一方面，考虑性质 $\mathbf R(A)$。假定以下条件成立：
+
+$1^\circ$ 对每个 $X\in\mathbf C$，$X$ 上的每个局部有限型预概形均属于 $\mathbf C$。对满足 $\Spec(A)\in\mathbf C$ 的每个诺特环 $A$ 及 $A$ 的每个乘法子集 $S$，有 $\Spec(S^{-1}A)\in\mathbf C$。
+
+$2^\circ$ 对每个 $X\in\mathbf C$，满足 $\mathbf R(\OO_{X,x})$ 的点 $x\in X$ 所成的集合 $U_{\mathbf R}(X)$ 在 $X$ 中开。
+
+$3^\circ$ 对满足 $\Spec(A)\in\mathbf C$ 的每个诺特局部环 $A$ 及 $A$ 的极大理想中的每个正则元 $t$，$\mathbf R(A/tA)$ 蕴含 $\mathbf R(A)$。
+
+于是，对域 $k$ 及属于 $\mathbf C$ 的 $k$-预概形 $Z$，如（7.5.0），以 $\mathbf P(Z,k)$ 表示下述性质：
+
+「对 $k$ 的每个有限扩张 $k'$，$Z\otimes_k k'$ 的所有局部环均满足性质 $\mathbf R$。」
+
+我们还假定 $\mathbf R$ 满足下列条件：
+
+$4^\circ$ 若 $\mathbf P(Z,k)$ 成立，则对 $k$ 的每个有限生成扩张 $k''$，$Z\otimes_k k''$ 的所有局部环均满足性质 $\mathbf R$。
+
+注意，取 $\mathbf C$ 为卓越预概形的范畴，$\mathbf R$ 为（7.5.3）的性质（i）至（viii）之一时，这些条件都成立。条件 $1^\circ$ 来自（7.8.3，ii）；由（7.5.3）的论证，并考虑到每个卓越环都是悬链环，得到条件 $2^\circ$ 和 $3^\circ$。最后，对于条件 $4^\circ$，（i）、（ii）、（iii）的情形由（6.7.1）可得，（iv）、（v）、（vi）由（6.7.7）可得，（viii）由（4.6.1）可得。至于（7.5.3）的性质（vii），相应的性质 $\mathbf P(Z,k)$ 蕴含 $Z$ 局部整（因为 $Z$ 局部诺特），且由（4.5.9）和（4.6.1），分解 $Z$ 为整子预概形之和所得的每个整子预概形都几何整。因此，在此情形也得到上述性质 $4^\circ$。\transnote{原文关于 $Z$ 的每个整分支都几何整的中间断言一般不成立。取 $Z=\Spec\mathbb C$、$k=\mathbb R$：在任一有限扩域上局部环均为域，但 $\mathbb C\otimes_{\mathbb R}\mathbb C\simeq\mathbb C\times\mathbb C$。原结论 $4^\circ$ 可这样验证。给定 $k''/k$，取 $k''$ 的代数闭包 $\Omega$，并在其中取 $k$ 的代数闭包 $\bar k$。$Z_{\bar k}$ 的任一局部环是 $k$ 的有限中间扩张上对应局部环的滤过归纳极限。这些局部环按假设都是整环，过渡局部同态忠实平坦，因而单射，故极限仍是整环。在代数闭域 $\bar k$ 上，任一整代数与扩域 $\Omega$ 的张量积仍是整环（可先取有限型整子代数，再取归纳极限）。故 $Z_\Omega$ 的局部环作为此类张量积的局部化皆为整环。在 $Z_{k''}$ 任一点上取其上方的 $Z_\Omega$ 的一点，由相应的忠实平坦局部同态单射可知原局部环也是整环。}
+
+采用上述记号及假设，有如下命题。
+
+\egas{7.9.8}{命题}
+设 $A$ 为诺特局部环，$k$ 为其剩余域，$B$ 为满足 $\Spec(B)\in\mathbf C$ 的诺特局部环，$\varphi:A\to B$ 为局部同态，使得 $B$ 为平坦 $A$-模。置 $Y=\Spec(A)$、$X=\Spec(B)$，令 $f:X\to Y$ 为 $\varphi$ 所对应的态射。假设：
+
+$1^\circ$ 性质 $\mathbf P(\Spec(B\otimes_A k),k)$ 成立；
+
+$2^\circ$ 对每个有限态射 $Y_1\to Y$，都能消解 $(Y_1)_{\mathrm{red}}$ 的奇点。
+
+那么，对每个 $y\in Y$，性质 $\mathbf P(f^{-1}(y),k(y))$ 成立。
+
+注意，若将 $Y$ 换成某个有限 $A$-代数 $A'$ 在一个极大理想处的局部环之谱，（7.9.8）的条件 $2^\circ$ 仍然成立（7.9.2）。另一方面，根据（7.9.7）的条件 $1^\circ$，$B\otimes_A A'$ 的任何局部化环的谱也属于 $\mathbf C$。于是，如同（7.5.2）论证的第 I）部分，引理（7.3.16.2）表明，我们只须证明，当 $Y$ 为整预概形而 $y$ 为 $Y$ 的泛点时，纤维 $f^{-1}(y)$ 的各局部环均满足 $\mathbf R$。
+
+在此条件下，由假设，存在正则预概形 $Y'$ 和固有双有理态射 $g:Y'\to Y$。由于 $Y'$ 诺特且局部整，$g$ 双有理的假设蕴含 $Y'$ 整。置 $X'=X\times_Y Y'$，于是有交换图
+\[
+\begin{tikzcd}
+X\arrow[d,"f"'] & X'\arrow[l,"g'"']\arrow[d,"f'"]\\
+Y & Y'\arrow[l,"g"]
+\end{tikzcd}
+\tag{7.9.8.1}
+\]
+其中 $f'$ 和 $g'$ 为典范投影。考虑到（7.9.7）的条件 $2^\circ$，与（7.9.3）开头相同的论证表明，只须证明 $U_{\mathbf R}(X')=X'$；进而，以 $a$ 表示 $X$ 的闭点，只须证明 $g'^{-1}(a)\subset U_{\mathbf R}(X')$。现在取 $x'\in g'^{-1}(a)$，置 $z'=f'(x')$，则 $b=g(z')$ 为 $Y$ 的闭点。因此有 $f'^{-1}(z')=f^{-1}(b)\otimes_k k(z')$。又因为 $k(z')$ 为 $k$ 的有限生成扩张（$g$ 固有，因而为有限型），由（7.9.7）的条件 $4^\circ$，$\mathbf P(f^{-1}(b),k)$ 成立的假设蕴含 $\mathbf P(f'^{-1}(z'),k(z'))$ 也成立。而 $\OO_{z'}$ 为正则环，且由（7.9.7）的条件 $1^\circ$ 有 $\Spec(\OO_{x'})\in\mathbf C$，于是引理（7.5.1.1）表明 $\mathbf R(\OO_{X',x'})$ 成立。命题证毕。
+
+\egas{7.9.9}{推论}
+设 $A,B$ 为两个诺特局部环，$\varphi:A\to B$ 为局部同态，使得 $B$ 为平坦 $A$-模。假设 $A$ 为几何单支的整环，且对每个为整环的有限 $A$-代数 $A'$，均能消解 $\Spec(A')$ 的奇点（例如，当 $A$ 的形式纤维几何正则且 $A$ 的剩余域特征为零时，由广中的结果 [35]，该条件成立）。设 $k$ 为 $A$ 的剩余域，并假设 $\Spec(B\otimes_A k)$ 几何逐点整（4.6.9）。那么 $B$ 为整环。
+
+我们取 $\mathbf C$ 为所有局部诺特预概形的范畴，$\mathbf R$ 为「是整环」这一性质，来应用（7.9.8）。（7.5.3）与（7.9.7）的论证表明，在此情形（7.9.7）的条件 $1^\circ$、$2^\circ$、$3^\circ$、$4^\circ$ 都满足。因此，由关于 $B\otimes_A k$ 的假设及命题（7.9.8），沿用该命题的记号，对每个 $y\in Y$，纤维 $f^{-1}(y)$ 都几何逐点整。于是各 $f^{-1}(y)$ 更是约化预概形，而 $A$ 为整环，因而约化，故已可知 $B$ 约化（3.3.5）。还须证明 $X=\Spec(B)$ 不可约。由（7.9.8）的证明，$X'$ 局部整（因为它局部诺特）。态射 $g':X'\to X$ 是满射，故只须证明 $X'$ 不可约；由于 $X'$ 局部整，这也就是说，只须证明 $X'$ 连通。
+
+为此只须证明纤维 $g'^{-1}(a)$ 连通。事实上，若已证得这一点，则 $X'$ 不能为两个非空开预概形 $X'_1,X'_2$ 之和，否则例如可有 $g'^{-1}(a)\cap X'_2=\varnothing$。但 $g'$ 在 $X'_2$ 上的限制 $X'_2\to X$ 是固有的（因为 $X'_2$ 是 $X'$ 的闭子预概形），故 $g'(X'_2)$ 将是 $X$ 中不含闭点 $a$ 的非空闭子集，这是荒谬的。现在 $g'^{-1}(a)=g^{-1}(b)\otimes_k k(a)$。因 $g:Y'\to Y$ 固有且双有理，在 $g$ 的 Stein 分解 $Y'\xrightarrow{v}Y''\xrightarrow{u}Y$（III，4.3.3）中，有限态射 $u$ 也双有理，且 $Y''$ 为整预概形。又因已假设 $A$ 几何单支，由（III，4.3.4）得 $g^{-1}(b)$ 几何连通。推论得证。
+
+\egas{7.9.10}{附注}
+（i）稍后我们将证明（18.8.11），约化局部环 $B$ 为几何单支环的充要条件是：对每个平展态射 $h:X'\to X=\Spec(B)$，以及 $X'$ 中在 $X$ 的闭点之上的每个点 $x'$，$\OO_{X',x'}$ 均为整环。由此可得，若在（7.9.9）中，除了假设 $\Spec(B\otimes_A k)$ 几何逐点整，还假设它几何单支，则可断言 $B$ 几何单支。
+
+（ii）设 $X,Y$ 为两个卓越预概形，$f:X\to Y$ 为平坦态射，并假设对每个有限态射 $Y_1\to Y$ 都能消解 $(Y_1)_{\mathrm{red}}$ 的奇点。取 $\mathbf R$ 为正则性，由（7.9.8）可知，使下述态射在 $f(x)$ 处的纤维几何正则的点 $x\in X$ 所成的集合 $U$ 对一般化稳定：
+\[
+ \Spec\!\left(\OO_x\otimes_{\OO_{f(x)}}k(f(x))\right)\longrightarrow\Spec(k(f(x))).
+\]
+我们不知道此集合是否开（等价地，是否可构造（$0_{\mathrm{III}}$，9.2.5）），即使 $Y$ 是 $\mathbf Z$ 的谱或域 $k$ 上一元多项式环 $k[T]$ 的谱，从而对 $Y$ 所加的「可消解性」条件显然成立，也是如此。
+
+\begin{flushright}（待续。）\end{flushright}
+
+\head{第四卷第二分册：参考文献续表}
+\source{EGAIV.2.pdf，物理第221页，原印第224页。书目序号续前分册}
+\begin{description}[style=nextline,leftmargin=2.8em,labelwidth=2.4em]
+\item[{[33]}] M. Nagata，〈关于素理想的一种链条件〉（Note on a chain condition for prime ideals），\textit{Mem. Coll. Sci. Kyoto}，第32卷（1959），85--90页。
+\item[{[34]}] H. Hironaka，关于射影态射（Les morphismes projectifs）的文章，待刊。
+\item[{[35]}] H. Hironaka，〈零特征域上代数簇的奇点消解〉（Resolution of singularities of an algebraic variety over a field of characteristic zero），\textit{Ann. of Math.}，第79卷（1964），109--326页。
+\item[{[36]}] S. Abhyankhar，〈非零特征 $p$ 的基域上代数曲面的局部一致化〉（Local uniformization of algebraic surfaces over ground fields of characteristic $p\ne0$），\textit{Annals of Math.}，第63卷（1956），491--526页。\footnote{作者后出勘误。第四分册清单三A（物理第345页，原印第346页）嘱将第二分册原印第224页第6行的 \textit{Amer. J. of Math.} 改为 \textit{Annals of Math.}。}\footnote{译校。此处姓氏 Abhyankhar 与题名中的 of algebraic surfaces 照录第二分册。该文作者署名为 Shreeram Abhyankar，题名用 on algebraic surfaces。参见该文 DOI：\texttt{10.2307/1970014}。}
+\item[{[37]}] H. Cartan，巴黎高等师范学校讨论班（Séminaire de l’École Normale Supérieure），第13学年（1960--1961）。
+\item[{[38]}] J.-P. Serre，\textit{代数群与类域}（\textit{Groupes algébriques et corps de classes}），巴黎，Hermann，1959。
+\end{description}
+
+\head{第四卷第二分册原索引}
+\source{EGAIV.2.pdf，物理第222--225页，原印第225--228页。索引按原书顺序排列，右栏为原著条号}
+\section*{记号索引}
+\addcontentsline{toc}{section}{第四卷第二分册记号索引}
+\begin{longtable}{@{}p{.73\linewidth}p{.21\linewidth}@{}}
+\toprule 记号 & 原著条目\\\midrule\endhead
+% 物理222，原印225。
+$\mathfrak S(X)$（$X$ 为预概形） & 2.2.15、4.8.1\\
+$\operatorname{Ass}(\F)$（$\F$ 为 $\OO_X$-模） & 3.1.1\\
+$\operatorname{deg.tr}_K L$（$L$ 为域 $K$ 的扩域） & 4.1\\
+$\lambda_x(\F)$（$\F$ 为 $\OO_X$-模，$x$ 为 $\Supp(\F)$ 的极大点） & 4.7.5\\
+$\Phi(\F)$（$\F$ 为 $\OO_X$-模） & 4.8.1\\
+$\operatorname{codim}(Y,X)$（$Y$ 为预概形 $X$ 的任意子集） & 5.1.3\\
+$\dim(\F)$（$\F$ 为 $\OO_X$-模） & 5.1.12\\
+$\operatorname{coprof}(\F)$、$\operatorname{coprof}(X)$（$X$ 为预概形，$\F$ 为 $\OO_X$-模） & 5.7.1\\
+$\operatorname{coprof}_A(M)$（$A$ 为诺特环，$M$ 为有限型 $A$-模） & 5.7.12\\
+$\mathscr H^0_{X/Z}(\F)$（$X$ 为预概形，$Z$ 为 $X$ 的对特殊化稳定的子集，$\F$ 为 $\OO_X$-模） & 5.9.1\\
+$\rho_{X/Z}$（$X$ 为预概形，$Z$ 为 $X$ 的对特殊化稳定的子集） & 5.9.7\\
+$\operatorname{prof}_T(\F)$（$T$ 为预概形 $X$ 的子集，$\F$ 为 $\OO_X$-模） & 5.10.1\\
+$Z^{(n)}(X)$（$X$ 为预概形，$n$ 为整数，$n\ge0$） & 5.10.13\\
+$A^{(1)}$（$A$ 为诺特整环） & 5.10.17、7.2.1\\
+$\operatorname{gr}^{\bullet}_{\mathcal J}(\F)$（$\F$ 为 $\OO_X$-模，$\mathcal J$ 为 $\OO_X$ 的理想） & 6.10.1\\
+$U_{S_n}(\F)$、$U_{C_n}(\F)$（$\F$ 为 $\OO_X$-模） & 6.11.2\\
+$\operatorname{CM}(\F)$（$\F$ 为 $\OO_X$-模） & 6.11.3\\
+$U_{S_n}(X)$、$U_{C_n}(X)$、$\operatorname{CM}(X)$（$X$ 为预概形） & 6.11.4\\
+$\operatorname{Reg}(X)$、$\operatorname{Sing}(X)$（$X$ 为预概形） & 6.12.1\\
+$U_{R_n}(X)$（$X$ 为预概形） & 6.12.9\\
+$\operatorname{Nor}(X)$（$X$ 为预概形） & 6.13.1\\
+$k\{T_1,\ldots,T_n\}$ & 7.4.8\\
+\bottomrule\end{longtable}
+\section*{术语索引}
+\addcontentsline{toc}{section}{第四卷第二分册术语索引}
+\begin{longtable}{@{}p{.75\linewidth}p{.19\linewidth}@{}}
+\toprule 术语 & 原著条目\\\midrule\endhead
+% 物理223，原印226。
+域上的可分代数 & 4.6.2\\
+完备赋值域上的限制形式幂级数环 & 7.4.8\\
+卓越环 & 7.8.2\\
+形式悬链环 & 7.1.9\\
+形式等维环 & 7.1.1\\
+几何正规的环、几何约化的环、几何正则的环、具有几何性质 $(R_k)$ 的环 & 6.7.6\\
+正规环 & 5.13.5\\
+$\mathbf P$-环 & 7.3.13\\
+具有性质 $(R_k)$ 的环 & 5.8.2\\
+严格等维环 & 7.2.1\\
+严格形式悬链环 & 7.2.6\\
+普遍悬链环 & 5.6.2\\
+集合的子集的反滤子 & 5.10.8\\
+预概形的任意子集的余维数 & 5.1.3\\
+模在一点的余深度、模的余深度、预概形的余深度 & 5.7.1\\
+定义域 & 4.8.4\\
+可分闭域 & 4.3.3\\
+模的相伴素循环、预概形的相伴素循环 & 3.1.1\\
+嵌入相伴素循环 & 3.1.1\\
+模的无冗余分解、约化无冗余分解 & 3.2.5\\
+模中零子模的准素分解 & 3.2.5\\
+模的维数 & 5.1.12\\
+域上预概形的维数 & 4.1.1\\
+域扩张的不可分指数 & 4.7.4\\
+域的准素扩张 & 4.3.1\\
+域在其扩域中的可分代数闭包 & 4.3.4\\
+环在其谱的一点处的形式纤维 & 7.3.13\\
+普遍同胚 & 2.4.2\\
+在一个域上有定义的模同态 & 4.8.4\\
+广中引理 & 5.12.8\\
+模在一点的几何长度 & 4.7.5\\
+环上的整模 & 3.2.4\\
+具有性质 $(S_k)$ 的 $A$-模 & 5.7.2\\
+环上的约化模 & 3.2.2\\
+在一点处为 Cohen--Macaulay 的 $\OO_X$-模、Cohen--Macaulay $\OO_X$-模 & 5.7.1\\
+忠实平坦的 $\OO_X$-模（相对于一个态射） & 2.2.4\\
+在域上几何整的 $\OO_X$-模 & 4.6.19\\
+% 物理224，原印227。
+在域上几何逐点整的 $\OO_X$-模 & 4.6.22\\
+在域上几何约化（或可分）的 $\OO_X$-模 & 4.6.17\\
+在一点处在域上几何约化（或可分）的 $\OO_X$-模 & 4.6.22\\
+在一点处等维的 $\OO_X$-模 & 5.1.12\\
+整的 $\OO_X$-模、在一点处整的 $\OO_X$-模 & 3.2.4\\
+无冗余的 $\OO_X$-模 & 3.2.4\\
+沿一个子预概形法向平坦的 $\OO_X$-模 & 6.10.1\\
+具有性质 $(S_k)$ 的 $\OO_X$-模、在一点处具有性质 $(S_k)$ 的 $\OO_X$-模 & 5.7.2\\
+约化的 $\OO_X$-模、在一点处约化的 $\OO_X$-模 & 3.2.2\\
+$Z$-闭的 $\OO_X$-模、$Z$-纯的 $\OO_X$-模 & 5.9.9\\
+在一点处 $Z$-闭的 $\OO_X$-模、在一点处 $Z$-纯的 $\OO_X$-模 & 5.9.9\\
+约化预概形之间的双有理态射 & 6.15.4\\
+连通态射 & 4.5.5\\
+在一点处为 Cohen--Macaulay 的态射、Cohen--Macaulay 态射 & 6.8.1\\
+在一点处余深度 $\le n$ 的态射、余深度 $\le n$ 的态射 & 6.8.1\\
+在一个域上有定义的态射 & 4.8.4\\
+不可约态射 & 4.5.5\\
+在一点处光滑的态射、光滑态射 & 6.8.1\\
+在一点处正规的态射、正规态射 & 6.8.1\\
+$\mathbf P$-态射 & 7.3.1\\
+在一点处具有性质 $(R_k)$ 的态射、具有性质 $(R_k)$ 的态射 & 6.8.1\\
+在一点处具有性质 $(S_k)$ 的态射、具有性质 $(S_k)$ 的态射 & 6.8.1\\
+拟忠实平坦态射、拟平坦态射 & 2.3.3\\
+在一点处根式的态射 & 6.15.3\\
+在一点处约化的态射、约化态射 & 6.8.1\\
+在一点处正则的态射、正则态射 & 6.8.1\\
+消解态射 & 7.9.1\\
+普遍开态射、普遍双连续态射 & 2.4.2\\
+域扩张的纯不可分重数、可分重数、总重数 & 4.7.4\\
+域上预概形的纯不可分重数、可分重数、总重数 & 4.7.4\\
+一点对 $\OO_X$-模的纯不可分重数（$X$ 为域上的预概形） & 4.7.5\\
+$\OO_X$-模的极大相伴素循环的纯不可分重数（$X$ 为域上的预概形） & 4.7.8\\
+一点（一个极大相伴素循环）对 $\OO_X$-模的总重数（$X$ 为域上的预概形） & 4.7.12\\
+域上预概形的连通分支的几何个数、不可约分支的几何个数 & 4.5.2\\
+$\OO_X$-模的相伴点、预概形的相伴点 & 3.1.1\\
+预概形的 Cohen--Macaulay 点 & 5.7.1\\
+预概形的几何单支点、单支点 & 6.15.1\\
+在余维数 $d-1$ 连通的预概形 & 5.10.8\\
+Cohen--Macaulay 预概形 & 5.7.1\\
+卓越预概形 & 7.8.5\\
+（域上的）几何连通预概形 & 4.5.2\\
+（域上的）几何整预概形 & 4.6.2\\
+（域上的）几何逐点整预概形 & 4.6.9\\
+（域上的）几何不可约预概形 & 4.5.2\\
+（域上的）在一点处几何正规的预概形、几何正规预概形 & 6.7.6\\
+（域上的）几何约化预概形 & 4.6.2\\
+（域上的）在一点处几何约化的预概形 & 4.6.9\\
+（域上的）在一点处几何正则的预概形、几何正则预概形 & 6.7.6\\
+% 物理225，原印228。
+在一点处几何单支的预概形、几何单支预概形 & 6.15.1\\
+在一点处整的预概形 & 3.2.4\\
+无冗余预概形 & 3.2.4\\
+局部可浸入正则概形的预概形 & 5.11.1\\
+逐点整预概形 & 4.6.9\\
+具有性质 $(R_k)$ 的预概形、在一点处具有性质 $(R_k)$ 的预概形 & 5.8.2\\
+（域上的）在一点处具有几何性质 $(R_k)$ 的预概形、具有几何性质 $(R_k)$ 的预概形 & 6.7.6\\
+具有性质 $(S_k)$ 的预概形、在一点处具有性质 $(S_k)$ 的预概形 & 5.7.2\\
+在余维数 $k$ 正则的预概形 & 5.8.2\\
+（域上的）可分预概形 & 4.6.2\\
+（域上的）在一点处可分的预概形 & 4.6.9\\
+在一点处单支的预概形、单支预概形 & 6.15.1\\
+普遍悬链预概形 & 5.6.3\\
+（域上的）普遍约化预概形 & 4.6.2\\
+$\OO_X$-模在一点的深度 & 5.7.1\\
+与诺特局部环的性质 $\mathbf R$ 相伴的第一类性质 $\mathbf P$（第二类性质 $\mathbf P$） & 7.3.10\\
+几何性质 $\mathbf P$ & 7.3.6\\
+奇点消解 & 7.9.1\\
+在一个域上有定义的（预概形的）子集 & 4.8.4\\
+在一个域上有定义的 $\OO_X$-子模 & 4.8.4\\
+$\OO_X$-模的准素 $\OO_X$-子模 & 3.2.4\\
+在一个域上有定义的子预概形 & 4.8.4\\
+预概形的准素闭子预概形 & 3.2.4\\
+$\OO_X$-模的 $Z$-闭包 & 5.9.11\\
+\bottomrule\end{longtable}
+
+\head{第四卷第二分册原目录}
+\source{EGAIV.2.pdf，物理第226--228页，原印第229--231页。右栏为本分册原印页码}
+\begin{longtable}{@{}l p{.69\linewidth}r@{}}
+\toprule & 篇目 & 原印页码\\\midrule\endhead
+% 物理226，原印229。
+第IV章 & 概形与概形态射的局部研究（续） & 5\\
+§2 & 基变换与平坦性 & 5\\
+2.1 & 预概形上的平坦模 & 5\\
+2.2 & 预概形上的忠实平坦模 & 9\\
+2.3 & 平坦态射的拓扑性质 & 14\\
+2.4 & 普遍开态射与平坦态射 & 19\\
+2.5 & 模的性质在忠实平坦下降下的保持 & 22\\
+2.6 & 态射的集合论性质与拓扑性质在忠实平坦下降下的保持 & 27\\
+2.7 & 态射的若干性质在忠实平坦下降下的保持 & 29\\
+2.8 & 一维正则底上的预概形。泛纤维的闭子预概形的闭包 & 33\\
+§3 & 相伴素循环与准素分解 & 36\\
+3.1 & 与一个模相伴的素循环 & 36\\
+3.2 & 无冗余分解 & 40\\
+3.3 & 与平坦性的关系 & 43\\
+3.4 & 层 \texorpdfstring{$\mathcal F/t\mathcal F$}{F/tF} 的性质 & 46\\
+§4 & 代数预概形的基域变换 & 52\\
+4.1 & 代数预概形的维数 & 52\\
+4.2 & 代数预概形上的相伴素循环 & 54\\
+4.3 & 关于域的张量积的回顾 & 58\\
+4.4 & 代数闭域上的不可约预概形和连通预概形 & 59\\
+4.5 & 几何不可约预概形与几何连通预概形 & 61\\
+4.6 & 几何约化的代数预概形 & 68\\
+% 物理227，原印230。
+4.7 & 代数预概形上准素分解中的重数 & 75\\
+4.8 & 定义域 & 80\\
+4.9 & 预概形的子集的定义域 & 84\\
+§5 & 局部诺特预概形的维数、深度与正则性 & 86\\
+5.1 & 预概形的维数 & 86\\
+5.2 & 代数预概形的维数 & 90\\
+5.3 & 模的支集的维数与 Hilbert 多项式 & 92\\
+5.4 & 态射的像的维数 & 93\\
+5.5 & 有限型态射的维数公式 & 94\\
+5.6 & 维数公式与普遍悬链环 & 97\\
+5.7 & 深度与性质 \texorpdfstring{$(S_k)$}{(Sk)} & 103\\
+5.8 & 正则预概形与性质 \texorpdfstring{$(R_k)$}{(Rk)}。Serre 正规性判据 & 107\\
+5.9 & \texorpdfstring{$Z$-纯模与 $Z$-闭模}{Z-纯模与 Z-闭模} & 109\\
+5.10 & 性质 \texorpdfstring{$(S_2)$}{(S₂)} 与 \texorpdfstring{$Z$}{Z}-闭包 & 114\\
+5.11 & 模\texorpdfstring{$\mathscr H^0_{X/Z}(\F)$}{ H⁰(X/Z,F) }的凝聚性判据 & 122\\
+5.12 & 诺特局部环 \texorpdfstring{$A$}{A} 与商环 \texorpdfstring{$A/tA$}{A/tA} 的性质之间的关系 & 126\\
+5.13 & 取归纳极限时保持的性质 & 131\\
+§6 & 局部诺特预概形的平坦态射 & 134\\
+6.1 & 平坦性与维数 & 135\\
+6.2 & 平坦性与射影维数 & 137\\
+6.3 & 平坦性与深度 & 138\\
+6.4 & 平坦性与性质 \texorpdfstring{$(S_k)$}{(Sk)} & 141\\
+6.5 & 平坦性与性质\texorpdfstring{$(R_k)$}{(Rk)} & 143\\
+6.6 & 传递性 & 145\\
+6.7 & 在代数预概形的基变换中的应用 & 145\\
+6.8 & 正则态射、正规态射、约化态射和光滑态射 & 150\\
+6.9 & 泛平坦性定理 & 153\\
+6.10 & 沿闭子预概形法向平坦的模的维数与深度 & 155\\
+6.11 & \texorpdfstring{$U_{S_n}(\F)$ 或 $U_{C_n}(\F)$}{两个点集} 为开集的判据 & 158\\
+6.12 & $\operatorname{Reg}(X)$ 为开集的永田判据 & 163\\
+6.13 & $\operatorname{Nor}(X)$ 为开集的判据 & 168\\
+6.14 & 基变换与整闭包 & 169\\
+6.15 & 几何单支预概形 & 176\\
+% 物理228，原印231。
+§7 & 诺特局部环与其完备化的关系。卓越环 & 182\\
+7.1 & 形式等维性与形式悬链环 & 183\\
+7.2 & 严格形式悬链环 & 187\\
+7.3 & 诺特局部环的形式纤维 & 192\\
+7.4 & 形式纤维性质的保持性 & 198\\
+7.5 & \texorpdfstring{$P$}{P}-态射的一个判据 & 203\\
+7.6 & 应用（一）。局部日本环 & 208\\
+7.7 & 应用（二）。普遍日本环 & 212\\
+7.8 & 卓越环 & 214\\
+7.9 & 卓越环与奇点消解 & 218\\
+ & 参考文献（续） & 224\\
+ & 记号索引 & 225\\
+ & 术语索引 & 226\\
+\bottomrule\end{longtable}
+\begin{flushright}\itshape 收稿于1963年12月15日。\end{flushright}
