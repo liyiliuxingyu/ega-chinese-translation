@@ -1,0 +1,294 @@
+% EGA IV.4，原印280--284页／PDF物理279--283页。
+\subsection{除子与正规化}
+
+\egas{21.8.1}{引理}
+设 \(f:X'\to X\) 为预概形的整态射。对每个常秩为 \(n\) 的局部自由 \(\OO_{X'}\)-模 \(\mathscr E'\) 以及每个 \(x\in X\)，存在 \(x\) 在 \(X\) 中的开邻域 \(U\)，使得若置 \(U'=f^{-1}(U)\)，则
+\[
+ \mathscr E'|U'\simeq\OO_{U'}^{\,n}.
+\]
+
+问题关于 \(X\) 是局部的，故可限于 \(X=\operatorname{Spec}(A)\) 为仿射的情形；此时 \(X'=\operatorname{Spec}(A')\)，其中 \(A'\) 是整的 \(A\)-代数。于是 \(A'\) 是其有限 \(A\)-子代数 \(A'_\lambda\) 的归纳极限。置 \(X'_\lambda=\operatorname{Spec}(A'_\lambda)\)，并以 \(p_\lambda:X'\to X'_\lambda\) 表示结构态射；由（8.5.2）和（8.5.5），存在指标 \(\lambda\) 以及常秩为 \(n\) 的局部自由 \(\OO_{X'_\lambda}\)-模 \(\mathscr E'_\lambda\)，使
+\[
+ \mathscr E'=p_\lambda^*(\mathscr E'_\lambda).
+\]
+显然只须对 \(X'_\lambda\) 和 \(\mathscr E'_\lambda\) 证明引理；换言之，可限于 \(f\) 为有限态射的情形。
+
+置 \(B=\OO_{X,x}\)，并以 \(B'\) 表示仿射概形
+\[
+ X'_0=X'\times_X\operatorname{Spec}(\OO_{X,x})
+\]
+的环。因为 \(B\) 是局部环而 \(B'\) 是有限 \(B\)-代数，\(B'\) 是半局部环（Bourbaki《交换代数》第V章§2第1目命题3）；于是局部自由 \(\OO_{X'_0}\)-模
+\[
+ \mathscr E'_0=\mathscr E'\otimes_{\OO_{X'}}\OO_{X'_0}
+\]
+同构于 \(\OO_{X'_0}^{\,n}\)（Bourbaki《交换代数》第II章§5第3目命题5）。按照（8.1.2，a）的方法，把 \(X'_0\) 视为 \(X'\) 在各 \(f^{-1}(U)\) 上所诱导预概形的射影极限，其中 \(U\) 遍历 \(x\) 的仿射开邻域所成的滤过集，再应用（8.5.2.5），即得所求结论。
+
+\egas{21.8.2}{推论}
+设 \(f:X'\to X\) 为预概形的整态射。则：
+
+\noindent（i）\(R^1f_*(\OO_{X'}^*)=0\)（\(0_{\mathrm{III}}\)，12.2.1）；
+
+\noindent（ii）群 \(\operatorname{Pic}(X')\) 典范同构于 \(H^1(X,f_*(\OO_{X'}^*))\)。
+
+（i）\(R^1f_*(\OO_{X'}^*)\) 是 \(X\) 上预层
+\[
+ U\longmapsto H^1(f^{-1}(U),\OO_{X'}^*)
+\]
+的相伴层（同上）；故它在点 \(x\) 的纤维可由（\(0_{\mathrm I}\)，5.4.7）等同于交换群
+\[
+ \varinjlim_{U\ni x}\operatorname{Pic}(f^{-1}(U)),
+\]
+其中 \(U\) 遍历 \(x\) 的开邻域；对两个开集 \(U\subset U'\)，过渡同态
+\[
+ \operatorname{Pic}(f^{-1}(U'))\longrightarrow
+ \operatorname{Pic}(f^{-1}(U))
+\]
+由（21.3.2.4）定义。现对每个 \(x\in X\)、每个 \(x\) 的开邻域 \(U'\) 以及每个 \(\zeta'\in\operatorname{Pic}(f^{-1}(U'))\)，由（21.8.1），存在 \(x\) 的开邻域 \(U\subset U'\)，使 \(\zeta'\) 在 \(\operatorname{Pic}(f^{-1}(U))\) 中的像为零。因此 \(R^1f_*(\OO_{X'}^*)\) 在 \(x\) 的纤维为零。
+
+（ii）交换群层的复合函子
+\[
+ \mathscr F'\longmapsto\Gamma(X,f_*(\mathscr F'))
+\]
+的 Leray 谱序列（T，2.4）给出低次项正合列（M，XV，6）
+\[
+ 0\longrightarrow H^1(X,f_*(\OO_{X'}^*))
+ \longrightarrow H^1(X',\OO_{X'}^*)
+ \longrightarrow H^0(X,R^1f_*(\OO_{X'}^*)).
+\]
+结论由（i）以及 \(\operatorname{Pic}(X')\) 与 \(H^1(X',\OO_{X'}^*)\) 的同构（\(0_{\mathrm I}\)，5.4.7）得到。
+
+\egas{21.8.3}{命题}
+设 \(f=(\psi,\theta):X'\to X\) 为预概形的整态射。假设对 \(X\) 的每个开集 \(U\)，同态
+\[
+ \Gamma(\theta):\Gamma(U,\OO_X)\longrightarrow
+ \Gamma(U,f_*(\OO_{X'}))
+\]
+把正则元变为正则元；于是同态 \(\theta:\OO_X\to f_*(\OO_{X'})\) 可典范延拓为环层同态
+\[
+ \theta':\mathscr M_X\longrightarrow f_*(\mathscr M_{X'}),
+\]
+并由此得到乘法群层同态
+\[
+ \theta^*:\OO_X^*\longrightarrow f_*(\OO_{X'}^*),
+ \qquad
+ \theta^{\prime *}:\mathscr M_X^*\longrightarrow f_*(\mathscr M_{X'}^*),
+\]
+在取商后又得到同态
+\[
+ \theta^{\prime\prime *}:\mathscr D\!iv_X\longrightarrow
+ f_*(\mathscr D\!iv_{X'}).
+\]
+于是有交换图
+\begin{equation}
+\begin{tikzcd}[column sep=1.65em,row sep=2.7em]
+ 1\arrow[r]&\OO_X^*\arrow[r]\arrow[d,"\theta^*"']&
+ \mathscr M_X^*\arrow[r]\arrow[d,"\theta^{\prime *}"']&
+ \mathscr D\!iv_X\arrow[r]\arrow[d,"\theta^{\prime\prime *}"']&
+ 0\\
+ 1\arrow[r]&f_*(\OO_{X'}^*)\arrow[r]&
+ f_*(\mathscr M_{X'}^*)\arrow[r]&
+ f_*(\mathscr D\!iv_{X'})\arrow[r]&0 ,
+\end{tikzcd}
+\tag{21.8.3.1}
+\end{equation}
+其中两行都正合。
+
+唯一需要验证的是图中第二行的正合性；它由把函子 \(f_*\) 的上同调正合列应用于 \(X'\) 上交换群层的正合列
+\[
+ 1\longrightarrow\OO_{X'}^*
+ \longrightarrow\mathscr M_{X'}^*
+ \longrightarrow\mathscr D\!iv_{X'}
+ \longrightarrow0
+\]
+并结合（21.8.2）而得。
+
+\egas{21.8.4}{推论}
+在（21.8.3）的假设之外，再假设 \(\theta'\) 是环层同构。则
+\[
+ \theta^*:\OO_X^*\longrightarrow f_*(\OO_{X'}^*)
+\]
+为单射，
+\[
+ \theta^{\prime\prime *}:\mathscr D\!iv_X\longrightarrow
+ f_*(\mathscr D\!iv_{X'})
+\]
+为满射，并且 \(\operatorname{Ker}(\theta^{\prime\prime *})\) 同构于 \(\operatorname{Coker}(\theta^*)\)。
+
+这是把蛇形图（Bourbaki《交换代数》第I章§2第4目命题2）应用于图（21.8.3.1）的立即推论。
+
+\egas{21.8.5}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，\(f:X'\to X\) 为整态射；假设存在 \(X\) 中概形稠密的开集 \(U\)，使 \(f^{-1}(U)\) 在 \(X'\) 中概形稠密（参看（20.3.5）），并且 \(f\) 的限制 \(f^{-1}(U)\to U\) 是同构。则：
+
+\noindent（i）同态
+\[
+ \theta':\mathscr M_X\longrightarrow f_*(\mathscr M_{X'})
+\]
+有定义且为双射；同态
+\[
+ \theta^*:\OO_X^*\longrightarrow f_*(\OO_{X'}^*)
+\]
+为单射；同态
+\[
+ \theta^{\prime\prime *}:\mathscr D\!iv_X\longrightarrow
+ f_*(\mathscr D\!iv_{X'})
+\]
+为满射；\(\operatorname{Ker}(\theta^{\prime\prime *})\) 同构于
+\[
+ \mathscr N=\operatorname{Coker}(\theta^*),
+\]
+而乘法群层 \(\mathscr N\) 的支集含于 \(S=X-U\)。
+
+\noindent（ii）再假设集合 \(S\) 离散，并简记 \(\OO'_X=f_*(\OO_{X'})\)。则有交换图
+\begin{equation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzcd}[column sep=1.7em,row sep=3.1em]
+ 1\arrow[r]&
+ \displaystyle\prod_{s\in S}\OO_{X,s}^{\prime *}/\OO_{X,s}^*
+   \arrow[r,"j"]\arrow[d]&
+ \operatorname{Div}(X)\arrow[r]\arrow[d,"l_X"']&
+ \operatorname{Div}(X')\arrow[r]\arrow[d,"l_{X'}"']&0\\
+ 1\arrow[r]&
+ \displaystyle
+ \left(\prod_{s\in S}\OO_{X,s}^{\prime *}/\OO_{X,s}^*\right)
+ \big/\operatorname{Im}\Gamma(X',\OO_{X'}^*)
+   \arrow[r,"j'"']&
+ \operatorname{Pic}(X)\arrow[r]&
+ \operatorname{Pic}(X')\arrow[r]&0 ,
+\end{tikzcd}
+\end{adjustbox}
+\tag{21.8.5.1}
+\end{equation}
+其中两行正合，左边的竖箭头是典范同态。
+
+（i）假设对亚纯函数芽层给出典范同构
+\[
+ \mathscr M'_X\xrightarrow{\sim}f_*(\mathscr M'_{X'})
+\]
+（20.2.2）；再利用典范同构
+\[
+ \mathscr M_X\xrightarrow{\sim}\mathscr M'_X,
+ \qquad
+ \mathscr M_{X'}\xrightarrow{\sim}\mathscr M'_{X'}
+\]
+（20.2.11），即得关于 \(\theta'\) 的断言。（i）的其余断言除 \(\mathscr N\) 的支集之外，均由（21.8.4）得到；关于支集的断言则直接由对 \(U\) 的假设得到。
+
+（ii）把上同调正合列应用于交换群层的两个正合列
+\begin{equation}
+\begin{gathered}
+ 1\longrightarrow\mathscr N\longrightarrow\mathscr D\!iv_X
+ \longrightarrow f_*(\mathscr D\!iv_{X'})\longrightarrow0,\\
+ 1\longrightarrow\OO_X^*\longrightarrow f_*(\OO_{X'}^*)
+ \longrightarrow\mathscr N\longrightarrow1 ,
+\end{gathered}
+\tag{21.8.5.2}
+\end{equation}
+分别得到正合列
+\begin{equation}
+\begin{gathered}
+ 1\longrightarrow\Gamma(X,\mathscr N)\xrightarrow{j}
+ \operatorname{Div}(X)\longrightarrow\operatorname{Div}(X')
+ \longrightarrow H^1(X,\mathscr N),\\
+ \Gamma(X',\OO_{X'}^*)\longrightarrow\Gamma(X,\mathscr N)
+ \xrightarrow{\partial}\operatorname{Pic}(X)
+ \longrightarrow\operatorname{Pic}(X')
+ \longrightarrow H^1(X,\mathscr N),
+\end{gathered}
+\tag{21.8.5.3}
+\end{equation}
+这里利用了典范同构
+\[
+ \operatorname{Pic}(X')\xrightarrow{\sim}
+ H^1(X,f_*(\OO_{X'}^*))
+\]
+（21.8.2）。因为 \(\mathscr N\) 的支集含于 \(X\) 中闭的离散集 \(S\)，故
+\[
+ H^1(X,\mathscr N)=H^1(S,\mathscr N|S)
+ \quad\text{（G，II，4.9.2）},
+\]
+而按上同调的定义（G，II，4.4），
+\[
+ H^1(S,\mathscr N|S)=\prod_{s\in S}H^1(\{s\},\mathscr N_s)=0.
+\]
+同理
+\[
+ \Gamma(X,\mathscr N)=\prod_{s\in S}\mathscr N_s,
+ \qquad
+ \mathscr N_s=\OO_{X,s}^{\prime *}/\OO_{X,s}^*
+\]
+（由第二个正合列（21.8.5.2））。还须说明单射 \(j\) 与 \(j'\)。
+
+事实上，为描述 \(\mathscr N\) 在 \(X\) 上的截面 \(t\)，可取 \(X\) 的一个开覆盖，由 \(U\) 及若干开集 \(U_i\) 组成，并使 \(U_i\cap S\) 只含一点 \(s_i\)，且当 \(i\ne j\) 时有 \(U_i\cap U_j\subset U\)；再对每个 \(i\) 取 \(\mathscr N\) 在 \(U_i\) 上的截面 \(t_i\)，它必满足
+\[
+ (t_i)_{s_i}\in\OO_{X,s_i}^{\prime *}/\OO_{X,s_i}^*,
+ \qquad
+ (t_i)_x=0\quad(x\in U_i-\{s_i\}).
+\]
+芽 \((t_i)_{s_i}\) 来自 \(\OO_{X'}^*\) 在 \(f^{-1}(U_i)\) 上的一个截面 \(u_i\)；也可把 \(u_i\) 视为 \(\mathscr M_{X'}^*\) 在 \(f^{-1}(U_i)\) 上的截面，因而由假设视为 \(\mathscr M_X^*\) 在 \(U_i\) 上的截面。典范地与该截面对应一个截面
+\[
+ d_i\in\Gamma(U_i,\mathscr D\!iv_X).
+\]
+又因在 \(f^{-1}(U\cap U_i)\) 上，\(u_i\) 的限制由假设等同于 \(\OO_X^*\) 在 \(U\cap U_i\) 上的一个截面，所以各 \(d_i\) 在 \(U\cap U_i\) 上的限制全为零。因此，各 \(d_i\) 是同一个除子 \(d\in\operatorname{Div}(X)\) 的限制；这个 \(d\) 就是 \(t\) 在 \(j\) 下的像。
+
+同样，\(t\) 在
+\[
+ \partial:\Gamma(X,\mathscr N)\longrightarrow H^1(X,\OO_X^*)
+\]
+下的像由下述上闭链给出：对每个 \(i\)，在 \(U\cap U_i\) 上取 \(u_i\) 的限制与其在 \(U\cap U_i\) 上所等同的 \(\OO_X^*\)-截面之逆的乘积。由此得到 \(j'(t)\) 的表达式以及图（21.8.5.1）的交换性。
+
+\egas{21.8.6}{附注}
+（i）（21.8.5，i）的适用条件特别在下列情形满足：\(X\) 是仅有有限多个不可约分支的约化局部诺特预概形，\(X'\) 是它的正规化，并且 \(X'\) 也局部诺特（II，6.3.8）。此时 \(\OO_X\)-模 \(\mathscr D\!iv_X\) 是 \(f_*(\mathscr D\!iv_{X'})\) 被 \(\OO_X^*\to f_*(\OO_{X'}^*)\) 的余核 \(\mathscr N\) 所作的一个扩张，而后两者可认为是已知的。\transnote{此处“\(\OO_X\)-模”照录原印；本段实际使用的是交换群层的正合扩张结构。}若再假设 \(X\) 是域 \(k\) 上的（约化）代数曲线，就处在（21.8.5，ii）的适用条件下。
+
+（ii）当（21.8.5，ii）的适用条件满足，并且全局典范同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X',\OO_{X'})
+\]
+还是双射时，满同态
+\[
+ \operatorname{Div}(X)\longrightarrow\operatorname{Div}(X'),
+ \qquad
+ \operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(X')
+\]
+的核彼此同构。
+
+（iii）当（21.8.5，ii）的适用条件满足时可见，同态
+\[
+ \operatorname{Div}(X)\longrightarrow\operatorname{Div}(X')
+\]
+只有在对每个 \(s\in S\) 都有
+\[
+ \OO_{X,s}^{\prime *}=\OO_{X,s}^*
+\]
+时才可能单射（此时它也是双射）。对一个使环 \(\OO'_{X,s}\) 为局部环的 \(s\in S\)（考虑到 \(X'=\operatorname{Spec}(\OO'_X)\)（II，1.3），这表示 \(s\) 上方只有一个点 \(s'\in X'\)），这必然蕴含剩余域 \(k(s)\) 与 \(k(s')\) 相等，并且
+\[
+ 1+\mathfrak m_s=1+\mathfrak m_{s'}.
+\]
+因此它最终等价于关系 \(\OO'_{X,s}=\OO_{X,s}\)；又考虑到假设，这还等价于：\(s\) 在 \(X\) 中有一个开邻域 \(V\)，使态射 \(f^{-1}(V)\to V\) 为同构。
+
+在一般情形，环 \(\OO'_{X,s}\) 是半局部环（当 \(f\) 有限时这是显然的；一般情形则由（\(0_{\mathrm{IV}}\)，23.2.6）得到）。典范同态
+\[
+ \OO_{X,s}^*\longrightarrow\OO_{X,s}^{\prime *}
+\]
+在取商后定义乘法群同态
+\[
+ k(s)^*\longrightarrow\prod_j k(s'_j)^*,
+\]
+其中 \(s'_j\) 是 \(X'\) 中位于 \(s\) 上方的点（数目大于1）。显然，这个同态只有当 \(k(s)\) 和所有 \(k(s'_j)\) 都等于二元域 \(\mathbf F_2\) 时才可能为双射。此外，若此条件成立，还须乘法群 \(1+\mathfrak m_s\) 的像为 \(1+\mathfrak r\)，其中 \(\mathfrak r\) 是 \(\OO'_{X,s}\) 的根基；换言之，须有 \(\mathfrak m_s=\mathfrak r\)。这蕴含
+\[
+ \OO'_{X,s}\otimes_{\OO_{X,s}}k(s)
+\]
+是若干与 \(k(s)\) 同构的域的直积（当 \(f\) 有限时，这蕴含它在各点 \(s'_j\) 处非分歧（17.4.1））。例如，若 \(X\) 的剩余域没有一个同构于 \(\mathbf F_2\)，则典范同态
+\[
+ \operatorname{Div}(X)\longrightarrow\operatorname{Div}(X')
+\]
+只有在 \(f\) 为同构时才可能为双射。在典范同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X',\OO_{X'})
+\]
+为双射的情形，由上文及（ii）可知，在前述讨论中可把同态
+\[
+ \operatorname{Div}(X)\longrightarrow\operatorname{Div}(X')
+\]
+换成
+\[
+ \operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(X').
+\]

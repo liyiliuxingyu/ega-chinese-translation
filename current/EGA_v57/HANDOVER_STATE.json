@@ -1,0 +1,46 @@
+{
+  "edition": 57,
+  "previous_tex_sha256": "c6b5fc4e2d1c157593bc03179dad634eba3047442f5a82c7e673a10748714ad8",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 288,
+    "printed_page": 289,
+    "description": "下一处是第四章第四分册物理第288页（原印第289页）第21.10小节‘正余维1循环的逆像与直像’导言及（21.10.1）。"
+  },
+  "parent_head": "951c50c81a32dc5a9d7c84bcddfa714c25481e04",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.9小节，自（21.9.1）至附注（21.9.13）末。含13个主条、3处编号公式、一幅交换图及1条作者原脚注；无译者改读。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [283, 288],
+    "printed_pages": [284, 289],
+    "end": "附注（21.9.13）末；同页随后开始21.10"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 52,
+      "section_physical_pages": [5, 52],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40, 46],
+      "tex_sha256": "8d993bf88de6dfb29319170a066b742bb1d3f466c671dbf698f1714e38efc4f4",
+      "pdf_sha256": "671440269d6422f8664af47cb835dcabd73f9242deac6db5eef636bc834ad82e"
+    },
+    "main": {
+      "pages": 2084,
+      "section_physical_pages": [1756, 1804],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791, 1797],
+      "tex_sha256": "717cf40f6603d0ad96d58d1112ba77ef204aa6c7b15b0817eee5a73644b2be19",
+      "pdf_sha256": "8b5b558270d970d905721aa5d88434ef4f55ccf73b15b8fcd43c6c1649d61b95"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "sha256": "40b944b41dff188f824717f6af2800237d1e1d4fe483240c73b4f0075fd0fc19",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.10至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v56/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
