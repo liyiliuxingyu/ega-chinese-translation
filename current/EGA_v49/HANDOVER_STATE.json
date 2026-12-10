@@ -1,0 +1,45 @@
+{
+  "edition": 49,
+  "previous_tex_sha256": "a50935bf5dea727b369fae24729f9ecd750ea7df56aefde110a794043fc95bb7",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 257,
+    "printed_page": 258,
+    "description": "下一处是第四章第四分册物理第257页（原印第258页）第21.2小节‘除子与可逆分式理想’及（21.2.1）。"
+  },
+  "parent_head": "9341fe22ebbfb5d113e6d7f9c943cbbd92c1eb16",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21节的节题、未编号导言和第21.1小节，自（21.1.1）至（21.1.10）证明末。原印第255至258页，含10个主条、14处编号公式，无原注或独立交换图。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [254, 257],
+    "printed_pages": [255, 258],
+    "end": "（21.1.10）证明末"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 8,
+      "section_physical_pages": [5, 8],
+      "subsection_start_pages": [5, 5],
+      "tex_sha256": "93ffeecbd035890fa229c250d935af10a4853ec01ce16ac3c2f22cbc8ac71ae7",
+      "pdf_sha256": "2e47c4c4ea422d3767468dbf7fada5a4738049197395048b959f13a4aaa1abf8"
+    },
+    "main": {
+      "pages": 2040,
+      "section_physical_pages": [1756, 1760],
+      "subsection_start_pages": [1756, 1757],
+      "tex_sha256": "e81e20433efd98b19910d4cc7bcd83dff5eecf79317d203e5d2f5a0452959773",
+      "pdf_sha256": "7374bb1438f8dfc28e0a3fef4d46ef098fae69f623790374c45a150510af4d68"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.2至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v48/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}

@@ -1,0 +1,128 @@
+% EGA IV.4，原印255页／PDF物理254页，紧接（20.6.9）末。
+\section{除子}
+\setcounter{subsection}{-1}
+\subsection{导言}
+关于本节的内容，见第20节导言中的说明。至于除子的整体性质，读者可参阅第五章中专门讨论除子的那一节。
+
+\subsection{赋环空间上的除子}
+\egap{21.1.1}
+设 $(X,\OO_X)$ 为赋环空间，$\mathcal M_X$ 为 $X$ 上亚纯函数芽层（20.1.3），$\mathcal M_X^*$ 为 $X$ 上正则亚纯函数芽的（乘法群）层（20.1.8）。显然，$\OO_X$ 的可逆截面芽的（乘法群）层 $\OO_X^*$，典范地等同于 $\mathcal M_X^*$ 的一个（乘法群）子层。
+
+\egas{21.1.2}{定义}
+称商层（交换群层）
+\[
+ \mathscr D\!iv_X=\mathcal M_X^*/\OO_X^*
+\]
+为 $X$ 上的\emph{除子层}；这个层在 $X$ 上的截面称为 $X$ 上的\emph{除子}，它们组成一个交换群，记为 $\operatorname{Div}(X)$。对 $\mathcal M_X^*$ 在 $X$ 上的每个截面 $f$（换言之，对 $X$ 上的每个正则亚纯函数（20.1.8）），称 $f$ 在典范同态
+\[
+ \Gamma(X,\mathcal M_X^*)\longrightarrow\Gamma(X,\mathscr D\!iv_X)
+\]
+下的像为 $f$ 的\emph{除子}，记作 $\operatorname{div}(f)$（或 $\operatorname{div}_X(f)$）。
+
+除子 $D$ 的\emph{支集}是满足 $D_x\ne0$ 的点 $x\in X$ 所成的闭集，记为 $\operatorname{Supp}(D)$。
+
+对 $X$ 的每个开集 $U$，显然有 $\mathcal M_X^*|U=\mathcal M_U^*$、$\OO_X^*|U=\OO_U^*$，从而 $\mathscr D\!iv_X|U=\mathscr D\!iv_U$；因此，层 $\mathscr D\!iv_X$ 等于预层 $U\mapsto\operatorname{Div}(U)$。当 $X=\Spec(A)$ 仿射时，以 $\operatorname{Div}(A)$ 代替 $\operatorname{Div}(\Spec(A))$。
+
+% 原印256页／PDF物理255页。
+\egap{21.1.3}
+我们始终以加法记号书写 $X$ 上的除子群 $\operatorname{Div}(X)$。对 $X$ 上两个正则亚纯函数 $f,g$，于是有
+\begin{align}
+ \operatorname{div}(fg)&=\operatorname{div}(f)+\operatorname{div}(g), \tag{21.1.3.1}\\
+ \operatorname{div}(f^{-1})&=-\operatorname{div}(f). \tag{21.1.3.2}
+\end{align}
+由定义，对 $X$ 上每个正则亚纯函数 $f$，有等价关系
+\begin{equation}
+ \operatorname{div}(f)=0\quad\Longleftrightarrow\quad
+ f\in\Gamma(X,\OO_X^*), \tag{21.1.3.3}
+\end{equation}
+因而对 $X$ 上两个正则亚纯函数 $f,g$，有
+\begin{equation}
+ \operatorname{div}(f)=\operatorname{div}(g)\quad\Longleftrightarrow\quad
+ fg^{-1}\in\Gamma(X,\OO_X^*). \tag{21.1.3.4}
+\end{equation}
+
+\egap{21.1.4}
+现设 $\mathcal L$ 为可逆 $\OO_X$-模，$s$ 为 $\mathcal L$ 在 $X$ 上的一个正则亚纯截面（20.1.8）。每个 $x\in X$ 都有开邻域 $U$，使 $\mathcal L|U$ 同构于 $\OO_U$，从而 $\mathcal M_X(\mathcal L)|U$ 同构于 $\mathcal M_X|U$；在这样的一个同构下，$s|U$ 对应于截面 $f\in\Gamma(U,\mathcal M_X^*)$。由于 $\mathcal L|U$ 到 $\OO_U$ 的任意两个同构只相差乘以 $\Gamma(U,\OO_X^*)$ 的一个元素（$0_{\rm I}$，5.4.3），$\Gamma(U,\mathscr D\!iv_X)$ 的元素 $\operatorname{div}(f)$ 与所选同构无关。显然，当 $U$ 变化时，这些元素是 $\mathscr D\!iv_X$ 在 $X$ 上某一截面的限制；称此截面为 $s$ 的\emph{除子}，记作 $\operatorname{div}(s)$（这样的除子未必形如 $\operatorname{div}(g)$，其中 $g$ 是 $X$ 上的正则亚纯函数；见（21.2.9））。当 $\mathcal L=\OO_X$ 时，$\operatorname{div}(s)$ 的这个定义与（21.1.2）的定义一致。
+
+若 $\mathcal L,\mathcal L'$ 是两个可逆 $\OO_X$-模，而 $s$（分别地，$s'$）是 $\mathcal L$（分别地，$\mathcal L'$）在 $X$ 上的正则亚纯截面，则立即有
+\begin{align}
+ \operatorname{div}(s\otimes s')&=\operatorname{div}(s)+\operatorname{div}(s'), \tag{21.1.4.1}\\
+ \operatorname{div}(s^{\otimes n})&=n\,\operatorname{div}(s)\qquad(n\in\mathbf Z), \tag{21.1.4.2}
+\end{align}
+（$s^{-1}$ 是（20.1.10）所定义的 $\mathcal L^{-1}$ 在 $X$ 上的正则亚纯截面）；又对 $\mathcal L$ 在 $X$ 上两个正则亚纯截面 $s,s'$，有
+\begin{equation}
+ \operatorname{div}(s)=\operatorname{div}(s')\quad\Longleftrightarrow\quad
+ s'=ts\quad\text{且}\quad t\in\Gamma(X,\OO_X^*). \tag{21.1.4.3}
+\end{equation}
+
+\egap{21.1.5}
+层 $\mathscr S(\OO_X)$（20.1.3）在开集 $U\subset X$ 上的截面是 $\Gamma(U,\OO_X)$ 的正则元；它是 $\mathcal M_X^*$ 的一个幺半群子层，并且可写成
+\begin{equation}
+ \mathscr S(\OO_X)=\OO_X\cap\mathcal M_X^*. \tag{21.1.5.1}
+\end{equation}
+
+% 原印257页／PDF物理256页。
+若以 $\mathscr S(\OO_X)^{-1}$ 表示如下层：它在 $U$ 上的截面是 $\Gamma(U,\mathcal M_X)$ 中 $\Gamma(U,\mathscr S(\OO_X))$ 各元素的逆，则显然有
+\[
+ \Gamma(U,\mathscr S(\OO_X))\cap
+ \Gamma(U,\mathscr S(\OO_X)^{-1})=\Gamma(U,\OO_X^*),
+\]
+因而
+\begin{equation}
+ \mathscr S(\OO_X)\cap\mathscr S(\OO_X)^{-1}=\OO_X^*. \tag{21.1.5.2}
+\end{equation}
+
+\egas{21.1.6}{定义}
+称 $\mathscr S(\OO_X)$ 在 $\mathscr D\!iv_X$ 中的典范像 $\mathscr D\!iv_X^+$ 为 $\mathscr D\!iv_X$ 的\emph{正除子子层}；它在 $X$ 上的截面称为 $X$ 上的\emph{正除子}，其集合记为 $\operatorname{Div}^+(X)$。
+
+由于 $\mathscr S(\OO_X)$ 是一个（乘法）幺半群层，有
+\begin{equation}
+ \operatorname{Div}^+(X)+\operatorname{Div}^+(X)\subset\operatorname{Div}^+(X), \tag{21.1.6.1}
+\end{equation}
+而另一方面，由（21.1.5.2）及（21.1.3.3）有
+\begin{equation}
+ \operatorname{Div}^+(X)\cap\bigl(-\operatorname{Div}^+(X)\bigr)=\{0\}. \tag{21.1.6.2}
+\end{equation}
+这两个关系表明，$\operatorname{Div}^+(X)$ 是群 $\operatorname{Div}(X)$ 上一个与其群结构相容的序结构的正元集合；将这个序关系记作 $D\le D'$。换言之，有
+\begin{equation}
+ D\ge0\quad\Longleftrightarrow\quad D\in\operatorname{Div}^+(X). \tag{21.1.6.3}
+\end{equation}
+以下总假定 $\operatorname{Div}(X)$ 赋有此序结构。显然 $\mathscr D\!iv_X^+|U=\mathscr D\!iv_U^+$，从而 $\Gamma(U,\mathscr D\!iv_X^+)=\operatorname{Div}^+(U)$；因此可说，群层 $\mathscr D\!iv_X$ 具有一个有序群层结构。在点 $x$ 处的茎 $(\mathscr D\!iv_X^+)_x$ 是群 $(\mathscr D\!iv_X)_x$ 的一个子幺半群，且是某个与群结构相容的序结构的全体非负元；对 $X$ 上的除子 $D$，说 $D\ge0$ 等价于说对每个 $x\in X$ 都有 $D_x\ge0$。
+
+由定义，对 $X$ 上每个正则亚纯函数 $f$，有
+\begin{equation}
+ \operatorname{div}(f)\ge0\quad\Longleftrightarrow\quad
+ f\in\Gamma(X,\mathscr S(\OO_X)), \tag{21.1.6.4}
+\end{equation}
+换言之，$\operatorname{div}(f)\ge0$ 意味着 $f$ 是 $\OO_X$ 的一个正则截面，亦即 $\OO_X$ 的一个在 $M(X)$ 中可逆的截面。
+
+更一般地，给定 $X$ 上的除子 $D$，关系 $\operatorname{div}(f)\ge D$ 等价于下列条件：对 $X$ 的每个满足 $D|U=\operatorname{div}(g)$ 的开集 $U$，其中 $g\in\Gamma(U,\mathcal M_X^*)$，存在 $\Gamma(U,\OO_X)$ 的正则元 $t$，使 $f|U=tg$。
+
+\egap{21.1.7}
+设 $\mathcal L$ 为可逆 $\OO_X$-模，$s$ 为 $\mathcal L$ 在 $X$ 上的一个正则亚纯截面；则有
+\begin{equation}
+ \operatorname{div}(s)\ge0\quad\Longleftrightarrow\quad
+ s\in\Gamma(X,\mathcal L)\cap
+ \Gamma\bigl(X,(\mathcal M_X(\mathcal L))^*\bigr), \tag{21.1.7.1}
+\end{equation}
+这立即由定义（21.1.4）和（21.1.6）得到。
+
+\egas{21.1.8}{命题}
+设 $X$ 为局部诺特预概形，$D$ 为 $X$ 上的除子。假定对每个满足 $\operatorname{depth}(\OO_{X,x})=1$ 的 $x\in X$，都有 $D_x\ge0$（分别地，$D_x=0$）。则 $D\ge0$（分别地，$D=0$）。
+
+问题在 $X$ 上是局部的，故可设 $D=\operatorname{div}(f)$，其中 $f$ 为 $X$ 上的正则亚纯函数；关系 $D_x\ge0$ 等价于 $x\in\operatorname{dom}(f)$。因此假设意味着：若 $T=X\setminus\operatorname{dom}(f)$，则对每个 $x\in T$ 都有 $\operatorname{depth}(\OO_{X,x})\ge2$（因为 $\operatorname{dom}(f)$ 含有 $X$ 的极大点）。由（5.10.5），限制同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X\setminus T,\OO_X)
+\]
+为双射；故存在 $\OO_X$ 在 $X$ 上的截面 $s$，使 $f=s|_{X\setminus T}$。但由 $T$ 的定义，这蕴含 $T=\varnothing$，从而 $f=s$ 且 $D\ge0$。关于关系 $D_x=0$ 的断言，依据（21.1.6.2）将以上结论应用于 $-D$，即立即得到。
+
+% 原印258页／PDF物理257页。
+\egas{21.1.9}{推论}
+设 $X$ 为局部诺特预概形，$D$ 为 $X$ 上的除子，并令 $S$ 为 $D$ 的支集。则对 $S$ 的每个极大点 $x$，有 $\operatorname{depth}(\OO_{X,x})=1$。
+
+事实上，置 $X_1=\Spec(\OO_{X,x})$；由（20.2.11）和（20.3.6），层 $\mathcal M_{X_1}^*$ 由 $\mathcal M_X^*$ 诱导，故可限于 $X=X_1$ 的情形。这时因为 $x\in S$ 且 $x$ 是 $S$ 的极大点，必有 $S=\{x\}$。若此时 $\operatorname{depth}(\OO_{X,x})\ne1$，由（21.1.8）便可推出 $D=0$，这与 $S$ 的定义矛盾。
+
+\egas{21.1.10}{命题}
+设 $A$ 为诺特局部环。$\operatorname{Div}(A)=0$ 的充要条件是 $\operatorname{depth}(A)=0$（换言之，$A$ 的极大理想 $\mathfrak m$ 属于 $\operatorname{Ass}(A)$（0，16.4.6））。
+
+事实上，$\operatorname{Div}(A)=0$ 意味着 $A$ 的每个正则元都可逆，也就是说 $\mathfrak m$ 的所有元素都是零因子；这正意味着 $\mathfrak m\in\operatorname{Ass}(A)$（Bourbaki，《交换代数》，第IV章，§1，第1条，命题2的推论3）。
