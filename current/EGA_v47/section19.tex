@@ -1,0 +1,1406 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第四分册：正则浸入与法向平坦性}}
+\title{代数几何基础\\[.8em]第四章第四分册：正则浸入与法向平坦性}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第四十七版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{18}
+\head{第四章第四分册　概形与概形态射的局部研究（完）}
+\renewcommand{\newscope}{IV-19}
+% EGA IV.4 物理184–192／原印185–193；原印194页起为19.3。
+\section{正则浸入与法向平坦性}
+本节一方面研究预概形的正则浸入（16.9.2）$Y\to X$，特别是 $X$ 和 $Y$ 在同一预概形 $S$ 上平坦的情形。另一方面，本节对 $M$-正则序列与法向平坦性作若干补充，尤其将推广 H.~Hironaka 在其奇点消解理论中建立的若干平坦性结果 [35]。
+
+\subsection{正则浸入的性质}
+\begingroup
+\newcommand{\idealK}{\mathfrak K}
+\newcommand{\sheafK}{\mathscr K}
+\egas{19.1.1}{命题}
+设 $X$ 为局部诺特预概形，$j:Y\to X$ 为浸入，$y$ 为 $Y$ 的一个正则点。则 $j$ 在 $y$ 处为正则浸入的充要条件是 $X$ 在 $j(y)$ 处正则。
+
+鉴于（16.9.10），只须证明以下推论。
+
+\egas{19.1.2}{推论}
+设 $A$ 是诺特局部环，$\frJ$ 是 $A$ 的理想，并设商环 $B=A/\frJ$ 正则。则 $A$ 正则的充要条件是理想 $\frJ$ 正则。
+
+\emph{证明。}若 $A$ 正则，则已知 $\frJ$ 由 $A$ 的一组正则参数系中的一部分生成（0，17.1.9），故 $\frJ$ 正则。反之，若 $\frJ$ 正则，$(x_i)_{1\le i\le r}$ 是生成 $\frJ$ 的 $A$-正则序列，则 $(x_i)$ 是 $A$ 的一组参数系的一部分（0，16.4.1），故由（0，17.1.7）得到 $A$ 正则。
+
+\egas{19.1.3}{定义}
+设 $X$ 为预概形，$Y$ 为其子预概形，$U$ 为 $X$ 中含 $Y$ 的开集，且 $Y$ 由 $\OO_U$ 的理想 $\J$ 定义。设 $\J/\J^2$ 为局部自由的 $\OO_U/\J$-模（若 $Y$ 拟正则地浸入 $X$，即如此）。对每个 $y\in Y$，称自由 $\OO_{U,y}/\J_y$-模 $\J_y/\J_y^2$ 的秩为 \emph{$Y$ 在 $X$ 中于 $y$ 处的横截余维}，记作 $\operatorname{codim}_y^*(Y,X)$。若 $f:Z\to X$ 为像是 $Y$ 的浸入，同样称子预概形 $Y$ 在 $X$ 中于 $f(z)$ 处的横截余维为 $f$ 在 $z\in Z$ 处的横截余维。
+
+\egas{19.1.4}{命题}
+设 $X$ 为局部诺特预概形，$Y$ 为正则浸入 $X$ 的子预概形。则对每个 $y\in Y$，有
+\begin{equation*}
+ \operatorname{codim}_y^*(Y,X)=\operatorname{codim}_y(Y,X).\tag{19.1.4.1}
+\end{equation*}
+
+\emph{证明。}由（5.1.3.2），$\operatorname{codim}_y(Y,X)$ 是各局部环 $A=\OO_{X,z}$ 的维数的最小值，其中 $z$ 遍历 $Y$ 中含 $y$ 的不可约分支的泛点。每个这样的 $z$ 均在 $y$ 于 $X$ 中的任何邻域内，故 $\J_z/\J_z^2$ 为自由 $A/\J_z$-模，其秩为 $n=\operatorname{codim}_y^*(Y,X)$。\transnote{此处原印写“自由 $A$-模”，依（19.1.3）及本证下文，标量环应为 $A/\J_z$。}只须证明 $\dim(A)=n$。因 $z$ 为 $\J$ 所定义的子预概形 $Y$ 的极大点，$\dim(\OO_{X,z}/\J_z)=0$，故 $\J_z$ 是诺特局部环 $A$ 的定义理想。又由 $\J$ 拟正则的假设，$\J_z^m/\J_z^{m+1}$ 为秩 $\binom{m+n-1}{n-1}$ 的自由 $A/\J_z$-模。设阿廷环 $A/\J_z$ 的长度为 $r$，则 $\J_z^m/\J_z^{m+1}$ 的长度为 $r\binom{m+n-1}{n-1}$，因而 $A$ 对 $\J_z$-预进滤过的 Hilbert--Samuel 多项式的次数正是 $n$，命题得证（0，16.2.3）。\transnote{二项式计数对应 $n>0$。若 $n=0$，由 Nakayama 引理知 $\J_z=0$，于是 $A=A/\J_z$ 是阿廷环，维数即为零。}
+
+根据（19.1.4），今后论及正则浸入 $X$ 的子预概形 $Y$ 时，即使 $X$ 不局部诺特，我们也把“横截余维”简称为“余维”。
+
+\egas{19.1.5}{命题}
+（i）浸入 $j:Y\to X$ 是开浸入的充要条件为它正则，且在每一点处的余维为零。
+
+（ii）设 $f:Y\to X$ 为正则（分别地，拟正则）浸入，$g:X'\to X$ 为平坦态射，$Y'=Y\times_X X'$。则 $f'=f_{(X')}:Y'\to X'$ 为正则（分别地，拟正则）浸入，且对每个 $y'\in Y'$，若 $y$ 是 $y'$ 在 $Y$ 中的投影，则 $f'$ 在 $y'$ 处的余维等于 $f$ 在 $y$ 处的余维。反之，若 $f$ 是浸入而 $g:X'\to X$ 忠实平坦且拟紧，则 $f'$ 为拟正则浸入蕴含 $f$ 为拟正则浸入。
+
+（iii）若 $f:Y\to X$ 和 $g:Z\to Y$ 是正则浸入，则 $f\circ g:Z\to X$ 是正则浸入。对每个 $z\in Z$，$f\circ g$ 在 $z$ 处的余维等于 $g$ 在 $z$ 处的余维与 $f$ 在 $g(z)$ 处的余维之和。此外，典范同态列（16.2.7.1）
+\begin{equation*}
+ 0\longrightarrow g^*(\N_{Y/X})\longrightarrow\N_{Z/X}
+  \longrightarrow\N_{Z/Y}\longrightarrow0\tag{19.1.5.1}
+\end{equation*}
+正合，且对每个 $z\in Z$，存在 $z$ 在 $Z$ 中的一个邻域，使此列限制在该邻域内劈裂。
+
+（iv）设 $X$ 为局部诺特预概形，$f:Y\to X$ 和 $g:Z\to Y$ 为两个浸入，$z\in Z$。以下条件等价。
+
+a）$g$ 在 $z$ 处为正则浸入，且 $f$ 在 $g(z)$ 处为正则浸入。
+
+b）$g$ 和 $f\circ g$ 在 $z$ 处都是正则浸入。
+
+c）$f\circ g$ 在 $z$ 处为正则浸入，$f$ 在 $g(z)$ 处为正则浸入，且将典范同态列（19.1.5.1）限制到 $z$ 在 $Z$ 中的某个充分小的开邻域后，它正合且劈裂。
+
+（v）设 $X$ 为局部诺特预概形，$f:Y\to X$ 和 $g:Z\to Y$ 为两个浸入，$z\in Z$。设 $y=g(z)$ 为 $Y$ 的正则点，$x=f(g(z))$ 为 $X$ 的正则点（由（19.1.1），这蕴含 $f$ 在 $g(z)$ 处为正则浸入）。则 $f\circ g$ 在 $z$ 处为正则浸入的充要条件是 $g$ 在 $z$ 处为正则浸入。
+
+\emph{证明。}（i）是（16.1.10）的另一种说法。为证（ii）的第一项断言，可设 $Y$ 是由正则（分别地，拟正则）理想 $\J$ 定义的 $X$ 的闭子预概形。则 $Y'$ 是由理想 $g^*(\J)\OO_{X'}$ 定义的 $X'$ 的闭子预概形（I，4.4.5），这里由于 $g$ 平坦，该理想可与 $g^*(\J)$ 等同。将 $X$ 换为充分小的仿射开集，可设 $\J$ 有形成正则（分别地，拟正则）序列的生成元 $f_i$，它们是 $\OO_X$ 在 $X$ 上的截面。若 $(f_i)$ 正则，由（0，15.2.5），生成 $g^*(\J)\OO_{X'}$ 的序列 $(f_i\otimes1)$ 也正则。对拟正则序列的相应结论由 $g$ 的平坦性与判据（16.9.4）立即得出。同样，若 $g$ 忠实平坦且拟紧，$g^*(\J)$ 拟正则，则由（2.5.2），$\J$ 为有限型。由平坦性有 $g^*(\J)/g^*(\J)^2=g^*(\J/\J^2)$。因 $g^*(\J/\J^2)$ 按假设局部自由（16.9.4），故 $\J/\J^2$ 也局部自由（2.5.2）。最后，由 $g$ 忠实平坦（2.2.7），$g^*(\J)$ 满足（16.9.4）的条件（iii）蕴含 $\J$ 也满足该条件。因此由（16.9.4），$\J$ 拟正则。
+
+为证（iii），同样可设 $Y,Z$ 为 $X$ 的闭子预概形，分别由 $\OO_X$ 的理想 $\J,\sheafK$ 定义，其中 $\J\subset\sheafK$。还可设 $\J$ 在 $X$ 上有截面 $f_i$（$1\le i\le m$）生成 $\J$，且对 $1\le i\le m$，$f_i$ 在 $\OO_X/(\sum_{j=1}^{i-1}f_j\OO_X)$ 上定义的自同态单射；并设 $\sheafK/\J$ 在 $X$ 上有截面 $\bar f_i$（$m+1\le i\le n$）生成 $\sheafK/\J$，且对 $m+1\le i\le n$，由 $\bar f_i$ 在
+\[
+ (\OO_X/\J)\Big/\Big(\sum_{j=m+1}^{i-1}\bar f_j(\OO_X/\J)\Big)
+\]
+上定义的自同态单射。对每个 $z\in Z$，取 $z$ 在 $X$ 中的开邻域 $U$，使得对 $m+1\le i\le n$，有 $\sheafK$ 在 $U$ 上的截面 $f_i$，其在 $\Gamma(U,\sheafK/\J)$ 中的类为 $\bar f_i|U$。则上面写出的商限制到 $U$ 后同构于
+\[
+ \OO_U\Big/\Big((\J|U)+\sum_{j=m+1}^{i-1}f_j\OO_U\Big)
+ =\OO_U\Big/\Big(\sum_{j=1}^{i-1}f_j\OO_U\Big).
+\]
+故 $(f_i)_{1\le i\le n}$ 在 $\OO_U$ 中正则。它生成 $\sheafK|U$，因而证明了（iii）的第一项断言。\transnote{原印第187页重复写出前一个商时，求和项中漏印系数 $\bar f_j$，依前一式和后一同构补入。该页前段生成的扩张理想有一处结构层下标原作 $X$，依平坦拉回订为 $X'$。}
+
+为证明（iii）的最后一项断言，沿用同样的记号。由（16.9.5），可设 $f_i$ 在 $\sheafK/\sheafK^2$ 中的像 $t_i$（$1\le i\le n$）组成该 $\OO_X/\sheafK$-模的一组基。同理，可设 $1\le i\le m$ 的 $t_i$ 是 $\OO_X/\sheafK$-模 $g^*(\J/\J^2)$ 的一组基的典范像，而 $m+1\le i\le n$ 的 $t_i$ 在 $(\sheafK/\J)/(\sheafK/\J)^2$ 中的典范像 $\bar t_i$ 组成该 $\OO_X/\sheafK$-模的一组基。（iii）得证。
+
+再证（iv）。由（iii），a）蕴含 c）。证明 c）蕴含 a）。仍置 $A=\OO_{X,f(g(z))}$，故 $\OO_{Y,g(z)}=A/\frJ$，$\OO_{Z,z}=A/\idealK$，其中 $\frJ\subset\idealK$。按假设，$\frJ,\idealK$ 为 $A$ 的正则理想，且有劈裂正合列
+\[
+ 0\longrightarrow\frJ/\frJ\idealK\longrightarrow\idealK/\idealK^2
+ \longrightarrow(\idealK/\frJ)/(\idealK/\frJ)^2\longrightarrow0
+\]
+（参见（16.2.7））。故有 $\idealK$ 中的元素 $f_j$（$1\le j\le r+s$），其在 $\idealK/\idealK^2$ 中的像 $f'_j$ 组成该 $A/\idealK$-模的一组基，而且指标 $j\le r$ 的那些 $f_j$ 属于 $\frJ$，它们在 $\frJ/\frJ\idealK$ 中的像组成该 $A/\idealK$-模的一组基。因此所有 $f_j$（$1\le j\le r+s$）生成 $\idealK$，前 $r$ 个 $f_j$ 生成 $\frJ$，这里使用了 $A$ 诺特（Bourbaki，《交换代数》，第二章，§3，第2号，命题5）。因 $\idealK$ 是正则理想，由（16.9.5），序列 $(f_j)_{1\le j\le r+s}$ 正则。按定义，$f_{r+1},\ldots,f_{r+s}$ 在 $\idealK/\frJ$ 中的像因而构成 $A/\frJ$ 中的正则序列。这就证明了（iv）中 c）蕴含 a）。\transnote{原印最后说是“在这个 $A/\frJ$-模中”的正则序列。此处所需且从复合序列定义直接推出的是这些元素在环 $A/(f_1,\ldots,f_r)=A/\frJ$ 中构成正则序列，且生成理想 $\idealK/\frJ$。}
+
+最后，鉴于（16.9.10），（v）以及（iv）中 a）和 b）的等价性立即由下一推论得到。
+
+\egas{19.1.6}{推论}
+设 $A$ 为诺特局部环，$\frJ,\idealK$ 为包含于其极大理想 $\mathfrak m$ 的两个理想，$\frJ\subset\idealK$。置 $A'=A/\frJ$，$\idealK'=\idealK/\frJ$。则有以下结论。
+
+（i）若 $\frJ,\idealK'$ 为正则理想，则 $\idealK$ 也是正则理想。
+
+（ii）若 $\idealK,\idealK'$ 为正则理想，则 $\frJ$ 也是正则理想。
+
+（iii）设 $A$ 和 $A'=A/\frJ$ 是正则环。则理想 $\idealK$ 正则的充要条件是 $\idealK'$ 正则。
+
+\emph{证明。}（i）是（19.1.5，iii）的特例。为证（ii），考虑典范满同态
+\[
+ u:\idealK/\idealK^2\longrightarrow \idealK'/\idealK'^2=\idealK/(\idealK^2+\frJ).
+\]
+按假设，$\idealK/\idealK^2$ 与 $\idealK'/\idealK'^2$ 均为自由 $A/\idealK$-模，记其秩分别为 $p+q$ 和 $q$。因此 $u$ 的核为投射 $A/\idealK$-模（Bourbaki，《代数》，第二章，第3版，§2，第2号，命题4）。因 $A/\idealK$ 为诺特局部环，这个核是秩 $p$ 的自由模（$0_{\mathrm{III}}$，10.1.3）。换言之，$\idealK/\idealK^2$ 有一组基，其前 $p$ 个元素组成 $(\idealK^2+\frJ)/\idealK^2$ 的一组基。由 Nakayama 引理，这又表明 $\idealK$ 有一组生成元 $(f_i)_{1\le i\le p+q}$，在 $A$ 中构成正则序列，且其前 $p$ 项 $(f_i)_{1\le i\le p}$ 均属于 $\frJ$。只须证明此子序列生成 $\frJ$。记它生成的理想为 $\frJ'\subset\frJ$。考虑环 $A/\frJ'$，便知只须证明以下引理。
+
+\egas{19.1.6.1}{引理}
+设 $B$ 为诺特局部环，极大理想为 $\mathfrak n$，$(g_j)_{1\le j\le q}$ 是由 $\mathfrak n$ 中元素组成的 $B$ 中的正则序列，$\mathfrak b$ 为它生成的理想，$\mathfrak c\subset\mathfrak b$ 为一个理想，且 $g_j$ 在 $B/\mathfrak c$ 中的典范像在此环中仍构成正则序列。则 $\mathfrak c=0$。
+
+\emph{证明。}当 $q=0$ 时引理显然。对 $q$ 归纳。把归纳假设用于环 $B/g_1B$ 及 $g_j$（$2\le j\le q$）、$\mathfrak c$ 在此商环中的典范像，得到 $\mathfrak c\subset g_1 B$。设 $\mathfrak d$ 为由满足 $g_1 x\in\mathfrak c$ 的 $x\in B$ 组成的理想，则 $\mathfrak c=g_1\mathfrak d$。按假设 $g_1$ 在 $B/\mathfrak c$ 中正则，故必有 $\mathfrak d=\mathfrak c$，于是 $\mathfrak c=g_1\mathfrak c$。因 $\mathfrak c$ 有限型而 $g_1$ 属于 $B$ 的根基，由 Nakayama 引理得到 $\mathfrak c=0$。
+
+最后证明（19.1.6，iii）。由（i）和（19.1.2），只须证明若 $\idealK$ 正则，则 $\idealK'$ 正则。注意 $\frJ$ 正则（19.1.2），对自由 $A/\frJ$-模 $\frJ/\frJ^2$ 的秩 $q$ 归纳。若 $q=0$，由 Nakayama 引理，$\frJ=0$，断言显然。因 $A$ 和 $A/\frJ$ 正则，已知 $\frJ$ 由 $A$ 的某组正则参数系中 $q$ 个元素生成（0，17.1.9）。故若 $f$ 是其中一个生成元，则 $A_1=A/fA$ 正则且 $f\notin\mathfrak m^2$（0，17.1.8）。设 $\frJ_1,\idealK_1$ 是 $\frJ,\idealK$ 在 $A_1$ 中的典范像，故 $\frJ_1\subset\idealK_1$ 且 $A_1/\frJ_1=A/\frJ$。因此 $A_1/\frJ_1$ 正则，而 $\frJ_1$ 为正则理想（19.1.2）。
+
+证明 $\idealK_1$ 是 $A_1$ 的正则理想。因 $\idealK$ 是 $A$ 的正则理想，只须证明 $f$ 属于 $\idealK$ 的某组正则生成元。由（16.9.5），为此只须证明 $f$ 在 $\idealK/(\idealK^2+\mathfrak m\idealK)=\idealK/\mathfrak m\idealK$ 中的像属于此 $A/\mathfrak m$-向量空间的某组基，亦即 $f\notin\mathfrak m\idealK$。这的确由 $f\notin\mathfrak m^2$ 得到。此时 $\frJ_1/\frJ_1^2$ 是秩 $q-1$ 的自由 $A_1/\frJ_1$-模。由归纳假设，$\idealK'_1=\idealK_1/\frJ_1$ 是 $A_1/\frJ_1$ 的正则理想。在 $A/\frJ$ 与 $A_1/\frJ_1$ 的典范同构下 $\idealK'$ 与 $\idealK'_1$ 等同，故 $\idealK'$ 正则。证毕。
+
+\egas{19.1.7}{注记}
+（i）我们不知道两个拟正则浸入的复合是否拟正则。
+
+（ii）设 $X$ 为局部赋环空间。对 $\OO_X$ 的每个理想 $\J$，$\OO_X/\J$ 是有限型的，因而其支集在 $X$ 中闭（$0_{\mathrm I}$，5.2.2）。于是可以像（I，4.1.3）和（I，4.2.1）那样定义 $X$ 的（局部闭的）赋环子空间及浸入的概念，其中子空间由某个 $\OO_U$ 的理想 $\J$ 定义，$U$ 是 $X$ 的开集。拟正则浸入、正则浸入以及横截余维的定义因而原样适用。（19.1.5，i至iv）的结果也仍然成立，但在（ii）的第二项断言及（iv）中假设 $\OO_X$ 凝聚且各局部环 $\OO_{X,x}$ 诺特。在（ii）中，$Y'$ 应定义为由 $\OO_{X'}$ 的理想 $g^*(\J)$ 所定义的赋环子空间。证明无需更改。\transnote{原印引（19.1.4，i至iv），又写“（i）的第二项断言”。（19.1.4）不分项，列（i）至（v）的命题是（19.1.5）；其中含“第二项断言”的平坦下降部分是（ii）。正文据此订读。前项“我们不知道”为作者发表时的说明。}
+
+\egap{19.1.8}
+我们已经指出过（特别在（16.9.6，ii）），对于非诺特环，环中元素的“正则序列”概念并不具备使其适用的那些性质。当时新近的研究似乎表明，在这种情形下，应取代正则序列概念的是具有下述性质的序列 $\mathbf f=(f_1,\ldots,f_n)$：外代数复形 $K_\bullet(\mathbf f,M)$\transnote{原印第189页作 $K_0(\mathbf f,M)$。这里讨论各正次数的同调，依所引（III，1.1.3）、（III，1.1.4），指整个复形。}（III，1.1.3）在正次数上的同调为零（参见（III，1.1.4））。特别参见 A.~Grothendieck，《代数几何讨论班》，1966年，即将出版。\transnote{“即将出版”是原作者在本册出版时的书目说明。}
+
+\subsection{横截正则浸入}
+\egas{19.2.1}{定义}
+设 $u:X\to S$ 是预概形态射，$\F$ 是拟凝聚 $\OO_X$-模。若 $\OO_X$ 在 $X$ 上的一列截面 $(f_i)_{1\le i\le n}$ 是 $\F$-正则序列，且对 $0\le i\le n$，各 $\OO_X$-模
+\[
+ \F\Big/\Big(\sum_{1\le j\le i}f_j\F\Big)
+\]
+在 $S$ 上平坦，则称 $(f_i)$ \emph{相对于 $S$（或相对于 $u$）横截 $\F$-正则}。\transnote{原印称 $f_i$ 为 $\F$ 的截面。对一般模并无将模截面乘以 $\F$ 的运算。依 $\F$-正则性的定义以及这里的商模，订为 $\OO_X$ 的截面。$i=0$ 的商为 $\F$ 本身。}设 $\J$ 为 $\OO_X$ 的拟凝聚理想，$x\in\Supp(\OO_X/\J)$。若 $x$ 有一个开邻域 $U$，使 $\J$ 在 $U$ 上有一有限列截面 $(f_i)$ 相对于 $S$ 横截 $\OO_U$-正则，并生成 $\J|U$，则称 $\J$ \emph{在 $x$ 处相对于 $S$（或相对于 $u$）横截正则}。
+
+对 $A$-代数 $B$ 中的理想 $\frJ$，若 $\J=\widetilde{\frJ}$ 在 $\Spec(B)$ 中 $V(\frJ)$ 的每一点处相对于 $S=\Spec(A)$ 横截正则，便称 $\frJ$ \emph{相对于 $A$ 横截正则}。
+
+\egas{19.2.2}{定义}
+设 $S$ 为预概形，$X,Y$ 为两个 $S$-预概形，$u:Y\to X$ 为一个是浸入的 $S$-态射。若 $u(y)$ 在 $X$ 中有邻域 $V$，使 $u$ 所对应的 $X$ 的子预概形在 $u(Y)\cap V$ 上诱导的子预概形由 $\OO_V$ 的某个理想定义，且该理想在 $u(y)$ 处相对于 $S$ 横截正则，则称 $u$ \emph{在 $y\in Y$ 处是相对于 $S$ 的横截正则浸入}。
+
+显然，在 $Y$ 中使一个浸入相对于 $S$ 横截正则的点组成 $Y$ 的开集。若此集等于 $Y$，就简称 $u$ 为\emph{相对于 $S$ 的横截正则浸入}。
+
+若 $S\to T$ 平坦，$\OO_X$ 的理想 $\J$ 在 $x\in X$ 处相对于 $S$ 横截正则，则它在该点也相对于 $T$ 横截正则（$0_{\mathrm I}$，6.2.1）。故相对于 $S$ 在 $y\in Y$ 处横截正则的 $S$-浸入 $Y\to X$，在该点也是相对于 $T$ 横截正则的 $T$-浸入。
+
+\egas{19.2.3}{命题}
+设 $S$ 为预概形，$X,Y$ 为两个 $S$-预概形，$u:Y\to X$ 为一个 $S$-浸入，在 $y\in Y$ 处相对于 $S$ 横截正则。则对每个基变换 $S'\to S$，置 $X'=X\times_S S'$、$Y'=Y\times_S S'$，所得浸入 $u'=u_{(S')}:Y'\to X'$ 在 $y$ 之上的每个点 $y'\in Y'$ 处相对于 $S'$ 横截正则。
+
+此结论立即由定义及（0，15.1.15）得到。
+
+\egas{19.2.4}{命题}
+设 $S$ 为预概形，$X,Y$ 为两个 $S$-预概形，$u:Y\to X$ 为一个是浸入的 $S$-态射。假设 $S$ 和 $X$ 都局部诺特，或者结构态射 $g:X\to S$ 和 $h:Y\to S$ 都局部有限表示。设 $y\in Y$，$s$ 为其在 $S$ 中的像。则下列条件等价。
+
+a）$u$ 在 $y$ 处相对于 $S$ 横截正则。
+
+b）$g,h$ 分别在 $u(y),y$ 的邻域内平坦，且若置 $X_s=g^{-1}(s)$、$Y_s=h^{-1}(s)$，则浸入 $u_s:Y_s\to X_s$ 在 $y$ 处正则。
+
+b'）$g,h$ 分别在 $u(y),y$ 的邻域内平坦。对每个基变换 $S'\to S$，若置 $X'=X\times_S S'$、$Y'=Y\times_S S'$，则浸入 $u'=u_{(S')}:Y'\to X'$ 在 $y$ 之上的每个 $Y'$ 的点处正则。
+
+c）$h$ 在 $y$ 的一个邻域内平坦，且浸入 $u$ 在 $y$ 的一个邻域内正则。
+
+c'）$h$ 在 $y$ 的一个邻域内平坦，且浸入 $u$ 在 $y$ 的一个邻域内拟正则。
+
+\emph{证明。}（19.2.3）已证明无须有限性假设就有 a）蕴含 b'），而 b'）显然蕴含 b）。证明 b）蕴含 c）。问题在 $X,S$ 上都是局部的，故可设 $Y$ 为由 $\OO_X$ 的拟凝聚理想 $\J$ 定义的 $X$ 的闭子预概形，$u$ 为典范注入。由 $\OO_X/\J$ 对 $g$ 平坦及（$0_{\mathrm I}$，6.1.2），序列
+\[
+ 0\longrightarrow\J\otimes_{\OO_S}k(s)\longrightarrow\OO_X\otimes_{\OO_S}k(s)
+ \longrightarrow(\OO_X/\J)\otimes_{\OO_S}k(s)\longrightarrow0
+\]
+正合。因此 $Y_s$ 是由 $\OO_{X_s}=\OO_X\otimes_{\OO_S}k(s)$ 的理想 $\J_s$ 定义的 $X_s$ 的闭子预概形，且 $\J_s$ 可与 $\J\otimes_{\OO_S}k(s)=\J/\mathfrak m_s\J$ 等同，这里在纤维上理解。
+
+取 $\J$ 在 $y$ 于 $X$ 中的一个邻域上的一有限列截面 $(f_i)$，使它们在 $\J_y/(\mathfrak m_s\J_y+\J_y^2)$ 中的像组成该 $\OO_{X,y}/(\mathfrak m_s\OO_{X,y}+\J_y)$-模的一组基。按 b），该模是自由的。由于 $X_s$ 局部诺特，由（16.9.11）、（16.9.5）以及假设 b），像 $(f_i)_s=f_i\otimes1$ 是 $\J_s=\J\otimes_{\OO_S} k(s)$ 在 $y$ 于 $X_s$ 中某个邻域上的截面，构成正则序列且生成 $\J_s$ 在该邻域的限制。因 $\mathfrak m_s\OO_{X,y}$ 包含于 $\OO_{X,y}$ 的根基，且在所考虑的两种情形下 $\J_y$ 都是 $\OO_{X,y}$ 的有限型理想，由 Nakayama 引理，$(f_i)_y$ 也生成 $\J_y$。在这两种情形下 $\J$ 都是 $\OO_X$ 的有限型理想，故 $y$ 在 $X$ 中有一个邻域 $U$，使 $f_i|U$ 生成 $\J|U$（$0_{\mathrm I}$，5.2.2）。
+
+这样，当 $S,X$ 都局部诺特时，由（0，15.1.16）得 b）蕴含 c）；当 $g,h$ 都局部有限表示时，由（11.3.8）得同一结论。在后一情形，（11.3.8）还证明了 c）和 c'）的等价性；当 $X,S$ 局部诺特时，此等价性由（0，15.1.11）立即得到。最后，假设 c）成立，为证 a），仍可设 $Y$ 是 $\J$ 定义的 $X$ 的闭子预概形。按假设，$\J$ 在 $y$ 于 $X$ 中的某个邻域 $U$ 上有正则截面序列 $(f_i)$ 生成 $\J|U$，且 $h$ 在相应邻域内平坦。为见 c）蕴含 a），在 $S,X$ 局部诺特的情形再用（0，15.1.16），而在 $g,h$ 局部有限表示的情形用（11.3.8）即可。\transnote{原印末句引（0，15.1.6），该引理只论一个正则元诱导的分次映射。这里所需的是同页已经引用的（0，15.1.16），其 b）蕴含 a）给出各个中间商的平坦性。}
+
+\egas{19.2.5}{注记}
+（i）若从条件 b）删去 $h$ 在 $y$ 附近平坦的假设，则修改后的条件不再蕴含 a）。只须取 $S$ 为非域的局部环的谱，$s$ 为 $S$ 的闭点，并令 $Y=X_s$ 即可。
+
+（ii）设 $Y$ 为由 $\OO_X$ 的拟凝聚理想 $\J$ 定义的 $X$ 的闭子预概形。在（19.2.4）的证明中已经说明，当其中的等价条件成立时，对 $\J$ 在 $y$ 于 $X$ 中一个邻域上的任一族截面 $(f_i)$，若其在 $\J_y/(\mathfrak m_s\J_y+\J_y^2)$ 中的像组成该 $\OO_{X,y}/(\mathfrak m_s\OO_{X,y}+\J_y)$-模的一组基，则 $y$ 在 $X$ 中有一个开邻域 $U$，使 $f_i|U$ 满足定义（19.2.1）的条件。
+
+\egas{19.2.6}{推论}
+设 $S,X$ 都局部诺特，或者 $g,h$ 都局部有限表示。又设纤维 $X_s,Y_s$ 分别在 $u(y),y$ 处正则，态射 $g,h$ 分别在 $u(y),y$ 的邻域内平坦。则浸入 $Y\to X$ 在 $y$ 处横截正则。
+
+\emph{证明。}由（19.1.1），浸入 $Y_s\to X_s$ 在 $y$ 处正则，应用（19.2.4，b）即得。\transnote{原印在推论结论及证明中都将点写作 $x$；按本条假设，浸入源中的点是 $y$。}
+
+\egas{19.2.7}{命题}
+（i）每个开 $S$-浸入均相对于 $S$ 横截正则。\transnote{本句照原印。依（19.2.1），即使取空正则序列，$i=0$ 的商仍是 $\OO_X$。因此对于开浸入 $Y\hookrightarrow X$，本句须在 $Y$ 对 $S$ 平坦时理解。反例为 $S=\Spec k[t]$，$X=Y=\Spec k$ 取原点为结构态射；恒等是开浸入，但 $k$ 在 $k[t]$ 上不平坦。}
+
+（ii）设 $f:Y\to X$ 为 $S$-浸入，$g:S'\to S$ 为态射。置 $X'=X_{(S')}$、$Y'=Y_{(S')}$、$f'=f_{(S')}:Y'\to X'$。若 $f$ 相对于 $S$ 横截正则，则 $f'$ 相对于 $S'$ 横截正则。若 $g$ 忠实平坦，并且 $X,Y$ 均在 $S$ 上局部有限表示，则逆命题成立。
+
+（iii）若 $f:Y\to X$ 和 $g:Z\to Y$ 为相对于 $S$ 横截正则的浸入，则 $f\circ g:Z\to X$ 也如此。
+
+（iv）设 $X$ 为 $S$-预概形，$f:Y\to X$ 和 $g:Z\to Y$ 为两个 $S$-浸入。设 $S,X$ 都局部诺特，或者 $X,Y,Z$ 都在 $S$ 上局部有限表示。若 $g$ 和 $f\circ g$ 在 $z\in Z$ 处相对于 $S$ 横截正则，则 $f$ 在 $g(z)$ 处相对于 $S$ 横截正则。
+
+（v）在（iv）的一般条件下，设 $X,Y$ 在 $S$ 上平坦，$Y_s$ 在 $g(z)$ 处正则，$X_s$ 在 $f(g(z))$ 处正则。若 $f\circ g$ 在 $z$ 处横截正则，则 $g$ 在此点也横截正则。\transnote{这里 $s$ 是 $z$ 在 $S$ 中的像。原印对 $X_s$ 的点也写作 $g(z)$，依（19.1.5，v）订为 $f(g(z))$。}
+
+\emph{证明。}原文称（i）是直接的（参见本条译注）。（ii）的第一项断言由（19.2.3）立即得到。为证第二项断言，应用（19.2.4）。因 $X',Y'$ 在 $S'$ 上局部有限表示，由此判据先得 $X',Y'$ 在 $S'$ 上平坦，从而 $X,Y$ 在 $S$ 上平坦（2.5.1）。另一方面，对每个 $s\in S$，取其上方一点 $s'\in S'$，按假设 $Y'_{s'}\to X'_{s'}$ 是正则浸入。由（19.1.5，ii），$Y_s\to X_s$ 也是正则浸入，因为这些纤维局部诺特，浸入 $Y_s\to X_s$ 的正则性与拟正则性此时等价。
+
+为证（iii），归约到 $Z$ 是 $Y$ 的闭子预概形且 $Y$ 是 $X$ 的闭子预概形。如（19.1.5，iii），构造定义 $Z$ 的 $\OO_X$-理想的一组生成元。为证（iv），注意由假设与（19.2.4）先知 $X,Y,Z$ 在相应点附近均对 $S$ 平坦。若 $s$ 为 $z$ 在 $S$ 中的像，只须在已知 $g_s:Z_s\to Y_s$ 与 $f_s\circ g_s$ 在 $z$ 处正则时，证明 $f_s:Y_s\to X_s$ 在 $g(z)$ 处正则；此结论来自（19.1.5，iv）。\transnote{原印证明（iv）时说 $f_s$ 在 $z$ 处正则，按 $f_s$ 的源和命题原述应为 $g(z)$。}最后，（v）的论证与（iv）相同。由（19.2.4，b），对 $f\circ g$ 的假设已蕴含 $Z$ 在 $z$ 附近对 $S$ 平坦，$X,Y$ 按假设也对 $S$ 平坦。故只须由 $f_s\circ g_s$ 在 $z$ 处正则推出 $g_s$ 在该点正则。由对 $X_s,Y_s$ 的假设，这正是（19.1.5，v）。
+
+\egas{19.2.8}{命题}
+设 $X$ 为 $S$-预概形，$Y$ 为由 $\OO_X$ 的拟凝聚理想 $\J$ 定义的闭子预概形，$u:Y\to X$ 为典范注入。若 $u$ 相对于 $S$ 横截正则，则 $\OO_X$-模 $\J^n$ 和 $\J^n/\J^m$（$0\le n<m$）在 $Y$ 的各点均对 $S$ 平坦。对每个基变换 $S'\to S$，若 $X'=X_{(S')}$、$Y'=Y_{(S')}$、$u'=u_{(S')}$，则对每个 $n>0$ 有同构
+\[
+ \mathscr{G}\!r_n(u')\simeq\mathscr{G}\!r_n(u)\otimes_{\OO_S}\OO_{S'} .
+\]
+
+\emph{证明。}按假设 $\OO_X$ 和 $\OO_X/\J$ 在 $Y$ 的各点对 $S$ 平坦，且 $\J^n/\J^{n+1}$ 是局部自由的 $\OO_X/\J$-模（16.9.3），因而在 $Y$ 各点对 $S$ 平坦。于是第一项断言由（$0_{\mathrm I}$，6.1.2）得到，第二项由（11.2.9.2）得到。
+
+下面的命题推广并具体化了（17.16.1）。
+
+\egas{19.2.9}{命题}
+设 $f:X\to S$ 为态射，$x\in X$，$s=f(x)$。设 $f$ 在 $x$ 处有限表示，并在 $x$ 处为 Cohen--Macaulay 态射（6.8.1）。则 $X$ 有一个含 $x$ 的子预概形 $Y$，具有下列性质。
+
+（i）典范注入 $j:Y\to X$ 相对于 $S$ 横截正则。
+
+（ii）$g=f\circ j:Y\to S$ 为 Cohen--Macaulay 态射。鉴于（i），这等价于说 $g$ 的所有纤维 $g^{-1}(g(y))$ 都是 Cohen--Macaulay 预概形。
+
+（iii）$x$ 为 $Y_s=g^{-1}(s)$ 的极大点。
+
+\emph{证明。}置 $X_s=f^{-1}(s)$。按假设，环 $\OO_{X_s,x}$ 为 Cohen--Macaulay 环。设 $(t_i)_{1\le i\le n}$ 为其一组参数系，因而也是正则序列（0，16.5.7）。$x$ 在 $X$ 中有一个开邻域 $U$，并有 $\OO_X$ 在 $U$ 上的截面 $h_i$（$1\le i\le n$），使 $t_i$ 为 $(h_i)_x$ 在 $\OO_{X,x}$ 的商环 $\OO_{X_s,x}$ 中的典范像。令 $\J$ 为 $h_i$ 生成的 $\OO_U$-理想，取 $Y$ 为由 $\J$ 定义的 $U$ 的闭子预概形。可设 $f|U$ 局部有限表示，由 $Y$ 的定义，$g$ 也局部有限表示。由（11.3.8）的 c）与 a）等价，序列 $((h_i)_x)$ 在 $\OO_{X,x}$ 中正则，且 $\OO_{Y,x}$ 在 $\OO_{S,s}$ 上平坦。因此由（11.3.1），$f,g$ 在 $x$ 附近平坦。由（19.2.4），必要时取 $x$ 在 $X$ 中的开邻域 $V$ 并将 $Y$ 换为 $Y\cap V$，即得 $j$ 为相对于 $S$ 的横截正则浸入。（i）得证，且可设 $g:Y\to S$ 平坦。
+
+$\OO_{Y_s,x}$ 是 $\OO_{X_s,x}$ 对 $t_i$ 生成的理想的商，按构造为阿廷环（0，16.3.6），故 $x$ 是 $Y_s$ 的极大点。最后，$\OO_{Y_s,x}$ 为阿廷环，因而为 Cohen--Macaulay 环（0，16.5.1）。再次将 $Y$ 换为它与 $x$ 在 $X$ 中的一个开邻域之交，由（12.1.7，iii）可设 $g$ 为 Cohen--Macaulay 态射。
+
+特别地，对于态射 $f:X\to S$ 及 $x\in X_s$，若 $x$ 在 $X_s$ 中闭、$f$ 在 $x$ 处平坦且 $\OO_{X_s,x}$ 是 Cohen--Macaulay 环，在此处便重新得到平坦“拟截面”$Y$ 的存在性（17.16.1）。并且，浸入 $Y\to X$ 还相对于 $S$ 横截正则。这个补充结论对（17.16.3，i）所定义的平展拟截面也成立。
+\endgroup
+
+% EGAIV.4.pdf 物理193／原印194。
+\subsection{相对完全交（平坦情形）}
+\egas{19.3.1}{定义}
+设 $A$ 为诺特局部环。若其完备化 $\widehat A$ 同构于完备诺特正则局部环 $B$ 模一个正则理想（即由 $B$ 的元素的正则序列生成的理想，见16.9.7）的商，则称 $A$ 为\emph{完全交环}（为避免混淆，也称\emph{绝对完全交环}）。
+
+每个正则局部环都是完全交环。若局部诺特预概形 $X$ 在点 $x\in X$ 的局部环 $\OO_{X,x}$ 是完全交环，就称 $X$ 在 $x$ 处为\emph{（绝对）完全交}。
+
+\egas{19.3.2}{命题}
+设 $B$ 为诺特正则局部环，$\mathfrak J$ 为 $B$ 的理想。$A=B/\mathfrak J$ 是完全交环的充要条件为 $\mathfrak J$ 是正则理想，即由 $B$ 的元素的正则序列生成（16.9.7）。
+
+可写 $\widehat A=\widehat B/\mathfrak J\widehat B$。由于 $\widehat B$ 为忠实平坦 $B$-模且 $B$ 诺特，$\mathfrak J\widehat B$ 正则当且仅当 $\mathfrak J$ 正则（19.1.5，ii）。由此可见（计及0，17.1.5），一方面所述条件充分，另一方面为证其必要性可限于 $A,B$ 完备的情形。此时按假设有完备诺特正则局部环 $B'$，使 $A$ 同构于商 $B'/\mathfrak J'$，其中 $\mathfrak J'$ 为 $B'$ 的正则理想。考虑满同态 $B\to A$、$B'\to A$ 的纤维积 $B''=B\times_A B'$（0，18.1.2）。先证下列引理。
+
+\egas{19.3.2.1}{引理}
+设 $A,E,F$ 为三个环，$f:E\to A$、$g:F\to A$ 为两个同态，置 $G=E\times_A F$（0，18.1.2）。
+
+（i）若 $f$ 为满射而 $E,F$ 为诺特环，则 $G$ 也是诺特环。\transnote{原印（i）只假设 $f$ 满。一般而言这一陈述不成立。取 $E=k(t)[X]$、$A=k(t)$、$F=k$，令 $f$ 在 $X=0$ 处取值、$g$ 为包含。则 $G=k+Xk(t)[X]$，理想 $\mathfrak a=Xk(t)[X]$ 模其平方是无限维 $k$-空间，所以 $G$ 非诺特。若同时假设 $g$ 满，则 $G\to E$ 为满射，下述证明成立；命题（19.3.2）的应用确有两满射。}
+
+（ii）若 $A,E,F$ 都是局部环而 $f,g$ 为局部同态，则 $G$ 是局部环，且典范同态 $G\to E$、$G\to F$ 均为局部同态。
+
+（iii）若（i）、（ii）的假设均成立，且 $g$ 为满射，$E,F$ 为完备诺特局部环，则 $G$ 也是完备诺特局部环。
+
+（i）由（0，18.1.3、18.1.5），$G$ 是向 $F$ 增广的 $A$-环，其增广理想 $\mathfrak J'$ 典范等同于 $f$ 的核 $\mathfrak J$。$\mathfrak J'$ 的 $G$-模结构通过典范同态 $G\to E$ 对应于 $\mathfrak J$ 的 $E$-模结构。若 $\mathfrak a$ 是 $G$ 的任意理想，$\mathfrak a/(\mathfrak a\cap\mathfrak J')$ 同构于 $(\mathfrak a+\mathfrak J')/\mathfrak J'$，故同构于 $F$ 的理想，从而为有限型。原文继称，$\mathfrak a\cap\mathfrak J'$ 同构于 $E$ 的一个含于 $\mathfrak J$ 的理想，故也为有限型。因此 $\mathfrak a$ 为有限型，$G$ 诺特（见本引理（i）的译注）。
+
+（ii）令 $\mathfrak r,\mathfrak s$ 分别为 $E,F$ 的极大理想。集合 $\mathfrak m=\mathfrak r\times_A\mathfrak s$ 显然为 $G$ 的理想，它既是 $\mathfrak r$ 在投影 $G\to E$ 下的逆像，也是 $\mathfrak s$ 在投影 $G\to F$ 下的逆像。由此即知 $\mathfrak m$ 的元素在 $G$ 中不可逆。反之，若 $(x,y)\notin\mathfrak m$，譬如 $x\notin\mathfrak r$，则 $f(x)$ 不属于 $A$ 的极大理想。由于 $g(y)=f(x)$ 且 $g$ 局部，亦有 $y\notin\mathfrak s$，
+% 物理194／原印195。
+故 $x,y$ 均可逆，$(x,y)$ 也可逆，（ii）得证。
+
+（iii）$\mathfrak m$ 在满同态 $G\to E$ 下的像是 $E$ 的极大理想 $\mathfrak r$。原文进而将 $\mathfrak m^n\cap\mathfrak J'$ 的像写为 $\mathfrak r^n\cap\mathfrak J$。$\mathfrak J$ 对 $E$ 的 $\mathfrak r$-进拓扑诱导的拓扑是闭的，因而完备（$0_{\rm I}$，7.3.5）；所以 $\mathfrak J'$ 对 $G$ 的 $\mathfrak m$-预进拓扑所诱导的拓扑完备。\transnote{这里所需的是诱导拓扑一致。即使两个同态皆满，原印所说的各级交理想的像相等也未必成立。例如取 $E=F=k[[t]]$、$A=k[[t]]/(t^2)$，两同态都是商映射，则 $\mathfrak m^2\cap\mathfrak J'$ 在 $E$ 中的像为 $(t^3)$，而 $\mathfrak r^2\cap\mathfrak J=(t^2)$。由于 $G$ 在此处已知诺特，阿廷--里斯引理给出 $\mathfrak J'$ 上诱导拓扑与其 $\mathfrak m$-进模拓扑一致；后者通过 $\mathfrak J'\simeq\mathfrak J$ 对应于 $\mathfrak r$-进模拓扑。}另一方面，$G/\mathfrak J'$ 配备 $\mathfrak m$-预进拓扑后同构于配备 $\mathfrak s$-进拓扑的 $F$，故对 $G$ 的 $\mathfrak m$-预进拓扑的商拓扑完备。由此立即得到 $G$ 对 $\mathfrak m$-预进拓扑完备。
+
+有了这一引理，科恩定理（0，19.8.8）表明 $B''$ 同构于某个完备诺特正则局部环 $C$ 的商。由（19.1.2），浸入 $\Spec(B')\to\Spec(C)$ 正则。按假设 $\Spec(A)\to\Spec(B')$ 也正则，故由（19.1.5，iii），浸入 $\Spec(A)\to\Spec(C)$ 正则。但这一浸入也可写成复合 $\Spec(A)\to\Spec(B)\to\Spec(C)$。按假设 $B$ 正则，浸入 $\Spec(B)\to\Spec(C)$ 正则（19.1.2），故由（19.1.5，iv），$\Spec(A)\to\Spec(B)$ 亦正则。
+
+\egas{19.3.3}{推论}
+设 $X$ 为局部诺特预概形，局部可浸入正则预概形。则使 $X$ 在其处为完全交的各点 $x\in X$ 组成 $X$ 的开集，且包含 $X$ 的所有正则点。
+
+事实上，可限于 $X=\Spec(B/\mathfrak J)$，其中 $B$ 是正则环，$\mathfrak J$ 是 $B$ 的理想。使 $\mathfrak J_{\mathfrak p}$ 在 $B_{\mathfrak p}$ 中正则的各 $\mathfrak p\supset\mathfrak J$ 在 $\Spec(B/\mathfrak J)$ 中构成开集（16.9.5），且由（19.3.2）恰为 $X$ 在其处为完全交的各点。\transnote{原印的点取在 $\Spec(B)$ 中；所断言的开性是在闭子空间 $X=V(\mathfrak J)$ 的相对拓扑中。}
+
+\egas{19.3.4}{推论}
+设 $k$ 为域，$X$ 为局部有限型 $k$-预概形，$k'$ 为 $k$ 的扩域，$X'=X\otimes_k k'$。取 $x'\in X'$，令 $x$ 为其在 $X$ 中的投影。$X$ 在 $x$ 处为完全交的充要条件为 $X'$ 在 $x'$ 处为完全交。
+
+问题在 $X$ 上是局部的，可设 $X=\Spec(A)$，其中 $A$ 为有限型 $k$-代数，故为多项式代数 $k[T_1,\ldots,T_n]$ 的商，从而 $X$ 是正则概形 $Y=\Spec(k[T_1,\ldots,T_n])$ 的闭子预概形（0，17.3.7）。置 $Y'=Y\otimes_k k'=\Spec(k'[T_1,\ldots,T_n])$，则 $Y'$ 也是正则概形。由于 $\Spec(k')$ 在 $\Spec(k)$ 上忠实平坦，且这里的预概形诺特，由（19.1.5，ii），浸入 $X\to Y$ 在 $x$ 处正则当且仅当浸入 $X'\to Y'$ 在 $x'$ 处正则。\transnote{原印两条浸入分别写作 $Y\to X$ 和 $Y'\to X'$，按前文的闭子预概形关系校正。}故由判据（19.3.2）得出结论。
+
+\egas{19.3.5}{推论}
+设 $A,C$ 是两个诺特局部环，$\rho:A\to C$ 是局部同态，$B=C/\mathfrak J$ 是 $C$ 的商环，$k$ 是 $A$ 的剩余域。设 $\rho$ 使 $C$ 为平坦 $A$-模，且 $C\otimes_A k$ 是正则环。则下列条件等价。
+
+a）$\mathfrak J$ 相对于 $A$ 横截正则。
+
+b）$B$ 是平坦 $A$-模，且 $B\otimes_A k$ 是完全交环。
+% 物理195／原印196。
+由（19.2.4），a）等价于 $B$ 是平坦 $A$-模，且 $\mathfrak J\otimes_A k$ 为 $C\otimes_A k$ 的正则理想（由 $B$ 在 $A$ 上平坦，$\mathfrak J\otimes_A k$ 可等同于该环的理想，见 $0_{\rm I}$，6.1.2）。由于 $C\otimes_A k$ 正则，$B$ 在 $A$ 上平坦时，由（19.3.2），$\mathfrak J\otimes_A k$ 是 $C\otimes_A k$ 的正则理想等价于 $B\otimes_A k=(C\otimes_A k)/(\mathfrak J\otimes_A k)$ 是完全交环，推论得证。
+
+\egas{19.3.6}{定义}
+设 $f:X\to S$ 为局部有限表示的平坦态射。若纤维 $f^{-1}(f(x))$ 在 $x$ 处为（绝对）完全交，就称 $X$ \emph{在点 $x$ 处相对于 $S$ 为完全交}。若 $X$ 在其每一点处相对于 $S$ 为完全交，就称 $X$ \emph{相对于 $S$ 为完全交}，或称 $f$ 为\emph{完全交态射}。
+
+\egas{19.3.7}{命题}
+设 $g:X\to S$、$h:Y\to S$ 为两个局部有限表示的平坦态射，$f:Y\to X$ 为 $S$-浸入，$y\in Y$、$x=f(y)$、$s=g(x)=h(y)$。假设纤维 $X_s=g^{-1}(s)$ 在 $x$ 处正则。则 $f$ 在 $y$ 处为横截正则浸入的充要条件为 $Y$ 在 $y$ 处相对于 $S$ 为完全交。
+
+由（19.2.4），$f$ 在 $y$ 处横截正则，等价于 $f_s:Y_s\to X_s$ 在 $y$ 处为正则浸入。由于 $X_s$ 在 $x=f(y)$ 处正则，由（19.3.2）这又等价于 $Y_s$ 在 $y$ 处为（绝对）完全交，命题得证。
+
+\egas{19.3.8}{推论}
+设 $f:X\to S$ 为局部有限表示的平坦态射。使 $X$ 在其处相对于 $S$ 为完全交的各点 $x\in X$ 所成的集合 $U$ 在 $X$ 中开。若还有 $f$ 固有，则使 $X_s=f^{-1}(s)$ 在其每一点处均为完全交的各点 $s\in S$ 所成的集合 $E$ 在 $S$ 中开。
+
+因 $E=S-f(X-U)$，第二条断言由第一条及 $f$ 为闭映射得出。\transnote{原印作 $E=Y-f(X-U)$，本条的底为 $S$。}第一条断言在 $X$ 上是局部的，故可设 $X$ 是形如 $Z=S[T_1,\ldots,T_n]$（各 $T_i$ 为不定元）的预概形的闭子预概形。后者在 $S$ 上光滑（17.3.8），其纤维 $Z_s$ 正则，故由（19.3.7），$x\in U$ 等价于浸入 $X\to Z$ 在 $x$ 处横截正则。由（19.2.2）得此推论。
+
+\egas{19.3.9}{命题}
+（i）每个开浸入都是完全交态射。
+
+（ii）设 $f:X\to S$ 为局部有限表示的平坦完全交态射。对任意基变换 $g:S'\to S$，$f'=f_{(S')}:X_{(S')}\to S'$ 是完全交态射。若 $g$ 忠实平坦且拟紧，逆命题成立。
+
+（iii）若 $f:X\to Y$、$g:Y\to Z$ 均为局部有限表示的平坦完全交态射，则 $g\circ f:X\to Z$ 也是这样的态射。
+
+（i）由定义（19.3.1）立即得出。为证（ii），先注意若 $f$ 平坦且局部有限表示，则 $f'$ 也如此（2.1.4）；在所述忠实平坦基变换的假设下，逆命题也成立（2.5.1、2.7.1）。
+% 物理196／原印197。
+此外，对每个 $s'\in S'$，置 $s=g(s')$，则 $f^{-1}(s)$ 是完全交等价于 $f'^{-1}(s')$ 是完全交（19.3.4）。因 $g$ 忠实平坦时是满射，故得（ii）。
+
+最后，在（iii）的假设下 $g\circ f$ 是平坦且局部有限表示的。由定义（19.3.6），遂归结为 $Z$ 是域的谱的情形，此时须证各局部环 $\OO_{X,x}$ 为完全交环。这包含于下述更一般的结果。
+
+\egas{19.3.10}{推论}
+设 $f:X\to S$ 为局部有限表示的平坦完全交态射，$x\in X$，$s=f(x)$。若 $\OO_{S,s}$ 是诺特完全交环，则 $\OO_{X,x}$ 也是如此。
+
+显然可限于 $S=\Spec(A)$，其中 $A=\OO_{S,s}$。再说明可设局部环 $A$ 完备。置 $A'=\widehat A$、$X'=X\otimes_A A'$，令 $s'$ 为 $S'=\Spec(A')$ 的唯一闭点，也是 $S'$ 中位于 $s$ 之上的唯一点。若 $f'=f_{(S')}:X'\to S'$，则因 $A$ 与 $A'$ 具有相同的剩余域，纤维 $f'^{-1}(s')$ 典范同构于 $f^{-1}(s)$（I，3.6.4）。因此在 $x$ 与 $s'$ 之上有唯一的点 $x'\in X'$，其局部环为 $\OO_{X,x}\otimes_A A'$ 在对应素理想处的局部化。\transnote{原印直接写 $\OO_{X',x'}=\OO_{X,x}\otimes_A A'$；通常须取相应的局部化。局部化保持该极大理想处的完备化。}由此得局部环 $\OO_{X,x}$ 和 $\OO_{X',x'}$ 的完备化同构。事实上，一般地，若 $E$ 为局部 $A$-代数，且同态 $A\to E$ 局部，则环 $E\otimes_A\widehat A$ 配备张量积拓扑后的分离完备化 $(E\otimes_A\widehat A)^\wedge$，同构于 $\widehat E\widehat\otimes_{\widehat A}\widehat A\simeq\widehat E$，故同构于 $E$ 的分离完备化（$0_{\rm I}$，7.7.1）。因此由定义（19.3.1），$\OO_{X,x}$ 为完全交环等价于 $\OO_{X',x'}$ 为完全交环。
+
+于是设 $A$ 完备。又可设 $X=\Spec(B)$，其中 $B$ 是多项式代数 $C=A[T_1,\ldots,T_r]$ 的商。由于域上的多项式环是正则环（0，17.3.7），由（19.3.7），可设浸入 $X\to Z=\Spec(C)$ 相对于 $S$ 横截正则，因而可设 $B=C/\mathfrak J$，其中 $\mathfrak J$ 由 $C$ 中一个正则序列 $(g_i)_{1\le i\le n}$ 生成。另一方面，因 $A$ 完备，可按假设写成 $A'/\mathfrak K$，其中 $A'$ 是正则局部环、$\mathfrak K$ 为其理想（0，19.8.8）。又因 $A$ 是完全交环，$\mathfrak K$ 由一个正则序列 $(f_j)_{1\le j\le m}$ 生成（19.3.2）。在多项式环 $C'=A'[T_1,\ldots,T_r]$ 中，各 $f_j$ 仍构成正则序列，所生成的理想为 $\mathfrak K'=\mathfrak K[T_1,\ldots,T_r]$（0，15.1.4）。因为 $C'/\mathfrak K'=C$，若对每个 $i$ 取 $C'$ 中以 $g_i$ 为像的元素 $g'_i$，则先列 $f_j$（$1\le j\le m$）再列 $g'_i$（$1\le i\le n$）所得的序列在 $C'$ 中正则。令 $\mathfrak J'$ 为它生成的理想，则 $B=C'/\mathfrak J'$。因 $C'$ 正则（0，17.3.7），由（19.3.2）得出结论。
+
+% EGAIV.4.pdf 物理197／原印198。
+\subsection{应用：爆破所得预概形的正则性与光滑性判据}
+\egap{19.4.1}
+设 $X$ 为预概形，$Y$ 为由 $\OO_X$ 的拟凝聚理想 $\J$ 定义的闭子预概形。回顾（II，8.1.3），沿 $Y$ 爆破得到的 $X$-概形是预概形
+\[
+ X'=\operatorname{Proj}(\mathscr S),\qquad
+ \mathscr S=\bigoplus_{n\ge0}\J^n.
+\]
+若 $\J$ 为有限型，则结构态射 $f:X'\to X$ 为射影态射。无须对 $\J$ 加任何假设，$X'$ 的闭子预概形 $Y'=f^{-1}(Y)$ 由 $\OO_{X'}$ 的拟凝聚理想 $\J\OO_{X'}$ 定义，此理想典范同构于 $\OO_{X'}(1)$。更确切地说，有正合列
+\begin{equation}\tag{19.4.1.1}
+ 0\longrightarrow \OO_{X'}(1)\xrightarrow{\widetilde u_0}
+ \OO_{X'}\longrightarrow\OO_{Y'}\longrightarrow0,
+\end{equation}
+其中 $\J\OO_{X'}$ 是 $\widetilde u_0$ 的像（II，8.1.7、8.1.8）。由于在 $X'$ 每一点的某邻域内 $\OO_{X'}$-模 $\OO_{X'}(1)$ 为秩一自由模，故 $\J\OO_{X'}$ 在这样的邻域内由 $\OO_{X'}$ 的一个正则截面生成，\transnote{原印作 « section inversible »（可逆截面）。由（19.4.1.1）的单射性，局部生成元为非零因子；若为单位，其零点集便为空。}因此 $\J\OO_{X'}/\J^2\OO_{X'}$ 在该邻域内为秩一自由 $\OO_{X'}/\J\OO_{X'}$-模。这证明了下列引理的第一项。
+
+\egas{19.4.2}{引理}
+典范浸入 $Y'\to X'$ 正则，余维为一；且 $Y'$ 典范同构于 $Y$-概形 $\operatorname{Proj}(\operatorname{gr}^{\bullet}_{\J}(\OO_X))$。
+
+将（II，3.5.3）用于典范单射 $Y\to X$，便得第二项。事实上，由定义 $\mathscr S\otimes_{\OO_X}\OO_Y=\operatorname{gr}^{\bullet}_{\J}(\OO_X)$，因为 $\OO_Y$ 同构于 $\OO_X/\J$，$\J^n\otimes_{\OO_X}(\OO_X/\J)$ 同构于 $\J^n/\J^{n+1}$。
+
+\egas{19.4.3}{推论}
+若典范浸入 $Y\to X$ 拟正则，则 $f$ 的限制 $g:Y'\to Y$ 光滑。
+
+事实上，这时 $\N_{Y/X}=\J/\J^2$ 是局部自由的有限秩 $\OO_Y$-模，且 $\operatorname{gr}^{\bullet}_{\J}(\OO_X)$ 同构于 $\operatorname{S}_{\OO_Y}(\N_{Y/X})$（16.9.8）。因此 $Y'$ 在 $Y$ 上同构于 $\mathbf P(\N_{Y/X})$，从而在 $Y$ 上光滑（17.3.9）。以后（第五章）我们将看到，当浸入 $Y\to X$“只有普通奇点”时，$g$ 仍光滑。
+
+\egas{19.4.4}{命题}
+用（19.4.1）的记号，设 $X$ 局部诺特，且 $f$ 的限制 $g:Y'\to Y$ 光滑。若 $x'\in Y'$，$x=g(x')$，则 $Y$ 在 $x$ 正则当且仅当 $Y'$ 在 $x'$ 正则；此时 $X'$ 在 $x'$ 也正则。
+
+第一项由（17.5.8）得出，第二项由（19.1.1）和（19.4.2）得出。
+
+\egas{19.4.5}{推论}
+在（19.4.4）的一般假设下，设 $Y$ 在 $x$ 正则。对 $x$ 在 $X$ 中每个不属于 $Y$ 的一般化 $x_1$，$X$ 在 $x_1$ 正则。若 $\operatorname{Reg}(X)$ 为开集（6.12，例如 $X$ 优秀时，见7.8.6（iii）），且 $Y$ 正则，则 $Y$ 在 $X$ 中有一个开邻域 $U$，使 $X$ 在 $U-Y$ 的各点正则。
+
+% 物理198／原印199。
+为证第一项，可限于 $X$ 为以 $x$ 为闭点的局部概形。假设即蕴涵 $Y$ 正则（0，17.3.2），由（19.4.4），$Y'$ 也正则。态射 $f:X'\to X$ 为射影态射，因而固有。于是，在 $x_1$ 之上 $X'$ 的唯一点 $x'_1$（II，8.1.3）有一个属于 $Y'$ 的特殊化（II，7.2.1）。对此点用（19.4.4），再用（0，17.3.2），可知 $X'$ 在 $x'_1$ 正则。因 $X'-Y'$ 同构于 $X-Y$（II，8.1.3），$X$ 在 $x_1$ 正则。若 $Y$ 正则，则 $X-Y$ 中凡为 $Y$ 的点的一般化的点均属于 $\operatorname{Reg}(X)$。若 $\operatorname{Reg}(X)$ 开，则 $U=Y\cup\operatorname{Reg}(X)$ 局部可构且对一般化稳定，故为开集（$0_{\rm III}$，9.2.5），满足要求。
+
+\egas{19.4.6}{命题}
+设 $g:X\to S$ 为态射，$Y$ 为由拟凝聚理想 $\J$ 定义的 $X$ 的闭子预概形，$X'$ 为沿 $Y$ 爆破得到的 $X$-概形，$Y'$ 为 $Y$ 在 $X'$ 中的逆像。
+
+（i）原文断言下列条件等价。\transnote{按原印的一般假设，a）与 b）等价且蕴涵 c），c）单独不足以推出 b）。例如取 $X=Y=\Spec(\mathbf F_p)$、$S=\Spec(\mathbf Z)$，则 $\J=0$，c）对一切基变均成立，而 $\OO_X$ 并非 $S$-平坦。下文保留原证；若另设 $X$ 在 $S$ 上平坦，原证的逆推成立。}
+
+a）$\operatorname{gr}^{\bullet}_{\J}(\OO_X)$ 是 $g$-平坦的 $\OO_X$-代数。
+
+b）对每个 $n\ge0$，$\OO_X$-模 $\OO_X/\J^{n+1}$ 为 $g$-平坦的；换言之，$Y$ 在 $X$ 中的第 $n$ 无穷小邻域 $Y^{(n)}$（16.1.2）在 $S$ 上平坦。
+
+c）对于一切基变 $S_1\to S$ 及一切整数 $n\ge1$，若置 $X_1=X\times_S S_1$，则典范同态 $\J^n\otimes_{\OO_S}\OO_{S_1}\to\J^n\OO_{X_1}$ 为双射。
+
+在这些条件下，$Y'$ 在 $S$ 上平坦；且对每一基变 $S_1\to S$，若 $Y_1$ 为 $Y$ 在 $X_1$ 中的逆像，则在 $X_1$ 中沿 $Y_1$ 爆破所得的预概形 $X'_1$ 典范同构于 $X'\times_S S_1$。
+
+（ii）设（i）的条件成立，且态射 $X\to S$ 和 $Y\to S$ 均为局部有限表示。则 $\mathscr S=\bigoplus_{n\ge0}\J^n$ 为有限表示的 $\OO_X$-代数，态射 $X'\to X$ 为有限表示，典范浸入 $Y'\to X'$ 相对于 $S$ 横截正则且余维为一；$X$（分别 $X'$）中在其上 $X$（分别 $X'$）为 $S$-平坦的点构成 $Y$（分别 $Y'$）的一个邻域。
+
+（i）a）与 b）的等价性由（$0_{\rm I}$，6.1.2）立即得到。为证 b）与 c）的等价性，可限于 $S=\Spec(A)$ 和 $X=\Spec(B)$ 均为仿射、$\J=\widetilde{\mathfrak J}$，其中 $\mathfrak J$ 为 $B$ 的理想。原证从 $\operatorname{Tor}$ 正合列推断，c）蕴涵对所有 $n\ge0$ 和所有 $A$-代数 $A'$ 有 $\operatorname{Tor}_1^A(B/\mathfrak J^{n+1},A')=0$。取 $A'=A\oplus M$，其中 $M$ 是任意 $A$-模，乘法规定为 $(a,m)(a',m')=(aa',am'+a'm)$，即见上述条件等价于对所有 $M$ 均有 $\operatorname{Tor}_1^A(B/\mathfrak J^{n+1},M)=0$，也就是 $B/\mathfrak J^{n+1}$ 是平坦 $A$-模。\transnote{c）使正合列中从 $\operatorname{Tor}_1^A(B/\mathfrak J^{n+1},A')$ 出发的连接同态为零；前一项为 $\operatorname{Tor}_1^A(B,A')$，未必为零。b）推出 c）则由同一正合列直接得到。}
+令 $\J_1=\J\otimes_{\OO_S}\OO_{S_1}$，则
+$\bigoplus_{n\ge0}\J_1^n=(\bigoplus_{n\ge0}\J^n)\otimes_{\OO_S}\OO_{S_1}$，关于爆破 $X'_1$ 的断言随即得出。最后，为证 $Y'$ 在 $S$ 上平坦，仍可设 $S$ 和 $X$ 仿射。置 $C=\operatorname{gr}^{\bullet}_{\mathfrak J}(B)$，则由（19.4.2）及（II，2.3.6），$Y'$ 每一点都有一个仿射开邻域，其环形如 $C_{(t)}$，其中 $t$ 为 $C$ 的一次齐次元。因 $C$ 按假设为平坦 $A$-模，其分式环 $C_t$ 以及此分次 $A$-模的零次分量 $C_{(t)}$ 同样平坦，断言得证。
+
+% 物理199／原印200。
+（ii）仍可设 $S$ 与 $X$ 仿射，于是 $B$ 为有限表示的 $A$-代数，$\mathfrak J$ 为 $B$ 的有限型理想。由（8.9.1）、（8.6.3）和（11.2.9），存在 $A$ 的诺特子环 $A_0$、有限型 $A_0$-代数 $B_0$ 及 $B_0$ 的理想 $\mathfrak J_0$，使 $B=B_0\otimes_{A_0}A$，$\mathfrak J=\mathfrak J_0B$，$\operatorname{gr}^{\bullet}_{\mathfrak J_0}(B_0)$ 为平坦 $A_0$-模，且 $\operatorname{gr}^{\bullet}_{\mathfrak J}(B)=\operatorname{gr}^{\bullet}_{\mathfrak J_0}(B_0)\otimes_{A_0}A$。由（i），
+\[
+ \bigoplus_{n\ge0}\mathfrak J^n
+ =\Bigl(\bigoplus_{n\ge0}\mathfrak J_0^n\Bigr)\otimes_{A_0}A
+ =\Bigl(\bigoplus_{n\ge0}\mathfrak J_0^n\Bigr)\otimes_{B_0}B.
+\]
+因为 $\bigoplus_{n\ge0}\mathfrak J_0^n$ 作为 $B_0$-代数由 $B_0$ 的有限型理想 $\mathfrak J_0$ 生成，故为有限型，且因 $B_0$ 诺特而为有限表示。从而 $\bigoplus_{n\ge0}\mathfrak J^n$ 是有限表示的 $B$-代数。同样，态射 $\operatorname{Proj}(\bigoplus_{n\ge0}\mathfrak J_0^n)\to\Spec(B_0)$ 为有限型（II，2.7.1），因而为有限表示，故由它经基变得到的 $X'\to X$ 为有限表示。\transnote{原印此处的 $\operatorname{Proj}$ 内印 $\mathfrak J^n$。按基环 $B_0$ 及下一句的基变，应为 $\mathfrak J_0^n$。}
+已知（19.4.2）典范浸入 $Y'\to X'$ 正则；又（i）中已见 $Y'$ 在 $S$ 上平坦，故由（19.2.4），该浸入相对于 $S$ 横截正则，且 $X'$ 在 $Y'$ 的点为 $S$-平坦，由（11.3.1）即在 $Y'$ 的某开邻域内为 $S$-平坦。另一方面，由 $\operatorname{gr}^{\bullet}_{\J}(\OO_X)$ 为 $S$-平坦的 $\OO_X$-代数和（11.3.4），$X$ 在 $Y$ 的点为 $S$-平坦，由（11.3.1）即在 $Y$ 的某邻域内为 $S$-平坦。
+
+\egas{19.4.7}{推论}
+设 $g:X\to S$ 为局部有限表示的态射，$Y$ 为 $X$ 的闭子预概形，使复合态射 $Y\to X\to S$ 为局部有限表示；又设 $Y$ 为 $S$-平坦，$\OO_X$ 沿 $Y$ 法向平坦（11.3.4）。则用（19.4.1）的记号，态射 $X'\to X$ 为有限表示，典范浸入 $Y'\to X'$ 相对于 $S$ 横截正则且余维为一，$Y'$ 在 $Y$ 上平坦（因而在 $S$ 上平坦），$X$（分别 $X'$）中在其上 $X$（分别 $X'$）为 $S$-平坦的点构成 $Y$（分别 $Y'$）的邻域。
+
+事实上，按假设 $\operatorname{gr}^{\bullet}_{\J}(\OO_X)$ 为平坦 $(\OO_X/\J)$-模，而 $Y$ 在 $S$ 上平坦，故此模也在 $S$ 上平坦。因而可用（19.4.6（i）、（ii））。又 $Y'$ 在 $Y$ 上同构于 $\operatorname{Proj}(\operatorname{gr}^{\bullet}_{\J}(\OO_X))$（19.4.2），与（19.4.6）相同的论证即得 $Y'$ 在 $Y$ 上平坦。
+
+\egas{19.4.8}{命题}
+设（19.4.7）的假设成立，并设态射 $Y'\to Y$ 光滑。设 $x'\in Y'$，$x$ 为它在 $Y$ 中的像。则 $Y$ 在 $x$ 对 $S$ 光滑，当且仅当 $Y'$ 在 $x'$ 对 $S$ 光滑；此时 $X'$ 在 $x'$ 也对 $S$ 光滑。
+
+特别地，若 $X\to S$ 局部有限表示且浸入 $Y\to X$ 相对于 $S$ 横截正则，则上述结论成立。
+
+由于本情形下爆破与基变相容（19.4.6（i）），且有（17.5.1）、（17.7.1），只须考虑 $S$ 为代数闭域的谱的情形。但在这种情形下，局部有限型 $S$-预概形在一点对 $S$ 光滑等价于它在该点正则（17.15.1）。故结论由（19.4.4）得出。
+
+% 物理200／原印201。
+当 $X\to S$ 局部有限表示且典范浸入 $Y\to X$ 拟正则时，因定义 $Y$ 的理想为有限型，此浸入按定义为有限表示，故复合态射 $Y\to X\to S$ 局部有限表示。已见（19.4.3）在这些条件下 $Y'\to Y$ 光滑；又知 $\N_{Y/X}$ 为局部自由 $\OO_Y$-模，且 $\operatorname{gr}^{\bullet}_{\J}(\OO_X)$ 同构于 $\operatorname{S}_{\OO_Y}(\N_{Y/X})$，故为平坦 $\OO_Y$-模。由此，（19.4.7）的假设全部成立，可用（19.4.8）的结论。\transnote{此末句还用到了命题中特例的横截正则假设，它保证 $Y$ 在 $S$ 上平坦。}
+
+\egas{19.4.9}{推论}
+在（19.4.8）的一般假设下，再设 $Y$ 在 $x$ 对 $S$ 光滑。则对于 $x$ 在 $X$ 中每个不属于 $Y$ 的一般化 $x_1$，$X$ 在 $x_1$ 对 $S$ 光滑。若 $Y$ 在 $S$ 上光滑，则 $Y$ 在 $X$ 中有一个开邻域 $U$，使 $X$ 在 $U-Y$ 的各点均对 $S$ 光滑。
+
+为证第一项，可限于 $X$ 为闭点为 $x$ 的局部概形。于是由假设 $Y$ 在 $S$ 上光滑，因为 $Y$ 的闭点在 $Y$ 中的每个邻域必为 $Y$ 本身。利用 $X'$ 对 $S$ 光滑的点构成 $X'$ 的开集，按（19.4.5）的同一论证即得结论。为证第二项，借助（8.9.1）、（8.6.3）、（11.2.9）及（17.7.6），可归结到 $S$ 诺特且 $X$ 在 $S$ 上为有限型的情形。由于 $X$ 对 $S$ 光滑的点构成 $X$ 的开集，再按（19.4.5）即可得证。
+
+\egas{19.4.10}{注}
+在（19.4.6（ii））中，把 $X$ 和 $Y$ 在 $S$ 上局部有限表示的假设改为 $S$ 和 $X$（从而 $Y$）局部诺特。则显然 $\bigoplus_{n\ge0}\J^n$ 是有限型 $\OO_X$-代数，$X'\to X$ 为有限型；对局部诺特预概形用（19.2.4），仍得浸入 $Y'\to X'$ 相对于 $S$ 横截正则，且 $X'$ 在 $Y'$ 的点为 $S$-平坦。
+
+\egas{19.4.11}{命题}
+设 $X$ 为预概形，$\E$ 为拟凝聚 $\OO_X$-模，$u:\E\to\OO_X$ 为 $\OO_X$-模同态，$\J=u(\E)$ 为 $u$ 的像，即 $\OO_X$ 的一个拟凝聚理想，$Y$ 为 $\J$ 所定义的 $X$ 的闭子预概形。设 $X'$ 为沿 $Y$ 爆破所得的 $X$-概形。另一方面，令 $P=\mathbf P(\E)$ 为 $\E$ 定义的 $X$ 上的射影丛（II，4.1.1），$p:P\to X$ 为结构态射，$\alpha_1^\sharp:p^*(\E)\to\OO_P(1)$ 为典范同态（II，4.1.5.1），$\HH$ 为其核，因而有正合列
+\[
+ 0\longrightarrow\HH\longrightarrow p^*(\E)
+ \xrightarrow{\alpha_1^\sharp}\OO_P(1)\longrightarrow0.
+\]
+最后，设 $\mathscr K$ 是 $p^*(u)$ 的限制 $v:\HH\to\OO_P$ 的像，即 $\OO_P$ 的一个拟凝聚理想；令 $Z$ 为 $\mathscr K$ 定义的 $P$ 的闭子预概形。
+
+% 物理201／原印202。
+（i）分次 $\OO_X$-代数的满同态
+$\operatorname{S}_{\OO_X}(\E)\to\operatorname{S}_{\OO_X}(\J)\to\bigoplus_{n\ge0}\J^n$
+对应于一个闭浸入 $j:X'\to\mathbf P(\E)$（II，3.6.2）；$X'$ 在此浸入下的像是 $Z$ 的闭子预概形。
+
+（ii）若 $\E$ 为秩 $m$ 的局部自由 $\OO_X$-模，则 $\HH$ 是秩 $m-1$ 的局部自由 $\OO_P$-模。
+
+（iii）设 $X$ 局部诺特，$\E$ 局部自由且有限型，$Y$ 正则，并且在每一点 $x\in Y$，典范浸入 $i:Y\to X$ 正则且余维等于 $\operatorname{rk}_{\OO_{X,x}}(\E_x)$（我们称此时同态 $u$ 在 $x$ \emph{正则}，参看第五章）。则 $X'$ 在闭浸入 $j:X'\to P$ 下的像就是 $P$ 的闭子预概形 $Z$。在 $X'-Y'$ 的每一点（$Y'$ 为 $Y$ 在 $X'$ 中的逆像），浸入 $j$ 相对于 $X$ 横截正则。最后，在 $Y'$ 的每一点 $x'$，$X'$ 正则，浸入 $j$ 正则且余维为 $\operatorname{rk}_{\OO_{P,z}}(\HH_z)$，其中 $z=j(x')$；换言之，同态 $v:\HH\to\OO_P$ 在 $z$ 正则。
+
+一切问题都是 $X$ 上的局部问题，可设 $X=\Spec(A)$ 为仿射，$\E=\widetilde E$，其中 $E$ 为 $A$-模。为验证（i），还可只考察 $P$ 中形如 $D_+(t)$ 的仿射开集，其中 $t\in E=\operatorname S_A^1(E)$（II，2.3.14）。置 $S=\operatorname S_A(E)$，则 $\Gamma(D_+(t),\OO_P)=S_{(t)}$（II，2.4.1），且 $p^*(\E)|_{D_+(t)}=(E\otimes_A S_{(t)})^\sim$。由 $\alpha_1^\sharp$ 的定义（II，2.6.2.2），对 $E\otimes_A S_{(t)}$ 的每个元素
+\[
+ a=\sum_i x^{(i)}\otimes\frac{x_1^{(i)}\cdots x_n^{(i)}}{t^n}
+ \qquad(x^{(i)},x_j^{(i)}\in E),
+\]
+$\alpha_1^\sharp$ 赋以 $(S(1))_{(t)}$ 的元素 $\sum_i x^{(i)}x_1^{(i)}\cdots x_n^{(i)}/t^n$。为证（i），须证若此元素为零，则
+\[
+ a'=v(a)=\sum_i u(x^{(i)})\frac{x_1^{(i)}\cdots x_n^{(i)}}{t^n}
+\]
+在典范同态 $S_{(t)}\to(\bigoplus_{n\ge0}u(E)^n)_{(u(t))}$ 下的像也为零（II，3.6.2）。而其像就是环 $A_{u(t)}$ 中的元素
+\[
+ \sum_i\frac{u(x^{(i)})u(x_1^{(i)})\cdots u(x_n^{(i)})}{u(t)^n},
+\]
+亦即 $u(t)$ 与 $\sum_i x^{(i)}x_1^{(i)}\cdots x_n^{(i)}/t^{n+1}$ 的典范像之积，这里的代数同态是 $A$-模同态 $u:E\to A$ 在局部化后的典范延拓。这就证明了（i）。
+
+为证（ii），注意可设 $E$ 为秩 $m$ 的自由 $A$-模。因 $\alpha_1^\sharp:E\otimes_A S_{(t)}\to(S(1))_{(t)}$ 为满同态，且 $(S(1))_{(t)}$ 为秩一自由 $S_{(t)}$-模，正合列
+\[
+ 0\longrightarrow H_{(t)}\longrightarrow E\otimes_A S_{(t)}
+ \xrightarrow{\alpha_1^\sharp}(S(1))_{(t)}\longrightarrow0
+\]
+分裂。故 $H_{(t)}$ 为秩 $m-1$ 的投射 $S_{(t)}$-模，得（ii）。
+
+为证（iii），先考察点 $x\in X-Y$ 的上方。此时 $u:\E\to\OO_X$ 限制于 $x$ 的某邻域为满射，故可设 $\J=\OO_X$；此时 $X'$ 典范等同于 $X$。为证明 $P$ 中作 $X'$ 的像的闭子预概形等同于 $Z$，如前可设 $X=\Spec(A)$ 为仿射，又设 $E=A^m$，从而 $S=A[T_0,\ldots,T_{m-1}]$。沿用开头的记号，原文取 $u(t)\ne0$，理由是满足此条件的 $t\in E$ 生成对称代数 $\operatorname S_A(E)$；必要时更换 $E$ 的基，便可设 $t=T_0$，$u(T_i)=0$（$1\le i\le m-1$）。\transnote{在局部环上作此换基，可取 $u(t)$ 为单位并归一为 $1$。例如先取 $u(e_0)=1$、$u(e_i)=0$ 的基，则 $e_0,e_0+e_i$ 都映到 $1$ 且生成 $E$，相应标准开集覆盖 $P$。}
+此时 $S_{(t)}$ 典范等同于 $A[T_1,\ldots,T_{m-1}]$（这里用 $T_i$ 表示 $T_i/T_0$）。
+
+% 物理202／原印203。
+$H$ 的元素即 $E\otimes_A A[T_1,\ldots,T_{m-1}]$ 中形如 $\sum_\alpha L_\alpha(\mathbf T)\otimes\mathbf T^\alpha$ 的元素，其中
+\[
+ L_\alpha(\mathbf T)=\lambda_{\alpha0}+
+ \lambda_{\alpha1}T_1+\cdots+\lambda_{\alpha,m-1}T_{m-1}
+\]
+须满足 $\sum_\alpha L_\alpha(\mathbf T)\mathbf T^\alpha=0$（在 $A[T_1,\ldots,T_{m-1}]$ 中）。容易核实，当 $\lambda_{00}=0$ 时，$|\alpha|\ge1$ 的各 $\lambda_{\alpha0}$ 的值可任取，而后总能选定 $i\ge1$ 的各 $\lambda_{\alpha i}$ 使所要求的和为零。理想 $\mathscr K$ 的相应元素即一切无常数项的多项式 $\sum_\alpha\lambda_{\alpha0}\mathbf T^\alpha$。又 $(\operatorname S_A(A))_{(t)}$ 等同于 $A$，故这些多项式恰为同态 $(\operatorname S_A(E))_{(t)}\to(\operatorname S_A(A))_{(t)}$ 的核的元素。于是（19.2.1），浸入 $j:X'\to P$ 在 $X'-Y'$ 的各点相对于 $X$ 横截正则，且 $j(X')$ 在这些点与 $Z$ 相等。
+
+再考察点 $x\in Y$ 的上方。由（19.1.1）和（0，17.1.7），（iii）中 $u$ 在该点“正则”的假设等价于 $X$ 在 $x$ 正则，且同态 $u_x\otimes1:\E_x\otimes_{\OO_{X,x}}k(x)\to\mathfrak m_x/\mathfrak m_x^2$ 为单射。因为 $p:P\to X$ 光滑（17.3.9），对 $x$ 之上的每个 $z\in P$，$P$ 在 $z$ 正则（17.5.8）。而且由（0，17.3.3），典范同态
+\begin{equation}\tag{19.4.11.1}
+ (\mathfrak m_x/\mathfrak m_x^2)\otimes_{k(x)} k(z)
+ \longrightarrow\mathfrak m_z/\mathfrak m_z^2
+\end{equation}
+是单射。因此由 $p^*(u)$ 诱导的同态
+\[
+ (\E_x\otimes_{\OO_{X,x}}\OO_{P,z})\otimes_{\OO_{P,z}}k(z)
+ \longrightarrow\mathfrak m_z/\mathfrak m_z^2
+\]
+也是单射，因为它写成复合
+\[
+ (\E_x\otimes_{\OO_{X,x}} k(x))\otimes_{k(x)}k(z)
+ \longrightarrow (\mathfrak m_x/\mathfrak m_x^2)\otimes_{k(x)}k(z)
+ \longrightarrow \mathfrak m_z/\mathfrak m_z^2,
+\]
+第一箭头因平坦性为单射，第二箭头就是单射（19.4.11.1）。因 $\HH$ 在 $z$ 的某邻域内是 $\E\otimes_{\OO_X}\OO_P=p^*(\E)$ 的直和因子，$v_z\otimes1:\HH_z\otimes_{\OO_{P,z}} k(z)\to\mathfrak m_z/\mathfrak m_z^2$ 也为单射，故同态 $v$ 在 $z$“正则”。
+
+尚须证明 $X'$ 在 $j$ 下的像等于闭子预概形 $Z$。为此，只要一方面证明 $q^{-1}(x)$（其中 $q:X'\to X$ 是结构态射）的点在 $j$ 下的像恰为 $Z\cap p^{-1}(x)$ 的点，另一方面证明在每个这样的点 $z=j(x')$，满同态 $\OO_{Z,z}\to\OO_{X',x'}$ 为双射。由假设和（19.4.3），$q$ 的限制 $Y'\to Y$ 光滑，而 $\OO_{Y,x}$ 按假设正则，因此 $\OO_{Y',x'}$ 正则（17.5.8）。浸入 $Y'\to X'$ 又正则（19.4.2），故 $\OO_{X',x'}$ 也是正则环（19.1.1）。要证 $\OO_{Z,z}\to\OO_{X',x'}$ 为双射，只须证明这两个正则环的维数相等（0，17.1.9）。
+
+% 物理203／原印204。
+原证援引（0，17.3.3），将此归结于两环 $\OO_{Z,z}\otimes_{\OO_{X,x}} k(x)$ 与 $\OO_{X',x'}\otimes_{\OO_{X,x}} k(x)$ 的维数相等。于是最终可分别用纤维 $q^{-1}(x)$ 和 $Z\cap p^{-1}(x)$ 代替 $X'$ 和 $Z$，归结为证明由 $j$ 得到的态射 $q^{-1}(x)\to Z\cap p^{-1}(x)$ 为同构。\transnote{这里可在下文的坐标内直接核实维数归结。在 $T_j\ne0$ 的图上写 $V_i=T_i/T_j$，则 $Z$ 的方程为 $t_i-t_jV_i$（$i\ne j$，$1\le i\le m$）。由（19.4.11.1），这些方程与 $t_j$ 在 $\mathfrak m_z/\mathfrak m_z^2$ 中的像线性无关，故在 $\OO_{Z,z}$ 中 $t_j$ 仍是非零因子。倒置 $t_j$ 后已证两个闭子预概形相同，局部环满同态的核遂为零。}
+
+这里可设 $X=\Spec(B)$，其中 $B=\OO_{X,x}$，又 $E=B^m$，从而 $S=B[T_1,\ldots,T_m]$。按假设，$B$ 有一个正则参数系 $(t_i)_{1\le i\le n}$，使 $u(T_i)=t_i$（$1\le i\le m$，见0，17.1.7）。令 $\mathfrak J$ 为 $u$ 的像；若 $\mathfrak m$ 为 $B$ 的极大理想，则
+\[
+ \mathfrak J^n\otimes_B(B/\mathfrak m)
+ =\mathfrak J^n/\mathfrak m\mathfrak J^n
+ =(\mathfrak J^n/\mathfrak J^{n+1})\otimes_B(B/\mathfrak m).
+\]
+故由（16.9.4.1），$(\bigoplus_{n\ge0}\mathfrak J^n)\otimes_B k(x)$ 等同于 $k(x)[T_1,\ldots,T_m]$。从而浸入 $q^{-1}(x)\to p^{-1}(x)$ 在这里为同构；这尤其蕴涵闭子预概形 $Z\cap p^{-1}(x)$ 等于纤维 $p^{-1}(x)$。（19.4.11）证毕。
+
+% EGA IV.4，物理203／原印204，（19.4.11）证明末后。
+\subsection{\texorpdfstring{$M$}{M}-正则性的判据}
+在（0，15.1）中已经考察了环 $A$ 中一个元素序列为 $M$-正则或 $M$-拟正则的判据，其中 $M$ 为 $A$-模。这里重述并补充这些判据。
+
+\egas{19.5.1}{定理}
+设 $A$ 为环，$\mathbf f=(f_i)_{1\le i\le n}$ 为 $A$ 的元素序列，$M$ 为 $A$-模。考虑下列性质。
+
+\noindent a）序列 $\mathbf f$ 为 $M$-正则序列。\par
+\noindent b）对每个 $i>0$，$\mathrm H_i(\mathbf f,M)=0$（III，1.1.3）。\par
+\noindent b$'$）$\mathrm H_1(\mathbf f,M)=0$。\par
+\noindent c）序列 $\mathbf f$ 为 $M$-拟正则序列。
+
+则有蕴含关系
+\[
+ \mathrm a)\Rightarrow\mathrm b)\Rightarrow\mathrm b'),\qquad
+ \mathrm a)\Rightarrow\mathrm c).
+\]
+置 $\frJ=\sum_{i=1}^n f_iA$。若各模 $M_i=M/\bigl(\sum_{j=1}^i f_jM\bigr)$ 对 $\frJ$-预进拓扑分离，则还有 c）$\Rightarrow$ a）；若 $M$ 的任意子模的任意商模对 $\frJ$-预进拓扑分离，则还有 b$'$）$\Rightarrow$ a）。
+
+a）$\Rightarrow$ c），以及当各 $M_i$ 对 $\frJ$-预进拓扑分离时 c）$\Rightarrow$ a），已在（0，15.1.9）证明，此处仅为备忘。a）$\Rightarrow$ b）也已证明（III，1.1.4及1.1.3.3），而 b）显然蕴含 b$'$）。只须证明，当 $M$ 的任意子模的任意商模均对 $\frJ$-预进拓扑分离时，b$'$）蕴含 a）。对 $n$ 用归纳法。若 $n=1$，断言直接由定义得出，因为此时 $\mathrm H_1(\mathbf f,M)$ 正是 $M$ 上数乘 $z\mapsto f_1z$ 的核（III，1.1.1及1.1.2）。现设 $n\ge2$，置 $\mathbf f'=(f_i)_{1\le i\le n-1}$。沿用（III，1.1.2）的记号，有 $\mathrm K_\bullet(\mathbf f,M)=\mathrm K_\bullet(f_n)\otimes_A\mathrm K_\bullet(\mathbf f',M)$。故由（III，1.1.4.1）有正合列
+\begin{equation}
+ 0\to \mathrm H_0(f_n,\mathrm H_1(\mathbf f',M))\to
+ \mathrm H_1(\mathbf f,M)\to
+ \mathrm H_1(f_n,\mathrm H_0(\mathbf f',M))\to0. \tag{19.5.1.1}
+\end{equation}
+
+由 $\mathrm H_1(\mathbf f,M)=0$，得 $\mathrm H_0(f_n,\mathrm H_1(\mathbf f',M))=0$ 及 $\mathrm H_1(f_n,\mathrm H_0(\mathbf f',M))=0$。前一个等式意谓 $f_n\mathrm H_1(\mathbf f',M)=\mathrm H_1(\mathbf f',M)$（III，1.1.3.5）。依定义（III，1.1.1），$\mathrm H_1(\mathbf f',M)$ 同构于 $M^{n-1}$ 的一个子模 $N$ 的商。在 $M^{n-1}$ 上取由 $M^j$（$j\le n-1$）给出的滤过，在 $N$ 上取诱导滤过，在 $\mathrm H_1(\mathbf f',M)$ 上取由 $N$ 的滤过所得的商滤过。于是 $\mathrm H_1(\mathbf f',M)$ 有一个有限滤过，其相邻两项之商同构于 $M$ 的子模的商，假设保证这些商对 $\frJ$-预进拓扑分离。又由 $f_n\mathrm H_1(\mathbf f',M)=\mathrm H_1(\mathbf f',M)$ 尤其推出 $\frJ\mathrm H_1(\mathbf f',M)=\mathrm H_1(\mathbf f',M)$，故据假设和上述观察有 $\mathrm H_1(\mathbf f',M)=0$。由归纳假设，$\mathbf f'$ 为 $M$-正则序列。另一方面，$\mathrm H_1(f_n,\mathrm H_0(\mathbf f',M))=0$ 意谓 $f_n$ 对 $M/\bigl(\sum_{i=1}^{n-1}f_i M\bigr)$ 正则，故 $\mathbf f$ 为 $M$-正则序列。
+
+\egas{19.5.2}{推论}
+设 $A$ 为诺特环，$f_i$（$1\le i\le n$）均属于 $A$ 的雅可比根，且 $M$ 是有限型 $A$-模。则（19.5.1）的四个条件 a）、b）、b$'$）、c）等价。
+
+事实上，此时任意有限型 $A$-模对 $\frJ$-预进拓扑分离（$0_{\mathrm I}$，7.3.5）。
+
+\egas{19.5.3}{命题}
+设 $0\to M'\to M\to M''\to0$ 是 $A$-模正合列，$\mathbf f=(f_i)_{1\le i\le n}$ 为 $M$-正则序列，$\frJ=\sum_{i=1}^nf_i A$。考虑下列性质。
+
+\noindent a）序列 $\mathbf f$ 为 $M''$-正则序列。\par
+\noindent b）$M'$ 的 $\frJ$-预进滤过由 $M$ 的 $\frJ$-预进滤过诱导（即典范同态 $\gr_{\frJ}^{\bullet}(M')\to\gr_{\frJ}^{\bullet}(M)$ 单射）。\par
+\noindent c）典范同态 $M'/\bigl(\sum_{i=1}^n f_iM'\bigr)\to M/\bigl(\sum_{i=1}^n f_iM\bigr)$ 单射。
+
+则 a）$\Rightarrow$ b）$\Rightarrow$ c），且 a）还蕴含 $\mathbf f$ 为 $M'$-正则序列。若 $M''$ 的任意子模的任意商对 $\frJ$-预进拓扑分离，则 a）、b）、c）等价。
+
+显然 b）蕴含 c）。先证在最后一项断言的假设下 c）蕴含 a）。由于 $\mathbf f$ 为 $M$-正则序列，由（19.5.1）有 $\mathrm H_1(\mathbf f,M)=0$，故从同调长正合列取出一段
+\[
+ 0\to\mathrm H_1(\mathbf f,M'')\to\mathrm H_0(\mathbf f,M')\to\mathrm H_0(\mathbf f,M).
+\]
+条件 c）意谓 $\mathrm H_0(\mathbf f,M')\to\mathrm H_0(\mathbf f,M)$ 单射（III，1.1.3.5），故等价于 $\mathrm H_1(\mathbf f,M'')=0$。由分离性假设及（19.5.1），$\mathbf f$ 为 $M''$-正则序列。
+
+下面对 $n$ 用归纳法，证明 a）蕴含 c）且蕴含 $\mathbf f$ 为 $M'$-正则序列。若 $n=1$，则 $f_1$ 对 $M$ 正则，因而对 $M'$ 正则，而 c）即引理（3.4.1.4）。若 $n>1$，置 $\mathbf f'=(f_1,\ldots,f_{n-1})$。由归纳假设，$\mathbf f'$ 为 $M'$-正则序列，将 c）用于 $\mathbf f'$ 得正合列
+\[
+ 0\to M'\Big/\sum_{i=1}^{n-1}f_iM'
+ \to M\Big/\sum_{i=1}^{n-1}f_iM
+ \to M''\Big/\sum_{i=1}^{n-1}f_iM''\to0 .
+\]
+依假设，$f_n$ 对 $M/\bigl(\sum_{i=1}^{n-1} f_iM\bigr)$ 及 $M''/\bigl(\sum_{i=1}^{n-1} f_iM''\bigr)$ 都正则。相同推理一方面说明 $f_n$ 对 $M'/\bigl(\sum_{i=1}^{n-1} f_iM'\bigr)$ 正则，另一方面由（3.4.1.4）得到正合列
+\[
+ 0\to M'\Big/\sum_{i=1}^{n}f_iM'
+ \to M\Big/\sum_{i=1}^{n}f_iM
+ \to M''\Big/\sum_{i=1}^{n}f_iM''\to0 ,
+\]
+故 c）成立。
+
+最后证 a）蕴含 b）。此时 $\mathbf f$ 对 $M$、$M'$ 都正则，故对两者也都拟正则，于是有典范同构（0，15.1.7）
+\begin{align*}
+ \gr_{\frJ}^{\bullet}(M')&\xrightarrow{\sim}\gr_{\frJ}^{0}(M')[T_1,\ldots,T_n],\\
+ \gr_{\frJ}^{\bullet}(M)&\xrightarrow{\sim}\gr_{\frJ}^{0}(M)[T_1,\ldots,T_n].
+\end{align*}
+已证 $\gr_{\frJ}^{0}(M')\to\gr_{\frJ}^{0}(M)$ 单射，故 $\gr_{\frJ}^{\bullet}(M')\to\gr_{\frJ}^{\bullet}(M)$ 也单射。
+
+特别地，若 $A$ 诺特、$M''$ 为有限型 $A$-模且各 $f_i$ 均属于 $A$ 的雅可比根，（19.5.3）的三个条件 a）、b）、c）等价。
+
+\egap{19.5.4}
+本小节余下部分沿用（19.5.1）的记号 $A$、$\mathbf f$、$M$、$\frJ$，并再设 $M$ 上给定了由 $A$-子模组成的递减滤过 $(M_k)$，其中 $M_0=M$。回顾（0，15.1.5），可在 $M$ 上定义第二个递减滤过，其项为
+\[
+ M'_k=M_k+\frJ M_{k-1}+\cdots+\frJ^{k-1}M_1+\frJ^kM_0.
+\]
+若 $\gr_\bullet(M)$、$\gr'_\bullet(M)$ 分别是与 $(M_k)$、$(M'_k)$ 相伴的分次 $A$-模，则有次数为零的分次满同态（0，15.1.5.2）
+\[
+ \psi_M:\bigl(\gr_\bullet(M)\otimes_A(A/\frJ)\bigr)[T_1,\ldots,T_n]\longrightarrow \gr'_\bullet(M).
+\]
+还有典范满同态（0，15.1.1.1）
+\[
+ \varphi_{\gr_\bullet(M)}:\bigl(\gr_\bullet(M)\otimes_A(A/\frJ)\bigr)[T_1,\ldots,T_n]
+ \longrightarrow \gr_{\frJ}^{\bullet}\bigl(\gr_\bullet(M)\bigr).
+\]
+
+\egas{19.5.5}{定理}
+沿用（19.5.4）的记号，考虑下列性质。
+
+\noindent a）序列 $\mathbf f$ 对 $\gr_\bullet(M)$ 正则。\par
+\noindent b）典范同态 $\psi_M$ 为双射。\par
+\noindent c）典范同态 $\varphi_{\gr_\bullet(M)}$ 为双射（即 $\mathbf f$ 对 $\gr_\bullet(M)$ 拟正则，见（0，15.1.7））。
+
+则有下列蕴含关系\origfootnote{在不假设各 $\gr_k(M)$ 分离的情况下，b）$\Rightarrow$ c）由 P. 德利涅证明。以下照录他的证明。}
+\[
+ \mathrm a)\Rightarrow\mathrm b)\Rightarrow\mathrm c).
+\]
+若对每个整数 $k\ge0$，$\gr_k(M)$ 的任意子模的任意商模都对 $\frJ$-预进拓扑分离（当 $A$ 诺特、各 $f_i$ 属于 $A$ 的雅可比根、各 $\gr_k(M)$ 都是有限型 $A$-模时即如此），则 a）、b）、c）等价。
+
+a）$\Rightarrow$ b）已在（0，15.1.8）中证明；在上述分离性条件下 c）$\Rightarrow$ a）是（0，15.1.9）的特例。尚须证 b）蕴含 c），分若干步进行。
+
+以 $\frJ=\sum_{i=1}^n f_iA$ 表示各 $f_i$ 生成的理想。对由 $n$ 个非负整数组成的序列 $\mathbf q=(q_1,\ldots,q_n)$，置 $|\mathbf q|=\sum_{i=1}^n q_i$、$\mathbf f^{\mathbf q}=f_1^{q_1}f_2^{q_2}\cdots f_n^{q_n}$。
+
+\egap{19.5.5.1}
+映射 $\psi_M$ 单射（从而为双射）的充要条件是对所有 $p\ge0$、$q\ge0$，下列条件成立：
+
+$(\mathrm I_{q,p})$ 对任意 $M_p$ 中元素组成的族 $(x_{\mathbf q}^p)_{|\mathbf q|=q}$，若
+\[
+ \sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}x_{\mathbf q}^p
+ \in\sum_{i=1}^{q}\frJ^{q-i}M_{p+i}+M'_{p+q+1},
+\]
+则对每个满足 $|\mathbf q|=q$ 的 $\mathbf q$ 有 $x_{\mathbf q}^p\in M_{p+1}+\frJ M_p$。\transnote{第207页原印右端第一项写 $M_{p-i}$。按本页随后计算的 $(Q'_k)_{i+1}$，取 $k=p+q$、滤过指标 $p$，该项为 $\sum_{i=1}^q\frJ^{q-i}M_{p+i}$；并与（19.5.5.5）及其归纳证明一致。}
+
+仿照（0，15.1.6），分别取（0，15.1.5.2）两边的 $k$ 次项所成的 $A$-子模 $Q_k$、$Q'_k$。在 $Q_k$ 上取滤过
+\[
+ (Q_k)_i=\sum_{j\le k-i}\left(\sum_{|\mathbf j|=j}
+ \bigl(\gr_{k-j}(M)\otimes_A(A/\frJ)\bigr)\mathbf T^{\mathbf j}\right),
+\]
+在 $Q'_k$ 上取像滤过 $(Q'_k)_i=\psi_M((Q_k)_i)$。只须证明各同态 $(\psi_M)_{ki}:\gr_i(Q_k)\to\gr_i(Q'_k)$ 单射。而
+\begin{align*}
+ \gr_i(Q_k)
+ &=\sum_{|\mathbf j|=k-i}\bigl((M_i/M_{i+1})\otimes_A(A/\frJ)\bigr)\mathbf T^{\mathbf j}\\
+ &=\sum_{|\mathbf j|=k-i}\bigl(M_i/(\frJ M_i+M_{i+1})\bigr)\mathbf T^{\mathbf j}.
+\end{align*}
+另一方面，$(Q'_k)_{i+1}$ 是 $\sum_{h=0}^{k-i-1}\frJ^{k-i-h-1}M_{i+h+1}$ 在 $M'_k/M'_{k+1}$ 中的像。因此说 $(\psi_M)_{ki}$ 单射，恰是条件 $(\mathrm I_{k-i,i})$；断言得证。
+
+\egap{19.5.5.2}
+为使序列 $\mathbf f$ 对 $\gr_\bullet(M)$ 拟正则，只须对所有 $p\ge0$、$q\ge0$ 满足下列条件：
+
+$(\mathrm S_{q,p})$ 对任意 $M_p$ 中元素组成的族 $(x_{\mathbf q}^p)_{|\mathbf q|=q}$，若 $\sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}x_{\mathbf q}^p\in M_{p+1}$，则对所有满足 $|\mathbf q|=q$ 的 $\mathbf q$ 有 $x_{\mathbf q}^p\in M_{p+1}+\frJ M_p$。
+
+依定义，$\mathbf f$ 对 $\gr_\bullet(M)$ 拟正则意谓对所有 $p\ge0$、$q\ge0$ 及 $M_p$ 中的元素族 $(x_{\mathbf q}^p)_{|\mathbf q|=q}$，若有
+\[
+ \sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}x_{\mathbf q}^p
+ \in M_{p+1}+\frJ^{q+1}M_p ,
+\]
+则对每个满足 $|\mathbf q|=q$ 的 $\mathbf q$ 有 $x_{\mathbf q}^p\in M_{p+1}+\frJ M_p$。而对 $(x_{\mathbf q}^p)$ 的这一假设，意谓 $\frJ M_p$ 中有元素族 $(y_{\mathbf q}^p)_{|\mathbf q|=q}$，使 $\sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}(x_{\mathbf q}^p-y_{\mathbf q}^p)\in M_{p+1}$。条件 $(\mathrm S_{q,p})$ 遂给出 $x_{\mathbf q}^p-y_{\mathbf q}^p\in M_{p+1}+\frJ M_p$，故 $x_{\mathbf q}^p\in M_{p+1}+\frJ M_p$，对所有 $|\mathbf q|=q$ 成立。可见诸条件 $(\mathrm S_{q,p})$ 蕴含 $\mathbf f$ 对 $\gr_\bullet(M)$ 拟正则。
+
+只须证明以下命题。
+
+\egap{19.5.5.3}
+对每个 $r\ge0$，若当 $p+q<r$ 时条件 $(\mathrm I_{q,p})$ 均成立，则当 $p+q<r$ 时条件 $(\mathrm S_{q,p})$ 均成立。
+
+引入以下条件：
+
+$(\mathrm A_{q,p})$ 对任意 $M_p$ 中元素组成的族 $(x_{\mathbf q}^p)_{|\mathbf q|=q}$，若 $\sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}x_{\mathbf q}^p\in M_{p+1}$，则
+\[
+ \sum_{|\mathbf q|=q}\mathbf f^{\mathbf q}x_{\mathbf q}^p
+ \in\sum_{i=1}^q\frJ^{q-i}M_{p+i}.
+\]
+显然 $(\mathrm A_{q,p})$ 与 $(\mathrm I_{q,p})$ 同时成立即推出 $(\mathrm S_{q,p})$。另一方面，$(\mathrm A_{1,p})$ 和 $(\mathrm S_{0,p})$ 是平凡的。因而（19.5.5.3）归结为以下命题。
+
+\egap{19.5.5.4}
+对任意 $p\ge0$、$q\ge1$，由条件 $(\mathrm A_{q,p})$、$(\mathrm I_{q-1,p+1})$、$(\mathrm I_{q-2,p+2})$、$\ldots$、$(\mathrm I_{0,p+q})$ 同时成立可推出 $(\mathrm A_{q+1,p})$。
+
+事实上，一旦证明此命题，若 $p+q<r$ 时各 $(\mathrm I_{q,p})$ 均成立，则对每个 $p\le r$，对 $q$ 用归纳法即可得到 $1\le q<r-p$ 时的条件 $(\mathrm A_{q,p})$。
+
+现证（19.5.5.4）。注意条件 $(\mathrm A_{q,p})$ 又等价于
+\begin{equation}
+ \frJ^q M_p\cap M_{p+1}\subset\sum_{i=1}^q\frJ^{q-i}M_{p+i}. \tag{19.5.5.5}
+\end{equation}
+取 $m\in\frJ^{q+1}M_p\cap M_{p+1}\subset\frJ^qM_p\cap M_{p+1}$。用条件 $(\mathrm A_{q,p})$，可知对每个 $i$（$1\le i\le q$），$M_{p+i}$ 中有元素族 $(y_{\mathbf q}^{p+i})_{|\mathbf q|=q-i}$，使
+\[
+ m=\sum_{i=1}^q\left(\sum_{|\mathbf q|=q-i}\mathbf f^{\mathbf q}y_{\mathbf q}^{p+i}\right).
+\]
+设对 $1\le i<j$（$j\ge1$）已经证得
+\[
+ y_{\mathbf q}^{p+i}\in\frJ M_{p+i}+M_{p+i+1}\qquad(|\mathbf q|=q-i).
+\]
+依（19.5.4）的定义，遂有
+\[
+ m-\sum_{i<j}\left(\sum_{|\mathbf q|=q-i}\mathbf f^{\mathbf q}y_{\mathbf q}^{p+i}\right)
+ \in M'_{p+q+1}.
+\]
+由假设 $(\mathrm I_{q-j,p+j})$ 成立，得 $y_{\mathbf q}^{p+j}\in\frJ M_{p+j}+M_{p+j+1}$。对 $j$ 归纳，这个条件对每个 $1\le j\le q$ 均成立。于是
+\[
+ m\in\sum_{i=1}^q\frJ^{q-i}(\frJ M_{p+i}+M_{p+i+1})
+    =\sum_{i=1}^{q+1}\frJ^{q-i+1}M_{p+i}.
+\]
+这就证明了 $(\mathrm A_{q+1,p})$，从而完成了（19.5.5）的证明。
+
+\egas{19.5.6}{注记}
+（i）将 $A$-模 $M$ 换成任意阿贝尔范畴中的对象 $M$，将元素 $f_i\in A$ 换成 $M$ 的 $n$ 个两两交换的自同态 $f_i$，本小节诸结果仍有意义且仍然成立，证明也容易推广。$A$-模 $N$ 对 $\frJ$-预进拓扑分离的假设，此时应换为：同时包含于所有 $\sum_i f_i^r(N)$（$r$ 为任意非负整数）之中的 $N$ 的子对象必为零。同一注记也适用于19.7的结果。
+
+（ii）设 $A$ 为非负次分次环。若 $M$（相应地，每个 $\gr_p(M)$）为次数有下界的分次 $A$-模，且各 $f_i$ 均无零次齐次分量，则 $M$（相应地，每个 $\gr_p(M)$）自动满足（0，15.1.9）的分离性假设。因此在（19.5.1）（相应地，（19.5.5））中便有 c）$\Rightarrow$ a）。
+
+（iii）回顾，若不假设分离性，即使 $n=1$，c）$\Rightarrow$ b）也不再成立（0，15.1.12，iii）。
+
+\subsection{相对于滤过商模的正则序列}
+\egap{19.6.1}
+设 $A$ 为环，$\mathbf f=(f_1,\ldots,f_n)$ 为 $A$ 中的有限序列，$\frJ=f_1A+\cdots+f_nA$ 为它生成的理想。考虑 $A$-模的正合列
+\[
+ 0\longrightarrow R\xrightarrow{j}N\xrightarrow{p}M\longrightarrow0.
+\]
+设 $N$ 上给定由 $A$-子模组成的递减滤过 $(N_k)$，且 $N_0=N$。置 $R_k=R\cap N_k$（由 $(N_k)$ 诱导的滤过）、$M_k=p(N_k)$（由 $(N_k)$ 得到的商滤过），分别以 $\gr_\bullet(N)$、$\gr_\bullet(R)$、$\gr_\bullet(M)$ 表示与这三个滤过相伴的分次 $A$-模。对每个 $k$ 再置
+\[
+ N'_k=N_k+\frJ N_{k-1}+\cdots+\frJ^{k-1}N_1+\frJ^kN_0,
+\]
+于是 $M'_k=p(N'_k)=M_k+\frJ M_{k-1}+\cdots+\frJ^{k-1}M_1+\frJ^k M_0$。另一方面，置 $R'_k=R\cap N'_k$（由 $(N'_k)$ 诱导的滤过），分别以 $\gr'_\bullet(N)$、$\gr'_\bullet(M)$、$\gr'_\bullet(R)$ 表示与这三个滤过相伴的分次 $A$-模。于是有正合列的交换图
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&\gr_\bullet(R)\arrow[r,"\gr(j)"]\arrow[d]&
+ \gr_\bullet(N)\arrow[r,"\gr(p)"]\arrow[d]&\gr_\bullet(M)\arrow[r]\arrow[d]&0\\
+ 0\arrow[r]&\gr'_\bullet(R)\arrow[r,"\gr'(j)"']&
+ \gr'_\bullet(N)\arrow[r,"\gr'(p)"']&\gr'_\bullet(M)\arrow[r]&0 .
+\end{tikzcd}\tag{19.6.1.1}
+\end{equation}
+其中竖直箭头是从与一个滤过相伴的分次模到与一个较粗滤过相伴的分次模的典范同态。
+
+注意若置
+\[
+ R''_k=R_k+\frJ R_{k-1}+\cdots+\frJ^{k-1}R_1+\frJ^kR_0,
+\]
+则显然 $R''_k\subset R'_k$，但滤过 $(R''_k)$ 与 $(R'_k)$ 一般不同。以 $\gr''_\bullet(R)$ 表示与 $(R''_k)$ 相伴的分次 $A$-模。
+
+\egap{19.6.2}
+在（0，15.1.5.2）已定义次数为零的分次满同态
+\begin{align*}
+ \psi_N:(\gr_\bullet(N)\otimes_A(A/\frJ))[T_1,\ldots,T_n]&\longrightarrow\gr'_\bullet(N),\\
+ \psi_M:(\gr_\bullet(M)\otimes_A(A/\frJ))[T_1,\ldots,T_n]&\longrightarrow\gr'_\bullet(M),\\
+ \psi_R:(\gr_\bullet(R)\otimes_A(A/\frJ))[T_1,\ldots,T_n]&\longrightarrow\gr''_\bullet(R).
+\end{align*}
+前两个由（19.6.1.1）的后两条竖直箭头导出。由于 $R$ 上的滤过 $(R''_k)$ 比 $(R'_k)$ 细，存在典范同态 $\gamma:\gr''_\bullet(R)\to\gr'_\bullet(R)$。以 $\psi'_R$ 表示复合 $\gamma\circ\psi_R$。由定义立即有交换图
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=2.1em]
+ &0\arrow[d]\\
+ (\gr_\bullet(R)\otimes_A(A/\frJ))[T_1,\ldots,T_n]\arrow[r,"\psi'_R"]\arrow[d,"j'"']&
+ \gr'_\bullet(R)\arrow[d,"\gr'(j)"]\\
+ (\gr_\bullet(N)\otimes_A(A/\frJ))[T_1,\ldots,T_n]\arrow[r,"\psi_N"]\arrow[d,"p'"']&
+ \gr'_\bullet(N)\arrow[d,"\gr'(p)"]\\
+ (\gr_\bullet(M)\otimes_A(A/\frJ))[T_1,\ldots,T_n]\arrow[r,"\psi_M"]\arrow[d]&
+ \gr'_\bullet(M)\arrow[d]\\
+ 0&0 ,
+\end{tikzcd}\tag{19.6.2.1}
+\end{equation}
+两列皆正合。
+
+\egas{19.6.3}{命题}
+沿用上述记号，设序列 $\mathbf f$ 对 $\gr_\bullet(N)$ 正则。考虑下列性质。
+
+\noindent a）$\mathbf f$ 对 $\gr_\bullet(M)$ 正则。\par
+\noindent b）$\psi_M$ 为双射。\par
+\noindent c）$\psi'_R$ 满射（即 $\gr'_\bullet(R)$ 作为 $\gr_{\frJ}^{\bullet}(A)$-模，由 $\Im(\gr_\bullet(R)\to\gr'_\bullet(R))$ 生成）。\par
+\noindent d）$\psi'_R$ 单射。\par
+\noindent d$'$）$\psi'_R$ 限制到零次多项式所得的同态 $(\psi'_R)_0:\gr_\bullet(R)\otimes_A(A/\frJ)\to\gr'_\bullet(R)$ 单射。\par
+\noindent e）$\psi'_R$ 为双射。\par
+\noindent f）$j'$ 单射。\par
+\noindent f$'$）$j'$ 限制到零次多项式所得的同态 $\gr_\bullet(R)\otimes_A(A/\frJ)\to\gr_\bullet(N)\otimes_A(A/\frJ)$ 单射。\par
+\noindent g）$\gr_\bullet(R)$ 的 $\frJ$-预进滤过由 $\gr_\bullet(N)$ 的相应滤过诱导。\par
+\noindent h）$R$ 上的滤过 $(R'_k)$ 与 $(R''_k)$ 相同。
+
+则有下列蕴含关系：
+\[
+\begin{tikzcd}[column sep=1.1em,row sep=1em]
+ \mathrm{a)}\arrow[r,Rightarrow]\arrow[dr,Rightarrow]&
+ \mathrm{e)}\arrow[r,Rightarrow]\arrow[dr,Rightarrow]&
+ \mathrm{b)}\arrow[r,Leftrightarrow]&\mathrm{c)}\arrow[r,Leftrightarrow]&\mathrm{h)}\\
+ &\mathrm{g)}\arrow[r,Rightarrow]&\mathrm{d)}\arrow[r,Leftrightarrow]&
+ \mathrm{d')}\arrow[r,Leftrightarrow]&\mathrm{f)}\arrow[r,Leftrightarrow]&\mathrm{f')}.
+\end{tikzcd}
+\]
+若每个 $\gr_k(M)$ 的任意子模的任意商模均对 $\frJ$-预进拓扑分离（当 $A$ 诺特、各 $f_i$ 属于 $A$ 的雅可比根且各 $\gr_k(M)$ 为有限型 $A$-模时即如此），则 a）至 h）的全部条件等价。
+
+由（19.5.5），$\mathbf f$ 对 $\gr_\bullet(N)$ 正则蕴含 $\psi_N$ 为双射。由于 $\gr'(j)$ 单射，由图（19.6.2.1）得 d）与 f）等价，d$'$）与 f$'$）等价；而 f）显然等价于 f$'$）。故 d）、d$'$）、f）、f$'$）等价。
+
+$\psi_M$ 已知满射，$\psi_N$ 已知为双射，故由图（19.6.2.1）和五引理的一个特例，也得到 b）与 c）的等价性。
+
+由 $\psi'_R=\gamma\circ\psi_R$（19.6.2）及 $\psi_R$ 满射，c）等价于 $\gamma$ 满射，后者又等价于 h）。这就证明了 b）、c）、h）等价。
+
+e）显然等价于 c）、d）同时成立，故也等价于 b）、d）同时成立。由（19.5.5），a）蕴含 b）；在分离性条件下，b）蕴含 a）。另一方面，由（19.5.3），a）$\Rightarrow$ g）$\Rightarrow$ f$'$），而在分离性条件下，f$'$）$\Rightarrow$ a）。因此，a）蕴含 e）（后者等价于 b）与 f$'$）同时成立）；同时在分离性条件下，所有条件均等价。证毕。
+
+\egas{19.6.4}{推论}
+设 $\frK$ 为 $A$ 的理想，$\mathfrak L=\frJ+\frK$。假设 $(N_k)$（从而 $(M_k)$ 也是）为 $\frK$-预进滤过，则 $(M'_k)$、$(N'_k)$ 是 $\mathfrak L$-预进滤过。将 $\gr_\bullet(R)$（相应地，$\gr'_\bullet(R)$）视作 $\gr_{\frK}^{\bullet}(A)$（相应地，$\gr_{\mathfrak L}^{\bullet}(A)$）上的分次模。
+
+（i）设 $S$ 是 $\gr_\bullet(R)$ 的一个子集，作为 $\gr_{\frK}^{\bullet}(A)$-模生成 $\gr_\bullet(R)$。则（19.6.3）的条件 c）等价于如下条件：
+
+\noindent c$'$）$S$ 经 $\psi'_R$ 在 $\gr'_\bullet(R)$ 中的像，作为 $\gr_{\mathfrak L}^{\bullet}(A)$-模生成 $\gr'_\bullet(R)$。
+
+（ii）设（19.6.3）的条件 e）成立，而且各 $\gr_k(R)$ 的商均对 $\frJ$-预进拓扑分离（当 $A$ 诺特、各 $f_i$ 属于 $A$ 的雅可比根且各 $\gr_k(N)$ 为有限型 $A$-模时即如此）。则 $\gr_\bullet(R)$ 中由齐次元素组成的子集 $S$，作为 $\gr_{\frK}^{\bullet}(A)$-模生成 $\gr_\bullet(R)$，当且仅当它经 $\psi'_R$ 的像作为 $\gr_{\mathfrak L}^{\bullet}(A)$-模生成 $\gr'_\bullet(R)$。
+
+（i）考虑次数为零的同态（0，15.1.5.2）
+\[
+ \psi_A:\bigl(\gr_{\frK}^{\bullet}(A)\otimes_A(A/\frJ)\bigr)[T_1,\ldots,T_n]
+ \longrightarrow\gr'_\bullet(A)=\gr_{\mathfrak L}^{\bullet}(A).
+\]
+这个同态满射，因此 $\gr'_\bullet(R)$ 中由 $S'=\psi'_R(S)$ 生成的 $\gr_{\mathfrak L}^{\bullet}(A)$-子模正是 $\Im(\psi'_R)$，故 c）与 c$'$）等价。\transnote{第212页原印「子代数」。此处 $R$ 只给定为模，而断言和后续证明用的都是生成子模，故依此改读。}
+
+（ii）由 e）有 c），故由（i）只须证所述条件充分。由于 $\psi'_R$ 为双射，$S'$ 作为 $\gr_{\mathfrak L}^{\bullet}(A)$-模生成 $\gr'_\bullet(R)$，等价于 $S$ 作为 $\gr_{\mathfrak L}^{\bullet}(A)$-模生成 $(\gr_\bullet(R)\otimes_A(A/\frJ))[T_1,\ldots,T_n]$。又由 $\psi_A$ 满射，在此断言中可把环 $\gr_{\mathfrak L}^{\bullet}(A)$ 换成 $(\gr_{\frK}^{\bullet}(A)\otimes_A(A/\frJ))[T_1,\ldots,T_n]$。这显然又等价于 $S$ 作为 $\gr_{\frK}^{\bullet}(A)\otimes_A(A/\frJ)$ 上的模，或作为 $\gr_{\frK}^{\bullet}(A)$-模，生成 $\gr_\bullet(R)\otimes_A(A/\frJ)$。设 $T$ 是 $S$ 生成的 $\gr_\bullet(R)$ 的分次 $\gr_{\frK}^{\bullet}(A)$-子模，置 $T'=\gr_\bullet(R)/T$，则由假设 $T'/\frJ T'=0$，即 $\frJ T'=T'$。而 $T'$ 为分次模，各 $T'_p$ 皆为 $\gr_p(R)$ 的商，故对 $\frJ$-预进拓扑分离。由 $\frJ T'_p=T'_p$ 得对每个整数 $p$ 均有 $T'_p=0$，故 $T'=0$。推论得证。
+
+% IV.4，原印212至219，物理211至218；（19.6.4）证明之后至19.8节题之前。
+\begingroup
+\newcommand{\HdK}{\mathfrak K}
+\newcommand{\HdJ}{\mathfrak J}
+\newcommand{\HdL}{\mathfrak L}
+\newcommand{\Hdgr}{\operatorname{gr}}
+\newcommand{\HdG}[1]{\Hdgr^{\bullet}_{#1}}
+\newcommand{\HdA}{\operatorname{Ass}}
+\newcommand{\HdT}{T_1,\ldots,T_n}
+\subsection{广中的法向平坦判据}
+
+\egas{19.7.1}{定理（广中）}
+设 $A$ 为环，$\HdK$ 为 $A$ 的理想，$\mathbf f=(f_1,\ldots,f_n)$ 为 $A$ 中元素组成的一个 $(A/\HdK)$-正则序列，$\HdJ=f_1 A+\cdots+f_n A$ 为 $\mathbf f$ 生成的理想，$\HdL=\HdJ+\HdK$，$M$ 为 $A$-模。
+
+此时有
+\[
+ (\HdG{\HdK}(M))\otimes_A(A/\HdJ)
+ =(\HdG{\HdK}(M))\otimes_A(A/\HdL)
+ =(\HdG{\HdK}(M))\otimes_{A/\HdK}(A/\HdL).
+\]
+因为 $(\HdK^n M/\HdK^{n+1}M)\otimes_A(A/\HdJ)=
+\HdK^n M/(\HdK^{n+1}+\HdJ\HdK^n)M=\HdK^n M/(\HdK^{n+1}+\HdL\HdK^n)M$，而上述最后一个张量积等式由 Bourbaki《代数》第II章第3版，§3，第7目，命题6的推论2得出。考虑下列条件。
+
+a）$\HdG{\HdK}(M)$ 为平坦 $(A/\HdK)$-模。
+
+b）$\HdG{\HdL}(M)$ 为平坦 $(A/\HdL)$-模，且典范同态（0，15.1.5.2）
+\[
+ \psi_M:\big((\HdG{\HdK}(M))\otimes_A(A/\HdL)\big)[\HdT]
+       \longrightarrow\HdG{\HdL}(M)
+\]
+为双射。
+
+c）$(\HdG{\HdK}(M))\otimes_{A/\HdK}(A/\HdL)$ 为平坦 $(A/\HdL)$-模，且序列 $\mathbf f$ 是 $\HdG{\HdK}(M)$-正则的。
+
+d）$\HdG{\HdL}(M)$ 为平坦 $(A/\HdL)$-模，且对每个 $\mathfrak p\in\HdA_{A/\HdK}(A/\HdL)$，$(\HdG{\HdK}(M))_{\mathfrak p}$ 为平坦 $(A/\HdK)_{\mathfrak p}$-模。
+
+有下列蕴含：
+\[
+ \begin{tikzcd}[row sep=small,column sep=large]
+ {\mathrm a)}\arrow[r,Rightarrow]\arrow[dr,Rightarrow]&
+ {\mathrm c)}\arrow[r,Rightarrow]&{\mathrm b)}\\
+ &{\mathrm d)}&
+ \end{tikzcd}
+\]
+若每个 $\Hdgr^p_{\HdK}(M)$（$p\ge0$）的每个子模的每个商模对 $\HdJ$ 都是理想分离的（Bourbaki《交换代数》第III章，§5，第1目），则条件 a）、b）、c）等价。
+
+最后，若 $A$ 诺特，各 $f_i$ 属于 $A$ 的根基，序列 $\mathbf f$ 为 $\HdG{\HdK}(A)$-正则的，且 $M$ 为有限型 $A$-模，则条件 a）、b）、c）、d）等价。
+
+a）$\Rightarrow$c）是直接的（0，15.1.13）。若 c）成立，则由（19.5.5），$\psi_M$ 为双射。此外，$\HdG{\HdK}(M)\otimes_A(A/\HdL)=\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\HdL)$ 为平坦 $(A/\HdL)$-模，故 $(\HdG{\HdK}(M)\otimes_A(A/\HdL))[\HdT]$ 也如此；又因 $\psi_M$ 为 $(A/\HdL)$-同构，$\HdG{\HdL}(M)$ 也平坦。故 c）蕴含 b）。由 a）蕴含 b），立即得 a）也蕴含 d）。
+
+若每个 $\Hdgr^p_{\HdK}(M)$ 的每个商模对 $\HdJ$ 都理想分离，则由（19.5.5），条件 b）蕴含 $\mathbf f$ 为 $\HdG{\HdK}(M)$-正则序列。又因 $(\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\HdL))[\HdT]$ 同构于 $\HdG{\HdL}(M)$，此时为平坦 $(A/\HdL)$-模，其直和因子 $\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\HdL)$ 也平坦。这就证明了此时 b）蕴含 c）。另一方面，在同一假设下，由（0，15.1.21），c）蕴含 a）（根据 $0_{\rm III}$，10.2.1，该处的诺特假设可用 $M$ 对 $\HdJ$ 理想分离的假设代替）。
+
+故尚须证明当 $A$ 诺特、$M$ 有限型且各 $f_i$ 属于 $A$ 的根基时，d）蕴含 a）。根据假设，有有限型自由 $A$-模 $N$ 及正合列 $0\to R\to N\to M\to0$。只须证明 d）蕴含 b），因为每个 $\Hdgr_{\HdK}^p(M)$ 为有限型 $A$-模，$\HdJ$ 包含在 $A$ 的根基中，且 $A$ 诺特，故 $\Hdgr_{\HdK}^p(M)$ 的每个子模的每个商模对 $\HdJ$ 都理想分离（Bourbaki《交换代数》第III章，§5，第1目）。换言之，只须证明 $\psi_M$ 为双射。
+
+因假设序列 $\mathbf f$ 为 $\HdG{\HdK}(A)$-正则的，故它也为 $\HdG{\HdK}(N)$-正则的。于是可应用（19.6.3），因为各 $f_i$ 都属于 $A$ 的根基，故每个 $\Hdgr^k_{\HdK}(M)$ 的每个子模的商模对 $\HdJ$-预进拓扑都是分离的。于是交换图（19.6.2.1）在此写为
+\begin{equation*}
+\begin{tikzcd}[row sep=small,column sep=large]
+ &0\arrow[d]\\
+ (\HdG{\HdK}(R,N)\otimes_{A/\HdK}(A/\HdL))[\HdT]\arrow[r,"\psi'_R"]\arrow[d]&
+ \HdG{\HdL}(R,N)\arrow[d]\\
+ (\HdG{\HdK}(N)\otimes_{A/\HdK}(A/\HdL))[\HdT]\arrow[r,"\psi_N"]\arrow[d]&
+ \HdG{\HdL}(N)\arrow[d]\\
+ (\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\HdL))[\HdT]\arrow[r,"\psi_M"]\arrow[d]&
+ \HdG{\HdL}(M)\arrow[d]\\
+ 0&0
+\end{tikzcd}
+\tag{19.7.1.1}
+\end{equation*}
+其中 $\HdG{\HdK}(R,N)$（相应地，$\HdG{\HdL}(R,N)$）是 $R$ 对滤过 $R\cap\HdK^m N$（相应地，$R\cap\HdL^m N$）的相伴分次模。回顾此图两列正合，且 $\psi_N$ 为双射。由（19.6.3），只须证明 $\psi'_R$ 为满射。分几步证明。
+
+\egap{19.7.1.2}
+置 $B=\HdG{\HdK}(A)\otimes_{A/\HdK}(A/\HdL)$，$P=\HdG{\HdK}(N)\otimes_{A/\HdK}(A/\HdL)$，$Q=\HdG{\HdL}(R,N)$。因 $\psi_N$ 为双射，$P[\HdT]$ 等同于 $\HdG{\HdL}(N)$，$Q$ 则等同于 $P[\HdT]$ 的一个 $B[\HdT]$-子模。先证
+\begin{equation*}
+ Q=(Q\cap P)[\HdT].\tag{19.7.1.3}
+\end{equation*}
+为此，置 $Z=Q/\big((Q\cap P)[\HdT]\big)$。它是下列模的一个 $B[\HdT]$-子模：
+\[
+ P[\HdT]/\big((Q\cap P)[\HdT]\big)=\big(P/(Q\cap P)\big)[\HdT].
+\]
+故作为 $(A/\HdL)$-模，$Z$ 同构于若干与 $P/(Q\cap P)=(P+Q)/Q$ 同构的 $(A/\HdL)$-模的直和的一个子模。而 $(A/\HdL)$-模 $(P+Q)/Q$ 同构于 $P[\HdT]/Q$ 的一个子模；由图（19.7.1.1），后者就是 $\HdG{\HdL}(M)$。于是
+\begin{equation*}
+ \HdA_{A/\HdL}(Z)\subset\HdA_{A/\HdL}(\HdG{\HdL}(M)).
+ \tag{19.7.1.4}
+\end{equation*}
+但依假设，每个 $\Hdgr_{\HdL}^m(M)$ 为有限型平坦 $(A/\HdL)$-模；由于 $A/\HdL$ 诺特，它是投射模，故 $\HdA_{A/\HdL}(\HdG{\HdL}(M))\subset\HdA_{A/\HdL}(A/\HdL)$。为证 $Z=0$，故只须证明对每个 $\mathfrak q\in\HdA_{A/\HdL}(A/\HdL)$ 都有 $Z_{\mathfrak q}=0$（Bourbaki《交换代数》第IV章，§1，第1目，命题2的推论1及第3目命题7）。但 $\HdA_{A/\HdL}(A/\HdL)$ 的理想都是形如 $\mathfrak p/(\HdL/\HdK)$ 的理想，其中 $\mathfrak p\in\HdA_{A/\HdK}(A/\HdL)$，故等价于对后一集合中的每个 $\mathfrak p$ 证明 $Z_{\mathfrak p}=0$。
+
+设 $\mathfrak p=\mathfrak r/\HdK$，其中 $\mathfrak r$ 为 $A$ 的素理想。有 $(\HdG{\HdK}(M))_{\mathfrak p}=\HdG{\HdK_{\mathfrak r}}(M_{\mathfrak r})$ 及 $(A/\HdK)_{\mathfrak p}=A_{\mathfrak r}/\HdK_{\mathfrak r}$，且各 $f_i$ 在 $A_{\mathfrak r}$ 中的像构成一个 $\HdG{\HdK_{\mathfrak r}}(A_{\mathfrak r})$-正则序列（0，15.1.14）。对 $A_{\mathfrak r},\HdK_{\mathfrak r},M_{\mathfrak r}$ 应用本定理中的 a）$\Rightarrow$b），则由假设 d），$\psi_{M_{\mathfrak r}}$ 为双射，故由（19.6.3），$\psi'_{R_{\mathfrak r}}$ 也为双射。换言之，$Q_{\mathfrak r}=Q'_{\mathfrak r}[\HdT]$，其中置 $Q'=\HdG{\HdK}(R,N)\otimes_{A/\HdK}(A/\HdL)$，此处把它视为 $P$ 的 $B$-子模；特别有 $Q'_{\mathfrak r}=Q_{\mathfrak r}\cap P_{\mathfrak r}$，故最终确有 $Z_{\mathfrak r}=Z_{\mathfrak p}=0$。这就证明了（19.7.1.3）。\transnote{这里“视为子模”的单射性是在 $\mathfrak r$ 处局部化后由 $\psi'_{R_{\mathfrak r}}$ 得到。未局部化时可取 $Q'\to P$ 的像。}
+
+\egap{19.7.1.5}
+由（19.7.1.3），为证 $\psi'_R$ 为满射，只须证明 $Q\cap P$ 中每个 $m$ 次齐次元素均为 $\HdG{\HdK}(R,N)\otimes_{A/\HdK}(A/\HdL)$ 中同次数某元素的像。$P$ 的 $m$ 次元素经 $\psi_N$ 与 $\Hdgr^m_{\HdL}(N)$ 中属于 $(\HdK^mN+\HdL^{m+1}N)/\HdL^{m+1}N$ 的元素等同；那些来自 $\Hdgr^m_{\HdK}(R,N)\otimes_{A/\HdK}(A/\HdL)$ 的元素则与 $\Hdgr^m_{\HdL}(N)$ 中属于 $((R\cap\HdK^mN)+\HdL^{m+1}N)/\HdL^{m+1}N$ 的元素等同。于是最后只须对每个整数 $m>0$ 证明
+\[
+ ((R\cap\HdL^mN)+\HdL^{m+1}N)\cap(\HdK^mN+\HdL^{m+1}N)
+ \subset(R\cap\HdK^mN)+\HdL^{m+1}N.
+\]
+因 $\HdK\subset\HdL$，立即看出左侧等于 $(R\cap(\HdK^mN+\HdL^{m+1}N))+\HdL^{m+1}N$，事情归结到证明
+\begin{equation*}
+ R\cap(\HdK^mN+\HdL^{m+1}N)\subset (R\cap\HdK^mN)+\HdL^{m+1}N.
+ \tag{19.7.1.6}
+\end{equation*}
+
+我们对 $m$ 归纳，因而假设在（19.7.1.6）中把 $m$ 换为任一整数 $m'<m$ 时，该式成立。另一方面，固定 $m$，对整数 $d\ge0$ 考虑关系
+\begin{equation*}
+ R\cap(\HdK^mN+\HdL^{m+1}N)
+ \subset (R\cap\HdK^dN\cap\HdL^mN)+\HdL^{m+1}N. \tag{$*_{d}$}
+\end{equation*}
+显然只须在 $d=m$ 时证明 $(*_d)$，而 $(*_0)$ 显然成立。对 $d$ 归纳证明 $(*_d)$。换言之，固定 $0\le d<m$，设 $(*_d)$ 成立，欲证
+\begin{equation*}
+ R\cap(\HdK^mN+\HdL^{m+1}N)
+ \subset (R\cap\HdK^{d+1}N\cap\HdL^mN)+\HdL^{m+1}N. \tag{$*_{d+1}$}
+\end{equation*}
+为此对 $h\ge0$ 考虑关系
+\begin{equation*}
+\begin{split}
+ R\cap(\HdK^mN+\HdL^{m+1}N)\subset
+ \big(R\cap(\HdK^{d+1}N+\HdK^d\HdL^hN)
+ \cap\HdL^mN\big)+\HdL^{m+1}N.
+\end{split}\tag{$**_{d+1,h}$}
+\end{equation*}
+假设 $(*_d)$ 蕴含 $(**_{d+1,0})$。我们将对 $h$ 归纳，证明 $(**_{d+1,h})$ 对每个 $h\ge0$ 都成立。但有以下引理。
+
+\egas{19.7.1.7}{引理}
+设 $A$ 为诺特环，$N$ 为有限型 $A$-模，$E,F$ 为 $N$ 的两个子模，$\HdL$ 为 $A$ 的理想。对每个 $k>0$，存在 $h>0$，使得
+\[
+ E\cap(F+\HdL^hN)\subset(E\cap F)+\HdL^kN.
+\]
+事实上，设 $\varphi:N\to N/(E\cap F)=N_1$ 为典范同态，置 $E_1=\varphi(E)$、$F_1=\varphi(F)$，于是 $E_1\cap F_1=0$，且 $\varphi(E\cap(F+\HdL^hN))=E_1\cap(F_1+\HdL^hN_1)$。已知（$0_{\rm I}$，7.3.2）存在 $h$，使得 $(E_1+F_1)\cap\HdL^hN_1\subset\HdL^k(E_1+F_1)$。如此选定 $h$，若 $x_1\in E_1$ 且存在 $y_1\in F_1$ 使 $x_1-y_1\in\HdL^hN_1$，则由上述关系，存在 $u_1\in\HdL^k E_1$、$v_1\in\HdL^k F_1$ 使 $x_1=u_1$、$y_1=v_1$。故 $E_1\cap(F_1+\HdL^hN_1)\subset\HdL^kN_1$，引理得证。
+
+在引理中取 $E=R\cap\HdL^mN$，$F=\HdK^{d+1}N$，$k=m+1$，便知对相应的 $h$，$(**_{d+1,h})$ 蕴含 $(*_{d+1})$。以下即假设 $(**_{d+1,h})$ 成立。
+
+\egap{19.7.1.8}
+\emph{$(**_{d+1,h+1})$ 的证明。第一种情形：$h\le m-d$。}取元素
+\begin{equation*}
+ g\in R\cap(\HdK^{d+1}N+\HdK^d\HdL^hN)\cap\HdL^mN,
+ \tag{19.7.1.9}
+\end{equation*}
+它模 $\HdL^{m+1}N$ 同余于某个 $g_1\in R\cap(\HdK^mN+\HdL^{m+1}N)$；故
+\begin{equation*}
+ g\in\HdK^mN+\HdL^{m+1}N. \tag{19.7.1.10}
+\end{equation*}
+只须证明 $g$ 模 $\HdL^{m+1}N$ 也同余于某个
+\[
+ g_2\in R\cap(\HdK^{d+1}N+\HdK^d\HdL^{h+1}N),
+\]
+因为 $g\in\HdL^mN$ 且 $g_2-g\in\HdL^{m+1}N$ 将给出 $g_2\in\HdL^mN$。在所考察的 $h\le m-d$ 的情形，只须证明
+\begin{equation*}
+ (\HdK^mN+\HdL^{m+1}N)\cap\HdK^dN
+ \subset\HdL^{m-d+1}\HdK^dN+\HdK^{d+1}N.
+ \tag{19.7.1.11}
+\end{equation*}
+事实上，由（19.7.1.9）及（19.7.1.10），$g$ 属于（19.7.1.11）的左侧，而因 $h\le m-d$，$\HdL^{m-d+1}\subset\HdL^{h+1}$，故将得 $(**_{d+1,h+1})$。又有 $\HdK^mN\subset\HdK^dN$，所以关系
+\begin{equation*}
+ \HdL^{m+1}N\cap\HdK^dN\subset\HdL^{m-d+1}\HdK^dN \tag{19.7.1.12}
+\end{equation*}
+将推出（19.7.1.11）。由于 $N$ 为有限型自由 $A$-模，故只须证明
+\begin{equation*}
+ \HdL^{m+1}\cap\HdK^d\subset\HdL^{m-d+1}\HdK^d. \tag{19.7.1.13}
+\end{equation*}
+只要一般地对 $d<m$ 证明
+\begin{equation*}
+ \HdL^{m+1}\cap\HdK^d\subset\HdL^{m-d+1}\HdK^d+\HdK^{d+1}.
+ \tag{19.7.1.14}
+\end{equation*}
+事实上，因 $\HdK\subset\HdL$，有 $\HdL^{m-d+1}\HdK^d\subset\HdL^{m+1}$，故上式给出
+\[
+ \HdL^{m+1}\cap\HdK^d\subset
+ \HdL^{m-d+1}\HdK^d+(\HdL^{m+1}\cap\HdK^{d+1}).
+\]
+对 $d<m$ 逐次应用，可推出
+$\HdL^{m+1}\cap\HdK^d\subset\HdL^{m-d+1}\HdK^d+\HdK^{m+1}$。
+由于 $\HdK^{m+1}\subset\HdL^{m-d+1}\HdK^d$，即得（19.7.1.13）。
+\transnote{原印在（19.7.1.14）前限定 $d<m$。逐次迭代至末项 $\HdK^{m+1}$ 还用到该式的 $d=m$ 情形；以下用（19.7.1.16）的论证也适用于 $d=m$。}
+
+因为 $\HdL=\HdJ+\HdK$，关系（19.7.1.14）也写为
+\begin{equation*}
+\begin{aligned}
+ &(\HdJ^{m+1}+\HdJ^m\HdK+\cdots+\HdJ\HdK^m+\HdK^{m+1})\cap\HdK^d\\
+ &\quad\subset
+ \HdJ^{m-d+1}\HdK^d+\HdJ^{m-d}\HdK^{d+1}+\cdots+\HdJ\HdK^m+\HdK^{m+1}+\HdK^{d+1}\\
+ &\quad=\HdJ^{m-d+1}\HdK^d+\HdK^{d+1}.
+\end{aligned}\tag{19.7.1.15}
+\end{equation*}
+下面说明此包含关系又是下式的推论：
+\begin{equation*}
+ \HdK^a\HdJ^b\cap\HdK^{a+1}\subset\HdK^{a+1}\HdJ^{b-1},
+ \qquad a\ge0,\ b\ge1.
+ \tag{19.7.1.16}
+\end{equation*}
+事实上，为证（19.7.1.15），只须证明对 $0<q\le d$ 有
+\begin{equation*}
+\begin{aligned}
+ &(\HdJ^{m+1}+\HdJ^m\HdK+\cdots+\HdJ\HdK^m+\HdK^{m+1})\cap\HdK^d\\
+ &\quad\subset
+ (\HdJ^{m+1-q}\HdK^q+\HdJ^{m-q}\HdK^{q+1}+\cdots+\HdK^{m+1})\cap\HdK^d .
+\end{aligned}\tag{19.7.1.17}
+\end{equation*}
+因为取 $q=d$ 即得（19.7.1.15）。为证（19.7.1.17），对 $q$ 归纳。设关系在 $q<d$ 时成立，按假设左边的一个元素可写为 $y+z$，其中 $y\in\HdJ^{m+1-q}\HdK^q$，$z\in\HdJ^{m-q}\HdK^{q+1}+\cdots+\HdK^{m+1}$。由于 $y+z\in\HdK^d\subset\HdK^{q+1}$ 且 $z\in\HdK^{q+1}$，得到 $y\in\HdK^{q+1}$。由（19.7.1.16），有 $y\in\HdJ^{m-q}\HdK^{q+1}$，故
+\[
+ y+z\in\HdJ^{m-q}\HdK^{q+1}+\cdots+\HdK^{m+1},
+ \qquad y+z\in\HdK^d
+\]
+（后式依假设）。这就证明了把（19.7.1.17）中的 $q$ 换成 $q+1$ 后所得的关系。
+
+尚须证明（19.7.1.16）。左侧的一个元素写作 $a_1f_1+\cdots+a_nf_n$，其中 $a_i\in\HdK^a\HdJ^{b-1}$。由假设序列 $\mathbf f$ 为 $(\HdK^a/\HdK^{a+1})$-正则序列，故也为 $(\HdK^a/\HdK^{a+1})$-拟正则序列（0，15.1.9）。据定义（0，15.1.7），原文由此断言，若 $a_i\in\HdK^a$ 且 $a_1 f_1+\cdots+a_n f_n\in\HdK^{a+1}$，则必有 $a_i\in\HdK^{a+1}$，从而 $a_i\in\HdK^a\HdJ^{b-1}\cap\HdK^{a+1}$。这样只须对 $b\ge1$ 归纳（$b=1$ 的情形显然），就可证毕（19.7.1.16），因而也证明了 $h\le m-d$ 时的 $(**_{d+1,h+1})$。\transnote{原印对给定表示的各系数的断言有误。例如取 $\HdK=0$、$a=0$，$k[x,y]_{(x,y)}$ 中有 $yx-xy=0$。可如下补证所需的包含。令 $E=\HdK^a/\HdK^{a+1}$，将左侧元素 $u$ 写为 $\sum_{|\nu|=b}c_\nu\mathbf f^\nu$，$c_\nu\in\HdK^a$。由于 $u$ 在 $E$ 中为零，拟正则性在 $\Hdgr_{\HdJ}^b(E)$ 上给出 $c_\nu\in\HdJ\HdK^a+\HdK^{a+1}$。于是 $u\in\HdK^{a+1}\HdJ^b+\HdK^a\HdJ^{b+1}$；减去第一项后余项仍在 $\HdK^{a+1}$ 中。迭代可知对任意 $r\ge1$，$u\in\HdK^{a+1}\HdJ^b+\HdJ^{b+r}$。由于 $A$ 诺特且 $\HdJ$ 包含在 Jacobson 根基内，商模 $A/(\HdK^{a+1}\HdJ^b)$ 对 $\HdJ$-预进拓扑分离，故 $u\in\HdK^{a+1}\HdJ^b\subset\HdK^{a+1}\HdJ^{b-1}$，即得（19.7.1.16）。}
+
+\egap{19.7.1.18}
+\emph{$(**_{d+1,h+1})$ 的证明。第二种情形：$h>m-d$。}先证对每个 $h\ge0$ 有
+\begin{equation*}
+ R\cap(\HdK^{d+1}N+\HdK^d\HdL^hN)
+ \subset\HdL^h(R\cap\HdK^dN)+\HdL^{h+1}\HdK^dN+\HdK^{d+1}N .
+ \tag{19.7.1.19}
+\end{equation*}
+取（19.7.1.19）左侧的元素 $z$。因 $\HdL=\HdK+\HdJ$，有 $\HdK^{d+1}N+\HdK^d\HdL^hN=\HdK^{d+1}N+\HdK^d\HdJ^hN$。考虑 $z$ 在 $\Hdgr_{\HdJ}^h(\Hdgr_{\HdK}^d(N))$ 中的类 $\bar z$。由（19.5.5）及对 $\mathbf f$ 的假设，此模可等同于 $\Hdgr_{\HdL}^{h+d}(N)$ 的一个 $(A/\HdL)$-子模。由 $z\in R$，我们将证明在上述等同下甚至有
+\begin{equation*}
+ \bar z\in\Hdgr_{\HdL}^{h+d}(R,N). \tag{19.7.1.20}
+\end{equation*}
+事实上，在（19.7.1.3）的证明中已注意到，对 $A$ 的每个满足 $\mathfrak p=\mathfrak r/\HdK\in\HdA_{A/\HdK}(A/\HdL)$ 的素理想 $\mathfrak r$，映射 $\psi'_{R_{\mathfrak r}}$ 为双射，故在（19.7.1.6）中将各模换为其在 $\mathfrak r$ 处的局部化后，该关系成立。因 $z\in R\cap(\HdK^dN+\HdL^{d+1}N)$，它在 $R_{\mathfrak r}$ 中的像 $z/1$ 属于 $(R_{\mathfrak r}\cap\HdK_{\mathfrak r}^d N_{\mathfrak r})+\HdL_{\mathfrak r}^{d+1}N_{\mathfrak r}$。故 $\bar z$ 在 $\HdG{\HdL_{\mathfrak r}}(N_{\mathfrak r})$ 中的像 $\bar z/1$ 属于
+\[
+ \HdG{\HdL_{\mathfrak r}}(R_{\mathfrak r},N_{\mathfrak r})
+   =(\HdG{\HdL}(R,N))_{\mathfrak r}=(\HdG{\HdL}(R,N))_{\mathfrak q},
+ \qquad\mathfrak q=\mathfrak r/\HdL.
+\]
+换言之，对每个 $\mathfrak q\in\HdA_{A/\HdL}(A/\HdL)$，$\bar z$ 在典范映射 $(\HdG{\HdL}(N))_{\mathfrak q}\to(\HdG{\HdL}(M))_{\mathfrak q}$ 下的像为零。由于在（19.7.1.3）的证明中已见 $\HdA_{A/\HdL}(\HdG{\HdL}(M))\subset\HdA_{A/\HdL}(A/\HdL)$，从而推出（Bourbaki《交换代数》第IV章，§1，第1目，命题2的推论1及第3目命题7），$\bar z$ 在典范映射 $\HdG{\HdL}(N)\to\HdG{\HdL}(M)$ 下的像为零。这就是（19.7.1.20）。
+
+按定义，此时可写
+\begin{equation*}
+ z\equiv\sum_{|\mathbf p|=h} c_{\mathbf p}\mathbf f^{\mathbf p}\pmod{\HdK^{d+1}N},
+ \tag{19.7.1.21}
+\end{equation*}
+其中如常置 $\mathbf p=(p_1,\ldots,p_n)$，$\mathbf f^{\mathbf p}=f_1^{p_1}\cdots f_n^{p_n}$，$|\mathbf p|=p_1+\cdots+p_n$，且 $c_{\mathbf p}\in\HdK^dN$。此外，由于 $\psi_N$ 将 $\HdG{\HdL}(N)$ 与 $(\HdG{\HdK}(N)\otimes_{A/\HdK}(A/\HdL))[\HdT]$ 等同，$c_{\mathbf p}$ 模 $\HdK^d\HdL N$ 确定。以 $\bar c_{\mathbf p}$ 表示 $c_{\mathbf p}$ 模 $\HdK^d\HdL N$ 的类，则经上述等同，
+\begin{equation*}
+ \bar z=\sum_{|\mathbf p|=h}\bar c_{\mathbf p}\mathbf T^{\mathbf p}.
+ \tag{19.7.1.22}
+\end{equation*}
+由（19.7.1.3）知对每个 $|\mathbf p|=h$ 的 $\mathbf p$ 必有（这时经 $\psi_N$ 将 $\bar c_{\mathbf p}$ 等同于 $\Hdgr_{\HdL}^d(N)$ 的元素）
+\begin{equation*}
+ \bar c_{\mathbf p}\in\Hdgr_{\HdL}^d(R,N). \tag{19.7.1.23}
+\end{equation*}
+但因 $d<m$，原文由 $(*_d)$ 成立的假设推出 $\bar c_{\mathbf p}$ 属于 $\psi'_R$ 的像，故可设 $c_{\mathbf p}\in(R\cap\HdK^dN)+\HdK^d\HdL N$。\transnote{此处要在总次数 $d$ 把 $\bar c_{\mathbf p}\in Q\cap P$ 提升到原模，正是外层对 $m$ 的归纳假设，即次数 $d<m$ 的（19.7.1.6）；原印称之为 $(*_d)$，易与固定 $m$ 后的内层归纳条件混淆。}于是（19.7.1.21）给出
+\[
+ z\in\HdJ^h(R\cap\HdK^dN)+\HdJ^h\HdK^d\HdL N+\HdK^{d+1}N .
+\]
+考虑到 $\HdJ\subset\HdL$，即得（19.7.1.19）。
+
+特别地，由此可写 $g=t+g_2$，其中 $t\in\HdL^h(R\cap\HdK^dN)$，$g_2\in\HdK^{d+1}N+\HdK^d\HdL^{h+1}N$；且因 $t,g\in R$，有 $g_2\in R$。另一方面，由假设 $h\ge m-d+1$ 可见 $t\in\HdL^{m+1}N$。因而 $g_2$ 满足（19.7.1.8）开头提出的一切条件，定理（19.7.1）得证。\transnote{原印第218页余项 $g_2$ 一行的 $\HdL$ 指数为 $h$。按紧邻的（19.7.1.19）及所证 $(**_{d+1,h+1})$，此处订为 $h+1$。}
+
+\egas{19.7.2}{附注}
+（i）若 $\HdG{\HdK}(A)$ 为平坦 $(A/\HdK)$-模，则序列 $\mathbf f$ 为 $(A/\HdK)$-正则序列的假设蕴含它也为 $\HdG{\HdK}(A)$-正则序列（0，15.1.14）。注意，当 $A$ 和 $A/\HdK$ 为正则环时即如此（0，17.3.6）：事实上，此时 $\HdK$ 为 $A$ 的正则理想（19.1.2），从而拟正则；在 $A$ 的含 $\HdK$ 的各极大理想处局部化并利用（0，15.1.7），可知 $\HdG{\HdK}(A)$ 为投射 $(A/\HdK)$-模。
+
+（ii）若能在仅假设存在一个诺特 $A$-代数 $B$，使得 $\HdJ B$ 包含在 $B$ 的根基中，且 $M$ 为有限型 $B$-模的条件下，证明（19.7.1）的最后一个结论，将颇有意义。
+
+\egas{19.7.3}{推论}
+设 $A$ 为诺特局部环，$\mathfrak m$ 为其极大理想，$\HdK$ 为 $A$ 的理想且 $A/\HdK$ 为 $n$ 维正则环，$M$ 为有限型 $A$-模。下列条件等价。
+
+a）$\HdG{\HdK}(M)$ 为平坦 $(A/\HdK)$-模。
+
+b）若 $P(T),Q(T)$ 分别为分次 $(A/\mathfrak m)$-模 $\HdG{\mathfrak m}(M)$ 和 $\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\mathfrak m)$ 的庞加莱级数，则
+\begin{equation*}
+ Q(T)=P(T)(1-T)^n. \tag{19.7.3.1}
+\end{equation*}
+
+取 $A$ 中的序列 $\mathbf f=(f_1,\ldots,f_n)$，使各 $f_i$ 在 $A/\HdK$ 中的像构成 $A/\HdK$ 的正则参数系（0，17.1.6），故 $\mathbf f$ 为 $(A/\HdK)$-正则序列。此外，若 $\HdJ$ 为 $\mathbf f$ 生成的理想，则 $\HdJ+\HdK=\mathfrak m$；因 $A/\mathfrak m$ 为域，$\HdG{\mathfrak m}(M)$ 是平坦 $(A/\mathfrak m)$-模。因 $A$ 诺特且 $M$ 为有限型 $A$-模，可应用（19.7.1）中 a）与 b）的等价性。又因 $A/\mathfrak m$ 为域且 $\psi_M$ 满射，$\psi_M$ 为双射等价于对每个 $h\ge0$，$\Hdgr_{\mathfrak m}^h(M)$ 与模 $(\HdG{\HdK}(M)\otimes_{A/\HdK}(A/\mathfrak m))[\HdT]$ 的 $h$ 次齐次部分在 $A/\mathfrak m$ 上的秩相同。但后一个模的上述秩显然等于
+\[
+ \sum_{r=0}^{h}\binom{r+n-1}{n-1}
+ \operatorname{rg}\bigl(\Hdgr_{\HdK}^{h-r}(M)\otimes_{A/\HdK}(A/\mathfrak m)\bigr).
+\]
+由于 $(1-T)^{-n}=\sum_{r=0}^\infty\binom{r+n-1}{n-1}T^r$，可知（19.7.3.1）正是 $\psi_M$ 为双射的充要条件。\transnote{当 $n=0$ 时，多项式环没有变量，次数 $r$ 的单项式数在 $r=0$ 时为1，其余为0；此时 $Q(T)=P(T)$。}
+
+\egas{19.7.4}{推论}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的正则且连通的闭子预概形，$\F$ 为沿 $Y$ 法向平坦（6.10.1）的凝聚 $\OO_X$-模。则存在形式幂级数 $R\in\mathbb Q[[T]]$（与 $x\in Y$ 无关），使得对每个 $x\in Y$，$\HdG{\mathfrak m_x}(\F_x)$ 的庞加莱级数由下式给出：
+\begin{equation*}
+ P_x(\F)(T)=R(T)(1-T)^{-n},\qquad n=\dim(\OO_{Y,x}).
+ \tag{19.7.4.1}
+\end{equation*}
+
+设 $\J$ 为定义 $Y$ 的 $\OO_X$ 的凝聚理想。对 $\F$ 的假设意即 $\HdG{\J}(\F)$ 为平坦 $\OO_Y$-模。故对每个 $x\in Y$ 可取 $A=\OO_{X,x}$、$\HdK=\J_x$、$M=\F_x$ 应用（19.7.3）。依假设其条件 a）成立，故庞加莱级数 $P_x(\F)(T)$ 等于 $R_x(T)(1-T)^{-n}$，其中 $R_x(T)$ 为 $\HdG{\J_x}(\F_x)\otimes_{\OO_{Y,x}} k(x)$ 的庞加莱级数。但依假设，每个 $\OO_Y$-模 $\J^h\F/\J^{h+1}\F$ 都平坦且凝聚，故局部自由（2.1.12）。又因 $Y$ 连通，每个 $\J^h\F/\J^{h+1}\F$ 在 $Y$ 上的秩为常数。这证明庞加莱级数 $R_x(T)$ 与 $x\in Y$ 无关。
+
+\egas{19.7.5}{推论}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的闭子预概形，$Z$ 为 $Y$ 的闭子预概形；假设 $Y,Z$ 正则。设 $\F$ 为凝聚 $\OO_X$-模。
+
+（i）若 $\F$ 在 $Z$ 的各点沿 $Y$ 法向平坦（在一点法向平坦的定义参见11.3.4），则 $\F$ 沿 $Z$ 法向平坦。
+
+（ii）再设 $Z$ 连通，且 $\OO_X$ 在 $Z$ 的各点沿 $Y$ 法向平坦（特别地，若 $X$ 在 $Z$ 的各点正则则如此）。若 $\F$ 沿 $Z$ 法向平坦，且存在一点 $z\in Z$，使 $\F$ 在 $z$ 处沿 $Y$ 法向平坦，则 $\F$ 在 $Z$ 的各点沿 $Y$ 法向平坦。
+
+设 $\mathcal K$ 与 $\mathcal L\supset\mathcal K$ 为 $\OO_X$ 中分别定义 $Y$ 与 $Z$ 的凝聚理想。对每个 $z\in Z$，由于 $Y,Z$ 在 $z$ 处都正则，典范浸入 $Z\to Y$ 在 $z$ 处正则（19.1.1）；换言之，存在 $\OO_{X,z}$ 中元素组成的序列 $(f_i)_{1\le i\le n}$，它为 $\OO_{Y,z}$-正则序列，且 $\mathcal L_z=\mathcal K_z+\sum_i f_i\OO_{X,z}$。\transnote{此处原印作“$\mathcal K_z$-正则”，按上一句所述浸入及（19.7.1）的前提，应为 $(\OO_{X,z}/\mathcal K_z)$-正则。}
+
+（i）假设意即 $\HdG{\mathcal K_z}(\F_z)$ 为平坦 $\OO_{Y,z}$-模；由（19.7.1）中 a）蕴含 b），从而 $\HdG{\mathcal L_z}(\F_z)$ 为平坦 $\OO_{Z,z}$-模。
+
+（ii）关于 $X$ 的额外假设蕴含在每个 $z\in Z$，序列 $(f_i)$ 为 $\HdG{\mathcal K_z}(\OO_{X,z})$-正则序列（19.7.2）。\transnote{原印在上一式分次模的圆括号内作 $\F_z$。此处额外假设为结构层沿 $Y$ 法向平坦，（19.7.2）给出 $\OO_{X,z}$ 的相伴分次上的正则性，恰为应用（19.7.1）所需。}另一方面，$Z$ 正则且连通，故为整预概形。若在一点 $z\in Z$，$\HdG{\mathcal K_z}(\F_z)$ 在 $\OO_{Y,z}$ 上平坦，则因 $Z$ 的泛点 $\zeta$ 为 $z$ 的一般化，可知 $\HdG{\mathcal K_\zeta}(\F_\zeta)$ 在 $\OO_{Y,\zeta}$ 上平坦（$0_{\rm I}$，6.3.1）。由此推出，若在 $Z$ 的每一点 $z'$，$\HdG{\mathcal L_{z'}}(\F_{z'})$ 为平坦 $\OO_{Z,z'}$-模，则 $\HdG{\mathcal K_{z'}}(\F_{z'})$ 为平坦 $\OO_{Y,z'}$-模，因为可应用（19.7.1）中 a）与 d）的等价性。
+\endgroup
+% 原印219同页下一处：19.8节题和节首通则。
+
+% EGA IV.4，物理218–224，原印219–225。
+\subsection{过渡到射影极限的性质}
+本小节中，关于射影极限的记号与约定同（8.5.1）、（8.8.1）。
+
+\egas{19.8.1}{命题}
+设过渡态射 $S_\mu\to S_\lambda$（$\lambda\le\mu$）平坦，并设下列两个假设之一成立：
+
+$1^\circ$ 各预概形 $S_\lambda$ 局部诺特。
+
+$2^\circ$ 各过渡态射 $S_\mu\to S_\lambda$ 满射（因而忠实平坦）。
+
+在这些条件下，有下列结论。
+
+（i）设 $S_\alpha$ 拟紧，$\F_\alpha$ 为拟凝聚 $\OO_{S_\alpha}$-模；在假设 $1^\circ$ 下还设它为有限型。设 $(f_{i\alpha})_{1\le i\le n}$ 为 $S_\alpha$ 上结构层截面的有限序列。在 $S$ 上，对应于 $f_{i\alpha}$（$1\le i\le n$）的截面 $f_i$ 构成 $\F$-正则序列，当且仅当存在 $\lambda\ge\alpha$，使对应的 $S_\lambda$ 上的截面 $f_{i\lambda}$ 构成 $\F_\lambda$-正则序列。\transnote{原印依次说这些是 $\F_\alpha,\F,\F_\lambda$ 的截面。按正则序列的定义和下文的乘法自同态，截面属于相应的结构层，作用在所列的模上。（19.8.2）（i）证明中关于纤维上 $f_i\otimes1$ 的同一措辞亦照此订读。}
+
+（ii）设 $X_\alpha$ 拟紧，$j_\alpha:X_\alpha\to S_\alpha$ 为浸入；在假设 $2^\circ$ 下又设它局部有限表示。相应的浸入 $j:X\to S$ 正则，当且仅当存在 $\lambda\ge\alpha$，使 $j_\lambda:X_\lambda\to S_\lambda$ 正则。
+
+（i）设 $p_\lambda:S\to S_\lambda$ 为典范投影。因有
+\[
+ \F\Big/\sum_{j=1}^{i-1} f_j\F
+ =p_\lambda^*\!\left(\F_\lambda\Big/\sum_{j=1}^{i-1}f_{j\lambda}\F_\lambda\right),
+\]
+问题归结到 $n=1$，此时略去下标 $i$。充分性由 $p_\lambda$ 平坦（8.3.8）和（$0$，15.1.5）得出。情形 $2^\circ$ 中，$p_\lambda$ 忠实平坦（8.3.8），必要性仍由（$0$，15.2.5）得出，其中可取 $\lambda=\alpha$。情形 $1^\circ$ 中，以 $\mathcal N_\lambda$（分别以 $\mathcal N$）记乘 $f_\lambda$（分别乘 $f$）的同态 $\F_\lambda\to\F_\lambda$（分别为 $\F\to\F$）的核。由假设，$\F_\lambda$ 凝聚，故 $\mathcal N_\lambda$ 亦然。依（8.5.8）（ii），$\mathcal N=0$ 蕴涵对某个 $\lambda\ge\alpha$ 有 $\mathcal N_\lambda=0$。
+
+（ii）因 $p_\lambda$ 平坦，充分性由（19.1.5）（ii）得出。为证必要性，注意 $j_\alpha(X_\alpha)$ 拟紧，故包含于 $S_\alpha$ 的拟紧开集，从而可归结到 $S_\alpha$ 也拟紧且 $j_\alpha$ 为闭浸入的情形。此时 $X_\alpha$ 的像由 $\OO_{S_\alpha}$ 的拟凝聚理想 $\J_\alpha$ 定义，且两种情形均可设此理想有限型（情形 $2^\circ$ 中 $j_\alpha$ 局部有限表示）。$X_\lambda$ 在 $S_\lambda$ 中的像（分别为 $X$ 在 $S$ 中的像）由 $\J_\lambda=\J_\alpha\OO_{S_\lambda}$（分别由 $\J=\J_\alpha\OO_S$）定义，仍为有限型。又由（8.2.11），可设 $\J$ 由 $S$ 上的正则截面序列 $(f_i)_{1\le i\le n}$ 生成，故有满同态 $u:\OO_S^n\to\J$。依（8.5.2）（i）和（8.5.7），存在 $\lambda\ge\alpha$ 和满同态 $u_\lambda:\OO_{S_\lambda}^{n}\to\J_\lambda$，使 $u=p_\lambda^*(u_\lambda)$。于是 $f_i$ 是 $\J_\lambda$ 在 $S_\lambda$ 上生成该理想的截面 $f_{i\lambda}$ 的典范像。由（i），存在 $\mu\ge\lambda$ 使 $(f_{i\mu})$ 为 $\OO_{S_\mu}$-正则序列，故浸入 $j_\mu$ 正则。
+
+\egas{19.8.2}{命题}
+设 $X_\alpha$ 为拟紧、局部有限表示的 $S_\alpha$-预概形。
+
+（i）设 $\F_\alpha$ 为有限表示的拟凝聚 $\OO_{X_\alpha}$-模，$(f_{i\alpha})_{1\le i\le n}$ 为 $\OO_{X_\alpha}$ 在 $X_\alpha$ 上的截面序列。与之对应的 $\OO_X$ 在 $X$ 上的截面序列 $(f_i)$ 相对于 $S$ 是 $\F$-横截正则的（19.2.1），当且仅当存在 $\lambda\ge\alpha$，使 $\OO_{X_\lambda}$ 在 $X_\lambda$ 上的截面序列 $(f_{i\lambda})$ 相对于 $S_\lambda$ 是 $\F_\lambda$-横截正则的。
+
+（ii）设 $Y_\alpha$ 为拟紧 $S_\alpha$-预概形，$j_\alpha:Y_\alpha\to X_\alpha$ 为局部有限表示的 $S_\alpha$-浸入。相应的 $S$-浸入 $j:Y\to X$ 相对于 $S$ 横截正则，当且仅当存在 $\lambda\ge\alpha$，使 $j_\lambda:Y_\lambda\to X_\lambda$ 相对于 $S_\lambda$ 横截正则。
+
+（i）充分性由（$0$，15.1.15）得出。为证必要性，只须证对每个 $x\in X$，有开邻域 $V(x)$、指标 $\lambda=\lambda(x)\ge\alpha$ 和 $x$ 在 $X_\lambda$ 中的像 $x_\lambda$ 的开邻域 $V_\lambda$，使 $V(x)$ 为 $V_\lambda$ 的逆像，且各 $f_{i\lambda}$ 在 $V_\lambda$ 上的限制构成相对于 $S_\lambda$ 的 $(\F_\lambda|V_\lambda)$-横截正则序列。事实上，只须将（8.3.4）用于 $X_\lambda$ 的开集 $U_\lambda$，此为使 $f_{i\lambda}$ 的限制构成相对于 $S_\lambda$ 的 $(\F_\lambda|U_\lambda)$-横截正则序列的最大开集。设 $s$ 为 $x$ 在 $S$ 中的像，$s_\lambda$ 为 $s$ 在 $S_\lambda$ 中的像（$\lambda\ge\alpha$）。纤维 $X_s$ 是各纤维 $(X_\lambda)_{s_\lambda}$ 的射影极限，且因 $X\to S$ 局部有限表示而局部诺特。又 $(X_\lambda)_{s_\lambda}$ 拟紧，过渡态射 $(X_\mu)_{s_\mu}\to(X_\lambda)_{s_\lambda}$ 平坦（因 $\Spec k(s_\mu)\to\Spec k(s_\lambda)$ 如此），故可对 $X_s$ 上作用于 $\F_s=\F\otimes_{\OO_S}k(s)$ 的截面 $f_i\otimes1$ 应用（19.8.1）（i）。于是存在 $\lambda\ge\alpha$，使 $(X_\lambda)_{s_\lambda}$ 上的截面 $f_{i\lambda}\otimes1$ 构成 $(\F_\lambda)_{s_\lambda}=\F_\lambda\otimes_{\OO_{S_\lambda}} k(s_\lambda)$ 的正则序列。又由（11.2.6），可设 $\F_\lambda$ 在 $x_\lambda$ 处 $S_\lambda$-平坦。依（11.3.8），$x_\lambda$ 在 $X_\lambda$ 中有满足要求的开邻域 $V_\lambda$。
+
+（ii）充分性由（19.2.7）（ii）得出。为证必要性，同样只须证明，对每个 $x\in j(Y)$，有开邻域 $V(x)$、指标 $\lambda=\lambda(x)\ge\alpha$ 和 $x$ 在 $X_\lambda$ 中的像 $x_\lambda$ 的开邻域 $V_\lambda$，使 $V(x)$ 为 $V_\lambda$ 的逆像，且 $j_\lambda$ 的限制 $j_\lambda^{-1}(V_\lambda)\to V_\lambda$ 相对于 $S_\lambda$ 横截正则。设 $s$ 为 $x$ 在 $S$ 中的像，对每个 $\lambda\ge\alpha$ 记 $s_\lambda$ 为 $s$ 在 $S_\lambda$ 中的像。因 $X_s$（分别为 $Y_s$）是各纤维 $(X_\lambda)_{s_\lambda}$（分别为 $(Y_\lambda)_{s_\lambda}$）的射影极限，可如（i）中应用（19.8.1）（ii）。由假设，浸入 $Y_s\to X_s$ 正则，故存在指标 $\lambda(s)$，使对每个 $\lambda\ge\lambda(s)$，浸入 $(Y_\lambda)_{s_\lambda}\to(X_\lambda)_{s_\lambda}$ 正则。又依（19.2.4），$x$ 在 $X$ 中有拟紧开邻域 $W(x)$，使结构态射 $W(x)\to S$ 和 $Y\cap W(x)\to S$ 平坦。应用（11.2.6）和（8.2.11），可设存在 $\lambda\ge\lambda(s)$ 和 $x_\lambda$ 在 $X_\lambda$ 中的拟紧开邻域 $W(x_\lambda)$，使 $W(x)$ 为其逆像，且结构态射 $X_\lambda\to S_\lambda$、$Y_\lambda\to S_\lambda$ 分别在 $W(x_\lambda)$、$Y_\lambda\cap W(x_\lambda)$ 上的限制平坦。故由（19.2.4）知 $x_\lambda$ 有所求的开邻域 $V_\lambda$。
+
+\egas{19.8.3}{评注}
+上述证明还表明，若将（19.8.1）及（19.8.2）中在整个 $X$（分别为 $X_\lambda$）上正则或横截正则的条件换成在一点 $x\in X$ 的某邻域中（分别在其投影 $x_\lambda$ 的某邻域中）的相应条件，结论仍成立。
+
+\subsection[正则序列与深度]{$\F$-正则序列与深度}
+\egap{19.9.1}
+回忆，设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模，$T$ 为 $X$ 的子集，规定（5.10.1）
+\begin{equation*}
+ \operatorname{prof}_{T}(\F)=\inf_{t\in T}\operatorname{prof}(\F_t). \tag{19.9.1.1}
+\end{equation*}
+另一方面，对每点 $t\in T$ 置
+\begin{equation*}
+ \operatorname{prof}_{T,t}(\F)
+ =\inf_{z\in T\cap\Spec(\OO_{X,t})}\operatorname{prof}(\F_z), \tag{19.9.1.2}
+\end{equation*}
+称 $\operatorname{prof}_{T,t}(\F)$ 为 $\F$ 在点 $t$ 的 $T$-深度。显然
+\begin{equation*}
+ \operatorname{prof}_{T}(\F)=\inf_{t\in T}\operatorname{prof}_{T,t}(\F). \tag{19.9.1.3}
+\end{equation*}
+
+\egas{19.9.2}{引理}
+设 $A$ 为诺特环，$M$ 为有限型 $A$-模，$J$ 为 $A$ 的理想。对每个包含 $J$ 的素理想 $\mathfrak p$ 有 $\operatorname{prof}_{A_{\mathfrak p}}(M_{\mathfrak p})\ge r$，当且仅当 $J$ 中存在 $r$ 个元素构成的 $M$-正则序列。
+
+充分性立刻由（$0$，16.4.5）得出。证明必要性。对 $r$ 归纳（$r=0$ 时无须证明）。因对每个 $\mathfrak p\supset J$ 有 $\operatorname{prof}_{A_{\mathfrak p}}(M_{\mathfrak p})\ge r-1$，由归纳假设有 $J$ 中元素构成的 $M$-正则序列 $(g_i)_{1\le i\le r-1}$。置 $N=M/(g_1M+\cdots+g_{r-1}M)$。对每个 $\mathfrak p\supset J$，各 $g_i$ 在 $A_{\mathfrak p}$ 中的像属于极大理想 $\mathfrak p A_{\mathfrak p}$，且构成 $M_{\mathfrak p}$-正则序列（$0$，15.1.14）。由（$0$，16.4.6）得
+\[
+ \operatorname{prof}_{A_{\mathfrak p}}(N_{\mathfrak p})
+ =\operatorname{prof}_{A_{\mathfrak p}}(M_{\mathfrak p})-(r-1)\ge1.
+\]
+问题因而归结到 $r=1$。此时假设表示，对每个 $\mathfrak p\supset J$，$\mathfrak p A_{\mathfrak p}$ 都不是 $M_{\mathfrak p}$ 的伴随素理想（$0$，16.4.6），故 $\mathfrak p$ 不是 $M$ 的伴随素理想（Bourbaki，《交换代数》，第四章，第 1 节，第 2 目，命题 5）。换言之，$J$ 不包含在 $\operatorname{Ass}(M)$ 的任何素理想中，故也不包含在它们的并中（同书，第二章，第 1 节，第 1 目，命题 2）。此并恰为非 $M$-正则元素的全体（同书，第四章，第 1 节，第 1 目，命题 2 的推论 2），引理得证。
+
+\egas{19.9.3}{命题}
+设 $X$ 为局部诺特预概形，$\F$ 为凝聚 $\OO_X$-模，$Y$ 为 $X$ 的闭子集，$y\in Y$，$n$ 为正整数。下列条件等价。
+
+a）$y$ 在 $X$ 中有开邻域 $U$，使 $\operatorname{prof}_{Y\cap U}(\F|U)\ge n$。
+
+b）$y$ 在 $X$ 中有开邻域 $U$，并有 $\OO_U$ 在 $U$ 上的 $n$ 个截面 $f_i$ 构成 $(\F|U)$-正则序列，且对每个 $x\in U\cap Y$ 和 $1\le i\le n$ 有 $f_i(x)=0$（$0_{\rm I}$，5.5.1）。
+
+c）$\operatorname{prof}_{Y,y}(\F)\ge n$。
+
+此外，满足这些条件的 $y\in Y$ 构成 $Y$ 的开集。
+
+最后一个断言由 a）立即得出。将（19.9.2）用于 $y$ 在 $X$ 中的仿射开邻域，再用（$0$，15.1.14），即知 a）与 b）等价。因 $y$ 的任一开邻域皆包含 $\Spec(\OO_{X,y})$，a）显然蕴涵 c）。反之，证 c）蕴涵 b）。由 c）及定义（19.9.1.1），可将（19.9.2）用于环 $\OO_{X,y}$、其模 $\F_y$ 以及理想 $\J_y$。\transnote{原印引（19.9.1.1）。取定义闭集 $Y$ 的理想层 $\J$，以（19.9.1.2）将 c）写成其在局部谱上的深度条件，即可应用引理。}于是有 $\J_y$ 的 $n$ 个元素构成的 $\F_y$-正则序列 $(g_i)_{1\le i\le n}$。故 $y$ 在 $X$ 中有开邻域 $U$，其上有 $\J$ 的截面 $(f_i)_{1\le i\le n}$，各 $f_i$ 在 $y$ 的芽为 $g_i$。依（$0$，15.2.4），存在 $y$ 在 $X$ 中的开邻域 $U'\subset U$，使 $f_i|U'$ 构成 $(\F|U')$-正则序列。
+
+\egas{19.9.4}{推论}
+沿用（19.9.3）的记号，函数 $y\mapsto\operatorname{prof}_{Y,y}(\F)$ 在 $Y$ 上下半连续。
+
+\egas{19.9.5}{命题}
+沿用（19.9.3）的记号，另设 $X'$ 为局部诺特预概形，$g:X'\to X$ 为平坦态射，$Y'=g^{-1}(Y)$，$\F'=g^*\F$。则对 $y$ 上方每一点 $y'\in Y'$，有
+\[
+ \operatorname{prof}_{Y',y'}(\F')=\operatorname{prof}_{Y,y}(\F).
+\]
+事实上，对每个 $z'\in\Spec(\OO_{X',y'})$，由（6.3.1）有 $\operatorname{prof}(\F'_{z'})\ge\operatorname{prof}(\F_{g(z')})$。若 $z''$ 为纤维 $g^{-1}(g(z'))$ 中的极大点且为 $z'$ 的一般化（故亦属于 $\Spec(\OO_{X',y'})$），则由同处有 $\operatorname{prof}(\F'_{z''})=\operatorname{prof}(\F_{g(z'')})$。因 $g$ 平坦，有 $g(\Spec(\OO_{X',y'}))=\Spec(\OO_{X,g(y')})$（2.3.4），命题即得。
+
+\egas{19.9.6}{命题}
+设 $f:X\to S$ 为局部有限表示态射，$Y$ 为 $X$ 的闭子集，$\F$ 为有限表示且 $f$-平坦的 $\OO_X$-模，$n$ 为正整数。对每点 $y\in Y$，以 $X_{f(y)}$ 表示 $f$ 在 $f(y)$ 的纤维，以 $\F_{f(y)}$ 表示 $\F$ 在此纤维上的逆像，置 $Y_{f(y)}=X_{f(y)}\cap Y$。下列条件等价。
+
+a）$\operatorname{prof}_{Y_{f(y)},y}(\F_{f(y)})\ge n$。
+
+b）$y$ 在 $X$ 中有开邻域 $U$，且有 $\OO_X$ 在 $U$ 上的 $n$ 个截面 $(g_i)_{1\le i\le n}$ 构成相对于 $S$ 的 $\F$-横截正则序列（术语见（19.2.1）），使对每个 $x\in U\cap Y$ 和 $1\le i\le n$ 有 $g_i(x)=0$。
+
+满足这些条件的 $y\in Y$ 所成的集合 $V_n$ 在 $Y$ 中开。若 $Y$ 在 $X$ 中还局部可构造，则 $V_n$ 在 $X$ 中逆紧（$0_{\rm III}$，9.1.1）。
+
+由（19.9.3），a）相当于存在 $y$ 在 $X$ 中的开邻域 $U$，并有 $\OO_{X_{f(y)}}$ 在 $U\cap X_{f(y)}$ 上的 $(\F_{f(y)}|(U\cap X_{f(y)}))$-正则截面序列 $(h_i)_{1\le i\le n}$，使对每个 $z\in U\cap Y_{f(y)}$ 有 $h_i(z)=0$。仍以 $Y$ 表示以 $Y$ 为底空间的任一闭子预概形，以 $\J$ 表示定义它的 $\OO_X$ 的拟凝聚理想。也可以说，可取 $h_i\in\J_{f(y)}$（$1\le i\le n$）。用 $y$ 的较小仿射邻域代替 $U$，可设 $h_i$ 是 $\J$ 在 $U$ 上的截面序列 $(g_i)_{1\le i\le n}$ 的像，故芽 $(g_i)_y$ 属于 $\OO_{X,y}$ 的极大理想 $\mathfrak m_y$。\transnote{原印将 $g_i$ 写作 $\F$ 的截面。依上下文它们提升理想在纤维结构层中的像的截面，故读作 $\J$ 的截面。在闭集上逐点为零只保证落在根理想内；这里可以直接对纤维上定义该闭集的像理想应用（19.9.2）来选 $h_i$。}此时（11.3.8）给出 a）与 b）的等价性，且证明 $V_n$ 在 $Y$ 中开。
+
+尚须证明最后一个断言。因问题在 $X$ 上局部，可设 $S=\Spec(A)$ 仿射、$X$ 在 $S$ 上有限表示。存在 $A$ 的诺特子环 $A_0$、$S_0=\Spec(A_0)$ 上的有限型预概形 $X_0$ 和凝聚 $\OO_{X_0}$-模 $\F_0$，使 $X=X_0\times_{S_0}S$ 且 $\F=\F_0\otimes_{\OO_{X_0}}\OO_X$（8.9.1）。记结构态射为 $f_0:X_0\to S_0$，还可设 $\F_0$ 为 $f_0$-平坦（11.2.6）。因 $Y$ 可构造，还可设 $Y=p^{-1}(Y_0)$（8.3.11），其中 $p:X\to X_0$ 为典范投影。对每个 $y\in Y$，置 $y_0=p(y)$，由（19.9.5）及纤维的传递性有
+\[
+ \operatorname{prof}_{Y_{f(y)},y}(\F_{f(y)})
+ =\operatorname{prof}_{(Y_0)_{f_0(y_0)},y_0}\bigl((\F_0)_{f_0(y_0)}\bigr).
+\]
+以 $V_n^0$ 表示使右端 $\ge n$ 的 $y_0\in Y_0$ 所成的集合，则 $V_n=p^{-1}(V_n^0)$。因 $X_0$ 诺特，$V_n^0$ 在 $Y_0$ 中开，在 $X_0$ 中逆紧；故 $V_n$ 在 $X$ 中逆紧（参见（1.8.2）的证明）。\transnote{原印谓 $V_n^0$ 为「$X_0$ 中的逆紧开集」。前文所得的开性是相对于 $Y_0$ 的；证明在 $X_0$ 中只用逆紧性。}
+
+\egas{19.9.7}{推论}
+在（19.9.6）的一般假设下，函数 $y\mapsto\operatorname{prof}_{Y_{f(y)},y}(\F_{f(y)})$ 在 $Y$ 上下半连续。若 $Y$ 还局部可构造，则此函数局部可构造。
+
+\egas{19.9.8}{命题}
+设 $f:X\to S$ 为局部有限表示态射，$Z$ 为 $X$ 的闭子集，$\F$ 为有限表示且 $f$-平坦的 $\OO_X$-模，$\G$ 为拟凝聚 $\OO_S$-模。设对每个 $x\in Z$ 有 $\operatorname{prof}((\F_{f(x)})_x)\ge1$（分别为 $\ge2$）。记 $j:X-Z\to X$ 为典范嵌入，置 $\mathcal H=\F\otimes_{\OO_X} f^*(\G)$，则关于 $j$ 的典范同态 $\rho_{\mathcal H}:\mathcal H\to j_*(j^*(\mathcal H))$ 为单射（分别为双射）。
+
+问题显然在 $X$ 与 $S$ 上均为局部的，只须在每个 $x\in Z$ 的邻域中证明。换言之，可设 $X$、$S$ 均仿射。由（19.9.6），可设 $\OO_X$ 在 $X$ 上有相对于 $S$ 的 $\F$-横截正则截面 $g_1$（分别有相对于 $S$ 的 $\F$-横截正则序列 $(g_1,g_2)$），使得以 $Z'$ 记满足 $g_1(x')=0$（分别满足 $g_1(x')=g_2(x')=0$）的点 $x'\in X$ 所成的集合时，有 $Z\subset Z'$。
+
+回到（19.9.8）的证明。由（19.9.6），对每个 $x\in Z'$ 仍有 $\operatorname{prof}((\F_{f(x)})_x)\ge1$（分别为 $\ge2$）。若将 $(X,Z)$ 依次换成 $(X,Z')$ 和 $(X-Z,Z'\cap(X-Z))$ 时命题已证，对 $(X,Z)$ 的结论便立即得出。因此只须对 $X,Z'$ 证明命题。即只须考虑 $S=\Spec(A)$、$X=\Spec(B)$，其中 $B$ 是有限表示 $A$-代数，$Z=V(J)$，$J$ 为 $B$ 的有限型理想，$\F=\widetilde M$，$\G=\widetilde N$，其中 $N$ 为 $A$-模，$M$ 为有限表示的 $B$-模且作为 $A$-模平坦。
+
+还可归结到 $A$-模 $N$ 有限表示。事实上，$N$ 是有限表示的 $A$-模的滤过归纳系 $(N_\alpha)$ 的归纳极限（取二重归纳极限）。置 $\G_\alpha=\widetilde{N_\alpha}$，则 $\mathcal H$ 为各 $\mathcal H_\alpha=\F\otimes_{\OO_X} f^*(\G_\alpha)$ 的归纳极限。因 $j_*$ 和 $j^*$ 与归纳极限可交换，且滤过归纳极限在拟凝聚模范畴中为正合函子，若命题对每个 $\mathcal H_\alpha$ 成立，它对 $\mathcal H$ 也成立。
+
+此外，只须证明典范同态
+\[
+ \Gamma(X,\mathcal H)\longrightarrow\Gamma(X-Z,\mathcal H)
+\]
+为单射（分别为双射）。存在 $A$ 的诺特子环 $A_0$、有限型 $A_0$-代数 $B_0$、$B_0$ 的理想 $J_0$、作为 $A_0$-模平坦的有限型 $B_0$-模 $M_0$ 和 $A_0$-模 $N_0$，使得
+\[
+ B=B_0\otimes_{A_0}A,\qquad J=J_0B,\qquad
+ M=M_0\otimes_{A_0}A,\qquad N=N_0\otimes_{A_0}A
+\]
+（8.9.1，8.5.11，11.2.7）。又设 $(A_\lambda)$ 为 $A$ 的所有有限型 $A_0$-子代数组成的族，故 $A=\varinjlim A_\lambda$。置
+\[
+ \begin{gathered}
+ B_\lambda=B_0\otimes_{A_0}A_\lambda,\qquad J_\lambda=J_0B_\lambda,\qquad
+ M_\lambda=M_0\otimes_{A_0}A_\lambda=M_0\otimes_{B_0}B_\lambda,\\
+ N_\lambda=N_0\otimes_{A_0}A_\lambda,\qquad S_\lambda=\Spec(A_\lambda),\quad
+ X_\lambda=\Spec(B_\lambda),\quad Z_\lambda=V(J_\lambda).
+ \end{gathered}
+\]
+记 $p_\lambda:X\to X_\lambda$ 为典范投影，则 $Z=p_\lambda^{-1}(Z_\lambda)$，$X-Z=p_\lambda^{-1}(X_\lambda-Z_\lambda)$。因 $X_\lambda-Z_\lambda$ 拟紧且拟分离，由（8.5.2）可知，置 $\F_\lambda=\widetilde{M_\lambda}$、$\mathcal H_\lambda=(M_\lambda\otimes_{A_\lambda}N_\lambda)^{\sim}$，则下列同态均为双射：
+\[
+ \begin{gathered}
+ \varinjlim_\lambda\Gamma(X_\lambda,\mathcal H_\lambda)
+   \longrightarrow\Gamma(X,\mathcal H),\\
+ \varinjlim_\lambda\Gamma(X_\lambda-Z_\lambda,\mathcal H_\lambda)
+   \longrightarrow\Gamma(X-Z,\mathcal H).
+ \end{gathered}
+\]
+由滤过归纳极限函子的正合性，只须证对充分大的每个 $\lambda$，典范同态 $\Gamma(X_\lambda,\mathcal H_\lambda)\to\Gamma(X_\lambda-Z_\lambda,\mathcal H_\lambda)$ 是单射（分别是双射）。原文此处称，对每个 $x\in Z$，记 $x_\lambda$ 为 $x$ 在 $Z_\lambda$ 中的投影，由（4.2.7）和（6.7.1）有
+\[
+ \operatorname{prof}((\F_{f(x)})_x)
+ =\operatorname{prof}\bigl(((\F_\lambda)_{f_\lambda(x_\lambda)})_{x_\lambda}\bigr).
+\]
+\transnote{上式为原印逐点等式；一般的剩余域扩张可提高该点的深度。例如，$k[T]$ 的泛点上方，$k(t)[T]$ 的点 $(T-t)$ 的局部环深度为 $1$，其像即泛点处的深度为 $0$。下文实际用到的是沿纤维内闭集取一般化的下确界后深度相等，这正是（19.9.5）。}
+为了将（19.9.8）归结到 $A$ 诺特的情形，须证对充分大的 $\lambda$ 及每个 $x_\lambda\in Z_\lambda$，都有 $\operatorname{prof}(((\F_\lambda)_{f_\lambda(x_\lambda)})_{x_\lambda})\ge1$（分别 $\ge2$）。以 $Z'_\lambda$ 表示所有满足如下条件的 $x_\lambda\in Z_\lambda$ 的集合：对 $x_\lambda$ 在 $Z_\lambda\cap(X_\lambda)_{f_\lambda(x_\lambda)}$ 中的每个一般化 $z_\lambda$，有
+\[
+ \operatorname{prof}\bigl(((\F_\lambda)_{f_\lambda(x_\lambda)})_{z_\lambda}\bigr)\ge1
+ \quad\text{（分别为 }\ge2\text{）}.
+\]
+\transnote{原印定义 $Z'_\lambda$ 时仅写 $\ge1$；双射情形须同样取 $\ge2$。}对 $\lambda\le\mu$，记 $p_{\lambda\mu}:Z_\mu\to Z_\lambda$ 为典范投影。由假设和（19.9.5），$Z'_\mu=p_{\lambda\mu}^{-1}(Z'_\lambda)$，且 $Z=p_\lambda^{-1}(Z'_\lambda)$。另一方面，（19.9.6）说明 $Z'_\lambda$ 在 $Z_\lambda$ 中开，故断言由（8.3.4）得出。
+
+最后设 $A$ 诺特。由平坦性假设和（6.3.1），$\operatorname{prof}_Z(\mathcal H)\ge1$（分别为 $\ge2$）。此时（19.9.8）的结论由（5.10.2）（分别由（5.10.4））得出。
+
+\egas{19.9.9}{评注}
+将上述证明与第三章第三分册关于深度和局部上同调的结果结合，可得到（19.9.8）的下列推广。
+
+在（19.9.8）的一般条件下，设对每个 $x\in Z$ 有 $\operatorname{prof}((\F_{f(x)})_x)\ge k$，则典范同态
+\[
+ H^i(X,\mathcal H)\longrightarrow H^i(X-Z,\mathcal H|(X-Z))
+\]
+在 $i\le k-2$ 时为双射，在 $i=k-1$ 时为单射。用第三章引入的深度的一般上同调概念，这也写作 $\operatorname{prof}_Z(\mathcal H)\ge k$。
+\end{document}
