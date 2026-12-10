@@ -1,0 +1,45 @@
+{
+  "edition": 56,
+  "previous_tex_sha256": "5314223f36b203be09b63024b4c30307c1d2d419e00288dceeac510ec842eee6",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 283,
+    "printed_page": 284,
+    "description": "下一处是第四章第四分册物理第283页（原印第284页）第21.9小节‘一维预概形上的除子’及（21.9.1）。"
+  },
+  "parent_head": "73f4e541acd009d2b39a7101b6c1deb43dfce703",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.8小节，自引理（21.8.1）至附注（21.8.6）末。含6个主条、4处编号图式或正合列组（21.8.3.1、21.8.5.1—3）、两幅交换图、四列编号正合列；无作者原脚注，含1条译者校记。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [279, 283],
+    "printed_pages": [280, 284],
+    "end": "附注（21.8.6）末；同页随后开始21.9"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 45,
+      "section_physical_pages": [5, 45],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40],
+      "tex_sha256": "77b2a4e44ccccbba019787b2b342e958953dbe3ca58a30d4e52aa4539a3c82a7",
+      "pdf_sha256": "3ca035d3a34ada52efedf52aa19c23b46fe1484ab86afe651ef00b5e4570ba16"
+    },
+    "main": {
+      "pages": 2078,
+      "section_physical_pages": [1756, 1798],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791],
+      "tex_sha256": "c6b5fc4e2d1c157593bc03179dad634eba3047442f5a82c7e673a10748714ad8",
+      "pdf_sha256": "e1c376d55e327f3cc93cf66b8bcc47cea3ecb098c2c4d47fd87481a9272f23b6"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.9至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v55/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
