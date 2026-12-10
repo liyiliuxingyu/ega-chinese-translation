@@ -1,0 +1,103 @@
+% EGA IV.3，物理149／原印150，接（11.4.13）证明末。
+\subsection{平坦性沿任意态射的下降：一般情形}
+
+\egas{11.5.1}{定理}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。设 $(Y'_\alpha)$ 为一族局部的 $Y$-预概形 $Y'_\alpha=\Spec(A'_\alpha)$，使得各 $Y'_\alpha$ 的闭点 $y'_\alpha$ 的像均为 $y$。对每个 $\alpha$，令 $\mathfrak m'_\alpha$ 为 $A'_\alpha$ 的极大理想，$u_\alpha:\OO_y\to A'_\alpha$ 为典范同态（I，2.4.4）。设各理想 $u_\alpha^{-1}((\mathfrak m'_\alpha)^{n_\alpha})$ 的有限交构成 $\OO_y$ 中零的基本邻域系。置 $X'_\alpha=X\times_Y Y'_\alpha$、$f'_\alpha=f_{(Y'_\alpha)}$、$\F'_\alpha=\F\otimes_Y Y'_\alpha$。假设以下条件之一成立：
+
+% 物理150／原印151
+（i）对每个 $\alpha$，在投影到 $X$ 为 $x$ 且投影到 $Y'_\alpha$ 为 $y'_\alpha$ 的所有点处，$\F'_\alpha$ 均为 $f'_\alpha$-平坦的。
+
+（ii）对每个 $\alpha$，存在 $x'_\alpha\in X'_\alpha$，其投影到 $X$ 为 $x$、投影到 $Y'_\alpha$ 为 $y'_\alpha$，且 $\F'_\alpha$ 在 $x'_\alpha$ 处 $f'_\alpha$-平坦。此外 $k(x)$ 为 $k(y)$ 的准素扩张。
+
+在这些条件下，$\F$ 在 $x$ 处 $f$-平坦。
+
+设 $\mathfrak m_y$ 为 $\OO_y$ 的极大理想。因 $\OO_y$ 和 $\OO_x$ 诺特，而 $\OO_y\to\OO_x$ 是局部同态，由（$0_{\mathrm{III}}$，10.2.2），只须证明对每个 $n>0$，$\F_x/\mathfrak m_y^n\F_x$ 为平坦 $(\OO_y/\mathfrak m_y^n)$-模。以 $(\frJ_\lambda)$ 记各 $u_\alpha^{-1}((\mathfrak m'_\alpha)^{n_\alpha})$ 的有限交所成的族。由假设，存在 $\lambda$ 使 $\frJ_\lambda\subseteq\mathfrak m_y^n$；又
+\[
+ \F_x\otimes_{\OO_y}(\OO_y/\mathfrak m_y^n)
+ =(\F_x\otimes_{\OO_y}(\OO_y/\frJ_\lambda))
+ \otimes_{\OO_y/\frJ_\lambda}(\OO_y/\mathfrak m_y^n),
+\]
+故只须证明 $\F_x/\frJ_\lambda\F_x$ 为平坦 $(\OO_y/\frJ_\lambda)$-模。对每个满足 $\frJ_\lambda\subseteq u_\alpha^{-1}((\mathfrak m'_\alpha)^{n_\alpha})$ 的 $\alpha$，取商得到同态
+\[
+ u'_\alpha:\OO_y/\frJ_\lambda\longrightarrow A'_\alpha/(\mathfrak m'_\alpha)^{n_\alpha};
+\]
+各 $u'_\alpha$ 的核的交为零。结合（I，3.6.1），在情形（ii）即归结为（11.4.11），在情形（i）即归结为（11.4.12）。
+
+\egas{11.5.2}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$，置 $A=\OO_y$。设 $u:A\to A'$ 为从 $A$ 到扎里斯基环 $A'$ 的同态，且 $A'$ 的根 $\mathfrak r'$ 的原像 $u^{-1}(\mathfrak r')$ 为 $A$ 的极大理想 $\mathfrak m$。还设同态 $\widehat u:\widehat A\to\widehat{A'}$ 单射。置 $Y'=\Spec(A')$、$X'=X\times_Y Y'$、$f'=f_{(Y')}$、$\F'=\F\otimes_Y Y'$。$\F$ 在 $x$ 处 $f$-平坦的充分必要条件是，在投影到 $X$ 为 $x$ 且投影到 $Y'$ 为 $Y'$ 的一个闭点的每一点，$\F'$ 均为 $f'$-平坦的。
+
+若 $A'$ 还是有限 $A$-代数，则在上述断言中可将 $\widehat u$ 单射的假设换为 $u$ 单射。
+
+由于 $A$（相应地 $A'$）可看作 $\widehat A$（相应地 $\widehat{A'}$）的子环（布尔巴基《交换代数》第三章，第3节第3目，命题6），首先看到 $u$ 本身单射，$\widehat u$ 是它到 $\widehat A$ 的连续延拓。设 $(\mathfrak m'_\alpha)$ 是 $A'$ 的所有极大理想。由于
+\[
+ (\mathfrak m'_\alpha)^n\widehat{A'}=(\widehat{\mathfrak m'_\alpha})^n,\qquad
+ (\widehat{\mathfrak m'_\alpha})^n\cap A'=(\mathfrak m'_\alpha)^n,
+\]
+且 $(\mathfrak m'_\alpha)^n$ 在 $A'$ 中是开的，有
+\[
+ u^{-1}((\mathfrak m'_\alpha)^n)=A\cap\widehat u^{-1}((\widehat{\mathfrak m'_\alpha})^n).
+\]
+因此只须证明在 $\widehat A$ 中各 $\widehat u^{-1}((\widehat{\mathfrak m'_\alpha})^{n_\alpha})$ 的有限交构成零的基本邻域系。这样就可对复合同态 $v_\alpha\circ u:A\to A'_{\mathfrak m'_\alpha}$ 应用（11.5.1），其中 $v_\alpha:A'\to A'_{\mathfrak m'_\alpha}$ 为典范同态。由于 $\widehat A$ 完备，只须证明所有 $\widehat u^{-1}((\widehat{\mathfrak m'_\alpha})^{n_\alpha})$ 的交为零（布尔巴基《交换代数》第三章，第2节第7目，命题8；该证明中的递减序列可换成任意滤过集）。
+
+% 物理151／原印152
+事实上，对每个固定的 $\alpha$，在诺特局部环 $(\widehat{A'})_{\widehat{\mathfrak m'_\alpha}}$ 中，所有 $(\widehat{\mathfrak m'_\alpha})^n(\widehat{A'})_{\widehat{\mathfrak m'_\alpha}}$（$n>0$）的交为零。另一方面，各 $\widehat{\mathfrak m'_\alpha}$ 为 $\widehat{A'}$ 的全体极大理想，故典范同态
+\[
+ \widehat{A'}\longrightarrow\prod_\alpha (\widehat{A'})_{\widehat{\mathfrak m'_\alpha}}
+\]
+单射（布尔巴基《交换代数》第二章，第3节第3目，定理1的推论2）。又由假设 $\widehat u:\widehat A\to\widehat{A'}$ 单射，从而一般情形得证。最后的断言由以下事实得出：$\widehat A$ 为忠实平坦的 $A$-模（$0_{\mathrm I}$，7.3.5），且因 $A'$ 是有限型 $A$-模而有 $\widehat{A'}=A'\otimes_A\widehat A$（布尔巴基《交换代数》第三章，第3节第4目，定理3及第四章，第2节第5目，命题9的推论3）。
+
+\egas{11.5.3}{命题}
+设 $f:X\to Y$ 为局部有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$，$g=(\psi,\theta):Y'\to Y$ 为有限表示的固有态射。设：
+
+（i）同态 $\theta_y:\OO_y\to(g_*(\OO_{Y'}))_y$ 单射。
+
+（ii）对每个在 $X$ 中的投影为 $x$ 的点 $x'\in X'=X\times_Y Y'$，$\F'=\F\otimes_Y Y'$ 在 $x'$ 处 $Y'$-平坦。
+
+则 $\F$ 在 $x$ 处 $f$-平坦。
+
+问题在 $X$ 上是局部的，可设 $f$ 有限表示。设 $p:X'\to X$ 为典范投影。因 $f'=f_{(Y')}:X'\to Y'$ 有限表示（1.6.2），$\F'$ 为有限表示的 $\OO_{X'}$-模（$0_{\mathrm I}$，5.2.5），由（11.3.1），$\F'$ 在其处 $f'$-平坦的点所成的集合 $U'$ 是 $X'$ 的开集。按假设，$U'$ 包含 $p^{-1}(x)$，而 $p$ 固有从而闭，故 $U'$ 包含形如 $p^{-1}(U)$ 的集合，其中 $U$ 是 $x$ 的邻域。用 $U$ 代替 $X$，可先假设 $\F'$ 为 $f'$-平坦的。另一方面，结合（I，3.6.5）、（II，5.4.2）及（2.1.4），可用 $\Spec(\OO_y)$ 代替 $Y$，即设 $Y=\Spec(A)$，其中 $A$ 为局部环。在这些条件下，我们将证明 $\F$ 为 $f$-平坦的。
+
+由（5.13.3），$A$ 是诺特局部子环 $A_\lambda$ 的归纳极限，且典范嵌入 $A_\lambda\to A$ 为局部同态。由（8.9.1），对适当的 $\lambda$，可设 $X=X_\lambda\otimes_{A_\lambda}A$、$f=f_\lambda\otimes1_A$、$\F=\F_\lambda\otimes_{A_\lambda}A$，其中 $f_\lambda:X_\lambda\to Y_\lambda=\Spec(A_\lambda)$ 为有限型态射，$\F_\lambda$ 为凝聚 $\OO_{X_\lambda}$-模。同样，可设 $Y'=Y'_\lambda\otimes_{A_\lambda}A$、$g=g_\lambda\otimes1_A$，其中 $g_\lambda:Y'_\lambda\to Y_\lambda$ 为有限表示态射。还可假设 $g_\lambda$ 固有（8.10.5，xii）。按假设同态 $A\to\Gamma(Y',\OO_{Y'})$ 单射，且 $A_\lambda$ 为 $A$ 的子环，故同态 $A_\lambda\to\Gamma(Y',\OO_{Y'})$ 也单射。最后，由（11.2.6），因 $\F'=\F'_\lambda\otimes_{Y'_\lambda}Y'$，可取 $\lambda$ 使 $\F'_\lambda=\F_\lambda\otimes_{Y_\lambda}Y'_\lambda$ 为 $f'_\lambda$-平坦的。这些说明表明，从现在起可设环 $A$ 诺特，而（11.5.3）的其余假设仍成立。
+
+置 $B=\widehat A$、$Z=\Spec(B)$。因 $B$ 为忠实平坦的 $A$-模（$0_{\mathrm I}$，7.3.5），$\F$ 为 $f$-平坦的等价于 $\F\otimes_Y Z$ 为 $Z$-平坦的（2.1.4）。同样，置 $Z'=Y'\times_Y Z$，则态射 $Z'\to Y'$ 忠实平坦（2.2.13），故 $\F'$ 为 $f'$-平坦的等价于 $\F'\otimes_{Y'}Z'$ 为 $Z'$-平坦的。最后，$h=g_{(Z)}:Z'\to Z$ 固有（II，5.4.2）且有限型（1.5.2），$\widehat A$ 诺特，若 $z$ 为其闭点，则同态 $\OO_z\to(h_*(\OO_{Z'}))_z$ 单射。事实上，由（2.3.1），$h_*(\OO_{Z'})=g_*(\OO_{Y'})\otimes_Y Z$，而所要的单射性由假设（i）及平坦模的定义（$0_{\mathrm I}$，6.1.1）得出。
+
+% 物理152／原印153
+因此以后可设诺特局部环 $A$ 完备。只须证明同态 $A=\OO_y\to\OO_{y'}$（$y'$ 遍历 $g^{-1}(y)$）的核的交为零。事实上，$\OO_{y'}$ 为诺特局部环，故对每个 $y'$，各 $\mathfrak m_{y'}^n$（$n\ge0$）的交为零。若 $\mathfrak a_{n,y'}$ 为 $\mathfrak m_{y'}^n$ 在 $A$ 中的原像，则各 $\mathfrak a_{n,y'}$ 的有限交为 $A$ 中零的邻域，而所有 $\mathfrak a_{n,y'}$ 的交为零。故各 $\mathfrak a_{n,y'}$ 的有限交构成 $A$ 中零的基本邻域系（布尔巴基《交换代数》第三章，第2节第7目，命题8；其证明中的递减序列可换成任意滤过集），从而可以应用（11.5.1）。
+
+现设 $s\in A$ 属于每个同态 $A\to\OO_{y'}$ 的核。则 $s$ 在 $\Gamma(Y',\OO_{Y'})$ 中的像 $s'$ 是 $\OO_{Y'}$ 在 $Y'$ 上的截面，且对每个 $y'\in g^{-1}(y)$ 均有 $s'_{y'}=0$。故在 $Y'$ 中有 $g^{-1}(y)$ 的一个邻域 $V'$，使 $s'|_{V'}=0$。但 $g$ 闭，故 $V'$ 包含形如 $g^{-1}(V)$ 的集合，其中 $V$ 为 $y$ 在 $Y$ 中的开邻域。因 $Y$ 是局部概形，闭点 $y$ 的唯一邻域就是整个 $Y$。换言之，$V'=Y'$，$s'=0$；而由假设 $A\to\Gamma(Y',\OO_{Y'})$ 单射，故 $s=0$。证毕。
+
+（11.5.3）的如下特例将在第五章中用到。
+
+\egas{11.5.4}{推论}
+设 $f=(\psi,\theta):X\to Y$ 为有限表示的固有态射，$p:X\times_Y X\to X$ 为第一投影。设 $\theta:\OO_Y\to f_*(\OO_X)$ 单射。则 $f$ 平坦的充分必要条件是 $p$ 平坦。
+
+\egas{11.5.5}{命题}
+设 $A$ 为环，$Y=\Spec(A)$，$f:X\to Y$ 为局部有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模，$x\in X$。设 $A\to A'$ 为单射同态，且 $A'$ 为 $A$ 上的整代数。置 $Y'=\Spec(A')$、$X'=X\times_Y Y'$、$f'=f\times1$、$\F'=\F\otimes_Y Y'$。若在 $X'$ 中投影到 $X$ 为 $x$ 的每个点处，$\F'$ 均为 $f'$-平坦的，则 $\F$ 在 $x$ 处 $f$-平坦。
+
+先设 $A'$ 为有限且有限表示的 $A$-代数。则态射 $Y'\to Y$ 固有（II，6.1.11）且有限表示，故（11.5.3）的假设满足，结论得证。一般情形由此特例、$A'$ 是其有限子 $A$-代数 $A'_\lambda$ 的归纳极限这一事实以及下列两个引理得出。
+
+\egas{11.5.5.1}{引理}
+每个有限 $A$-代数 $A'$ 都是有限且有限表示的 $A$-代数 $A'_\lambda$ 的归纳极限。
+
+论证同（1.9.3.1）。事实上 $A'=B/\frJ$，其中 $B$ 为有限 $A$-代数且为自由 $A$-模，$\frJ$ 是 $B$ 的一个理想（1.4.7.1）。而 $\frJ$ 为 $B$ 中所含于 $\frJ$ 的有限型理想 $\frJ_\lambda$ 的归纳极限（这些理想当然也是有限型 $A$-模）。因函子 $\ilim$ 正合，$A'$ 是 $A$-代数 $B/\frJ_\lambda$ 的归纳极限。按定义，$B/\frJ_\lambda$ 为有限表示的 $A$-模，故也是有限表示的 $A$-代数（1.4.7）。
+
+% 物理153／原印154
+为把这个引理用于（11.5.5），还要注意：若同态 $A\to A'$ 单射，则对每个 $\lambda$，$A\to A'_\lambda$ 当然也单射。
+
+\egas{11.5.5.2}{引理}
+设 $A$ 为环，$A'$ 为 $A$-代数，$(A'_\lambda)$ 为 $A$-代数的归纳系，且 $A'=\ilim A'_\lambda$。置 $Y=\Spec(A)$、$Y'=\Spec(A')$、$Y'_\lambda=\Spec(A'_\lambda)$。设 $f:X\to Y$ 为有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模。置
+\[
+\begin{aligned}
+ X'&=X\times_Y Y', & f'&=f_{(Y')}, &\F'&=\F\otimes_Y Y',\\
+ X'_\lambda&=X\times_Y Y'_\lambda,& f'_\lambda&=f_{(Y'_\lambda)},&
+ \F'_\lambda&=\F\otimes_Y Y'_\lambda .
+\end{aligned}
+\]
+设 $x\in X$，且对所有位于 $x$ 之上的点 $x'\in X'$，$\F'$ 在 $x'$ 处 $f'$-平坦。则存在 $\lambda$，使 $\F'_\lambda$ 在 $X'_\lambda$ 中位于 $x$ 之上的所有点处 $f'_\lambda$-平坦。
+
+令 $U'$ 为使 $\F'$ 在 $x'$ 处 $f'$-平坦的点 $x'\in X'$ 所成的集合。因为 $f'$ 有限表示（1.6.2），由（11.3.1）知 $U'$ 是 $X'$ 的开集。同样，令 $U'_\lambda$ 为 $\F'_\lambda$ 在其处 $f'_\lambda$-平坦的点所成的集合，它是 $X'_\lambda$ 的开集。而且由（11.2.6），$U'$ 是各 $v_\lambda^{-1}(U'_\lambda)$ 的并，其中 $v_\lambda:X'\to X'_\lambda$ 为典范投影。考虑概形 $T=\Spec(k(x))$，置 $T'=T\times_Y Y'$、$T'_\lambda=T\times_Y Y'_\lambda$。以 $w_\lambda:T'\to T'_\lambda$、$g':T'\to X'$、$g'_\lambda:T'_\lambda\to X'_\lambda$ 记典范投影。置
+\[
+ V'_\lambda=(g'_\lambda)^{-1}(U'_\lambda),\qquad
+ V'=(g')^{-1}(U')=\bigcup_\lambda w_\lambda^{-1}(V'_\lambda).
+\]
+按假设并结合（I，3.6.1），$V'=T'$。因 $T'$ 拟紧，存在 $\lambda$ 使 $w_\lambda^{-1}(V'_\lambda)=T'$。再对 $T'_\lambda$ 的拟紧闭子集 $T'_\lambda-V'_\lambda$ 应用（8.3.3），得指标 $\mu\ge\lambda$ 使 $T'_\mu=V'_\mu$。这意味着 $\F'_\mu$ 在 $X'_\mu$ 中投影到 $X$ 为 $x$ 的所有点处均为 $f'_\mu$-平坦的。证毕。

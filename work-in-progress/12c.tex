@@ -1,0 +1,153 @@
+% IV.3 物理182／原印183，自本页靠下的小节题起。
+\subsection{局部有限表示平坦态射的纤维的局部上同调性质}
+
+\egas{12.3.1}{引理}
+设 $A$ 为环，$B$ 为有限表示的 $A$-代数，作为 $A$-模平坦；设 $M$ 为有限表示的 $B$-模，作为 $A$-模平坦。则下列条件等价。
+
+a）$M$ 是投射 $B$-模。
+
+b）$M$ 是平坦 $B$-模。
+
+c）对每个 $y\in\Spec(A)$，$M\otimes_A k(y)$ 是投射的 $B\otimes_A k(y)$-模。
+
+% 物理183／原印184
+a）与 b）的等价性见布尔巴基《交换代数》第二章第5节第2目定理1的推论2。a）显然蕴含 c），只须证明 c）蕴含 b）。在逐纤维平坦性判据（11.3.10）中取 $g=h$、$f=1_X$ 即得。
+
+\egas{12.3.2}{命题}
+设 $A$ 为环，$B$ 为有限表示的 $A$-代数，作为 $A$-模平坦；设 $M$ 为有限表示的 $B$-模，作为 $A$-模平坦。则有以下结论。
+
+（i）$M$ 有一个由有限型自由 $B$-模组成的左分解。
+
+（ii）有
+\begin{equation}
+\begin{aligned}
+ \operatorname{dim.proj}_B(M)
+ &=\sup_{y\in\Spec(A)}\operatorname{dim.proj}_{B\otimes_A k(y)}(M\otimes_A k(y))\\
+ &=\operatorname{Tor.dim}_B(M).
+\end{aligned}\tag{12.3.2.1}
+\end{equation}
+其中 $\operatorname{Tor.dim}_B(M)$ 为使得对一切 $j\ge i$ 和每个 $B$-模 $N$ 均有 $\Tor_j^B(M,N)=0$ 的最小整数 $i$；若不存在这样的 $i$，则为 $+\infty$。\transnote{原印第184页明确印作 $j\ge i$。要使命题的等式与以下证明一致，消失范围应读作 $j>i$。例如，若 $B$ 非零且 $M=B$，则其投射维数为零，而 $\Tor_0^B(B,B)=B$。}
+
+（i）由（8.9.1），存在 $A$ 的诺特子环 $A_0$、有限型 $A_0$-代数 $B_0$ 和有限型 $B_0$-模 $M_0$，使 $B$ 同构于 $B_0\otimes_{A_0}A$ 且 $M$ 同构于 $M_0\otimes_{A_0}A$。由（11.2.7）还可设 $B_0,M_0$ 都是平坦 $A_0$-模。于是 $M_0$ 有由有限型自由 $B_0$-模组成的左分解 $(L_0)_\bullet$。由于 $M_0$ 和各 $L_{0i}$ 对 $A_0$ 平坦，$(L_0)_\bullet\otimes_{A_0}A$ 即为 $M$ 的由有限型自由 $B$-模组成的左分解（2.1.10）。
+
+（ii）由（0，17.2.2，ii），有 $\operatorname{Tor.dim}_B(M)\le\operatorname{dim.proj}_B(M)$，且由投射维数的定义立即可知，对每个 $y\in\Spec(A)$，
+\[
+ \operatorname{dim.proj}_{B\otimes_A k(y)}(M\otimes_A k(y))
+ \le\operatorname{dim.proj}_B(M).
+\]
+为证反向不等式，取 $M$ 的由有限型自由 $B$-模组成的左分解 $(L_i)$，设 $\operatorname{Tor.dim}_B(M)=n$；相应地，设对每个 $y\in\Spec(A)$，纤维模 $M\otimes_A k(y)$ 在 $B\otimes_A k(y)$ 上的投射维数均不超过 $n$。则
+\[
+ R=\Im(L_n\to L_{n-1})=\Ker(L_{n-1}\to L_{n-2})
+\]
+是有限型 $B$-模，由关于 $M,B$ 的假设和（2.1.10）知，它还是平坦 $A$-模。此外，对每个 $B$-模 $N$，有 $\Tor_{n+1}^B(M,N)=\Tor_1^B(R,N)$（M，V，7）。故假设 $\operatorname{Tor.dim}_B(M)=n$ 推出对每个 $N$ 均有 $\Tor_1^B(R,N)=0$，即 $R$ 是平坦 $B$-模，由（12.3.1）遂为投射模。这就证明了 $\operatorname{dim.proj}_B(M)\le n$。另一方面，设对每个 $y\in\Spec(A)$，纤维模的投射维数都不超过 $n$。与 $k(y)$ 作张量积，得到序列
+\[
+ 0\to R\otimes_A k(y)\to L_{n-1}\otimes_A k(y)\to\cdots
+ \to L_0\otimes_A k(y)\to M\otimes_A k(y)\to0.
+\]
+每个这样的序列因 $M$、各 $L_i$ 和 $R$ 在 $A$ 上平坦而正合（2.1.10）。上述假设说明，对每个 $y\in\Spec(A)$，其中的 $R\otimes_A k(y)$ 为投射的 $B\otimes_A k(y)$-模。再由（12.3.1）知 $R$ 是投射 $B$-模，因而 $\operatorname{dim.proj}_B(M)\le n$。
+
+\egas{12.3.3}{命题}
+设 $f:X\to S$ 是局部有限表示态射，$\LL_\bullet$ 是由有限表示拟凝聚 $\OO_X$-模组成的复形。对每个 $s\in S$，以 $(\LL_\bullet)_s$ 记有限型 $\OO_{X_s}$-模的复形 $\LL_\bullet\otimes_{\OO_S}k(s)$。设 $\LL_{n-1}$ 为 $f$-平坦的。则使
+\[
+ \bigl(\HH_n((\LL_\bullet)_{f(x)})\bigr)_x=0
+\]
+成立的点 $x\in X$ 所成的集合 $U$ 是 $X$ 的开集。若 $\LL_n$ 也是 $f$-平坦的，则 $\HH_n(\LL_\bullet)|_U=0$。
+
+显然可限于 $n=1$ 且复形为 $0\to\LL_2\xrightarrow u\LL_1\xrightarrow v\LL_0\to0$ 的情形。先可化到 $S=\Spec(A)$ 与 $X$ 都仿射，再化到 $S$ 诺特。
+% 物理184／原印185
+事实上，由（8.9.1）和（8.5.2），存在诺特预概形 $S'=\Spec(A')$（$A'$ 为 $A$ 的子环）、有限型态射 $f':X'\to S'$ 和三个凝聚 $\OO_{X'}$-模 $\LL'_i$（$0\le i\le2$），使 $X=X'\times_{S'}S$、$f=f'_{(S)}$、$\LL_i=\LL'_i\otimes_{S'}S$；还存在两个同态 $u',v'$，使 $u=u'\otimes1$、$v=v'\otimes1$ 且 $v'\circ u'=0$。又可设 $\LL'_0$ 为 $f'$-平坦的（11.2.7），并且当假设 $\LL_1$ 为 $f$-平坦时，$\LL'_1$ 也为 $f'$-平坦的。设 $x'$ 为 $x$ 在 $X'$ 中的投影。由忠实平坦性，$\bigl(\HH_n((\LL_\bullet)_{f(x)})\bigr)_x=0$ 等价于 $\bigl(\HH_n((\LL'_\bullet)_{f'(x')})\bigr)_{x'}=0$。故若 $U'$ 为满足后一关系的 $x'\in X'$ 所成的集合，$U$ 就是 $U'$ 在投影 $X\to X'$ 下的原像。对第一个断言，这就化到了 $S$ 诺特的情形。
+
+对第二个断言，还要注意 $A$ 是它的那些为有限型 $A'$-代数的子环 $A_\lambda$ 的归纳极限。置 $S_\lambda=\Spec(A_\lambda)$、$X_\lambda=X'\times_{S'}S_\lambda$、$\LL_i^{(\lambda)}=\LL'_i\otimes_{S'}S_\lambda$，且令
+\[
+ u_\lambda=u'\otimes1:\LL_2^{(\lambda)}\longrightarrow\LL_1^{(\lambda)},\qquad
+ v_\lambda=v'\otimes1:\LL_1^{(\lambda)}\longrightarrow\LL_0^{(\lambda)}.
+\]
+于是 $\HH_1(\LL^{(\lambda)}_\bullet)=\Ker(v_\lambda)/\Im(u_\lambda)$。由于归纳极限函子在交换群范畴中正合，有
+\[
+ \begin{gathered}\Ker(v)=\varinjlim\Ker(v_\lambda),\qquad
+ \Im(u)=\varinjlim\Im(u_\lambda),\\
+ \HH_1(\LL_\bullet)=\varinjlim\HH_1(\LL^{(\lambda)}_\bullet).\end{gathered}
+\]
+若已设 $\LL_1$ 为 $f$-平坦的，并已证明（归结到 $X=U$ 的情形）对每个 $\lambda$ 都有 $\HH_1(\LL^{(\lambda)}_\bullet)=0$，便可推出 $\HH_1(\LL_\bullet)=0$。
+
+I）以下设 $S$ 诺特。由（9.9.6）知，$U$ 在 $X$ 中可构造，这一点不需要 $\LL_0$ 的平坦性。由（$0_{\mathrm{III}}$，9.2.5），只须证明 $x\in U$ 的每个一般化 $x'$ 也属于 $U$。（12.0.2）中的方法仍可原样应用，只须注意，对域 $k$ 上的预概形 $Z$ 和扩域 $k'/k$，投影 $Z\otimes_k k'\to Z$ 忠实平坦。于是可设 $S$ 为离散赋值环 $A$ 的谱，取其素元 $t$，且 $x$ 位于 $S$ 的闭点之上、$x'$ 位于 $S$ 的泛点之上。由 $\LL_0$ 的 $f$-平坦性，$t$ 是 $\LL_0$-正则的（$0_{\mathrm I}$，6.3.4）。故归结为证明以下引理，在应用中 $B,M,N,P$ 分别取为 $\OO_x,(\LL_2)_x,(\LL_1)_x,(\LL_0)_x$。
+
+\egas{12.3.3.1}{引理}
+设 $B$ 为诺特局部环，$M,N,P$ 为三个 $B$-模，其中 $N$ 有限型。设 $M\xrightarrow u N\xrightarrow v P$ 为两个同态，$v\circ u=0$。设 $t$ 属于 $B$ 的极大理想，$t$ 是 $P$-正则的，且序列
+\begin{equation}
+ M/tM\xrightarrow{u\otimes1_{B/tB}}N/tN\xrightarrow{v\otimes1_{B/tB}}P/tP
+ \tag{12.3.3.2}
+\end{equation}
+正合。则序列 $M\xrightarrow u N\xrightarrow v P$ 正合。
+
+若用 $M$ 在 $N$ 中的像 $Q$ 代替 $M$，用单射 $j:Q\to N$ 代替 $u$，则 $j\otimes1$ 与 $u\otimes1$ 的像相同，故可设 $u$ 单射而保持假设和结论不变。另一方面，若 $R=\Im(v)$，$p:N\to R$ 是典范满射，则 $t$ 显然是 $R$-正则的，$p\circ u=0$。$p\otimes1$ 的核包含于 $v\otimes1$ 的核，若（12.3.3.2）正合，两个核便相等。又 $\Ker(p)=\Ker(v)$，
+% 物理185／原印186
+故为证引理还可设 $v$ 满射。引理便由下一引理得出。
+
+\egas{12.3.3.3}{引理}
+设 $B$ 为环，$M,N,P$ 为三个 $B$-模，$u:M\to N$、$v:N\to P$ 是同态，$u$ 单射，$v$ 满射且 $v\circ u=0$。设 $t\in B$ 是 $P$-正则的。则在典范同构意义下，有
+\begin{equation}
+ \Ker(v\otimes1)/\Im(u\otimes1)=(\Ker(v)/\Im(u))\otimes_B(B/tB).
+ \tag{12.3.3.4}
+\end{equation}
+
+事实上，若（12.3.3.2）正合，就有 $(\Ker(v)/\Im(u))\otimes_B(B/tB)=0$。由于 $t$ 属于 $B$ 的极大理想，且 $\Ker(v)$ 是有限型 $B$-模（在（12.3.3.1）中，$B$ 假定为诺特环），由中山引理即知 $\Ker(v)=\Im(u)$。
+
+还须证明（12.3.3.3）。置 $u'=u\otimes1$、$v'=v\otimes1$、$Z=\Ker(v)$、$H=Z/\Im(u)$。有正合列
+\[
+ 0\to M\to Z\to H\to0,\qquad 0\to Z\to N\xrightarrow v P\to0.
+\]
+与 $B/tB$ 作张量积，利用引理（3.4.1.4）及 $t$ 的 $P$-正则性，得到正合列
+\[
+ M/tM\xrightarrow{w'} Z/tZ\to H/tH\to0,\qquad
+ 0\to Z/tZ\to N/tN\xrightarrow{v'} P/tP\to0.
+\]
+由此 $\Ker(v')=Z/tZ$，又有 $\Im(w')=\Im(u')$，故得（12.3.3.4）。
+
+II）再设 $\LL_1$ 为 $f$-平坦的。必要时以 $U$ 代替 $X$，可设 $X=U$。要证对每个 $x\in X$，有 $(\HH_1(\LL_\bullet))_x=0$。置 $s=f(x)$、$\mathfrak n=\mathfrak m_s\OO_{X,x}$，后者包含于 $\OO_{X,x}$ 的极大理想。由于 $X$ 局部诺特，$(\HH_1(\LL_\bullet))_x$ 是有限型 $\OO_{X,x}$-模，因而关于 $\mathfrak n$-进拓扑分离（$0_{\mathrm I}$，7.3.5）。只须证明它关于这一拓扑的分离完备化为零。由（III，7.4.7.2），这一分离完备化为
+\[
+ \varprojlim_k\HH_1\bigl(\LL_\bullet\otimes_{\OO_S}(\OO_{S,s}/\mathfrak m_s^{k+1})\bigr),
+\]
+故只须证明这一射影系的每一项均为零。对 $k=0$，这正是假设。对 $k$ 作归纳，结论由下述更一般的引理得到，取 $A=\OO_{S,s}/\mathfrak m_s^{k+1}$，取 $\frJ$ 为 $A$ 的极大理想 $\mathfrak m_s/\mathfrak m_s^{k+1}$。
+
+\egas{12.3.3.5}{引理}
+设 $A$ 为环，$\frJ$ 为 $A$ 的幂零理想，$L_\bullet:P\xrightarrow u Q\xrightarrow v R$ 为 $A$-模复形。置 $A_0=A/\frJ$ 及
+\[
+ L_\bullet^{(0)}=L_\bullet\otimes_A A_0:
+ P_0\xrightarrow{u_0}Q_0\xrightarrow{v_0} R_0.
+\]
+设 $\operatorname{gr}_{\frJ}^{\bullet}(A)$ 是平坦 $A_0$-模，$Q,R$ 是平坦 $A$-模。则 $\mathrm H_1(L_\bullet^{(0)})=0$ 蕴含 $\mathrm H_1(L_\bullet)=0$。
+
+置 $L_\bullet^{(k)}=L_\bullet\otimes_A(A/\frJ^{k+1}):P_k\xrightarrow{u_k}Q_k\xrightarrow{v_k} R_k$。存在 $k\ge1$ 使 $L_\bullet^{(k)}=L_\bullet$，故只须对 $k$ 归纳证明
+% 物理186／原印187
+$P_k\xrightarrow{u_k}Q_k\xrightarrow{v_k}R_k$ 正合。对 $k=0$ 这即为假设。现取 $x\in Q_k$ 使 $v_k(x)=0$。由归纳假设，$P_{k-1}\xrightarrow{u_{k-1}} Q_{k-1}\xrightarrow{v_{k-1}}R_{k-1}$ 正合，$x$ 在 $Q_{k-1}=Q_k/(\frJ^k Q/\frJ^{k+1}Q)$ 中的典范像属于 $\Im(u_{k-1})$。故存在 $z\in P_k$，使 $x=u_k(z)+x'$，其中 $x'\in\frJ^kQ/\frJ^{k+1}Q$。由 $v_k\circ u_k=0$ 及 $v_k(x)=0$ 知 $v_k(x')=0$；又显然有 $v_k(x')\in\frJ^kR/\frJ^{k+1}R$。因而只须证明序列
+\[
+ \frJ^k P/\frJ^{k+1}P\xrightarrow{u'}\frJ^k Q/\frJ^{k+1}Q
+ \xrightarrow{v'}\frJ^k R/\frJ^{k+1}R
+\]
+正合；其中 $u',v'$ 分别由 $u,v$ 通过限制和取商得到。由假设，$\frJ^k/\frJ^{k+1}$ 为平坦 $A/\frJ$-模，故有正合列（在下式中记 $D=\frJ^k/\frJ^{k+1}$）
+\[
+ (P/\frJ P)\otimes_{A/\frJ}D\xrightarrow{u''}
+ (Q/\frJ Q)\otimes_{A/\frJ}D\xrightarrow{v''}
+ (R/\frJ R)\otimes_{A/\frJ}D.
+\]
+由于 $Q$ 对 $A$ 平坦，$(Q/\frJ Q)\otimes_{A/\frJ}D=Q\otimes_A D$ 可与 $\frJ^k Q/\frJ^{k+1}Q$ 等同。同理，$(R/\frJ R)\otimes_{A/\frJ}D$ 可与 $\frJ^k R/\frJ^{k+1}R$ 等同。最后，$u'$ 的像与 $u''$ 的像等同，证明完毕。
+
+\egas{12.3.4}{推论}
+设 $f:X\to S$ 为局部有限表示的平坦态射，$\F,\G$ 为两个有限表示且 $f$-平坦的 $\OO_X$-模。设 $n\ge0$ 为整数，$U$ 为使
+\[
+ \begin{gathered}\bigl(\mathscr{E}xt^n_{\OO_{X_{f(x)}}}(\F_{f(x)},\G_{f(x)})\bigr)_x=0\\
+ \text{（相应地，}\bigl(\mathscr{T}or_n^{\OO_{X_{f(x)}}}(\F_{f(x)},\G_{f(x)})\bigr)_x=0\text{）}\end{gathered}
+\]
+成立的点 $x\in X$ 所成的集合。则 $U$ 为开集，且有
+\[
+ \begin{gathered}\mathscr{E}xt^n_{\OO_X}(\F,\G)|_U=0\\
+ \text{（相应地，}\mathscr{T}or_n^{\OO_X}(\F,\G)|_U=0\text{）}.\end{gathered}
+\]
+
+显然可限于 $S,X$ 都仿射的情形。于是由（12.3.2），$\F$ 有一个由有限型自由 $\OO_X$-模组成的左分解 $\LL_\bullet=(\LL_i)$。置 $\M^\bullet=\shHom(\LL_\bullet,\G)$（相应地，$\N_\bullet=\LL_\bullet\otimes_{\OO_X}\G$），则每个 $\M^i$（相应地，$\N_i$）同构于形如 $\G^m$ 的 $\OO_X$-模，因而 $\M^i,\N_i$ 都有限表示且 $f$-平坦。又对任一基变换 $S'\to S$，置 $X'=X\times_S S'$、$\F'=\F\otimes_S S'$、$\G'=\G\otimes_S S'$，则 $\LL'_\bullet=\LL_\bullet\otimes_S S'$ 仍是 $\F'$ 的由有限型自由 $\OO_{X'}$-模组成的左分解（2.1.10）。由上所述，$\M'^{\bullet}=\M^\bullet\otimes_S S'$ 等于 $\shHom(\LL'_\bullet,\G')$（相应地，$\N'_\bullet=\N_\bullet\otimes_S S'$ 等于 $\LL'_\bullet\otimes_{\OO_{X'}}\G'$）。特别地，对每个 $s\in S$，
+\[
+ \begin{gathered}\mathscr{E}xt^n_{\OO_{X_s}}(\F_s,\G_s)=\HH^n((\M^\bullet)_s)\\
+ \text{（相应地，}\mathscr{T}or_n^{\OO_{X_s}}(\F_s,\G_s)=\HH_n((\N_\bullet)_s)\text{）}.\end{gathered}
+\]
+对由 $f$-平坦模组成的复形 $\M^\bullet,\N_\bullet$ 应用（12.3.3），即得推论。

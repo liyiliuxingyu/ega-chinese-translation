@@ -1,0 +1,353 @@
+% EGA IV.3，物理115／原印116，自第11节节题起。
+\section{有限表示平坦态射的拓扑性质。平坦性判据}
+第2节讨论了不依赖任何有限性假设的平坦性命题，第6节在局部诺特预概形的范围内研究了平坦性（但对态射不作有限性假设）。本节则讨论态射 $f:X\to Y$ 局部有限表示时的 $f$-平坦性。有限表示平坦态射之所以值得研究，是因为从技术上看，这个概念似乎最能恰当地表达“以概形 $Y$ 为参数的代数预概形族”这一直观概念，而研究这样的族正是代数几何的主要目标之一。此外，即使起初只关心底概形为诺特概形的情形，只要问题在本质上是相对的，又涉及局部有限表示态射，就有技术上的理由使我们不能局限于这一情形。例如，“下降”理论的某些应用要求引入未必诺特的概形。第8、9节的结果已为这一原则提供依据。本章以下各节乃至本书以下各章，我们都会系统地遵循这一原则，即便有时需要为此牺牲某些在诺特性假设下原本较为简洁的证明。\footnote{这一原则还出于下述需要。应当允许任意赋环空间（甚至任意赋环“拓扑斯”）作为代数概形族的“参数空间”，而对它们一般已无从谈起诺特性假设。看来，代数几何的这一新推广已不容再回避多久。从现在起就应当以这样的方式发展概形理论中具有“相对”性质的概念和技术，使它们几乎可以原样应用于这一更一般的范围。}
+本节由此要在“有限表示”的范围内重新处理一些已在诺特情形得到的平坦性命题（特别见第3小节）。化归到诺特情形所用的主要技术工具，是平坦性与预概形射影极限相容的定理（11.2.6），它补充了第8节的一般结果。我们也顺便证明一个以后常用的结果（11.3.1），由此可知局部有限表示态射的平坦点构成开集。
+
+% 物理116／原印117
+第4至8小节研究平坦性的“下降”。问题在于给基变换态射 $Y'\to Y$（一般并不平坦）找出有用的条件，以便从 $X\times_Y Y'$ 在 $Y'$ 上平坦推出 $X$ 在 $Y$ 上平坦。这些结果比第1至3小节的结果更具技术性，以下用得较少，但在下一章的非射影构造方法中将起重要作用。第4至8小节的结果在第四章后文只用到一个，即平坦性的赋值判据（11.8），将在（15.2）中应用。
+
+最后，第9、10小节研究一个概念，它在概形理论中将拓扑意义的稠密性说得更为精确。这就是一族子预概形在给定预概形中在\emph{概形意义下稠密}的概念。特别要研究这一概念在基变换（平坦的或任意的）下的行为。这个概念目前主要用于群概形的研究。
+
+\subsection{平坦点集（诺特情形）}
+\egas{11.1.1}{定理}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚 $\OO_X$-模。使 $\F$ 在 $x$ 处 $f$-平坦的点 $x\in X$ 所成的集合 $U$ 是 $X$ 的开集。
+
+问题显然在 $X,Y$ 上都是局部的，可以假设 $Y=\Spec(A)$、$X=\Spec(B)$，其中 $A$ 诺特，$B$ 是有限型 $A$-代数。这时 $\F=\widetilde M$，其中 $M$ 为有限型 $B$-模。应用判据（$0_{\mathrm{III}}$，9.2.6），只须证明下列断言。
+
+\egap{11.1.1.1}
+设 $A$ 为诺特环，$B$ 为有限型 $A$-代数，$M$ 为有限型 $B$-模，$\mathfrak q$ 为 $B$ 的素理想，$\mathfrak p$ 为它在 $A$ 中的原像。设 $M_{\mathfrak q}$ 为平坦 $A_{\mathfrak p}$-模。则存在 $g\in B-\mathfrak q$，使得对 $B$ 的每个满足 $\mathfrak q'\supseteq\mathfrak q$、$g\notin\mathfrak q'$ 的素理想 $\mathfrak q'$，若 $\mathfrak p'$ 为 $\mathfrak q'$ 在 $A$ 中的原像，则 $M_{\mathfrak q'}$ 为平坦 $A_{\mathfrak p'}$-模（据（$0_{\mathrm I}$，6.3.1），这也等价于说 $M_{\mathfrak q'}$ 为平坦 $A$-模）。
+
+为此把 $B_{\mathfrak q'}$ 看作 $A$-代数。显然 $\mathfrak p B_{\mathfrak q'}\subseteq\mathfrak q' B_{\mathfrak q'}$。由（$0_{\mathrm{III}}$，10.2.2），$M_{\mathfrak q'}$ 为平坦 $A$-模的充分必要条件是 $M_{\mathfrak q'}/\mathfrak p M_{\mathfrak q'}$ 为平坦 $(A/\mathfrak p)$-模，并且 $\Tor^A_1(M_{\mathfrak q'},A/\mathfrak p)=0$。有 $M_{\mathfrak q'}=M\otimes_B B_{\mathfrak q'}$。由于 $B_{\mathfrak q'}$ 在 $B$ 上平坦，
+\[
+ M_{\mathfrak q'}/\mathfrak pM_{\mathfrak q'}=(M/\mathfrak pM)_{\mathfrak q'},\qquad
+ \Tor^A_1(M_{\mathfrak q'},A/\mathfrak p)=\Tor^A_1(M,A/\mathfrak p)_{\mathfrak q'}
+\]
+（用 $A/\mathfrak p$ 的一个射影分解定义 $\Tor$）。同理，由于要求 $g\notin\mathfrak q'$，$B_{\mathfrak q'}$ 在 $B_g$ 上平坦，故
+\begin{align*}
+ (M/\mathfrak pM)_{\mathfrak q'}&=((M/\mathfrak pM)_g)_{\mathfrak q'B_g},\\
+ (\Tor^A_1(M,A/\mathfrak p))_{\mathfrak q'}&=((\Tor^A_1(M,A/\mathfrak p))_g)_{\mathfrak q'B_g}.
+\end{align*}
+式中把 $M/\mathfrak p M$ 和 $\Tor^A_1(M,A/\mathfrak p)$ 看作 $B$-模。结合（$0_{\mathrm I}$，6.3.2），问题归结为证明如下引理。
+
+\egas{11.1.1.2}{引理}
+在（11.1.1.1）的条件下，存在 $g\in B-\mathfrak q$，使得（i）$(M/\mathfrak pM)_g$ 为平坦 $(A/\mathfrak p)$-模，（ii）$(\Tor^A_1(M,A/\mathfrak p))_g=0$。
+
+% 物理117／原印118
+对整环 $A/\mathfrak p$、有限型 $(A/\mathfrak p)$-代数 $B/\mathfrak p B$ 及有限型 $(B/\mathfrak p B)$-模 $M/\mathfrak p M$ 应用泛平坦性定理（6.9.1）。存在 $h\in A-\mathfrak p$，若 $\bar h$ 为它在 $A/\mathfrak p$ 中的典范像，则 $(M/\mathfrak p M)_{\bar h}$ 为平坦 $(A/\mathfrak p)$-模。另一方面，$M_{\mathfrak q}$ 在 $A_{\mathfrak p}$ 上平坦，因而在 $A$ 上平坦（$0_{\mathrm I}$，6.3.1），故 $\Tor^A_1(M_{\mathfrak q},A/\mathfrak p)=0$，也就是说 $(\Tor^A_1(M,A/\mathfrak p))_{\mathfrak q}=0$。由于 $A,B$ 诺特，$\Tor^A_1(M,A/\mathfrak p)$ 是有限型 $B$-模，故存在 $g\in B-\mathfrak q$ 使 $(\Tor^A_1(M,A/\mathfrak p))_g=0$（$0_{\mathrm I}$，5.2.2）。又 $(M/\mathfrak p M)_{\bar h}=(M/\mathfrak p M)_h$（右边把 $M/\mathfrak p M$ 看作 $A$-模）。此外，$(M/\mathfrak p M)_h$ 是 $B$-模，而 $(M/\mathfrak p M)_{hg}$ 仍为平坦 $(A/\mathfrak p)$-模，因为它可写成 $(M/\mathfrak p M)_{\overline{hg}}$，其中 $\overline{hg}$ 为 $hg$ 在 $B/\mathfrak p B$ 中的典范像，只须再用（$0_{\mathrm I}$，6.3.2）。最后 $(\Tor^A_1(M,A/\mathfrak p))_{hg}=0$，且因 $h\in A-\mathfrak p$ 而有 $hg\in B-\mathfrak q$。证毕。
+
+\egas{11.1.2}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F,\F'$ 为两个凝聚 $\OO_X$-模，$u:\F'\to\F$ 为 $\OO_X$-模同态。设 $\F$ 为 $f$-平坦的。令 $y=f(x)$。使同态 $u_x\otimes 1:\F'_x\otimes_{\OO_y}k(y)\to\F_x\otimes_{\OO_y}k(y)$ 单射的点 $x\in X$ 所成的集合 $U$ 是 $X$ 的开集。
+
+事实上，以 $\mathscr N$、$\mathscr P$ 分别记 $u$ 的核与余核。对局部环 $\OO_y,\OO_x$ 和 $\OO_x$-模 $\F'_x,\F_x$ 应用（$0_{\mathrm{III}}$，10.2.4）\footnote{这里给出（$0_{\mathrm{III}}$，10.2.4）的一个证明；该证明未发表于 N. 布尔巴基的《交换代数》。由（$0_{\mathrm I}$，6.1.2），只须证 b）蕴含 a）。置 $P=\operatorname{Im}(u)$，$Q=\operatorname{Coker}(u)$，$R=\operatorname{Ker}(u)$。复合映射 $M\otimes k\to P\otimes k\to N\otimes k$ 单射，而 $M\otimes k\to P\otimes k$ 满射，故 $P\otimes k\to N\otimes k$ 单射，$M\otimes k\to P\otimes k$ 为双射。从正合列 $0\to P\to N\to Q\to0$ 得到正合列
+\[
+ 0=\Tor^A_1(N,k)\to\Tor^A_1(Q,k)\to P\otimes k\to N\otimes k\to Q\otimes k\to0.
+\]
+由于 $P\otimes k\to N\otimes k$ 单射，$\Tor^A_1(Q,k)=0$。因 $Q$ 为有限型 $B$-模，（$0_{\mathrm{III}}$，10.2.2）表明 $Q$ 为平坦 $A$-模，故 $P$ 也为平坦 $A$-模（$0_{\mathrm I}$，6.1.2）。序列 $0\to R\to M\to P\to0$ 正合，因而 $0\to R\otimes k\to M\otimes k\to P\otimes k\to0$ 也正合（$0_{\mathrm I}$，6.1.2）。因 $M\otimes k\to P\otimes k$ 为双射，$R\otimes k=0$。但因 $B$ 诺特，$R$ 为有限型 $B$-模，由中山引理 $R=0$。}，可知 $u_x\otimes1$ 单射等价于 $\mathscr N_x=0$ 且 $\mathscr P$ 在 $x$ 处 $f$-平坦。由于 $\mathscr N,\mathscr P$ 凝聚（$0_{\mathrm I}$，5.3.4），使 $\mathscr N_x=0$ 的 $x$ 所成之集是开集（$0_{\mathrm I}$，5.2.2）。由（11.1.1），使 $\mathscr P$ 在 $x$ 处 $f$-平坦的点集也是开集，故得结论。
+
+特别地，有如下推论。
+
+\egas{11.1.3}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为平坦且局部有限型的态射，$g$ 为 $\OO_X$ 在 $X$ 上的截面。使 $g_x\otimes1$ 在 $\OO_x\otimes_{\OO_{f(x)}}k(f(x))$ 中不是零因子的点 $x\in X$ 所成的集合是 $X$ 的开集。
+
+只须对由 $g$ 定义的 $\OO_X$ 的自同态应用（11.1.2）。
+
+\egas{11.1.4}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚且 $f$-平坦的 $\OO_X$-模。设 $(g_i)_{1\le i\le n}$ 为 $\OO_X$ 在 $X$ 上的一列截面。使序列 $((g_i)_x\otimes1)$ 为 $(\F_x\otimes_{\OO_{f(x)}}k(f(x)))$-正则序列的点 $x\in X$ 所成的集合 $U$ 是 $X$ 的开集。
+
+由于 $\F$ 为 $f$-平坦的，由（0，15.1.16），$U$ 也是使得序列 $((g_i)_x)$ 为 $\F_x$-正则序列并且 $\OO_x$-模 $\G_x$ 为 $f$-平坦的点 $x\in X$ 所成的集合，其中 $\G=\F/(\sum_{i=1}^n g_i\F)$。但 $\F,\G$ 均凝聚，故推论由（11.1.1）和（0，15.2.4）得出。
+
+% 物理118／原印119
+\egas{11.1.5}{推论}
+设 $X,Y,Z$ 为三个局部诺特预概形，$f:X\to Y$、$g:Y\to Z$ 为两个有限型态射，$\F$ 为凝聚 $\OO_X$-模。令 $U$ 为满足下列条件的 $y\in Y$ 所成的集合：对 $y$ 的每个泛化 $y'$，$\F$ 在 $f^{-1}(y')$ 的每一点均为 $(g\circ f)$-平坦的（即 $\F\otimes_Y\Spec(\OO_{Y,y})$ 相对于态射 $X\times_Y\Spec(\OO_{Y,y})\to Z$ 平坦）。则 $U$ 是 $Y$ 的开集。
+
+若 $V$ 为 $\F$ 在其处 $(g\circ f)$-平坦的点 $x\in X$ 所成的集合，则 $U$ 由那些对其每个泛化 $y'$ 均有 $f^{-1}(y')\subseteq V$ 的点 $y\in Y$ 组成。由（11.1.1），$V$ 是 $X$ 中的开集，因而局部可构造。而使 $f^{-1}(y)\subseteq V$ 的点 $y\in Y$ 所成的集合 $W$ 等于 $Y-f(X-V)$，因而由谢瓦莱定理（1.8.4），$W$ 在 $Y$ 中也局部可构造。由（$0_{\mathrm{III}}$，9.2.5），$U$ 的点恰是 $W$ 的内点。结论得证。
+
+\egas{11.1.6}{推论}
+设 $A$ 为诺特环，$B$ 为有限型 $A$-代数，$C$ 为有限型 $B$-代数，$M$ 为有限型 $C$-模。使 $M_{\mathfrak q}$ 为平坦 $A$-模的点 $\mathfrak q\in\Spec(B)$ 所成的集合是 $\Spec(B)$ 的开集。
+
+由（2.1.2），这是将（11.1.5）应用于 $Z=\Spec(A)$、$Y=\Spec(B)$、$X=\Spec(C)$ 及 $\F=\widetilde M$ 的结果。
+
+（11.3）将除去本小节各结果的诺特性假设。
+
+\subsection{预概形射影极限的平坦性}
+\egap{11.2.1}
+设 $A$ 为环，$M,N$ 为两个 $A$-模，$A'$ 为 $A$-代数。置 $M'=M\otimes_A A'$、$N'=N\otimes_A A'$。回顾（III，6.3.8），对每个 $i$ 定义典范的 $A$-模同态
+\begin{equation}
+ \psi_i:\Tor^A_i(M,N)\longrightarrow\Tor^{A'}_i(M',N')
+ \tag{11.2.1.1}
+\end{equation}
+的方法如下。取 $M$ 的一个自由 $A$-模左分解
+\begin{equation}
+ \cdots\longrightarrow L_{i+1}\xrightarrow{f_i}L_i\longrightarrow\cdots
+ \longrightarrow L_0\xrightarrow{\varepsilon}M\longrightarrow0.
+ \tag{11.2.1.2}
+\end{equation}
+与 $A'$ 张量，得到 $A'$-模复形
+\begin{equation}
+ \cdots\longrightarrow L'_{i+1}\xrightarrow{f'_i}L'_i\longrightarrow\cdots
+ \longrightarrow L'_0\xrightarrow{\varepsilon'}M'\longrightarrow0,
+ \tag{11.2.1.3}
+\end{equation}
+其中 $L'_i=L_i\otimes_A A'$、$f'_i=f_i\otimes 1_{A'}$、$\varepsilon'=\varepsilon\otimes 1_{A'}$。另取 $M'$ 的一个自由 $A'$-模左分解
+\begin{equation}
+ \cdots\longrightarrow L''_{i+1}\xrightarrow{f''_i}L''_i\longrightarrow\cdots
+ \longrightarrow L''_0\xrightarrow{\varepsilon''}M'\longrightarrow0.
+ \tag{11.2.1.4}
+\end{equation}
+% 物理119／原印120
+由于各 $L'_i$ 是自由 $A'$-模，由（M，V，1.1）知，存在 $A'$-同态 $u_i$ 构成交换图
+\[
+\begin{tikzcd}[column sep=small]
+ \cdots\arrow[r] & L'_{i+1}\arrow[r,"f'_i"]\arrow[d,"u_{i+1}"'] & L'_i\arrow[r]\arrow[d,"u_i"'] & \cdots\arrow[r] & L'_0\arrow[r,"\varepsilon'"]\arrow[d,"u_0"'] & M'\arrow[d,"1_{M'}"']\arrow[r] & 0\\
+ \cdots\arrow[r] & L''_{i+1}\arrow[r,"f''_i"'] & L''_i\arrow[r] & \cdots\arrow[r] & L''_0\arrow[r,"\varepsilon''"'] & M'\arrow[r] & 0 .
+\end{tikzcd}
+\]
+将这样定义的复形同态 $u_\bullet:L'_\bullet\to L''_\bullet$ 与典范同态 $L_\bullet\to L'_\bullet$ 复合，得到 $A$-模复形的同态 $L_\bullet\to L''_\bullet$。注意到 $(L_\bullet\otimes_A N)\otimes_A A'=L'_\bullet\otimes_{A'}N'$，便得 $A$-模复形同态 $L_\bullet\otimes_A N\to L''_\bullet\otimes_{A'}N'$，取同调即得典范同态（11.2.1.1）。由于这些 $u_i$ 在相差同伦的意义下唯一确定（M，V，1.1），同态（11.2.1.1）既不依赖于 $u_i$ 的选择，也不依赖于自由分解 $L_\bullet$ 和 $L''_\bullet$ 的选择。
+
+由于 $\Tor_i^{A'}(M',N')$ 是 $A'$-模，由（11.2.1.1）典范地得到 $A'$-同态
+\begin{equation}
+ \varphi_i:\Tor^A_i(M,N)\otimes_A A'\longrightarrow\Tor^{A'}_i(M',N').
+ \tag{11.2.1.5}
+\end{equation}
+现考虑两个环同态 $\rho:A\to A^{(1)}$、$\sigma:A^{(1)}\to A^{(2)}$ 及其复合 $\sigma\circ\rho:A\to A^{(2)}$。对 $j=1,2$，置 $M^{(j)}=M\otimes_A A^{(j)}$，$N^{(j)}=N\otimes_A A^{(j)}$。则典范复合同态
+\[
+ \Tor_i^A(M,N)\longrightarrow\Tor_i^{A^{(1)}}(M^{(1)},N^{(1)})
+ \longrightarrow\Tor_i^{A^{(2)}}(M^{(2)},N^{(2)})
+\]
+与从 $\sigma\circ\rho$ 导出的典范同态相同。事实上，若 $L^{(j)}_\bullet$ 是 $M^{(j)}$ 的自由分解，则下图交换：
+\[
+\begin{tikzcd}[column sep=small]
+ L_\bullet\arrow[r] & L_\bullet\otimes_A A^{(1)}\arrow[r]\arrow[d] & L^{(1)}_\bullet\arrow[d] & \\
+ & L_\bullet\otimes_A A^{(2)}\arrow[r] & L^{(1)}_\bullet\otimes_{A^{(1)}}A^{(2)}\arrow[r] & L^{(2)}_\bullet .
+\end{tikzcd}
+\]
+
+\egap{11.2.2}
+沿用（11.2.1）的记号，现考虑 $A$-代数的滤过归纳系 $(A_\alpha,g_{\beta\alpha})$。对每个指标 $\alpha$ 置 $M_\alpha=M\otimes_A A_\alpha$、$N_\alpha=N\otimes_A A_\alpha$。由（11.2.1），对每个 $i$，$(\Tor_i^{A_\alpha}(M_\alpha,N_\alpha),\psi_{i\beta\alpha})$ 为 $A_\alpha$-模的归纳系，其中 $\psi_{i\beta\alpha}$ 是对应于 $g_{\beta\alpha}$ 的典范同态（11.2.1.1）。
+% 物理120／原印121
+置
+\[
+ \begin{gathered} A'=\ilim A_\alpha,\\
+ M'=\ilim M_\alpha=M\otimes_A A',\qquad N'=\ilim N_\alpha=N\otimes_A A'.\end{gathered}
+\]
+以 $g_\alpha:A_\alpha\to A'$ 记典范同态。由（11.2.1.1）得到典范同态
+\[\psi_{i\alpha}:\Tor_i^{A_\alpha}(M_\alpha,N_\alpha)\to\Tor_i^{A'}(M',N').\]
+由（11.2.1）知它们组成一个同态的归纳系。我们要补充（M，V，$9.4^*$）的结果，证明各
+\begin{equation}
+ \psi_i=\ilim_\alpha\psi_{i\alpha}:\ilim_\alpha\Tor_i^{A_\alpha}(M_\alpha,N_\alpha)
+ \longrightarrow\Tor_i^{A'}(M',N')
+ \tag{11.2.2.1}
+\end{equation}
+均为 $A'$-模同构。为此仿照（M，V，$9.5^*$），对每个 $M_\alpha$ 取其典范自由分解。鉴于函子 $\ilim$ 的正合性，问题完全归结于证明以下引理。
+
+\egas{11.2.2.2}{引理}
+设 $(A_\alpha,g_{\beta\alpha})$ 为环的滤过归纳系，$(M_\alpha,h_{\beta\alpha})$ 为集合的归纳系，$A'=\ilim A_\alpha$、$M'=\ilim M_\alpha$。以 $g_\alpha:A_\alpha\to A'$、$h_\alpha:M_\alpha\to M'$ 记典范映射。对每个 $\alpha$，设 $F(M_\alpha)$ 为 $M_\alpha$ 中元素的形式线性组合组成的 $A_\alpha$-模，同样，设 $F(M')$ 为 $M'$ 中元素的形式线性组合组成的 $A'$-模。若 $h'_{\beta\alpha}:F(M_\alpha)\to F(M_\beta)$（$\alpha\le\beta$）和 $h'_\alpha:F(M_\alpha)\to F(M')$ 分别是由 $h_{\beta\alpha}$、$h_\alpha$ 导出的 $A_\alpha$-同态，则 $(F(M_\alpha),h'_{\beta\alpha})$ 为 $A_\alpha$-模的归纳系，$(h'_\alpha)$ 为同态的归纳系。此时
+\[
+ h''=\ilim h'_\alpha:\ilim F(M_\alpha)\longrightarrow F(M')=F(\ilim M_\alpha)
+\]
+为同构。
+
+证明见布尔巴基《代数》第二章，第3版，第6节第6目命题10的推论。
+
+\egap{11.2.3}
+仍用（11.2.1）的记号，特别考虑 $i=1$ 的情形。置 $T=\Tor^A_1(M,N)$、$T'=T\otimes_A A'$、$T''=\Tor^{A'}_1(M',N')$。则 $\psi_1$ 是下列同态：
+\[
+ \frac{\Ker(f_0\otimes 1_N)}{\operatorname{Im}(f_1\otimes 1_N)}
+ \longrightarrow
+ \frac{\Ker(f''_0\otimes 1_{N'})}{\operatorname{Im}(f''_1\otimes 1_{N'})}.
+\]
+它由映射
+\[
+ u_1\otimes1:L_1\otimes_A N\longrightarrow L''_1\otimes_{A'}N'=L''_1\otimes_A N
+\]
+限制到 $\Ker(f_0\otimes1_N)\to\Ker(f''_0\otimes1_{N'})$ 后取商而得。\transnote{原印第121页这一行三处 $L$ 均为下标 $0$。按（11.2.1.2）至（11.2.1.4），$f_0$ 的定义域为 $L_1$，$u_1$ 的定义域为 $L'_1$，故这里均读作下标 $1$。式中 $u_1\otimes1$ 已与典范的张量扩张映射复合。}
+置 $R=\Ker(\varepsilon)$、$R''=\Ker(\varepsilon'')$，得到正合列
+\[
+ 0\to R\xrightarrow{j}L_0\xrightarrow{\varepsilon}M\to0,\qquad
+ 0\to R''\xrightarrow{j''}L''_0\xrightarrow{\varepsilon''}M'\to0,
+\]
+从而得同调正合列
+\begin{equation}
+ 0=\Tor^A_1(L_0,N)\longrightarrow T\xrightarrow{\partial}R\otimes_A N
+ \xrightarrow{j\otimes1}L_0\otimes_A N\xrightarrow{\varepsilon\otimes1}M\otimes_A N\to0,
+ \tag{11.2.3.1}
+\end{equation}
+\begin{equation}
+ \begin{aligned}
+ 0=\Tor^{A'}_1(L''_0,N')&\longrightarrow T''\xrightarrow{\partial''}R''\otimes_{A'}N'
+ \xrightarrow{j''\otimes1}L''_0\otimes_{A'}N'\\
+ &\xrightarrow{\varepsilon''\otimes1}M'\otimes_{A'}N'\to0.
+ \end{aligned}\tag{11.2.3.2}
+\end{equation}
+另一方面有 $A'$-模同态
+\[
+ v:R'=\Ker(\varepsilon)\otimes_A A'\longrightarrow\Ker(\varepsilon')
+ \xrightarrow{u_0}\Ker(\varepsilon'')=R''.
+\]
+% 物理121／原印122
+我们要证明下图交换：
+\begin{equation}
+ \begin{tikzcd}[column sep=small]
+ & T'\arrow[r,"\partial\otimes1"]\arrow[d,"\varphi_1"'] & R'\otimes_{A'}N'\arrow[r]\arrow[d,"v\otimes1"'] & L'_0\otimes_{A'}N'\arrow[r]\arrow[d,"u_0\otimes1"'] & M'\otimes_{A'}N'\arrow[r]\arrow[d,equal] & 0\\
+ 0\arrow[r] & T''\arrow[r,"\partial''"'] & R''\otimes_{A'}N'\arrow[r] & L''_0\otimes_{A'}N'\arrow[r] & M'\otimes_{A'}N'\arrow[r] & 0 .
+ \end{tikzcd}
+ \tag{11.2.3.3}
+\end{equation}
+事实上，立即验证（M，IV，1），在此情形中，同态 $\partial:T\to R\otimes_A N$ 是由同态 $w:\Ker(f_0\otimes1_N)\to R\otimes_A N$ 取商而得，其中 $w$ 是同态 $g_0\otimes1_N:L_1\otimes_A N\to R\otimes_A N$ 的限制，而 $g_0:L_1\to R$ 满足 $f_0=j\circ g_0$。对 $\partial''$ 同理。因此只须证明下图交换：
+\[
+ \begin{tikzcd}[column sep=small]
+ \Ker(f_0\otimes1_N)\arrow[r,"w"]\arrow[d] & R\otimes_A N\arrow[r] & R'\otimes_{A'}N'=(R\otimes_A N)\otimes_A A'\arrow[d,"v\otimes1"]\\
+ \Ker(f''_0\otimes1_{N'})\arrow[rr] & & R''\otimes_{A'}N'.
+ \end{tikzcd}
+\]
+这又由下图的交换性得出：
+\[
+ \begin{tikzcd}
+ L_1\arrow[r]\arrow[d] & R\arrow[d]\\ L''_1\arrow[r] &R'' .
+ \end{tikzcd}
+\]
+
+\egas{11.2.4}{引理}
+设 $A$ 为环，$C$ 为 $A$-代数，$M$ 为 $A$-模，$N$ 为 $C$-模，$A'$ 为 $A$-代数。置 $C'=C\otimes_A A'$、$M'=M\otimes_A A'$、$N'=N\otimes_A A'=N\otimes_C C'$。设 $M\otimes_A N$ 为平坦 $C$-模。则典范同态（参看（11.2.1.5））
+\[
+ \varphi_1:\Tor^A_1(M,N)\otimes_A A'\longrightarrow\Tor^{A'}_1(M',N')
+\]
+满射。
+
+沿用（11.2.3）的记号。由张量积的右正合性知序列 $L'_1\xrightarrow{f'_0}L'_0\xrightarrow{\varepsilon'}M'\to0$ 正合。由于 $L'_0,L'_1$ 为自由 $A'$-模，可以假设已经取定 $L'_0=L''_0$、$L'_1=L''_1$，$u_0,u_1$ 为恒等映射，$f''_0=f'_0$。由于 $R=\operatorname{Im}(f_0)$ 而 $R''=\operatorname{Im}(f''_0)=\operatorname{Im}(f'_0)$，同态 $v$ 满射，故 $v\otimes1$ 也满射。既然 $v\otimes1$ 满射而 $u_0\otimes1$ 单射，只须证明（11.2.3.3）的第一行正合，证明即告完成（布尔巴基《交换代数》第一章，第1节第4目，命题2的推论2）。
+
+% 物理122／原印123
+为此利用 $M\otimes_A N$ 为平坦 $C$-模的假设。在正合列（11.2.3.1）中置 $Q=\Ker(\varepsilon\otimes1)=\operatorname{Im}(j\otimes1)$。于是有两个正合列
+\[
+ 0\to Q\to L_0\otimes_A N\to M\otimes_A N\to0,\qquad
+ T\to R\otimes_A N\to Q\to0,
+\]
+其中的同态都是 $C$-模同态。由平坦性假设得到正合列（$0_{\mathrm I}$，6.1.2）
+\[
+ 0\to Q\otimes_C C'\to (L_0\otimes_A N)\otimes_C C'\to (M\otimes_A N)\otimes_C C'\to0.
+\]
+另一方面，由张量积的右正合性，有正合列
+\[
+ T\otimes_C C'\to (R\otimes_A N)\otimes_C C'\to Q\otimes_C C'\to0.
+\]
+合起来得到正合列
+\[
+ T\otimes_C C'\to (R\otimes_A N)\otimes_C C'\to (L_0\otimes_A N)\otimes_C C'\to (M\otimes_A N)\otimes_C C'\to0.
+\]
+按定义，对任意 $C$-模 $P$ 均有 $P\otimes_C C'=P\otimes_A A'$，结论得证。
+
+\egas{11.2.5}{引理}
+设 $A$ 为环，$\frJ$ 为 $A$ 的理想，$B$ 为 $A$-代数，$M$ 为 $B$-模，$A\to A'$ 为环同态。置 $\frJ'=\frJ A'$、$B'=B\otimes_A A'$、$M'=M\otimes_A A'=M\otimes_B B'$。设 $\mathfrak p'$ 为 $B'$ 中包含 $\frJ B'$ 的素理想。设下列两项假设之一成立：
+
+a）$\frJ$ 幂零。
+
+b）$A'$ 诺特，$B'$ 为有限型 $A'$-代数，$M'$ 为有限型 $B'$-模。
+
+在这些条件下，再假设下列两条均成立：
+
+（i）$M\otimes_A(A/\frJ)$ 为平坦 $(A/\frJ)$-模。
+
+（ii）典范复合同态
+\[
+ \Tor^A_1(M,A/\frJ)\xrightarrow{\psi_1}\Tor^{A'}_1(M',A'/\frJ')
+ \xrightarrow{\theta}(\Tor^{A'}_1(M',A'/\frJ'))_{\mathfrak p'}
+\]
+为零，其中 $\psi_1$ 为同态（11.2.1.1），$\theta$ 为从一个 $B'$-模到其在 $\mathfrak p'$ 处的局部化的典范同态。
+
+则 $M'_{\mathfrak p'}$ 为平坦 $A'$-模。
+
+注意，在假设 b）下，$M'_{\mathfrak p'}$ 为有限型 $B'_{\mathfrak p'}$-模，$B'_{\mathfrak p'}$ 为诺特 $A'$-代数，而 $\frJ' B'_{\mathfrak p'}$ 包含于 $B'_{\mathfrak p'}$ 的根 $\mathfrak p'B'_{\mathfrak p'}$ 中。在假设 a）下，$\frJ'$ 幂零。当 a）或 b）成立时，分别可用平坦性判据（$0_{\mathrm{III}}$，10.2.1）或（$0_{\mathrm{III}}$，10.2.2）。首先，
+\[
+\begin{aligned}
+ M'_{\mathfrak p'}\otimes_{A'}(A'/\frJ')
+ &= (M'\otimes_{A'}(A'/\frJ'))_{\mathfrak p'}\\
+ &=((M\otimes_A(A/\frJ))\otimes_{A/\frJ}(A'/\frJ'))_{\mathfrak p'}.
+\end{aligned}
+\]
+由（i）及（$0_{\mathrm I}$，6.2.1及6.3.2），$M'_{\mathfrak p'}\otimes_{A'}(A'/\frJ')$ 为平坦 $(A'/\frJ')$-模。故只须证明 $\Tor^{A'}_1(M'_{\mathfrak p'},A'/\frJ')=0$。由于 $B'_{\mathfrak p'}$ 在 $B'$ 上平坦，这个 $B'_{\mathfrak p'}$-模等于 $(\Tor^{A'}_1(M',A'/\frJ'))_{\mathfrak p'}$。由（ii），复合同态
+\[
+ \theta\circ\varphi_1:\Tor^A_1(M,A/\frJ)\otimes_A A'\longrightarrow
+ (\Tor^{A'}_1(M',A'/\frJ'))_{\mathfrak p'}
+\]
+为零。又对 $C=A/\frJ$、$N=C$ 应用（11.2.4），由（i）知 $\varphi_1$ 满射（因 $A'/\frJ'=C\otimes_A A'$）。故 $\theta$ 为零，而 $\Tor^{A'}_1(M',A'/\frJ')$ 在 $\theta$ 下的像生成 $B'_{\mathfrak p'}$-模 $(\Tor^{A'}_1(M',A'/\frJ'))_{\mathfrak p'}$，故后者为零。证毕。
+
+\egas{11.2.6}{定理}
+沿用（8.5.1）、（8.8.1）的记号，设 $S_\alpha$ 拟紧，$X_\alpha,Y_\alpha$ 在 $S_\alpha$ 上有限表示。设 $f_\alpha:X_\alpha\to Y_\alpha$ 为 $S_\alpha$-态射，$\F_\alpha$ 为有限表示的拟凝聚 $\OO_{X_\alpha}$-模。
+
+% 物理123／原印124
+（i）设 $x\in X$，$x_\lambda$ 为 $x$ 在 $X_\lambda$ 中的典范投影。$\F$ 在 $x$ 处 $f$-平坦的充分必要条件是，存在 $\lambda\ge\alpha$，使 $\F_\lambda$ 在 $x_\lambda$ 处 $f_\lambda$-平坦。
+
+（ii）$\F$ 为 $f$-平坦的充分必要条件是，存在 $\lambda\ge\alpha$，使 $\F_\lambda$ 为 $f_\lambda$-平坦的。
+
+可设 $S_\alpha=S_0$。由于 $Y_0$ 在 $S_0$ 上有限表示，$Y_0$ 拟紧，且 $f_0:X_0\to Y_0$ 为有限表示态射（1.6.2，v），故还可限于 $S_0=Y_0$ 的情形。又由 $S_0$ 的拟紧性及指标集 $L$ 的滤过性，可限于 $S_0=\Spec(A_0)$ 仿射的情形。此外 $X_0$ 拟紧，同样的论证表明也可以假设 $X_0=\Spec(B_0)$ 仿射。这时 $\F_0=\widetilde M_0$，其中 $M_0$ 为有限表示的 $B_0$-模。由（$0_{\mathrm I}$，6.3.1），在此情形（11.2.6）等价于如下断言。
+
+\egas{11.2.6.1}{推论}
+设 $A_0$ 为环，$(A_\lambda)_{\lambda\in L}$ 为 $A_0$-代数的滤过归纳系，$B_0$ 为有限表示的 $A_0$-代数，$M_0$ 为有限表示的 $B_0$-模。置
+\[
+\begin{gathered}
+ B_\lambda=B_0\otimes_{A_0} A_\lambda,\qquad M_\lambda=M_0\otimes_{A_0} A_\lambda=M_0\otimes_{B_0}B_\lambda,\\
+ A=\ilim A_\lambda,\qquad B=\ilim B_\lambda=B_0\otimes_{A_0} A,\\
+ M=\ilim M_\lambda=M_0\otimes_{A_0}A=M_0\otimes_{B_0}B.
+\end{gathered}
+\]
+
+（i）设 $\mathfrak p$ 为 $B$ 的素理想，对每个 $\lambda$，以 $\mathfrak p_\lambda$ 记其在 $B_\lambda$ 中的原像。$M_{\mathfrak p}$ 为平坦 $A$-模的充分必要条件是，存在 $\lambda$ 使 $(M_\lambda)_{\mathfrak p_\lambda}$ 为平坦 $A_\lambda$-模。
+
+（ii）$M$ 为平坦 $A$-模的充分必要条件是，存在 $\lambda$ 使 $M_\lambda$ 为平坦 $A_\lambda$-模。
+
+只需证明这些条件的必要性（2.1.4）。分几步进行。
+
+\emph{I）化归到各 $A_\lambda$ 诺特的情形。}
+由（8.9.1），$A_0$ 有一个作为有限型 $\mathbb Z$-代数的子环 $A'_0$，且存在有限型 $A'_0$-代数 $B'_0$ 及有限型 $B'_0$-模 $M'_0$，使得
+$B_0=B'_0\otimes_{A'_0}A_0$、$M_0=M'_0\otimes_{A'_0}A_0$。由于 $B_\lambda=B'_0\otimes_{A'_0}A_\lambda$、$M_\lambda=M'_0\otimes_{A'_0}A_\lambda$，在（11.2.6.1）的表述中可以用 $A'_0,B'_0,M'_0$ 分别代替 $A_0,B_0,M_0$，同时把各 $A_\lambda$ 看作 $A'_0$-代数。因而先可假设 $A_0$ 诺特。以 $H$ 记所有二元组 $(\lambda,C_\lambda)$ 的集合，其中 $C_\lambda$ 为 $A_\lambda$ 的有限型子 $A_0$-代数。令 $(\lambda,C_\lambda)\le(\mu,D_\mu)$ 当且仅当 $\lambda\le\mu$ 且同态 $\varphi_{\mu\lambda}:A_\lambda\to A_\mu$ 满足 $\varphi_{\mu\lambda}(C_\lambda)\subseteq D_\mu$。对这个序，$H$ 为递增滤过集。事实上，给定 $H$ 中任意两元 $(\lambda,C_\lambda)$、$(\mu,D_\mu)$，在 $L$ 中取 $\nu\ge\lambda,\mu$，再取 $E_\nu$ 为 $A_\nu$ 中由 $\varphi_{\nu\lambda}(C_\lambda)$、$\varphi_{\nu\mu}(D_\mu)$ 生成的子 $A_0$-代数，则 $(\nu,E_\nu)$ 是两者的上界。
+
+对 $H$ 的元素 $\xi=(\lambda,C_\lambda)$，置 $A_\xi=C_\lambda$。若 $\xi\le\eta=(\mu,D_\mu)$，从而 $\lambda\le\mu$ 且 $\varphi_{\mu\lambda}(C_\lambda)\subseteq D_\mu$，则令 $\varphi_{\eta\xi}:A_\xi\to A_\eta$ 为 $\varphi_{\mu\lambda}$ 在 $C_\lambda$ 上的限制，视作取值于 $D_\mu$ 的同态。显然得到 $A_0$-代数的滤过归纳系。置 $B_\xi=B_0\otimes_{A_0}A_\xi$、$M_\xi=M_0\otimes_{A_0}A_\xi$。此时各 $A_\xi$ 诺特，且由双重归纳极限公式（布尔巴基《代数》第二章，第3版，第6节第4目，命题7），仍有
+\[
+ \ilim_H A_\xi=A,\qquad \ilim_H B_\xi=B,\qquad \ilim_H M_\xi=M.
+\]
+假设已对归纳系 $(A_\xi)_{\xi\in H}$ 证明（11.2.6.1）。设 $\mathfrak p$ 为 $B$ 中使 $M_{\mathfrak p}$ 为平坦 $A$-模的素理想。于是存在 $\xi\in H$，使得若 $\mathfrak p_\xi$ 为 $\mathfrak p$ 在 $B_\xi$ 中的原像，则 $(M_\xi)_{\mathfrak p_\xi}$ 为平坦 $A_\xi$-模。
+% 物理124／原印125
+写 $\xi=(\lambda,C_\lambda)$。嵌入 $A_\xi=C_\lambda\to A_\lambda$ 给出同态 $B_\xi=B_0\otimes_{A_0}C_\lambda\to B_\lambda=B_0\otimes_{A_0}A_\lambda$。若 $\mathfrak p_\lambda$ 是 $\mathfrak p$ 在 $B_\lambda$ 中的原像，则 $\mathfrak p_\xi$ 是 $\mathfrak p_\lambda$ 在 $B_\xi$ 中的原像，因而
+\[
+ (M_\lambda)_{\mathfrak p_\lambda}=(M_\xi\otimes_{C_\lambda}A_\lambda)_{\mathfrak p_\lambda}
+ =((M_\xi)_{\mathfrak p_\xi}\otimes_{C_\lambda}A_\lambda)_{\mathfrak p_\lambda}.
+\]
+所以 $(M_\lambda)_{\mathfrak p_\lambda}$ 为平坦 $A_\lambda$-模（$0_{\mathrm I}$，6.2.1及6.3.2）。对断言（ii）同理。因此以下可假设各 $A_\lambda$（$\lambda\in L$）诺特（但 $A$ 本身未必诺特）。
+
+\emph{II）将整体断言（ii）化归为逐点断言（i）。}
+设 $\F$ 为 $f$-平坦的。对每个 $\lambda$，令 $U_\lambda$ 为使 $\F_\lambda$ 在 $x_\lambda$ 处 $f_\lambda$-平坦的点 $x_\lambda\in X_\lambda$ 所成的集合。由于 $S_\lambda$ 诺特且 $f_\lambda$ 有限型，由（11.1.1），$U_\lambda$ 是 $X_\lambda$ 的开集。令 $V_\lambda=v_\lambda^{-1}(U_\lambda)$ 为它在 $X$ 中的原像。按所设的逐点断言，对每个 $x\in X$，存在 $\lambda$ 使 $\F_\lambda$ 在 $x$ 在 $X_\lambda$ 中的投影 $x_\lambda$ 处 $f_\lambda$-平坦，亦即对某个 $\lambda$ 有 $x\in V_\lambda$。换言之，$X$ 是各 $V_\lambda$ 的并。又当 $\lambda\le\mu$ 时，$V_\lambda\subseteq V_\mu$（2.1.4），因 $X$ 拟紧，故有指标 $\mu$ 使 $X=V_\mu$。因各 $X_\lambda$ 拟紧，由（8.3.4）存在指标 $\nu\ge\mu$ 使 $v_{\mu\nu}^{-1}(U_\mu)=X_\nu$。由（2.1.4），这蕴含 $\F_\nu$ 为 $f_\nu$-平坦的。
+
+\emph{III）证明的结束。}
+只须在 $S_0$ 仿射且诺特的假设下证明（i）。若 $y_0$ 是 $x$ 在 $S_0$ 中的投影，则由（2.1.4）、（I，3.6.5），还可用 $\Spec(\OO_{y_0})$ 代替 $S_0$，即只须考虑 $A_0$ 为诺特局部环、极大理想为 $\mathfrak m_0=\mathfrak j_{y_0}$ 的情形。按定义，$\mathfrak m_0$ 为 $B$ 的素理想 $\mathfrak p=\mathfrak j_x$ 的原像，假设 $M_{\mathfrak p}$ 为平坦 $A$-模。特别地，$\Tor^A_1(A/\mathfrak m_0 A,M_{\mathfrak p})=0$。由于 $\Tor^A_i(A/\mathfrak m_0 A,M)$ 为 $B$-模而 $B_{\mathfrak p}$ 在 $B$ 上平坦，这也写作 $(\Tor^A_1(A/\mathfrak m_0 A,M))_{\mathfrak p}=0$。
+
+注意 $\Tor^{A_0}_1(A_0/\mathfrak m_0,M_0)$ 为有限型 $B_0$-模。事实上，由于 $A_0$ 诺特，可取 $A_0/\mathfrak m_0$ 的一个有限型自由 $A_0$-模分解，再与 $M_0$ 张量来定义它。这给出有限型的 $B_0$-模，由于 $B_0$ 诺特，所得复形的同调确由有限型 $B_0$-模组成。设 $(t_i^0)_{1\le i\le m}$ 为 $B_0$-模 $\Tor^{A_0}_1(A_0/\mathfrak m_0,M_0)$ 的生成系，令 $t_i$ 为 $t_i^0$ 在 $\Tor^A_1(A/\mathfrak m_0 A,M)$ 中的典范像（11.2.1.1）。由假设，存在 $h\in B-\mathfrak p$，使对 $1\le i\le m$ 均有 $ht_i=0$。由（11.2.2.1），
+\[
+ \Tor^A_1(A/\mathfrak m_0 A,M)=\ilim_\lambda\Tor^{A_\lambda}_1(A_\lambda/\mathfrak m_0 A_\lambda,M_\lambda).
+\]
+所以存在 $\lambda$，使得若 $t_i^\lambda$ 为 $t_i^0$ 在 $\Tor^{A_\lambda}_1(A_\lambda/\mathfrak m_0 A_\lambda,M_\lambda)$ 中的像，则存在像为 $h$ 的 $h_\lambda\in B_\lambda$，满足 $h_\lambda t_i^\lambda=0$（$1\le i\le m$）。令 $\mathfrak p_\lambda=\mathfrak j_{x_\lambda}$ 为 $\mathfrak p$ 在 $B_\lambda$ 中的素理想原像。因 $h_\lambda\in B_\lambda-\mathfrak p_\lambda$，各 $t_i^0$ 在 $(\Tor^{A_\lambda}_1(A_\lambda/\mathfrak m_0 A_\lambda,M_\lambda))_{\mathfrak p_\lambda}$ 中的典范像均为零。因而同态
+\[
+ \Tor^{A_0}_1(A_0/\mathfrak m_0,M_0)\longrightarrow
+ (\Tor^{A_\lambda}_1(A_\lambda/\mathfrak m_0 A_\lambda,M_\lambda))_{\mathfrak p_\lambda}
+\]
+为零。由于 $A_0/\mathfrak m_0$ 为域，引理（11.2.5）的条件均已具备。故 $(M_\lambda)_{\mathfrak p_\lambda}$ 为平坦 $A_\lambda$-模，定理得证。
+
+\egas{11.2.7}{推论}
+设 $S=\Spec(A)$ 为仿射概形，$f:X\to S$ 为态射，$\F$ 为拟凝聚 $\OO_X$-模，$x\in X$。下列条件等价。
+
+a）$f$ 为有限表示态射，$\F$ 为有限表示的 $\OO_X$-模，且 $\F$ 在 $x$ 处 $f$-平坦（相应地，$\F$ 为 $f$-平坦的）。
+
+% 物理125／原印126
+b）存在诺特仿射概形 $S_0=\Spec(A_0)$、有限型态射 $f_0:X_0\to S_0$、凝聚 $\OO_{X_0}$-模 $\F_0$ 和态射 $S\to S_0$，使得 $S$-预概形 $X_0\otimes_{S_0}S$ 与 $X$ 为 $S$-同构，且当把 $X$ 与 $X_0\otimes_{S_0}S$ 等同后，$\F$ 同构于 $\F_0\otimes_{\OO_{S_0}}\OO_S$，而 $\F_0$ 在 $x$ 在 $X_0$ 中的投影 $x_0$ 处 $f_0$-平坦（相应地，$\F_0$ 为 $f_0$-平坦的）。
+
+c）b）的条件成立，且 $A_0$ 为 $A$ 的有限型子 $\mathbb Z$-代数，态射 $S\to S_0$ 对应于典范嵌入 $A_0\to A$。
+
+显然 c）蕴含 b），由（2.1.4）可知 b）蕴含 a）。另一方面，可将 $A$ 看作其有限型子 $\mathbb Z$-代数的归纳极限。由（8.9.1），存在这样的子代数 $A_0$ 以及有限型态射 $f_0:X_0\to S_0$，使得 $X$ 与 $X_0\times_{S_0}S$ 为 $S$-同构，$\F$ 与 $\F_0\otimes_{\OO_{S_0}}\OO_S$ 同构。故可写 $X=\plim X_\lambda$，其中 $X_\lambda=X_0\otimes_{A_0}A_\lambda$，$A_\lambda$ 遍历 $A$ 中所有包含 $A_0$ 的有限型子 $\mathbb Z$-代数。又有 $\F=v_\lambda^*(\F_\lambda)$，其中 $v_\lambda:X\to X_\lambda$ 为典范投影，$\F_\lambda=\F_0\otimes_{A_0}A_\lambda$。由（11.2.6），存在 $\lambda$，使 $\F_\lambda$ 在 $x_\lambda=v_\lambda(x)$ 处 $f_\lambda$-平坦（相应地，$\F_\lambda$ 为 $f_\lambda$-平坦的）。此时 $A$ 的子环 $A_\lambda$ 满足 c）的条件。
+
+\egas{11.2.8}{命题}
+设 $g:X\to S$、$h:Y\to S$ 为两个有限表示态射，$f:X\to Y$ 为 $S$-态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模。对每个 $s\in S$，令
+\[
+ X_s=g^{-1}(s)=X\times_S\Spec(k(s)),\qquad Y_s=h^{-1}(s)=Y\times_S\Spec(k(s)),
+\]
+令 $f_s=f\times1:X_s\to Y_s$，$\F_s=\F\otimes_{\OO_S}k(s)$。使 $\F_s$ 为 $f_s$-平坦的点 $s\in S$ 所成的集合 $E$ 局部可构造。
+
+由（2.2.13）和（2.5.1），待证为可构造的性质满足条件（9.2.1，i）。因此由（9.2.3），可限于 $S$ 仿射、诺特且整、泛点为 $\eta$ 的情形，只须证明 $E$ 或 $S-E$ 是 $\eta$ 在 $S$ 中的一个邻域。若 $\eta\in S-E$，这立即由引理（9.4.7.1）得出。若 $\eta\in E$，按（8.1.2，a）的方法应用（11.2.6），首先得到 $\eta$ 在 $S$ 中的一个开邻域 $U$，使 $\F|_{g^{-1}(U)}$ 在 $h^{-1}(U)$ 上平坦。因此更有对每个 $s\in U$，$\F_s$ 为 $f_s$-平坦的（2.1.4）。证明完毕。

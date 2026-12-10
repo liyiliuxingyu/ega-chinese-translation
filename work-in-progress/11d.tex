@@ -1,0 +1,293 @@
+% EGA IV.3，物理159—171／原印160—172。与11.8同页接排。
+\subsection{模层同态的分离族与普遍分离族}
+\egap{11.9.1}
+设 $X$ 为预概形，$(f_\lambda)_{\lambda\in L}$ 为一族态射 $f_\lambda:Z_\lambda\to X$，$\F$ 为拟凝聚 $\OO_X$-模。对每个 $\lambda\in L$，设给定拟凝聚 $\OO_{Z_\lambda}$-模 $\G_\lambda$ 和同态
+\begin{equation}
+ u_\lambda:\F\longrightarrow(f_\lambda)_*(\G_\lambda).\tag{11.9.1.1}
+\end{equation}
+若所有 $u_\lambda$ 的核的交为零，就称族 $(u_\lambda)$（或相应的同态 $u_\lambda^\sharp:f_\lambda^*(\F)\to\G_\lambda$ 所成的族）为\emph{分离族}。换言之，对 $X$ 中的每个开集 $U$ 和 $\F$ 在 $U$ 上的每个截面 $t$，若对所有 $\lambda$，截面 $u_\lambda(t)$ 都是零（按定义，这是 $\G_\lambda$ 在 $f_\lambda^{-1}(U)$ 上的截面），则 $t$ 本身为零。
+
+\egap{11.9.2}
+沿用（11.9.1）的记号。设 $M$ 为第二个指标集，对每个 $\lambda\in L$，设 $(g_{\lambda\mu})_{\mu\in M}$ 为一族态射 $g_{\lambda\mu}:Z_{\lambda\mu}\to Z_\lambda$。对每一对 $(\lambda,\mu)$，设给定拟凝聚 $\OO_{Z_{\lambda\mu}}$-模 $\mathcal H_{\lambda\mu}$ 和同态 $v_{\lambda\mu}:\G_\lambda\to (g_{\lambda\mu})_*(\mathcal H_{\lambda\mu})$。置 $h_{\lambda\mu}=f_\lambda\circ g_{\lambda\mu}:Z_{\lambda\mu}\to X$，考虑复合同态
+\[
+ w_{\lambda\mu}:\F\xrightarrow{u_\lambda}(f_\lambda)_*(\G_\lambda)
+ \xrightarrow{(f_\lambda)_*(v_{\lambda\mu})}(h_{\lambda\mu})_*(\mathcal H_{\lambda\mu}).
+\]
+假设对每个 $\lambda\in L$，族 $(v_{\lambda\mu})_{\mu\in M}$ 均为分离族。立即看出，各 $(f_\lambda)_*(v_{\lambda\mu})$（$\mu\in M$）也组成分离族。由此得知，$(u_\lambda)$ 为分离族，当且仅当 $(w_{\lambda\mu})_{(\lambda,\mu)\in L\times M}$ 为分离族。
+
+\egap{11.9.3}
+要检验（11.9.1）的族 $(u_\lambda)$ 为分离族，由于该性质在 $X$ 上是局部的，首先显然可归结为 $X$ 仿射的情形。又可假设对每个 $\lambda\in L$ 均有 $Z_\lambda=X$。事实上，设 $M$ 为一族指标集 $(M_\lambda)_{\lambda\in L}$ 的不交并。对每个 $\lambda\in L$，取 $Z_\lambda$ 的一个仿射开覆盖 $(Y_{\lambda\mu})_{\mu\in M_\lambda}$。令 $j_{\lambda\mu}:Y_{\lambda\mu}\to Z_\lambda$ 为典范包含，置 $\mathcal H_{\lambda\mu}=j_{\lambda\mu}^*(\G_\lambda)=\G_\lambda|Y_{\lambda\mu}$。考虑与 $j_{\lambda\mu}$ 相应的典范同态
+\[
+ v_{\lambda\mu}=\rho_{\G_\lambda}:\G_\lambda\longrightarrow
+ (j_{\lambda\mu})_*(j_{\lambda\mu}^*(\G_\lambda))=(j_{\lambda\mu})_*(\mathcal H_{\lambda\mu})
+\]
+（$0_{\mathrm I}$，4.4.3.2）。对每个 $\lambda\in L$，族 $(v_{\lambda\mu})_{\mu\in M_\lambda}$ 显然为分离族。由（11.9.2），只须证明复合同态 $((f_\lambda)_*(v_{\lambda\mu}))\circ u_\lambda$ 所成的族是分离族，因而归结到所有 $Z_\lambda$ 均仿射的情形。这时 $(f_\lambda)_*(\G_\lambda)$ 是拟凝聚 $\OO_X$-模（I，1.6.2），按定义可分别用 $X$ 和 $(f_\lambda)_*(\G_\lambda)$ 替代 $Z_\lambda$ 和 $\G_\lambda$，断言得证。
+
+又若 $L$ 有限，各 $f_\lambda$ 拟紧，则上述归约中可令各 $M_\lambda$ 也有限。这时只须检验从 $\F$ 到拟凝聚 $\OO_X$-模的一个\emph{有限}同态族是否为分离族。
+
+\egap{11.9.4}
+现在设所有的 $Z_\lambda$ 都等于 $X$，而 $X=\Spec(A)$ 仿射。这时 $\F=\widetilde M$，$\G_\lambda=\widetilde{N_\lambda}$，其中 $M,N_\lambda$ 是 $A$-模，且 $u_\lambda=\widetilde{\varphi_\lambda}$，其中 $\varphi_\lambda:M\to N_\lambda$ 为 $A$-同态。族 $(u_\lambda)$ 为分离族，就是说对每个 $s\in A$，各 $(\varphi_\lambda)_s:M_s\to(N_\lambda)_s$ 的核的交为零。这时也称 $(\varphi_\lambda)$ 为\emph{分离族}。若 $L$ 有限，则这等价于各 $\varphi_\lambda$ 的核的交为零，因为这时
+\[
+ \bigcap_{\lambda\in L}\ker((\varphi_\lambda)_s)
+ =\Bigl(\bigcap_{\lambda\in L}\ker(\varphi_\lambda)\Bigr)_s
+\]
+（$0_{\mathrm I}$，1.3.2）。若 $L$ 无限，这个等式一般不再成立，从而各 $\varphi_\lambda$ 的核的交为零一般并不推出 $(\varphi_\lambda)$ 为分离族。例如设 $A$ 为离散赋值环，极大理想为 $\mathfrak m$，考虑族 $\varphi_k:A\to A/\mathfrak m^k$。其核 $\mathfrak m^k$ 的交为零，然而该族不是分离族：在 $X=\Spec(A)$ 的泛点 $x$（它在 $X$ 中是开点），所有 $\mathfrak m^k$ 的纤维都等于 $\OO_x=k(x)$，即 $A$ 的分式域，故其交不为零。
+
+\egap{11.9.5}
+以下主要讨论分离族的基变换问题。沿用（11.9.1）的记号，给定态射 $g:X'\to X$，置 $\F'=\F\otimes_{\OO_X}\OO_{X'}=g^*(\F)$，又对每个 $\lambda$ 置 $Z'_\lambda=Z_\lambda\times_X X'$，$f'_\lambda=f_\lambda\times 1$，$\G'_\lambda=\G_\lambda\otimes_{\OO_X}\OO_{X'}=(g'_\lambda)^*(\G_\lambda)$，其中 $g'_\lambda:Z'_\lambda\to Z_\lambda$ 为典范投影。对每个 $\lambda$，以 $u'_\lambda:\F'\to (f'_\lambda)_*(\G'_\lambda)$ 表示如下得到的同态。令
+\[
+ \psi:(f_\lambda)_*(\G_\lambda)\longrightarrow
+ (f_\lambda)_*((g'_\lambda)_*((g'_\lambda)^*(\G_\lambda)))
+ =g_*((f'_\lambda)_*(\G'_\lambda))
+\]
+为同态 $(f_\lambda)_*(\rho_{\G_\lambda})$，其中 $\rho_{\G_\lambda}$ 是对应于 $g'_\lambda$ 的典范同态（$0_{\mathrm I}$，4.4.3.2）。则 $u'_\lambda$ 定义为下列复合：
+\[
+ \begin{aligned}
+ g^*(\F)&\xrightarrow{g^*(u_\lambda)} g^*((f_\lambda)_*(\G_\lambda))
+ \xrightarrow{g^*(\psi)}g^*(g_*((f'_\lambda)_*(\G'_\lambda)))\\
+ &\xrightarrow{\sigma}(f'_\lambda)_*(\G'_\lambda),
+ \end{aligned}
+\]
+其中 $\sigma=\sigma_{(f'_\lambda)_*(\G'_\lambda)}$ 是相应于 $g$ 的典范同态（$0_{\mathrm I}$，4.4.3.3）。简称 $u'_\lambda$ 由 $u_\lambda$ 经基变换 $g$ 得到。若 $f_\lambda:Z_\lambda\to X$ 为仿射态射，则 $(f'_\lambda)_*(\G'_\lambda)=g^*((f_\lambda)_*(\G_\lambda))$，故只须写 $u'_\lambda=g^*(u_\lambda)$。
+
+也可以如下理解 $u'_\lambda$。只须知道 $u'_\lambda(t')$ 的值，其中 $t'$ 是 $\F'$ 在 $X'$ 的开集 $U'$ 上如下特殊类型的截面：取包含 $g(U')$ 的 $X$ 的开集 $U$ 和 $\F$ 在 $U$ 上的截面 $t$，将它在典范映射 $\Gamma(U,\F)\to\Gamma(g^{-1}(U),\F')$ 下的像限制到 $U'$，即得 $t'$（这些截面生成 $\OO_{X'}$-模 $\F'$，见（$0_{\mathrm I}$，3.7.1））。取 $\G_\lambda$ 在 $f_\lambda^{-1}(U)$ 上的截面 $u_\lambda(t)$，令 $t''$ 为它在典范映射
+\[
+ \Gamma(f_\lambda^{-1}(U),\G_\lambda)\longrightarrow
+ \Gamma((g'_\lambda)^{-1}(f_\lambda^{-1}(U)),\G'_\lambda)
+\]
+下的像，则 $u'_\lambda(t')$ 为 $t''$ 在 $(f'_\lambda)^{-1}(U')$ 上的限制。特别考虑 $Z_\lambda$ 为 $X$ 在某个开集上诱导的子预概形、$j_\lambda:Z_\lambda\to X$ 为典范包含、$\G_\lambda=j_\lambda^*(\F)$、$u_\lambda$ 为对应于 $j_\lambda$ 的典范同态 $\rho_\F:\F\to (j_\lambda)_*(j_\lambda^*(\F))=(j_\lambda)_*(\G_\lambda)$ 的情形（$0_{\mathrm I}$，4.4.3.2）。此时 $Z'_\lambda$ 也由 $X'$ 的一个开集诱导。由上述解释，$u'_\lambda$ 就是对应于典范包含 $j'_\lambda:Z'_\lambda\to X'$ 的典范同态 $\rho_{\F'}:\F'\to(j'_\lambda)_*((j'_\lambda)^*(\F'))=(j'_\lambda)_*(\G'_\lambda)$。
+
+\egap{11.9.6}
+在（11.9.5）的条件下，设 $X,X'$ 仿射，并欲证明，若 $\F'$ 在 $X'$ 上的截面 $t'$ 在所有 $u'_\lambda$ 下的像均为零，则 $t'$ 本身为零。这也可以归结为对每个 $\lambda\in L$ 均有 $Z_\lambda=X$ 的情形。事实上，沿用（11.9.3）、（11.9.5）的记号，置 $Y'_{\lambda\mu}=(g'_\lambda)^{-1}(Y_{\lambda\mu})$。由（11.9.5），由 $v_{\lambda\mu}$ 经基变换得到的同态 $v'_{\lambda\mu}$ 就是对应于典范包含 $j'_{\lambda\mu}:Y'_{\lambda\mu}\to Z'_\lambda$ 的典范同态 $\rho_{\G'_\lambda}:\G'_\lambda\to(j'_{\lambda\mu})_*((j'_{\lambda\mu})^*(\G'_\lambda))$。在（11.9.2）、（11.9.3）的论证中，以 $Y'_{\lambda\mu}$ 和 $v'_{\lambda\mu}$ 替代 $Y_{\lambda\mu}$ 和 $v_{\lambda\mu}$，即得断言。
+
+同样，要证 $(u'_\lambda)$ 为分离族（$X,X'$ 仿射），也有类似归约，仍由（11.9.2）、（11.9.3）得到。
+
+\egas{11.9.7}{命题}
+沿用（11.9.1）、（11.9.5）的记号。设 $X=\Spec(A)$ 和 $X'=\Spec(A')$ 仿射，并设 $A'$ 是投射 $A$-模。若 $(u_\lambda)$ 为分离族，则 $\F'$ 在 $X'$ 上的任一截面 $t'$，只要它在所有 $u'_\lambda$ 下的像均为零，它本身便为零。
+
+由（11.9.6），可只考虑所有 $Z_\lambda$ 均等于 $X$ 的情形。此时命题是下列引理的推论。
+
+\egas{11.9.7.1}{引理}
+设 $A$ 为环，$(M_\lambda)_{\lambda\in L}$ 为一族 $A$-模，$M$ 为 $A$-模；对每个 $\lambda$，给定同态 $u_\lambda:M\to M_\lambda$。假设各 $u_\lambda$ 的核的交为零。则对任意投射 $A$-模 $N$，各同态 $u_\lambda\otimes 1:M\otimes_A N\to M_\lambda\otimes_A N$ 的核的交为零。
+
+事实上，$N$ 是某个自由 $A$-模 $L$ 的直和因子。只须证明各同态 $v_\lambda:M\otimes_A L\to M_\lambda\otimes_A L$ 的核的交为零，因为 $u_\lambda\otimes 1:M\otimes_A N\to M_\lambda\otimes_A N$ 是 $v_\lambda$ 的限制。而对自由模，这一断言直接由假设得到。
+
+\egas{11.9.8}{注}
+在（11.9.7）的假设下，我们不知道 $(u'_\lambda)$ 是否为分离族。事实上，须证明（11.9.4），若 $\F'$ 在开集 $D(h')\subset X'$（$h'\in A'$）上的截面 $t'$ 满足所有 $u'_\lambda(t')$ 均为零，则 $t'$ 本身为零。然而不能对 $D(h')=\Spec(A'_{h'})$ 应用命题（11.9.4）\transnote{原印两次引（11.9.4）。此处要应用的投射模命题见（11.9.7）。}，因为即使 $A'$ 是投射（甚至自由）$A$-模，也不能推出 $A'_{h'}$ 是投射 $A$-模。例如可取 $A$ 为离散赋值环，$A'$ 为作为 $A$-模自由且秩为二的离散赋值环，而 $A'_{h'}$ 为 $A'$ 的分式域。
+
+不过仍有下列结果。
+
+\egas{11.9.9}{推论}
+设 $X$ 为阿廷预概形，$g:X'\to X$ 为平坦态射（若 $X$ 是域的谱而 $g$ 为任意态射，这两个条件都成立）。沿用（11.9.1）、（11.9.5）的记号。若 $(u_\lambda)$ 为分离族，则 $(u'_\lambda)$ 也是分离族。
+
+显然可归结到 $X=\Spec(A)$ 为阿廷局部环 $A$ 的谱的情形（I，6.2.2）。对 $X'$ 的任意仿射开集 $U'=\Spec(A')$，$A'$ 为平坦 $A$-模，故为投射模（$0_{\mathrm{III}}$，10.1.3）。对 $X'$ 的每个仿射开集应用（11.9.7），即得推论。
+
+\egas{11.9.10}{定理}
+设 $X$ 为预概形，$(u_\lambda)$ 为一族（11.9.1.1）所示的同态，$g:X'\to X$ 为态射，$(u'_\lambda)$ 为由 $(u_\lambda)$ 经基变换 $g$ 得到的同态族（11.9.5）。
+
+（i）若 $g$ 忠实平坦，且 $(u'_\lambda)$ 为分离族，则 $(u_\lambda)$ 为分离族。
+
+（ii）设 $g$ 平坦，并且下列两个条件之一成立：a）$L$ 有限且各 $f_\lambda$ 拟紧；b）$g$ 局部有限表示。则若 $(u_\lambda)$ 为分离族，$(u'_\lambda)$ 也是分离族。
+
+（i）由（2.2.8），给定 $\F$ 在 $X$ 的开集 $U$ 上的截面 $t$，若它属于每个 $u_\lambda$ 的核，只须证它在典范同态
+\[
+ \Gamma(\rho):\Gamma(U,\F)\longrightarrow\Gamma(g^{-1}(U),g^*(\F))
+ =\Gamma(U,g_*(g^*(\F)))
+\]
+下的像 $t'$ 为零。而 $t'$ 在各 $g^*(u_\lambda)$ 下的像，正是 $u_\lambda(t)$ 在同态
+\[
+ \Gamma(U,(f_\lambda)_*(\G_\lambda))\longrightarrow
+ \Gamma(g^{-1}(U),g^*((f_\lambda)_*(\G_\lambda)))
+\]
+下的像，故均为零，更有 $u'_\lambda(t')=0$ 对所有 $\lambda$ 成立。由假设 $t'=0$，即得（i）。
+
+（ii）问题在 $X$ 和 $X'$ 上是局部的，可设 $X=\Spec(A)$ 和 $X'=\Spec(A')$ 仿射，$A'$ 为平坦 $A$-模；只须证明 $\F'$ 在 $X'$ 上任一截面 $z'$ 如在所有 $u'_\lambda$ 下的像均为零，则 $z'$ 本身为零。已见（11.9.6）此时还可设对所有 $\lambda$ 有 $Z_\lambda=X$。现分两种情形。
+
+a）若 $L$ 有限且各 $f_\lambda$ 拟紧，由（11.9.3），可在归约到 $Z_\lambda=X$ 的同时仍令 $L$ 有限。此时各 $u_\lambda:\F\to\G_\lambda$ 的核的交为零，等价于 $u=(u_\lambda):\F\to\G=\bigoplus_\lambda\G_\lambda$ 为单射。由于 $g$ 平坦，$u'=g^*(u)$ 为单射，这就证明了这种情形。
+
+b）令 $\F=\widetilde M$、$\G_\lambda=\widetilde{N_\lambda}$，置 $M'=M\otimes_A A'$、$N'_\lambda=N_\lambda\otimes_A A'$，于是 $\F'=\widetilde{M'}$、$\G'_\lambda=\widetilde{N'_\lambda}$。略去记号的区别，仍以 $u_\lambda$ 记同态 $M\to N_\lambda$，以 $u'_\lambda$ 记 $u_\lambda\otimes 1:M'\to N'_\lambda$。给定 $z'\in M'$，且对所有 $\lambda$ 有 $u'_\lambda(z')=0$，要证 $z'=0$。因 $g$ 平坦且有限表示，由（11.3.15），存在 $A$ 中元素的一个有限序列 $(s_i)_{1\le i\le n}$，令 $\mathfrak I_i=s_1A+\cdots+s_iA$ 及 $A_i=A_{s_i}/\mathfrak I_{i-1}A_{s_i}$，则 $A'_i=A'\otimes_A A_i$ 对 $1\le i\le n$ 均为自由 $A_i$-模，且 $\mathfrak I_n=A$。只须对 $1\le i\le n$ 证明下列断言：
+
+\noindent $(\ast_i)$\quad 存在整数 $m_i>0$，使得对每个 $j\le i$ 有 $s_j^{m_i}z'=0$。
+
+事实上，取 $k=m_n$；各 $s_i^k$（$1\le i\le n$）仍生成 $A$ 的单位理想，而 $z'$ 为各 $s_i^kz'$ 的线性组合，故由 $(\ast_n)$ 得 $z'=0$。
+
+对 $i$ 归纳证明 $(\ast_i)$。当 $i=0$ 时断言为空。设 $i>0$，取 $m$ 为 $j\le i-1$ 的各 $m_j$ 的公倍数。对 $1\le h\le n$，令 $\mathfrak I'_h$ 为各 $s_j^m$（$1\le j\le h$）所生成的理想，则 $\mathfrak I_h/\mathfrak I'_h$ 幂零。以 $s_j^m$（$1\le j\le n$）代替各 $s_j$，即相当于以
+\[
+ B_h=A_{s_h}/\mathfrak I'_{h-1}A_{s_h}
+\]
+代替 $A_h$。于是 $A_h=B_h/(\mathfrak I_{h-1}/\mathfrak I'_{h-1})B_h$。由于 $A'$ 是平坦 $A$-模，由（$0_{\mathrm{III}}$，10.1.2），$B'_h=A'\otimes_A B_h$ 仍是自由 $B_h$-模。因此在保持 $\mathfrak I_h$ 和 $A'_h$ 的上述性质的同时，可以用 $s_j^m$ 代替所有 $s_j$，以下便可设 $m=1$。\transnote{原印第164页生成元的范围写作 $0\le j\le h$。序列从 $s_1$ 起，且 $\mathfrak I_0=0$，故此处从 $j=1$ 起。}
+
+于是 $\mathfrak I_{i-1}$ 零化 $z'$，可将 $z'$ 视为 $\operatorname{Hom}_{A'}(A'/\mathfrak I_{i-1}A',M')$ 的元素。因 $\mathfrak I_{i-1}A'$ 是 $A'$ 的有限型理想，该同态模本身可等同于 $\operatorname{Hom}_A(A/\mathfrak I_{i-1},M)\otimes_A A'$（$0_{\mathrm I}$，6.2.2）。令
+\[
+ v_\lambda=\operatorname{Hom}(1,u_\lambda):
+ \operatorname{Hom}_A(A/\mathfrak I_{i-1},M)\longrightarrow
+ \operatorname{Hom}_A(A/\mathfrak I_{i-1},N_\lambda)
+\]
+为由 $u_\lambda$ 导出的同态。族 $(v_\lambda)$ 也是分离族。事实上，对每个 $t\in A$ 都有
+\[
+ \bigl(\operatorname{Hom}_A(A/\mathfrak I_{i-1},M)\bigr)_t
+ =\operatorname{Hom}_{A_t}(A_t/(\mathfrak I_{i-1})_t,M_t),
+\]
+以 $N_\lambda$ 代替 $M$ 时亦然，因为 $\mathfrak I_{i-1}$ 为有限型（$0_{\mathrm I}$，1.3.5）。由假设，各 $(u_\lambda)_t$ 的核的交为零，故各 $(v_\lambda)_t=\operatorname{Hom}(1,(u_\lambda)_t)$ 的核的交亦为零。这就证明了断言（11.9.4）。分别将 $A,M,N_\lambda$ 换成 $A/\mathfrak I_{i-1}$、$\operatorname{Hom}_A(A/\mathfrak I_{i-1},M)$ 和 $\operatorname{Hom}_A(A/\mathfrak I_{i-1},N_\lambda)$（后两者是 $A/\mathfrak I_{i-1}$-模），将 $u_\lambda$ 换成 $v_\lambda$，最后将 $A'$ 换成 $A'/\mathfrak I_{i-1}A'$，就归结到原来的情形中存在 $s=s_i\in A$、使 $A'_s$ 为自由 $A_s$-模的情形。由假设，族 $(u_\lambda)_s:M_s\to(N_\lambda)_s$ 为分离族，又有 $(u'_\lambda)_s(z'/1)=0$。由（11.9.7），在 $M'_s$ 中有 $z'/1=0$，亦即存在整数 $r$ 使得在 $M'$ 中有 $s^rz'=0$。这就归纳证明了 $(\ast_i)$。
+
+\egas{11.9.11}{注}
+为简便起见，设对所有 $\lambda$ 有 $Z_\lambda=X$。应当注意，同态 $u_\lambda:\F\to\G_\lambda$ 所成的族为分离族，并不保证对每个 $x\in X$，各同态 $(u_\lambda)_x:\F_x\to(\G_\lambda)_x$ 的核的交为零。例如，设 $X$ 是维数 $\ge1$ 的局部诺特雅各布森预概形，$\F$ 是凝聚 $\OO_X$-模。对 $X$ 的每个闭点 $x$ 和每个整数 $n\ge0$，$\F/\mathfrak m_x^n\F$ 是支集包含于 $\{x\}$ 的凝聚 $\OO_X$-模。\transnote{原印此句作 $\mathfrak m_x^n\F$。由紧接的商同态及“支集包含于 $\{x\}$”可知，此处指商模。}各典范同态 $\F\to\F/\mathfrak m_x^n\F$（$x$ 遍历 $X$ 的闭点集 $X_0$，$n$ 遍历所有 $\ge0$ 的整数）组成分离族。事实上，若 $t$ 是 $\F$ 在 $X$ 的开集 $U$ 上的截面，在各 $\Gamma(U,\F/\mathfrak m_x^n\F)$ 中的像均为零，则对 $U$ 中的每个闭点 $x$ 均有 $t_x=0$。因 $U$ 中的闭点在 $U$ 中甚稠密，这就推出 $t=0$（10.2.1）。然而若取 $\F=\OO_X$，$y\in X$ 为非闭点，则对 $X$ 的每个闭点 $x$，皆有 $(\OO_X/\mathfrak m_x^n\OO_X)_y=0$，而 $\OO_{X,y}\ne0$；故各同态 $\OO_{X,y}\to(\OO_X/\mathfrak m_x^n\OO_X)_y$ 的核的交等于 $\OO_{X,y}$。
+
+\egas{11.9.12}{引理}
+沿用（11.9.1）、（11.9.5）的记号，设 $(u_\lambda)$ 为分离族。又设 $X$ 为 $S$-预概形，$S=\Spec(A)$ 仿射，且 $X'=X\times_S S'$，其中 $S'=\Spec(A')$，$A'$ 是 $A$-代数；最后设各 $\G_\lambda$ 在 $S$ 上平坦。以 $(A'_\alpha)_{\alpha\in I}$ 表示 $A'$ 的有限型子 $A$-代数所成的滤过族。对每个 $\alpha\in I$，置 $S''_\alpha=\Spec(A'_\alpha)$、$X''_\alpha=X\times_S S''_\alpha$、$Z''_{\alpha\lambda}=Z_\lambda\times_X X''_\alpha$；以 $f''_{\alpha\lambda}:Z''_{\alpha\lambda}\to X''_\alpha$、$\F''_\alpha,\G''_{\alpha\lambda},u''_{\alpha\lambda}$ 表示由 $f_\lambda,\F,\G_\lambda,u_\lambda$ 沿 $X''_\alpha\to X$ 的基变换所得的态射、模和模同态。若每个 $\alpha\in I$ 的族 $(u''_{\alpha\lambda})_{\lambda\in L}$ 均为分离族，则 $(u'_\lambda)_{\lambda\in L}$ 也是分离族。
+
+设 $t'$ 为 $\F'$ 在 $X'$ 的一个仿射开集 $U'$ 上的截面，且对每个 $\lambda\in L$ 有 $u'_\lambda(t')=0$。要证 $t'=0$。若 $h_\alpha:X'\to X''_\alpha$ 是典范投影，由（8.2.11），存在 $\alpha$ 和拟紧开集 $U''_\alpha\subset X''_\alpha$ 使得 $U'=h_\alpha^{-1}(U''_\alpha)$；又由（8.5.2，i），可以设 $\F''_\alpha$ 在 $U''_\alpha$ 上有截面 $t''_\alpha$，使 $t'$ 为其典范像。将 $S,X,Z_\lambda,f_\lambda,\F,\G_\lambda,u_\lambda$ 换成 $S''_\alpha,U''_\alpha,(f''_{\alpha\lambda})^{-1}(U''_\alpha)$ 及相应的态射与 $\F''_\alpha,\G''_{\alpha\lambda},u''_{\alpha\lambda}$ 的限制，便可设 $U'=X'$、$t'$ 为 $\F$ 在 $X$ 上的某个截面 $t$ 的典范像，且 $A\to A'$ 为单射；换言之，若 $p:S'\to S$ 为相应态射，则定义 $p$ 的同态 $\OO_S\to p_*(\OO_{S'})$ 为单射。因各 $\G_\lambda$ 在 $S$ 上平坦，立即推出典范同态 $\rho:\G_\lambda\to(g'_\lambda)_*(\G'_\lambda)$ 也是单射（例如归结到 $Z_\lambda$ 在 $S$ 上仿射的情形，见（I，1.6.3及1.6.5））。然而依定义，复合
+\[
+ \Gamma(X,\F)\xrightarrow{\Gamma(u_\lambda)}\Gamma(Z_\lambda,\G_\lambda)
+ \xrightarrow{\Gamma(\rho)}\Gamma(Z'_\lambda,\G'_\lambda)
+\]
+等于复合
+\[
+ \Gamma(X,\F)\xrightarrow{\Gamma(\rho)}\Gamma(X',\F')
+ \xrightarrow{\Gamma(u'_\lambda)}\Gamma(Z'_\lambda,\G'_\lambda).
+\]
+故 $t$ 在这些复合下的像为 $u'_\lambda(t')=0$。由于 $\Gamma(\rho):\Gamma(Z_\lambda,\G_\lambda)\to\Gamma(Z'_\lambda,\G'_\lambda)$ 是单射，可知对每个 $\lambda\in L$ 有 $u_\lambda(t)=0$。由假设 $t=0$，终于 $t'=0$。
+
+\egas{11.9.13}{命题}
+沿用（11.9.1）、（11.9.5）的记号。设 $X$ 是域 $k$ 上的预概形；置 $S=\Spec(k)$，设 $X'=X\times_S S'$，其中 $S'$ 是任意 $k$-预概形。若 $(u_\lambda)_{\lambda\in L}$ 为分离族，则 $(u'_\lambda)$ 也是分离族。
+
+可设 $S'=\Spec(A')$ 仿射。若 $A'$ 为有限型 $k$-代数，态射 $g:X'\to X$ 平坦且有限表示，于是（11.9.10，ii，b）的条件满足。一般地，将 $A'$ 看成其有限型子 $k$-代数 $A'_\alpha$ 的归纳极限，并对每个 $A'_\alpha$ 应用（11.9.10，ii，b）。因各 $\G_\lambda$ 在 $S$ 上平坦，由引理（11.9.12）即得结论。
+
+\egap{11.9.14}
+仍沿用（11.9.1）、（11.9.5）的记号，并设 $X$ 为 $S$-预概形。若对任意态射 $S'\to S$ 所给出的每个基变换 $g:X\times_S S'\to X$，相应的族 $(u'_\lambda)$ 都是分离族，就称族 $(u_\lambda)$ \emph{相对于 $S$ 为普遍分离族}。若族 $(u_\lambda)$ 只有一个元素 $u$，也说 $u$ \emph{相对于 $S$ 普遍单射}。显然，这时对任意态射 $h:S'\to S$，相应的族 $(u'_\lambda)$ 相对于 $S'$ 为普遍分离族。反之，若 $h$ 忠实平坦，且 $(u'_\lambda)$ 相对于 $S'$ 为普遍分离族，则 $(u_\lambda)$ 相对于 $S$ 为普遍分离族。这直接由（11.9.10，i）和下述事实得到：对任意态射 $S''\to S$，相应态射 $S''\times_S S'\to S''$ 忠实平坦。
+
+\egas{11.9.15}{命题}
+沿用（11.9.1）的记号。设 $X$ 为 $S$-预概形，各 $\G_\lambda$ 在 $S$ 上平坦。设 $S_0$ 是由 $\OO_S$ 的一个幂零拟凝聚理想 $\mathcal J$ 定义的 $S$ 的闭子预概形，且所有 $\OO_S/\mathcal J$-模 $\mathcal J^k/\mathcal J^{k+1}$ 均局部自由。以 $(u_{\lambda0})$ 表示由基变换 $X\longleftarrow X_0=X\times_S S_0$ 所得的同态族。若 $(u_{\lambda0})$ 为分离族（相应地，相对于 $S_0$ 为普遍分离族），则 $(u_\lambda)$ 为分离族（相应地，相对于 $S$ 为普遍分离族）。
+
+原文的论证如下。若 $S'\to S$ 为任意基变换，$S'_0=S'\times_S S_0$，则 $S'_0$ 是由 $\OO_{S'}$ 的一个幂零拟凝聚理想 $\mathcal J'$ 定义的 $S'$ 的闭子预概形，对每个 $k$，$\mathcal J'^k/\mathcal J'^{k+1}$ 为局部自由 $\OO_{S'}/\mathcal J'$-模（2.1.8，i）。由于 $\G'_\lambda=\G_\lambda\otimes_S S'$ 又在 $S'$ 上平坦，所以关于普遍分离族的断言是关于分离族的断言的推论。为证后者，由（11.9.3），可设 $S=\Spec(A)$、$X=\Spec(B)$ 仿射，对所有 $\lambda$ 有 $Z_\lambda=X$，并有 $\F=\widetilde M$、$\G_\lambda=\widetilde{N_\lambda}$，其中 $M,N_\lambda$ 为 $B$-模，各 $N_\lambda$ 为平坦 $A$-模。又因问题在 $X,S$ 上是局部的，只须验证：若 $t\in M$ 且所有 $u_\lambda(t)=0$，则 $t=0$。有 $\mathcal J=\widetilde{\mathfrak I}$，其中 $\mathfrak I$ 为 $A$ 的幂零理想，使各 $\mathfrak I^k/\mathfrak I^{k+1}$ 均为自由 $A/\mathfrak I$-模；依假设，$u_{\lambda0}:M/\mathfrak I M\to N_\lambda/\mathfrak I N_\lambda$ 组成分离族。设 $\mathfrak I^{n+1}=0$（整数 $n\ge0$），对 $n$ 归纳。$n=0$ 时显然。令 $\bar t$ 为 $t$ 在 $M/\mathfrak I^nM$ 中的类，每个 $u_\lambda(t)$ 在 $N_\lambda/\mathfrak I^nN_\lambda$ 中的类均为零，故由归纳假设 $\bar t=0$，即 $t\in\mathfrak I^nM$。现在 $\mathfrak I^n=\mathfrak I^n/\mathfrak I^{n+1}$ 是自由 $A/\mathfrak I$-模，取其一组基 $(e_\alpha)$，可写 $t=\sum_\alpha e_\alpha t^0_\alpha$，其中 $t^0_\alpha\in M/\mathfrak I M$，除有限多个外均为零。\transnote{原印第167页此处为 $t^0_\alpha\in A/\mathfrak I$；由 $u_{\lambda0}$ 的定义域以及 $\mathfrak I^n\otimes_{A/\mathfrak I}(M/\mathfrak I M)\to\mathfrak I^nM$，应读为 $M/\mathfrak I M$。}另一方面，由 $N_\lambda$ 在 $A$ 上平坦，可将 $\mathfrak I^nN_\lambda$ 等同于 $\mathfrak I^n\otimes_{A/\mathfrak I}(N_\lambda/\mathfrak I N_\lambda)$，故可写
+\[
+ u_\lambda(t)=\sum_\alpha e_\alpha u_{\lambda0}(t^0_\alpha)
+             =\sum_\alpha e_\alpha\otimes u_{\lambda0}(t^0_\alpha).
+\]
+由假设，$u_\lambda(t)=0$，因而对每个 $\alpha$ 及每个 $\lambda$ 都有 $u_{\lambda0}(t^0_\alpha)=0$。由族 $(u_{\lambda0})$ 的分离性，对所有 $\alpha$ 有 $t^0_\alpha=0$，从而 $t=0$。证毕。
+
+\noindent\textit{译者校记。}任意基变换未必保持首段所说的局部自由性。例如 $A=k[e]/(e^2)$、$\mathfrak I=(e)$，基变换到 $C=k[e,x]/(e^2,xe)$ 后，$J=eC$ 作为 $C/J=k[x]$-模同构于 $k[x]/(x)$，在 $(x)$ 处不自由。普遍性的断言仍可如下证明。沿用上述仿射归约，对任一 $A$-代数 $C$ 置 $J=\mathfrak I C$、$\bar C=C/J$，并记 $M_C=M\otimes_A C$，其余模同理。对任意 $\bar C$-模 $P$，在 $\bar C$ 上作平方零扩张 $\bar C\oplus P$。对该代数应用假设的普遍分离性，并取 $P$ 对应的直和因子，即得同态族
+$P\otimes_{\bar C}M_{\bar C}\to P\otimes_{\bar C}(N_\lambda)_{\bar C}$ 的核的交为零。若 $t\in M_C$ 在所有目标中消失，先知 $t\in JM_C$；若已有 $t\in J^kM_C$，取其模 $J^{k+1}$ 的类在 $(J^k/J^{k+1})\otimes_{\bar C}M_{\bar C}$ 中的一个原像。由 $(N_\lambda)_C$ 平坦，上述原像在各相应目标张量积中均为零；取 $P=J^k/J^{k+1}$，便知原像为零，故 $t\in J^{k+1}M_C$。因 $J$ 幂零而得 $t=0$。同一论证在仿射开集上成立，得到所需分离性。
+
+\egas{11.9.16}{定理}
+沿用（11.9.1）的记号。设 $X$ 为局部诺特的 $S$-预概形，$\F$ 为凝聚 $\OO_X$-模，各 $\G_\lambda$ 在 $S$ 上平坦。对每个 $s\in S$，令 $((u_\lambda)_s)_{\lambda\in L}$ 为由 $(u_\lambda)$ 经基变换 $X_s=X\times_S\Spec(k(s))\to X$ 所得的族。族 $(u_\lambda)$ 相对于 $S$ 为普遍分离族，当且仅当对每个 $s\in S$，$((u_\lambda)_s)$ 都是分离族。
+
+必要性直接由定义得到。反之，设题中的条件成立，先证 $(u_\lambda)$ 为分离族。由（11.9.3），可设 $S=\Spec(A)$、$X=\Spec(B)$ 仿射，所有 $Z_\lambda=X$，$\F=\widetilde M$、$\G_\lambda=\widetilde{N_\lambda}$，其中 $B$ 诺特、$M$ 是有限型 $B$-模，且各 $N_\lambda$ 为平坦 $A$-模。只须证明若 $t\in M$ 对所有 $\lambda$ 满足 $u_\lambda(t)=0$，则 $t=0$。要证 $t=0$，只须证对 $B$ 的任一极大理想 $\mathfrak p$，$t$ 在 $M_{\mathfrak p}$ 中的像 $t_{\mathfrak p}$ 为零（布尔巴基，《交换代数》，第II章，§3，第3目，定理1的推论1）。因此，只须证明由各 $u_\lambda$ 经基变换 $\Spec(B_{\mathfrak p})\to\Spec(B)$ 所得的各 $(u_\lambda)_{\mathfrak p}:M_{\mathfrak p}\to(N_\lambda)_{\mathfrak p}$ 的核的交为零。换言之，已归结到 $B$ 为诺特局部环的情形，再考虑 $A$ 中 $B$ 的极大理想的原像，也可设 $A$ 为局部环，其极大理想为 $\mathfrak m$。因 $\mathfrak mB$ 包含于 $B$ 的极大理想，且 $M$ 为有限型 $B$-模，各 $\mathfrak m^n M$ 的交为零（$0_{\mathrm I}$，7.3.5）。故只须证对每个 $n$，$t$ 在 $M/\mathfrak m^{n+1}M$ 中的像为零。只须证明由 $(u_\lambda)$ 经基变换 $\Spec(B/\mathfrak m^{n+1}B)\to\Spec(B)$ 得到的族为分离族。也就是说，只须考虑 $A$ 为局部环、其极大理想 $\mathfrak m$ 幂零的情形。这时各 $\mathfrak m^k/\mathfrak m^{k+1}$ 均为自由 $A/\mathfrak m$-模；由对 $(u_\lambda)_s$ 的假设，恰好能应用（11.9.15），由此即得所述结论。
+
+\noindent\textit{译者校记。}上述归约若理解为要证整族在 $B_{\mathfrak p}$ 上的核的交为零，条件过强。例如在无限代数闭域上的仿射直线上，对异于原点的所有闭点作取值所得的族是分离族，但在原点局部化后各目标模均为零。原结论只需证明给定截面 $t$ 的芽为零。为此先只在 $A$ 中的素理想 $\mathfrak q=\mathfrak p\cap A$ 处局部化，置 $R=A_{\mathfrak q}$、$\mathfrak m=\mathfrak qR$。在整个基变换 $X\times_S\Spec(R/\mathfrak m^{n+1})$ 上应用（11.9.15），其闭纤维仍是完整的 $X_{\mathfrak q}$，故 $t$ 的像在每个这样的加厚上为零。此后才在 $B$ 的 $\mathfrak p$ 处局部化，就得到 $t_{\mathfrak p}\in\bigcap_n\mathfrak m^{n+1}M_{\mathfrak p}=0$，如所需。
+
+现在给定基变换态射 $h:S'\to S$，令 $(u'_\lambda)$ 为 $(u_\lambda)$ 经 $h':X\times_S S'\to X$ 的基变换所给出的族；证明 $(u'_\lambda)$ 也是分离族。先设 $h$ 局部有限型，则 $h'$ 亦然，故 $X'=X\times_S S'$ 局部诺特。又若 $s'\in S'$ 在 $s\in S$ 上方，将（11.9.13）用于 $X_s$ 和 $X'_{s'}=X_s\otimes_{k(s)}k(s')$，可知对每个 $s'\in S'$，族 $((u'_\lambda)_{s'})$ 为分离族。因此由证明的第一部分，此时 $(u'_\lambda)$ 为分离族。最后，若 $h$ 任意，可只考虑 $S=\Spec(A)$、$S'=\Spec(A')$ 仿射的情形，并把 $A'$ 看成其各有限型子 $A$-代数的归纳极限。由各 $\G_\lambda$ 在 $S$ 上平坦，应用上述结果与引理（11.9.5）\transnote{原印如此。关于有限型子代数的滤过极限的引理是（11.9.12）；（11.9.5）给出基变换同态的定义。}，即告证毕。
+
+\egas{11.9.17}{命题}
+设 $f:X\to S$ 为局部有限表示态射，$\F$ 为有限表示且 $f$-平坦的拟凝聚 $\OO_X$-模，$U$ 为 $X$ 的开集，$j:U\to X$ 为典范包含，$u:\F\to j_*(j^*(\F))$ 为典范同态（$0_{\mathrm I}$，4.4.3.2）。对每个 $s\in S$，令 $X_s=X\times_S\Spec(k(s))$ 表示纤维，$U_s=U\cap X_s$ 为 $X_s$ 的开集，$\F_s=\F\otimes_{\OO_S}k(s)$，$j_s:U_s\to X_s$ 为典范包含，$u_s:\F_s\to(j_s)_*(j_s^*(\F_s))$ 为典范同态。则 $u$ 相对于 $S$ 普遍单射，当且仅当对每个 $s\in S$，$u_s$ 是单射。
+
+仍只须证明充分性。若 $X$ 局部诺特，命题直接由（11.9.16）得到。下面分两步归结到这一情形，显然可设 $S=\Spec(A)$ 和 $X$ 仿射。
+
+\noindent A）$U$ 拟紧的情形。要用下列引理。
+
+\egas{11.9.17.1}{引理}
+在（11.9.17）的一般假设下，若又有 $S,X$ 仿射及 $U$ 拟紧，则使 $u_s$ 单射的 $s\in S$ 所成集合 $E$ 是可构造的。
+
+事实上，纤维 $X_s$ 是局部诺特预概形，故由（5.10.2），$E$ 也可定义为满足 $\operatorname{Ass}(\F_s)\subset U_s$ 的 $s\in S$ 的集合。又因 $U$ 是仿射概形的拟紧开集，$U$ 可构造。现在，（9.2.1，i）的条件直接由（4.2.7）验证；（9.2.1，ii）的条件则易于利用泛纤维邻域中相伴素循环的研究（9.8.3）以及（9.5.2）、（9.5.3）验证。
+
+有了引理，由（8.9.1）、（8.2.11），可设存在 $A$ 的诺特子环 $A_0$、$S_0=\Spec(A_0)$ 上的有限型预概形 $X_0$、$X_0$ 的开集 $U_0$ 及凝聚 $\OO_{X_0}$-模 $\F_0$，使得 $X=X_0\times_{S_0}S$，且若 $p_0:X\to X_0$ 为典范投影，则 $U=p_0^{-1}(U_0)$，$\F=p_0^*(\F_0)$。令 $(A_\alpha)$ 为 $A$ 的所有作为 $A_0$-代数有限型的子环所成的滤过族，置 $S_\alpha=\Spec(A_\alpha)$、$X_\alpha=X_0\times_{S_0}S_\alpha$、$U_\alpha=U_0\times_{S_0}S_\alpha$、$\F_\alpha=\F_0\otimes_{S_0}S_\alpha$，令 $u_\alpha$ 如（11.9.17）由 $\F_\alpha,U_\alpha$ 给出的典范同态。对每个 $s\in S$，由 $u_s$ 单射推出 $(u_\alpha)_{s_\alpha}$ 也是单射（11.9.10，i），其中 $s_\alpha=q_\alpha(s)$ 是 $s$ 在态射 $q_\alpha:S\to S_\alpha$ 下的像。设 $E_\alpha$ 为使 $(u_\alpha)_{s_\alpha}$ 单射的 $s_\alpha\in S_\alpha$ 所成的集合，则 $S=q_\alpha^{-1}(E_\alpha)$，且各 $E_\alpha$ 组成集合的射影系。然而，将引理（11.9.17.1）用于 $u_\alpha$ 可知 $E_\alpha$ 在 $S_\alpha$ 中可构造，\transnote{此处应用引理还需 $\F_\alpha$ 在 $S_\alpha$ 上平坦。由 $\F$ 在 $S$ 上平坦和（11.2.6，ii），可先增大初始指标，以后各阶段都满足该条件。}故由（8.3.4）知存在 $\alpha$ 使 $E_\alpha=S_\alpha$。这时 $X_\alpha$ 诺特，由（11.9.16），$u_\alpha$ 普遍单射，故 $u$ 亦然。
+
+\noindent B）一般情形。开集 $U$ 是拟紧开集 $U_\lambda$ 的递增滤过并。令 $j_\lambda:U_\lambda\to X$ 为典范包含，$u_\lambda:\F\to(j_\lambda)_*(j_\lambda^*(\F))$ 为相应同态，由引理（11.9.17.1），使 $(u_\lambda)_s$ 成为单射的 $s\in S$ 所成的集合 $E_\lambda$ 可构造。另一方面，对 $s\in S$，$u_s$（相应地，$(u_\lambda)_s$）为单射，就是说 $\operatorname{Ass}(\F_s)\subset U\cap X_s$（相应地，$\operatorname{Ass}(\F_s)\subset U_\lambda\cap X_s$）（5.10.2）。由于 $\operatorname{Ass}(\F_s)$ 有限（3.1.6），$u_s$ 为单射即意味着存在 $\lambda$ 使 $s\in E_\lambda$。所以假设意味着 $S=\bigcup_\lambda E_\lambda$。由（1.9.9），存在 $\lambda$ 使得 $S=E_\lambda$，于是由论证的第一部分，$u_\lambda$ 普遍单射。由 $u_\lambda$ 的分解
+\[
+ \F\xrightarrow{u}j_*(\F|U)\longrightarrow(j_\lambda)_*(\F|U_\lambda)
+\]
+可知 $u$ 亦普遍单射。
+
+\egas{11.9.18}{注}
+设 $X$ 为预概形，$\F,\G$ 为两个有限表示拟凝聚 $\OO_X$-模，且 $\G$ 局部自由，$u:\F\to\G$ 为同态。下列条件等价：
+
+a）对每个态射 $g:X'\to X$，同态 $g^*(u):g^*(\F)\to g^*(\G)$ 是单射；
+
+b）对每个 $x\in X$，同态 $u\otimes1_{k(x)}:\F\otimes_{\OO_X}k(x)\to\G\otimes_{\OO_X}k(x)$ 是单射；
+
+c）对每个 $x\in X$，存在 $x$ 的开邻域 $U$，使得 $u|U:\F|U\to\G|U$ 给出 $\F|U$ 到 $\G|U$ 的一个直和因子的同构。
+
+显然 c）推出 a），a）推出 b）。b）推出 c）由（0，19.1.12）、（$0_{\mathrm I}$，5.2.5）及（$0_{\mathrm I}$，5.5.5）得到。上述等价条件成立时，就称 $u$ 为\emph{普遍单射}。
+
+\subsection{概形意义下支配的态射族与概形意义下稠密的子预概形族}
+\egas{11.10.1}{命题}
+设 $X$ 为预概形，$(Z_\lambda)_{\lambda\in L}$ 为一族预概形；对每个 $\lambda\in L$，设 $f_\lambda=(\psi_\lambda,\theta_\lambda):Z_\lambda\to X$ 为态射。下列条件等价：
+
+a）同态 $\theta_\lambda:\OO_X\to(f_\lambda)_*(\OO_{Z_\lambda})$ 组成分离族，亦即（11.9.1）各 $\theta_\lambda$ 的核的交为零。
+
+b）对 $X$ 的任意开集 $U$，若 $\OO_X$ 在 $U$ 上的截面 $t$ 在各典范同态
+\begin{equation}
+  (\theta_\lambda)_U:\Gamma(U,\OO_X)\longrightarrow
+  \Gamma(f_\lambda^{-1}(U),\OO_{Z_\lambda})\tag{11.10.1.1}
+\end{equation}
+下的像均为零，则 $t$ 本身为零。
+
+c）对于 $X$ 的每个开集 $U$ 以及 $U$ 的每个闭子预概形 $Y$，若对每个 $\lambda\in L$，$f_\lambda$ 的限制 $f_\lambda^{-1}(U)\to U$ 均有分解
+\begin{equation}
+ f_\lambda^{-1}(U)\xrightarrow{g_\lambda}Y\xrightarrow{j}U\tag{11.10.1.2}
+\end{equation}
+（$j$ 为典范包含），则 $Y=U$。
+
+若 $X$ 又是 $S$-预概形，则上述条件还等价于：
+
+d）对任意分离态射 $g:X'\to S$ 和任意两个从 $X$ 的开集 $U$ 到 $X'$ 的 $S$-态射 $u,v$，若对每个 $\lambda$，$u,v$ 分别与 $f_\lambda$ 的限制 $f_\lambda^{-1}(U)\to U$ 的复合相等，则 $u=v$。
+
+a）和 b）的等价性来自定义。要证 b）推出 c），考虑 $\OO_U$ 中定义 $Y$ 的拟凝聚理想 $\mathcal J$。注意对每个开集 $V\subset U$，由假设 $(\theta_\lambda)_V$ 有分解
+\[
+ \Gamma(V,\OO_U)\longrightarrow\Gamma(V,\OO_U/\mathcal J)
+ \longrightarrow\Gamma(f_\lambda^{-1}(V),\OO_{Z_\lambda}).
+\]
+故 $\mathcal J$ 在 $V$ 上的每个截面 $t$ 在各 $\Gamma(f_\lambda^{-1}(V),\OO_{Z_\lambda})$ 中的像都是零；由 b）得 $\mathcal J=0$，因而 $Y=U$。反之，若 c）成立，为证 b），只须对由理想 $t\OO_U$ 定义的 $U$ 的闭子预概形 $Y$ 应用 c）：$t$ 在各 $(\theta_\lambda)_U$ 下的像均为零的假设，蕴涵对每个 $\lambda$ 都有分解（11.10.1.2）（I，4.1.9）。为证 c）推出 d），只须取 $Y$ 为 $X'\times_S X'$ 的对角线在 $(u,v)_S$ 下的原像，它是 $U$ 的闭子预概形，对它应用 c）与（I，4.4.1）即可。反之，可考虑 $S$-概形 $X'=S[T]=S\otimes_{\mathbb Z}\mathbb Z[T]$（$T$ 为不定元），由 d）推出 b）：$\OO_U$ 在 $U$ 上的截面与 $S$-态射 $U\to S[T]$ 一一对应（I，3.3.15）；两个这样的截面在各 $(\theta_\lambda)_U$ 下有相同的像，等价于两个相应态射与所有态射 $f_\lambda^{-1}(U)\to U$ 的复合相等。
+
+\egas{11.10.2}{定义}
+若（11.10.1）的等价条件成立，就称态射族 $(f_\lambda)$ \emph{在概形意义下支配}。若各 $f_\lambda$ 是 $X$ 的一族子预概形 $(Z_\lambda)$ 到 $X$ 中的典范浸入，也称族 $(Z_\lambda)$ \emph{在概形意义下稠密}。
+
+\egas{11.10.3}{注}
+（i）由（11.10.1）的条件 b）等可以看出，态射族在概形意义下支配是 $X$ 上的局部性质：若 $(W_\alpha)$ 为 $X$ 的一个开覆盖，族 $(f_\lambda)$ 在概形意义下支配，当且仅当对每个 $\alpha$，由 $f_\lambda$ 的限制 $f_\lambda^{-1}(W_\alpha)\to W_\alpha$ 组成的族都在概形意义下支配。
+
+（ii）若 $Z$ 是各 $Z_\lambda$ 的和预概形，$f:Z\to X$ 是在每个 $Z_\lambda$ 上都与 $f_\lambda$ 一致的态射，则 $(f_\lambda)$ 在概形意义下支配，等价于以 $f$ 为唯一元素的族在概形意义下支配。
+
+（iii）设 $M$ 为另一指标集，对每个 $\lambda\in L$ 设 $(g_{\lambda\mu})_{\mu\in M}$ 为一族态射 $g_{\lambda\mu}:Z_{\lambda\mu}\to Z_\lambda$。若对每个 $\lambda\in L$，族 $(g_{\lambda\mu})_{\mu\in M}$ 在概形意义下支配，则族 $(f_\lambda)_{\lambda\in L}$ 在概形意义下支配，等价于族 $(f_\lambda\circ g_{\lambda\mu})_{(\lambda,\mu)\in L\times M}$ 在概形意义下支配（11.9.2）。
+
+（iv）设 $f:Z\to X$ 为使 $f_*(\OO_Z)$ 是拟凝聚 $\OO_X$-模的态射（例如拟紧且拟分离的态射（1.7.4））。则 $f$ 在概形意义下支配，意指 $Z$ 在 $f$ 下的闭像（I，9.5.3）与 $X$ 相同。
+
+\egas{11.10.4}{命题}
+若态射族 $f_\lambda:Z_\lambda\to X$ 在概形意义下支配，则各 $f_\lambda(Z_\lambda)$ 的并在 $X$ 中稠密。反之，若这个并在 $X$ 中稠密且 $X$ 约化，则 $(f_\lambda)$ 在概形意义下支配。
+
+第一项断言直接由（11.10.1，b）得到。另一方面，设 $X$ 约化且各 $f_\lambda(Z_\lambda)$ 的并在 $X$ 中稠密。若对每个 $\lambda\in L$ 都有分解（11.10.1.2），则也有分解
+\[
+ (f_\lambda^{-1}(U))_{\mathrm{red}}
+ \xrightarrow{(g_\lambda)_{\mathrm{red}}}Y_{\mathrm{red}}
+ \xrightarrow{j_{\mathrm{red}}}U .
+\]
+由稠密性，$Y$ 的底空间与 $U$ 相同，而 $U$ 约化，故 $Y=Y_{\mathrm{red}}=U$。
+
+第11.9小节关于分离族的结果可表述为下列关于在概形意义下支配的族的结果。
+
+\egas{11.10.5}{定理}
+设 $(f_\lambda)$ 为一族态射 $f_\lambda:Z_\lambda\to X$，$g:X'\to X$ 为态射，置 $Z'_\lambda=Z_\lambda\times_X X'$，$f'_\lambda=(f_\lambda)_{(X')}:Z'_\lambda\to X'$。
+
+（i）若 $g$ 忠实平坦，且 $(f'_\lambda)$ 在概形意义下支配，则 $(f_\lambda)$ 在概形意义下支配。
+
+（ii）设 $g$ 为平坦态射，并且下列条件之一成立：a）$L$ 有限且各 $f_\lambda$ 拟紧；b）$g$ 局部有限表示。此时，若 $(f_\lambda)$ 在概形意义下支配，则 $(f'_\lambda)$ 也在概形意义下支配。
+
+\egas{11.10.6}{命题}
+沿用（11.10.5）的记号。设 $X$ 是域 $k$ 上的预概形；置 $S=\Spec(k)$，设 $X'=X\times_S S'$，其中 $S'$ 是任意 $k$-预概形。若 $(f_\lambda)$ 在概形意义下支配，则 $(f'_\lambda)$ 也在概形意义下支配。
+
+\egas{11.10.7}{推论}
+设 $X$ 为域 $k$ 上的预概形，$(Z_\lambda)_{\lambda\in L}$ 为在 $k$ 上几何约化的一族 $k$-预概形，对每个 $\lambda\in L$，设 $f_\lambda:Z_\lambda\to X$ 为 $k$-态射。以 $Y$ 表示以 $\bigcup_{\lambda\in L}f_\lambda(Z_\lambda)$ 的闭包为底空间的 $X$ 的约化子预概形。设 $k'$ 为 $k$ 的扩域，$X',Z'_\lambda,f'_\lambda:Z'_\lambda\to X'$ 是从 $X,Z_\lambda,f_\lambda$ 将基域扩张至 $k'$ 得到的预概形和态射。若 $Y'$ 为以 $\bigcup_{\lambda\in L}f'_\lambda(Z'_\lambda)$ 的闭包为底空间的 $X'$ 的约化子预概形，则 $Y'=Y\otimes_k k'$。特别地，$Y$ 在 $k$ 上几何约化。
+
+由于各 $Z_\lambda$ 约化，态射 $f_\lambda$ 有分解 $Z_\lambda\xrightarrow{g_\lambda}Y\xrightarrow{j}X$，其中 $j$ 为典范包含（I，5.2.2）。由（11.10.4），族 $(g_\lambda)$ 在概形意义下支配。置 $Y'_1=Y\otimes_k k'$，这是 $X'$ 的闭子预概形。以 $g'_\lambda$ 表示由 $g_\lambda$ 将基域扩张至 $k'$ 所得的态射，于是 $f'_\lambda$ 有分解 $Z'_\lambda\xrightarrow{g'_\lambda}Y'_1\xrightarrow{j'}X'$，其中 $j'$ 为典范包含。由（11.10.6），族 $(g'_\lambda)$ 在概形意义下支配。又由假设，各 $Z'_\lambda$ 约化，故由（I，5.2.2），各 $g'_\lambda$ 有分解 $Z'_\lambda\xrightarrow{h'_\lambda}Y'\to Y'_1$。于是由（11.10.2）知 $Y'=Y'_1$ 且 $h'_\lambda=g'_\lambda$，推论得证。
+
+\egas{11.10.8}{定义}
+沿用（11.10.5）的记号，设 $X$ 为 $S$-预概形。若对每个基变换 $S'\to S$，相应于基变换 $X'=X\times_S S'\to X$ 的族 $(f'_\lambda)$ 均在概形意义下支配，就称 $(f_\lambda)$ \emph{相对于 $S$ 普遍地在概形意义下支配}。
+
+当 $S$ 为域的谱时，命题（11.10.6）就是说，一个在概形意义下支配的族普遍地在概形意义下支配（相对于 $S$）。
+
+若各 $f_\lambda$ 是典范浸入 $Z_\lambda\to X$，也把族 $(f_\lambda)$ 相对于 $S$ 普遍地在概形意义下支配表述为：子预概形族 $(Z_\lambda)$ \emph{相对于 $S$ 在 $X$ 中普遍地在概形意义下稠密}。
+
+\egas{11.10.9}{定理}
+沿用（11.10.5）的记号。设 $X$ 为局部诺特的 $S$-预概形，各 $Z_\lambda$ 均在 $S$ 上平坦。对每个 $s\in S$，置 $X_s=X\times_S\Spec(k(s))$、$(Z_\lambda)_s=Z_\lambda\times_S\Spec(k(s))$、$(f_\lambda)_s=f_\lambda\times1:(Z_\lambda)_s\to X_s$。则 $(f_\lambda)$ 相对于 $S$ 普遍地在概形意义下支配，当且仅当对每个 $s\in S$，族 $((f_\lambda)_s)$ 均在概形意义下支配。
+
+\egas{11.10.10}{命题}
+设 $f:X\to S$ 为平坦且局部有限表示的态射，$U$ 为 $X$ 的开集。则 $U$ 相对于 $S$ 在 $X$ 中普遍地在概形意义下稠密，当且仅当对每个 $s\in S$，$U_s=U\cap X_s$ 在 $X_s$ 中在概形意义下稠密（等价地，$\operatorname{Ass}(\OO_{X_s})\subset U_s$）。

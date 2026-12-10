@@ -1,0 +1,109 @@
+% EGAIV.3.pdf 物理153／原印154。接（11.5.5.2）证明末。
+\subsection{平坦性沿任意态射的下降：底预概形为单支的情形}
+\egas{11.6.1}{定理}
+设 $A$ 为几何单支局部整环（$0$，23.2.1），$Y=\Spec(A)$，$f:X\to Y$ 为局部有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模。又设 $A'$ 为局部环，$u:A\to A'$ 为单射局部同态。置 $Y'=\Spec(A')$，$X'=X\times_Y Y'$，$f'=f_{(Y')}$，$\F'=\F\otimes_Y Y'$。设 $x\in X$ 的投影 $f(x)=y$ 为 $Y$ 的闭点，$x'\in X'$ 在 $X$ 与 $Y'$ 中的投影分别为 $x$ 与 $Y'$ 的闭点 $y'$。若 $\F'$ 在 $x'$ 处 $f'$-平坦，则 $\F$ 在 $x$ 处 $f$-平坦。
+
+问题在 $X$ 上是局部的，故可限于 $f$ 为有限表示的情形。分几步证明。
+
+\emph{I）归结到 $A$ 和 $A'$ 为整闭局部环的情形。}
+因 $u$ 单射且 $A$ 为整环，$A'$ 中有素理想 $\mathfrak p'$ 使 $u^{-1}(\mathfrak p')=0$（$0_{\mathrm I}$，1.5.8）。于是复合 $A\to A'\to A''=A'/\mathfrak p'$ 是单射局部同态。置 $Y''=\Spec(A'')$，$X''=X'\otimes_{A'}A''=X\times_Y Y''$，$\F''=\F'\otimes_{A'}A''$，则在 $X''$ 中位于 $x'$ 之上的点处，$\F''$ 是 $Y''$-平坦的（2.1.4）。必要时以 $A''$ 代 $A'$，并用（I，3.4.7），可先假设 $A'$ 为整环。若 $K'$ 为其分式域，则 $K'$ 内存在支配 $A'$ 的赋值环 $B'$。复合 $A\to A'\to B'$ 是单射局部同态，如上可用 $B'$ 代替 $A'$。故可设局部环 $A'$ 整闭，且 $A$ 是受 $A'$ 支配的局部子环。
+
+% 物理154／原印155
+设 $A_1$ 是 $A$ 的整闭包，显然 $A\subset A_1\subset A'$，由假设 $A_1$ 为局部环。若 $\mathfrak m,\mathfrak m_1,\mathfrak m'$ 为 $A,A_1,A'$ 的极大理想，则 $\mathfrak m\subset\mathfrak m_1\subset\mathfrak m'$。事实上，由于 $A_1$ 是局部环，$\mathfrak m_1$ 是它在 $\mathfrak m$ 之上的唯一素理想（布尔巴基，《交换代数》，第V章，§2，第1目，命题1）。而 $\mathfrak m'\cap A=\mathfrak m$，故 $\mathfrak m'\cap A_1\cap A=\mathfrak m$，从而 $\mathfrak m'\cap A_1=\mathfrak m_1$。置 $Y_1=\Spec(A_1)$，$X_1=X\times_Y Y_1$，$f_1=f_{(Y_1)}$，$\F_1=\F\otimes_Y Y_1$，并设 $x_1$ 为 $x'$ 在 $X_1$ 中的投影。以 $y_1$ 记 $Y_1$ 的唯一闭点，于是 $y_1=f_1(x_1)$。由假设，$\Spec(k(y_1))\to\Spec(k(y))$ 为根式态射。由纤维的传递性（I，3.6.4）及（I，3.5.7），$f_1^{-1}(y_1)\to f^{-1}(y)$ 也为根式态射。特别地，$x_1$ 是 $X_1$ 中在 $X$ 及 $Y_1$ 中的投影分别为 $x$ 及 $y_1$ 的唯一点。我们又已见 $y_1$ 为 $Y_1$ 中投影到 $y$ 的唯一点，故 $x_1$ 是 $X_1$ 中投影到 $x$ 的唯一点。若能证明 $\F_1$ 在 $x_1$ 处 $f_1$-平坦，就可用（11.5.5）得出结论。这样便归结到 $A$ 也整闭的情形。
+
+\emph{II）归结到 $A$ 与 $A'$ 是整闭的有限型 $\mathbb Z$-代数的局部环的情形。}
+$A'$ 是其有限型（整）$\mathbb Z$-子代数 $B'_\lambda$ 的滤过归纳极限；而 $A'$ 整闭，且有限型 $\mathbb Z$-代数的整闭包仍是有限型 $\mathbb Z$-代数（7.8.3）。可见 $A'$ 是其整闭有限型 $\mathbb Z$-子代数 $B'_\lambda$ 的归纳极限。置 $\mathfrak m'_\lambda=\mathfrak m'\cap B'_\lambda$，则 $A'$ 也是受它支配的局部子环 $A'_\lambda=(B'_\lambda)_{\mathfrak m'_\lambda}$ 的归纳极限（5.13.3）。对每个 $\lambda$，$B'_\lambda\cap A$ 同样是其有限型 $\mathbb Z$-子代数 $B_{\alpha\lambda}$ 的归纳极限，所以 $A=\varinjlim_{\alpha,\lambda} B_{\alpha\lambda}$。如上，在此式中可先以 $B_{\alpha\lambda}$ 的整闭包（依假设包含于 $B'_\lambda\cap A$）代替它，再以局部环 $A_{\alpha\lambda}=(B_{\alpha\lambda})_{\mathfrak m_{\alpha\lambda}}$ 代替，其中 $\mathfrak m_{\alpha\lambda}=\mathfrak m\cap B_{\alpha\lambda}=\mathfrak m'_\lambda\cap B_{\alpha\lambda}$；从而 $A'_\lambda$ 和 $A$ 均支配 $A_{\alpha\lambda}$。
+
+置 $Y_{\alpha\lambda}=\Spec(A_{\alpha\lambda})$。由（8.9.1），存在充分大的指标对 $(\alpha,\lambda)$、有限型态射 $f_{\alpha\lambda}:X_{\alpha\lambda}\to Y_{\alpha\lambda}$ 及凝聚 $\OO_{X_{\alpha\lambda}}$-模 $\F_{\alpha\lambda}$，使得
+\[
+ X=X_{\alpha\lambda}\times_{Y_{\alpha\lambda}}Y,\qquad
+ f=f_{\alpha\lambda}\times 1_Y,\qquad
+ \F=\F_{\alpha\lambda}\otimes_{Y_{\alpha\lambda}}Y .
+\]
+若 $x_{\alpha\lambda}$ 是 $x$ 在 $X_{\alpha\lambda}$ 中的投影，则只须证明 $\F_{\alpha\lambda}$ 在 $x_{\alpha\lambda}$ 处 $f_{\alpha\lambda}$-平坦。由于 $A'$ 是各 $A'_\mu$（$\mu\geq\lambda$）的归纳极限，记 $Y'_\mu=\Spec(A'_\mu)$，则 $X'$ 为 $X'_{\alpha\mu}=X_{\alpha\lambda}\times_{Y_{\alpha\lambda}}Y'_\mu$ 的射影极限，并有 $\F'=\F'_{\alpha\mu}\otimes_{Y'_\mu}Y'$，其中 $\F'_{\alpha\mu}=\F_{\alpha\lambda}\otimes_{Y_{\alpha\lambda}}Y'_\mu$。由（11.2.6），可取充分大的 $\mu$，使 $\F'_{\alpha\mu}$ 在 $x'$ 的投影 $x'_\mu$ 处 $Y'_\mu$-平坦。再由 $A'_\mu$ 的构造，$x'_\mu$ 在 $Y'_\mu$ 中的投影是 $Y'_\mu$ 的闭点。
+
+\emph{III）归结到 $A'$ 的剩余域 $k'$ 为 $A$ 的剩余域 $k$ 的有限纯不可分扩张的情形。}
+首先，由于 $\mathbb Z$ 是雅各布森环，可重复（11.4.11）证明第I步的论证，从而归结到 $k'$ 是 $k$ 的有限扩张的情形。以下即作此假设。
+
+% 物理155／原印156
+令 $k''$ 为 $k'$ 中所含的 $k$ 的最大可分扩张，$k_1$ 为包含 $k''$ 的 $k$ 的有限伽罗瓦扩张。于是 $k''\otimes_k k_1$ 是若干与 $k_1$ 同构的域的直积。因 $k'$ 为 $k''$ 的纯不可分扩张，$k'\otimes_k k_1$ 是若干 $k_1$ 的纯不可分扩域的直积。有一个局部环 $A_1$，它是 $A$-代数且是有限型自由 $A$-模，使 $A_1/\mathfrak m A_1$ 与 $k_1$ 在 $k$ 上同构（$0_{\mathrm{III}}$，10.3.1.2）。具体地，可设 $k_1=k[T]/(r)$，其中 $r\in k[T]$ 为 $n$ 次首一不可约可分多项式。若 $R\in A[T]$ 是典范像为 $r$ 的首一多项式（故亦为 $n$ 次），可取 $A_1=A[T]/(R)$。若 $K$ 为 $A$ 的分式域，则 $R$ 在 $K[T]$ 中不可约且可分。故 $A_1$ 为整环，其分式域 $K_1=K[T]/(R)$ 为 $K$ 的可分扩域。此外，若 $t$ 为 $T$ 在 $A_1$ 中的典范像，则各 $t^j$（$0\le j<n$）为 $A$-模 $A_1$ 的一组基，在 $k_1$ 中的像为其在 $k$ 上的一组基；于是 $d=\det(\operatorname{Tr}_{A_1/A}(t^{i+j}))$ 是 $A$ 中在 $k$ 中的剩余类非零的元素，从而可逆。用（6.12.4.1，I）中的同一论证可知，态射 $\Spec(A_1)\to\Spec(A)$ 平坦且有正则纤维，故由（6.5.4，ii）得 $A_1$ 整闭。
+
+考虑 $A'_1=A'\otimes_A A_1$。它是有限型自由 $A'$-模，因而为半局部环（布尔巴基，《交换代数》，第IV章，§2，第5目，命题9的推论3）。有限 $A'$-代数 $A'_1$ 的所有极大理想都位于 $A'$ 的极大理想 $\mathfrak m'$ 之上，因而都包含 $\mathfrak m A'_1$。但 $A'_1/\mathfrak m A'_1=(A'/\mathfrak m A')\otimes_k k_1$；因 $k_1/k$ 有限可分，$A'_1/\mathfrak m A'_1$ 的根基为 $(\mathfrak m'/\mathfrak m A')\otimes_k k_1$（布尔巴基，《代数》，第VIII章，§7，第2目，命题3的推论2）。设 $\mathfrak n_i$（$1\le i\le r$）为 $A'_1$ 的极大理想。域 $A'_1/\mathfrak n_i$ 就是 $k'\otimes_k k_1$ 的各直积分量，因而是 $k_1$ 的有限纯不可分扩域。又因 $A\to A'$ 单射且 $A_1$ 在 $A$ 上平坦，$A_1\to A'_1$ 也单射。典范同态 $A'_1\to\prod_{i=1}^r (A'_1)_{\mathfrak n_i}$ 本身单射（布尔巴基，《交换代数》，第II章，§3，第3目，定理1），故复合 $A_1\to\prod_{i=1}^r (A'_1)_{\mathfrak n_i}$ 单射。由于 $A_1$ 为整环，同态 $A_1\to(A'_1)_{\mathfrak n_i}$ 的核只有有限多个，它们的交为零，故至少有一个核为零。换言之，存在 $B_1=(A'_1)_{\mathfrak n_i}$ 使 $A_1\to B_1$ 是单射局部同态。
+
+置 $Y'_1=\Spec(B_1)$，$X'_1=X'\times_{Y'}Y'_1$。在 $X'_1$ 上位于 $x'$ 之上的一切点处，$\F'_1=\F'\otimes_{Y'}Y'_1$ 为 $Y'_1$-平坦。又 $B_1$ 的极大理想为位于 $\mathfrak m'$ 之上的唯一素理想，因而这些点在 $Y'_1$ 中的投影均为其闭点 $y'_1$。取其中一点 $x'_1$。另一方面，置 $Y_1=\Spec(A_1)$，$X_1=X\times_Y Y_1$，$\F_1=\F\otimes_Y Y_1$。若 $x_1$ 为 $x'_1$ 在 $X_1$ 中的投影，则 $x_1$ 在 $X$ 中的投影为 $x$，在 $Y_1$ 中的投影为闭点 $y_1$。若能证明 $(\F_1)_{x_1}$ 是平坦的 $\OO_{y_1}$-模，便可推出 $\F_x$ 是平坦的 $\OO_y$-模。事实上 $\OO_{y_1}$ 在 $\OO_y$ 上平坦，故 $(\F_1)_{x_1}$ 在 $\OO_y$ 上平坦（$0_{\mathrm I}$，6.2.1）。另一方面 $(\F_1)_{x_1}=\F_x\otimes_{\OO_x}\OO_{x_1}$，且 $\OO_{x_1}$ 在 $\OO_x$ 上忠实平坦，因此 $\F_x$ 在 $\OO_y$ 上平坦（2.2.11，iii）。又 $X'_1=X_1\times_{Y_1}Y'_1$，$\F'_1=\F_1\otimes_{Y_1}Y'_1$，故已归结到以 $A_1,B_1$ 分别代替 $A,A'$ 的（11.6.1）的情形。
+
+% 物理156／原印157
+\emph{IV）证明的结束。}
+我们终于只须在下列附加假设下证明（11.6.1）：
+（i）$A,A'$ 为有限型 $\mathbb Z$-代数的局部环（故为卓越环，见（7.8.3））；
+（ii）$A$ 整闭；
+（iii）$A'$ 的剩余域 $k'$ 是 $A$ 的剩余域 $k$ 的有限纯不可分扩张。
+由（7.8.3）和（2.3.8），在（i）、（ii）下，若 $\mathfrak m,\mathfrak m'$ 分别为 $A,A'$ 的极大理想，则 $A$ 的 $\mathfrak m$-进拓扑由 $A'$ 的 $\mathfrak m'$-进拓扑诱导，故完备化 $\widehat u:\widehat A\to\widehat{A'}$ 是单射同态。另一方面，由于 $\Spec(k')\to\Spec(k)$ 为根式态射，$f'^{-1}(y')\to f^{-1}(y)$ 也是根式态射（I，3.5.7）。故 $X'$ 中在 $X$ 及 $Y'$ 中的投影分别为 $x$ 及 $y'$ 的点 $x'$ 唯一。现在应用（11.5.2）即得所证。
+
+\egas{11.6.2}{推论}
+设 $A$ 为单支局部整环，$Y=\Spec(A)$，$f:X\to Y$ 为局部有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模。设 $A'$ 为局部环，$A\to A'$ 为单射局部同态。置 $Y'=\Spec(A')$，$X'=X\times_Y Y'$，$f'=f_{(Y')}$，$\F'=\F\otimes_Y Y'$。设 $x\in X$ 的投影 $y=f(x)$ 为 $Y$ 的闭点。假设对 $X'$ 中在 $X$ 与 $Y'$ 中的投影分别为 $x$ 与 $Y'$ 的闭点 $y'$ 的\emph{一切}点 $x'$，$\F'$ 在 $x'$ 处 $f'$-平坦。则 $\F$ 在 $x$ 处 $f$-平坦。
+
+事实上，重复（11.6.1）证明的第I步可知（记号同上），若在 $X_1$ 中投影到 $X,Y_1$ 的点分别为 $x,y_1$ 的所有点 $x_1$ 处，$\F_1$ 都 $f_1$-平坦，则 $\F$ 在 $x$ 处 $f$-平坦。因而归结到 $A$ 整闭、从而几何单支的情形，此时结论由（11.6.1）得出。
+
+\subsection{反例}
+\egap{11.7.1}
+先设 $A$ 为阿廷局部环，（11.4.11）的各项假设中唯独关于 $A$ 的剩余域 $k$ 的条件（ii）未予假定。我们要说明，此时（11.4.11）的结论可能不成立。设域 $k$ 有次数 $[k':k]>1$ 的伽罗瓦扩张 $k'$，以 $\Gamma$ 记其伽罗瓦群。设 $A$ 是以 $1,a,b$ 为基的 $k$-代数，乘法表为 $a^2=ab=ba=b^2=0$。于是 $A$ 为阿廷局部环，其极大理想 $\mathfrak m=ka+kb$ 的平方为零。置 $A'=A\otimes_k k'$；它是以 $1,a,b$ 为基的 $k'$-代数，也是阿廷局部环，极大理想 $\mathfrak m'=k'a+k'b=\mathfrak m A'$ 的平方为零。$A$ 典范地视为 $A'$ 的子环。取 $\gamma\in k'\setminus k$，记 $\mathfrak J$ 为 $\mathfrak m'$ 中由 $a+\gamma b$ 张成的 $k'$-向量子空间。显然 $\mathfrak J$ 为 $A'$ 的理想。
+
+置 $B=A'/\mathfrak J$，它是阿廷环，作为 $A$-模却不平坦。否则，$B$ 将为自由 $A$-模（布尔巴基，《交换代数》，第II章，§3，第2目，命题5的推论2）。$A'$ 也是自由 $A$-模，而典范同态 $A'/\mathfrak m A'\to B/\mathfrak m B$ 双射，故典范同态 $A'\to B=A'/\mathfrak J$ 亦将双射（同上，第2目，命题6的推论），矛盾。
+
+% 物理157／原印158
+换言之，若 $Y=\Spec(A)$，$X=\Spec(B)$，则 $\OO_X$ 在 $X$ 的唯一点 $x$ 处不 $Y$-平坦。但置 $A_1=B$，$Y_1=\Spec(A_1)$，并考虑典范同态 $A\to A_1$；它是局部同态且因 $\mathfrak J\cap A=0$ 而单射。置 $B_1=B\otimes_A A_1=B\otimes_A B$，我们将看到，在 $X_1=X\times_Y Y_1=\Spec(B_1)$ 的某一点处，$\OO_{X_1}$ 是 $Y_1$-平坦的。为此注意
+\[
+ B\otimes_A B=(A'\otimes_A A')/
+ \bigl(\operatorname{Im}(\mathfrak J\otimes_A A')+
+       \operatorname{Im}(A'\otimes_A\mathfrak J)\bigr).
+\]
+$C'=A'\otimes_A A'$ 的结构容易求出。考虑积 $A$-代数 $C=\prod_{\sigma\in\Gamma}A'_\sigma$，其中每个 $A'_\sigma=A'$，以及典范映射 $\varphi:C'\to C$，由 $\varphi(x\otimes y)=(\sigma(x)y)_{\sigma\in\Gamma}$ 给出（$\Gamma$ 典范地作用于 $A'$）。取商所得同态 $C'/\mathfrak m C'\to C/\mathfrak m C$ 正是典范同态 $k'\otimes_k k'\to\prod_{\sigma}k'_\sigma$（每个 $k'_\sigma=k'$）。后者是双射（布尔巴基，《代数》，第VIII章，§8，命题4），故 $\varphi$ 亦双射，因为 $C',C$ 均为自由 $A$-模（布尔巴基，《交换代数》，第II章，§3，第2目，命题6的推论）。于是 $B\otimes_A B$ 为半局部 $A$-代数，它是局部 $A$-代数 $A'/(\sigma(\mathfrak J)+\mathfrak J)$ 的直积。对应于 $\Gamma$ 的恒等元的代数同构于 $A'/\mathfrak J$，从而为平坦 $A_1$-模。但因 $\gamma\notin k$，至少有一个 $\sigma\in\Gamma$ 使 $\sigma(\mathfrak J)\ne\mathfrak J$；这时 $\sigma(\mathfrak J)+\mathfrak J=\mathfrak m'$。$A'/\mathfrak m'$ 是 $A'/\mathfrak J$ 模非零理想的商，故不是平坦的 $(A'/\mathfrak J)$-模。
+
+\egap{11.7.2}
+现说明，若不再假设 $f$ 固有，（11.5.4）的结论即会失效（因而若不再假设 $g$ 固有，（11.5.3）更会失效）。设 $k$ 为域，$A_0$ 为多项式环 $k[S,T]$，$A=A_0/A_0ST$。于是 $Y=\Spec(A)$ 是仿射平面 $\mathbf V_k^2=\Spec(A_0)$ 中由两条“坐标轴”构成的可约曲线。环 $A$ 有两个极小素理想 $\mathfrak p_1=A_0S/A_0ST$、$\mathfrak p_2=A_0T/A_0ST$。因 $A$ 约化，它典范地嵌入 $B=B_1\oplus B_2$，其中 $B_1=A/\mathfrak p_1$，$B_2=A/\mathfrak p_2$。且 $B_1$ 与 $k[T]$ 等同，$B_2$ 与 $k[S]$ 等同，因而均为整闭整环。故 $Z=\Spec(B)$ 正是 $Y$ 关于 $R(Y)$ 的正规化（II，6.3.8），它是两个概形 $Z_1=\Spec(B_1)$ 与 $Z_2=\Spec(B_2)$ 的和。以 $y$ 记 $Y$ 的“二重点”，对应于 $A$ 的极大理想 $\mathfrak m=\mathfrak p_1+\mathfrak p_2$。以 $z_1,z_2$ 记 $Z$ 中投影到 $y$ 的点，分别对应于 $B_1,B_2$ 的极大理想 $\mathfrak m_1=(T)$、$\mathfrak m_2=(S)$。
+
+记 $X$ 为 $Z$ 在 $z_2$ 的补集上诱导的子预概形。于是 $X=\Spec(B_1\oplus(B_2)_S)$。同态 $A\to A'=B_1\oplus(B_2)_S$ 显然单射，然而相应的态射 $f:X\to Y$ 不是闭态射（$Z_2\setminus\{z_2\}$ 在 $X$ 中闭，而 $f(Z_2\setminus\{z_2\})$ 在 $Y$ 中不闭），因此更不固有。现在证明 $f$ 在 $z_1$ 处不平坦。只须证明（$0_{\mathrm I}$，6.6.2）$\OO_{z_1}$ 不是忠实平坦的 $\OO_y$-模，为此只须说明典范同态 $\OO_y\to\OO_{z_1}$ 不单射；这由 $\OO_{z_1}$ 为整环而 $\OO_y$ 有零因子即知。但是第一投影 $p:X\times_Y X\to X$ 却是同构。事实上，$B_1\otimes_A B_1=(A/\mathfrak p_1)\otimes_A(A/\mathfrak p_1)=A/\mathfrak p_1$，同理 $(B_2)_S\otimes_A(B_2)_S=(B_2\otimes_A B_2)_S=(B_2)_S$，又 $B_1\otimes_A(B_2)_S=0$，因为 $S$ 在 $B_1$ 中的典范像为零。
+
+\egap{11.7.3}
+上一例可作推广。设 $Y$ 为域 $k$ 上的约化代数曲线，只具有一个“普通二重点”$y$（后文将一般地定义这一概念），又设 $Z$ 为其正规化。因此态射 $g:Z\to Y$ 有限，限制在 $Z\setminus g^{-1}(y)$ 上给出到 $Y\setminus\{y\}$ 的同构，且 $g^{-1}(y)$ 只含两个“单点”$z_1,z_2$。此外，作为预概形，$g^{-1}(y)$ 为 $\Spec(k(z_1))$ 与 $\Spec(k(z_2))$ 的和，二者均典范同构于 $\Spec(k(y))$。令 $X$ 为 $Z$ 在开集 $Z\setminus\{z_2\}$ 上诱导的子预概形，$f:X\to Y$ 为 $g$ 在 $X$ 上的限制。$f$ 不固有，否则典范嵌入 $j:X\to Z$ 亦将固有（II，5.4.3），而它不是闭态射。$f$ 是根式态射，因为对每个 $y'\in Y$，纤维 $f^{-1}(y')$ 仅含一点 $x'$，且 $k(y')\to k(x')$ 是同构。因此，对角态射 $\Delta_f:X\to X\times_Y X$ 为双射（1.7.7.1）。另一方面，$f$ 非分歧（17.4.2，$\mathrm d'$），所以 $\Delta_f$ 为开浸入（17.4.2，b）。故 $\Delta_f$ 为同构，第一投影 $p:X\times_Y X\to X$ 为其逆同构。
+
+然而 $f$ 在 $z_1$ 处不平坦；否则 $\OO_{z_1}$ 将为忠实平坦的 $\OO_y$-模（$0_{\mathrm I}$，6.6.2）。而 $\OO_y$ 有两个不同的极小素理想 $\mathfrak p_1,\mathfrak p_2$（对应于 $Y$ 在 $y$ 处的两条“分支”），则 $\OO_{z_1}$ 中必有两个素理想，在 $u:\OO_y\to\OO_{z_1}$ 下的逆像分别为 $\mathfrak p_1,\mathfrak p_2$（$0_{\mathrm I}$，6.5.1）。这是荒谬的，因为 $\OO_{z_1}$ 仅有两个不同的素理想，即零理想与极大理想 $\mathfrak m_1$，而 $u^{-1}(\mathfrak m_1)$ 是 $\OO_y$ 的极大理想 $\mathfrak m$。
+\transnote{本段“两不同极小素理想”是原印说法；若 $Y$ 不可约，$\OO_y$ 本身是整环，二分支应在此分裂普通二重点的完备局部环中辨认（参见紧接的（11.7.4））。结论仍成立：若 $f$ 在 $z_1$ 处平坦，则这个局部有限表示的非分歧态射在 $z_1$ 的一个邻域上为平展态射；该限制又为根式态射，故是开浸入，从而 $\OO_y\simeq\OO_{z_1}$，与普通二重点和单点的局部环分别为非正则和正则矛盾。}
+
+\egap{11.7.4}
+注意，若 $Y$ 不可约，上一例中的同态 $u$ 就是单射（例如可取“带二重点的三次曲线”$Y=\Spec(k[S,T]/(S(S^2+T^2)-(S^2-T^2)))$）。事实上，用 $y$ 的一个仿射邻域代替 $Y$ 后，可设 $Y=\Spec(A)$ 且 $A$ 为整环，于是 $Z=\Spec(B)$，其中 $B$ 为 $A$ 的整闭包。因 $B,\OO_y,\OO_{z_1}$ 此时均可视为 $A$ 的分式域的子环，$u$ 显然单射。
+
+% 物理158／原印159
+但同态 $\widehat u:\widehat{\OO}_y\to\widehat{\OO}_{z_1}$ 不单射，因为 $\widehat{\OO}_{z_1}$ 是局部整环（$z_1$ 为单点），而 $\widehat{\OO}_y$ 有两个不同的极小素理想（对应于 $Y$ 的两条“分支”），因而有零因子。这说明在（11.5.2）中，即使 $A'$ 为局部环，也不能以 $u$ 本身单射代替 $\widehat u$ 单射的假设。事实上，只须沿用上述记号，取 $A=\OO_y$，$A'=\OO_{z_1}$，$Y=\Spec(A)$，$X=\Spec(A')$。（11.7.3）的论证仍表明第一投影 $p:X\times_Y X\to X$ 是同构，尽管 $f$ 在 $z_1$ 处不平坦。
+\transnote{所举三次曲线作分裂普通二点的例子时，可取 $k$ 的特征不为 $2$（例如 $k=\mathbb Q$）。特征 $2$ 时所写方程为 $(S-1)(S+T)^2$，不具所需性质。原印未限定例子的特征。}
+
+\egap{11.7.5}
+（11.7.2）与（11.7.3）的例子解释了（11.6.1）和（11.6.2）中对单支局部环的限制。现说明在（11.6.1）中不能减弱关于 $A$ 的假设，仅令 $A$ 单支。考虑完备局部整环 $A=\mathbb R[[U,V]]/(U^2+V^2)$，它单支而非几何单支（6.15.11）。\transnote{原印作（6.5.11）。第四分册的作者勘误清单三A（原印第346页）订为（6.15.11）。}由该处可知，若 $u,v$ 为 $U,V$ 在 $A$ 中的像，$A$ 的整闭包为 $\overline A=A[t]$，其中 $t=v/u$，$t^2=-1$，故 $\overline A$ 同构于 $\mathbb C[[U]]$。置 $Y=\Spec(A)$、$X=\Spec(\overline A)$（$Y$ 的正规化，见（II，6.3.8）），$y,x$ 分别为 $Y,X$ 的闭点。我们要说明，对适当的局部 $A$-代数 $A'$，若 $Y'=\Spec(A')$，$X'=X\times_Y Y'$，以 $y'$ 记 $Y'$ 的闭点，则 $\OO_{X'}$ 在 $X'$ 中投影至 $X,Y'$ 的点分别为 $x,y'$ 的\emph{某一}点处 $Y'$-平坦，却并非在具有这两个投影的\emph{一切}点处都 $Y'$-平坦。显然由此可见 $\OO_X$ 在 $x$ 处不 $Y$-平坦（2.1.4）（这一点原来也显然，因为 $\overline A$ 不是自由 $A$-模）。
+
+设 $B=A\otimes_{\mathbb R}\mathbb C$，它同构于 $\mathbb C[[U,V]]/((U+iV)(U-iV))$。$B$ 有两个极小素理想 $\mathfrak p',\mathfrak p''$，分别由 $u+iv,u-iv$ 生成，且 $\mathfrak n=\mathfrak p'+\mathfrak p''$ 是完备局部环 $B$ 的极大理想。置 $\overline B=\overline A\otimes_{\mathbb R}\mathbb C$。$\overline B$ 为两个同构于 $\mathbb C[[U]]$ 的代数的直积，两分量由幂等元
+\[
+ e'=(1\otimes1+t\otimes i)/2,\qquad e''=(1\otimes1-t\otimes i)/2
+\]
+给出。由于 $A\to\overline A$ 单射，$B\to\overline B$ 也单射，并且在此单射下 $u+iv$ 和 $u-iv$ 的像分别为 $ue'$ 和 $ue''$。\transnote{原印此处作 $ue'$ 与 $ue''$。按同段所定义的 $e',e''$ 以及 $v=ut$，实际的像为 $2ue'$ 与 $2ue''$；$2$ 为单位，故原文随后的直积分解不受影响。}立刻可见 $\overline B$ 典范地等于 $(B/\mathfrak p')\oplus(B/\mathfrak p'')$。现在取 $A'$ 为局部环 $B/\mathfrak p'$，则 $\overline A\otimes_A A'$ 可与 $\overline B\otimes_B A'$ 等同。又
+\[
+ (B/\mathfrak p')\otimes_B(B/\mathfrak p')=B/\mathfrak p',
+ \qquad (B/\mathfrak p')\otimes_B(B/\mathfrak p'')=B/\mathfrak n ,
+\]
+所以 $\overline A\otimes_A A'$ 同构于 $A'\oplus(B/\mathfrak n)$。这就证明了我们的断言，因为 $B/\mathfrak n=A'/(\mathfrak n/\mathfrak p')$ 不是平坦 $A'$-模（否则它将是自由 $A'$-模，见布尔巴基，《交换代数》，第II章，§3，第2目，命题5的推论2；这是荒谬的）。
+
+\subsection{平坦性的一个赋值判据}
+\egas{11.8.1}{定理}
+设 $f:X\to Y$ 为局部有限表示态射，$\F$ 为有限表示的拟凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。假设局部环 $\OO_y$ 为整环（相应地，为约化诺特环）。则 $\F$ 在 $x$ 处 $f$-平坦的充要条件是：对每个赋值环（相应地，每个离散赋值环）$A'$ 及每个局部同态 $\OO_y\to A'$，下述条件成立。置 $Y'=\Spec(A')$，$X'=X\times_Y Y'$，$f'=f_{(Y')}$，则在 $X'$ 中投影至 $X$ 与 $Y'$ 的点分别为 $x$ 与 $Y'$ 的闭点 $y'$ 的一切点 $x'$ 处，$\OO_{X'}$-模 $\F'=\F\otimes_Y Y'$ 都 $f'$-平坦。
+
+此条件显然必要（2.1.4），只须证其充分。显然（I，3.6.5）及（I，2.4.4）使我们可限于 $Y=\Spec(A)$ 为局部环 $A$ 的谱、$y$ 为 $Y$ 的闭点的情形。
+
+（i）\emph{$A$ 为整环的情形。}设 $K$ 为 $A$ 的分式域，$A_1$ 为 $A$ 的整闭包。置 $Y_1=\Spec(A_1)$，$X_1=X\times_Y Y_1$，$f_1=f_{(Y_1)}$。依（11.5.5），只须证明 $\F_1=\F\otimes_Y Y_1$ 在 $X_1$ 中投影到 $x$ 的每一点 $x_1$ 处均 $f_1$-平坦。若 $f_1(x_1)=y_1$，则与 $y_1$ 对应的素理想为 $\mathfrak m_1$，它在 $A$ 上的迹为与 $y$ 对应的 $\mathfrak m$（而且 $\mathfrak m_1$ 必为极大理想）。取支配 $\OO_{y_1}=(A_1)_{\mathfrak m_1}$ 的 $K$ 的赋值环 $A'$。同态 $A\to\OO_{y_1}$ 为局部同态，故 $A\to A'$ 亦然。此时至少有一点 $x'\in X'$，其在 $X_1$ 和 $Y'$ 中的投影分别为 $x_1$ 和 $y'$（I，3.4.7）。由假设 $\F'$ 在 $x'$ 处 $f'$-平坦，而 $\OO_{y_1}$ 整闭，故可用（11.6.1）得 $\F_1$ 在 $x_1$ 处 $f_1$-平坦；定理在此情形获证。
+
+% 物理159／原印160
+（ii）\emph{$A$ 为约化诺特环的情形。}令 $\mathfrak p_i$（$1\le i\le m$）为 $A$ 的各极小素理想。因 $A$ 约化，$A$ 典范地视为各诺特局部环 $A_i=A/\mathfrak p_i$ 的积的子环。置 $Y_i=\Spec(A_i)$，$X_i=X\times_Y Y_i$，$f_i=f_{(Y_i)}$。由（11.5.2），只须证明对每个 $i$，在 $X_i$ 中分别投影至 $X$ 的点 $x$ 及 $Y_i$ 的闭点 $y_i$ 的一切点 $x_i$ 处，$\F_i=\F\otimes_Y Y_i$ 均 $f_i$-平坦。由于 $A_i$ 为诺特局部整环，其分式域 $K_i$ 中存在包含 $A_i$ 的子环 $A_i''$，它是有限 $A_i$-代数（故为诺特半局部环），其各局部环均几何单支（（6.15.5）及（$0$，23.2.5））。由于 $A_i''$ 的极大理想必位于 $A_i$ 的极大理想之上，由（I，3.4.7）及（11.5.2），只须置 $Y_i''=\Spec(A_i'')$，$X_i''=X\times_Y Y_i''$，$f_i''=f_{(Y_i'')}$，证明在 $X_i''$ 中投影至 $X$ 及 $Y_i''$ 的点分别为 $x$ 与 $Y_i''$ 的闭点 $y_i''$ 的一切点 $x_i''$ 处，$\F_i''=\F\otimes_Y Y_i''$ 均 $f_i''$-平坦。取一个支配 $A_i''$ 的 $K_i$ 的离散赋值环 $A'$，\transnote{原印作“支配 $A_i''$”。$A_i''$ 上文只保证为半局部环，此处对每个所取的 $y_i''$，应用的是支配其局部环 $\OO_{Y_i'',y_i''}$ 的离散赋值环。若局部环本身是域，则域上的平坦性直接成立。}并取 $X'$ 中在 $X_i''$ 与 $Y'$ 中的投影分别为 $x_i''$ 与 $y'$ 的一点 $x'$（I，3.4.7）。因为 $\OO_{y_i''}$ 几何单支，又可用（11.6.1），得到 $\F_i''$ 在 $x_i''$ 处 $f_i''$-平坦。
+
+\egas{11.8.2}{注}
+（i）在（11.8.1）的陈述中，只须假设关于 $\F'$ 的条件对完备且剩余域代数闭的赋值环 $A'$ 成立即可。事实上，每个赋值环 $A'$ 都受一个这样的环 $A''$ 支配（II，7.1.2）。若 $A'$ 是离散赋值环，还可取 $A''$ 亦为离散赋值环（$0_{\mathrm{III}}$，10.3.1）。
+
+（ii）若假设 $A$ 为诺特整环且它的完备化 $\widehat A$ 仍为整环，则（11.8.1）的证明可以简化。事实上，用 $X\otimes_A\widehat A$ 代替 $X$，仿照（11.5.3）的证明，可归结到 $A=\OO_y$ 为整的诺特完备局部环时证明（11.8.1）。由（II，7.1.7）知，这样的环 $A$ 受一个完备离散赋值环支配，故结论直接由（11.5.2）得出。

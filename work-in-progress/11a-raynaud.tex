@@ -1,0 +1,226 @@
+% EGA IV.3，物理125／原印126页，下接（11.2.8）的证明。
+下面的定理推广（11.2.6.1，ii）。
+
+\egas{11.2.9}{定理（雷诺，Raynaud）}
+设 $A_0$ 为环，$(A_\lambda)_{\lambda\in L}$ 为 $A_0$-代数的滤过归纳系，$B_0$ 为有限表示的 $A_0$-代数，$\frJ_0$ 为 $B_0$ 的有限型理想，$M_0$ 为有限表示的 $B_0$-模。置
+\[
+\begin{aligned}
+ B_\lambda&=B_0\otimes_{A_0}A_\lambda,& \frJ_\lambda&=\frJ_0 B_\lambda,\qquad
+ M_\lambda=M_0\otimes_{A_0}A_\lambda=M_0\otimes_{B_0}B_\lambda,\\
+ A&=\ilim A_\lambda,& B&=\ilim B_\lambda=B_0\otimes_{A_0}A,\\
+ \frJ&=\frJ_0B,& M&=\ilim M_\lambda=M_0\otimes_{A_0}A=M_0\otimes_{B_0}B .
+\end{aligned}
+\]
+要使 $\operatorname{gr}_{\frJ}^{\bullet}(M)$ 为平坦 $A$-模，充要条件是存在 $\lambda$ 使 $\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)$ 为平坦 $A_\lambda$-模。此时，典范同态
+\begin{equation}
+\left\{\begin{aligned}
+\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)\otimes_{A_\lambda} A
+ &\longrightarrow \operatorname{gr}_{\frJ}^{\bullet}(M),\\
+\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)\otimes_{A_\lambda} A_\mu
+ &\longrightarrow \operatorname{gr}_{\frJ_\mu}^{\bullet}(M_\mu)
+ \qquad(\lambda\leq\mu)
+\end{aligned}\right.
+\tag{11.2.9.1}
+\end{equation}
+均为双射，并且对 $\lambda\leq\mu$，$\operatorname{gr}_{\frJ_\mu}^{\bullet}(M_\mu)$ 是平坦 $A_\mu$-模。\transnote{第三分册原印第126页倒数第三行作 $A_\lambda$，依第四分册勘误清单三A对（11.2.9）的订正改为 $A_\mu$。}
+
+先证条件充分，只须证明（11.2.9.1）为双射。这由下述引理得出。
+
+% 物理126／原印127
+\egas{11.2.9.2}{引理}
+设 $A$ 为环，$B$ 为 $A$-代数，$M$ 为 $B$-模，$\frJ$ 为 $B$ 的理想。设 $A'$ 为 $A$-代数，置
+$B'=B\otimes_A A'$、$M'=M\otimes_A A'=M\otimes_B B'$、$\frJ'=\frJ B'$。
+若 $\operatorname{gr}_{\frJ}^{\bullet}(M)$ 是平坦 $A$-模，则典范同态
+\[
+ (\operatorname{gr}_{\frJ}^{\bullet}(M))\otimes_A A'
+ \longrightarrow \operatorname{gr}_{\frJ'}^{\bullet}(M')
+\]
+为双射。
+
+事实上，假设对 $k\geq0$，$\frJ^kM/\frJ^{k+1}M$ 都是平坦 $A$-模。由（$0_{\mathrm I}$，6.1.2）对 $k$ 归纳，首先得到 $M/\frJ^{k+1}M$ 为平坦 $A$-模。再由（$0_{\mathrm I}$，6.1.2），序列
+\[
+ 0\longrightarrow(\frJ^{k+1}M)\otimes_A A'\longrightarrow M\otimes_A A'
+ \longrightarrow (M/\frJ^{k+1}M)\otimes_A A'\longrightarrow0
+\]
+正合。换言之，$(\frJ^{k+1}M)\otimes_A A'$ 可与它在 $M'=M\otimes_A A'$ 中的典范像 $\frJ'^{\,k+1}M'$ 等同。另一方面，仍由（$0_{\mathrm I}$，6.1.2），序列
+\[
+ 0\longrightarrow (\frJ^{k+1}M)\otimes_A A'\longrightarrow
+ (\frJ^kM)\otimes_A A'\longrightarrow (\frJ^kM/\frJ^{k+1}M)\otimes_A A'\longrightarrow0
+\]
+正合，引理得证。
+
+以下分几步证明（11.2.9）的条件必要。
+
+\emph{I）归结到各 $A_\lambda$ 诺特的情形。}
+沿用（11.2.6.1）的归结 I）的做法与记号。只是首先要以 $A_0$ 的一个有限型 $A'_0$-子代数 $A''_0$ 代替 $A'_0$，使得若置 $B''_0=B'_0\otimes_{A'_0}A''_0$，则 $B''_0$ 有一个有限型理想 $\frJ''_0$，满足 $\frJ''_0B_0=\frJ_0$。为此，考虑 $A_0$ 的所有有限型 $A'_0$-子代数 $A'_\alpha$。它们构成滤过族，并且若置 $B'_\alpha=B'_0\otimes_{A'_0}A'_\alpha$，便有 $B_0=\ilim B'_\alpha$。因此存在指标 $\beta$，使 $\frJ_0$ 的一组有限生成元都为 $B'_\beta$ 的元素在 $B_0$ 中的像。取 $A''_0=A'_\beta$、$B''_0=B'_\beta$，并以这些元素生成的理想为 $\frJ''_0$。于是可设 $A_0$（从而 $B_0$）诺特。接着，如上述归结，定义滤过集 $H$ 及 $\xi\in H$ 所对应的 $A_\xi,B_\xi,M_\xi$，并对每个 $\xi\in H$ 置 $\frJ_\xi=\frJ_0B_\xi$。设已证明存在 $\xi=(\lambda,C_\lambda)$，使 $\operatorname{gr}_{\frJ_\xi}^{\bullet}(M_\xi)$ 为平坦 $C_\lambda$-模。由于 $M_\lambda=M_\xi\otimes_{C_\lambda}A_\lambda$，由（11.2.9.2）即得 $\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)$ 为平坦 $A_\lambda$-模。
+
+\emph{II）预备引理。}
+
+\egas{11.2.9.3}{引理}
+设 $A$ 为环，$B=\bigoplus_{i\geq0}B_i$ 为非负分次 $A$-代数，$M=\bigoplus_{i\in\mathbb Z}M_i$ 为分次 $B$-模。假定 $B_0$ 为局部环，且每个 $M_i$ 均为有限型 $B_0$-模。以 $\mathfrak q$ 记 $B_0$ 的极大理想 $\mathfrak m$ 在 $A$ 中的原像。则 $M$ 为有限型 $B$-模，当且仅当 $M\otimes_A k(\mathfrak q)$ 为有限型 $(B\otimes_A k(\mathfrak q))$-模。
+
+必要性显然。为证充分性，注意 $B_0$（从而 $B$）是 $A_{\mathfrak q}$-代数，故可用 $A_{\mathfrak q}$ 代替 $A$，即设 $A$ 也是局部环，且其极大理想为 $\mathfrak q$。由假设，存在整数 $N$ 使得典范同态
+\[
+ \bigoplus_{-N\leq i\leq N}(M_i\otimes_{B_0}B)\otimes_A k(\mathfrak q)
+ \longrightarrow M\otimes_A k(\mathfrak q)
+\]
+% 物理127／原印128
+为满射。也就是说，对每个整数 $n$，$k(\mathfrak q)$-模的典范同态
+\[
+ \bigoplus_{-N\leq i\leq N}(M_i\otimes_{B_0}B_{n-i})\otimes_A k(\mathfrak q)
+ \longrightarrow M_n\otimes_A k(\mathfrak q)
+\]
+为满射。因为 $M_n$ 为有限型 $B_0$-模，$B_0$ 为局部环，且 $\mathfrak qB_0\subseteq\mathfrak m$，中山引理表明每个典范同态
+\[
+ \bigoplus_{-N\leq i\leq N}(M_i\otimes_{B_0}B_{n-i})\longrightarrow M_n
+\]
+都是满射，所求得证。
+
+\egas{11.2.9.4}{推论}
+在（11.2.9.3）的假设下，另设每个 $B_i$ 与每个 $M_i$ 均为有限表示的 $B_0$-模，且 $M$ 为平坦 $A$-模。则 $M$ 为有限表示的 $B$-模，当且仅当 $M\otimes_A k(\mathfrak q)$ 为有限表示的 $(B\otimes_A k(\mathfrak q))$-模。
+
+若所给条件成立，由（11.2.9.3），$M$ 为有限型 $B$-模，故存在有限型分次自由 $B$-模 $L$（即有由齐次元素组成的一组有限基）和零次分次满同态 $u:L\to M$。令 $R=\Ker(u)$，它是分次 $B$-模。于是存在有限多个整数 $m_j$（$1\leq j\leq r$），使得对每个整数 $i$，$R_i$ 是满同态 $\bigoplus_{1\leq j\leq r}B_{i+m_j}\to M_i$ 的核。由对 $M_i$ 与 $B_i$ 的假设可知，$R_i$ 为有限型 $B_0$-模（布尔巴基，《交换代数》，第I章，§2，第8目，引理9）。为证明 $R$ 为有限型 $B$-模，注意由平坦性假设及（$0_{\mathrm I}$，6.1.2），序列
+\[
+ 0\longrightarrow R\otimes_A k(\mathfrak q)\longrightarrow L\otimes_A k(\mathfrak q)
+ \longrightarrow M\otimes_A k(\mathfrak q)\longrightarrow0
+\]
+正合。因而由假设（布尔巴基，同上），$R\otimes_A k(\mathfrak q)$ 为有限型 $(B\otimes_A k(\mathfrak q))$-模。对 $R$ 应用引理（11.2.9.3）即得结论。
+
+\emph{III）归结到转移同态 $\varphi_{\mu\lambda}:A_\lambda\to A_\mu$（$\lambda\leq\mu$）均为单射的情形。}
+设 $A'_\lambda$ 为 $A_\lambda$ 在典范同态 $\varphi_\lambda:A_\lambda\to A$ 下的像。显然各 $A'_\lambda$ 构成 $A$ 的诺特子环的归纳系，其归纳极限为 $A$，而转移同态 $A'_\lambda\to A'_\mu$（$\lambda\leq\mu$）均为单射。置
+$B'_\lambda=B_0\otimes_{A_0}A'_\lambda$、$\frJ'_\lambda=\frJ_0B'_\lambda$、$M'_\lambda=M_0\otimes_{A_0}A'_\lambda=M_\lambda\otimes_{A_\lambda}A'_\lambda$。
+仍有 $B=\ilim B'_\lambda$、$M=\ilim M'_\lambda$。设已证得存在 $\lambda$，使对 $\mu\geq\lambda$，$\operatorname{gr}_{\frJ'_\mu}^{\bullet}(M'_\mu)$ 为平坦 $A'_\mu$-模。设 $\mathfrak a_\lambda$ 为同态 $\varphi_\lambda$ 的核。它是诺特环 $A_\lambda$ 的有限型理想，由归纳极限的定义，存在 $\mu\geq\lambda$ 使 $\varphi_{\mu\lambda}(\mathfrak a_\lambda)=0$，即 $\varphi_{\mu\lambda}$ 有分解
+$A_\lambda\to A'_\lambda\to A_\mu$。于是可写
+$B_\mu=B'_\lambda\otimes_{A'_\lambda}A_\mu$、$\frJ_\mu=\frJ'_\lambda B_\mu$、$M_\mu=M'_\lambda\otimes_{A'_\lambda}A_\mu$。
+由（11.2.9.2）得 $\operatorname{gr}_{\frJ_\mu}^{\bullet}(M_\mu)$ 为平坦 $A_\mu$-模。
+
+\emph{IV）归结到 $B_0=A_0[T_1,\ldots,T_n]$ 且 $\operatorname{gr}_{\frJ_0}^{\bullet}(B_0)=B_0$ 的情形。}
+由假设，有限型 $A_0$-代数 $B_0$ 有一组生成元 $(t_i)_{1\leq i\leq n}$，使得指标 $i\leq m$ 的 $t_i$ 生成 $B_0$ 的理想 $\frJ_0$。令 $B'_0=A_0[T_1,\ldots,T_n]$
+% 物理128／原印129
+为多项式代数（故为诺特环），$\frJ'_0$ 为 $B'_0$ 中由 $i\leq m$ 的 $T_i$ 生成的理想。于是有满的 $A_0$-同态 $u_0:B'_0\to B_0$，将 $T_i$ 送到 $t_i$（$1\leq i\leq n$），因而 $u_0(\frJ'_0)=\frJ_0$。藉此可将 $M_0$ 看作有限型 $B'_0$-模。置
+\[
+\begin{aligned}
+ B'_\lambda&=B'_0\otimes_{A_0}A_\lambda=A_\lambda[T_1,\ldots,T_n],&
+ \frJ'_\lambda&=\frJ'_0B'_\lambda,\\
+ B'&=B'_0\otimes_{A_0}A=A[T_1,\ldots,T_n],&
+ \frJ'&=\frJ'_0B'.
+\end{aligned}
+\]
+于是 $\frJ'$ 由 $i\leq m$ 的 $T_i$ 生成。又显然，对每个整数 $k\geq0$，有 $\frJ'^{\,k}M=\frJ^kM$，且对一切 $\lambda$，有 $\frJ_\lambda'^{\,k}M_\lambda=\frJ_\lambda^kM_\lambda$。故作为 $A$-模有 $\operatorname{gr}_{\frJ'}^{\bullet}(M)=\operatorname{gr}_{\frJ}^{\bullet}(M)$，作为 $A_\lambda$-模有 $\operatorname{gr}_{\frJ'_\lambda}^{\bullet}(M_\lambda)=\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)$。因而证明中可分别以 $B',B'_\lambda,\frJ',\frJ'_\lambda$ 代替 $B,B_\lambda,\frJ,\frJ_\lambda$。并且由构造，$\operatorname{gr}_{\frJ'}^{\bullet}(B')$ 可与 $B'$ 等同，$\operatorname{gr}_{\frJ'_\lambda}^{\bullet}(B'_\lambda)$ 可与 $B'_\lambda$ 等同。
+
+\emph{V）证明 $\operatorname{gr}_{\frJ}^{\bullet}(M)$ 是有限表示的 $\operatorname{gr}_{\frJ}^{\bullet}(B)$-模。}
+以下设 $A_0$ 与各 $A_\lambda$ 均诺特，各转移同态 $A_\lambda\to A_\mu$ 均为单射，$B_0=A_0[T_1,\ldots,T_n]$，而 $\frJ_0$ 由 $i\leq m$ 的 $T_i$ 生成。于是环 $C_0=\operatorname{gr}_{\frJ_0}^{\bullet}(B_0)$ 可与 $B_0$ 等同，而 $C=\operatorname{gr}_{\frJ}^{\bullet}(B)$ 可与 $B$ 等同。下文起初只用到 $C=C_0\otimes_{A_0}A$。
+
+我们需要（6.9.3）的如下变例。
+
+\egas{11.2.9.5}{引理}
+设 $A_0$ 为诺特环，$B_0$ 为有限型 $A_0$-代数，$\frJ_0$ 为 $B_0$ 的理想，$M_0$ 为有限型 $B_0$-模。则有 $S_0=\Spec(A_0)$ 的子概形组成的序列 $(S_{0i})_{1\leq i\leq m}$，具有如下性质。
+
+$1^\circ$ 各 $S_{0i}$ 的底空间两两不交，且覆盖 $S_0$。
+
+$2^\circ$ 对每个 $i$，集合 $S_{0i}$ 在 $\bigcup_{j\geq i} S_{0j}$ 中开。
+
+$3^\circ$ 每个概形 $S_{0i}$ 均仿射。
+
+$4^\circ$ 以 $A_{0i}$ 记 $S_{0i}$ 的环，置 $B_{0i}=B_0\otimes_{A_0}A_{0i}$、$\frJ_{0i}=\frJ_0B_{0i}$，则 $\operatorname{gr}_{\frJ_{0i}}^{\bullet}(M_0\otimes_{A_0}A_{0i})$ 是平坦 $A_{0i}$-模。
+
+如（6.9.3），用诺特归纳法。若 $\mathfrak a_0$ 满足 $V(\mathfrak a_0)\ne S_0$，则可假设将 $A_0$ 换成 $A'_0=A_0/\mathfrak a_0$，将 $B_0,\frJ_0,M_0$ 分别换成 $B'_0=B_0\otimes_{A_0}A'_0$、$\frJ'_0=\frJ_0 B'_0$、$M_0\otimes_{A_0}A'_0$ 后引理成立。考虑 $A_0$ 的幂零根理想 $\mathfrak N_0$。显然只须把 $A_0$ 换成 $A_0/\mathfrak N_0$，并把 $B_0,\frJ_0,M_0$ 换成如上的相应对象来证明引理。因此可设 $A_0$ 约化。另一方面，$\operatorname{gr}_{\frJ_0}^{\bullet}(B_0)$ 为有限型 $A_0$-代数，$\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)$ 为有限型 $\operatorname{gr}_{\frJ_0}^{\bullet}(B_0)$-模。由泛平坦性定理（6.9.1），存在开集 $D(t_0)\subseteq S_0$，使得置 $A_{01}=(A_0)_{t_0}$ 后，$\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)\otimes_{A_0} A_{01}$ 为平坦 $A_{01}$-模。因 $A_{01}$ 为平坦 $A_0$-模，此模可与 $\operatorname{gr}_{\frJ_{01}}^{\bullet}(M_0\otimes_{A_0}A_{01})$ 等同，其中 $B_{01}=B_0\otimes_{A_0}A_{01}$，$\frJ_{01}=\frJ_0B_{01}$。$D(t_0)$ 在 $S_0$ 中的补集形如 $V(\mathfrak a_0)$，应用诺特归纳假设即得结论。
+
+保持上述记号，将引理用于当前情形。置 $U_{0i}=\bigcup_{j\leq i}S_{0j}$，它是 $S_0$ 的拟紧开集。于是有 $A_0$ 中的有限一族元素 $(f_{ik})_{1\leq i\leq m,\,1\leq k\leq n}$，使对每个 $i$，$U_{0i}$ 是 $D(f_{ik})$（$1\leq k\leq n$）的并。
+
+% 物理129／原印130
+$C_0$-模 $\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)$ 可由有限多个零次齐次元素生成，\transnote{原印第130页首段作“一次”，这里依定义改读为“零次”。取 $M_0$ 的一组 $B_0$-生成元，其在 $M_0/\frJ_0M_0$ 中的零次像即生成整个伴随分次模。}因此存在分次 $C_0$-模的满同态 $u_0:C_0^r\to\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)$。由于 $C=C_0\otimes_{A_0}A$，且典范同态 $\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)\otimes_{A_0}A\to\operatorname{gr}_{\frJ}^{\bullet}(M)$ 为满射，$u_0$ 给出分次 $C$-模的满同态
+\[
+ u:C^r\xrightarrow{u_0\otimes1_A}\operatorname{gr}_{\frJ_0}^{\bullet}(M_0)\otimes_{A_0} A
+ \longrightarrow \operatorname{gr}_{\frJ}^{\bullet}(M).
+\]
+于是只须证明分次 $C$-模 $Q=\Ker(u)$ 为有限型。
+
+\egas{11.2.9.6}{引理}
+在上述假设下，设 $\frK_0$ 为 $A_0$ 的理想，置
+\[
+\begin{gathered}
+ A'_0=A_0/\frK_0,\qquad B'_0=B_0\otimes_{A_0}A'_0=B_0/\frK_0B_0,\qquad
+ \frJ'_0=\frJ_0B'_0,\\
+ \frK=\frK_0 A,\qquad A'=A/\frK .
+\end{gathered}
+\]
+又设 $\operatorname{gr}_{\frJ'_0}^{\bullet}(M_0\otimes_{A_0} A'_0)$ 是平坦 $A'_0$-模。则 $Q$ 中有有限多个元素 $q_h$（$1\leq h\leq s$），使得对 $B$ 的每个包含 $\frK B$ 的素理想 $\mathfrak p$，各 $q_h$ 在 $Q_{\mathfrak p}$ 中的典范像生成 $C_{\mathfrak p}$-模 $Q_{\mathfrak p}$。
+
+先假定此引理已证。对于任一 $t_0\in A_0$，因 $(A_0)_{t_0}$ 为平坦 $A_0$-模，把 $A_0$ 换成 $(A_0)_{t_0}$，把 $B_0,\frJ_0,M_0,A_\lambda,A$ 换成 $(B_0)_{t_0},(\frJ_0)_{t_0},(M_0)_{t_0},(A_\lambda)_{t_0},A_{t_0}$，仍可应用引理。现在依次以各环 $(A_0)_{f_{ik}}$ 代替 $A_0$；$S_{0i}$ 在其开集 $S_{0i}\cap D(f_{ik})$ 上所诱导的子概形是 $D(f_{ik})$ 的闭子概形，以定义它的理想 $\frK_{ik}$ 代替 $\frK_0$。由（11.2.9.5），这些情形均满足（11.2.9.6）的平坦性假设。故对每一对 $(i,k)$，得到 $Q_{f_{ik}}$ 中有限多个元素 $(a_{ikh})_{1\leq h\leq l}$，使得对每个包含 $\frK_{ik} B_{f_{ik}}$ 的 $B_{f_{ik}}$ 的素理想 $\mathfrak p_{ik}$，这些元素在 $Q_{\mathfrak p_{ik}}$ 中的像生成这个 $C_{\mathfrak p_{ik}}$-模。取适当的整数 $d>0$，对一切指标 $i,k,h$ 可写 $a_{ikh}=b_{ikh}/f_{ik}^d$，其中 $b_{ikh}\in Q$。因各 $S_{0i}$ 覆盖 $S_0$，$B$ 的每个素理想 $\mathfrak p$ 在 $S_0$ 中的像都属于某个 $S_{0i}\cap D(f_{ik})$，故 $\mathfrak p$ 在 $B_{f_{ik}}$ 中的像 $\mathfrak p_{ik}$ 包含 $\frK_{ik} B_{f_{ik}}$。因为 $b_{ikh}$（$1\leq h\leq l$）在 $Q_{\mathfrak p_{ik}}=Q_{\mathfrak p}$ 中的像生成这个 $C_{\mathfrak p}$-模，故全部 $b_{ikh}$（$1\leq i\leq m,1\leq k\leq n,1\leq h\leq l$）生成 $C$-模 $Q$（布尔巴基，《交换代数》，第II章，§3，第3目，定理1）。
+
+还须证明引理（11.2.9.6）。置
+$C'=C\otimes_A A'=C/\frK C$、$B'=B\otimes_A A'$、$\frJ'=\frJ B'$、$M'=M\otimes_A A'$。
+由假设 $\operatorname{gr}_{\frJ}^{\bullet}(M)$ 是平坦 $A$-模，故 $\operatorname{gr}_{\frJ'}^{\bullet}(M')$ 可与 $\operatorname{gr}_{\frJ}^{\bullet}(M)\otimes_A A'$ 等同（11.2.9.2），并有正合序列（$0_{\mathrm I}$，6.1.2）
+\begin{equation}
+ 0\longrightarrow Q\otimes_A A'\longrightarrow C'^{\,r}\xrightarrow{u\otimes1_{A'}}
+ \operatorname{gr}_{\frJ'}^{\bullet}(M')\longrightarrow0 .
+ \tag{11.2.9.7}
+\end{equation}
+置 $C'_0=C_0\otimes_{A_0}A'_0=C_0/\frK_0C_0$，考虑分次 $C'_0$-模的满同态
+\[
+ u'_0:C_0'^{\,r}\xrightarrow{u_0\otimes1_{A'_0}}
+ \operatorname{gr}_{\frJ_0}^{\bullet}(M_0)\otimes_{A_0} A'_0
+ \longrightarrow \operatorname{gr}_{\frJ'_0}^{\bullet}(M_0\otimes_{A_0} A'_0).
+\]
+令 $Q_0=\Ker(u'_0)$。因 $\operatorname{gr}_{\frJ'_0}^{\bullet}(M_0\otimes_{A_0}A'_0)$ 是平坦 $A'_0$-模，故 $\operatorname{gr}_{\frJ'_0}^{\bullet}(M_0\otimes_{A_0}A'_0)\otimes_{A'_0}A'$ 可与 $\operatorname{gr}_{\frJ'}^{\bullet}(M')$ 等同（11.2.9.2），且有正合序列（$0_{\mathrm I}$，6.1.2）
+\begin{equation}
+ 0\longrightarrow Q_0\otimes_{A'_0} A'\longrightarrow C'^{\,r}\xrightarrow{u\otimes1_{A'}}
+ \operatorname{gr}_{\frJ'}^{\bullet}(M')\longrightarrow0 .
+ \tag{11.2.9.8}
+\end{equation}
+% 物理130／原印131
+与（11.2.9.7）比较，得分次 $C'$-模的同构
+\[
+ Q\otimes_A A'\xrightarrow{\sim}Q_0\otimes_{A'_0} A'.
+\]
+由于 $C'_0$ 诺特，$Q_0$ 为有限型 $C'_0$-模，故 $Q_0\otimes_{A'_0}A'$ 为有限型分次 $C'$-模，从而 $Q\otimes_A A'$ 也是。取 $Q$ 的齐次元素 $q_h$（$1\leq h\leq s$），其像在 $Q\otimes_A A'$ 中生成这个 $C'$-模。
+
+现在考虑 $B$ 的任一包含 $\frK B$ 的素理想 $\mathfrak p$。原文由平坦性写成
+$C_{\mathfrak p}=\operatorname{gr}_{\frJ_{\mathfrak p}}^{\bullet}(B_{\mathfrak p})$，而
+$\operatorname{gr}_{\frJ_{\mathfrak p}}^0(B_{\mathfrak p})=B_{\mathfrak p}/\frJ_{\mathfrak p}$ 或为零，或为局部环。为证明引理，显然只须考虑后一种情形；此时每个 $B_{\mathfrak p}/\frJ_{\mathfrak p}$-模 $\operatorname{gr}_{\frJ_{\mathfrak p}}^i(B_{\mathfrak p})$ 均为有限表示。另一方面，对每个指标 $i$，$M/\frJ^iM$ 可与 $(M_0/\frJ_0^iM_0)\otimes_{A_0}A$ 等同，因而是有限表示的 $B$-模。由（$0_{\mathrm I}$，6.1.2）对 $i$ 归纳，$\operatorname{gr}_{\frJ}^{\bullet}(M)$ 的 $A$-平坦性蕴含 $M/\frJ^iM$ 的 $A$-平坦性。对 $k\leq i$ 将（11.2.6.1）中的 $M_0$ 换成 $M_0/\frJ_0^kM_0$ 加以应用，可知存在指标 $\lambda_i$，使对 $\mu\geq\lambda_i$，各 $M_\mu/\frJ_\mu^{k+1}M_\mu$ 为平坦 $A_\mu$-模，从而当 $k\leq i$ 时各 $\operatorname{gr}_{\frJ_\mu}^{k}(M_\mu)$ 也为平坦 $A_\mu$-模（$0_{\mathrm I}$，6.1.2）。由（11.2.9.2）知，每个 $(B/\frJ)$-模 $\operatorname{gr}_{\frJ}^{i}(M)$ 均为有限表示，故 $\operatorname{gr}_{\frJ_{\mathfrak p}}^{i}(M_{\mathfrak p})$ 为有限表示的 $(B_{\mathfrak p}/\frJ_{\mathfrak p})$-模。\transnote{由前句取得截至 $i+1$ 次幂的所有商模的平坦性时，对（11.2.6.1）实际应取 $k\leq i+1$ 的有限多个商模。此处只须（11.2.9.2）证明中的截断论证。}
+
+此外，原文说 $q_h$ 在
+\[
+ Q_{\mathfrak p}\otimes_{B_{\mathfrak p}}k(\mathfrak p)
+ =(Q\otimes_A A')_{\mathfrak p}\otimes_{A'} k(\mathfrak p)
+\]
+中的像生成这个 $(C_{\mathfrak p}\otimes_{B_{\mathfrak p}}k(\mathfrak p))$-模（因为
+$C_{\mathfrak p}\otimes_{B_{\mathfrak p}}k(\mathfrak p)=C'_{\mathfrak p}\otimes_{A'}k(\mathfrak p)$）。由正合序列
+\[
+\begin{aligned}
+ Q_{\mathfrak p}\otimes_{B_{\mathfrak p}}k(\mathfrak p)
+ &\longrightarrow C_{\mathfrak p}^{\,r}\otimes_{B_{\mathfrak p}}k(\mathfrak p)\\
+ &\longrightarrow \operatorname{gr}_{\frJ_{\mathfrak p}}^{\bullet}(M_{\mathfrak p})
+                \otimes_{B_{\mathfrak p}}k(\mathfrak p)\longrightarrow0 ,
+\end{aligned}
+\]
+得 $\operatorname{gr}_{\frJ_{\mathfrak p}}^{\bullet}(M_{\mathfrak p})\otimes_{B_{\mathfrak p}}k(\mathfrak p)$ 为有限表示的 $(C_{\mathfrak p}\otimes_{B_{\mathfrak p}}k(\mathfrak p))$-模。将（11.2.9.4）中的 $A,B,M$ 分别换成 $B_{\mathfrak p},C_{\mathfrak p},\operatorname{gr}_{\frJ_{\mathfrak p}}^{\bullet}(M_{\mathfrak p})$，便得 $Q_{\mathfrak p}$ 为有限型 $C_{\mathfrak p}$-模。再用中山引理及 $C=B$，即得各 $q_h$ 在 $Q_{\mathfrak p}$ 中的像生成这个 $C_{\mathfrak p}$-模。这就证明了（11.2.9.6），并且证明了 $\operatorname{gr}_{\frJ}^{\bullet}(M)$ 是有限表示的 $C$-模。
+
+\noindent\textit{译者校记。}
+上段保留原印的局部化论证。其中通过 IV）的多项式环等同 $C\simeq B$ 计算的 $C_{\mathfrak p}$，一般不能直接等同于 $\operatorname{gr}_{\frJ_{\mathfrak p}}^{\bullet}(B_{\mathfrak p})$。例如取 $B=k[T]$、$\frJ=(T)$、$\mathfrak p=(T)$，前者是局部环 $k[T]_{(T)}$，后者是多项式环 $k[t]$。原假设还只给出分次模在 $A$ 上平坦。
+
+可用如下逐次论证补出引理。令 $R=B/\frJ=A[T_{m+1},\ldots,T_n]$，则 $C=R[T_1,\ldots,T_m]$，其中后加的变量为一次。每个 $C_i$ 都是有限自由 $R$-模；如上对有限多个截断作基变换，每个 $N_i=\operatorname{gr}_{\frJ}^{i}(M)$ 都由诺特阶段上有限表示的 $(B_\mu/\frJ_\mu)$-模 $\operatorname{gr}_{\frJ_\mu}^{i}(M_\mu)$ 扩标量得到，因而在 $R$ 上有限表示。于是 $Q_i=\Ker(C_i^{\,r}\to N_i)$ 为有限型 $R$-模。以 $D$ 记 $Q$ 对齐次子模 $\sum Cq_h$ 的商，则 $D_i$ 均为有限型 $R$-模，而 $q_h$ 的像生成 $Q\otimes_A A'$ 正表示 $D=\frK D$。对 $C=B$ 的任一包含 $\frK B$ 的素理想 $\mathfrak p$，令 $\mathfrak r=\mathfrak p\cap R$，其中把 $R$ 看作 $C$ 的零次子环。因为 $\frK R\subseteq\mathfrak r$，对每个 $(D_i)_{\mathfrak r}$ 应用中山引理，得 $(D_i)_{\mathfrak r}=0$。于是 $D_{\mathfrak p}=0$，即所求。此补论为译者所加。
+
+\emph{VI）证明的结束。}
+为简便，置 $C_\lambda=C_0\otimes_{A_0}A_\lambda$（实际等于 $B_\lambda$）、$N_\lambda=\operatorname{gr}_{\frJ_\lambda}^{\bullet}(M_\lambda)$ 及 $N=\operatorname{gr}_{\frJ}^{\bullet}(M)$。首先，对每个整数 $k$，因函子 $\ilim$ 正合，$\frJ^kM$ 可与 $\ilim\frJ_\lambda^kM_\lambda$ 等同，这里 $\frJ_\lambda^kM_\lambda$ 在 $M_\mu$ 中（$\lambda\leq\mu$）（相应地，在 $M$ 中）的像生成 $\frJ_\mu^kM_\mu$（相应地，$\frJ^kM$）。再次使用归纳极限的正合性，得 $N$ 典范地等同于 $\ilim N_\lambda$。作此等同后，先证如下断言。
+
+\egap{11.2.9.9}
+对充分大的 $\lambda$，典范同态 $v_\lambda:N_\lambda\otimes_{A_\lambda}A\to N$ 为双射。
+
+由于 $C_\lambda$ 诺特，而 $N_\lambda$ 为有限型 $C_\lambda$-模，各 $C$-模 $N_\lambda\otimes_{A_\lambda}A$ 均为有限表示，且构成滤过归纳系；因归纳极限与张量积可交换，其归纳极限典范地等同于 $N$。此外，转移同态
+$v_{\mu\lambda}:N_\lambda\otimes_{A_\lambda}A\to N_\mu\otimes_{A_\mu}A$
+% 物理131／原印132
+（$\lambda\leq\mu$）和同态 $v_\lambda$ 都是满射。固定 $\lambda$，考虑 $N_\lambda\otimes_{A_\lambda}A$ 的子 $C$-模 $\Ker(v_{\mu\lambda})=N'_\mu$。由归纳极限的定义，它们是 $\Ker(v_\lambda)$ 的递增滤过子模族，且其并为 $\Ker(v_\lambda)$。由 V）知，$N$ 为有限表示的 $C$-模，故 $\Ker(v_\lambda)$ 为有限型 $C$-模（布尔巴基，《交换代数》，第I章，§2，第8目，引理9）。于是存在 $\mu\geq\lambda$ 使 $N'_\mu=\Ker(v_\lambda)$。因 $v_{\mu\lambda}$ 为满射，这意味着 $v_\mu$ 为单射；而它本已满射，故（11.2.9.9）得证。
+
+取充分大的 $\lambda$，必要时以 $A_\lambda,M_\lambda$ 代替 $A_0,M_0$，便可设对一切 $\lambda$ 典范同态 $v_\lambda$ 均为双射。置 $P_\lambda=N_0\otimes_{C_0}C_\lambda=N_0\otimes_{A_0}A_\lambda$，于是 $N=\ilim P_\lambda$。因 $C_0$ 是有限表示的 $A_0$-代数，$P_0$ 是有限表示的 $C_0$-模，可对 $C$ 与 $N$ 应用（11.2.6.1）。故存在指标 $\lambda$，使对 $\mu\geq\lambda$，$P_\mu$ 为平坦 $A_\mu$-模。当 $\mu\geq\lambda$ 时，有交换图
+\[
+\begin{tikzcd}
+ P_\mu\arrow[r]\arrow[d,"w_\mu"'] & N\arrow[d,equal]\\
+ N_\mu\arrow[r] & N .
+\end{tikzcd}
+\]
+由定义，$w_\mu$ 为满射。又由 III），同态 $A_\mu\to A$ 为单射，且 $P_\mu$ 为平坦 $A_\mu$-模，所以典范同态 $P_\mu\to N=P_\mu\otimes_{A_\mu} A$ 为单射。由上图知 $w_\mu$ 亦为单射，因而为双射。于是对 $\mu\geq\lambda$，$N_\mu$ 为平坦 $A_\mu$-模。（11.2.9）证毕。
+
+\egas{11.2.10}{注}
+我们不知道，（11.2.6，i）是否也有与雷诺定理类似的推广。
