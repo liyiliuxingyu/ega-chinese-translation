@@ -1,0 +1,1697 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第四分册：光滑态射、非分歧态射、平展态射}}
+\title{代数几何基础\\[.8em]第四章第四分册：光滑态射、非分歧态射、平展态射}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第四十五版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{16}
+\head{第四章第四分册　概形与概形态射的局部研究（完）}
+\renewcommand{\newscope}{IV-17}
+% IV.4 物理55／原印56，（16.12.3）末后。
+\section{光滑态射、非分歧（或净）态射、平展态射}
+本节重新考察（0，19）中研究过的概念。对于在给定底预概形上局部有限表示的预概形，我们将用概形的几何语言，从整体观点来表述这些概念。除第17.7、17.8、17.9、17.13及17.16小节外，多数结果都是（0，19）中已有性质的变式。关于平展态射的较专门结果，请参阅第18节。
+
+\subsection{形式光滑态射、形式非分歧态射、形式平展态射}
+\egas{17.1.1}{定义}
+设 $f:X\to Y$ 为预概形态射。若对每个仿射概形 $Y'$、由 $\OO_{Y'}$ 的幂零理想 $\J$ 定义的每个闭子概形 $Y'_0$ 以及每个态射 $Y'\to Y$，由典范包含 $Y'_0\to Y'$ 所得的映射
+\begin{equation}
+ \Hom_Y(Y',X)\longrightarrow\Hom_Y(Y'_0,X)\tag{17.1.1.1}
+\end{equation}
+为满射（相应地，单射、双射），就称 $f$ 为\emph{形式光滑}（相应地，\emph{形式非分歧}，也称\emph{形式净}；\emph{形式平展}）态射。此时也称 $X$ 在 $Y$ 上形式光滑（相应地，形式非分歧或形式净、形式平展）。显然，说 $f$ 形式平展就等于说它同时形式光滑且形式非分歧。
+
+\egas{17.1.2}{注}
+（i）设 $Y=\Spec(A)$ 和 $X=\Spec(B)$ 均为仿射，因而 $f$ 来自环同态 $\varphi:A\to B$。由（0，19.3.1及19.10.1），说 $f$ 形式光滑（相应地，形式非分歧、形式平展），就等于说对于 $A,B$ 上的离散拓扑，$\varphi$ 使 $B$ 成为形式光滑（相应地，形式非分歧、形式平展）的 $A$-代数。
+
+（ii）为验证 $f$ 形式光滑（相应地，形式非分歧、形式平展），在定义（17.1.1）中只须考虑 $\J^2=0$ 的情形。事实上，若 $f$ 对此特例满足定义中的相应条件，且 $\J^n=0$，则对 $0\le j\le n-1$ 考察由理想 $\J^{j+1}$ 定义的 $Y'$ 的闭子概形 $Y'_j$。于是 $Y'_j$ 是 $Y'_{j+1}$ 中由平方为零的理想所定义的闭子概形。由假设，每个映射
+\[
+ \Hom_Y(Y'_{j+1},X)\longrightarrow\Hom_Y(Y'_j,X)\qquad(0\le j\le n-1)
+\]
+都是满射（相应地，单射、双射），再取复合即知（17.1.1.1）亦然。\transnote{映射后的范围照原印。按前一句已定义的指标，只须取 $0\le j\le n-2$；若也定义 $Y'_n$，则 $Y'_{n-1}=Y'_n=Y'$，多出的最后一步是恒等映射。}
+
+% IV.4 物理56／原印57
+（iii）注意，（17.1.1）所定义的态射 $f$ 的性质，实际是从 $Y$-预概形范畴到集合范畴的可表函子（$0_{\mathrm{III}}$，8.1.8）
+\[
+ Y'\longmapsto\Hom_Y(Y',X)
+\]
+的性质。对于具有同一源范畴和目标范畴的任何反变函子，无论是否可表，这些性质都有意义。
+
+（iv）设 $f$ 形式非分歧（相应地，形式平展）。考虑任意 $Y$-预概形 $Z$ 及由 $\OO_Z$ 的局部幂零理想 $\J$ 定义的闭子预概形 $Z_0$。则由典范包含 $Z_0\to Z$ 所得的映射
+\begin{equation}
+ \Hom_Y(Z,X)\longrightarrow\Hom_Y(Z_0,X)\tag{17.1.2.1}
+\end{equation}
+仍为单射（相应地，双射）。事实上，取 $Z$ 的仿射开覆盖 $(U_\alpha)$，使各理想 $\J|U_\alpha$ 幂零。对于每个 $\alpha$，令 $U^0_\alpha$ 为 $U_\alpha$ 在 $Z_0$ 中的原像；它是 $U_\alpha$ 中由 $\J|U_\alpha$ 定义的闭子概形。给定 $Y$-态射 $f_0:Z_0\to X$，由假设，对每个 $\alpha$ 至多有一个（相应地，有且仅有一个）$Y$-态射 $f_\alpha:U_\alpha\to X$，其在 $U^0_\alpha$ 上的限制等于 $f_0|U^0_\alpha$。因此，若 $f_\alpha,f_\beta$ 已定义，则对任意仿射开集 $V\subset U_\alpha\cap U_\beta$，有 $f_\alpha|V=f_\beta|V$，因为二者在 $V$ 于 $Z_0$ 中的原像 $V_0$ 上的限制相同。故至多有一个（相应地，有且仅有一个）$Y$-态射 $f:Z\to X$ 在 $Z_0$ 上的限制等于 $f_0$。
+
+\egas{17.1.3}{命题}
+（i）预概形的单态射形式非分歧；开浸入形式平展。
+
+（ii）两个形式光滑（相应地，形式非分歧、形式平展）态射的复合仍形式光滑（相应地，形式非分歧、形式平展）。
+
+（iii）若 $f:X\to Y$ 是形式光滑（相应地，形式非分歧、形式平展）的 $S$-态射，则对底预概形的任意扩张 $S'\to S$，$f_{(S')}:X_{(S')}\to Y_{(S')}$ 亦然。
+
+（iv）若 $f:X\to X'$、$g:Y\to Y'$ 是两个形式光滑（相应地，形式非分歧、形式平展）的 $S$-态射，则 $f\times_S g:X\times_S Y\to X'\times_S Y'$ 亦然。
+
+（v）设 $f:X\to Y$、$g:Y\to Z$ 为两个态射。若 $g\circ f$ 形式非分歧，则 $f$ 亦然。
+
+（vi）若 $f:X\to Y$ 形式非分歧，则 $f_{\mathrm{red}}:X_{\mathrm{red}}\to Y_{\mathrm{red}}$ 亦然。
+
+依据（I，5.5.12），只须证明（i）、（ii）、（iii）。（i）的两个断言都是直接的。为证（ii），取两个态射 $f:X\to Y$、$g:Y\to Z$，一个仿射概形 $Z'$、由幂零理想定义的 $Z'$ 的闭子概形 $Z'_0$ 以及态射 $Z'\to Z$。设 $f,g$ 形式光滑，并取 $Z$-态射 $u_0:Z'_0\to X$。由 $g$ 的假设，存在 $Z$-态射 $v:Z'\to Y$ 使 $f\circ u_0=v\circ j$，其中 $j:Z'_0\to Z'$ 为典范包含。再由 $f$ 的假设，存在态射 $u:Z'\to X$ 使 $f\circ u=v$、$u\circ j=u_0$。\transnote{原印第58页在 $u$ 的源处漏撇，作 $Z\to X$；紧接的 $u\circ j$ 需要源为 $Z'$。}从而 $(g\circ f)\circ u$ 等于给定的态射 $Z'\to Z$，且 $u\circ j=u_0$。这就证明了 $g\circ f$ 形式光滑。若设 $f,g$ 形式非分歧，可作同样的推理。
+
+% IV.4 物理57／原印58
+最后，为证（iii），置 $X'=X_{(S')}$、$Y'=Y_{(S')}$、$f'=f_{(S')}$。考虑仿射概形 $Y''$、由幂零理想定义的闭子概形 $Y''_0$ 以及给出 $Y'$-预概形结构的态射 $g:Y''\to Y'$。由（I，3.3.8），$\Hom_{Y'}(Y'',X')$ 典范地等同于 $\Hom_Y(Y'',X)$，$\Hom_{Y'}(Y''_0,X')$ 典范地等同于 $\Hom_Y(Y''_0,X)$；结论直接由定义（17.1.1）得出。\transnote{第二组 Hom 的右边，原印第58页漏写 $Y''$ 的下标 $0$。}应注意，闭浸入未必是形式光滑态射。
+
+\egas{17.1.4}{命题}
+设 $f:X\to Y$、$g:Y\to Z$ 为两个态射，且 $g$ 形式非分歧。若 $g\circ f$ 形式光滑（相应地，形式平展），则 $f$ 亦然。
+
+事实上，设 $Y'$ 为仿射概形，$Y'_0$ 是由幂零理想定义的 $Y'$ 的闭子概形，$h:Y'\to Y$ 为态射，$j:Y'_0\to Y'$ 为典范包含，$u_0:Y'_0\to X$ 为 $Y$-态射，即 $f\circ u_0=h\circ j$。设 $g\circ f$ 形式光滑。则存在态射 $u:Y'\to X$ 使 $u\circ j=u_0$，且 $(g\circ f)\circ u=g\circ h$。由此，$f\circ u$ 和 $h$ 是从 $Y'$ 到 $Y$ 的两个 $Z$-态射，满足 $(f\circ u)\circ j=h\circ j$。由于 $g$ 形式非分歧，得到 $f\circ u=h$，换言之，$u$ 为 $Y$-态射，故 $f$ 形式光滑。再计及（17.1.3，v），即证命题。
+
+\egas{17.1.5}{推论}
+设 $g$ 形式平展，则 $g\circ f$ 形式光滑（相应地，形式非分歧、形式平展）的充要条件是 $f$ 具有相应的性质。
+
+这由（17.1.4）及（17.1.3，ii、v）得出。
+
+\egas{17.1.6}{命题}
+设 $f:X\to Y$ 为预概形态射。
+
+（i）设 $(U_\alpha)$ 为 $X$ 的开覆盖，对每个 $\alpha$，令 $i_\alpha:U_\alpha\to X$ 为典范包含。$f$ 形式光滑（相应地，形式非分歧、形式平展）的充要条件是每个 $f\circ i_\alpha$ 都具有相应性质。
+
+（ii）设 $(V_\lambda)$ 为 $Y$ 的开覆盖。$f$ 形式光滑（相应地，形式非分歧、形式平展）的充要条件是 $f$ 的每个限制 $f^{-1}(V_\lambda)\to V_\lambda$ 都具有相应性质。
+
+先注意（ii）由（i）推出。事实上，设 $j_\lambda:V_\lambda\to Y$、$i_\lambda:f^{-1}(V_\lambda)\to X$ 为典范包含。$f$ 的限制 $f_\lambda:f^{-1}(V_\lambda)\to V_\lambda$ 满足 $j_\lambda\circ f_\lambda=f\circ i_\lambda$。若 $f$ 形式光滑（相应地，形式非分歧），则由于 $i_\lambda$ 形式平展，$f\circ i_\lambda$ 亦然（17.1.3）；又因 $j_\lambda$ 形式平展，由（17.1.5）知 $f_\lambda$ 形式光滑（相应地，形式非分歧）。反之，若所有 $f_\lambda$ 形式光滑（相应地，形式非分歧），则各 $j_\lambda\circ f_\lambda$ 亦然（17.1.3），故由（i）知 $f$ 亦然。
+
+% IV.4 物理58／原印59
+由于各 $i_\alpha$ 形式平展，只须证明：若各 $f\circ i_\alpha$ 形式光滑（相应地，形式非分歧），则 $f$ 亦然。取仿射概形 $Y'$，其闭子概形 $Y'_0$ 由幂零理想 $\J$ 定义，可以假设 $\J^2=0$（17.1.2，ii）；再取态射 $g:Y'\to Y$。给定 $Y$-态射 $u_0:Y'_0\to X$。令 $W_\alpha$（相应地，$W^0_\alpha$）为 $Y'$（相应地，$Y'_0$）在开集 $u_0^{-1}(U_\alpha)$ 上诱导的预概形；注意 $Y'$ 和 $Y'_0$ 有同一底拓扑空间。先设各 $f\circ i_\alpha$ 形式非分歧。设 $u',u''$ 为 $Y'\to X$ 的两个 $Y$-态射，其在 $Y'_0$ 上的限制相同，我们要证 $u'=u''$。事实上，计及（17.1.2，iv），由各 $f\circ i_\alpha$ 的非分歧性，对每个 $\alpha$ 都有 $u'|W_\alpha=u''|W_\alpha$，因为这两个 $Y$-态射在 $W^0_\alpha$ 上的限制相同。此情形的结论随即得证。
+
+现设各 $f\circ i_\alpha$ 都形式光滑，来证明存在 $Y$-态射 $u:Y'\to X$，其在 $Y'_0$ 上的限制为 $u_0$。原文指出，由于 $Y'$ 仿射，（16.5.17）的各项假设均满足，其结论正给出 $u$ 的存在。\transnote{（16.5.17）只给出提升层的伪挠子结构；局部提升使它成为挠子，尚须证明它有整体截面。一般情形中 $\Omega^1_{X/Y}$ 未必有限表示，不能直接套用（16.5.18）。可用如下补论。局部形式光滑使 $\Omega^1_{X/Y}$ 局部投射；其拉回 $u_0^*\Omega^1_{X/Y}$ 在仿射概形 $Y'_0$ 上仍局部投射。因而作用层 $\mathcal H\!om_{\OO_{Y'_0}}(u_0^*\Omega^1_{X/Y},\J)$ 的一阶上同调为零，挠子的类消失，所求整体提升存在。可核对 Stacks Project，引理37.11.9与37.11.10，标签 \href{https://stacks.math.columbia.edu/tag/0D0E}{0D0E}、\href{https://stacks.math.columbia.edu/tag/0D0F}{0D0F}。}
+
+因此，（17.1.1）所引入的概念在 $X$ 和 $Y$ 上都是局部的。由（17.1.2，i），总可归结到研究形式光滑（相应地，形式非分歧、形式平展）的代数。
+
+\subsection{一般微分性质}
+\egas{17.2.1}{命题}
+态射 $f:X\to Y$ 形式非分歧的充要条件是 $\Omega_f^1=0$（也写作 $\Omega^1_{X/Y}=0$，见（16.3.1））。
+
+计及（17.1.6），可归结到 $Y=\Spec(A)$、$X=\Spec(B)$ 均仿射的情形。结论随即由（0，20.7.4）及此时 $\Omega^1_{X/Y}$ 的解释（16.3.7）得出。
+
+\egas{17.2.2}{推论}
+设 $f:X\to Y$、$g:Y\to Z$ 为两个态射。$f$ 形式非分歧的充要条件是典范同态（16.4.19）
+\[
+ f^*(\Omega^1_{Y/Z})\longrightarrow\Omega^1_{X/Z}
+\]
+为满射。
+
+这是（17.2.1）及正合列（16.4.19.1）的直接推论。
+
+\egas{17.2.3}{命题}
+设 $f:X\to Y$ 为形式光滑态射。
+
+（i）$\OO_X$-模 $\Omega^1_{X/Y}$ 局部投射（16.10.1）。若 $f$ 局部有限型，则 $\Omega^1_{X/Y}$ 局部自由且有限型。
+
+（ii）对于每个态射 $g:Y\to Z$，下列 $\OO_X$-模序列（16.4.19）
+\begin{equation}
+ 0\longrightarrow f^*(\Omega^1_{Y/Z})\longrightarrow\Omega^1_{X/Z}
+ \longrightarrow\Omega^1_{X/Y}\longrightarrow0\tag{17.2.3.1}
+\end{equation}
+正合。此外，对每个 $x\in X$，存在 $x$ 的开邻域 $U$，使（17.2.3.1）的各同态限制于 $U$ 后构成分裂正合列。
+
+% IV.4 物理59／原印60
+（i）已知（16.3.9），若 $f$ 局部有限型，则 $\Omega_f^1$ 是有限型 $\OO_X$-模。为证它在一般情形下局部投射，由（17.1.6）只须考虑 $Y=\Spec(A)$、$X=\Spec(B)$ 都是仿射的情形，此时结论由对 $f$ 的假设以及（0，20.4.9及19.2.1）得出。
+
+（ii）同样，只须考虑 $X,Y,Z$ 均仿射的情形（17.1.6），这时结论由（17.2.3.1）中各模的解释以及（0，20.5.7）得出。
+
+\egas{17.2.4}{推论}
+若 $f:X\to Y$ 是形式平展态射，则对每个态射 $g:Y\to Z$，典范的 $\OO_X$-模同态
+\[
+ f^*(\Omega^1_{Y/Z})\longrightarrow\Omega^1_{X/Z}
+\]
+为双射。
+
+这是因为（17.2.3.1）正合，且此时 $\Omega^1_{X/Y}=0$（17.2.1）。
+
+\egas{17.2.5}{命题}
+设 $f:X\to Y$ 为态射，$X'$ 为 $X$ 的子预概形，使复合态射 $X'\xrightarrow{j}X\xrightarrow{f}Y$（$j$ 为典范包含）形式光滑。则下列 $\OO_{X'}$-模序列（16.4.21）
+\begin{equation}
+ 0\longrightarrow\N_{X'/X}\longrightarrow\Omega^1_{X/Y}\otimes_{\OO_X}\OO_{X'}
+ \longrightarrow\Omega^1_{X'/Y}\longrightarrow0\tag{17.2.5.1}
+\end{equation}
+正合。此外，对于每个 $x\in X'$，存在 $x$ 的开邻域 $U$，使（17.2.5.1）的各同态限制于 $U$ 后构成分裂正合列。\transnote{原印第60页量词作 $x\in X$；此列为 $X'$ 上的模层，按其定义域校读为 $x\in X'$。若取 $X$ 中的邻域，则应限制于它与 $X'$ 的交。}
+
+仍由（17.1.6），只须考虑 $Y=\Spec(A)$、$X=\Spec(B)$ 为仿射且 $X'=\Spec(B/\frJ)$ 的情形，其中 $\frJ$ 为 $B$ 的一个理想。此时余法层 $\N_{X'/X}$ 对应于 $B$-模 $\frJ/\frJ^2$（16.1.3），结论由（0，20.5.14）得出。
+
+\egas{17.2.6}{命题}
+设 $X,Y$ 为两个预概形，$f:X\to Y$ 为局部有限型态射。下列条件等价：
+
+a）$f$ 是单态射。
+
+b）$f$ 是根式且形式非分歧的态射。
+
+c）对每个 $y\in Y$，纤维 $f^{-1}(y)$ 为空或在 $k(y)$ 上同构于 $\Spec(k(y))$（换言之，该纤维为空或只含一点 $z$，且 $k(y)\to\OO_z/\mathfrak m_y\OO_z$ 为同构）。
+
+a）蕴含 c），见（8.11.5.1）。显然 c）蕴含 $f$ 为根式态射；我们来说明 c）也蕴含 $\Omega^1_{X/Y}=0$，这将证明 c）蕴含 b）（17.2.1）。注意，$\Omega^1_{X/Y}$ 是有限型拟凝聚 $\OO_X$-模（16.3.9）。所以由（I，9.1.13.1），令 $y=f(x)$、$Y_1=\Spec(k(y))$、$X_1=f^{-1}(y)=X\times_Y Y_1$，则 $(\Omega^1_{X/Y})_x=0$ 的充要条件是 $(\Omega^1_{X_1/Y_1})_x=0$。但从 $f$ 得到的态射 $f_1:X_1\to Y_1$ 由假设 c）形式非分歧（17.1.3），故由（17.2.1）得所需结论。最后证 b）蕴含 a）。考虑对角态射 $g=\Delta_f:X\to X\times_Y X$。由于 $f$ 根式，$g$ 为满射（I，8.7.1）。另一方面，$\Omega^1_{X/Y}$ 按定义是浸入 $g$ 的余法层 $\mathscr G\!r_1(g)$（16.3.1），因此 $f$ 形式非分歧即意味着 $\mathscr G\!r_1(g)=0$（17.2.1）。又 $g$ 局部有限表示（1.4.3.1），故 $\mathscr G\!r_1(g)=0$ 蕴含 $g$ 为开浸入（16.1.10）。满射的开浸入是同构，故 $f$ 为单态射（I，5.3.8）。
+
+% IV.4 物理60／原印61
+\subsection{光滑态射、非分歧态射、平展态射}
+\egas{17.3.1}{定义}
+若态射 $f:X\to Y$ 局部有限表示且形式光滑（相应地，形式非分歧、形式平展），就称 $f$ \emph{光滑}（相应地，\emph{非分歧}，也称\emph{净}\origfootnote{“净”（net）和“形式净”（formellement net）这两个词看来比通行术语“非分歧”（non ramifié）和“形式非分歧”（formellement non ramifié）好得多。从第五章起，我们将几乎只用前一套术语。本章为避免与（0，19.10）相冲突，仍保留旧术语。}；\emph{平展}）。此时也称 $X$ 在 $Y$ 上光滑（相应地，非分歧或净、平展）。后面将看到（17.5.2），这里对光滑态射的定义与（6.8.1）中的定义一致。在这以前，我们只使用定义（17.3.1）。显然，说 $f$ 平展就等于说它既光滑又非分歧。
+
+\egas{17.3.2}{注}
+（i）定义（17.3.1）只用（17.1.2，iii）中考察的函子 $Y'\mapsto\Hom_Y(Y',X)$ 就能表述；因为 $f$ 局部有限表示等价于此函子与仿射概形的射影极限可交换（8.14.2）。
+
+（ii）设 $A$ 为环，$B$ 为 $A$-代数。若相应的态射 $\Spec(B)\to\Spec(A)$ 光滑（相应地，非分歧、平展），就称 $B$ 为光滑（相应地，非分歧、平展）$A$-代数。这等价于 $B$ 为有限表示 $A$-代数（1.4.6），且在离散拓扑下形式光滑（相应地，形式非分歧、形式平展）。
+
+（iii）由（17.1.6）及局部有限表示态射的定义（1.4.2），光滑、非分歧、平展态射的概念在 $X$ 上和在 $Y$ 上都是局部的。
+
+\egas{17.3.3}{命题}
+（i）开浸入平展。浸入为非分歧态射的充要条件是它局部有限表示。
+
+（ii）两个光滑（相应地，非分歧、平展）态射的复合仍光滑（相应地，非分歧、平展）。
+
+（iii）若 $f:X\to Y$ 是光滑（相应地，非分歧、平展）的 $S$-态射，则对底预概形的任意扩张 $S'\to S$，$f_{(S')}:X_{(S')}\to Y_{(S')}$ 亦然。
+
+（iv）若 $f:X\to X'$、$g:Y\to Y'$ 是两个光滑（相应地，非分歧、平展）的 $S$-态射，则 $f\times_Sg:X\times_SY\to X'\times_SY'$ 亦然。
+
+% IV.4 物理61／原印62
+（v）设 $f:X\to Y$、$g:Y\to Z$ 为两个态射；若 $g$ 局部有限型且 $g\circ f$ 非分歧，则 $f$ 非分歧。
+
+以上直接由（1.4.3）及（17.1.3）得出。
+
+\egas{17.3.4}{命题}
+设 $f:X\to Y$、$g:Y\to Z$ 为两个态射，且 $g$ 非分歧。若 $g\circ f$ 光滑（相应地，非分歧、平展），则 $f$ 亦然。
+
+事实上，由于 $g$ 及 $g\circ f$ 局部有限表示，$f$ 亦然（1.4.3，v），结论遂由（17.1.4）及（17.1.3，v）得出。
+
+\egas{17.3.5}{推论}
+设 $g$ 平展。则 $f$ 光滑（相应地，非分歧、平展）的充要条件是 $g\circ f$ 具有相应性质。
+
+这由（17.3.4）及（17.3.3，ii）得出。
+
+\egas{17.3.6}{命题}
+设 $g:Y\to S$、$h:X\to S$ 为两个局部有限表示态射。$S$-态射 $f:X\to Y$ 非分歧的充要条件是典范同态（16.4.19）
+\[
+ f^*(\Omega^1_{Y/S})\longrightarrow\Omega^1_{X/S}
+\]
+为满射。
+
+因为此时 $f$ 局部有限表示（1.4.3，v），本命题直接由（17.2.2）得出。
+
+\egas{17.3.7}{定义}
+设 $f:X\to Y$ 为态射。若 $x\in X$ 有开邻域 $U$，使得限制 $f|U:U\to Y$ 为光滑（相应地，非分歧、平展）态射，就称 $f$ \emph{在点 $x$ 处光滑}（相应地，非分歧、平展）。此时也称 $X$ 在 $x$ 处于 $Y$ 上光滑（相应地，非分歧、平展）。计及注（17.3.2，iii），说 $f$ 是光滑（相应地，非分歧、平展）态射，等价于说 $f$ 在 $X$ 的每一点光滑（相应地，非分歧、平展）。显然，使态射 $f:X\to Y$ 光滑（相应地，非分歧、平展）的 $X$ 的各点所成的集合在 $X$ 中开。
+
+\egas{17.3.8}{命题}
+对于每个预概形 $Y$ 和每个有限型局部自由 $\OO_Y$-模 $\E$，向量丛预概形 $\mathbf V(\E)$（II，1.7.8）为光滑 $Y$-预概形。
+
+事实上（17.3.2，iii），只须考虑 $Y=\Spec(A)$ 仿射且 $\mathbf V(\E)=\Spec(A[T_1,\ldots,T_r])$ 的情形。由于 $A[T_1,\ldots,T_r]$ 是在离散拓扑下形式光滑（0，19.3.2）且有限表示的 $A$-代数，命题得证（17.3.2，ii）。
+
+\egas{17.3.9}{推论}
+在（17.3.8）的假设下，射影丛预概形 $\mathbf P(\E)$（II，4.1.1）为光滑 $Y$-预概形。
+
+仍可归结到 $Y=\Spec(A)$ 仿射且 $\mathbf P(\E)=\mathbf P_Y^r$ 的情形。已知（II，2.3.14），取 $D_+(T_i)$（$0\le i\le r$），便得到 $\mathbf P_A^r$ 的一个有限开覆盖。各开集分别等于环 $S_{(f)}$ 的谱，其中 $S$ 换为 $A[T_0,T_1,\ldots,T_r]$、$f$ 换为 $T_i$。由 $S_{(f)}$ 的定义（II，2.2.1）立即可见，在此情形它同构于 $A[T_0,\ldots,T_{i-1},T_{i+1},\ldots,T_r]$。故推论由（17.3.8）得出。
+
+% EGAIV.4.pdf 物理62／原印63。§17.4。
+\subsection{非分歧态射的刻画}
+\egas{17.4.1}{定理}
+设 $f:X\to Y$ 是局部有限表示态射，$x\in X$。下列性质等价。
+
+a）$f$ 在 $x$ 处非分歧。
+
+b）对角态射 $\Delta_f:X\to X\times_Y X$ 在 $x$ 处为局部同构。
+
+b$'$）置 $\Delta_f=(\psi,\theta)$、$Z=X\times_Y X$、$z=\psi(x)$，则同态 $\theta^\sharp_x:\OO_{Z,z}\to\OO_{X,x}$ 是双射。
+
+b$''$）对任意态射 $g:Y'\to Y$ 及位于 $y=f(x)$ 之上的任一点 $y'\in Y'$，$X'=X\times_Y Y'$ 的每个满足 $x'=s'(y')$ 位于 $x$ 之上的 $Y'$-截面 $s'$，都在 $y'$ 处为局部同构。
+
+c）$(\Omega^1_{X/Y})_x=0$。
+
+d）$k(y)$-预概形 $f^{-1}(y)$ 在 $x$ 处在 $k(y)$ 上非分歧。
+
+d$'$）$x$ 是 $X_y=f^{-1}(y)$ 的孤立点（换言之，$f$ 在 $x$ 处拟有限，见 $\mathrm{Err}_{\rm III}$，20），而 $\OO_{X_y,x}$ 是 $k(y)$ 的可分扩域。
+
+d$''$）$\OO_{X_y,x}=\OO_{X,x}/\mathfrak m_y\OO_{X,x}$ 是 $k(y)$ 的有限可分扩域。
+
+e）对于离散拓扑，环 $\OO_{X,x}$ 是形式非分歧的 $\OO_{Y,y}$-代数。
+
+由于 $f$ 局部有限型，$\Omega^1_{X/Y}$ 是有限型 $\OO_X$-模（16.3.9），故 $(\Omega^1_{X/Y})_x=0$ 等价于存在 $x$ 的开邻域 $U$ 使 $\Omega^1_{X/Y}|U=0$。结合（17.2.1），这就证明了 a）与 c）的等价性。另一方面，置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$，则 $(\Omega^1_{X/Y})_x=\Omega^1_{B/A}$（16.4.15，参见16.4.16.2），故由（0，20.7.4）得 c）与 e）等价。
+
+d$'$）仅涉及态射 $X_y\to\Spec(k(y))$ 的性质，故一经证明 a）与 d$'$）等价，就同时得到 d）与 d$'$）等价。又因 $X_y$ 是局部有限型的 $k(y)$-预概形，$\OO_{X_y,x}$ 是有限 $k(y)$-代数等价于 $x$ 是 $X_y$ 的孤立点（I，6.4.4），故 d$'$）与 d$''$）等价。
+
+现证 b）与 b$'$）等价。可限于 $Y=\Spec(R)$、$X=\Spec(S)$ 都仿射且 $f$ 为有限表示的情形。此时 $Z=\Spec(S\otimes_R S)$，$\Delta_f$ 对应于典范满同态 $S\otimes_R S\to S$，其核 $\mathfrak J$ 是有限型理想（0，20.4.4）。置 $\J=\widetilde{\mathfrak J}$，则 $\OO_Z$-模 $\psi_*(\OO_X)=\OO_Z/\J$ 为有限表示。若 $\theta_z:\OO_{Z,z}\to(\psi_*\OO_X)_z$ 是双射，则 $\theta:\OO_Z\to\psi_*(\OO_X)$ 在 $z$ 的某个开邻域上本身为双射（$0_{\rm I}$，5.2.7）。\transnote{原印这里写“必要时将 $X$ 换成 $x$ 的开邻域”。所用的有限表示层判据先给出靶 $Z$ 中的邻域，然后在源中取其逆像。仅缩小 $X$ 一般不能使整个 $X\times_Y X$ 上的层同态成为双射。}这就证明 b$'$）推出 b），反向蕴含显然。
+
+另一方面，b）与 b$''$）由（I，5.3.7）等价，无须对 $f$ 作有限性假设。事实上，给出 $Y'$-截面 $s':Y'\to X'$ 等价于给出 $Y$-态射 $h=g'\circ s':Y'\to X$，其中 $g':X'\to X$ 是典范投影。于是 $s'=(1_{Y'},h)_Y$，而交换图
+% IV.4 物理63／原印64。
+\begin{equation}
+\begin{tikzcd}
+ Y'\arrow[r,"s'"]\arrow[d,"h"'] & X'=Y'\times_Y X\arrow[d,"h\times_Y 1_X"]\\
+ X\arrow[r,"\Delta_f"'] & X\times_Y X
+\end{tikzcd}\tag{17.4.1.1}
+\end{equation}
+把 $Y'$ 等同于两个 $(X\times_Y X)$-预概形 $X$ 与 $X'$ 的积。\transnote{译者订正。原印把配对 $(1_{Y'},h)$ 和图中右侧乘积态射的底都写成 $X$。按图中给出的源与靶，这两处底均为 $Y$。原图左竖线未印箭头尖，$h:Y'\to X$ 的方向已由前文确定。}
+因此，若 $\Delta_f$ 在 $x$ 处为局部同构，则因 $x=h(y')$，$s'$ 在 $y'$ 处为局部同构（I，4.3.2）。这证明 b）推出 b$''$）。在 b$''$）中取 $Y'=X$、$y'=x$、$g=f$、$s'=\Delta_f$，即得逆命题。
+
+为完成（17.4.1）的证明，只须证 $ \mathrm{d}'')\Rightarrow\mathrm{c})\Rightarrow\mathrm{b})\Rightarrow\mathrm{d}'')$。
+
+d$''$）$\Rightarrow$ c）。由于 $\Omega^1_{X/Y}$ 是有限型 $\OO_X$-模，由中山引理，c）等价于
+$(\Omega^1_{X/Y})_x/\mathfrak m_y(\Omega^1_{X/Y})_x=0$，亦即（16.4.5）$(\Omega^1_{X_y/\Spec(k(y))})_x=0$。问题遂归结为 $Y$ 是域 $k$ 的谱而 $X$ 是代数 $k$-预概形的情形。由 $\OO_{X,x}$ 是 $k$ 的有限扩域 $k'$，先知 $x$ 在 $X$ 中为闭点（I，6.4.2），又知 $x$ 是诺特预概形 $X$ 的极大点，故为 $X$ 的孤立点。将 $X$ 换为开集 $\{x\}$，可设 $X=\Spec(k')$。此时 $k'/k$ 有限可分，故 $\Omega^1_{k'/k}=0$（0，20.6.20），即得 c）。
+
+c）$\Rightarrow$ b）。已见此时在 $x$ 的某个开邻域 $U\subset X$ 上有 $\Omega^1_{X/Y}|U=0$。由 $\Omega^1_{X/Y}$ 的定义（16.3.1）及（16.1.9）即得 b）。\transnote{（16.1.9）在 $n=1$ 时的局部同构结论明列于紧接的推论（16.1.10）。}
+
+b）$\Rightarrow$ d$''$）。将 $X$ 换为 $x$ 的开邻域，可设 $\Delta_f$ 为开浸入。以 $f_y:X_y\to\Spec(k(y))$ 表示由 $f$ 作基变换所得的态射，则 $\Delta_{f_y}$ 也是开浸入（I，5.3.4）。条件 d$''$）只涉及 $X_y$，故可设 $Y$ 是域 $k$ 的谱，$X$ 是有限型 $k$-代数 $A$ 的谱。只须证明 $A$ 是有限可分 $k$-代数，因为这样的代数是 $k$ 的有限可分扩域的直积。若 $K$ 是 $k$ 的代数闭扩域，这等价于 $A\otimes_k K$ 是有限可分 $K$-代数（4.6.1），故可设 $k$ 代数闭。先证 $A$ 是有限 $k$-代数。只须证明 $X$ 的每个闭点 $x$ 都是孤立点，因为那时这些点组成的集合在 $X$ 中开且离散，由于 $X$ 诺特，它拟紧，从而为有限集，遂由（I，6.4.4）得所断言。由于 $k$ 代数闭，有 $k(x)=k$（I，6.4.3）。故有 $X$ 的 $Y$-截面 $s$ 满足 $s(Y)=\{x\}$。由（17.4.1.1），$\{x\}$ 是对角线 $\Delta_f(X)$ 在一个态射 $X\to X\times_Y X$ 下的逆像，故由假设 b），$\{x\}$ 在 $X$ 中开。
+% IV.4 物理64／原印65。
+由此已证 $A$ 是有限 $k$-代数，是若干有限局部 $k$-代数的直积。因此要表达 $\Delta_f$ 为开浸入，可限于 $A$ 是有限局部 $k$-代数的情形，此时 $X=\Spec(A)$ 只有一个点。$A$ 的剩余域是 $k$ 的有限扩域，必即为 $k$，从而（I，3.4.9）$X\times_k X$ 也只有一个点，$\Delta_f$ 必为同构。但对 $k$-代数 $A$，典范同态 $A\otimes_k A\to A$ 仅在 $A=k$ 时才能是双射。证毕。
+
+\egas{17.4.1.2}{注记}
+仅假设 $f$ 局部有限型，则 $\Omega^1_{X/Y}$ 仍是有限型 $\OO_X$-模（16.3.9），而 $\Delta_f$ 为局部有限表示态射（1.4.3.1）。故只要将 a）换成“$f$ 在 $x$ 的某个适当邻域上的限制是形式非分歧态射”，（17.4.1）的全部证明仍然成立。此外可见，此时 $f$ 在 $x$ 的某个适当邻域上的限制是局部拟有限态射。
+
+\egas{17.4.2}{推论}
+设 $f:X\to Y$ 为局部有限表示态射。下列性质等价。
+
+a）$f$ 非分歧。
+
+b）对角态射 $\Delta_f:X\to X\times_Y X$ 是开浸入。
+
+b$'$）对任意态射 $Y'\to Y$，$X'=X\times_Y Y'$ 的每个 $Y'$-截面都是开浸入。
+
+c）$\Omega^1_{X/Y}=0$。
+
+d）对每个 $y\in Y$，$k(y)$-预概形 $f^{-1}(y)$ 在 $k(y)$ 上非分歧。
+
+d$'$）对每个 $y\in Y$，$k(y)$-预概形 $f^{-1}(y)$ 同构于形如 $\coprod_{\lambda\in L}\Spec(K_\lambda)$ 的预概形，其中对每个 $\lambda\in L$，$K_\lambda$ 是 $k(y)$ 的有限可分扩域。
+
+e）对每个 $x\in X$，环 $\OO_{X,x}$ 对离散拓扑是形式非分歧的 $\OO_{Y,f(x)}$-代数。
+
+\egas{17.4.3}{推论}
+若 $f:X\to Y$ 非分歧，则 $f$ 局部拟有限（$\mathrm{Err}_{\rm III}$，20）。
+
+\egas{17.4.4}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$，它们都是诺特局部环，令 $k$ 为 $A$ 的剩余域。则定理（17.4.1）中的等价条件 a）至 e）也各自等价于下列每一条件。
+
+f）$\widehat B\otimes_{\widehat A}k$ 是 $k$ 的有限可分扩域（这蕴含 $\widehat B$ 是有限 $\widehat A$-代数）。
+
+f$'$）对于进拓扑，$\widehat B$ 是形式非分歧的 $\widehat A$-代数。
+
+若还有 $k(x)=k(y)$，或 $k$ 可分闭，则上述条件还等价于
+
+f$''$）同态 $\widehat A\to\widehat B$ 是满射。
+
+先注意，与（0，19.3.6）中同样的推理表明，$B$ 对预进拓扑是形式非分歧的 $A$-代数，等价于 $\widehat B$ 对进拓扑是形式非分歧的 $\widehat A$-代数。另一方面，由 $f$ 局部有限型，$\Omega^1_{B/A}$ 是有限型 $B$-模（16.3.9），
+% IV.4 物理65／原印66。
+因而对 $\mathfrak n$-预进拓扑分离，其中 $\mathfrak n$ 为 $B$ 的极大理想（$0_{\rm I}$，7.3.5）。故 $\Omega^1_{B/A}=0$ 等价于 $\widehat\Omega^1_{B/A}=0$。于是由（0，20.7.4），$B$ 对离散拓扑是形式非分歧的 $A$-代数，等价于它对预进拓扑是形式非分歧的 $A$-代数。这就证明了 e）与 f$'$）等价。若 $\mathfrak m$ 为 $A$ 的极大理想，则 $k=A/\mathfrak m=\widehat A/\mathfrak m\widehat A$，故
+\[
+ \widehat B\otimes_{\widehat A}k
+   =\widehat B/\mathfrak m\widehat B
+   =\widehat B\otimes_B(B/\mathfrak mB).
+\]
+因此（$0_{\rm I}$，7.3.5），$\widehat B/\mathfrak m\widehat B$ 是 $B/\mathfrak mB=B\otimes_A k$ 对 $\mathfrak n$-预进拓扑的完备化。这就证明 d$''$）与 f）等价。最后，若 $k(x)=k(y)$ 或 $k$ 可分闭，条件 f）蕴含同态 $\widehat A/\mathfrak m\widehat A\to\widehat B/\mathfrak m\widehat B$ 为双射。另一方面，f）蕴含 $\widehat B$ 是拟有限 $\widehat A$-代数（$0_{\rm I}$，7.4.4），因而是有限代数，因为 $\widehat A$ 完备，$\widehat B$ 对 $\mathfrak m$-预进拓扑分离，而 $\mathfrak m\widehat B$ 是 $\widehat B$ 的定义理想（$0_{\rm I}$，7.4.1）。故由中山引理，同态 $\widehat A\to\widehat B$ 是满射。这样，在上述附加假设下 f）推出 f$''$），逆命题显然。
+
+\egap{17.4.5}
+给定 $S$-预概形 $Y$ 和两个 $S$-态射 $f:X\to Y$、$g:X\to Y$，可由此典范地得到 $S$-态射 $(f,g)_S:X\to Y\times_S Y$。将对角线 $\Delta_{Y/S}$ 在 $(f,g)_S$ 下的逆像称为 \emph{$f$ 与 $g$ 的重合预概形}。它是 $X$ 的子预概形，当 $Y$ 为 $S$-概形时是闭的（I，5.4.1）。
+
+\egas{17.4.6}{命题}
+设 $h:Y\to S$ 是非分歧态射，$f:X\to Y$、$g:X\to Y$ 是两个 $S$-态射。则 $f$ 与 $g$ 的重合预概形 $C$ 是 $X$ 的一个开集上的诱导子预概形。若还有 $Y$ 为 $S$-概形（I，5.4.1），则 $C$ 是 $X$ 的闭子预概形。
+
+事实上，$\Delta_h:Y\to Y\times_S Y$ 是开浸入（17.4.2），故 $\Delta_{Y/S}$ 在 $(f,g)_S$ 下的逆像是 $X$ 的一个开集上的诱导子预概形（I，4.4.1）。最后的断言由（17.4.5）得出。
+
+\egas{17.4.7}{推论}
+在（17.4.6）的假设下，设 $x\in X$ 使得两个复合态射 $\Spec(k(x))\to X\xrightarrow{f}Y$ 与 $\Spec(k(x))\to X\xrightarrow{g}Y$ 相等。则 $x$ 有开邻域 $U$ 使 $f|U=g|U$。若还有 $Y$ 为 $S$-概形，则 $x$ 在 $X$ 中有既开又闭的邻域 $X'$ 使 $f|X'=g|X'$。若再假设 $X$ 连通，则 $f=g$。
+
+这由（17.4.6）与（I，5.3.17）得出。
+
+\egas{17.4.8}{推论}
+在（17.4.6）的假设下，设 $X$ 到 $S$ 的结构态射 $\varphi=h\circ f=h\circ g$ 是闭的。取 $s\in S$，以 $X_s$ 表示 $k(s)$-预概形 $\varphi^{-1}(s)$。若两个复合态射 $X_s\to X\xrightarrow{f}Y$ 与 $X_s\to X\xrightarrow{g}Y$ 相等，则 $s$ 在 $S$ 中有开邻域 $V$ 使 $f|\varphi^{-1}(V)=g|\varphi^{-1}(V)$。若还有 $Y$ 为 $S$-概形且 $\varphi$ 是开的，则可取 $V$ 既开又闭。若再假设 $S$ 连通，则 $f=g$。
+
+由（17.4.7），$f$ 与 $g$ 的重合预概形 $C$ 在 $X$ 的一个开集上诱导且包含 $X_s$。由于 $\varphi$ 是闭的，$s$ 有开邻域 $V$ 使 $\varphi^{-1}(V)\subset C$。若还有 $Y$ 为 $S$-概形，则 $C$ 闭，在 $\varphi$ 为开的假设下，$\varphi(X-C)$ 在 $S$ 中既开又闭，
+% IV.4 物理66／原印67。
+其在 $S$ 中的补集 $V$ 遂为 $s$ 的既开又闭的邻域，且 $\varphi^{-1}(V)\subset C$。
+
+\egas{17.4.9}{命题}
+设 $Y$ 为连通预概形，$f:X\to Y$ 为非分歧且分离的态射。则 $X$ 的每个 $Y$-截面 $g$ 都是从 $Y$ 到 $X$ 的一个开连通分支的同构。映射 $g\mapsto g(Y)$ 给出从 $\Gamma(X/Y)$ 到 $X$ 中使 $f|Z:Z\to Y$ 为同构的连通分支 $Z$ 的全体的双射（这样的分支在 $X$ 中必开）。特别地，若 $X$ 的两个 $Y$-截面 $g',g''$ 对某点 $y\in Y$ 满足 $g'(y)=g''(y)$，则 $g'=g''$。
+
+事实上，由（17.4.1，b$''$），$X$ 的 $Y$-截面 $s$ 是开浸入。又因 $X$ 是 $Y$-概形，$s$ 也是闭浸入（I，5.4.7）。于是 $s$ 是从 $Y$ 到 $X$ 的一个既开又闭的子集上的诱导子预概形的同构。由于 $s(Y)$ 连通，它必是 $X$ 的一个连通分支。命题的其余部分是直接的。
+
+\egas{17.4.10}{注记}
+由注记（17.4.1.2）可见，在（17.4.6）至（17.4.9）的陈述中，处处可将“非分歧”换为“形式非分歧且局部有限型”。
+
+\subsection{光滑态射的刻画}
+\egas{17.5.1}{定理}
+设 $f:X\to Y$ 为局部有限表示态射，$x\in X$，$y=f(x)$。下列条件等价。
+
+a）$f$ 在 $x$ 处光滑。
+
+b）$f$ 在 $x$ 处平坦，且 $k(y)$-预概形 $f^{-1}(y)$ 在 $x$ 处在 $k(y)$ 上光滑。
+
+b$'$）$f$ 在 $x$ 处正则（6.8.1）。
+
+c）对于离散拓扑，环 $\OO_{X,x}$ 是形式光滑的 $\OO_{Y,y}$-代数。
+
+可限于 $Y=\Spec(A)$、$X=\Spec(C)$ 的情形，其中 $C=B/\mathfrak J$，$B=A[T_1,\ldots,T_n]$ 为多项式代数，$\mathfrak J$ 为 $B$ 的有限型理想。由（0，22.6.4）中 a）与 c）等价，得本定理的 a）与 c）等价。另一方面，将这个结果应用于局部有限型态射 $f^{-1}(y)\to\Spec(k(y))$，可见 b）与 b$'$）的等价性由（6.8.6）中 a）与 b）的等价性得出。因此只须证明 a）与 b）等价。
+
+先证 a）推出 b）。以 $\mathfrak p$ 表示 $C$ 中的素理想 $\mathfrak j_x$，以 $\mathfrak r$ 表示 $A$ 中的素理想 $\mathfrak j_y$。则 $\mathfrak p=\mathfrak q/\mathfrak J$，其中 $\mathfrak q$ 是 $B$ 的素理想，且 $\mathfrak r$ 是 $\mathfrak q$ 在 $A$ 中的逆像。由（17.3.3），a）首先蕴含 $f^{-1}(y)$ 在 $x$ 处在 $k(y)$ 上光滑。还须证 $C_{\mathfrak p}=\OO_{X,x}$ 是平坦 $A_{\mathfrak r}$-模。由于对离散拓扑 $C_{\mathfrak p}$ 是形式光滑的 $A_{\mathfrak r}$-代数，$B$ 是形式光滑的 $A$-代数，雅可比判据（0，22.6.4）结合（0，19.1.12）给出 $\mathfrak J$ 中的 $r$ 个多项式 $u_i$（$1\le i\le r$）及 $r$ 个下标 $j_i$（$1\le i\le r$），使 $u_i$ 在 $\mathfrak J_{\mathfrak q}/\mathfrak J_{\mathfrak q}^2$ 中的像生成这个 $B_{\mathfrak q}$-模，且
+\begin{equation}
+ \det\!\left(\frac{\partial u_i}{\partial T_{j_k}}\right)_{1\le i,k\le r}
+    \notin\mathfrak q .
+ \tag{17.5.1.1}
+\end{equation}
+% IV.4 物理67／原印68。
+注意，若 $g:\Spec(B)\to\Spec(A)$ 是结构态射，则纤维 $g^{-1}(y)$ 是正则环 $k(y)[T_1,\ldots,T_n]$ 的谱（0，17.3.7），故该纤维一点处的诺特局部环 $B_{\mathfrak q}/\mathfrak r B_{\mathfrak q}$ 正则。由条件（17.5.1.1），$u_i$ 在该环的极大理想 $\mathfrak m$ 中的典范像 $v_i$ 模 $\mathfrak m^2$ 线性无关。否则，清去分母，便有不全属于 $\mathfrak q$ 的多项式 $w_i\in B$（$1\le i\le r$）满足 $\sum_{i=1}^r w_i u_i\in\mathfrak q^2+\mathfrak rB$。\transnote{译者订正。原印只写 $\mathfrak q^2$。纤维局部环的极大理想平方在 $B_{\mathfrak q}$ 中的逆像是 $\mathfrak q^2B_{\mathfrak q}+\mathfrak r B_{\mathfrak q}$。补入的项对 $T_{j_k}$ 求导后仍属于 $\mathfrak rB\subset\mathfrak q$。}对 $T_{j_k}$ 求导，得对 $1\le k\le r$ 有 $\sum_{i=1}^r w_i(\partial u_i/\partial T_{j_k})\in\mathfrak q$。因为 $\mathfrak q$ 为素理想，这与（17.5.1.1）矛盾。因此由（0，17.1.7），$(v_i)$ 是 $B_{\mathfrak q}/\mathfrak r B_{\mathfrak q}$ 中的正则序列。又因 $g$ 为局部有限表示，且 $B$ 是平坦 $A$-模，由（11.3.8），$u_i$ 在 $B_{\mathfrak q}$ 中的典范像 $u'_i$ 也构成正则序列，且 $B_{\mathfrak q}/(\sum_i u'_i B_{\mathfrak q})$ 是平坦 $A_{\mathfrak r}$-模。由于 $u'_i$ 在 $\mathfrak J_{\mathfrak q}/\mathfrak J_{\mathfrak q}^2$ 中的像生成这个 $B_{\mathfrak q}$-模，依中山引理有 $\sum_i u'_i B_{\mathfrak q}=\mathfrak J_{\mathfrak q}$。故 $C_{\mathfrak p}=B_{\mathfrak q}/\mathfrak J_{\mathfrak q}$ 确是平坦 $A_{\mathfrak r}$-模。
+
+最后证 b）推出 a）。沿用上述记号。$B_{\mathfrak q}/\mathfrak J_{\mathfrak q}$ 是平坦 $A_{\mathfrak r}$-模的假设蕴含典范同态 $\mathfrak J_{\mathfrak q}/\mathfrak r\mathfrak J_{\mathfrak q}\to B_{\mathfrak q}/\mathfrak rB_{\mathfrak q}$ 为单射（$0_{\rm I}$，6.1.2），故可将 $\mathfrak J_{\mathfrak q}/\mathfrak r\mathfrak J_{\mathfrak q}$ 等同于 $B_{\mathfrak q}/\mathfrak rB_{\mathfrak q}$ 的一个理想。由于 $B_{\mathfrak q}/\mathfrak rB_{\mathfrak q}$ 对离散拓扑为形式光滑的 $k(y)$-代数，可对
+\[
+ C_{\mathfrak p}/\mathfrak r C_{\mathfrak p}
+   =(B_{\mathfrak q}/\mathfrak r B_{\mathfrak q})/
+     (\mathfrak J_{\mathfrak q}/\mathfrak r\mathfrak J_{\mathfrak q})
+\]
+应用雅可比判据（0，22.6.4）。\transnote{译者订正。原印此处把纤维多项式环的局部化称为形式光滑的 $A_{\mathfrak r}$-代数，并把等式左端印成 $C_{\mathfrak p}$。判据应用于剩余域上的纤维，其底环为 $k(y)$，其局部环为 $C_{\mathfrak p}/\mathfrak r C_{\mathfrak p}$。}结合（0，19.1.12），由假设 b）得到 $r$ 个多项式 $v_i\in k(y)[T_1,\ldots,T_n]$，其在
+\[
+ (\mathfrak J_{\mathfrak q}/\mathfrak r\mathfrak J_{\mathfrak q})/
+ (\mathfrak J_{\mathfrak q}/\mathfrak r\mathfrak J_{\mathfrak q})^2
+\]
+中的像生成这个 $(B_{\mathfrak q}/\mathfrak rB_{\mathfrak q})$-模，且
+\begin{equation}
+ \det\!\left(\frac{\partial v_i}{\partial T_{j_k}}\right)_{1\le i,k\le r}
+    \notin\mathfrak q B_{\mathfrak q}/\mathfrak rB_{\mathfrak q}.
+ \tag{17.5.1.2}
+\end{equation}
+对每个 $i$，取 $\mathfrak J$ 中以 $v_i$ 为典范像的元素 $u_i$。\transnote{此处可先清去分母。纤维局部理想中的生成元来自 $\mathfrak J_{\mathfrak q}$，乘以所需的局部单位后即可选作 $\mathfrak J$ 中元素的像。因各生成元在该点均为零，这样更换只把该点的雅可比行列式乘以一个单位。}由（17.5.1.2），$u_i$ 满足（17.5.1.1）。另一方面，由中山引理，$u_i$ 在 $\mathfrak J_{\mathfrak q}$ 中的像 $u'_i$ 生成这个 $B_{\mathfrak q}$-模。雅可比判据（0，22.6.4）结合（0，19.1.12）遂表明，对离散拓扑 $C_{\mathfrak p}=B_{\mathfrak q}/\mathfrak J_{\mathfrak q}$ 是形式光滑的 $A_{\mathfrak r}$-代数。证毕。
+
+\egas{17.5.2}{推论}
+设 $f:X\to Y$ 为局部有限表示态射。$f$ 光滑（取（17.3.1）的意义）的充要条件为 $f$ 正则（6.8.1），即 $f$ 平坦，且对每个 $y\in Y$，$f^{-1}(y)$ 是几何正则的 $k(y)$-预概形（6.7.6）。
+
+这样便证得（6.8.1）及（17.3.1）给出的“光滑态射”的两个定义等价。
+
+\egas{17.5.3}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$，二者都是诺特局部环。则（17.5.1）中的等价条件 a）至 c）也各自等价于下列每一条件。
+% IV.4 物理68／原印69。
+
+d）对于预进拓扑，$B$ 是形式光滑的 $A$-代数。
+
+d$'$）对于进拓扑，$\widehat B$ 是形式光滑的 $\widehat A$-代数。
+
+若还有 $k(x)=k(y)$，这些条件还等价于
+
+d$''$）$\widehat B$ 作为 $\widehat A$-代数同构于形式幂级数代数 $\widehat A[[T_1,\ldots,T_n]]$。
+
+由雅可比判据（0，22.6.4）中 a）与 d）等价，得（17.5.1）的 c）与这里的 d）等价，而 d）与 d$'$）的等价性由（0，19.3.6）得出。另一方面，无须对剩余域作假设，d$''$）即推出 d$'$）（0，19.3.4）。最后，以 $\mathfrak m$ 表示 $\widehat A$ 的极大理想，则由 d$'$），$\widehat B/\mathfrak m\widehat B$ 是诺特完备局部 $k(y)$-代数，对其进拓扑形式光滑（0，19.3.5）。由 $k(y)=k(x)$ 的假设，$\widehat B/\mathfrak m\widehat B$ 于是作为 $k(y)$-代数同构于形式幂级数代数 $k(y)[[T_1,\ldots,T_n]]$（0，19.6.4）。另一方面，$\widehat A[[T_1,\ldots,T_n]]$ 是平坦 $\widehat A$-模且为诺特完备局部 $\widehat A$-代数，故由（0，19.7.1.5）知这一代数同构于 $\widehat B$。因此在附加假设 $k(x)=k(y)$ 下，d$'$）推出 d$''$）。
+
+\egas{17.5.4}{注记}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射。判据（17.5.3，d）结合（0，22.1.4）表明，为证 $f$ 光滑，可以应用定义（17.1.1），只考虑仿射概形 $Y'$ 是阿廷局部环的谱的情形。
+
+\egas{17.5.5}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。设 $Y$ 在 $y$ 处约化。则 $f$ 在 $x$ 处光滑的充要条件为，$f$ 在 $x$ 的某个 $f^{-1}(y)$ 中的邻域上普遍开，且 $f^{-1}(y)$ 是在 $x$ 处几何正则的 $k(y)$-预概形。
+
+由（17.5.1），只须在 $f^{-1}(y)$ 是在 $x$ 处几何正则的 $k(y)$-预概形的条件下证明，$f$ 在 $x$ 处平坦，等价于 $f$ 在 $x$ 的某个 $f^{-1}(y)$ 中的邻域上普遍开。若 $f$ 在 $x$ 处平坦，则它在 $x$ 的某个 $X$ 中的邻域上平坦（11.1.1），因而在该邻域上普遍开（2.4.6）。反之，若 $f$ 在 $x$ 的某个 $f^{-1}(y)$ 中的邻域上普遍开，且 $f^{-1}(y)$ 是在 $x$ 处几何正则的 $k(y)$-预概形，则因 $\OO_{Y,y}$ 约化，$f$ 在 $x$ 处平坦（15.2.2）。
+
+\egas{17.5.6}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。设 $Y$ 在 $y$ 处约化且几何单支（6.15.1）。则 $f$ 在 $x$ 处光滑的充要条件为，$f$ 在 $x$ 处等维，且 $f^{-1}(y)$ 是在 $x$ 处几何正则的 $k(y)$-预概形。
+
+注意 $f$ 等维的点所成的集合是开集（13.3.2），可见推论由（17.5.5）及谢瓦莱判据（14.4.4）得出。
+
+若 $f$ 在一点处光滑，则特别有 $f$ 在该点满足（6.8.1）所定义的全部性质。
+% IV.4 物理69／原印70。
+因此有下列性质，为便于引用，在此重述。
+
+\egas{17.5.7}{命题}
+设 $f:X\to Y$ 是局部有限表示态射，在 $x\in X$ 处光滑，置 $y=f(x)$。则环 $\OO_{X,x}$ 约化（相应地，整闭，几何单支）的充要条件为 $\OO_{Y,y}$ 具有相应的性质。
+
+这已由（11.3.13）、（11.3.14）及其勘误增补 $\mathrm{Err}_{\rm IV}$，30 证明。\transnote{原印引作第30项。第四分册书末勘误三B对（11.3.14）的增补实际为第32项，见原印第355至356页。该项添加（ii）及证明，给出单支及几何单支沿平坦态射的反向下降。}
+
+\egas{17.5.8}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，在 $x\in X$ 处光滑，置 $y=f(x)$。则有以下结论。
+
+（i）$\dim(\OO_{X,x})=\dim(\OO_{Y,y})+\dim(\OO_{X,x}\otimes_{\OO_{Y,y}}k(y))$。
+
+（ii）$\operatorname{coprof}(\OO_{X,x})=\operatorname{coprof}(\OO_{Y,y})$。
+
+（iii）环 $\OO_{X,x}$ 具有性质 $(S_n)$（5.7.2）（相应地，$(R_n)$（5.8.2））的充要条件为 $\OO_{Y,y}$ 具有相应的性质。特别地，$\OO_{X,x}$ 正则的充要条件为 $\OO_{Y,y}$ 正则。
+
+这些是（6.1.2）、（6.3.2）、（6.4.1）及（6.5.3）的特例。
+
+\subsection{平展态射的刻画}
+\egas{17.6.1}{定理}
+设 $f:X\to Y$ 为局部有限表示态射，$x\in X$，$y=f(x)$。下列条件等价。
+
+a）$f$ 在 $x$ 处平展。
+
+a$'$）$f$ 在 $x$ 处光滑且在 $x$ 处非分歧。
+
+b）$f$ 在 $x$ 处光滑且在 $x$ 处拟有限（$\mathrm{Err}_{\rm III}$，20）。
+
+c）$f$ 在 $x$ 处平坦且在 $x$ 处非分歧。
+
+c$'$）$f$ 在 $x$ 处平坦，且环 $\OO_{X,x}/\mathfrak m_y\OO_{X,x}$ 是 $k(y)$ 的有限可分扩域。
+
+d）对于离散拓扑，环 $\OO_{X,x}$ 是形式平展的 $\OO_{Y,y}$-代数。
+
+a）与 a$'$）的等价性由定义立即得出。a）与 d）的等价性，由（17.4.1）中 a）与 e）的等价性及（17.5.1）中 a）与 c）的等价性得出。c）与 c$'$）的等价性，由（17.4.1）中 a）与 d$''$）的等价性得出。\transnote{译者订正。原印第一处引（17.5.1）的 d），该定理中离散拓扑的形式光滑性是 c），并无 d）。第二处原引（17.4.1）的 d$'$），与此处纤维环条件直接对应的是等价条件 d$''$）。}由（17.5.1），a$'$）推出 c$'$）。反之，若 c$'$）成立，则 $f$ 在 $x$ 处正则，因而由（17.5.1）在该点光滑。事实上，若 $K$ 为域 $k$ 的有限可分扩域，则对 $k$ 的每个扩域 $k'$，$\Spec(K\otimes_k k')$ 是有限个域的谱的和，故正则。由（17.4.1，d$'$）及（17.5.1，b），a$'$）推出 b）。
+
+只须再证 b）推出 c）。由（17.5.1）已知 $f$ 在 $x$ 处平坦，只须证 $f^{-1}(y)$ 在 $x$ 处在 $k(y)$ 上非分歧。\transnote{原印此句未重述“在 $x$ 处”，下句明确按 $X$ 的局部问题处理。}换言之，归结为在 $Y=\Spec(k)$ 是域 $k$ 的谱时证明 b）推出 c）。由于问题在 $X$ 上是局部的，可限于 $X=\Spec(A)$，其中 $A$ 为有限局部 $k$-代数（$0_{\rm I}$，7.4.1）。由假设 b），$A$ 为对离散拓扑形式光滑的 $k$-代数，而此处离散拓扑与预进拓扑一致。因此 $A$ 为正则局部环（0，19.6.5），
+% IV.4 物理70／原印71。
+又因其为阿廷环，$A$ 为域。于是由（0，19.6.5.1），$A$ 必是 $k$ 的有限可分扩域，证明至此完成（17.4.1）。
+
+\egas{17.6.2}{推论}
+设 $f:X\to Y$ 为局部有限表示态射。下列条件等价。
+
+a）$f$ 平展。
+
+a$'$）$f$ 光滑且非分歧。
+
+b）$f$ 光滑且局部拟有限（$\mathrm{Err}_{\rm III}$，20）。
+
+c）$f$ 平坦且非分歧。
+
+c$'$）$f$ 平坦，且每个纤维 $f^{-1}(y)$ 都是由 $k(y)$ 的有限可分扩域的谱的和构成的 $k(y)$-概形。
+
+c$''$）$f$ 平坦，且对每个 $y\in Y$ 及 $k(y)$ 的每个代数闭扩域 $k'$，“几何纤维” $f^{-1}(y)\otimes_{k(y)} k'$ 是同构于 $k'$ 的域的谱的和。
+
+只剩 c$'$）与 c$''$）的等价性须证。显然由基变换（17.3.3），c$'$）推出 c$''$）。另一方面，因投影态射 $f^{-1}(y)\otimes_{k(y)}k'\to f^{-1}(y)$ 是开的（2.4.10），由 c$''$）知空间 $f^{-1}(y)$ 离散。故对每个 $x\in X_y=f^{-1}(y)$，局部环 $\OO_{X_y,x}=A$ 是有限 $k(y)$-代数，因而是阿廷局部环。再由 c$''$）知 $\Spec(A\otimes_{k(y)} k')$ 是同构于 $k'$ 的域的谱的和。这只有在 $A$ 是 $k(y)$ 的有限可分扩域时才可能（4.6.1）。
+
+\egas{17.6.3}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$，它们是诺特局部环；令 $k$ 为 $A$ 的剩余域。则（17.6.1）中的等价条件 a）至 d）也各自等价于下列每一条件。
+
+e）对于进拓扑，$\widehat B$ 是形式平展的 $\widehat A$-代数。
+
+e$'$）$\widehat B$ 是自由 $\widehat A$-模，且 $\widehat B\otimes_{\widehat A}k$ 是 $k$ 的有限可分扩域（这蕴含 $\widehat B$ 是有限 $\widehat A$-代数）。
+
+若还有 $k(x)=k(y)$，或 $k$ 可分闭，则上述条件还等价于
+
+e$''$）典范同态 $\widehat A\to\widehat B$ 是双射。
+
+由（17.4.4，f$'$）及（17.5.3，d$'$），立即得到 e）与（17.6.1）中各条件等价。由（17.4.4，f）及（0，19.7.1），e）推出 e$'$），因为此时 $\widehat B$ 是有限 $\widehat A$-代数（17.4.4），故 $\widehat B$ 为平坦 $\widehat A$-模等价于它为自由 $\widehat A$-模（$0_{\rm III}$，10.1.3）。反之，由（17.4.4）及（0，19.7.1），e$'$）推出 e）。最后，e$'$）蕴含同态 $\widehat A\to\widehat B$ 是单射；若 $k(x)=k(y)$ 或 $k$ 可分闭，则由（17.4.4），这个同态还是满射。逆命题是直接的。
+
+\egas{17.6.4}{命题}
+在（17.6.3）的假设下，若 $f$ 在 $x$ 处平展，则 $\dim(\OO_{X,x})=\dim(\OO_{Y,y})$。
+
+这是（17.5.8，i）的特例，因为 $x$ 在其纤维 $f^{-1}(y)$ 中孤立。
+% IV.4 物理70／原印71止。下一处：物理71／原印72，17.7节题和（17.7.1）。
+
+% EGA IV.4 物理71／原印72，自页首节题始。
+\subsection{下降、取极限及可构造性的性质}
+
+\egas{17.7.1}{命题}
+设 $f:X\to Y$ 为局部有限表示态射，$g:Y'\to Y$ 为态射，置 $X'=X\times_Y Y'$，并以 $f'=f_{(Y')}:X'\to Y'$ 和 $g':X'\to X$ 表示典范投影。设 $x'\in X'$，置 $x=g'(x')$、$y'=f'(x')$。
+
+（i）若 $f'$ 在点 $x'$ 处非分歧，则 $f$ 在点 $x$ 处非分歧。
+
+（ii）再设 $g$ 在点 $y'$ 处平坦。若 $f'$ 在点 $x'$ 处光滑（相应地，平展），则 $f$ 在点 $x$ 处光滑（相应地，平展）。
+
+置 $y=f(x)=g(y')$，于是 $f'^{-1}(y')=f^{-1}(y)\otimes_{k(y)}k(y')$。注意 $f'$ 局部有限表示。
+
+（i）一个局部有限表示态射在一点处是否非分歧，只涉及态射在该点的纤维（17.4.1，d），故可限于 $Y,Y'$ 为域的谱的情形。这时 $f$（相应地，$f'$）在 $x$（相应地，$x'$）处非分歧，等价于它在该点平展（17.6.1，c）。故（i）由（ii）得出。
+
+（ii）由于 $f'$ 在 $x'$ 处平坦（17.5.1），而 $g$ 在 $y'$ 处平坦，故 $f$ 在 $x$ 处平坦。事实上，投影 $g':X'\to X$ 在 $x'$ 处平坦，且 $f\circ g'=g\circ f'$ 也在 $x'$ 处平坦，故由（2.2.11，iv）即得结论。\transnote{原印将复合态射平坦的点排为大写 $X'$，此处按点的记号读为 $x'$。}于是 $f$ 在 $x$ 处光滑（相应地，平展）只涉及纤维 $f^{-1}(y)$（17.5.1及17.6.1）；因而又归结到 $Y=\Spec(k)$、$Y'=\Spec(k')$ 为域的谱的情形。此时 $f'$ 在 $x'$ 处光滑，意即 $X'$ 在 $x'$ 处为几何正则的 $k'$-预概形（17.5.1）。由（6.7.8），这蕴含 $X$ 在 $x$ 处为几何正则的 $k$-预概形，故 $f$ 在 $x$ 处光滑。若 $f'$ 还在 $x'$ 处平展，则 $x'$ 在 $f'^{-1}(y')$ 中孤立（17.6.1）。因投影 $f'^{-1}(y')\to f^{-1}(y)$ 为开态射（2.4.10），$x$ 在 $f^{-1}(y)$ 中孤立。已知 $f$ 在 $x$ 处光滑，故它在该处平展（17.6.1）。
+
+\egas{17.7.2}{推论}
+（i）沿用（17.7.1）的记号，以 $U$（相应地，$U'$）记 $X$（相应地，$X'$）中 $f$（相应地，$f'$）非分歧的点集。则 $U'=g'^{-1}(U)$。
+
+（ii）再设 $g$ 平坦。以 $V$（相应地，$V'$）记 $X$（相应地，$X'$）中 $f$（相应地，$f'$）光滑的点集。则 $V'=g'^{-1}(V)$。\transnote{原印两式均用 $g^{-1}$，并在（ii）中只写出 $X$。点集 $U,V$ 是 $X$ 的子集，故两式中取逆像的映射均应为 $g':X'\to X$，而 $V'$ 的点属于 $X'$。}
+
+\egas{17.7.3}{推论}
+（i）设 $g$ 满射。则 $f$ 非分歧的充要条件为 $f'$ 非分歧。
+
+（ii）设 $f:X\to Y$ 为 $S$-态射，$g:S'\to S$ 为忠实平坦态射。假定 $f$ 局部有限表示，或 $g$ 拟紧。则 $f$ 光滑（相应地，非分歧，平展）的充要条件为基变换所得的 $f'$ 具有同一性质。
+
+（ii）中 $f$ 局部有限表示的情形由（17.7.1）得出。若 $g$ 拟紧且 $f'$ 光滑（相应地，非分歧，平展），则由（2.7.1，iv），$f$ 局部有限表示，归结到第一种情形。\transnote{原印此证明末句作“$f'$ 局部有限表示”。要归结到第一种情形，所引忠实平坦下降用来推出 $f$ 局部有限表示。}
+
+\egas{17.7.4}{命题}
+设 $f:X\to Y$ 为态射，$g:Y'\to Y$ 为平坦且局部有限表示的态射，$X'=X\times_Y Y'$，$f'=f_{(Y')}:X'\to Y'$、$g':X'\to X$ 为典范投影。
+% IV.4 物理72／原印73，接命题（17.7.4）。
+从下列性质中任选一个，令 $V$（相应地，$V'$）为 $X$ 中使 $f$ 具有该性质的点 $x$（相应地，$X'$ 中使 $f'$ 具有同一性质的点 $x'$）所成的集合。
+
+（i）局部有限型；（ii）局部有限表示；（iii）平坦；（iv）非分歧；（v）光滑；（vi）平展。
+
+则 $V'=g'^{-1}(V)$。换言之，$f'$ 在点 $x'$ 具有所考虑的性质，当且仅当 $f$ 在点 $x=g'(x')$ 具有该性质。
+
+列入（iii）只是为了备考，并不需要 $g$ 局部有限表示的假设；这是因为 $g':X'\to X$ 平坦，参见（2.2.11，iv）。由（17.7.2），关于（iv）、（v）、（vi）的断言是关于（ii）的断言的推论。所以只须考虑（i）、（ii）。显然 $V'\supset g'^{-1}(V)$。为证逆包含，注意 $V,V'$ 均开，且由（2.4.6），$W=g'(V')$ 在 $X$ 中也开。因此只须证明 $f|W:W\to Y$ 局部有限型（相应地，局部有限表示）。依假设，复合
+\[
+ V'\xrightarrow{g''}W\xrightarrow{f|W}Y
+\]
+（其中 $g''$ 为 $g'$ 的限制）等于 $V'\xrightarrow{f'}Y'\xrightarrow gY$，它是局部有限型（相应地，局部有限表示）的。而 $g''$ 满射，从而忠实平坦。于是化归为证明下述改进（11.3.16）的引理。
+
+\egas{17.7.5}{引理}
+设 $f:X\to Y$ 为忠实平坦且局部有限表示的态射，$g:Y\to Z$ 为态射，并设 $g\circ f:X\to Z$ 具有以下性质之一。
+
+（i）局部有限型；（ii）局部有限表示；（iii）有限型。
+
+则 $g$ 具有同一性质。若再假设 $f$ 拟紧或 $g$ 拟分离，则对于如下性质亦有相同的结论。
+
+（iv）有限表示。
+
+在（i）、（ii）中，要证明的是：对每个 $y\in Y$，存在 $y$ 在 $Y$ 中的仿射开邻域 $V$ 和 $z=g(y)$ 在 $Z$ 中的仿射开邻域 $W$，其中 $W$ 包含 $g(V)$，并且 $g$ 的限制 $V\to W$ 为有限型（相应地，有限表示）态射。由假设，有 $x\in X$ 使 $f(x)=y$，并有 $x$ 在 $X$ 中的仿射开邻域 $U$、$y$ 在 $Y$ 中的包含 $f(U)$ 的仿射开邻域 $V'$，以及 $z$ 在 $Z$ 中的包含 $g(V')$ 的仿射开邻域 $W$，使得 $f$ 的限制 $f_1:U\to V'$ 平坦且有限表示，而对于 $g$ 的限制 $g_1:V'\to W$，复合 $g_1\circ f_1$ 有限型（相应地，有限表示）。于是 $f(U)$ 在 $Y$ 中开（2.4.6）。若 $V\subset f(U)$ 为 $y$ 的仿射开邻域，则 $f_1$ 的限制 $f_2:f_1^{-1}(V)\to V$
+% IV.4 物理73／原印74，续引理证明。
+仍有限表示，并且忠实平坦。此外，令 $g_2=g_1|V$。由于开集 $f_1^{-1}(V)$ 拟紧（相应地，拟紧且拟分离），$g_2\circ f_2$ 为有限型（相应地，有限表示）。这便回到（11.3.16）的假设，由此得出 $g_2$ 为有限型（相应地，有限表示）态射。
+
+在（iii）中，问题在 $Z$ 上是局部的，故可设 $Z$ 仿射。于是 $X$ 拟紧，因而 $Y=f(X)$ 也拟紧。故（iii）由（i）得出。
+
+在有关于 $f$ 或 $g$ 的附加假设的（iv）中，也可设 $Z$ 仿射，故 $X,Y$ 拟紧。已知 $g$ 局部有限表示且拟紧（1.1.3），所以只须证 $g$ 拟分离，又只须在假设 $f$ 拟紧的情形证明它。由于 $g\circ f$ 拟分离，$f$ 也拟分离（1.2.2，v）。$f$ 既拟紧又局部有限表示，故为有限表示（1.6.1）。只须重复（11.3.16）证明第一段的论证即可。
+
+\egas{17.7.6}{注}
+关于性质（iv）的断言不能去掉 $f$ 拟紧的假设；否则将推出每个拟紧且局部有限表示的态射 $g:Y\to Z$ 都有限表示，而这个结论已知是错误的（1.6.4）。事实上，可限于 $Z$ 仿射，从而 $Y$ 拟紧的情形。于是 $Y$ 有一个由有限个仿射开集 $U_i$ 组成的覆盖，使限制 $g|U_i$ 都有限表示。只须取各 $U_i$ 的和预概形为 $X$，以典范态射为 $f:X\to Y$。它显然忠实平坦且局部有限表示（1.4.3），且由 $U_i$ 的选取及（1.6.5），$g\circ f$ 有限表示。这就说明了上述断言。
+
+\egas{17.7.7}{命题}
+设 $f:Y\to S$、$h:X\to S$ 为两个局部有限表示态射，$g:X\to Y$ 为 $S$-态射，$x\in X$，$y=g(x)$。假设 $g$ 在 $x$ 处平坦。若 $h$ 在 $x$ 处光滑（相应地，非分歧，平展），则 $f$ 在 $y$ 处光滑（相应地，非分歧，平展）。
+
+置 $s=h(x)=f(y)$。$h$ 在 $x$ 处非分歧（相应地，$f$ 在 $y$ 处非分歧），等价于 $h^{-1}(s)$ 在 $x$ 处于 $k(s)$ 上平展（相应地，$f^{-1}(s)$ 在 $y$ 处于 $k(s)$ 上平展），见（17.4.1）及（17.6.1）。由 $g$ 导出的 $g_s:h^{-1}(s)\to f^{-1}(s)$ 在 $x$ 处平坦，故可限于 $h$ 在 $x$ 处光滑或平展的情形。此时 $h$ 在 $x$ 处平坦（17.5.1），由（2.2.11，iv），$f$ 在 $y$ 处平坦。因此，$f$ 在 $y$ 处光滑（相应地，平展）与纤维 $f^{-1}(s)$ 在 $y$ 处于 $k(s)$ 上光滑（相应地，平展）等价（17.5.1）。这样就归结到 $S=\Spec(k)$ 为一个域的谱的情形。\transnote{原印在这一句把 $f^{-1}(s)$ 中的点印作 $x$。按 $f:Y\to S$ 的定义域，应为 $y=g(x)$。}
+
+（i）光滑态射的情形。由于 $g$ 局部有限表示（1.4.3，v），$x$ 在 $X$ 中有开邻域 $U$，使 $g$ 在其中平坦（11.3.1），$h$ 在其中光滑。又 $g(U)$ 是 $y$ 在 $Y$ 中的开邻域（2.4.6）。以 $U$ 替换 $X$、以 $g(U)$ 替换 $Y$，即可以设 $g$ 忠实平坦而 $h$ 光滑。只须证明这时 $f$ 光滑。若 $k'$ 为 $k$ 的一个代数闭的扩域，
+% IV.4 物理74／原印75，接（17.7.7，i）。
+则 $X\otimes_k k'$ 在 $k'$ 上光滑。由于 $\Spec(k')\to\Spec(k)$ 忠实平坦，由（17.7.3，ii）只须证明 $Y\otimes_k k'$ 在 $k'$ 上光滑，因此可以设 $k$ 代数闭。这时 $Y$ 的 $k$-有理点的集合在 $Y$ 中甚稠密（10.4.8），且 $Y$ 中使 $Y$ 在 $k$ 上光滑的点集是开集，故只须证明 $Y$ 在每个 $k$-有理点都在 $k$ 上光滑。对这样的 $y$，$Y$ 在 $y$ 处于 $k$ 上光滑等价于 $Y$ 在 $y$ 处正则（17.5.1及6.7.8）。但 $y=g(x)$ 对某个 $x\in X$ 成立，而依假设 $X$ 在此 $x$ 处正则（17.5.1）。由于 $X,Y$ 局部诺特且 $g$ 平坦，$Y$ 在 $y$ 处确实正则（6.5.1，i）。
+
+（ii）平展态射的情形。由（i）已知 $f$ 在 $y$ 处光滑。故由（17.6.1），只须证明 $f$ 在 $y$ 处拟有限，亦即 $\OO_{Y,y}$ 为有限 $k$-代数。由于 $\OO_{X,x}$ 是忠实平坦的 $\OO_{Y,y}$-模（$0_{\mathrm I}$，6.6.2），$\OO_{Y,y}$ 可与 $\OO_{X,x}$ 的一个 $k$-子模等同。依假设后者是有限 $k$-代数，故前者也是。
+
+\egas{17.7.8}{命题}
+沿用（8.8.1）的记号，假设 $X_\alpha$、$Y_\alpha$ 在 $S_\alpha$ 上局部有限表示。设 $f_\alpha:X_\alpha\to Y_\alpha$ 为 $S_\alpha$-态射，$f:X\to Y$ 为相应的 $S$-态射。
+
+（i）设 $x\in X$，$x_\lambda$ 为它在 $X_\lambda$ 中的典范投影。$f$ 在 $x$ 处光滑（相应地，非分歧，平展）的充要条件为，存在 $\lambda\ge\alpha$ 使 $f_\lambda$ 在 $x_\lambda$ 处光滑（相应地，非分歧，平展）。
+
+（ii）再设 $X_\alpha$ 拟紧。$f$ 光滑（相应地，非分歧，平展）的充要条件为，存在 $\lambda\ge\alpha$ 使 $f_\lambda$ 光滑（相应地，非分歧，平展）。
+
+（i）若 $y=f(x)$，则 $y_\lambda=f_\lambda(x_\lambda)$ 是 $y$ 在 $Y_\lambda$ 中的典范投影，且有
+\[
+ f^{-1}(y)=f_\lambda^{-1}(y_\lambda)\otimes_{k(y_\lambda)}k(y).
+\]
+关于非分歧态射的断言因而由（17.7.1，i）得出，所以只须考虑光滑的情形。因 $f$ 与各 $f_\lambda$ 均局部有限表示，$f^{-1}(y)$ 在 $x$ 处几何正则与 $f_\lambda^{-1}(y_\lambda)$ 在 $x_\lambda$ 处几何正则是等价的（6.7.8）。命题因而由（17.5.1）及（11.2.6）得出。
+
+（ii）对于每个 $\lambda$，令 $U_\lambda$ 为 $X_\lambda$ 中使 $f_\lambda$ 在 $x_\lambda$ 处光滑（相应地，非分歧，平展）的各点 $x_\lambda$ 所成的开集，以 $V_\lambda$ 记其在 $X$ 中的逆像。对于每个 $x\in X$，依假设及（i），存在一个 $\lambda$ 使 $f_\lambda$ 在 $x_\lambda$ 处光滑（相应地，非分歧，平展），故 $X$ 是各 $V_\lambda$ 的并。又当 $\lambda\le\mu$ 时 $V_\lambda\subseteq V_\mu$（17.3.3）；因 $X$ 拟紧，存在指标 $\mu$ 使 $X=V_\mu$。各 $X_\lambda$ 拟紧，故由（8.3.4），存在 $\nu\ge\mu$，使 $U_\mu$ 在 $X_\nu$ 中的逆像为整个 $X_\nu$。这就是说 $f_\nu$ 光滑（相应地，非分歧，平展），见（17.3.3）。
+
+\egas{17.7.9}{推论}
+设 $S=\Spec(A)$ 为仿射概形，$f:X\to S$ 为态射。下列条件等价。
+
+a）$f$ 为有限表示态射，且光滑（相应地，非分歧，平展）。
+
+% IV.4 物理75／原印76，接（17.7.9）。
+b）存在仿射诺特概形 $S_0=\Spec(A_0)$、有限型态射 $f_0:X_0\to S_0$ 和态射 $S\to S_0$，使 $S$-预概形 $X_0\otimes_{S_0}S$ 与 $X$ 在 $S$ 上同构，且 $f_0$ 光滑（相应地，非分歧，平展）。
+
+c）条件 b）成立，并且 $A_0$ 是 $A$ 的一个有限型 $\mathbf Z$-子代数，态射 $S\to S_0$ 对应于典范单射 $A_0\to A$。
+
+从（17.7.8）出发的证明与从（11.2.6）证明（11.2.7）相同。
+
+\egas{17.7.10}{命题}
+设 $f:Y\to S$、$h:X\to S$ 为两个局部有限表示态射，$g:X\to Y$ 为 $S$-态射，$x\in X$，$y=g(x)$。假设 $h$ 在 $x$ 处平坦而 $f$ 在 $y$ 处非分歧。则 $f$ 在 $y$ 处平展，且 $g$ 在 $x$ 处平坦。
+
+后面将看到（18.4.9），实际上可以略去 $h$ 局部有限表示的假设。
+
+问题在 $S,X,Y$ 上都是局部的，故可设 $S,X,Y$ 仿射，$f,g,h$ 均为有限表示态射，$h$ 平坦而 $f$ 非分歧。由（11.2.7）及（17.7.9），还可设 $S,X,Y$ 诺特。最后可限于 $S=\Spec(\OO_{S,s})$（其中 $s=f(y)=h(x)$）的情形。由于 $A=\OO_{S,s}$ 是诺特局部环，存在剩余域代数闭的完备诺特局部环 $B$，以及局部同态 $A\to B$，使 $B$ 成为忠实平坦 $A$-模（$0_{\mathrm{III}}$，10.3.1）。分别以 $X\times_S\Spec(B)$、$Y\times_S\Spec(B)$ 替换 $X,Y$，由（2.5.1）及（17.7.1）得出可限于 $A$ 完备且其剩余域代数闭的情形。这时 $f$ 在 $y$ 处非分歧的假设蕴含 $\OO_{Y,y}$ 为有限的 $\OO_{S,s}$-代数（17.4.4），且为完备诺特局部环（$0_{\mathrm I}$，7.4.2）；又因 $\OO_{S,s}$ 的剩余域代数闭，同态 $\OO_{S,s}\to\OO_{Y,y}$ 为满射（17.4.4）。另一方面，$h$ 在 $x$ 处平坦的假设蕴含复合同态 $\OO_{S,s}\to\OO_{Y,y}\to\OO_{X,x}$ 为单射（$0_{\mathrm I}$，6.5.1），故 $\OO_{S,s}\to\OO_{Y,y}$ 是双射。这表明 $f$ 在 $y$ 处平展（17.6.3），且 $\OO_{X,x}$ 是平坦 $\OO_{Y,y}$-模，从而 $g$ 在 $x$ 处平坦。
+
+\egas{17.7.11}{命题}
+设 $S$ 为预概形，$X,Y$ 为在 $S$ 上局部有限表示的两个 $S$-预概形，$f:X\to Y$ 为 $S$-态射。对每个 $s\in S$，用 $X_s,Y_s,f_s$ 表示从 $X,Y,f$ 作基变换 $\Spec(k(s))\to S$ 所得的预概形和态射。则有如下断言。
+
+（i）所有满足如下条件的 $x\in X$ 组成的集合局部可构造：若 $s$ 是 $x$ 在 $S$ 中的像，则 $f_s:X_s\to Y_s$ 在 $x$ 处光滑（相应地，非分歧，平展，微分光滑）。
+
+（ii）设 $f$ 有限表示。所有满足如下条件的 $y\in Y$ 组成的集合局部可构造：若 $s$ 是 $y$ 在 $S$ 中的像，则 $f_s$ 在 $f_s^{-1}(y)$ 的所有点处光滑（相应地，非分歧，平展，微分光滑）。
+
+（iii）设 $X,Y$ 在 $S$ 上有限表示。所有使 $f_s$ 光滑（相应地，非分歧，平展，微分光滑）的 $s\in S$ 组成的集合局部可构造。
+
+以 $E$ 表示 $X$ 中具备（i）所考虑性质的点的集合。则 $Y$ 中具备（ii）相应性质的点的集合 $F$
+% IV.4 物理76／原印77，承（17.7.11）证明。
+恰为 $Y\setminus f(X\setminus E)$。故当 $f$ 有限表示时，（ii）由（i）及谢瓦莱定理（1.8.4）得出。同理，若 $h:Y\to S$ 为结构态射，则（iii）中具有相应性质的 $s\in S$ 的集合为 $S\setminus h(Y\setminus F)$。故当 $f,h$ 有限表示时，（iii）也由（ii）及谢瓦莱定理得出。所以只须证明（i）的各项断言。
+
+先证光滑性所对应的（i）。问题在 $X$ 上是局部的，故只须考虑 $S=\Spec(A)$、$X=\Spec(B)$、$Y=\Spec(C)$ 仿射且 $B,C$ 是有限表示 $A$-代数的情形。如（9.9.1）证明的开头那样论证，并用（17.7.2，ii），便归结到 $A$ 诺特的情形。由（$0_{\mathrm{III}}$，9.2.3），只须证明若 $x\in E$（相应地，$x\notin E$），则 $x$ 在 $\overline{\{x\}}$ 中有邻域 $V$ 包含于 $E$（相应地，$X\setminus E$）。以 $g:X\to S$、$h:Y\to S$ 表示结构态射。可以先用 $S$ 中以 $\overline{\{g(x)\}}$ 为底空间的约化子预概形 $S'$ 代替 $S$，以 $g^{-1}(S')$、$h^{-1}(S')$ 分别代替 $X,Y$，因为原预概形 $X$ 与新预概形 $X'$（相应地，$Y$ 与 $Y'$）在 $S'$ 各点处的纤维相同。换言之，可以只考虑 $S$ 整且 $\eta=g(x)=h(y)$（其中 $y=f(x)$）是其泛点的情形。
+
+1° 先设 $x\in E$。局部环 $\OO_{X_\eta,x}$、$\OO_{Y_\eta,y}$ 分别等于 $\OO_{X,x}$、$\OO_{Y,y}$。由于有限表示态射在一点的光滑性只取决于该点与其像的局部环（17.5.1），故 $x\in E$ 的假设等价于 $f$ 在 $x$ 处光滑。于是 $f$ 在 $x$ 于 $X$ 中的某个开邻域的每一点处都仍光滑；应用（17.3.3，iii）即可得结论。
+
+2° 设 $x\in X\setminus E$，且 $f_\eta$ 在 $x$ 处不平坦。此时结论由下述细化（11.2.8）的引理得出。
+
+\egas{17.7.11.1}{引理}
+设 $g:X\to S$、$h:Y\to S$ 是两个局部有限表示态射，$f:X\to Y$ 是 $S$-态射，$\F$ 是有限表示的拟凝聚 $\OO_X$-模。则 $X$ 中使 $\F_{g(x)}$ 在 $x$ 处对 $f_{g(x)}$ 平坦的点 $x$ 的集合 $E$ 局部可构造。
+
+仍如（9.9.1）证明开头那样论证，使用（2.5.1），便归结到 $S,X,Y$ 诺特的情形。再如上化归到 $S$ 整且 $\eta=g(x)=h(f(x))$ 是其泛点的情形。只须证明若 $x\in E$（相应地，$x\notin E$），则 $x$ 在 $\overline{\{x\}}$ 中有包含于 $E$（相应地，$X\setminus E$）的邻域 $V$。$x\in E$ 的情形立即由（11.1.1）得出。若 $x\notin E$，则如（9.4.7.1）那样论证，并沿用其记号。必要时以 $f(x)$ 和 $x$ 的邻域分别代替 $Y,X$，可以设存在两个凝聚 $\OO_Y$-模 $\G,\HH$ 及 $\OO_Y$-同态 $u:\G\to\HH$，使得对每个 $s\in S$，$u_s:\G_s\to\HH_s$ 均为单射，但同态
+\[
+ 1\otimes u_\eta:\F_\eta\otimes_{\OO_{Y_\eta}}\G_\eta
+ \longrightarrow\F_\eta\otimes_{\OO_{Y_\eta}}\HH_\eta
+\]
+在 $x$ 处不是单射，即 $x\in\operatorname{Supp}(\ker(1\otimes u_\eta))$。置 $T=\overline{\{x\}}$，则 $\operatorname{Supp}(\ker(1\otimes u_\eta))\supset T_\eta$。而可以设对每个 $s\in S$ 均有
+$\ker(1\otimes u_s)=(\ker(1\otimes u))_s$（9.4.2），从而
+% IV.4 物理77／原印78，引理证末及其后各段、两条原注。
+\[
+ \operatorname{Supp}(\ker(1\otimes u_s))
+   =(\operatorname{Supp}(\ker(1\otimes u)))_s
+\]
+（I，9.1.13.1）。最后由（9.5.2），当 $s$ 属于 $\eta$ 的某个邻域时，
+$(\operatorname{Supp}(\ker(1\otimes u)))_s\supset T_s$。引理得证。
+
+3° 现设 $x\in X\setminus E$，$f_\eta$ 在 $x$ 处平坦而不光滑。$f_\eta$ 在 $x$ 处平坦等价于 $f$ 本身在 $x$ 处平坦；以 $x$ 的一个邻域代替 $X$，可以假定 $f$ 平坦（11.1.1）。故对每个 $s\in S$，$f_s$ 也平坦。因为对每个 $y\in Y$ 都有 $f^{-1}(y)=f_{h(y)}^{-1}(y)$，$f_{g(x')}$ 在 $x'$ 处光滑与 $f$ 在 $x'$ 处光滑等价。$X$ 中使 $f$ 光滑的点集在 $X$ 中开（12.1.7），故 $f$ 不光滑的点集是闭集。依假设该闭集包含 $x$，所以也包含 $\overline{\{x\}}$。这就完成了（i）中第一种性质的证明。
+
+其次证平展性所对应的（i）。$f_s$ 在点 $x$ 平展，等价于 $f_s$ 在 $x$ 处既光滑又拟有限（17.6.1）。而 $f_{g(x)}$ 在点 $x$ 拟有限等价于 $f$ 本身在 $x$ 处拟有限。故由（13.1.4），使得 $f_{g(x)}$ 在 $x$ 处拟有限的点 $x$ 组成的集合是 $X$ 的开集，因而局部可构造。又使得 $f_{g(x)}$ 在 $x$ 处光滑的点集也是局部可构造的，结论随之得出。
+
+再证微分光滑性所对应的（i）。令 $p:X\times_Y X\to X$ 为第二个典范投影。对每个 $s\in S$，第二个投影 $X_s\times_{Y_s}X_s\to X_s$ 正是 $p_s$。因此由（17.12.5.1）\footnote{原注。读者可核实，第17节的后文没有使用（17.7.11）的结果，因而这里没有循环论证。}，$f_{g(x)}$ 在 $x$ 处微分光滑的充要条件为 $p_{g(x)}$ 在 $\Delta_f(x)$ 处光滑。由于 $p$ 局部有限表示，使 $p_{g(p(z))}$ 在 $z$ 处光滑的各点 $z\in X\times_Y X$ 所成的集合局部可构造，所以该集合与局部闭集 $\Delta_f(X)$ 的交在 $\Delta_f(X)$ 中也局部可构造（1.8.2）。由于 $p$ 在 $\Delta_f(X)$ 上的限制是到 $X$ 的同构，使 $f_{g(x)}$ 在 $x$ 处微分光滑的点 $x\in X$ 所成的集合局部可构造。\transnote{第78页原引（17.12.5.1）。核对原印第87、88页，实际列为命题（17.12.5），其 a）与 c）的等价性给出所需判据；该处并无另行编号的（17.12.5.1）。}
+
+最后考虑非分歧性。对角态射 $\Delta_f:X\to X\times_Y X$ 是局部有限表示的浸入（1.4.3.1）。对每个 $s\in S$，对角态射 $\Delta_{f_s}:X_s\to X_s\times_{Y_s}X_s$ 即为 $(\Delta_f)_s$。$f_{g(x)}$ 在 $x$ 处非分歧等价于 $(\Delta_f)_{g(x)}$ 在 $x$ 处是局部同构（17.4.1）。由于后者是局部有限表示的浸入，这等价于说 $(\Delta_f)_{g(x)}$ 在 $x$ 处平展（17.9.1）\footnote{原注。读者可核实，第17节其余部分没有使用（17.7.11）的结果，因而这里没有循环论证。}。所以只须应用上面已经证明的平展性的结论。
+
+% IV.4 原印第79–89页，物理第78–88页。
+\subsection{由纤维判定光滑性与非分歧性}
+
+\egas{17.8.1}{命题}
+设 $g:Y\to S$、$h:X\to S$ 是两个局部有限表示态射。$S$-态射 $f:X\to Y$ 非分歧，当且仅当对每个 $s\in S$，由基变换 $\Spec(k(s))\to S$ 从 $f$ 得到的态射 $f_s:h^{-1}(s)\to g^{-1}(s)$ 非分歧。
+
+事实上，对于局部有限表示态射，非分歧性是其纤维的性质（17.4.1，d），而对每个 $y\in Y$，若 $s=g(y)$，则 $f^{-1}(y)=f_s^{-1}(y)$。
+
+\egas{17.8.2}{命题}
+设 $g:Y\to S$、$h:X\to S$ 是两个局部有限表示态射，且 $h$ 平坦。$S$-态射 $f:X\to Y$ 光滑（分别地，平展），当且仅当对每个 $s\in S$，由基变换 $\Spec(k(s))\to S$ 从 $f$ 得到的态射 $f_s:h^{-1}(s)\to g^{-1}(s)$ 光滑（分别地，平展）。这时 $g$ 在 $f(X)$ 的各点平坦。
+
+事实上，已知（11.3.10）$f$ 平坦，当且仅当对每个 $s\in S$，$f_s$ 都平坦，此时 $g$ 在 $f(X)$ 的各点平坦。但对于局部有限表示的平坦态射，光滑性是其纤维的性质（17.5.1，b），而对每个 $y\in Y$，若 $s=g(y)$，则 $f^{-1}(y)=f_s^{-1}(y)$。
+
+\egas{17.8.3}{注记}
+上述证明连同（11.3.10）表明，在对 $g,h$ 作上面相应假设时，为使 $f$ 在点 $x\in X$ 非分歧（分别地，光滑、平展），只须对 $s=h(x)$，$f_s$ 在点 $x$ 非分歧（分别地，光滑、平展）。
+
+\subsection{平展态射与开浸入}
+
+\egas{17.9.1}{定理}
+设 $f:X\to Y$ 为态射。下列性质等价。
+
+\noindent a）$f$ 是开浸入。\par
+\noindent b）$f$ 是局部有限表示的平坦单态射。\par
+\noindent c）$f$ 是平展的根式态射。
+
+由（1.4.3，(i)）知 a）推出 b）。由 b），每个 $y\in Y$ 的纤维 $f^{-1}(y)$ 或为空，或同构于 $\Spec(k(y))$（8.11.5.1）。故由（17.6.2，c）知 b）推出 c）。只须证 c）推出 a）。
+
+由于 $f$ 单射，问题在 $X$ 及 $Y$ 上都是局部的，故可只考虑 $Y$ 仿射且 $f$ 有限表示的情形。$f$ 平坦，故为开态射（2.4.6）。以 $f(X)$ 代替 $Y$，可设 $f$ 满射。对每个态射 $Y'\to Y$，$f'=f_{(Y')}:X_{(Y')}\to Y'$ 仍平展、根式、满射且有限表示，因此是开态射，从而为同胚。换言之，$f$ 是普遍同胚。又因其为有限型且分离的（1.8.7.1），$f$ 是固有态射。$f$ 为有限型根式态射的假设又蕴含 $f$ 拟有限，从而（8.11.1）$f$ 是有限态射。
+
+为证 $f$ 是同构，可只考虑 $Y=\Spec(A)$ 且 $A$ 为局部环的情形。由于 $f$ 有限表示，$X=\Spec(B)$，其中 $B$ 是有限表示平坦 $A$-模（1.4.7），故为自由模（Bourbaki，《交换代数》，第 II 章，§5，第 2 号，定理 1 推论 2）。设 $\mathfrak m$ 是 $A$ 的极大理想，$k$ 是其剩余域。由于 $f$ 平展且根式（17.6.1），按假设 $B/\mathfrak mB$ 是域，既是 $k$ 的纯不可分扩张，又是其有限可分扩张。故 $B/\mathfrak mB$ 同构于 $k$，而 $B$ 是自由 $A$-模，遂得 $B$ 同构于 $A$。证毕。
+
+\egas{17.9.2}{推论}
+设 $X$ 为连通预概形。若 $f:X\to Y$ 是平展闭浸入，则 $f$ 将 $X$ 同构到 $Y$ 的一个开的连通分支上。
+
+事实上，$f$ 平展且根式，故 $X$ 经 $f$ 同构于 $Y$ 的一开子集上的诱导预概形。但按假设 $f(X)$ 在 $Y$ 中闭，因此既开又闭。由于 $f(X)$ 连通，它是 $Y$ 的一个连通分支。
+
+\egas{17.9.3}{推论}
+设 $f:X\to Y$ 是平展（分别地，平展分离）态射。则 $X$ 的每个 $Y$-截面 $g:Y\to X$ 都是开浸入（分别地，既开又闭的浸入）。并且 $g\mapsto g(Y)$ 是从 $X$ 的 $Y$-截面集 $\Gamma(X/Y)$ 到 $X$ 的如下开子集（分别地，既开又闭的子集）$Z$ 的集合的双射：$f$ 在 $Z$ 上的限制是从 $Z$ 到 $Y$ 的满射根式态射。
+
+事实上，仅由 $f$ 非分歧已知 $g$ 是开浸入（17.4.1，$\mathrm b''$），而 $f$ 在 $X$ 的开集 $g(Y)$ 上的限制为同构。反之，若 $Z$ 是 $X$ 的开集且 $f|Z$ 是从 $Z$ 到 $Y$ 的满射根式态射，则 $f|Z$ 平展，由（17.9.1）知它是同构。若 $f$ 还分离，则已知 $g$ 是闭浸入（I，5.4.6）。推论得证。
+
+\egas{17.9.4}{推论}
+设 $Y$ 为连通预概形，$f:X\to Y$ 是平展分离态射。则 $X$ 的每个 $Y$-截面 $g$ 都将 $Y$ 同构到 $X$ 的一个开的连通分支上。映射 $g\mapsto g(Y)$ 是从 $\Gamma(X/Y)$ 到 $X$ 的如下开的连通分支 $Z$ 的集合的双射：$f$ 在 $Z$ 上的限制是从 $Z$ 到 $Y$ 的满射根式态射。
+
+\egas{17.9.5}{推论}
+设 $g:Y\to S$、$h:X\to S$ 是两个局部有限表示态射，且 $h$ 平坦。$S$-态射 $f:X\to Y$ 是开浸入（分别地，同构），当且仅当对每个 $s\in S$，由基变换 $\Spec(k(s))\to S$ 从 $f$ 得到的态射 $f_s:h^{-1}(s)\to g^{-1}(s)$ 是开浸入（分别地，同构）。
+
+事实上，若对每个 $s\in S$，$f_s$ 都是开浸入，则由（17.8.3）知 $f$ 平展。对每个 $y\in Y$，取 $s=g(y)$，有 $f^{-1}(y)=f_s^{-1}(y)$，故 $f$ 根式。于是由（17.9.1）知 $f$ 是开浸入。若对每个 $s\in S$，$f_s$ 还满射，则 $f$ 满射，故为同构。
+
+下列命题细化了（10.4.11）。
+
+\egas{17.9.6}{命题}
+设 $S$ 为预概形，$X$ 是有限表示 $S$-预概形。$X$ 的每个作为单态射的 $S$-自同态都是 $X$ 的自同构。
+
+设 $f:X\to S$ 为结构态射，$g$ 为所考虑的 $S$-自同态。问题在 $S$ 上是局部的，故可设 $S$ 仿射。用（8.9.1）和（8.10.5，(i bis)），归结到 $S=\Spec(A)$ 且 $A$ 是有限型 $\mathbf Z$-代数的情形，此时 $X$ 是有限型 $\mathbf Z$-预概形。单态射是根式态射（8.11.5.1），故由（10.4.11）已知 $g$ 双射。只须证明 $g$ 是开浸入。又因 $g$ 根式，由（17.9.1），只须证明 $g$ 平展。$g$ 平展的点构成开集，而 $X$ 是 Jacobson 预概形（10.4.7），所以只须证明 $g$ 在 $X$ 的每个闭点 $z$ 平展（10.3.1）。置 $z'=g(z)$，由（10.4.11.1，(i)）知 $z'$ 也是 $X$ 的闭点。由于 $g$ 是单态射，由 $g$ 给出的映射 $k(z')\to k(z)$ 是同构。于是 $g$ 在 $z$ 平展，当且仅当典范同态 $\widehat\OO_{X,z'}\to\widehat\OO_{X,z}$ 双射（17.6.3，$\mathrm e''$）。为此将证明对每个整数 $n$，典范同态
+\[
+ \OO_{X,z'}/\mathfrak m_{z'}^{n+1}\longrightarrow\OO_{X,z}/\mathfrak m_z^{n+1}
+\]
+双射，由此立即得结论。
+
+可设 $z$ 属于有限集 $T_{p,d}$，其元素是 $X$ 中满足下列条件的闭点 $t$：$k(t)$ 是 $\mathbf F_p$ 的扩张且扩张次数整除 $d$。于是 $z'$ 也属于此集。记 $\J$ 为 $\OO_X$ 的凝聚理想层，使得 $x\notin T_{p,d}$ 时 $\J_x=\OO_{X,x}$，而 $x\in T_{p,d}$ 时 $\J_x=\mathfrak m_x^{n+1}$。令 $T_{p,d,n}$ 为由 $\J$ 定义的 $X$ 的闭子预概形，$j:T_{p,d,n}\to X$ 为典范含入。复合态射 $g\circ j:T_{p,d,n}\to X$ 将 $T_{p,d}$ 映入自身，并且对每个 $x\in T_{p,d}$，同态 $\OO_{X,g(x)}\to\OO_{X,x}/\mathfrak m_x^{n+1}$ 分解为
+\[
+ \OO_{X,g(x)}\longrightarrow\OO_{X,g(x)}/\mathfrak m_{g(x)}^{n+1}
+ \longrightarrow\OO_{X,x}/\mathfrak m_x^{n+1}.
+\]
+因此（I，4.1.9）存在唯一的 $T_{p,d,n}$ 的自同态 $g'$，使得 $j\circ g'=g\circ j$。$j$ 是单态射，$g$ 按假设也是单态射，故 $g'$ 也是单态射。只须证明 $g'$ 是 $T_{p,d,n}$ 的自同构。
+
+对每个 $x\in T_{p,d,n}$，已知 $k(x)$ 是有限域。由于 $\OO_{X,x}$ 诺特，每个 $\mathfrak m_x^h/\mathfrak m_x^{h+1}$ 都是有限维 $k(x)$-向量空间。立即得 $T_{p,d,n}$ 在 $x$ 的局部环 $\OO_{X,x}/\mathfrak m_x^{n+1}$ 只有有限多个元素，从而作为 $\mathbf Z$-模有限生成。$T_{p,d,n}$ 是有限多个预概形 $\Spec(\OO_{X,x}/\mathfrak m_x^{n+1})$ 的和，故是有限 $\mathbf Z$-预概形。于是其自同态 $g'$ 也有限（II，6.1.5，(v)），因而固有。但固有单态射是闭浸入（8.11.5）。若 $T_{p,d,n}=\Spec(B)$，$g'$ 就对应于环 $B$ 的满自同态 $\varphi:B\to B$。集合 $B$ 有限，故 $\varphi$ 必双射。证毕。
+
+\subsection{一个预概形相对于另一预概形光滑时的相对维数}
+
+\egas{17.10.1}{定义}
+设 $f:X\to Y$ 是局部有限型态射。称非负整数 $\dim_x(f^{-1}(f(x)))$ 为 $f$ 在点 $x\in X$ 的\emph{相对维数}（或 $X$ 在点 $x$ 相对于 $Y$ 的维数），记作 $\dim_x f$。
+
+因此，$f$ 在点 $x$ 拟有限（$\mathrm{Err}_{\mathrm{III}}$，20）即谓 $\dim_x f=0$。已经看到（13.1.3）函数 $x\mapsto\dim_x f$ 上半连续。注意即使态射 $f$ 具有性质 $(S_1)$，即（6.8.1）它平坦且其纤维没有嵌入的伴随素循环，函数 $x\mapsto\dim_x f$ 仍未必连续。例如取域 $k$，令 $Y=\Spec(k)$、$X=\Spec(k[U,V,W]/\mathfrak p\mathfrak q)$，其中 $\mathfrak p=(W)$、$\mathfrak q=(U)+(V-W)$ 为 $k[U,V,W]$ 的素理想。这样 $X$ 就是三维空间中一个平面与一条不平行于该平面的直线的并。
+
+局部有限表示态射 $f:X\to Y$ 在点 $x\in X$ 平展，也即 $f$ 在点 $x$ 光滑且 $\dim_x f=0$（17.6.1）。
+
+\egas{17.10.2}{命题}
+设 $f:X\to Y$ 是光滑态射。对每个 $x\in X$，局部自由 $\OO_X$-模 $\Omega_f^1$（17.2.3）在 $x$ 的秩等于 $\dim_x f$（从而 $x\mapsto\dim_x f$ 是 $X$ 上的连续函数）。
+
+事实上，若 $y=f(x)$，则 $X_y=f^{-1}(y)$ 在 $k(y)$ 上光滑。若 $f_y:X_y\to\Spec(k(y))$ 为结构态射，则 $\Omega^1_{f_y}=\Omega^1_f\otimes_{\OO_{Y,y}}k(y)$（16.4.5）。因此可只考虑 $Y=\Spec(k)$ 是域的谱的情形。又因（16.4.5）和（17.7.1），可将 $k$ 换成其代数闭扩张，亦即设 $k$ 代数闭。此时 $X$ 的 $k$-有理点集在 $X$ 中稠密（10.4.8），故可只处理 $x$ 为 $k$-有理点的情形。这时（16.4.12），$(\Omega^1_{X/k})_x\otimes_{\OO_x}k(x)$ 与 $\mathfrak m_x/\mathfrak m_x^2$ 在 $k$ 上同构。又 $\OO_x$ 是正则局部环（17.5.1），故 $\operatorname{rg}_k(\mathfrak m_x/\mathfrak m_x^2)=\dim(\OO_x)$（0，17.1.1）。因此 $\operatorname{rg}_{\OO_x}(\Omega^1_{X/k})_x=\dim(\OO_x)$。又因 $k(x)=k$，有 $\dim_x f=\dim(\OO_x)$（5.2.3）。证毕。
+
+下文将证明此结果的一个逆命题（17.15.5）。
+
+\egas{17.10.3}{推论}
+设 $f:X\to Y$、$g:Y\to Z$ 为两个光滑态射。则对每个 $x\in X$，有
+\begin{equation*}
+ \dim_x(g\circ f)=\dim_x f+\dim_{f(x)}g.\tag{17.10.3.1}
+\end{equation*}
+事实上，$g\circ f$ 光滑（17.3.3），故三个 $\OO_X$-模 $\Omega^1_{X/Y},\Omega^1_{X/Z}, f^*(\Omega^1_{Y/Z})$ 都局部自由（17.2.3 及 $0_{\mathrm I}$，5.4.5）。并且 $f^*(\Omega^1_{Y/Z})$ 在 $x$ 的秩等于 $\Omega^1_{Y/Z}$ 在 $y=f(x)$ 的秩。于是等式（17.10.3.1）由（17.10.2）及序列（17.2.3.1）的正合性得到。
+
+\egas{17.10.4}{推论}
+设 $f:X\to Y$ 是光滑态射，$X'$ 是 $X$ 的子预概形，并设复合态射 $X'\xrightarrow{j}X\to Y$ 光滑，其中 $j$ 为典范含入。则余法层 $\N_{X'/X}$ 是局部自由 $\OO_{X'}$-模，且对每个 $x\in X'$，有
+\begin{equation*}
+ \dim_x f=\dim_x(f\circ j)+\operatorname{rg}_{\OO_{X',x}}(\N_{X'/X})_x.
+ \tag{17.10.4.1}
+\end{equation*}
+事实上，此时 $\Omega^1_{X/Y}\otimes_{\OO_X}\OO_{X'}$ 和 $\Omega^1_{X'/Y}$ 都局部自由，正合序列（17.2.5.1）在 $X'$ 每点的适当邻域上分裂，故 $\N_{X'/X}$ 局部自由（Bourbaki，《交换代数》，第 II 章，§5，第 2 号，定理 1）。关系式（17.10.4.1）由序列（17.2.5.1）的正合性立即得到。
+
+\subsection{光滑预概形之间的光滑态射}
+
+\egas{17.11.1}{定理}
+设 $f:Y\to S$、$h:X\to S$ 是两个局部有限表示态射，$g:X\to Y$ 是 $S$-态射，$x$ 是 $X$ 的一点。置 $y=g(x)$、$s=f(y)=h(x)$。下列条件等价。
+
+\noindent a）$f$ 在 $y$ 光滑，$g$ 在 $x$ 光滑。\par
+\noindent b）$g$ 和 $h$ 都在 $x$ 光滑。\par
+\noindent c）$h$ 在 $x$ 光滑，且典范同态（16.4.18）
+\begin{equation*}
+ (g^*(\Omega^1_{Y/S}))_x\longrightarrow(\Omega^1_{X/S})_x
+ \tag{17.11.1.1}
+\end{equation*}
+可左逆（亦即它将其源同构到 $(\Omega^1_{X/S})_x$ 的一个直和因子上）。\par
+\noindent c$'$）$h$ 在 $x$ 光滑，且典范同态
+\begin{equation*}
+ \big((\Omega^1_{Y/S})_y\otimes_{\OO_{Y,y}}k(y)\big)\otimes_{k(y)}k(x)
+ \longrightarrow(\Omega^1_{X/S})_x\otimes_{\OO_{X,x}}k(x)
+ \tag{17.11.1.2}
+\end{equation*}
+单射。
+
+若另设同态 $k(y)\to k(x)$ 双射，则上述条件还等价于下列条件。\par
+\noindent d）$h$ 在 $x$ 光滑，且从 $X$ 在 $x$ 的切向量空间到 $Y$ 在 $y$ 的切向量空间的典范映射 $T_{X/S}(x)\to T_{Y/S}(y)$（16.5.12）满射。
+
+a）推出 b）直接来自（17.3.3，(ii)）。由（17.2.3，(ii)）知 b）推出 c）。为见 c）等价于 c$'$），注意由（17.2.3，(i)），$\Omega^1_{X/S}$ 是有限型局部自由 $\OO_X$-模。只须对局部环 $\OO_{X,x}$ 及有限型 $\OO_{X,x}$-模的同态（17.11.1.1）应用（0，19.1.12）。当 $k(x)=k(y)$ 时，由（16.5.12），切空间的线性映射 $T_{X/S}(x)\to T_{Y/S}(y)$ 是（17.11.1.2）的转置，故此时 c$'$）与 d）等价。
+
+还须证明 c）推出 a）。可只考虑 $S=\Spec(A)$、$Y=\Spec(B)$、$X=\Spec(C)$ 都仿射的情形。由假设及（17.2.3，(i)），$(\Omega^1_{X/S})_x=\Omega^1_{C_x/A_s}$ 是自由 $C_x$-模。事实上（16.10.6），存在 $B_y=\OO_{Y,y}$ 的元素 $t_i$（$1\leq i\leq r$），使微分 $d_{B_y/A_s}(t_i)$ 生成 $B_y$-模 $\Omega^1_{B_y/A_s}$，并且它们在 $\Omega^1_{C_x/A_s}$ 中的像构成该自由 $C_x$-模的一组基的一部分。$\Omega^1_{Y/S}$（分别地，$\Omega^1_{X/S}$）是有限表示 $\OO_Y$-模（分别地，$\OO_X$-模）（16.4.22）。故必要时分别将 $X,Y$ 换成 $x,y$ 的适当仿射开邻域，可设 $\Omega^1_{C/A}$ 是自由 $C$-模，且各 $t_i$ 是 $B$ 的元素 $s_i$（$1\leq i\leq r$）的像，使 $d_{B/A}(s_i)$ 生成 $B$-模 $\Omega^1_{B/A}$，并且这些微分在 $\Omega^1_{C/A}$ 中的像构成该 $C$-模的一组基的一部分（Bourbaki，《交换代数》，第 II 章，§5，第 1 号，命题 2）。
+
+设 $\varphi:B'=A[T_1,\ldots,T_r]\to B$ 是将各 $T_i$ 映为 $s_i$ 的 $A$-同态。相应的双同态 $\Omega^1_{B'/A}\to\Omega^1_{B/A}$（0，20.5.2）将构成 $\Omega^1_{B'/A}$ 的一组基的各 $d_{B'/A}(T_i)$（0，20.4.13）映为 $d_{B/A}(s_i)$，故相应的 $B$-线性同态满射。\transnote{原印第 83 页径称此双同态满射。各微分在靶中作为 $B$-模生成元，此处所需的满射是延拓标量后 $\Omega^1_{B'/A}\otimes_{B'}B\to\Omega^1_{B/A}$ 的满射。}若 $Y'=\Spec(B')$，$u:Y\to Y'$ 是对应于 $\varphi$ 的 $S$-态射，则由（17.2.2）知 $u$ 非分歧。只要证明复合态射 $u\circ g:X\to Y'$ 在 $x$ 光滑，就由（17.7.10）得到 $u$ 在 $y$ 平展，再由（17.3.5）得到 $g$ 在 $x$ 光滑。最后，结构态射 $f':Y'\to S$ 光滑（17.3.8），所以 $f=f'\circ u$ 在 $y$ 光滑。又 $d_{B'/A}(T_i)$ 在 $\Omega^1_{C/A}$ 中的典范像与 $d_{B/A}(s_i)$ 的像相同，因而构成 $\Omega^1_{C/A}$ 的一组基的一部分。这样，为证 c）推出 a），可只考虑 $Y'=Y$ 的情形，因而可设 $f$ 光滑。
+
+由（17.8.2），现在可只考虑 $S=\Spec(k)$ 是域的谱的情形。又由（17.7.1，(ii)），可设 $k$ 代数闭。最后，必要时分别将 $X,Y$ 换成 $x,y$ 的开邻域，可设 $f,h$ 都光滑，且典范同态 $g^*(\Omega^1_{Y/S})\to\Omega^1_{X/S}$ 可左逆（0，19.1.12）。这时 $X$ 的 $k$-有理点集在 $X$ 中甚稠密（10.4.8）。所以为证 $g$ 光滑，只须证明 $g$ 在 $X$ 的每个 $k$-有理点 $x$ 光滑，亦即在这样的点，$\OO_{X,x}$ 是平坦 $\OO_{Y,y}$-模且 $\OO_{X,x}/\mathfrak m_y\OO_{X,x}$ 是正则环（17.5.1）。这时 $y=g(x)$ 自然也是 $k$-有理点。由于 $\OO_{Y,y}$ 对离散拓扑是形式光滑的 $k$-代数，且 $\OO_{Y,y}/\mathfrak m_y=k$，由（0，20.5.14），典范同态
+\[
+ \mathfrak m_y/\mathfrak m_y^2\longrightarrow
+ (\Omega^1_{Y/S})_y\otimes_{\OO_{Y,y}}k(y)
+\]
+双射。同样，典范同态 $\mathfrak m_x/\mathfrak m_x^2\to (\Omega^1_{X/S})_x\otimes_{\OO_{X,x}}k(x)$ 双射。故与 c）等价的假设 c$'$）在此即谓典范同态
+\[
+ (\mathfrak m_y/\mathfrak m_y^2)\otimes_{k(y)}k(x)\longrightarrow
+ \mathfrak m_x/\mathfrak m_x^2
+\]
+单射。环 $\OO_{X,x}$ 正则，结论遂由（0，17.3.3）得到。证毕。
+
+\egas{17.11.2}{推论}
+在（17.11.1）的一般假设下，下列条件等价。
+
+\noindent a）$f$ 在 $y$ 光滑，$g$ 在 $x$ 平展。\par
+\noindent b）$h$ 在 $x$ 光滑，$g$ 在 $x$ 平展。\par
+\noindent c）$h$ 在 $x$ 光滑，且典范同态
+\[
+ (g^*(\Omega^1_{Y/S}))_x\longrightarrow (\Omega^1_{X/S})_x
+\]
+双射。\transnote{原印第 84 页左端作 $(g^*(\Omega^1_{X/S}))_x$。$g:X\to Y$ 拉回的是 $Y$ 上的层；由（17.11.1.1）及紧随的 c$'$）订正为 $Y/S$。}\par
+\noindent c$'$）$h$ 在 $x$ 光滑，且典范同态
+\[
+ \big((\Omega^1_{Y/S})_y\otimes_{\OO_{Y,y}}k(y)\big)\otimes_{k(y)}k(x)
+ \longrightarrow (\Omega^1_{X/S})_x\otimes_{\OO_{X,x}}k(x)
+\]
+双射。若另设同态 $k(y)\to k(x)$ 双射，则上述条件还等价于下列条件。\par
+\noindent d）$h$ 在 $x$ 光滑，且典范映射 $T_{X/S}(x)\to T_{Y/S}(y)$（16.5.12）双射。
+
+（17.11.2）的条件 a）、b）、c）各自等价于（17.11.1）的相应条件与「$g$ 在 $x$ 非分歧」的合取；对 c）使用（17.2.2）。故 a）、b）、c）等价。c）与 c$'$）的等价性来自（17.11.1）中相应条件的等价性及中山引理。当 $k(x)=k(y)$ 时，转置即得 c$'$）与 d）的等价性（16.5.12）。
+
+\egas{17.11.3}{推论}
+设 $h:X\to S$ 光滑，$s_i$（$1\leq i\leq r$）是 $\OO_X$ 在 $X$ 上的截面（亦即 $h_*(\OO_X)$ 在 $S$ 上的截面）。设 $g:X\to S[T_1,\ldots,T_r]=\mathbf V_S^r$ 为对应于由这些截面定义的 $\OO_S$-模同态 $\OO_S^r\to h_*(\OO_X)$ 的 $S$-态射（II，1.2.7）。则 $g$ 在点 $x\in X$ 光滑（分别地，平展），当且仅当各 $(d_{X/S}(s_i))_x$ 构成 $\OO_{X,x}$-模 $(\Omega^1_{X/S})_x$ 的一组基的一部分（分别地，一组基）。
+
+只须以结构态射 $S[T_1,\ldots,T_r]\to S$ 为 $f$，应用（17.11.1）（分别地，（17.11.2））。
+
+\egas{17.11.4}{推论}
+态射 $h:X\to S$ 在点 $x\in X$ 光滑，当且仅当存在 $x$ 的开邻域 $U$、整数 $r$ 及平展 $S$-态射 $U\to S[T_1,\ldots,T_r]$。\transnote{原印第 84 页先引入整数 $r$，随后以及第 85 页证明中却记 $T_n$。此处仅有一个变量个数，统一记为 $r$。}
+
+结构态射 $S[T_1,\ldots,T_r]\to S$ 光滑（17.3.8），故条件显然充分。为证必要性，注意 $h$ 在 $x$ 光滑，故存在 $x$ 的开邻域 $U$，使 $\Omega^1_{X/S}|U$ 局部自由（17.2.3）。于是由（16.10.6），必要时缩小 $U$，可取 $\OO_X$ 在 $U$ 上的截面 $s_i$，使各 $d_{X/S}(s_i)$ 构成 $\Omega^1_{X/S}|U$ 的一组基。由（17.11.3）即得结论。
+
+\egas{17.11.5}{命题}
+设 $f:Y\to S$、$h:X\to S$ 为两个光滑态射。$S$-态射 $g:X\to Y$ 是开浸入，当且仅当 $g$ 是预概形单态射，并且对每个 $x\in X$，若置 $y=g(x)$，则 $\dim_y f=\dim_x h$（本命题的推广见（18.10.5））。
+
+条件显然必要。证明其充分性。由（17.9.5），立即归结到 $S=\Spec(k)$ 是域的谱的情形。又由（2.7.1，(x)），可设 $k$ 代数闭。由（17.9.1），只须证明 $g$ 平展。由于 $g$ 平展的点构成开集，只须证明 $g$ 在 $X$ 的闭点（亦即 $k$-有理点）平展（10.4.8）。取这样的点 $x$ 并置 $y=g(x)$，它也是 $k$-有理点。按假设，环 $A=\OO_{Y,y}$ 正则，剩余域为 $k$。设 $d=\dim(A)$，$(t_i)_{1\leq i\leq d}$ 是 $A$ 的一组正则参数系。置 $B=\OO_{X,x}$、$C=B/\mathfrak m_y B$。由于 $g$ 是单态射，由 $g$ 经基变换得到的态射 $\Spec(C)\to\Spec(k(y))=\Spec(k)$ 也是单态射（I，3.3.12）。这表示相应的同态 $u:k\to C$ 满射（故双射）：因为 $u$ 有左逆 $v:C\to k$，而 $u\circ v$ 与 $C$ 上的恒等同态各自同 $u$ 复合，都给出同一同态 $u:k\to C$。按假设，$B$ 是维数为 $d$ 的正则环，故各 $t_i$ 在 $B$ 中的像构成 $B$ 的一组正则参数系（0，17.1.7）。于是 $g$ 在 $x$ 满足条件（17.6.3，$\mathrm e''$）（0，17.1.1 及 Bourbaki，《交换代数》，第 III 章，§2，第 8 号，定理 1 推论 3），证毕。
+
+\subsection{光滑预概形的光滑子预概形。光滑态射与微分光滑态射}
+
+\egas{17.12.1}{定理}
+设 $f:X\to S$、$h:Y\to S$ 是两个局部有限表示态射，$j:Y\to X$ 是浸入，$y$ 是 $Y$ 的一点，$x=j(y)$。下列条件等价。
+
+\noindent a）$h$ 在 $y$ 光滑，$f$ 在 $x$ 光滑。\par
+\noindent b）$f$ 在 $x$ 光滑，且典范同态（16.4.21）
+\[
+ (\N_{Y/X})_y\longrightarrow (j^*(\Omega^1_{X/S}))_y
+\]
+可左逆。\par
+\noindent c）$h$ 在 $y$ 光滑，且存在 $y$ 在 $Y$ 中的开邻域 $U$，使 $j|U:U\to X$ 是正则浸入（16.9.2）。\par
+\noindent c$'$）$h$ 在 $y$ 光滑，且存在 $y$ 在 $Y$ 中的开邻域 $U$，使 $j|U:U\to X$ 是拟正则浸入（换言之（16.9.8），存在 $y$ 在 $Y$ 中的邻域 $U$，其上 $\N_{Y/X}$ 是局部自由 $\OO_Y$-模，且典范同态 $\mathbf S^\bullet_{\OO_Y}(\N_{Y/X})\to\mathscr G\!r^\bullet(j)$ 双射）。
+
+为证 a）与 b）等价，只须考虑 $S=\Spec(A)$、$X=\Spec(B)$ 仿射，$Y=\Spec(B/\frJ)$，其中 $\frJ$ 为 $B$ 的有限生成理想，$B$ 为光滑 $A$-代数的情形（17.3.2，(ii)）。只要应用雅可比判据（0，22.6.1）及（0，19.1.14），并注意 $\Omega^1_{X/S}$ 在 $x$ 的某邻域中是局部自由 $\OO_X$-模，$\N_{Y/X}$ 是有限型 $\OO_Y$-模（16.1.6）。
+
+其次证 a）推出 c$'$）。仍可只考虑 $S,X,Y$ 均仿射，且 $B$ 和 $B/\frJ$ 均为光滑 $A$-代数的情形。由（17.7.9）及（8.10.5，(iv)），存在 $A$ 的诺特子环 $A'$、有限型 $A'$-代数 $B'$ 及 $B'$ 的理想 $\frJ'$，使得 $B=B'\otimes_{A'}A$、$\frJ=\frJ'B$，且 $B'$ 和 $B'/\frJ'$ 均为光滑 $A'$-代数。注意由（0，19.3.8），若给 $A'$ 赋予离散拓扑，给 $B'$ 赋予 $\frJ'$-预进拓扑，则 $B'$ 仍是形式光滑的 $A'$-代数。因此（0，19.5.4），$\frJ'/\frJ'^2$ 是投射 $(B'/\frJ')$-模，且典范同态
+\[
+ \mathbf S^\bullet_{B'/\frJ'}(\frJ'/\frJ'^2)\longrightarrow
+ \operatorname{gr}_{\frJ'}^\bullet(B')
+\]
+双射。换言之（16.9.8），浸入 $\Spec(B'/\frJ')\to\Spec(B')$ 拟正则，而 $B'$ 诺特，故它正则（16.9.10）。但按假设 $B'/\frJ'$ 是平坦 $A'$-模（17.5.1），且 $B'$ 是有限表示 $A'$-代数。故可对局部生成 $\frJ'$ 的正则序列应用（11.3.8），\transnote{原印第 86 页说在（11.3.8）中以 $\frJ'$ 代替 $\F$。该定理用于此处时，应取 $\F=\widetilde{B'}$，并取局部生成 $\frJ'$ 的正则序列，从而其商模才是这里已知平坦的 $B'/\frJ'$。}从而（经基变换）得到 $j$ 是正则浸入，因而也是拟正则浸入。再者，$B$ 是有限表示 $A$-代数且为平坦 $A$-模的事实，由（11.3.8）表明条件 c$'$）与 c）等价，且在基变换下保持。
+
+最后，证明 c）推出 a）。由于在（11.3.8）中 b）推出 c），若 c）成立，已知 $f$ 在 $x$ 平坦。因此由（17.5.1），只须证明在 c）下，取 $s=f(x)=h(y)$ 时，$f^{-1}(s)$ 在 $x$ 相对于 $k(s)$ 光滑。\transnote{原印第 86 页作 $s=h(x)$，但 $h$ 的源是 $Y$，而 $x=j(y)$ 属于 $X$。}已看到条件 c）在基变换下保持，故可归结到 $S=\Spec(k)$ 为域的谱的情形，又由（17.7.1，(ii)），可设 $k$ 代数闭。此时只须证明 $\OO_{X,x}$ 是正则环（17.5.1）。但按假设 $\OO_{Y,y}=\OO_{X,x}/\J_x$，其中 $\J_x$ 是由一列 $\OO_{X,x}$-正则序列 $(t_i)$ 生成的理想，且 $\OO_{Y,y}$ 为正则环。各 $t_i$ 构成 $\OO_{X,x}$ 的一组参数系的一部分（0，16.4.1），结论由（0，17.1.7）得到。
+
+\egas{17.12.2}{推论}
+沿用（17.12.1）的记号，设 $f$ 在 $x$ 光滑，$Y$ 为由 $\OO_X$ 的理想层 $\J$ 定义的 $X$ 的闭子预概形，且 $Y$ 在 $x$ 相对于 $S$ 光滑。设 $(g_i)_{1\leq i\leq r}$ 是 $\J$ 在 $X$ 上的截面。下列条件等价。
+
+\noindent a）各 $(g_i)_x$ 构成 $\OO_{X,x}$-模 $\J_x$ 的一个生成系，其元素个数为最小可能值。\par
+\noindent b）若 $g_i'$ 表示 $g_i$ 在 $\Gamma(X,\J/\J^2)$ 中的典范像，则各 $(g_i')_x$ 构成 $(\OO_{X,x}/\J_x)$-模 $\J_x/\J_x^2$ 的一组基。\par
+\noindent c）各 $d_{X/S}g_i$ 在 $(\Omega^1_{X/S})_x\otimes_{\OO_{X,x}}k(x)$ 中的像在 $k(x)$ 上线性无关，且各 $(g_i)_x$ 生成 $\J_x$。\par
+\noindent d）存在 $x$ 在 $X$ 中的开邻域 $U$ 和 $\OO_X$ 在 $U$ 上的截面 $g_j$（$r+1\leq j\leq n$），使相应的 $S$-态射 $u:U\to S[T_1,\ldots,T_n]$ 平展，并且子预概形 $Y'=S[T_{r+1},\ldots,T_n]$ 在该态射下的逆像是 $j(Y)$ 在开集 $U\cap j(Y)$ 上的诱导预概形。这里 $u$ 对应于由截面 $g_i|U$（$1\leq i\leq r$）和 $g_j$（$r+1\leq j\leq n$）定义的同态 $\OO_S^n\to f_*(\OO_U)$（II，1.2.7）。
+
+由于 $(g_i')_x$ 是 $(g_i)_x$ 的典范像，且 $\J_x$ 有限生成、$\J_x/\J_x^2$ 是自由 $(\OO_{X,x}/\J_x)$-模（17.10.4），a）与 b）的等价性来自中山引理（Bourbaki，《交换代数》，第 II 章，§3，第 2 号，命题 5）。由（17.12.1，b），$\J_x/\J_x^2$ 可典范地与秩 $n$ 的自由 $(\OO_{X,x}/\J_x)$-模
+\[
+ (\Omega^1_{X/S})_x\otimes_{\OO_{X,x}}(\OO_{X,x}/\J_x)
+\]
+的一个直和因子等同。于是由 Bourbaki 同处知 b）与 c）等价。此外，若 a）成立，便将 $(g_i')_x$ 与 $(d_{X/S}g_i)_x\otimes1$ 等同（$1\leq i\leq r$）。由于 $\OO_{X,x}$-模 $(\Omega^1_{X/S})_x$ 是秩 $n$ 的自由模，仍由 Bourbaki 同处，必要时以 $x$ 的开邻域代替 $X$，可设存在 $\OO_X$ 在 $X$ 上的 $n-r$ 个截面 $g_i$（$r+1\leq i\leq n$），使各 $(d_{X/S}g_i)_x$（$1\leq i\leq n$）构成 $(\Omega^1_{X/S})_x$ 的一组基。由（17.11.3），相应的态射 $u$ 在 $x$ 平展。出于同一理由，$u$ 的限制 $u^{-1}(Y')\to Y'$ 在 $x$ 平展。以 $x$ 的邻域代替 $X$，可设这两个态射均平展。
+
+另外，显然 $Y$（为简便起见，与 $X$ 的闭子预概形 $j(Y)$ 等同）是 $u^{-1}(Y')$ 的闭子预概形。由 $i>r$ 时 $g_i$ 的选择及（17.2.5）、（17.11.2），还可设 $u$ 在 $Y$ 上的限制平展。于是对每个 $y'\in Y'$，浸入 $Y\cap u^{-1}(y')\to u^{-1}(y')$ 为开浸入，由（17.9.5）知 $Y\to u^{-1}(Y')$ 是开浸入。\transnote{原印第 87 页引（17.9.6），其内容为单自态射必为自同构。此处使用的是（17.9.5）的逐纤维开浸入判据。由此得到的开浸入在 $x$ 附近给出 d）中的等同。}这证明 a）推出 d）。逆向推论立即由（17.11.3）得到。
+
+\egas{17.12.3}{推论}
+设 $f:X\to S$ 为局部有限表示态射，$u:S\to X$ 为 $X$ 的一个 $S$-截面。对 $s\in S$，$f$ 在 $x=u(s)$ 光滑，当且仅当 $u$ 在 $s=f(x)$ 的某邻域上为拟正则浸入。\transnote{原印第 87 页只写 $x\in X$ 及 $s=f(x)$。应用（17.12.1）还必须有 $x=u(s)$。例如在域上取一个约化点与一个对偶数点的不交并，截面取约化点，该截面为开闭浸入，但结构态射在另一点不光滑。故此处明确限定为截面像上的点。}
+
+因为 $f\circ u=1_S$ 光滑，结论由（17.12.1）得到。
+
+\egas{17.12.4}{命题}
+每个光滑态射 $f:X\to S$ 都微分光滑，即（16.10.5）$\Delta_f:X\to X\times_S X$ 是拟正则浸入。特别地，各 $\PP_f^n=\PP^n_{X/S}$ 及各 $\operatorname{gr}_n(\PP_{X/S})$ 都是有限型局部自由 $\OO_X$-模。
+
+只须注意结构态射 $p_1:X\times_S X\to X$ 光滑（17.3.3，(iii)），且 $\Delta_f$ 是 $p_1$ 的一个 $X$-截面，结论即由（17.12.3）得到。
+
+\egas{17.12.5}{命题}
+设 $f:X\to Y$ 是局部有限表示态射。下列条件等价。
+
+\noindent a）$f$ 微分光滑。\par
+\noindent b）对每个态射 $g:Y'\to Y$，若置 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$，则对 $X'$ 的每个 $Y'$-截面 $s'$，$f'$ 在 $s'(Y')$ 的所有点光滑。\par
+\noindent c）第二投影 $p_2:X\times_Y X\to X$ 在对角线 $\Delta_f(X)$ 的所有点光滑。
+
+条件 c）是 b）的特例：只须在 b）中取 $Y'=X$、$g=f$，此时 $f'$ 就是第二投影 $p_2$，而 $\Delta_f$ 是 $X\times_Y X$ 的一个 $X$-截面。其次，c）推出 a），因为 $p_2$ 局部有限表示，且若 $p_2$ 在 $\Delta_f(X)$ 的各点光滑，则 $\Delta_f$ 为拟正则浸入（17.12.3），故 $f$ 微分光滑。最后证 a）推出 b）。若 $\Delta_f$ 为拟正则浸入，则 $p_2$ 在 $\Delta_f(X)$ 的所有点光滑（17.12.3）。令 $g':X'\to X$ 为典范投影，$h=g'\circ s'$，$v=(g',h\circ f')_Y:X'\to X\times_Y X$。\transnote{原印第 88 页作 $v=(g',g')_Y$，但原图的交换性要求 $p_2v=hf'$，且笛卡尔积的第一投影分量是 $g'$。据此订正第二分量；原图中 $h=g'\circ s'$ 的标记照录。}立即可验证下图交换，且将 $X'$ 与积 $(X\times_Y X)\times_X Y'$ 等同（I，3.3.9）：
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ X\times_Y X\arrow[d,"p_2"'] & X'\arrow[l,"v"']\arrow[d,"f'"]\\
+ X & Y'\arrow[l,"{h=g'\circ s'}"].
+\end{tikzcd}
+\]
+图（17.4.1.1）把 $Y'$ 与两个 $(X\times_Y X)$-预概形 $X$ 和 $X'$ 的积等同。于是由 $p_2$ 在 $\Delta_f(X)$ 的每点光滑即知 $f'$ 在 $s'(Y')$ 的每点光滑（17.3.3，(iii)）。
+
+\egas{17.12.6}{推论}
+沿用（8.8.1）的记号，设 $X_\alpha$ 拟紧，$f_\alpha:X_\alpha\to S_\alpha$ 局部有限表示。则 $f:X\to S$ 微分光滑，当且仅当存在 $\lambda\geq\alpha$ 使 $f_\lambda:X_\lambda\to S_\lambda$ 微分光滑（这时对 $\mu\geq\lambda$，$f_\mu:X_\mu\to S_\mu$ 都微分光滑）。
+
+条件的充分性及最后的断言来自（16.10.4）。为证必要性，注意 $\Delta_f:X\to X\times_S X$ 及 $p_2:X\times_S X\to X$ 是由 $\Delta_{f_\lambda}:X_\lambda\to X_\lambda\times_{S_\lambda}X_\lambda$ 及 $p_{2,\lambda}:X_\lambda\times_{S_\lambda}X_\lambda\to X_\lambda$ 作基变换得到的。由（17.12.5），对每个 $z\in\Delta_f(X)$，存在 $z$ 在 $X\times_S X$ 中的仿射开邻域 $U(z)$，使 $p_2$ 在 $U(z)$ 上光滑。由（8.2.11）及（17.7.8），存在指标 $\lambda(z)$ 和 $z$ 在 $X_{\lambda(z)}\times_{S_{\lambda(z)}}X_{\lambda(z)}$ 上的投影的邻域 $U_{\lambda(z)}$，使得 $U(z)$ 是 $U_{\lambda(z)}$ 的逆像，且 $p_{2,\lambda(z)}$ 在 $U_{\lambda(z)}$ 上光滑。由于 $X$ 拟紧，可用有限多个邻域 $U(z_i)$ 覆盖 $\Delta_f(X)$。由（8.3.4），存在支配所有 $\lambda(z_i)$ 的 $\lambda$，使各 $U_{\lambda(z_i)}$ 在 $X_\lambda\times_{S_\lambda}X_\lambda$ 中的逆像覆盖 $\Delta_{f_\lambda}(X_\lambda)$。于是由（17.12.5），此指标 $\lambda$ 即为所求。
+
+\egas{17.12.7}{例}
+设 $S$ 为预概形，$G$ 为相对于 $S$ 局部有限表示的 $S$-群预概形。则 $G$ 微分光滑，当且仅当 $G$ 在其「单位截面」$e$ 的各点相对于 $S$ 光滑。由（17.12.5），条件必要。反过来，假设条件满足。对每个态射 $S'\to S$，$G'=G\times_S S'$ 仍是相对于 $S'$ 局部有限表示的 $S'$-群预概形。因此由（17.12.5），只须证明对 $G$ 的每个 $S$-截面 $s$，其结构态射 $f$ 在 $s(S)$ 的各点光滑。设 $m:G\times_S G\to G$ 是定义 $G$ 的群预概形结构的乘法态射，则
+\[
+ m\circ(s\times 1_G):S\times_S G\longrightarrow G\times_S G\longrightarrow G
+\]
+是预概形 $G$ 的一个 $S$-自同构，即「左平移」$\tau_s$，它将 $G$ 的单位截面的各点变为 $s(S)$ 的各点。由此得到 $G$ 在 $s(S)$ 的各点相对于 $S$ 光滑。
+
+\egas{17.12.8}{注记}
+局部诺特预概形 $S$ 上的有限型（甚至有限）$S$-群预概形 $G$ 可以相对于 $S$ 微分光滑，却不光滑（甚至不平坦）。例如，取域 $k$，$S$ 为其上对偶数代数 $D=k[T]/T^2k[T]$ 的谱，$G$ 为直积 $D$-代数 $E=D\oplus k$ 的谱。为给 $G$ 赋予 $S$-群概形结构，可定义「对角映射」$\delta$，即从 $E$ 到 $E\otimes_D E$ 的同态。设 $e',e''$ 为 $D$ 的单位元 $1$ 在 $E$ 的两个因子 $D,k$ 中的典范像所给出的幂等元。容易验证，取
+\[
+ \delta(e')=e'\otimes e'+e''\otimes e'',\qquad
+ \delta(e'')=e'\otimes e''+e''\otimes e'
+\]
+便给出这样的对角映射。群概形 $G$ 的单位截面对应于在 $D$ 上为恒等、在 $k$ 上为零的同态 $E\to D$，它把 $S$ 同构到 $G$ 的一个连通分支上。因此 $G$ 相对于 $S$ 微分光滑（17.12.7），\transnote{原印第 89 页引（17.12.6）。依单位截面的判据，所用者为紧前的（17.12.7）。}但显然 $G$ 在 $S$ 上不平坦。
+% 后续为同一原印第89页的17.13标题。
+
+% EGA IV.4，物理88–97／原印89–98。
+\subsection{横截态射}
+\begingroup
+\newcommand{\trOm}[1]{\Omega^1_{#1/S}}
+\newcommand{\trT}[1]{\trOm{#1}\otimes_{\OO_{#1}}\OO_T}
+\egap{17.13.1}
+设 $S$ 为预概形，$X,Y,X'$ 为三个 $S$-预概形，$i:Y\to X$ 为 $S$-浸入，$f:X'\to X$ 为 $S$-态射。置 $Y'=Y\times_X X'$，以 $g:Y'\to Y$ 和 $j:Y'\to X'$ 表示典范投影。于是下图交换，且 $j$ 是 $S$-浸入。
+\begin{equation*}
+\begin{tikzcd}
+ Y\arrow[d,"i"'] & Y'\arrow[l,"g"']\arrow[d,"j"]\\
+ X & X'\arrow[l,"f"]
+\end{tikzcd}\tag{17.13.1.1}
+\end{equation*}
+有如下拟凝聚 $\OO_{Y'}$-模的交换图
+\begin{equation*}
+\begin{tikzcd}[column sep=small]
+g^*(\N_{Y/X})\arrow[r]\arrow[d,"\operatorname{gr}_1(g)"']&
+ f^*(\trOm X)\otimes_{\OO_{X'}}\OO_{Y'}\arrow[r]\arrow[d]&g^*(\trOm Y)\arrow[r]\arrow[d]&0\\
+\N_{Y'/X'}\arrow[r]&\trOm{X'}\otimes_{\OO_{X'}}\OO_{Y'}\arrow[r]&\trOm{Y'}\arrow[r]&0
+\end{tikzcd}\tag{17.13.1.2}
+\end{equation*}
+下行是对 $j$ 应用（16.4.21）所得的正合列。对 $i$ 的相应正合列应用右正合函子 $g^*$，得到仍然正合的上行。$\operatorname{gr}_1(g)$ 定义于（16.2.1），两个方块的交换性由（0，20.5.7.3）和（0，20.5.11.3）得出。
+
+又由（16.2.2，iii），这里的 $\operatorname{gr}_1(g)$ 是满射，从（17.13.1.2）得到正合列
+\begin{equation*}
+g^*(\N_{Y/X})\xrightarrow{\alpha}\trOm{X'}\otimes_{\OO_{X'}}\OO_{Y'}
+ \longrightarrow\trOm{Y'}\longrightarrow0.\tag{17.13.1.3}
+\end{equation*}
+
+\egas{17.13.2}{命题}
+沿用（17.13.1）的记号。设 $x'\in Y'$，并令 $x=g(x')\in Y$。设 $X$ 和 $Y$ 在 $x$ 处对 $S$ 光滑，$X'$ 在 $x'$ 处对 $S$ 光滑。记 $X,Y$ 在 $x$ 处对 $S$ 的相对维数为 $m,m-c$（17.10.1），$X'$ 在 $x'$ 处的相对维数为 $n$。以下条件等价。
+
+a）$Y'$ 在 $x'$ 处对 $S$ 光滑，相对维数为 $n-c$。
+
+b）由（17.13.1.3）中的 $\alpha$ 诱导的同态
+\[
+ \alpha\otimes1:g^*(\N_{Y/X})\otimes_{\OO_{Y'}}k(x')\longrightarrow
+ \trOm{X'}\otimes_{\OO_{X'}}k(x')
+\]
+为单射。
+
+设 $s$ 为 $x$ 在 $S$ 中的典范像。若 $x'$ 是 $k(s)$ 上的有理点，则 a）和 b）还等价于下列条件。
+
+b'）$\alpha\otimes1$ 的转置同态
+\[
+ T_{X'/S}(x')\longrightarrow
+ \bigl(\N_{Y/X}\otimes_{\OO_Y}k(x)\bigr)^\vee
+ =T_{X/S}(x)/T_{Y/S}(x)
+\]
+是满射（参见（16.5.12））。
+
+此外，只要 a）和 b）在 $x'$ 处成立，它们就在 $x'$ 于 $Y'$ 中的某个邻域内成立。必要时以 $X'$ 中 $x'$ 的某个邻域代替 $X'$，同态
+$\operatorname{gr}_1(g):g^*(\N_{Y/X})\to\N_{Y'/X'}$ 为双射，且在（17.13.1.3）前加上 $0$ 得到正合列
+\begin{equation*}
+0\longrightarrow g^*(\N_{Y/X})\xrightarrow{\alpha}\trOm{X'}\otimes_{\OO_{X'}}\OO_{Y'}
+ \longrightarrow\trOm{Y'}\longrightarrow0.\tag{17.13.2.1}
+\end{equation*}
+
+\emph{证明。}两个等价条件 a）和 b）一旦在 $x'$ 处成立，就在 $Y'$ 中 $x'$ 附近成立，这是因为态射的光滑点组成开集（17.3.7），并由（17.10.2）可知相对维数的局部性质。
+
+将（17.12.1）应用于 $X'$ 和 $Y'$，结合（0，19.1.12）以及 $\trOm{X'}$ 在 $x'$ 处为局部自由的 $\OO_{X'}$-模（17.2.3），得到 $Y'$ 在 $x'$ 处对 $S$ 光滑等价于同态
+\[
+ \delta\otimes1:\N_{Y'/X'}\otimes_{\OO_{Y'}}k(x')
+   \longrightarrow\trOm{X'}\otimes_{\OO_{X'}}k(x')
+\]
+为单射。此时 $\trOm{Y'}$ 在 $x'$ 附近也是局部自由的 $\OO_{Y'}$-模，且有正合列（17.2.5）
+\begin{equation*}
+0\longrightarrow\N_{Y'/X'}\longrightarrow\trOm{X'}\otimes_{\OO_{X'}}\OO_{Y'}
+ \longrightarrow\trOm{Y'}\longrightarrow0.\tag{17.13.2.2}
+\end{equation*}
+因而由（17.10.2），$Y'$ 在 $x'$ 处对 $S$ 的相对维数为 $n-c$，就是 $\N_{Y'/X'}$（它在 $x'$ 附近局部自由）在 $x'$ 处秩为 $c$。同理，由关于 $X,Y$ 在 $x$ 处的假设，$\N_{Y/X}$ 在 $x$ 处局部自由且秩为 $c$，故 $g^*(\N_{Y/X})$ 在 $x'$ 处也局部自由且秩为 $c$。因为 $\operatorname{gr}_1(g):g^*(\N_{Y/X})\to\N_{Y'/X'}$ 满射，上述秩条件等价于该同态在 $x'$ 处为双射（Bourbaki，《交换代数》，第二章，§3，第 2 号，命题 6 的推论），从而在 $x'$ 的一个邻域内也为双射（$0_{\mathrm I}$，5.2.7）。由（17.13.2.2）的正合性，b）及命题最后的断言立即随之成立。
+
+反过来，$\alpha\otimes1$ 分解为
+\[
+ g^*(\N_{Y/X})\otimes k(x')
+ \xrightarrow{\operatorname{gr}_1(g)\otimes1}\N_{Y'/X'}\otimes k(x')
+ \xrightarrow{\delta\otimes1}\trOm{X'}\otimes k(x').
+\]
+因 $\operatorname{gr}_1(g)$ 为满射，$\alpha\otimes1$ 的单射性蕴含 $\delta\otimes1$ 为单射且 $\operatorname{gr}_1(g)\otimes1$ 为双射。于是 $Y'$ 在 $x'$ 处对 $S$ 光滑（17.12.1），而 $\operatorname{gr}_1(g)$ 在 $x'$ 的某个邻域内为双射（Bourbaki，同上）。又因这时（17.13.2.2）正合，且 $\N_{Y'/X'}$ 同构于 $g^*(\N_{Y/X})$，在 $x'$ 处秩为 $c$，故 $\trOm{Y'}$ 在此点的秩为 $n-c$。由（17.10.2），a）与 b）的等价性得证。
+
+最后设 $x'$ 是 $k(s)$ 上的有理点，则 $x$ 也是有理点。可将 $g^*(\N_{Y/X})\otimes_{\OO_{Y'}}k(x')$ 与 $\N_{Y/X}\otimes_{\OO_Y}k(x)$ 等同。因为在 $x$ 处
+\[
+ 0\longrightarrow\N_{Y/X}\longrightarrow
+ \trOm X\otimes_{\OO_X}\OO_Y\longrightarrow\trOm Y\longrightarrow0
+\]
+是由局部自由 $\OO_Y$-模组成的正合列，$\N_{Y/X}\otimes_{\OO_Y}k(x)$ 的对偶可与商空间 $T_{X/S}(x)/T_{Y/S}(x)$ 等同（16.5.12），故 b）等价于 b'）。
+
+\egas{17.13.3}{定义}
+沿用（17.13.1）的记号。若 $X,Y$ 在 $x$ 处对 $S$ 光滑，$X'$ 在 $x'$ 处对 $S$ 光滑，且（17.13.2）的等价条件 a）、b）成立，就称态射 $f$ \emph{相对于 $S$ 在 $x'$ 处与 $Y$ 横截}。\transnote{原印在此引作（17.3.2），依上一命题的条件编号订为（17.13.2）。}
+
+无混淆之虞时，省略预概形 $S$，只说 $f$ 在 $x'$ 处与 $Y$ 横截。
+
+\egas{17.13.4}{注记}
+（i）设 $X,Y,X'$ 对 $S$ 平坦且局部有限表示。对每个 $s\in S$，以 $X_s,Y_s,X'_s,Y'_s$ 表示 $X,Y,X',Y'$ 在 $s$ 处的纤维，以 $f_s:X'_s\to X_s$ 表示从 $f$ 经基变换得到的态射。设 $s$ 为 $x$ 在 $S$ 中的像。由（17.5.9），$f$ 在 $x'$ 处与 $Y$ 横截，当且仅当 $f_s$ 相对于 $k(s)$ 在 $x'$ 处与 $Y_s$ 横截。
+
+（ii）由（17.13.2），$f$ 与 $Y$ 横截的点 $x'\in Y'$ 组成 $Y'$ 的开集。若 $Y'$ 对 $S$ 还固有，则使 $f$ 相对于 $S$ 在 $Y'_s$ 的\emph{每一点}都与 $Y$ 横截的 $s\in S$ 组成 $S$ 的开集。若 $X,Y,X'$ 对 $S$ 平坦且局部有限表示，由（i），使 $f_s$ 相对于 $k(s)$ 在 $x'$ 处与 $Y_s$ 横截的 $x'\in Y'$ 组成 $Y'$ 的开集，其中 $s$ 表示 $x'$ 在 $S$ 中的像。若 $Y'$ 对 $S$ 还固有，则使 $f_s$ 相对于 $k(s)$ 在 $Y'_s$ 的\emph{每一点}都与 $Y_s$ 横截的 $s\in S$ 组成 $S$ 的开集。
+
+（iii）对 $S$ 光滑的性质以及一点处对 $S$ 的相对维数，在任意基变换 $S'\to S$ 下均保持（17.3.3）和（4.2.7）。因此态射 $f:X'\to X$ 相对于 $S$ 在一点处与 $X$ 的某个子预概形横截的性质也在任意基变换下保持。
+
+（iv）（17.13.2）的条件 b）也表示同态 $\alpha:g^*(\N_{Y/X})\to\trOm{X'}\otimes_{\OO_{X'}}\OO_{Y'}$ 相对于 $Y'$ 普遍单射（11.9.18）。\transnote{此处在所论点的某个邻域内理解。单点上的 b）应用（17.13.2）给出该邻域上的局部劈裂单射。}
+
+\egap{17.13.5}
+现设 $S$ 为预概形，$X,Y,Z$ 为三个 $S$-预概形，$f:Y\to X$ 和 $g:Z\to X$ 为两个 $S$-态射。置 $T=Y\times_X Z$。由（I，5.3.5），有交换图
+\begin{equation*}
+\begin{tikzcd}
+ X\arrow[d,"\Delta"'] & Y\times_X Z=T\arrow[l]\arrow[d,"j"]\\
+ X\times_S X & Y\times_S Z\arrow[l,"u"]
+\end{tikzcd}\tag{17.13.5.1}
+\end{equation*}
+它将 $T$ 表为两个 $(X\times_S X)$-预概形 $X$ 和 $Y\times_S Z$ 的积，其中 $u=f\times_Sg$。由于 $\Delta$ 是 $S$-浸入（I，5.3.9），我们就处于图（17.13.1.1）的情形。由（16.4.23），（17.13.1）中 $\trOm{X'}$ 在此对应于
+\[
+ (\trOm Y\otimes_{\OO_Y}\OO_{Y\times_S Z})
+ \oplus(\trOm Z\otimes_{\OO_Z}\OO_{Y\times_S Z}).
+\]
+另一方面，按定义（16.3.1），（17.13.1）中的 $\OO_Y$-模 $\N_{Y/X}$ 在此对应于 $\trOm X$。因此，与（17.13.1.3）对应的正合列为
+\begin{equation*}
+ \trT X\xrightarrow{\rho}(\trT Y)\oplus(\trT Z)
+ \xrightarrow{\sigma}\trOm T\longrightarrow0.\tag{17.13.5.2}
+\end{equation*}
+尚须明确同态 $\rho$ 和 $\sigma$。先由（16.4.23）和（0，20.5.2）可知，若 $p:T\to Y$ 和 $q:T\to Z$ 是典范投影，则按（16.4.19）的记号有
+\begin{equation*}
+ \sigma=p_{T/Y/S}+q_{T/Z/S}.\tag{17.13.5.3}
+\end{equation*}
+为了求 $\rho$，利用（17.13.1.2）左边方块的交换性，这里首先须明确对浸入 $\Delta$ 应用（16.4.21）所定义的典范同态
+\[
+ \rho':\trOm X\longrightarrow\trOm{(X\times_S X)}\otimes_{\OO_{X\times_S X}}\OO_X .
+\]
+只须考虑仿射情形 $S=\Spec(A)$、$X=\Spec(B)$。此时 $\rho'$ 对应于（0，20.5.11.2）的同态 $\delta$，其中须将 $B$ 换为 $B\otimes_A B$，将 $C$ 换为 $B=(B\otimes_A B)/\frJ_{B/A}$。于是对 $x\in B$，$\delta$ 将 $x\otimes1-1\otimes x$ 模 $\frJ_{B/A}^2$ 的类映为
+\[
+ (x\otimes1-1\otimes x)\otimes(1\otimes1)
+ -(1\otimes1)\otimes(x\otimes1-1\otimes x)
+\]
+在 $\Omega^1_{(B\otimes_A B)/A}\otimes_{B\otimes_A B}B$ 中的像。但上面的元素又可写为
+\[
+ \begin{split}
+ &\big((x\otimes1)\otimes(1\otimes1)-(1\otimes1)\otimes(x\otimes1)\big)\\
+ &\qquad-\big((1\otimes x)\otimes(1\otimes1)-(1\otimes1)\otimes(1\otimes x)\big).
+ \end{split}
+\]
+故 $\rho'$ 是从 $\trOm X$ 到 $\trOm{(X\times_S X)}\otimes_{\OO_{X\times_S X}}\OO_X$ 的两个同态 $\pi^{(1)},\pi^{(2)}$ 之差。这两个同态按（16.4.3.3）分别对应于从 $X\times_S X$ 到 $X$ 的第一和第二投影。为得到 $\rho$，先考虑按（16.4.3.3）对应于（17.13.5.1）的态射 $u$ 的同态
+\[
+ \rho'':\trOm{(X\times_S X)}\otimes_{\OO_{X\times_S X}}\OO_{Y\times_S Z}
+ \longrightarrow \trOm{(Y\times_S Z)}.
+\]
+再以 $\OO_T$ 作张量积，取复合 $(\rho''\otimes1)\circ(\rho'\otimes1)$。由上文，按（16.4.18）的记号有
+\begin{equation*}
+ \rho=(f_{Y/X/S}\otimes1_{\OO_T})\oplus(-g_{Z/X/S}\otimes1_{\OO_T}).
+ \tag{17.13.5.4}
+\end{equation*}
+将（17.13.2）用于图（17.13.5.1）的情形，并注意由（17.3.3，iv），若 $X$ 在 $x$ 处对 $S$ 光滑，则 $X\times_S X$ 在相应的对角点也对 $S$ 光滑，即得如下推论。
+
+\egas{17.13.6}{推论}
+设 $S$ 为预概形，$X,Y,Z$ 为三个 $S$-预概形，$f:Y\to X$ 和 $g:Z\to X$ 为两个 $S$-态射。置 $T=Y\times_X Z$，以 $p:T\to Y$ 和 $q:T\to Z$ 表示典范投影。设 $t\in T$，$y=p(t)$，$z=q(t)$，$x=f(y)=g(z)$。设 $X$ 在 $x$ 处对 $S$ 光滑，相对维数为 $m$，$Y$（分别地 $Z$）在 $y$（分别地 $z$）处对 $S$ 光滑，相对维数为 $m+a$（分别地 $m+b$），其中 $a,b$ 可以为正或为负。以下条件等价。
+
+a）$T$ 在 $t$ 处对 $S$ 光滑，相对维数为 $m+a+b$。
+
+b）由（17.13.5.4）的 $\rho$ 诱导的同态
+\[
+ \rho\otimes1:\trOm X\otimes_{\OO_X}k(t)\longrightarrow
+ (\trOm Y\otimes_{\OO_Y}k(t))\oplus(\trOm Z\otimes_{\OO_Z}k(t))
+\]
+为单射。
+
+c）态射 $Y\times_S Z\to X\times_S X$ 在 $t$ 处与 $X\times_S X$ 的对角横截。\transnote{本项原印作 $T=Y\times_S Z\to X\times_S X$。按本推论首句及图（17.13.5.1），$T=Y\times_X Z$，$t$ 经 $j$ 视为 $Y\times_S Z$ 的点，而此处横截的态射是 $u:Y\times_S Z\to X\times_S X$。}
+
+若 $t$ 在其于 $S$ 中的像 $s$ 的剩余域上为有理点，还等价于以下条件。
+
+b'）同态（参见（16.5.13.5））\transnote{原印引（16.5.12.5），实际的切映射公式为（16.5.13.5）。}
+\begin{equation*}
+ T_y(f)-T_z(g): T_{Y/S}(y)\oplus T_{Z/S}(z)\longrightarrow T_{X/S}(x)
+ \tag{17.13.6.1}
+\end{equation*}
+是满射。
+
+此外，只要 a）和 b）在 $t$ 处成立，它们就在 $T$ 中 $t$ 的某个邻域内成立。把 $T$ 限制到这样的邻域，则有正合列
+\begin{equation*}
+0\longrightarrow\trT X\xrightarrow{\rho}(\trT Y)\oplus(\trT Z)
+ \xrightarrow{\sigma}\trOm T\longrightarrow0,\tag{17.13.6.2}
+\end{equation*}
+其中 $\sigma$ 由（17.13.5.3）给出。
+
+\emph{证明。}只有 b'）尚待说明。当 $t$ 是 $k(s)$ 上的有理点时，由（17.13.5.4），$\rho\otimes1$ 是 $T_y(f)-T_z(g)$ 的转置，这就证明了 b'）的等价性。
+
+若（17.13.6）的等价条件成立，称 $f$ 和 $g$ \emph{相对于 $S$ 在 $t$ 处构成一对横截态射}。这里也常省去 $S$。
+
+\egap{17.13.7}
+特别地，设 $Y,Z$ 为 $X$ 的子预概形，$f,g$ 为典范注入。则 $T$ 是 $X$ 的“交”子预概形 $\inf(Y,Z)$（I，4.4.3），且 $t=y=z=x$。此时称 $Y,Z$ \emph{在 $x$ 处（相对于 $S$）横截相交}。记 $s$ 为 $x$ 在 $S$ 中的像，$X_s,Y_s,Z_s,T_s$ 为 $X,Y,Z,T$ 在 $s$ 处的纤维。由（5.2.3）、（5.1.9）及（0，16.5.12），当 $X,Y,Z$ 在 $x$ 处对 $S$ 光滑时，它们如此相交的充要条件是 $T$ 在 $x$ 处对 $S$ 光滑且有
+\begin{equation*}
+ \operatorname{codim}_x(T_s,X_s)=
+ \operatorname{codim}_x(Y_s,X_s)+\operatorname{codim}_x(Z_s,X_s).
+ \tag{17.13.7.1}
+\end{equation*}
+
+\egas{17.13.8}{命题}
+设 $S$ 为预概形，$X$ 为对 $S$ 局部有限表示的 $S$-预概形，$Y,Z$ 为 $X$ 的两个子预概形，$T=\inf(Y,Z)$ 为 $Y$ 与 $Z$ 的“交”子预概形，$x\in T$。以下条件等价。
+
+a）典范注入 $i:Y\to X$ 相对于 $S$ 在 $x$ 处与 $Z$ 横截（17.13.3）。
+
+a'）典范注入 $j:Z\to X$ 相对于 $S$ 在 $x$ 处与 $Y$ 横截。
+
+a''）$Y,Z$ 相对于 $S$ 在 $x$ 处横截相交。
+
+b）$X,Y,Z$ 在 $x$ 处对 $S$ 光滑，且（17.13.5.4）中的同态 $\rho$ 诱导的同态
+\[
+ \rho\otimes1:\trOm X\otimes_{\OO_X}k(x)\longrightarrow
+ (\trOm Y\otimes_{\OO_Y}k(x))\oplus(\trOm Z\otimes_{\OO_Z}k(x))
+\]
+为单射。
+
+设 $s$ 是 $x$ 在 $S$ 中的像。当 $x$ 为 $k(s)$ 上的有理点时，以上条件也等价于下列条件。
+
+b'）在 b）的光滑性假设下，同态
+\[
+ T_x(i)-T_x(j):T_{Y/S}(x)\oplus T_{Z/S}(x)\longrightarrow T_{X/S}(x)
+\]
+为满射。\transnote{原印 b'）只写满射性。证明援引（17.13.6），其中先假定三者光滑。若删去光滑性，即使令 $Y=X=\mathbb A^1_k$ 并取 $Z=V(t^2)$，在原点 $T_x(i)$ 为恒等，差映射满射而 $Z$ 不光滑。}
+
+此外，若从 a）到 b）的等价条件在 $x$ 处成立，它们就在 $T$ 中 $x$ 的某个邻域内成立。把 $X$ 限制到 $x$ 的某个邻域，则（17.13.6.2）正合，且有典范同构
+\begin{equation*}
+ \N_{T/X}\xrightarrow{\sim}
+  (\N_{Y/X}\otimes_{\OO_Y}\OO_T)\oplus(\N_{Z/X}\otimes_{\OO_Z}\OO_T).
+ \tag{17.13.8.1}
+\end{equation*}
+
+\emph{证明。}a）、a'）、a''）均蕴含 $X,Y,Z$ 在 $x$ 处对 $S$ 光滑。再以 $m,m-a,m-b$ 表示 $X,Y,Z$ 在 $x$ 处对 $S$ 的相对维数。在（17.13.2）中以 $Z$ 代 $X'$、以 $T=Y\times_X Z$ 代 $Y'$ 并互换 $Y,Z$，即知 a）和 a'）分别等价于 $T$ 在 $x$ 处对 $S$ 光滑且相对维数为 $m-a-b$。由（17.13.7），这恰好就是 a''），故 a）、a'）、a''）等价。a''）和 b）的等价性（若 $x$ 为 $k(s)$ 上的有理点，则和 b'）等价）、这些条件在 $x$ 成立即在其某个邻域内成立、（17.13.6.2）在这样的邻域内正合，都已在（17.13.6）中证明。剩下须定义典范同构（17.13.8.1）。
+
+记（17.13.5.4）右边的同态为 $\alpha$ 和 $-\beta$，（17.13.5.2）中右方映射的两个分量为 $\gamma$ 和 $\delta$。序列（17.13.6.2）
+\[
+ 0\to\trT X\xrightarrow{\alpha\oplus(-\beta)}
+ (\trT Y)\oplus(\trT Z)\xrightarrow{\gamma+\delta}\trOm T\to0
+\]
+正合，就表示在 $\OO_T$-模范畴中，$\trT X$ 典范地等同于 $\trT Y$ 和 $\trT Z$ 对同态 $\gamma,\delta$ 在 $\trOm T$ 上的纤维积。在（0，18.1.2）及（0，18.1.3）的论证中，分别用模和子模代替环和双边理想，便得到下列交换图。图中省略张量积在原层的结构层上的下标。
+\[
+\resizebox{\linewidth}{!}{$\begin{tikzcd}[ampersand replacement=\&,column sep=small,row sep=large]
+ 0\arrow[dr] \&\&0\arrow[d]\&0\arrow[d]\&\\
+ \&(\N_{Y/X}\otimes\OO_T)\oplus(\N_{Z/X}\otimes\OO_T)
+   \arrow[r]\arrow[d]\arrow[dr,"\iota"]\&
+  \N_{Z/X}\otimes\OO_T\arrow[r,"\sim"]\arrow[d]\&\N_{T/Y}\arrow[d]\&\\
+ 0\arrow[r]\&\N_{Y/X}\otimes\OO_T\arrow[r]\arrow[d,"\wr"]\&
+ \trOm X\otimes\OO_T\arrow[r,"\alpha"]\arrow[d,"\beta"']
+   \arrow[dr,"\varepsilon"]\&
+ \trOm Y\otimes\OO_T\arrow[r]\arrow[d,"\gamma"]\&0\\
+ 0\arrow[r]\&\N_{T/Z}\arrow[r]\&\trOm Z\otimes\OO_T\arrow[r,"\delta"']\arrow[d]\&
+ \trOm T\arrow[r]\arrow[d]\arrow[dr]\&0\\
+ \&\&0\&0\&0
+\end{tikzcd}$}
+\]
+由光滑性假设，第三、第四行及第三、第四列正合。由（0，20.5.2.7），复合同态 $\varepsilon=\gamma\circ\alpha=\delta\circ\beta$ 即对应于典范注入 $T\to X$ 的同态。上图的对角线正合，且 $T$ 对 $S$ 光滑，因此由（17.2.5），$\Ker(\varepsilon)$ 可典范地与 $\N_{T/X}$ 等同。于是得到（17.13.8.1）的典范同构，它是 $\iota$ 到其像的同构的逆。
+
+\egap{17.13.9}
+可以把（17.13.5）和（17.13.6）的结果推广到任意有限多个 $S$-态射 $f_i:Y_i\to X$（$i\in I$，$I$ 为有限集）。记 $X^I$ 为均等于 $X$ 的 $S$-预概形族 $(X_i)_{i\in I}$ 的积（I，3.3.5），$p_i$（$i\in I$）为典范投影。和（I，5.3.1）一样，\emph{对角态射} $\Delta:X\to X^I$ 定义为对所有 $i\in I$ 满足 $p_i\circ\Delta=1_X$ 的唯一 $S$-态射。对投影 $p_1$，它是 $X^I$ 的一个 $X$-截面，故为浸入（I，5.3.11）。\transnote{这里的 $p_1$ 表示选定一个指标所给的投影，因而原论证使用非空有限指标集。}
+
+设 $Y$ 为 $S$-预概形 $Y_i$（其结构态射为复合 $Y_i\xrightarrow{f_i}X\to S$）的积，$T$ 为 $X$-预概形 $Y_i$（其结构态射为 $f_i$）的积。如同（I，5.3.5），可证有交换图
+\begin{equation*}
+\begin{tikzcd}
+ X\arrow[d,"\Delta"']&T\arrow[l,"v"']\arrow[d,"j"]\\
+ X^I & Y\arrow[l,"u"]
+\end{tikzcd}\tag{17.13.9.1}
+\end{equation*}
+其中 $u$ 为 $f_i$ 在 $S$ 上的积，此图将 $T$ 表为两个 $X^I$-预概形 $X,Y$ 的积。
+
+对 $I$ 的元素数归纳，由（16.4.23）可知 $\trOm{X^I}$ 典范地等同于各 $p_i^*(\trOm X)$ 的直和，$\trOm Y$ 典范地等同于各 $q_i^*(\trOm{Y_i})$ 的直和，其中 $q_i:Y\to Y_i$ 为典范投影。\transnote{后一项原印作 $q_i^*(\Omega^1_{X_i/S})$。因 $q_i$ 的靶是 $Y_i$，依（16.4.23）订为 $q_i^*(\Omega^1_{Y_i/S})$。}
+
+现在设 $X$ 在一点 $x$ 处对 $S$ 光滑，因而在该点的邻域内光滑。由（17.3.3，iv），$X^I$ 在相应点也对 $S$ 光滑。将 $X$ 限制到 $x$ 的一个邻域，由（17.2.5）得到局部自由 $\OO_X$-模的正合列
+\[
+ 0\longrightarrow\mathscr{G}\!r_1(\Delta)\longrightarrow
+ (\trOm X)^I\longrightarrow\trOm X\longrightarrow0.
+\]
+置 $\J=\mathscr{G}\!r_1(\Delta)$。由上列得到局部自由 $\OO_T$-模的正合列
+\begin{equation*}
+ 0\longrightarrow\J\otimes_{\OO_X}\OO_T
+ \longrightarrow(\trOm X)^I\otimes_{\OO_X}\OO_T
+ \xrightarrow{\sigma}\trT X\longrightarrow0.\tag{17.13.9.1}
+\end{equation*}
+这是对应于图（17.13.1.2）第一行的序列，其中 $\sigma$ 是典范的求和同态，它把 $\trT X$ 在 $T$ 的一个开集上的每族截面 $(t_i)_{i\in I}$ 映为它们的和。\transnote{原印第 96 页在前面的纤维积图和这里的正合列上各印一次（17.13.9.1），两处照录。下文“（17.13.9.1）的情形”指纤维积图。}
+
+另一方面，对应于图（17.13.1.2）第二个竖直箭头的同态为
+\begin{equation*}
+ \tau:(\trOm X)^I\otimes_{\OO_X}\OO_T
+ \longrightarrow\bigoplus_{i\in I}(\trOm{Y_i}\otimes_{\OO_{Y_i}}\OO_T).
+ \tag{17.13.9.2}
+\end{equation*}
+若 $t'_i$ 是 $\trOm X$ 在 $X$ 的一个开集上的截面，$\tau$ 把族 $(t'_i\otimes1)_{i\in I}$ 映为直和中诸项 $(f_i)_{Y_i/X/S}(t'_i)\otimes1$ 之和，此处采用（16.4.18）的记号。因此，对应于（17.13.1.3）中 $\alpha$ 的同态 $\rho$ 就是上述 $\tau$ 在 $\J\otimes_{\OO_X}\OO_T$ 上的限制。
+
+规定了这些假设和记号后，把命题（17.13.2）应用于图（17.13.9.1）的情形，便得以下推论。
+
+\egas{17.13.10}{推论}
+在（17.13.9）的一般假设下，设 $t\in T$，以 $y_i$（$i\in I$）表示它在各 $Y_i$ 中的投影，$x\in X$ 表示各 $f_i(y_i)$ 的共同值。假设 $X$ 在 $x$ 处对 $S$ 光滑且相对维数为 $d$，每个 $Y_i$ 在 $y_i$ 处对 $S$ 光滑，记 $Y_i$ 在 $y_i$ 处的相对维数为 $d+c_i$，其中整数 $c_i$ 可为正或为负。则以下条件等价。
+
+a）$T$ 在 $t$ 处对 $S$ 光滑，相对维数为 $d+\sum_{i\in I}c_i$。
+
+b）同态
+\[
+ \rho\otimes1:\J\otimes_{\OO_X}k(t)\longrightarrow
+ \bigoplus_{i\in I}(\trOm{Y_i}\otimes_{\OO_{Y_i}}k(t))
+\]
+为单射。
+
+设 $s$ 是 $t$ 在 $S$ 中的像。当 $t$ 为域 $k(s)$ 上的有理点时，上述条件还等价于以下条件。
+
+b'）$\rho\otimes1$ 的转置同态
+\[
+ \bigoplus_{i\in I}T_{Y_i/S}(y_i)\longrightarrow
+ (T_{X/S}(x))^I/\delta(T_{X/S}(x))
+\]
+是满射，其中 $\delta$ 为对角映射。\transnote{此条件原印再标 b），其切空间原印为 $T_{Y_i/X}(y_i)$。（17.13.9.2）的靶由 $\Omega^1_{Y_i/S}$ 给出，在有理点对偶应为 $T_{Y_i/S}(y_i)$。按（17.13.2）、（17.13.6）的对应标号记作 b'）。}
+
+\emph{证明。}只须注意 $X^I$ 对 $S$ 光滑且相对维数为 $d\cdot\operatorname{Card}(I)$，$Y$ 对 $S$ 光滑且相对维数为 $d\cdot\operatorname{Card}(I)+\sum_{i\in I}c_i$，这里均在所论点处。
+
+当（17.13.10）的等价条件成立时，也称 $f_i$ \emph{相对于 $S$ 在 $t$ 处构成一族横截态射}。这样的 $t\in T$ 仍组成 $T$ 的开集。于是由注记（17.13.4，ii），若 $X$ 和各 $Y_i$ 对 $S$ 平坦且局部有限表示，并且 $T$ 对 $S$ 固有，则使 $f_i$ 相对于 $S$ 在 $T_s$ 的\emph{每一点}都构成一族横截态射的 $s\in S$ 组成 $S$ 的开集。
+
+\egap{17.13.11}
+特别考虑推广（17.13.7）的情形。设 $Y_i$（$i\in I$）为 $X$ 的子预概形，$f_i$ 为典范注入。于是 $T=\inf_{i\in I}(Y_i)$ 仍是各 $Y_i$ 的“交”子预概形，而且对所有 $i$ 均有 $t=y_i=x$。此时称 $Y_i$ \emph{在 $x$ 处（相对于 $S$）横截相交}。（17.13.10）的条件 a）中，相对维数要求也表为将（17.13.7.1）推广的关系\transnote{原印说条件 a）可用该关系表示。如（17.13.7）所述，还须保留 $T$ 在 $x$ 处对 $S$ 光滑的条件。例如平面中的直线 $y=0$ 和抛物线 $y=x^2$ 在原点的交满足余维等式，但交不光滑。}
+\begin{equation*}
+ \operatorname{codim}_x(T_s,X_s)=
+ \sum_{i\in I}\operatorname{codim}_x((Y_i)_s,X_s).\tag{17.13.11.1}
+\end{equation*}
+
+
+此外，还有以下性质，它推广了（17.13.8.1），在 $I$ 有两个元素时又给出该式的一种证明。
+
+\egas{17.13.12}{推论}
+若各 $Y_i$ 在 $x$ 处横截相交，则有典范同构\transnote{同（17.13.8.1），此同构在 $x$ 的邻域内成立，故也给出 $x$ 处的茎同构。}
+\begin{equation*}
+ \N_{T/X}\xrightarrow{\sim}
+ \bigoplus_{i\in I}(\N_{Y_i/X}\otimes_{\OO_{Y_i}}\OO_T).
+ \tag{17.13.12.1}
+\end{equation*}
+
+
+\emph{证明。}只须考虑 $Y_i$ 是 $X$ 的闭子预概形的情形。设它们由拟凝聚理想 $\J_i$ 定义，故 $T$ 由理想 $\J=\sum_i\J_i$ 定义。由浸入的余法层的定义（16.1.3），典范同态 $\bigoplus_i\J_i\to\J$ 取商得到满同态
+\begin{equation*}
+ \bigoplus_{i\in I}(\N_{Y_i/X}\otimes_{\OO_{Y_i}}\OO_T)\longrightarrow\N_{T/X}.
+ \tag{17.13.12.2}
+\end{equation*}
+这里，由（17.2.5）及（17.13.10）的条件 a），（17.13.12.2）两端的 $\OO_T$-模局部自由且\emph{同秩}，其秩为 $\sum_i c_i$，这里 $c_i$ 表示 $\N_{Y_i/X}$ 的秩。\transnote{此句重新规定了 $c_i$。它表示余维，为（17.13.10）中相对维数之差的相反数。}因而由 Bourbaki《交换代数》第二章 §3 第 2 号命题 6 的推论，（17.13.12.2）为双射，（17.13.12.1）即其逆同构。
+\endgroup
+
+% EGA IV.4，原印98页，PDF物理97页。
+\subsection{光滑态射、非分歧态射与平展态射的局部刻画及无穷小刻画}
+\egas{17.14.1}{命题}
+设 $f:X\to Y$ 为局部有限表示的态射，$x\in X$，$y=f(x)$。$f$ 在 $x$ 处光滑（分别地，非分歧，平展）的充要条件如下。
+
+对每个闭点为 $y'$ 的局部概形 $Y'=\Spec(A')$、每个满足 $h(y')=y$ 的态射 $h:Y'\to Y$、每个由平方为零的理想 $\mathfrak J'$ 定义的闭子概形 $Y'_0=\Spec(A'/\mathfrak J')$，以及每个满足 $g_0(y')=x$ 的 $Y$-态射 $g_0:Y'_0\to X$，\transnote{原印在刚定义 $g_0$ 后的点值条件中写 $g'_0(y')=x$，随后仍写 $g_0$。据上下文统一为 $g_0$。}都至少有一个（分别地，至多有一个，恰有一个）$Y$-态射 $g:Y'\to X$ 在 $Y'_0$ 上的限制是 $g_0$。
+
+依定义（17.1.1，17.3.1），只须证明此条件足以使 $f$ 在 $x$ 处光滑（分别地，非分歧）。
+
+（i）光滑态射的情形。只须考虑仿射情形 $Y=\Spec(A)$、$X=\Spec(C)$，其中 $C=B/\mathfrak K$，$B=A[T_1,\ldots,T_n]$ 是多项式 $A$-代数，$\mathfrak K$ 是 $B$ 的有限型理想。为证明 $f$ 在 $x$ 处光滑，只须证明 $\OO_{X,x}$ 对离散拓扑是形式光滑的 $\OO_{Y,y}$-代数（17.5.1）。有 $\OO_{X,x}=B_{\mathfrak q}/\mathfrak K B_{\mathfrak q}$，其中 $\mathfrak q$ 是 $B$ 的素理想。设 $\mathfrak p$ 是 $\mathfrak q$ 在 $A$ 中的原像，则 $B_{\mathfrak q}$ 对离散拓扑是形式光滑的 $A_{\mathfrak p}$-代数（0，19.3.2，19.3.5）。应用雅可比判据（0，22.6.1，20.5.12），只须证明 $B_{\mathfrak q}/\mathfrak K^2B_{\mathfrak q}$ 是 $B_{\mathfrak q}/\mathfrak K B_{\mathfrak q}$ 以 $\mathfrak K B_{\mathfrak q}/\mathfrak K^2B_{\mathfrak q}$ 为核的 $A_{\mathfrak p}$-平凡扩张。这恰由假设对 $A'=B_{\mathfrak q}/\mathfrak K^2B_{\mathfrak q}$、$\mathfrak J'=\mathfrak K B_{\mathfrak q}/\mathfrak K^2B_{\mathfrak q}$ 及对应于 $A'/\mathfrak J'=\OO_{X,x}$ 上恒等自同构的态射 $g_0$ 的应用得到。
+
+（ii）非分歧态射的情形。这里置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$。据（17.4.1，c），只须证明 $\Omega^1_{B/A}=(\Omega^1_{X/Y})_x=0$。沿用（0，20.4.1）的记号，环 $C=P^1_{B/A}=(B\otimes_A B)/\mathfrak J^2$ 是局部环，因为 $C/(\mathfrak J/\mathfrak J^2)$ 与局部环 $B$ 同构。对 $A'=C$、$\mathfrak J'=\mathfrak J/\mathfrak J^2$ 应用假设，由定义可知映射 $d_{B/A}:B\to\Omega^1_{B/A}$ 为零（0，20.4.6），于是据（0，20.4.7），$\Omega^1_{B/A}=0$。
+
+\egas{17.14.2}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。$f$ 在 $x$ 处光滑（分别地，非分歧，平展）的充要条件为（17.14.1）的条件，其中另设局部环 $A'$ 为阿廷环，其极大理想 $\mathfrak m'$ 满足 $\mathfrak m'\mathfrak J'=0$，且 $A'$ 的剩余域 $A'/\mathfrak m'$ 等于 $k(x)$。
+
+仍只须在光滑态射与非分歧态射两种情形下证明这些条件充分。
+% 原印99页／PDF物理98页。
+（i）光滑态射的情形。置 $A=\OO_{Y,y}$、$B=\OO_{X,x}$。据（17.5.3），须证明 $B$ 对预进拓扑是形式光滑的 $A$-代数。由（0，22.1.4），若在假设中将 $\mathfrak m'\mathfrak J'=0$ 换成 $\mathfrak J'\subset\mathfrak m'$，这便是该假设的推论。但 $\mathfrak m'$ 是幂零理想，故考虑诸环 $A'/(\mathfrak m'^{\,j}\mathfrak J')$，仿照（0，19.4.3）对 $j$ 归纳，即知命题的条件已经充分。
+
+（ii）非分歧态射的情形。沿用（17.14.1，ii）的证明中的记号。为证明 $C$ 的理想 $\mathfrak J/\mathfrak J^2$ 为零，注意此时 $C$ 是诺特局部环：它是 $X\times_Y X$ 的一个子预概形的仿射开集的坐标环的局部环，而 $X\times_Y X$ 在 $X$ 上、因而在 $Y$ 上局部有限型。设 $\mathfrak r$ 为 $C$ 的极大理想，只须对每个 $n$ 验证 $\mathfrak J/\mathfrak J^2\subset\mathfrak r^n$（$0_{\rm I}$，7.3.5），即 $\mathfrak r^n=\mathfrak r^n+(\mathfrak J/\mathfrak J^2)$。按（0，20.4.6）的记号，这意即对每个 $n$，两个复合映射
+\[
+ B\xrightarrow{p_1}C\longrightarrow C/\mathfrak r^n,\qquad
+ B\xrightarrow{p_2}C\longrightarrow C/\mathfrak r^n
+\]
+相同。由于 $C/\mathfrak r^n$ 为阿廷环，对 $n$ 归纳，将假设用于 $A'=C/\mathfrak r^n$、$\mathfrak J'=(\mathfrak r^n+(\mathfrak J/\mathfrak J^2))/\mathfrak r^n$，便得这一等式。
+
+\egas{17.14.3}{注}
+在（17.14.2）的假设下，若 $k(x)$ 还是 $k(y)$ 的有限扩张，则各 $A'$-模 $\mathfrak m'^{\,j}/\mathfrak m'^{\,j+1}$ 均为有限维 $k(y)$-向量空间，因而 $A'$ 是有限 $\OO_{Y,y}$-代数。
+
+\subsection{底为域的预概形}
+先回顾（6.7.7，6.7.8，6.8.1）的如下命题。
+
+\egas{17.15.1}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形。$X$ 在点 $x$ 处光滑的充要条件是：对 $k$ 的每个纯不可分扩张 $k'$（甚至只须对每个有限纯不可分扩张），局部环 $\OO_{X,x}\otimes_k k'$ 都是正则环。若 $k(x)$ 是 $k$ 的可分扩张（特别地，若 $k$ 是完美域），这又等价于 $\OO_{X,x}$ 正则。
+
+\egas{17.15.2}{推论}
+在（17.15.1）的条件下，$X$ 在 $k$ 上光滑的充要条件是 $X$ 在 $k$ 上几何正则（6.7.6），这蕴含 $X$ 正则。若 $k$ 是完美域，则 $X$ 在 $k$ 上光滑当且仅当 $X$ 正则。
+
+\egas{17.15.3}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形，$x\in X$，$n=\dim_x(X)$。设 $(g_i)_{1\le i\le n}$ 为 $\OO_X$ 在 $X$ 上的 $n$ 个截面；设 $f:X\to Y=\Spec(k[T_1,\ldots,T_n])$ 是对应于将 $T_i$ 映至 $g_i$ 的 $k$-同态 $k[T_1,\ldots,T_n]\to\Gamma(X,\OO_X)$ 的态射（I，2.2.4）。以下条件等价，而且蕴含 $X$ 在 $x$ 处对 $k$ 光滑，因而 $X$ 在 $x$ 处正则：
+
+a）$f$ 在 $x$ 处平展。
+
+b）诸 $d_{X/k}g_i$ 的像构成 $\OO_{X,x}$-模 $(\Omega^1_{X/k})_x$ 的一组基。
+
+c）诸 $d_{X/k}g_i$ 的像生成 $\OO_{X,x}$-模 $(\Omega^1_{X/k})_x$。
+
+若 $f$ 在 $x$ 处平展，由于 $Y=\Spec(k[T_1,\ldots,T_n])$ 在 $k$ 上光滑，$X$ 在 $x$ 处对 $k$ 光滑（17.3.8）；故 a）蕴含 b）是（17.11.3）的特例。b）显然蕴含 c），只须证 c）蕴含 a）。首先，假设蕴含同态
+% 原印100页／PDF物理99页。
+$(f^*(\Omega^1_{Y/k}))_x\to(\Omega^1_{X/k})_x$ 满射，故可将 $X$ 换为 $x$ 的开邻域，使 $f^*(\Omega^1_{Y/k})\to\Omega^1_{X/k}$ 满射（Bourbaki，《交换代数》，第II章，§5，第1条，命题2）；于是 $f$ 非分歧（17.2.2）。先证明只须考虑 $x$ 在 $k$ 上有理的情形。置 $k'=k(x)$，$X'=X\otimes_k k'$，$Y'=Y\otimes_k k'=\Spec(k'[T_1,\ldots,T_n])$，则在 $x$ 上方存在 $x'\in X'$ 满足 $k(x')=k'$。为证 $f$ 在 $x$ 处平展，只须证 $f'=f_{(k')}:X'\to Y'$ 在 $x'$ 处平展（17.7.1，ii）；又 $f'$ 非分歧（17.3.3，iii），且 $\dim_{x'}(X')=n$（4.2.7）。同样，将 $k'$ 换成其代数闭扩张后，可设 $k$ 代数闭。置 $y=f(x)$、$A=\OO_{Y,y}$、$B=\OO_{X,x}$。因 $B$ 的剩余域等于 $k$，$A$ 的剩余域也等于 $k$；故 $x$（分别地，$y$）是 $X$（分别地，$Y$）的闭点（I，6.4.2），因而 $\dim A=\dim B=n$。由于 $f$ 非分歧，同态 $\widehat A\to\widehat B$ 满射（17.4.4，$\mathrm f''$）。但 $\dim\widehat A=\dim\widehat B=n$，且正则环 $\widehat A$ 是整环，故 $\widehat A\to\widehat B$ 也单射（0，16.3.10）。于是此同态双射，因而 $f$ 在 $x$ 处平展（17.6.3，$\mathrm e''$）。
+
+\egas{17.15.4}{推论}
+在（17.15.3）的一般假设以外，再设 $k(x)$ 是 $k$ 的有限可分扩张，且诸芽 $(g_i)_x$ 属于 $\mathfrak m_x$。则（17.15.3）的 a）、b）、c）又各与下列两条件等价：
+
+d）这 $n$ 个芽 $(g_i)_x$ 生成 $\OO_{X,x}$ 的极大理想 $\mathfrak m_x$。
+
+$\mathrm d'$）环 $\OO_{X,x}$ 正则，且诸 $(g_i)_x$ 构成这个环的正则参数系（0，17.1.6）。
+
+$\mathrm d'$）显然蕴含 d）。又因 $k(x)$ 是 $k$ 的有限可分扩张，$\Omega^1_{k(x)/k}=0$（0，20.6.20），且 $k(x)=\OO_{X,x}/\mathfrak m_x$ 对离散拓扑是形式光滑的 $k$-代数（0，19.6.1）。故对 $A=k$、$B=\OO_{X,x}$、$\mathfrak J=\mathfrak m_x$ 应用正合列（0，20.5.14.1），得到典范同构
+\[
+ \delta:\mathfrak m_x/\mathfrak m_x^2\xrightarrow{\sim}
+       (\Omega^1_{X/k})_x\otimes_{\OO_{X,x}}k(x).
+\]
+据中山引理，先得到 c）与 d）等价。另一方面，若 $f$ 在 $x$ 处平展，则 $\OO_{X,x}$ 正则；由于 $x$ 是 $X$ 的闭点（I，6.4.2），这个环的维数为 $n$，于是生成 $\mathfrak m_x$ 的 $n$ 个元素必构成 $\OO_{X,x}$ 的正则参数系（0，17.1.6）。这便证明 a）蕴含 $\mathrm d'$）。
+
+\egas{17.15.5}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形，$x\in X$，$n=\dim_x(X)$。以下条件等价：
+
+a）$X$ 在 $x$ 处对 $k$ 光滑。
+
+b）$X$ 在 $x$ 处对 $k$ 微分光滑。
+
+c）$(\Omega^1_{X/k})_x$ 是秩 $n$ 的自由 $\OO_{X,x}$-模。
+
+d）$\OO_{X,x}$-模 $(\Omega^1_{X/k})_x$ 有一个含 $n$ 个元素的生成系。
+% 原印101页／PDF物理100页。
+e）存在 $k$ 的一个完美扩张 $k'$ 及 $x$ 在 $X$ 中的一个开邻域 $U$，使得预概形 $U\otimes_k k'$ 正则。
+
+若 $X$ 在 $x$ 处对 $k$ 光滑，就有 $x$ 的一个在 $k$ 上光滑的开邻域 $U$，故对 $k$ 的每个扩张 $k'$，$U\otimes_k k'$ 均正则（17.15.2）。这证明 a）蕴含 e）。反之在 e）下，$U\otimes_k k'$ 在 $k'$ 上光滑（17.15.2），故 $U$ 在 $k$ 上光滑（17.7.1，ii），从而 e）蕴含 a）。
+
+a）蕴含 c）已证（17.10.2），c）显然蕴含 d），而由（0，20.4.7）和（17.15.3，c）得到 d）蕴含 a）。
+
+最后，a）蕴含 b）也已证（17.12.4）。反过来，为证 b）蕴含 a），可只考虑 $x$ 在 $k$ 上有理的情形。如在（17.15.3）的证明中一样，在 $X'=X\otimes_k k'$ 中取 $x$ 上方满足 $k(x')=k'=k(x)$ 的一点 $x'$；再次应用（17.7.1，ii），并用到若 $X$ 在 $x$ 处微分光滑，则 $X'$ 在 $x'$ 处微分光滑（16.10.4）。于是设 $x$ 在 $k$ 上有理，对满足 $u(\Spec k)=\{x\}$ 的 $k$-截面 $u:\Spec(k)\to X$ 应用（17.12.5），便由 b）得结构态射 $f$ 在 $x$ 处光滑。
+
+\egas{17.15.6}{推论}
+设 $X$ 为域 $k$ 上有限型的预概形。$X$ 在 $k$ 上光滑的充要条件是：$\OO_X$-模 $\Omega^1_{X/k}$ 局部自由，且 $X$ 各极大点处的局部环均为域，并为 $k$ 的可分扩张（若 $k$ 完美且 $X$ 既约，后一条件自动满足）。
+
+这些条件是必要的。若 $X$ 在 $k$ 上光滑，（17.10.2）表明 $\Omega^1_{X/k}$ 局部自由；又 $X$ 正则，因而既约，故在 $X$ 的每个极大点 $x$，$\OO_{X,x}$ 都是域。这个域对离散拓扑须为形式光滑的 $k$-代数（17.5.1），故为 $k$ 的可分扩张（0，19.6.1）。
+
+这些条件也是充分的。只须考虑 $X$ 连通的情形，此时 $\Omega^1_{X/k}$ 局部自由，秩为常数 $n$。对 $X$ 的每个极大点 $x$，因 $\OO_{X,x}=k(x)$，故 $\operatorname{rg}_{k(x)}\Omega^1_{k(x)/k}=n$。由假设 $k(x)$ 是 $k$ 的可分扩张，故 $\Upsilon_{k(x)/k}=0$（0，20.6.3）；由Cartier 等式（0，21.7.1）得 $\operatorname{tr.deg}_k k(x)=n$。因此 $X$ 的各不可约分支均具有同一维数 $n$（5.2.1）；由（17.15.5）中 c）蕴含 a）即知 $X$ 在每一点处对 $k$ 光滑。
+
+\egas{17.15.7}{推论}
+若 $k$ 的特征为零，则 $X$ 在点 $x$ 处对 $k$ 光滑的充要条件是 $(\Omega^1_{X/k})_x$ 为自由 $\OO_{X,x}$-模。
+
+这由（16.12.2）及（17.15.5）中 b）与 a）的等价性得到。
+
+\egas{17.15.8}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形，$x\in X$。置 $n=\dim_x(X)$、$r=\dim\OO_{X,x}$，于是 $n-r=\operatorname{tr.deg}_k k(x)$（5.2.3）。设 $(g_i)_{1\le i\le n}$ 为 $\OO_X$ 在 $X$ 上的 $n$ 个截面，其中 $1\le i\le r$ 时 $(g_i)_x\in\mathfrak m_x$；设 $f:X\to Y=\Spec(k[T_1,\ldots,T_n])$ 为对应于将 $T_i$ 映至 $g_i$ 的 $k$-同态 $k[T_1,\ldots,T_n]\to\Gamma(X,\OO_X)$ 的态射。以下条件等价，而且蕴含 $X$ 在 $x$ 处对 $k$ 光滑及 $k(x)$ 是 $k$ 的可分扩张：
+
+a）$f$ 在 $x$ 处平展。
+% 原印102页／PDF物理101页。
+b）诸 $(g_i)_x$（$1\le i\le r$）生成 $\mathfrak m_x$（因而构成 $\OO_{X,x}$ 的正则参数系（0，17.1.6）），且各元素 $(d_{X/k}g_j)_x$（$r+1\le j\le n$）在 $\Omega^1_{k(x)/k}$ 中的像生成 $\Omega^1_{k(x)/k}$。
+
+事实上，由（0，20.5.12.1）有 $k(x)$-模正合列
+\begin{equation}
+ \mathfrak m_x/\mathfrak m_x^2\longrightarrow
+ (\Omega^1_{X/k})_x\otimes_{\OO_{X,x}}k(x)\longrightarrow
+ \Omega^1_{k(x)/k}\longrightarrow0 . \tag{17.15.8.1}
+\end{equation}
+由中山引理，条件 b）于是蕴含诸 $(d_{X/k}g_i)_x$ 生成 $(\Omega^1_{X/k})_x$；据（17.15.3）即得 b）蕴含 a）。反之，若有 a），据（17.15.3），$(d_{X/k}g_i)_x$（$1\le i\le n$）构成 $(\Omega^1_{X/k})_x$ 的基。设 $t_i$（$1\le i\le n$）为 $(g_i)_x$ 在 $k(x)$ 中的像，从上文可知 $dt_i$（$1\le i\le n$）生成 $\Omega^1_{k(x)/k}$，而由假设，$1\le i\le r$ 时 $t_i=0$，故只用 $dt_i$（$r+1\le i\le n$）就已经生成 $\Omega^1_{k(x)/k}$。因 $\operatorname{tr.deg}_k k(x)=n-r$，由Cartier 等式（0，21.7.1）得 $\Upsilon_{k(x)/k}=0$。故 $k(x)$ 是 $k$ 的可分扩张（0，20.6.3），且下列 $k(x)$-向量空间序列
+\begin{equation}
+ 0\longrightarrow\mathfrak m_x/\mathfrak m_x^2\longrightarrow
+ (\Omega^1_{X/k})_x\otimes_{\OO_{X,x}}k(x)\longrightarrow
+ \Omega^1_{k(x)/k}\longrightarrow0 \tag{17.15.8.2}
+\end{equation}
+正合（0，20.5.14，19.6.1）。此外，$dt_i$（$r+1\le i\le n$）构成 $\Omega^1_{k(x)/k}$ 的基，因而这一区间的 $t_i$ 无一能为零。于是 $(g_i)_x$（$1\le i\le r$）在 $\mathfrak m_x/\mathfrak m_x^2$ 中的像必生成这个空间。由中山引理，这些 $(g_i)_x$ 生成 $\mathfrak m_x$，从而 a）蕴含 b）。
+
+\egas{17.15.9}{推论}
+设 $X$ 为域 $k$ 上局部有限型的预概形，$x\in X$，置 $n=\dim_x(X)$、$r=\dim\OO_{X,x}$。以下条件等价：
+
+a）$\OO_{X,x}$ 正则且 $k(x)$ 是 $k$ 的可分扩张。
+
+b）$X$ 在 $x$ 处对 $k$ 光滑，且典范同态
+\[
+ \mathfrak m_x/\mathfrak m_x^2\longrightarrow
+ (\Omega^1_{X/k})_x\otimes_{\OO_{X,x}}k(x)
+\]
+单射。
+
+c）在 $x$ 的某个开邻域 $U$ 上存在 $\OO_X$ 的 $n$ 个截面 $g_i$，使得 $1\le i\le r$ 时 $(g_i)_x\in\mathfrak m_x$，且对应于诸 $g_i$ 的态射 $U\to\Spec(k[T_1,\ldots,T_n])$（见（17.15.8））在 $x$ 处平展。
+
+d）在 $x$ 的某个开邻域 $U$ 上存在 $\OO_X$ 的 $n$ 个截面 $g_i$（$1\le i\le n$），使 $(g_i)_x$（$1\le i\le r$）生成 $\mathfrak m_x$，而 $(d_{X/k}g_j)_x$（$r+1\le j\le n$）在 $\Omega^1_{k(x)/k}$ 中的像生成 $\Omega^1_{k(x)/k}$。
+
+由（17.15.8），c）与 d）等价。由（17.15.8）的证明，条件 c）蕴含 $X$ 在 $x$ 处对 $k$ 光滑，且（17.15.8.2）正合，故 c）蕴含 b）。条件 b）蕴含 $\OO_{X,x}$ 正则，故 $\mathfrak m_x/\mathfrak m_x^2$ 的秩为 $r$；又 $(\Omega^1_{X/k})_x$ 为秩 $n$ 的自由 $\OO_{X,x}$-模（17.10.2）。因假设使（17.15.8.2）正合，\transnote{原印第102页此处的引文作（17.15.7.2）；本页有相应正合列（17.15.8.2），而（17.15.7）无编号公式。译文据所指改正。}$\Omega^1_{k(x)/k}$ 的秩为 $n-r=\operatorname{tr.deg}_k k(x)$，Cartier 等式给出 $\Upsilon_{k(x)/k}=0$，故 $k(x)$ 在 $k$ 上可分（0，20.6.3）；于是 b）蕴含 a）。最后，若有 a），
+% 原印103页／PDF物理102页。
+仍由Cartier 等式得到 $\Omega^1_{k(x)/k}$ 的秩等于 $n-r$。又 $\OO_{X,x}$ 正则，故满足 d）的 $g_i$ 的存在性立即可得。
+
+\egas{17.15.10}{注}
+（i）要使 $k$ 上有限型预概形 $X$ 在 $k$ 上光滑，仅有 $\Omega^1_{X/k}$ 局部自由还不够。取 $X=\Spec(K)$，其中 $K$ 为 $k$ 的有限不可分扩张，即为一例。
+
+（ii）当 $k$ 不完美时，可能 $X$ 在 $k$ 上光滑，而 $k(x)$ 在 $k$ 上不可分。例如取 $X=\Spec(k[T])$，点 $x$ 对应于主素理想 $(T^p-\lambda)$，其中 $p>0$ 是 $k$ 的特征，$\lambda\in k\setminus k^p$。
+
+（iii）然而，若预概形 $X$ 在 $k$ 上光滑，则 $X$ 中使 $k(x)$ 在 $k$ 上可分（且有限）的闭点稠密。事实上，设 $f:X\to\Spec(k)$ 为结构态射。对每个 $x_0\in X$，存在 $x_0$ 在 $X$ 中的开邻域 $U$ 及分解
+\[
+ f|U:\quad U\xrightarrow{g}\Spec(k[T_1,\ldots,T_n])
+          \xrightarrow{h}\Spec(k),
+\]
+其中 $g$ 平展（17.11.4）。只须考虑 $k$ 不完美、因而为无限域的情形，故开集 $g(U)$ 中在 $k$ 上有理的点的集合非空。设 $y$ 为这种点，$x\in U$ 为其上方的一点，则 $x$ 在 $X$ 中闭，且 $k(x)$ 在 $k(y)=k$ 上可分（17.6.2）。
+
+\egas{17.15.11}{命题}
+设 $X$ 为域 $k$ 上有限型的预概形。以下条件等价：
+
+a）$X$ 在 $k$ 上平展。
+
+b）$X$ 在 $k$ 上非分歧。
+
+c）$X$ 与 $\Spec(A)$ 同构，其中 $A$ 为有限可分 $k$-代数。
+
+注意 b）在此蕴含 $X$ 在 $k$ 上有限，故结论由（17.6.2）与（17.4.2）得出。
+
+\egas{17.15.12}{命题}
+设 $k$ 为域，$X$ 为 $k$ 上局部有限型的预概形。$X$ 中存在一个在 $k$ 上光滑的稠密开集 $U$ 的充要条件是：在 $X$ 的每个极大点 $x$，$X$ 在该点既约，且 $k(x)$ 是 $k$ 的可分扩张。$X$ 中存在一个稠密开集 $U$ 使 $U_{\rm red}$ 在 $k$ 上光滑的充要条件是：对 $X$ 的每个极大点 $x$，$k(x)$ 是 $k$ 的可分扩张。
+
+第二个断言显然由第一个得出。存在一个在 $k$ 上光滑的稠密开集 $U$，等价于 $X$ 在其每个极大点 $x$ 处对 $k$ 光滑。为此，$\OO_{X,x}$ 必须正则（17.15.1），因而既约，故为域，等于 $k(x)$。此外，由（17.15.1），对 $k$ 的每个纯不可分扩张 $k'$，$k(x)\otimes_k k'$ 必须正则，因而 $k(x)$ 必为 $k$ 的可分扩张（4.3.5）。由（17.15.1），逆命题也是直接的。
+
+\egas{17.15.13}{推论}
+设 $X$ 为域 $k$ 上的代数预概形。存在 $X$ 的稠密开集 $U$ 及 $k$ 的有限纯不可分扩张 $k'$，使 $(U_{(k')})_{\rm red}$ 在 $k'$ 上光滑。
+
+事实上，可取扩张 $k'$ 使 $(X_{(k')})_{\rm red}$ 在 $k'$ 上几何既约（4.6.6），这等价于对 $X_{(k')}$ 的每个极大点 $x'$，$k(x')$ 均为 $k'$ 的可分扩张（4.6.1）。故由（17.15.12），$X_{(k')}$ 有稠密开集 $U'$ 使 $U'_{\rm red}$ 在 $k'$ 上光滑。但态射
+% 原印104页／PDF物理103页。
+$X_{(k')}\to X$ 是同胚（2.4.5），故 $U'$ 形如 $U_{(k')}$，其中 $U$ 为 $X$ 的稠密开集。
+
+\egas{17.15.14}{命题}
+设 $X$ 为 $k$ 上维数 $\le1$ 的代数预概形。则存在 $k$ 的有限纯不可分扩张 $k'$，使 $(X_{(k')})_{\rm red}$ 的正规化（II，6.3.8）在 $k'$ 上光滑。
+
+先证如下两个引理。
+
+\egas{17.15.14.1}{引理}
+设 $X$ 为既约预概形，其不可约分支族局部有限；设 $f:Y\to X$ 为态射。$Y$ 与 $X$ 的正规化 $X'$（II，6.3.8）为 $X$-同构的充要条件是：
+
+（i）$Y$ 正规；
+
+（ii）$f$ 是整且双有理的态射。
+
+若 $X$ 中存在一个正规稠密开集（$X$ 卓越时总是如此（7.8.3），特别地，$X$ 在域上局部有限型时总是如此），则可将（ii）换为：
+
+（ii bis）$f$ 整，且 $X$ 有稠密开集 $U$，使 $f^{-1}(U)$ 在 $Y$ 中稠密，且 $f$ 的限制 $f^{-1}(U)\to U$ 为同构。
+
+此问题在 $X$ 上是局部的，故可设 $X$ 只有有限多个不可约分支。设 $X_i$（$1\le i\le m$）为以这些分支为底空间的 $X$ 的既约子预概形。已知（II，6.3.6），$X'$ 是各 $X_i$ 的正规化 $X'_i$ 之和；每个结构态射 $f_i:X'_i\to X_i$ 都整且双有理，故 $f$ 整且双有理。在存在正规稠密开集 $V\subset X$ 时，取 $U=V$，就立即由（ii）得到（ii bis）。反之，若（i）及（ii）成立，则 $Y$ 只有有限多个不可约分支 $Y_i$（$1\le i\le m$），对每个 $i$，$Y_i$ 占优于 $X_i$（6.15.4）。因 $Y$ 正规，$Y$ 是各 $Y_i$ 之和；$f$ 的限制 $Y_i\to X$ 分解所经的态射 $g_i:Y_i\to X_i$（I，5.2.2）双有理。由于 $X_i$、$Y_i$ 都整，$g_i$ 整且 $Y_i$ 正规，对 $X_i$ 的每个仿射开集 $V_i$，$\Gamma(g_i^{-1}(V_i),\OO_{Y_i})$ 都是 $\Gamma(V_i,\OO_{X_i})$ 在其分式域中的整闭包。于是 $Y$ 典范地等同于 $X'$（II，6.3.4）。最后，若（ii bis）成立，可只考虑 $U$ 是两两不交的不可约开集 $U_i$（$1\le i\le m$）之并的情形，故 $f^{-1}(U)$ 为 $V_i=f^{-1}(U_i)$ 的不交并。因诸 $V_i$ 不可约且 $f^{-1}(U)$ 在 $Y$ 中稠密，各闭包 $\overline V_i$ 即为 $Y$ 的不可约分支，因而 $f$ 双有理。
+
+\egas{17.15.14.2}{引理}
+设 $k$ 为域，$X$ 为 $k$ 上的代数预概形。存在 $k$ 的有限纯不可分扩张 $k'$，使 $(X_{(k')})_{\rm red}$ 在 $k'$ 上几何既约，且其正规化在 $k'$ 上几何正规。
+
+据（4.6.6）及（I，5.1.8），只须考虑 $X$ 在 $k$ 上已几何既约的情形。设 $p$ 为 $k$ 的特征指数，$k_1=k^{p^{-\infty}}$ 为 $k$ 的最小完美扩张；$k_1$ 是 $k$ 的各有限纯不可分扩张的归纳极限。置 $X_1=X_{(k_1)}$，由假设它是既约的；设 $Y_1$ 为其正规化，$f_1:Y_1\to X_1$ 为结构态射。则 $f_1$ 有限（7.8.3，vi）且满射，并存在 $X_1$ 的稠密开集 $U_1$，使 $V_1=f_1^{-1}(U_1)$ 在 $Y_1$ 中稠密，且
+% 原印105页／PDF物理104页。
+$f_1$ 的限制 $V_1\to U_1$ 是同构（17.15.14.1）。应用（8.9.1）及（8.10.5，vi、x），先得 $k$ 的有限纯不可分扩张 $k''$ 及有限满射态射 $Y''\to X''=X_{(k'')}$，使 $Y_1\simeq Y''\times_{X''}X_1\simeq Y''\otimes_{k''}k_1$。因 $Y_1$ 正规且 $k_1$ 完美，由（6.7.7）知 $Y''$ 在 $k''$ 上几何正规。投影 $X_1\to X''$、$Y_1\to Y''$ 均整、满射且根式，故为同胚（2.4.5）。设 $U''$、$V''$ 分别为 $U_1$、$V_1$ 在 $X''$、$Y''$ 中的像，则它们分别为 $X''$、$Y''$ 的稠密开集，且 $V''=f''^{-1}(U'')$，其中 $f'':Y''\to X''$ 为结构态射。由于 $U_1=U''\otimes_{k''}k_1$，由（8.10.5，i）可知，存在 $k''$ 的有限纯不可分扩张 $k'$，使得若置
+\[
+ X'=X\otimes_k k'=X''\otimes_{k''}k',\qquad
+ Y'=Y''\otimes_{k''}k',\qquad f'=f''_{(k')}:Y'\to X',
+\]
+且以 $U'$、$V'$ 表示 $U''$、$V''$ 在 $X'$、$Y'$ 中各自对应的开集，则 $f'$ 的限制 $V'\to U'$ 是同构。因 $Y'$ 正规且 $f'$ 整而双有理，由（17.15.14.1）知 $Y'$ 与 $X'$ 的正规化同构。又 $Y'$ 几何正规，故引理得证。
+
+现在回到（17.15.14）的证明，对 $k$ 与 $X$ 应用引理（17.15.14.2）。因 $\dim X\le1$，亦有 $\dim X_{(k')}\le1$（4.1.4），且 $X_{(k')}$ 的正规化 $Y'$ 也具有维数 $\le1$（5.4.2；II，7.4.6）。由定义及（II，7.4.5），此时说 $Y'$ 在 $k'$ 上几何正规就等于说 $Y'$ 在 $k'$ 上几何正则，故在 $k'$ 上光滑（17.5.1）。这便证明了（17.15.14）。
+
+\egas{17.15.15}{命题}
+设 $f:X\to Y$ 为局部有限表示态射。$f$ 在点 $x\in X$ 处光滑的充要条件是：$f$ 在 $x$ 处平坦，且 $\Omega^1_{X/Y}$ 在 $x$ 的某个邻域内为局部自由 $\OO_X$-模，其在 $x$ 处的秩等于 $\dim_x f$。
+
+必要性由（17.5.1）与（17.10.2）得到。反过来，若这些条件成立，置 $y=f(x)$，只须证明 $f^{-1}(y)$ 在 $x$ 处对 $k(y)$ 光滑（17.5.1）。这由 $\dim_x f$ 的定义（17.10.1）以及（16.4.5）、（17.15.5）得到。
+
+\subsection{平坦态射或光滑态射的拟截面}
+本号的诸命题在加上平坦性假设后补充（14.5）的结果。
+
+\egas{17.16.1}{命题}
+设 $f:X\to S$ 为平坦且局部有限表示的态射，$s\in S$，$x$ 为 $X_s$ 的闭点，且 $\OO_{X_s,x}$ 是 Cohen--Macaulay 环。则 $s$ 在 $S$ 中有开邻域 $U$，$X$ 有子预概形 $X'\subset f^{-1}(U)$，使 $x\in X'$ 且 $f$ 的限制 $X'\to U$ 平坦、拟有限而且有限表示。
+
+问题在源与靶上是局部的，故可设 $f$ 有限表示。设 $(t_i)_{1\le i\le m}$ 是局部环 $\OO_{X_s,x}$ 的一组参数。存在 $x$ 在 $X$ 中的仿射开邻域 $V=\Spec(A)$，以及 $\OO_X$ 在 $V$ 上的 $m$ 个截面 $g_i$，使
+% 原印106页／PDF物理105页。
+$(g_i)_x\in\OO_{X,x}$ 在 $\OO_{X_s,x}=\OO_{X,x}/\mathfrak m_s\OO_{X,x}$ 中的像为 $t_i$。以 $X'$ 表示由诸 $g_i$ 生成的 $A$ 的理想定义的 $V$ 的闭子预概形。由假设，序列 $(t_i)$ 是正则序列（0，16.5.7），故据（11.3.8），必要时缩小开邻域 $V$，可设 $f$ 的限制 $X'\to S$ 平坦且有限表示。又因诸 $t_i$ 构成 $\OO_{X_s,x}$ 的参数系，依定义环 $\OO_{X'_s,x}$ 为阿廷环；因 $x$ 在 $X'_s$ 中闭，可知它在 $X'_s$ 中为孤立点。必要时将 $V$ 换为 $x$ 的更小邻域，便由（13.1.4）得 $X'\to S$ 拟有限。
+
+\egas{17.16.2}{推论}
+设 $f:X\to S$ 为忠实平坦且局部有限表示的态射。则存在忠实平坦、局部有限表示且局部拟有限的态射 $g:S'\to S$，以及一个 $S$-态射 $S'\to X$（亦即 $X'=X\times_S S'$ 有一个 $S'$-截面（I，3.3.14））。若 $S$ 拟紧（分别地，拟紧且拟分离），可设 $S'$ 仿射（分别地，$S'$ 仿射且 $g$ 拟有限）。
+
+由假设，对每个 $s\in S$，纤维 $X_s$ 非空，且为 $k(s)$ 上局部有限型的预概形。使 $\OO_{X_s,x}$ 为 Cohen--Macaulay 环的点 $x\in X_s$ 构成 $X_s$ 的开集 $U_s$（6.11.3），且此开集非空，因为它包含 $X_s$ 的各极大点（0，16.5.1）；故它包含 $X_s$ 的一个闭点 $x_s$（10.4.7）。设 $X'(s)$ 为含 $x_s$ 且满足（17.16.1）的条件的 $X$ 的仿射子预概形。取诸 $X'(s)$（$s$ 遍历 $S$）之和，就得到满足推论的预概形 $S'$。因为 $X'(s)\to S$ 平坦且局部有限表示，$X'(s)$ 的像 $U(s)$ 在 $S$ 中开（2.4.6）。若 $S$ 拟紧，可用有限多个 $U(s_i)$ 覆盖 $S$，取诸 $X'(s_i)$ 之和为 $S'$，它仍满足所求且为仿射。若 $S$ 还拟分离，可设开浸入 $U(s)\to S$ 拟紧（1.2.7），因而有限表示（1.6.2）；于是诸态射 $X'(s_i)\to S$ 有限表示（1.6.2），进而 $S'\to S$ 也有限表示。
+
+\egas{17.16.3}{推论}
+（i）设 $f:X\to S$ 是光滑态射，$s\in S$，$x$ 是 $X_s$ 的闭点，且剩余域 $k(x)$ 在 $k(s)$ 上可分。则在（17.16.1）的结论中，可取 $X'$ 使 $f$ 的限制 $X'\to U$ 平展。
+
+（ii）设 $f:X\to S$ 为光滑满射。在（17.16.2）的结论中，还可设 $g:S'\to S$ 平展。
+
+对每个 $s\in S$，$X_s$ 非空且在 $k(s)$ 上光滑，故有闭点 $x\in X_s$ 使 $k(x)$ 在 $k(s)$ 上可分（17.15.10，iii）。据此，如同由（17.16.1）推出（17.16.2），由（i）即可推出（ii）。只须证（i）。此时环 $\OO_{X_s,x}$ 正则；重作（17.16.1）的构造，令 $(t_i)$ 为 $\OO_{X_s,x}$ 的正则参数系，则环 $\OO_{X'_s,x}$ 是与 $k(x)$ 同构的域，由假设在 $k(s)$ 上可分。结论遂由（17.6.1，$\mathrm c'$）得到。
+
+\egas{17.16.4}{命题}
+设 $S$ 为拟紧且拟分离的预概形，$f:X\to S$ 为局部有限表示的满射态射。存在有限族 $(S_i)_{i\in I}$
+% 原印107页／PDF物理106页。
+由 $S$ 的仿射子预概形构成，它们在 $S$ 上有限表示，两两不交，其并为 $S$，且具有如下性质：对每个 $i\in I$，存在两个有限、有限表示且满射的态射
+\[
+ S''_i\xrightarrow{g_i}S'_i\xrightarrow{h_i}S_i,
+\]
+其中 $h_i$ 平展，$g_i$ 平坦且根式；还有一个 $S$-态射 $S''_i\to X$（亦即 $X''_i=X\times_S S''_i$ 的一个 $S''_i$-截面）。
+
+取 $S$ 的一个有限仿射开覆盖 $(U_i)_{1\le i\le n}$。对每个 $i$，交集 $W_i=\bigcap_{j\le i}U_j$ 拟紧（1.2.7），故 $U_i$ 有一个闭子预概形 $V_i$，其底空间为 $U_i-W_i$，并且由 $U_i$ 的坐标环的一个有限型理想定义。于是 $V_i$ 为 $S$ 的仿射子预概形，在 $S$ 上有限表示（1.6.2）。\transnote{原印第107页确作 $W_i=\bigcap_{j\le i}U_j$。如此 $V_1$ 是空的，所得底空间一般不构成覆盖。为作以下分层归约，应取 $W_i=\bigcup_{j<i}(U_i\cap U_j)$，约定 $W_1=\varnothing$；各 $U_i\cap U_j$ 因拟分离而拟紧，其有限并同样拟紧。此为译者订正。}显然，只须以 $V_i$ 代替 $S$、以 $X\times_S V_i$ 代替 $X$ 来证明命题。换言之，已可设 $S$ 仿射。又 $X$ 为仿射开集 $W_\alpha$ 之并，各 $f(W_\alpha)$ 在 $S$ 中可构造（1.8.4）且覆盖 $S$；故由（1.9.9），有有限子族 $(W_{\alpha_j})_{1\le j\le m}$，使诸 $f(W_{\alpha_j})$ 已经覆盖 $S$。设 $X'$ 为各开集 $W_{\alpha_j}$ 上所诱导的子预概形之和。只须以 $X'$ 代替 $X$ 来证明命题，因为 $S$-态射 $S''_i\to X'$ 复合后给出 $S$-态射 $S''_i\to X'\to X$。
+
+于是可设 $X$ 仿射、$f$ 有限表示。由（8.9.1），可写 $X=X_0\times_{S_0}S$，其中 $S_0$ 诺特，$X_0\to S_0$ 有限型，并可设它为满射（8.10.5，vi）。若已对这个态射证明命题，则沿 $S\to S_0$ 作基变换，立即得到 $X$ 的结论。于是还可设 $S$ 诺特、$f$ 有限型。
+
+设 $s_h$（$1\le h\le r$）为 $S$ 的极大点。只须将 $S$ 换为每个 $s_h$ 的足够小的开邻域 $U_h$，并将 $X$ 换为 $U_h$ 在 $X$ 中的原像来证明断言。事实上，设在此情形下命题已证，施行诺特归纳（$0_{\rm I}$，2.2.2），设命题已对底空间不等于 $S$ 的每个 $S$ 的闭子预概形成立。可设诸 $U_h$ 两两不交。若 $T$ 是以 $S-\bigcup_hU_h$ 为底空间的闭子预概形，则由归纳假设，断言对 $T$ 为真；又对各 $U_h$ 也真，故对 $S$ 为真。
+
+显然，以 $S_{\rm red}$ 代替 $S$、以 $X\times_S S_{\rm red}$ 代替 $X$，可设 $S$ 既约，因而每个 $\OO_{S,s_h}$ 均为域 $k(s_h)$。设已对 $S$ 为域谱且 $f$ 有限型的情形证明命题。则上述 $U_h$ 的存在性可由（8.1.2，a）的方法，配合（8.8.2，i、ii）、（8.10.5，vi、vii、x）、（11.2.6，ii）和（17.7.8，ii）得出。
+
+于是设 $S=\Spec(k)$，$k$ 为域，$X$ 在 $k$ 上有限型且非空。因为 $X$ 诺特，$X$ 有闭点 $x$（$0_{\rm I}$，2.1.3），故 $k(x)$ 为 $k$ 的有限扩张（I，6.4.2）。因此存在 $k$ 的有限可分扩张 $k'$，使 $k''=k(x)$ 成为 $k'$ 的有限纯不可分扩张。取单元素集 $I$，令 $S'_i=\Spec(k')$、$S''_i=\Spec(k'')$，即得所求。
+% 原印108页／PDF物理107页。
+\egas{17.16.5}{推论}
+设 $f:X\to S$ 为局部有限表示的满射态射。则存在满射、局部有限表示且局部拟有限的态射 $g:S'\to S$，以及一个 $S$-态射 $S'\to X$（亦即 $X'=X\times_S S'$ 有一个 $S'$-截面）。若 $S$ 拟紧（分别地，拟紧且拟分离），可设 $S'$ 仿射（分别地，$S'$ 仿射且 $g$ 有限表示而且拟有限）。
+
+只须设 $S$ 仿射来证明推论。事实上，$S$ 为一族仿射开集 $(S_\alpha)$ 之并；若对每个 $\alpha$，$S'_\alpha$ 仿射，态射 $g_\alpha:S'_\alpha\to S_\alpha$ 满足所求、有限表示且拟有限，则以 $S'$ 为各 $S'_\alpha$ 之和，令 $g:S'\to S$ 在各 $S'_\alpha$ 上由 $g_\alpha$ 给出，这个态射就满足所求。此外，若 $S$ 拟紧，可令族 $(S_\alpha)$ 有限，因而 $S'$ 仿射；若 $S$ 还拟分离，则浸入 $S_\alpha\to S$ 有限表示（1.6.2），故 $g$ 也是如此。
+
+于是考虑 $S$ 仿射的情形。作（17.16.4）的有限且有限表示的态射 $S''_i\to S_i$。由于各浸入 $S_i\to S$ 有限表示（各 $S_i$ 仿射），诸态射 $g''_i:S''_i\to S_i\to S$ 有限表示且拟有限。以 $S'$ 为诸 $S''_i$ 之和、令 $g$ 在每个 $S''_i$ 上等于 $g''_i$，即得所求。
+
+\egas{17.16.6}{命题}
+设 $S$ 为拟紧且拟分离的预概形，$f:X\to S$ 为有限表示态射，且对每个 $s\in S$，$X_s=f^{-1}(s)$ 是 $k(s)$ 上固有的预概形。则 $S$ 有一有限族仿射子预概形 $(S_i)_{i\in I}$，它们均在 $S$ 上有限表示，两两不交，其并为 $S$，而且对每个 $i$，态射 $X_i=X\times_S S_i\to S_i$ 固有且平坦。若另有对每个 $s\in S$，$X_s$ 在 $k(s)$ 上有限，则可取诸 $S_i$ 使每个 $X_i\to S_i$ 分解为
+\[
+ X_i\xrightarrow{u_i}X'_i\xrightarrow{h_i}S_i,
+\]
+其中 $u_i$、$h_i$ 都有限且局部自由（18.2.7），$h_i$ 平展，$u_i$ 根式且满射。
+
+证明步骤与（17.16.4）相仿。先用泛平坦性定理（8.9.5），归结为 $S$ 仿射、$f$ 平坦的情形（注意（8.9.5）证明中所定义的子预概形 $S_i$ 均仿射）。由于 $f$ 有限表示，接着可写成 $X=X_0\times_{S_0}S$，其中 $S_0$ 诺特，$X_0\to S_0$ 是平坦的有限型态射（11.2.7）。由（2.7.1，vii），各纤维 $(X_0)_{s_0}$ 仍在 $k(s_0)$ 上固有，于是归结为 $S$ 诺特的情形。\transnote{对初选的模型，（2.7.1，vii）直接保证固有的纤维位于 $S\to S_0$ 的像上。可用（9.6.1，iv）中固有纤维点集的可构造性，将模型提高到一个有限阶段，使该阶段的全部纤维固有。下文纤维有限的归约同理，用（9.6.1，vi）。}由诺特归纳并应用（8.1.2，a）的办法（此次还用（8.10.5，xii）），为证第一断言，最终归结为 $S$ 为域谱的情形；这直接来自假设（取 $S_i=S$）。若对每个 $s\in S$ 都假设 $X_s$ 在 $k(s)$ 上有限，则用同样办法（这次需用（2.7.1，xv）、（8.10.5，x、iv、vi、vii）、（17.7.8）及（2.1.12）），归结为当 $S=\Spec(k)$ 为域谱时证明最后一个断言。此时 $X=\Spec(A)$，其中 $A$ 为有限 $k$-代数（I，6.4.4）；故 $A$ 是有限局部 $k$-代数 $A_j$（$1\le j\le m$）的直积。由于 $A_j$ 为阿廷环且为
+% 原印109页／PDF物理108页，17.16.6证明收尾。
+$k$-代数，它含有一个子域 $K'_j$，典范同构于 $A_j$ 的剩余域（0，19.6.2）。于是取 $X_i=X$，$X'_i$ 为诸 $\Spec(K'_j)$ 之和。由于对每个 $j$ 都有两个同态 $K'_j\to A_j\to k(A_j)$，且其复合为同构，显然即得所求。\transnote{原印第109页两处均指整个剩余域，但本命题未假设 $k(A_j)/k$ 可分，而（0，19.6.2）所用的可分性不可省略。取 $L_j$ 为 $k(A_j)$ 中 $k$ 的最大可分子扩张即可：$L_j/k$ 有限平展，故嵌入 $L_j\hookrightarrow k(A_j)$ 沿幂零核商映射 $A_j\to k(A_j)$ 唯一提升为 $k$-同态 $L_j\hookrightarrow A_j$。令 $X'_i=\coprod_j\Spec(L_j)$，则 $h_i$ 有限平展，$u_i$ 有限局部自由、满射，又因 $k(A_j)/L_j$ 纯不可分而根式。此为译者对证明的补正。}
+% 第17节完。原印109页接第18节双行节题、未编号导言、18.1题、命题18.1.1。
+\end{document}
