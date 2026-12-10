@@ -1,0 +1,1814 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第三分册：第13至15节与书末}}
+\title{代数几何基础\\[.8em]第四章第三分册：第13至15节与书末}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第四十四版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{12}
+\head{第四章第三分册　概形与概形态射的局部研究（续）}
+\renewcommand{\newscope}{IV-13-15}
+% EGAIV.3.pdf 物理186／原印187，位于（12.3.4）证明之后。
+\section{等维态射}
+本节研究局部有限型态射 $f:X\to Y$ 的纤维维数如何变化。在（5.5）和（5.6）中讨论“维数公式”时，这个问题已经出现。首先证明（13.1.3），函数 $x\mapsto\dim_x f^{-1}(f(x))$ 在 $X$ 上总是上半连续的（谢瓦莱半连续性定理）。然后特别研究使这个函数局部常值的态射，称之为“等维”态射。遗憾的是，等维态射的概念在基变换下并不稳定。因此在许多问题中，使用普遍开态射的概念更为方便，第14、15节将研究这个概念。\transnote{导言照第三分册原印用语。关于作者后来对“局部等维”与“等维”所作的区分，见（13.2.2）和（13.3.2）。}
+
+% 物理187／原印188；导言首段跨页。
+\subsection{谢瓦莱半连续性定理}
+\egas{13.1.1}{引理}
+设 $Y$ 为不可约局部诺特预概形，$X$ 为不可约预概形，$f:X\to Y$ 为有限型支配态射。设 $\xi$、$\eta$ 分别为 $X$、$Y$ 的泛点，$e=\dim(f^{-1}(\eta))$。则对每个 $x\in X$，$f^{-1}(f(x))$ 的一切不可约分支的维数均 $\ge e$。
+
+若对每个 $y\in f(X)$，$\OO_y$ 都普遍悬链，则命题立即成立。事实上，若 $x$ 是 $f^{-1}(y)$ 的不可约分支 $Z$ 的泛点，结合（5.6.5）与（5.2.1），有
+\[
+ e+\dim(\OO_y)=\dim(Z)+\dim(\OO_x).
+\]
+而由（0，16.3.9），有 $\dim(\OO_x)\le\dim(\OO_y)$，故在此情形得到结论。
+
+现将一般情形归结为该特殊情形。问题在 $Y$ 上显然是局部的，由（4.1.1.3）在 $X$ 上也是局部的。因此可限于 $Y=\Spec(A)$、$X=\Spec(B)$ 均仿射不可约，$B$ 是有限型 $A$-代数的情形。又由（1.5.4），可设 $X,Y$ 约化，故 $A,B$ 为整环。由于 $f$ 支配，此时 $A$ 是 $B$ 的子环。把 $A$ 看成其所有有限型 $\mathbf Z$-子代数的归纳极限。由（8.9.1），存在一个这样的子代数 $A_0$ 和一个有限型 $A_0$-代数 $B_0$，使 $B=B_0\otimes_{A_0}A$。置 $Y_0=\Spec(A_0)$、$X_0=\Spec(B_0)$，以 $f_0:X_0\to Y_0$ 表示对应于同态 $A_0\to B_0$ 的态射，故 $f=f_0\times1_Y$。预概形 $X_0$ 未必显然是整的，但下面将看到可归结到它为整的情形。设 $\eta_0$ 为 $Y_0$ 的泛点。若 $g$ 为态射 $Y\to Y_0$，则 $g(\eta)=\eta_0$。由纤维的传递性（I，3.6.4），$f^{-1}(\eta)=f_0^{-1}(\eta_0)\otimes_{k(\eta_0)}k(\eta)$。按假设 $f^{-1}(\eta)$ 不可约，故 $f_0^{-1}(\eta_0)$ 也不可约（4.4.1）。我们的断言将由下一引理得出。
+
+\egas{13.1.2}{引理}
+设 $Y_0,Y$ 为泛点分别为 $\eta_0,\eta$ 的两个整预概形，$g:Y\to Y_0$ 为支配态射，$f_0:X_0\to Y_0$ 为支配态射，并设 $f_0^{-1}(\eta_0)$ 不可约。设 $X'_0$ 为 $X_0$ 中唯一与 $f_0^{-1}(\eta_0)$ 相交的不可约分支（$0_{\mathrm I}$，2.1.8）；仍以 $X'_0$ 表示以它为底空间的 $X_0$ 的约化闭子预概形。若预概形 $X=X_0\times_{Y_0}Y$ 为整，则 $X$ 同构于 $X'_0\times_{Y_0}Y$。
+
+事实上，若 $j_0:X'_0\to X_0$ 为典范注入，它是闭浸入，故
+\[
+ j=j_0\times1_Y:X'_0\times_{Y_0}Y\longrightarrow X_0\times_{Y_0}Y=X
+\]
+也是闭浸入。另一方面，$X'_0$ 包含纤维 $f_0^{-1}(\eta_0)$，故 $X'_0\times_{Y_0}Y$ 包含 $f^{-1}(\eta)$（这里说的是底集）。又 $f^{-1}(\eta)$ 非空（I，3.4.7），从而包含 $X$ 的泛点。所以 $j$ 的像必为整个 $X$。由于 $X$ 为整，以 $X$ 为底空间的 $X$ 的闭子预概形只有 $X$ 自身，故 $j$ 为同构。
+
+引理既证，就可以设 $X_0$ 为整。对每个 $y_0\in Y_0$，$\OO_{y_0}$ 是本质有限型 $\mathbf Z$-代数，因而是普遍悬链环（5.6.4）。所以对每个 $y_0\in f_0(X_0)$，$f_0^{-1}(y_0)$ 的一切不可约分支的维数都 $\ge e$，因为由纤维的传递性（4.1.4），$\dim(f_0^{-1}(\eta_0))=e$。\transnote{第三分册原印第189页首句在此将纤维印作 $f^{-1}(y)$；本句所论是 $y_0\in f_0(X_0)$，故改读作 $f_0^{-1}(y_0)$。}对每个 $y\in f(X)$，有 $y_0=g(y)\in f_0(X_0)$。再由纤维的传递性及（4.2.7），即完成（13.1.1）的证明。
+
+% 物理188／原印189；前段为（13.1.1）续证。
+\egas{13.1.3}{定理（谢瓦莱）}
+设 $f:X\to Y$ 为局部有限型态射。对任意整数 $n$，满足 $\dim_x(f^{-1}(f(x)))\ge n$ 的点 $x\in X$ 所成的集合 $F_n(X)$ 是闭集。换言之，函数 $x\mapsto\dim_x(f^{-1}(f(x)))$ 在 $X$ 上上半连续。
+
+I）先设 $f$ 局部有限表示。问题在 $X$、$Y$ 上显然都是局部的，故可设 $Y=\Spec(A)$、$X=\Spec(B)$ 仿射，且 $B$ 为有限表示 $A$-代数。由（8.9.1），存在 $A$ 的诺特子环 $A_0$ 和有限型 $A_0$-代数 $B_0$，使 $Y_0=\Spec(A_0)$、$X_0=\Spec(B_0)$ 满足 $X=X_0\times_{Y_0}Y$、$f=f_0\times1_Y$，其中 $f_0:X_0\to Y_0$ 对应于 $A_0\to B_0$。令 $g:Y\to Y_0$ 为典范单射 $A_0\to A$ 所对应的态射，$y\in Y$，$y_0=g(y)$。已知 $f^{-1}(y)=f_0^{-1}(y_0)\otimes_{k(y_0)}k(y)$。以 $p:f^{-1}(y)\to f_0^{-1}(y_0)$ 表示典范投影。\transnote{原印第189页投影的靶写作 $f^{-1}(y_0)$；$y_0$ 属于 $Y_0$，故依前句改读作 $f_0^{-1}(y_0)$。}由（4.2.7），$f^{-1}(y)$ 的不可约分支就是各集合 $p^{-1}(Z_0)$ 的不可约分支，其中 $Z_0$ 遍历 $f_0^{-1}(y_0)$ 的不可约分支。$p^{-1}(Z_0)$ 的每个不可约分支都支配 $Z_0$，且维数等于 $\dim(Z_0)$。由（0，14.1.5），若 $g':X\to X_0$ 为典范投影，$x\in X$，$x_0=g'(x)$，则
+\[
+ \dim_x(f^{-1}(f(x)))=\dim_{x_0}(f_0^{-1}(f_0(x_0))).
+\]
+因此 $F_n(X)=g'^{-1}(F_n(X_0))$。这样便归结到 $Y$ 诺特的情形，此后即作此假设。
+
+显然还可设 $X,Y$ 约化（1.5.4）。考虑 $Y$ 中使定理对相应闭子预概形以及 $X'=f^{-1}(Y')$ 成立的闭子集 $Y'$。可以使用诺特归纳法（$0_{\mathrm I}$，2.2.2），设定理对 $Y$ 的每个真闭子集 $Y'$ 均成立。以 $X_i$（$1\le i\le m$）表示以 $X$ 的各不可约分支为底空间的约化闭子预概形。由（0，14.1.5），$F_n(X)=\bigcup_iF_n(X_i)$，故只须对各 $X_i$ 证明定理，即可设 $X$ 不可约。若 $Z$ 为 $Y$ 中以 $\overline{f(X)}$ 为底空间的约化闭子预概形，则 $f$ 分解为 $X\xrightarrow g Z\xrightarrow jY$，其中 $j$ 是典范注入（I，5.2.2），且 $g$ 有限型（1.5.4）。故只须对 $Z$ 与 $g$ 证明定理。由归纳假设，只须考虑 $Z=Y$，即 $Y$ 不可约且 $f$ 支配的情形。设 $\eta$ 为 $Y$ 的泛点，置 $e=\dim(f^{-1}(\eta))$。由（13.1.1），当 $n\le e$ 时有 $F_n(X)=X$。因而只须考虑 $n>e$。这时由（9.5.6），$\eta$ 在 $Y$ 中有开邻域 $U$ 使 $F_n(X)\subset f^{-1}(Y-U)$。由于 $Y-U\ne Y$，由归纳假设知 $F_n(X)$ 闭。
+
+II）再考虑一般情形。仍设 $S=\Spec(A)$、$X=\Spec(B)$ 仿射，$B$ 是有限型 $A$-代数，故可写成 $B=A[T_1,\ldots,T_n]/\mathfrak J$。令 $(\mathfrak J_\lambda)$ 为 $A[T_1,\ldots,T_n]$ 中包含于 $\mathfrak J$ 的有限型理想族，故 $\mathfrak J$ 是这些 $\mathfrak J_\lambda$ 的滤过并。把 $X$ 与 $X_\lambda=\Spec(A[T_1,\ldots,T_n]/\mathfrak J_\lambda)$ 看成 $Z=\Spec(A[T_1,\ldots,T_n])$ 的闭子预概形，则对底空间有 $X=\bigcap_\lambda X_\lambda$。以 $f_\lambda:X_\lambda\to S$ 表示结构态射，便有 $f^{-1}(s)=\bigcap_\lambda f_\lambda^{-1}(s)$，对每个 $s\in S$ 都成立。由于 $f_\lambda^{-1}(s)$ 是诺特空间 $Z_s$ 的闭集，故存在 $\lambda$（依赖于 $s$）使 $f^{-1}(s)=f_\lambda^{-1}(s)$。对每个 $x\in X$，置
+\[
+ d(x)=\dim_x(f^{-1}(f(x))),\qquad
+ d_\lambda(x)=\dim_x(f_\lambda^{-1}(f_\lambda(x))).
+\]
+前述结果说明 $d(x)=\inf_\lambda d_\lambda(x)$。由证明的第一部分，各 $d_\lambda$ 上半连续，故 $d$ 也上半连续。证毕。
+
+% 物理189／原印190；上段证明跨页。
+\egas{13.1.4}{推论}
+在（13.1.3）的假设下，在 $f^{-1}(f(x))$ 中孤立的点 $x\in X$ 所成的集合在 $X$ 中开。
+
+事实上，它是 $F_1(X)$ 的补集（0，14.1.10）。
+
+由此在更一般的假设下，重新得到了扎里斯基“主定理”的推论（III，4.4.10）。\transnote{作者后增的（8.12.12）使用本推论以取得拟有限的开邻域。本推论直接由半连续性定理（13.1.3）得出，该证明不使用（8.12.12）。}
+
+\egas{13.1.5}{推论}
+在（13.1.3）的假设下，再设 $f$ 是闭态射。则对于任一整数 $n$，使 $\dim(f^{-1}(y))\ge n$ 的点 $y\in Y$ 的集合为闭集。换言之，映射 $y\mapsto\dim(f^{-1}(y))$ 上半连续。特别地，若 $y$ 是 $y'$ 的特化，则 $\dim(f^{-1}(y))\ge\dim(f^{-1}(y'))$。
+
+事实上，说 $\dim(f^{-1}(y))\ge n$，就是说 $y\in f(F_n(X))$（0，14.1.6）。
+
+\egas{13.1.6}{推论}
+设 $X,Y$ 为两个不可约预概形，$f:X\to Y$ 是支配且局部有限型的态射。设 $\xi,\eta$ 分别为 $X,Y$ 的泛点，$e=\dim(f^{-1}(\eta))$。则对每个 $x\in X$，有 $\dim_x(f^{-1}(f(x)))\ge e$。
+
+事实上，由（13.1.3），使 $\dim_x(f^{-1}(f(x)))<e$ 的点 $x$ 所成的集合开。由于该集合不能包含 $\xi$，它是空集。
+
+最后记下一个更容易的结果。
+
+\egas{13.1.7}{命题}
+设 $Y$ 为拟紧预概形，$f:X\to Y$ 为有限型态射。则存在整数 $n$，使得对每个 $y\in Y$ 都有 $\dim(f^{-1}(y))\le n$。
+
+存在由有限多个仿射开集 $V_i$ 组成的 $Y$ 的覆盖，使得每个 $f^{-1}(V_i)$ 都是有限个仿射开集之并。故立即归结为 $Y=\Spec(A)$、$X=\Spec(B)$ 仿射，且 $B$ 为有限型 $A$-代数的情形。若 $B$ 有一个由 $n$ 个元素组成的生成系，则对每个 $y\in Y$，$B\otimes_A k(y)$ 是有 $n$ 个生成元的 $k(y)$-代数，故由（4.1.1）知 $\dim(f^{-1}(y))\le n$。
+
+\subsection{局部等维态射：不可约预概形间支配态射的情形}
+\noindent\textit{作者后出勘误。}本小节题在第三分册原印为“等维态射”。第四分册清单三B第34项订作“局部等维态射”。
+
+\egap{13.2.1}
+设 $Y$、$X$ 为不可约预概形，$f:X\to Y$ 为支配且局部有限型的态射，$\eta$ 为 $Y$ 的泛点。已知对每个 $x\in X$，有 $\dim_x(f^{-1}(f(x)))\ge\dim(f^{-1}(\eta))$（13.1.6）。
+
+% 物理190／原印191
+\egas{13.2.2}{定义}
+在（13.2.1）的假设下，若
+\[
+ \dim_x(f^{-1}(f(x)))=\dim(f^{-1}(\eta)),
+\]
+则称 $f$ 在点 $x$ 处等维（或称 $X$ 在点 $x$ 处在 $Y$ 上等维）。若 $f$ 在每个点 $x\in X$ 处都等维，则称 $f$ 局部等维（或称 $X$ 在 $Y$ 上局部等维）。若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都是等维的（$0_{\mathrm{IV}}$，14.1.3），则称 $f$ 等维。\footnote{作者后出勘误。第四分册清单三B第34项（原印356、357页）将第三分册原印191页第4行全局性质的两处“等维”改为“局部等维”，并在第5行后增入关于各纤维的一句。单点处的术语保留。}
+
+由谢瓦莱定理（13.1.3），使 $f$ 在该处等维的点 $x\in X$ 的集合是非空开集。此外，若 $f$ 在 $x$ 处等维，则 $f^{-1}(f(x))$ 的所有含 $x$ 的不可约分支同维，因为每个这样的分支的维数都 $\ge\dim(f^{-1}(\eta))$（13.1.6），并且 $\le\dim_x(f^{-1}(f(x)))$（0，14.1.5）。
+
+\egas{13.2.3}{命题}
+设 $Y$ 为不可约局部诺特预概形，$X$ 为不可约预概形，$f:X\to Y$ 为支配且局部有限型的态射。令 $\eta$ 为 $Y$ 的泛点，$x\in X$，$y=f(x)$。若有
+\begin{equation}
+ \dim(\OO_x)=\dim(\OO_y)+\dim(\OO_x\otimes_{\OO_y}k(y)),\tag{13.2.3.1}
+\end{equation}
+则 $f$ 在 $x$ 处等维。若不等式（5.6.5.2）的两端相等，特别地若 $\OO_y$ 普遍悬链，则逆命题也成立。
+
+这直接由（5.6.5.2）和不等式 $\delta(x)\ge0$（13.1.1）得出。
+
+\egap{13.2.4}
+一般地，设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为有限型态射，$x$ 为 $X$ 的一点，$X'$ 为 $X$ 中含 $x$ 的不可约闭子集，$y=f(x)$，$Y'=\overline{f(X')}$，$\eta'$ 为 $Y'$ 的泛点。仍以 $X',Y'$ 表示 $X,Y$ 上分别以 $X',Y'$ 为底空间的约化闭子预概形。$f$ 的限制 $X'\to Y$ 分解为 $X'\xrightarrow{f'}Y'\xrightarrow jY$，其中 $j$ 为典范注入（I，5.2.2），且 $f'$ 有限型（1.5.4）。为简便起见，置
+\begin{equation}
+ A=\OO_{Y,y},\quad B=\OO_{X,x},\quad A'=\OO_{Y',y},\quad B'=\OO_{X',x}.\tag{13.2.4.1}
+\end{equation}
+将公式（5.6.5.2）用于支配态射 $f'$ 及不可约预概形 $X',Y'$，得到
+\begin{equation}
+\begin{aligned}
+ \dim B'&\le\dim A'+\dim(B'\otimes_{A'}k(y))\\[-.3ex]
+ &\quad-\bigl(\dim_x(f'^{-1}(y))-\dim(f'^{-1}(\eta'))\bigr).
+\end{aligned}\tag{13.2.4.2}
+\end{equation}
+另一方面，局部环 $A'$（相应地，$B'$、$B'\otimes_{A'}k(y)$）是 $A$（相应地，$B$、$B\otimes_A k(y)$）的商环，故由（0，16.1.2.1），有
+\begin{equation}
+\begin{gathered}
+ \dim A'\le\dim A,\qquad \dim B'\le\dim B,\\
+ \dim(B'\otimes_{A'}k(y))\le\dim(B\otimes_A k(y)).
+\end{gathered}\tag{13.2.4.3}
+\end{equation}
+故首先由（13.2.4.3）及（0，16.3.9），得
+\begin{equation}
+ \dim B'\le\dim A'+\dim(B'\otimes_{A'}k(y))\le\dim A+\dim(B\otimes_A k(y)).
+ \tag{13.2.4.4}
+\end{equation}
+此外，由（0，16.3.9），还有
+\begin{equation}
+ \dim B'\le\dim B\le\dim A+\dim(B\otimes_A k(y)).\tag{13.2.4.5}
+\end{equation}
+
+% 物理191／原印192
+比较这些不等式，即得下述引理。
+
+\egas{13.2.5}{引理}
+使用（13.2.4）的记号，下列条件等价。
+
+a）$\dim B'=\dim A+\dim(B\otimes_A k(y))$。
+
+b）下列关系同时成立。
+
+（i）$\dim A'=\dim A$。
+
+（ii）$\dim(B'\otimes_{A'}k(y))=\dim(B\otimes_A k(y))$，即
+$\dim_x(X'\cap f^{-1}(y))=\dim_x(f^{-1}(y))$。
+
+（iii）$\dim_x(f'^{-1}(y))=\dim(f'^{-1}(\eta'))$，即 $f':X'\to Y'$ 在 $x$ 处等维（13.2.2）。
+
+（iv）有等式
+\[
+\begin{aligned}
+ \dim B'&=\dim A'+\dim(B'\otimes_{A'}k(y))\\
+ &\quad-\bigl(\dim_x(f'^{-1}(y))-\dim(f'^{-1}(\eta'))\bigr).
+\end{aligned}
+\]
+由（5.6.5），只要 $A=\OO_{Y,y}$ 普遍悬链，此关系就成立。
+
+c）下列关系同时成立。（i）$\dim B'=\dim B$。（ii）$\dim B=\dim A+\dim(B\otimes_A k(y))$。
+
+\egap{13.2.6}
+回顾 $X$ 的含 $x$ 的不可约分支 $X_i$ 只有有限多个，；并由（5.1.2.1）及（0，14.2.1.1）得
+\begin{equation}
+ \dim(\OO_{X,x})=\sup_i\dim(\OO_{X_i,x}).\tag{13.2.6.1}
+\end{equation}
+因此，由（13.2.5）中 b）与 c）的等价性，并考虑到（0，16.3.9）及（0，14.2.1），即得以下命题。
+
+\egas{13.2.7}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为有限型态射，$x\in X$，$f(x)=y$。有
+\begin{equation}
+ \dim(\OO_{X,x})\le\dim(\OO_{Y,y})+\dim(\OO_{X,x}\otimes_{\OO_{Y,y}}k(y)).
+ \tag{13.2.7.1}
+\end{equation}
+要使（13.2.7.1）两端相等，充要条件是存在含 $x$ 的 $X$ 的一个不可约闭子集 $X'$，同时满足以下条件。
+
+（i）若 $Y'=\overline{f(X')}$，则 $\dim(\OO_{Y',y})=\dim(\OO_{Y,y})$。
+
+（ii）$\dim_x(X'\cap f^{-1}(y))=\dim_x(f^{-1}(y))$，即 $X'$ 包含 $f^{-1}(y)$ 的一个含 $x$ 的不可约分支，该分支的维数在所有这类分支中最大。这等价于
+\[
+ \dim(\OO_{X,x}\otimes_{\OO_{Y,y}}k(y))
+ =\dim(\OO_{X',x}\otimes_{\OO_{Y',y}}k(y)).
+\]
+
+（iii）$X'$ 在点 $x$ 处在 $Y'$ 上等维，即
+\[
+ \dim_x(X'\cap f^{-1}(y))=\dim(X'\cap f^{-1}(\eta')),
+\]
+其中 $\eta'$ 为 $Y'$ 的泛点（故 $X'\cap f^{-1}(y)$ 的所有含 $x$ 的不可约分支同维（13.2.2））。
+
+（iv）有等式
+\[
+ \dim(\OO_{X',x})=\dim(\OO_{Y',y})+\dim(\OO_{X',x}\otimes_{\OO_{Y',y}}k(y)).
+\]
+当 $\OO_{Y,y}$ 普遍悬链时，（iii）总蕴含这一条件。
+
+此外，在上述情况下，$X'$ 是 $X$ 的不可约分支，$Y'$ 是 $Y$ 的不可约分支。
+
+在命题的陈述中，局部环 $\OO_{X',x}$、$\OO_{Y',y}$ 是分别对 $X,Y$ 中以 $X',Y'$ 为底空间的约化闭子预概形而言的。此外，上述论证还证明了如下推论。
+
+% 物理192／原印193；命题（13.2.7，iv）从本页起。
+\egas{13.2.8}{推论}
+若（13.2.7.1）的两端相等，则 $X$ 的含 $x$ 且满足（13.2.7）的（i）至（iv）的不可约闭子集 $X'$，恰是使得 $\dim(\OO_{X',x})=\dim(\OO_{X,x})$ 的那些不可约闭子集（这必然蕴含 $X'$ 是 $X$ 的不可约分支）。
+
+由命题（13.2.7）又得以下推论。
+
+\egas{13.2.9}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为有限型态射，$x\in X$，$f(x)=y$。设 $\OO_{Y,y}$ 为普遍悬链环。则下列条件等价。
+
+a）（13.2.7.1）的两端相等。
+
+b）$f^{-1}(y)$ 有一个含 $x$、维数为 $\dim_x(f^{-1}(y))$ 的不可约分支 $Z$，使得对 $x$ 在 $Z$ 中某个邻域内的每个 $x'$，都有
+\begin{equation}
+ \dim(\OO_{X,x'})=\dim(\OO_{Y,y})+\dim(\OO_{X,x'}\otimes_{\OO_{Y,y}}k(y)).
+ \tag{13.2.9.1}
+\end{equation}
+
+c）$f^{-1}(y)$ 有一个含 $x$、维数为 $\dim_x(f^{-1}(y))$ 的不可约分支 $Z$，使得对 $Z$ 的泛点 $z$，有
+\begin{equation}
+ \dim(\OO_{X,z})=\dim(\OO_{Y,y}).\tag{13.2.9.2}
+\end{equation}
+
+先证 a）蕴含 b）。置 $n=\dim_x(f^{-1}(y))$。由（13.2.7），$X$ 有一个不可约分支 $X'$ 满足（13.2.7）的（i）至（iv）。取一个含 $x$ 且包含于 $X'$ 的、维数为 $n$ 的 $f^{-1}(y)$ 的不可约分支 $Z$。由于 $f^{-1}(y)$ 局部诺特，$x$ 在 $Z$ 内有开邻域 $U$，不与任何不含 $x$ 的 $f^{-1}(y)$ 的不可约分支相交。因此对每个 $x'\in U$，有 $\dim_{x'}(f^{-1}(y))=n$（4.1.1.3）。于是在（13.2.7）中用任一 $x'\in U$ 代替 $x$，条件（i）至（iii）显然都成立；因 $\OO_{Y,y}$ 普遍悬链，（iv）也如此。由（13.2.7）即得结论。由（5.1.2），b）显然蕴含 c）。最后，若 c）成立，取 $X$ 的一个含 $Z$ 的不可约分支 $X''$，使得在（13.2.7）中用 $X''$ 代 $X'$、用 $z$ 代 $x$ 时，（i）至（iv）成立。由于 $\OO_{Y,y}$ 普遍悬链，这些条件对 $X''$ 和 $x$ 显然也成立。故 c）蕴含 a）。
+
+\egas{13.2.10}{命题}
+设 $Y$ 为不可约局部诺特预概形，$\eta$ 为其泛点，$f:X\to Y$ 为有限型态射，$y\in f(X)$。以 $Z_i$ 为 $f^{-1}(y)$ 的各不可约分支，$z_i$ 为 $Z_i$ 的泛点。考虑以下条件。
+
+a）对每个 $x\in f^{-1}(y)$，有
+\begin{equation}
+ \dim(\OO_{X,x})=\dim(\OO_{Y,y})+\dim(\OO_{X,x}\otimes_{\OO_{Y,y}}k(y)).
+ \tag{13.2.10.1}
+\end{equation}
+
+b）对每个 $i$，有
+\begin{equation}
+ \dim(\OO_{X,z_i})=\dim(\OO_{Y,y}).\tag{13.2.10.2}
+\end{equation}
+
+c）对每个 $i$，$X$ 有一个含 $Z_i$ 的不可约分支 $X_i$，使 $\dim(X_i\cap f^{-1}(\eta))=\dim(Z_i)$（即 $X$ 的约化闭子预概形 $X_i$ 在 $z_i$ 处在 $Y$ 上等维）。
+
+则 a）蕴含 b），b）蕴含 c）。此外，若 $\OO_{Y,y}$ 普遍悬链，则 a）、b）、c）三条件等价。
+
+环 $\OO_{X,z_i}\otimes_{\OO_{Y,y}}k(y)$ 为零维（5.1.2），故 a）显然蕴含 b）。对点 $z_i$ 应用（13.2.7），可得 b）蕴含 c）。反过来，设 $\OO_{Y,y}$ 普遍悬链。由于 c）蕴含 $f(X_i)$ 在 $Y$ 中稠密，由 c）可知，以 $X_i$ 代 $X'$、以 $z_i$ 代 $x$ 时，（13.2.7）的（i）至（iv）都成立，故 c）蕴含 b）。最后，由（13.2.9），b）蕴含 a）。
+
+% 物理193／原印194；（13.2.10）陈述与证明跨页。
+\egas{13.2.11}{推论}
+沿用（13.2.10）的记号，设 $\OO_{Y,y}$ 普遍悬链。对每个 $y'\in Y$，令 $E(y')$ 为 $f^{-1}(y')$ 的各不可约分支的维数组成的集合，置 $d(y')=\dim(f^{-1}(y'))=\sup(E(y'))$。若（13.2.10）的等价条件 a）、b）、c）成立，则 $E(y)\subset E(\eta)$，从而 $d(y)\le d(\eta)$。
+
+事实上，使用（13.2.10）的记号，$X_i\cap f^{-1}(\eta)$ 非空，因而为 $f^{-1}(\eta)$ 的不可约分支（$0_{\mathrm I}$，2.1.8）。
+
+\egas{13.2.12}{注}
+（i）回顾只要态射 $f$ 在 $x$ 处平坦，（13.2.10.1）就成立（6.1.2）。
+
+（ii）沿用（13.2.10）的记号，设 $\OO_{Y,y}$ 普遍悬链，再设态射 $f$ 固有。若（13.2.10）的等价条件 a）、b）、c）成立，则甚至有 $d(y)=d(\eta)$，因为由（13.1.5）还有 $d(y)\ge d(\eta)$。
+
+（iii）（12.2.3，ii）的态射固有且平坦，$Y$ 的各局部环都普遍悬链。此外，$X$ 的两个不可约分支 $X_1,X_2$ 在 $Y$ 上各处局部等维。然而对每个 $y\ne y_0$，$E(y)$ 有两个元素，而 $E(y_0)$ 只有一个元素，故 $E(y)$ 在 $Y$ 上不恒定。\footnote{作者后出勘误。此处“局部等维”据第四分册清单三B第34项，原印只有“等维”。}
+
+\subsection{局部等维态射：一般情形}
+\noindent\textit{作者后出勘误。} 标题的“局部”据第四分册清单三B第35项增入。勘误将原印页误写为94，实际是194。
+
+\egas{13.3.1}{命题}
+设 $Y$ 为预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。以 $Y_\alpha$ 表示 $Y$ 的含 $y$ 的诸不可约分支。则下列条件等价。
+
+a）存在整数 $e$ 及 $x$ 的开邻域 $U$，使 $U$ 的每个不可约分支在 $f$ 下的像在某个 $Y_\alpha$ 中稠密，并且对每个 $x'\in U$，空间 $U\cap f^{-1}(f(x'))$ 等维，维数为 $e$。
+
+a$'$）存在整数 $e$ 及 $x$ 的开邻域 $U$，使 $U$ 的每个不可约分支在 $f$ 下的像在某个 $Y_\alpha$ 中稠密，并且若以 $y_\alpha$ 为 $Y_\alpha$ 的泛点，则空间 $U\cap f^{-1}(y)$ 及 $U\cap f^{-1}(y_\alpha)$ 的每个不可约分支都有维数 $e$。
+
+a$''$）存在整数 $e$ 及 $x$ 的开邻域 $U$，使得对 $U$ 的每个不可约分支 $U_\lambda$，$f(U_\lambda)$ 在某个 $Y_\alpha$ 中稠密，而且对每个 $x'\in U_\lambda$，$U_\lambda\cap f^{-1}(f(x'))$ 的各不可约分支都有维数 $e$。
+
+b）存在整数 $e$、$x$ 的开邻域 $U$ 和拟有限的 $Y$-态射
+\[
+ g:U\longrightarrow Y\otimes_{\mathbf Z}\mathbf Z[T_1,\ldots,T_e]
+\]
+（为简便，后一预概形也记作 $Y[T_1,\ldots,T_e]$），使 $U$ 的每个不可约分支在 $g$ 下的像在 $Y[T_1,\ldots,T_e]$ 的一个不可约分支中稠密。
+
+原证如下。a$''$）显然蕴含 a），因为对每个 $x\in U$，$U\cap f^{-1}(f(x))$ 的每个不可约分支都是某个 $U_\lambda\cap f^{-1}(f(x))$ 的不可约分支，由（0，14.1.4）即得结论。a）显然蕴含 a$'$）。再证 a$'$）蕴含 a$''$）。可以限于 $f$ 有限型且 $X,Y$ 均约化的情形（1.5.4）。设 $U_\lambda$ 是 $U$ 的一个不可约分支，$f(U_\lambda)$ 在 $Y_\alpha$ 中稠密。则 $f$ 在 $U_\lambda$ 上的限制分解为 $U_\lambda\xrightarrow{f_\alpha}Y_\alpha\longrightarrow Y$，其中 $f_\alpha$ 有限型且支配（I，5.2.2）。设 $x_\lambda$ 为 $U_\lambda$ 的泛点。由（$0_{\mathrm I}$，2.1.8），$U_\lambda\cap f_\alpha^{-1}(y_\alpha)$ 是 $U\cap f^{-1}(y_\alpha)$ 的唯一含 $x_\lambda$ 的不可约分支。按假设，它有维数 $e$，由假设及（13.1.1），这个数等于 $U_\lambda\cap f^{-1}(y)$ 的各不可约分支的维数。由谢瓦莱定理（13.1.3）及（13.1.1），使 $\dim_{x'}(f_\alpha^{-1}(f_\alpha(x')))=e$ 的点 $x'\in U_\lambda$ 组成的集合 $V_\lambda$ 开且含 $x$。取各 $V_\lambda$ 的并，就得到满足 a$''$）的开集。\transnote{原印在局部维数的自变量处印成 $f_\alpha(x)$，依集合中所变动的点改读 $f_\alpha(x')$。这里和下文关于任意底的局部归约，还须注意本命题末的校记。}
+
+现证 a）蕴含 b）。可限于 $Y=\Spec(A)$ 和 $X=\Spec(B)$ 均仿射且 $U=X$ 的情形。先证如下引理。
+
+% 物理194／原印195
+\egas{13.3.1.1}{引理}
+设 $Y=\Spec(A)$、$X=\Spec(B)$ 为两个仿射概形，$f:X\to Y$ 为有限型态射，$y\in f(X)$，置 $e=\dim(f^{-1}(y))$。则有 $Y$-态射 $g:X\to Y[T_1,\ldots,T_e]$，使得若置 $X_y=X\times_Y\Spec(k(y))$，态射 $g_y:X_y\to\Spec(k(y)[T_1,\ldots,T_e])$ 是有限态射。此外，对于每个这样的 $g$，$g_y$ 必为满射，并且 $f^{-1}(y)$ 在 $X$ 中有开邻域 $U$ 使 $g|U$ 拟有限。
+
+令 $\mathfrak p=\mathfrak j_y$（对应于 $y$ 的素理想）。环 $B\otimes_A k(\mathfrak p)$ 是有限型 $k(\mathfrak p)$-代数。故由正规化引理（布尔巴基，《交换代数》，第V章，§3，第1号，定理1），其中存在一个在 $k(\mathfrak p)$ 上代数无关的有限序列 $(t_i)_{1\le i\le r}$，使得若置 $C'=k(\mathfrak p)[t_1,\ldots,t_r]$，则 $B\otimes_A k(\mathfrak p)$ 是有限 $C'$-代数。故 $\dim(B\otimes_A k(\mathfrak p))=\dim(C')$（0，16.1.5）。又 $\dim(C')=r$（5.2.1），故 $r=e$。由于 $B\otimes_A k(\mathfrak p)=(B/\mathfrak pB)\otimes_{A/\mathfrak p}k(\mathfrak p)$，给各 $t_i$ 乘以 $A/\mathfrak p$ 中一个适当的非零元后，可设每个 $t_i$ 都是某个 $s_i\in B$ 在 $B\otimes_A k(\mathfrak p)$ 中的典范像。令 $u:A[T_1,\ldots,T_e]\to B$ 为对每个 $i$ 有 $u(T_i)=s_i$ 的同态，$g:X\to Y[T_1,\ldots,T_e]$ 为对应的态射。由 $s_i$ 的选取，$g_y$ 显然有限。对任何使 $g_y$ 有限的态射 $g:X\to Y[T_1,\ldots,T_e]$，由（5.4.2）和（4.1.2.1）知 $g_y$ 必满射。另一方面，由（13.1.4），在各自纤维 $g^{-1}(g(x))$ 中孤立的点 $x\in X$ 所成的集合 $U$ 在 $X$ 中开且包含 $f^{-1}(y)$，而按定义 $g|U$ 是拟有限态射。
+
+% 物理195／原印196；上段引理证明跨页。
+引理既证，为证 a）蕴含 b），只须说明若 $x_\lambda$ 是 $U$ 的极大点，则 $g(x_\lambda)=z_\lambda$ 是 $Z=Y[T_1,\ldots,T_e]$ 的极大点。由假设 a），必要时缩小 $U$，可以设 $f(x_\lambda)$ 是 $Y$ 的含 $y$ 的不可约分支的某个泛点 $y_\alpha$。若 $p:Z\to Y$ 是结构态射，则 $p(z_\lambda)=y_\alpha$，因而 $g$ 诱导一个拟有限的 $k(y_\alpha)$-态射 $h:U\cap f^{-1}(y_\alpha)\to p^{-1}(y_\alpha)$。而 $p^{-1}(y_\alpha)=\Spec(k(y_\alpha)[T_1,\ldots,T_e])$ 是 $e$ 维整概形。若 $z_\lambda$ 不是 $Z$ 的极大点，则它也不是 $p^{-1}(y_\alpha)$ 的极大点（$0_{\mathrm I}$，2.1.8），它在 $p^{-1}(y_\alpha)$ 中的闭包 $Z'_\lambda$ 的维数即 $<e$（4.1.2.1）。但 $h$ 拟有限，由（4.1.2）与假设 a）有 $\dim(Z'_\lambda)\ge e$（$h$ 在 $\overline{\{x_\lambda\}}$ 上的限制按（I，5.2.2）分解为 $\overline{\{x_\lambda\}}\to Z'_\lambda\to p^{-1}(y_\alpha)$，此处闭包取在相应纤维中）。这就矛盾，故 a）蕴含 b）。
+
+最后证 b）蕴含 a）。注意结构态射 $p:Z=Y[T_1,\ldots,T_e]\to Y$ 忠实平坦。因此 $Z$ 的极大点在 $p$ 下的像是 $Y$ 的极大点（2.3.4）。原文由此认为各 $f(x_\lambda)$ 是各 $Y_\alpha$ 的泛点。此外，若 $f(x_\lambda)=y_\alpha$，则由 $g$ 导出的 $k(y_\alpha)$-态射 $h:U\cap f^{-1}(y_\alpha)\to p^{-1}(y_\alpha)$ 按假设支配且拟有限。由（4.1.2），有 $\dim(U_\lambda\cap f^{-1}(y_\alpha))=e$，其中 $U_\lambda$ 是 $U$ 的以 $x_\lambda$ 为泛点的不可约分支。同样，对每个 $x'\in U_\lambda$，由 $g$ 导出的态射 $U_\lambda\cap f^{-1}(f(x'))\to p^{-1}(f(x'))$ 是拟有限的 $k(f(x'))$-态射，故由（4.1.2），$\dim(f^{-1}(f(x'))\cap U_\lambda)\le e$。另一方面，由（13.1.6），$U_\lambda\cap f^{-1}(f(x'))$ 的各不可约分支的维数都 $\ge e$。故这些分支的维数都恰为 $e$，从而 b）蕴含 a）。证毕。
+
+\noindent\textit{译者校记。} 按原陈述，$Y_\alpha$ 只取经过指定点 $y$ 的分支，而 b）中允许 $Y[T_1,\ldots,T_e]$ 的任意分支。对于任意预概形，这个差别会破坏上述等价。取域 $K$，令 $A$ 为取值于 $K$ 的最终常值序列组成的环，$X=Y=\Spec(A)$，$f$ 为恒等态射。以 $y=x$ 表示取最终值的同态 $A\to K$ 的核。这里各素理想都是极大理想（给定 $a$，逐项在非零处取逆、零处取零，得到 $b\in A$ 使 $a=a^2b$），故各不可约分支都是单点。$y$ 的任一基本开邻域都包含除有限多个外的所有坐标求值点。取 $e=0$、$U=X$、$g=f$ 即满足 b），但 $y$ 没有开邻域使其每个分支的像都在唯一含 $y$ 的分支 $\{y\}$ 中稠密，故 a）不成立。此为原陈述在非诺特底上的疑难；若各分支局部有限，可先在 $y$ 附近去掉不含 $y$ 的分支。后面的（13.3.3）明确假设 $Y$ 局部诺特。
+
+\egas{13.3.2}{定义}
+设 $Y$ 为预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$。若（13.3.1）的等价条件成立，则称 $f$ 在 $x$ 处等维（或称 $X$ 在点 $x$ 处在 $Y$ 上等维）。若 $f$ 在每个点 $x\in X$ 处都等维，则称 $f$ 局部等维（或称 $X$ 在 $Y$ 上局部等维）。若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\mathrm{IV}}$，14.1.3），则称 $f$ 等维。\footnote{作者后出勘误。第四分册清单三B第35项在第三分册原印196页将全局术语的两处“等维”改为“局部等维”，并增入关于纤维的末句。}
+
+显然，$f$ 在一点 $x$ 处等维的充要条件是 $f_{\mathrm{red}}$ 在该处等维。此外，（13.3.1）的条件表明，$f$ 在该处等维的点的集合在 $X$ 中开。
+
+注意，当 $X,Y$ 不可约时，由（13.3.1，a$''$），$f$ 在点 $x$ 处等维意味着 $f$ 支配，并且
+$\dim_x(f^{-1}(f(x)))=\dim(f^{-1}(\eta))$（$\eta$ 为 $Y$ 的泛点）。故在此情况下，定义（13.3.2）与（13.2.2）一致。
+
+% 物理196／原印197；上段跨页。
+\egas{13.3.3}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$。以 $X_j$ 表示 $X$ 的含 $x$ 的不可约分支（只有有限多个）。$f$ 在 $x$ 处等维的充要条件是：对每个 $j$，$Y_j=\overline{f(X_j)}$ 是 $Y$ 的不可约分支，并且，若 $X_j,Y_j$ 也表示分别以 $X_j,Y_j$ 为底空间的 $X,Y$ 的约化闭子预概形，$f_j:X_j\to Y_j$ 表示 $f$ 导出的态射（I，5.2.2），$y_j$ 表示 $Y_j$ 的泛点，则每个 $f_j$ 在点 $x$ 处等维，且各数 $\dim(f_j^{-1}(y_j))$ 相等。
+
+这直接由（13.3.1，a$'$）得出。
+
+\egas{13.3.4}{推论}
+使用（13.3.3）的记号，置 $y=f(x)$。若 $\OO_{Y,y}$ 普遍悬链，且 $f$ 在点 $x$ 处等维，则
+\begin{equation}
+ \dim(\OO_{X_j,x})=\dim(\OO_{Y_j,y})+e-\operatorname{deg.tr}_{k(y)}k(x),\tag{13.3.4.1}
+\end{equation}
+其中 $e$ 是各数 $\dim(f_j^{-1}(y_j))$ 的共同值。
+
+由于各 $\OO_{Y_j,y}$ 都是 $\OO_{Y,y}$ 的商，故均普遍悬链（5.6.1）。等式便由（5.6.5）得出。
+
+\egas{13.3.5}{推论}
+使用（13.3.4）的记号，假设 $f$ 在 $x$ 处等维且 $\OO_{Y,y}$ 是普遍悬链环。若环 $\OO_{Y,y}$ 等维，则 $\OO_{X,x}$ 也等维。若各 $X_j$ 的并在 $f$ 下的像在 $y$ 的某个邻域中稠密，则逆命题也成立。
+
+事实上，将（5.1.1.5）用于局部概形 $\Spec(\OO_{Y,y})$，可知说 $\OO_{Y,y}$ 等维，意即对一切含 $y$ 的 $Y$ 的不可约分支 $Y'_i$，各数 $\dim(\OO_{Y'_i,y})$ 相等。由（13.3.4.1），同一论证表明 $\OO_{X,x}$ 也等维。反过来，若 $\OO_{X,x}$ 等维，则由（13.3.4.1），各数 $\dim(\OO_{Y_j,y})$ 相等。\transnote{原印把这里所比的“各数”写为局部环 $\OO_{Y_j,y}$，依（13.3.4.1）补出 $\dim$。}故若诸 $Y_j$ 穷尽 $Y$ 的所有含 $y$ 的不可约分支，则 $\OO_{Y,y}$ 等维。而附加假设正蕴含此条件。
+
+\egas{13.3.6}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。设环 $\OO_y$ 等维。若 $\OO_x$ 等维并且
+\begin{equation}
+ \dim(\OO_x)=\dim(\OO_y)+\dim(\OO_x\otimes_{\OO_y}k(y))\tag{13.3.6.1}
+\end{equation}
+（参见（13.2.7.1）），则 $f$ 在点 $x$ 处等维。若 $\OO_y$ 为普遍悬链环，则逆命题也成立。
+
+沿用（13.3.3）的记号。由（13.2.8）和 $\OO_x$ 等维的假设，可知每个 $Y_j$ 都是 $Y$ 的不可约分支，且每个 $f_j$ 在点 $x$ 处等维。此外，由（13.2.8），并考虑（5.6.5），有
+\[
+ \dim(\OO_{X_j,x})=\dim(\OO_{Y_j,y})+
+ \dim_x(X_j\cap f^{-1}(y))-\operatorname{deg.tr}_{k(y)}k(x).
+\]
+由于已设 $\OO_y$ 等维，这个等式可写为
+\begin{equation}
+ \dim_x(X_j\cap f^{-1}(y))=\dim(\OO_{X,x})-\dim(\OO_{Y,y})+\operatorname{deg.tr}_{k(y)}k(x).
+ \tag{13.3.6.2}
+\end{equation}
+故（13.3.6.2）的左端与 $j$ 无关。但由于 $f_j$ 在 $x$ 处等维，有 $\dim_x(X_j\cap f^{-1}(y))=\dim(f_j^{-1}(y_j))$，故判据（13.3.3）表明 $f$ 在 $x$ 处等维。
+
+反过来，设 $\OO_{Y,y}$ 普遍悬链且 $f$ 在 $x$ 处等维。那么 $\OO_{X,x}$ 等维（13.3.5），而由（13.3.4），可得
+\[
+ \dim(\OO_{X,x})=\dim(\OO_{Y,y})+e-\operatorname{deg.tr}_{k(y)}k(x),
+\]
+其中 $e$ 是各数 $\dim(f_j^{-1}(y_j))=\dim_x(X_j\cap f^{-1}(y))$ 的共同值。按定义 $e$ 也等于 $\dim_x(f^{-1}(y))$，故考虑（5.6.5.2），即得（13.3.6.1）。
+
+% 物理197／原印198，此前的（13.3.6.2）及逆向证明位于本页。
+\egas{13.3.7}{命题}
+设 $Y$ 为预概形，$f:X\to Y$ 为局部有限型且局部等维的态射，$Z$ 为 $X$ 的闭子集。\footnote{“局部等维”依作者清单三B第35项，原印作“等维”。}则函数
+\begin{equation}
+ x\longmapsto\operatorname{codim}_x\!\bigl(Z\cap f^{-1}(f(x)),\,f^{-1}(f(x))\bigr)\tag{13.3.7.1}
+\end{equation}
+在 $X$ 中下半连续。
+
+因为按假设 $f^{-1}(f(x))$ 的各个含 $x$ 的不可约分支具有同一维数（13.3.1），由（5.2.1），有
+\[
+\begin{aligned}
+ &\operatorname{codim}_x\!\bigl(Z\cap f^{-1}(f(x)),f^{-1}(f(x))\bigr)\\
+ &\qquad=\dim_x(f^{-1}(f(x)))-\dim_x(Z\cap f^{-1}(f(x))).
+\end{aligned}
+\]
+按假设，右端第一项是 $x$ 的连续函数（13.3.1），第二项是 $x$ 的上半连续函数，故得结论。\transnote{原印第198页此处引（13.3.3），按所用半连续性定理应参看（13.1.3），把 $Z$ 赋以其约化闭子预概形结构。}
+
+\egas{13.3.8}{命题}
+设 $Y$ 为预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$。设 $Y'$ 为预概形，$g:Y'\to Y$ 为平坦态射，$X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。若 $f$ 在点 $x$ 处等维，则 $f'$ 在 $x$ 上方的每个点 $x'\in X'$ 处等维。
+
+原证如下。由于问题在 $X,Y$ 上是局部的，可限于 $X$（相应地，$Y$）的每个不可约分支都含 $x$（相应地，$y=f(x)$）的情形。此时 $X$ 的每个不可约分支在 $f$ 下的像都在 $Y$ 的一个不可约分支中稠密（13.3.1）。故由（2.3.5），$X'$ 的每个不可约分支在 $f'$ 下的像都在 $Y'$ 的一个不可约分支中稠密。另一方面，由纤维的传递性（I，3.6.4）、（4.2.8）和（13.3.1），对于每个 $z'\in X'$，$f'^{-1}(f'(z'))$ 的不可约分支的维数组成的集合与 $f^{-1}(f(z))$ 的不可约分支的维数组成的集合相同，其中 $z$ 是 $z'$ 在 $X$ 中的投影。故由（13.3.1，a）得到结论。\transnote{原印后一个纤维写作 $f^{-1}(f'(z))$，但 $z$ 位于 $X$，故依定义域改读为 $f^{-1}(f(z))$。在任意预概形上，不能一般地只靠缩小开邻域，使所有不可约分支都经过指定点。参见（13.3.1）末的例子；使用该命题时须明确所取的“在一点处等维”的条件。}
+
+\egas{13.3.9}{注}
+即使 $g$ 是 $Y$ 的一个不可约分支 $Y'$ 到 $Y$ 的典范注入（将 $Y'$ 看作 $Y$ 的约化闭子预概形），态射 $f:X\to Y$ 的局部等维性也不一定在任意基变换 $g:Y'\to Y$ 下保持。例如，取域 $k$，令 $A_0=k[S,T]$ 为二元多项式环，$\mathfrak a=\mathfrak p_1\mathfrak p_2$，其中 $\mathfrak p_1,\mathfrak p_2$ 是 $A_0$ 的素理想 $A_0S,A_0T$。置 $A=A_0/\mathfrak a$、$Y=\Spec(A)$。它有两个不可约分支 $Y_1=\Spec(A/\mathfrak p_1)$、$Y_2=\Spec(A/\mathfrak p_2)$（这里沿用同一记号表示像理想）。取 $X=Y_1$，并取 $f:X\to Y$ 为典范注入，这显然是等维态射。另一方面，取 $Y'=Y_2$、$g:Y'\to Y$ 为典范注入。则
+\[
+ X'=X\times_Y Y'=\Spec\bigl((A/\mathfrak p_1)\otimes_A(A/\mathfrak p_2)\bigr)
+ =\Spec\bigl(A/(\mathfrak p_1+\mathfrak p_2)\bigr).
+\]
+而 $\mathfrak p_1+\mathfrak p_2$ 是 $A$ 的极大理想，故 $X'$ 只有一点，且态射 $f':X'\to Y'$ 不支配，因为 $X'$ 的唯一点在 $f'$ 下的像是 $Y'$ 的一个闭点。故 $f'$ 并非局部等维。
+
+% 物理198／原印199；（13.3.9）的两个例子与收束。
+还可以给出如下反例，其中 $X,Y$ 为整，$f$ 有限且双有理（因而由（13.3.1，b）尤其局部等维），$g:Y'\to Y$ 有限且支配。令 $A,\overline A$ 为（11.7.5）定义的局部环，取 $Y=\Spec(A)$、$X=\Spec(\overline A)$。再使用（11.7.5）的记号，取 $Y'=\Spec(\overline B)$。则
+\[
+ X'=\Spec(\overline A\otimes_A\overline B)=\Spec(\overline B\otimes_B\overline B).
+\]
+立即可验，$\overline B\otimes_B\overline B$ 是 $B/\mathfrak p'$、$B/\mathfrak p''$ 以及两个同构于 $B/\mathfrak n$ 的环的直积，最后两个环的谱都只有一点。由于这两点在 $Y'$ 中的投影都是闭点，此处也可看到，$f'$ 并没有把 $X'$ 的每个不可约分支映为 $Y'$ 的某个不可约分支中的稠密子集，故 $f'$ 并非局部等维。
+
+在这个例子中，环 $A$ 不是几何单支的。下一节将看到（14.4.6），若 $Y$ 的各点都是几何单支的，这类现象便不可能发生。局部等维态射的概念缺乏稳定性，因而用处很受限制。相比之下，普遍开态射的概念更有用，下一节将详细研究它。\footnote{作者后出勘误。第四分册清单三B第35项把原印198页倒数第3行的“等维性”改为“局部等维性”，并将原印199页第10、12、20、24行的“等维”改为“局部等维”。此处按勘误指定的行处理，第一例中关于典范注入本身的正面断言照原印。}
+
+% EGA IV.3，物理198／原印199页，接（13.3.9）之后。
+\section{普遍开态射}
+
+第14、15节研究普遍开态射（2.4.2）。我们已经看到（2.4.6），平坦且局部有限表示的态射是普遍开的，逆命题不成立。第14节首先考察普遍开态射 $f:X\to Y$ 的纤维维数。当 $X$ 与 $Y$ 局部诺特时，$f$ 在这方面（14.2.1）具有与平坦态射相同的性质（参见6.1.2）。特别地，当 $f$ 局部有限型且支配、$X$ 不可约时，$f$ 是局部等维的（14.2.2）。\transnote{原印第199页倒数第六行作“等维”；第四分册勘误清单三B第36项订为“局部等维”。}反过来，若再假设 $Y$ 几何单支，特别是若 $Y$ 正规，则局部有限型的等维态射 $f:X\to Y$ 普遍开（谢瓦莱判据，14.4.4）。\transnote{此句保留第三分册导言的表述。作者后来在清单三B第41项把（14.4.4）本身的假设订为“局部有限表示”，并把该定理中的“等维”改为“局部等维”。}我们还将证明，当 $X$ 与 $Y$ 局部诺特且 $Y$ 不可约时，局部有限型的普遍开态射 $f:X\to Y$ 有“足够多”的拟截面。也就是说，
+% 物理199／原印200
+在一条纤维 $f^{-1}(y)$ 的闭点 $x$ 的邻域内，有含 $x$ 的闭子预概形 $X'$，使 $f$ 的限制 $X'\to Y$ 是拟有限（因而各纤维离散）且支配的态射（14.5.3）。
+
+第15节研究局部有限型的普遍开态射 $f:X\to Y$ 的纤维的若干性质，尤其研究 $X$ 与 $Y$ 局部诺特的情形。特别地，可以用含 $x$ 的纤维 $f^{-1}(f(x))$ 的性质，给出 $x\in X$ 只属于 $X$ 的一个不可约分支的判据。只须 $Y$ 在点 $f(x)$ 处几何单支（例如正规），且 $f^{-1}(f(x))$ 在 $x$ 处几何逐点整（15.3.3）。若 $Y$ 还在 $f(x)$ 处局部整，则 $f$ 在 $x$ 处平坦，且 $X$ 在 $x$ 处局部整。我们也研究纤维 $f^{-1}(y)$ 的连通分支的几何个数如何变化。例如，若 $f$ 普遍开且固有，且其纤维几何约化，则这个数局部常值（15.5.7）。最后，设 $f$ 有一个截面 $g$（当 $X$ 是 $Y$-群概形时即如此）。对每个 $y\in Y$，令 $X_y^0$ 为纤维 $X_y=f^{-1}(y)$ 中含 $g(y)$ 的连通分支（在群的情形中即“单位分支”）。我们研究 $y$ 遍历 $Y$ 时各 $X_y^0$ 的并 $X^0$，并证明（15.6.4），若 $f$ 普遍开且纤维 $X_y$ 几何约化，则 $X^0$ 是 $X$ 的开集。
+
+\subsection{开态射}
+\egap{14.1.1}
+回顾（1.10.2），若 $x$ 在 $X$ 中的每个邻域在连续映射 $\psi:X\to Y$ 下的像都是 $\psi(x)$ 在 $Y$ 中的邻域，则称 $\psi$ 在点 $x\in X$ 处开。
+
+注意，这并不蕴含 $x$ 有一个邻域基，其成员在 $Y$ 中的像都是开集。
+
+\egas{14.1.2}{命题}
+设 $X,Y$ 为拓扑空间，$\psi:X\to Y$ 为连续映射，$x\in X$，$y=\psi(x)$。
+
+（i）若 $\psi$ 在 $x$ 处开，则对 $Y$ 中每个含 $\psi(x)$ 的子集 $Y'$，$\psi$ 在 $Y'$ 上的限制 $\psi^{-1}(Y')\to Y'$ 在点 $x$ 处开。
+
+（ii）设 $Y$ 是一族局部有限的闭子集 $(Y_i)$ 的并，并且对每个满足 $\psi(x)\in Y_i$ 的 $i$，$\psi$ 的限制 $\psi^{-1}(Y_i)\to Y_i$ 在点 $x$ 处开；则 $\psi$ 在 $x$ 处开。
+
+（iii）设 $\gamma:X'\to X$ 为连续映射，$x'\in X'$。若复合映射 $\psi\circ\gamma:X'\to Y$ 在 $x'$ 处开，则 $\psi$ 在 $\gamma(x')$ 处开。
+
+若 $U$ 是 $x$ 的邻域，则 $\psi(U\cap\psi^{-1}(Y'))=\psi(U)\cap Y'$，由此立即得到（i）。为证（ii），注意 $\psi(x)$ 在 $Y$ 中有一个邻域 $W$，它只与含 $\psi(x)$ 的有限多个闭集 $Y_i$ 相交。故 $W$ 等于这些指标对应的 $W\cap Y_i$ 的并。设 $U$ 是 $x$ 的邻域，对上述每个 $i$，$\psi(U)\cap Y_i$ 是 $\psi(x)$ 在 $Y_i$ 中的邻域。则存在 $\psi(x)$ 在 $Y$ 中的邻域 $V\subseteq W$，使得对所有满足 $\psi(x)\in Y_i$ 的 $i$，
+% 物理200／原印201
+有 $V\cap Y_i\subseteq\psi(U)\cap Y_i$。这些 $V\cap Y_i$ 的并就是 $V$，故 $V\subseteq\psi(U)$，即 $\psi(U)$ 是 $\psi(x)$ 在 $Y$ 中的邻域。（iii）显然。
+
+\egas{14.1.3}{注}
+（i）态射在其上开的各点 $x\in X$ 组成的集合 $Z$ 未必开。例如，令 $K$ 为域，$A=K[S,T]$ 为多项式环，$V=\Spec(A)$ 为仿射平面，$X$ 为 $V$ 中“由 $T=0$ 定义的直线 $X_1$ 与由 $S=0$ 定义的直线 $X_2$ 的并”这一闭子预概形，即 $X=\Spec(A/\mathfrak a)$，其中 $\mathfrak a=AST$。取 $Y=X_2=\Spec(A/AS)$，以与典范单射 $K[T]\to A/\mathfrak a$ 对应的投影为 $f$。则 $Z=X_2$，它在 $X$ 中不开。
+
+（ii）设 $X,Y$ 为两个诺特不可约预概形，泛点分别为 $\xi,\eta$；$f:X\to Y$ 为局部有限型支配态射。则 $f$ 在 $\xi$ 处开。事实上，由（1.5.4），显然可归结到 $X$ 与 $Y$ 均约化（从而整）且仿射的情形。由泛平坦性定理（6.9.1），$Y$ 有一个非空开集 $V$，使 $f$ 的限制 $f^{-1}(V)\to V$ 为平坦态射。由（2.4.6），这一限制为开态射。不过，即使 $X,Y$ 不可约，也有不开的有限型支配态射 $f:X\to Y$（例如见（II，8.1））。所以这类态射在其上开的点集在 $X$ 中未必闭。
+
+（iii）当 $X$ 与 $Y$ 局部诺特且 $f:X\to Y$ 局部有限型时，我们不知道 $X$ 中 $f$ 在其上开的点集是否局部可构造。
+
+\egas{14.1.4}{命题}
+设 $X,Y$ 为拓扑空间，$\psi:X\to Y$ 为连续映射。对任意 $y\in Y$，使 $\psi$ 在其处开的各点 $x\in\psi^{-1}(y)$ 所成的集合是 $\psi^{-1}(y)$ 的闭子集。
+
+事实上，若 $\psi$ 在某点 $x\in\psi^{-1}(y)$ 处不开，则 $x$ 在 $X$ 中有一个开邻域 $V$，使 $\psi(V)$ 不是 $y$ 的邻域。于是对每个 $x'\in V\cap\psi^{-1}(y)$，$\psi$ 在 $x'$ 处均不开。
+
+\egas{14.1.5}{注}
+即使 $X,Y$ 局部诺特且 $f$ 有限，$f$ 也可能在一条纤维 $f^{-1}(y)$ 的每一点处都开，然而该纤维没有一个邻域，使 $f$ 在此邻域的所有点处都开。例如，设 $K$ 为域，$A=K[T_1,T_2,T_3]$ 为多项式环，$V=\Spec(A)$ 为 $K$ 上的三维仿射空间。令 $X=\Spec(A/\mathfrak a)$，其中 $\mathfrak a=\mathfrak b\mathfrak c$，$\mathfrak b=(T_3)$，$\mathfrak c=(T_1)+(T_2-T_3)$ 是 $A$ 中的理想。于是 $X$ 是平面 $X_1=\Spec(A/\mathfrak b)$（“方程 $T_3=0$ 的平面”）与直线 $X_2=\Spec(A/\mathfrak c)$（“方程 $T_1=0,\ T_2=T_3$ 的直线”）的并，二者是它的不可约分支。取 $Y=X_1$，设 $f:X\to Y$ 是由典范单射 $K[T_1,T_2]\to A/\mathfrak a$ 给出的投影。若 $y$ 为 $X_1$ 与 $X_2$ 的公共点，则 $f^{-1}(y)$ 的底集仅有 $y$，且 $f$ 在此点开；但在 $y$ 的一个邻域内，$f$ 在 $X_2$ 上异于 $y$ 的各点处均不开。
+
+\egap{14.1.6}
+以下起主要作用的是判据（1.10.3），它用“提升泛化点”刻画在点 $x$ 处开的局部有限表示态射 $f:X\to Y$。条件是对 $y=f(x)$ 的每个泛化点 $y'$，都存在 $x$ 的一个泛化点 $x'\in X$，使 $y'=f(x')$。
+
+% 物理201／原印202
+\subsection{开态射与维数公式}
+\egas{14.2.1}{定理}
+设 $X,Y$ 为局部诺特预概形，$f:X\to Y$ 为态射，$x\in X$，$y=f(x)$。假设 $f$ 在 $f^{-1}(y)$ 的各个含 $x$ 的不可约分支的泛点处都开。那么
+\begin{equation}
+ \dim(\OO_x)=\dim(\OO_y)+\dim(\OO_x\otimes_{\OO_y}k(y)).
+ \tag{14.2.1.1}
+\end{equation}
+取 $y$ 的任一异于 $y$ 的泛化点 $y'$，令 $Y'$ 为 $Y$ 中以 $\overline{\{y'\}}$ 为底空间的约化闭子预概形。则 $f^{-1}(Y')$ 的任何含 $x$ 的不可约分支 $X'$ 都不可能包含于 $f^{-1}(y)$。事实上，若包含于其中，以 $x'$ 记 $X'$ 的泛点，便有 $f(x')=y\ne y'$。由于 $x'$ 在 $f^{-1}(Y')$ 中只有自身这一个泛化点，由（1.10.3）中 a）蕴含 c），这与 $f$ 在 $x'$ 处开的假设矛盾。于是可将（6.1.1）用于诺特环间的局部同态 $\OO_y\to\OO_x$，结论即得。\transnote{原印第202页引（6.1.2）；依第四分册勘误清单三A，改为（6.1.1）。}
+
+\egas{14.2.2}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。假设 $f$ 在 $f^{-1}(y)$ 的各个含 $x$ 的不可约分支的泛点处开。在下列任一情形，$f$ 在 $x$ 处等维。
+
+（i）$X$ 不可约且 $f$ 支配。
+
+（ii）局部环 $\OO_x$ 与 $\OO_y$ 均等维。
+
+（i）由（14.2.1）与（13.2.3）得出；（ii）由（14.2.1）与（13.3.6）得出。
+
+\egas{14.2.3}{命题}
+设 $Y$ 为不可约局部诺特预概形，泛点为 $\eta$；$f:X\to Y$ 为局部有限型态射，$y\in f(X)$，$Z$ 为 $f^{-1}(y)$ 的一个不可约分支，且 $f$ 在 $Z$ 的泛点处开。则 $Z$ 包含在 $X$ 的某个支配 $Y$ 的不可约分支 $X'$ 中，且原文断言
+\[
+ \dim(Z)=\dim(X'\cap f^{-1}(y))=\dim(X'\cap f^{-1}(\eta)).
+\]
+事实上，将（14.2.1）用于 $Z$ 的泛点，再用（13.2.7）即得。
+
+\noindent\textit{译者校记。}
+若 $z$ 为 $Z$ 的泛点，（13.2.7，ii、iii）给出的是中项带下标 $z$ 的等式，即
+$\dim Z=\dim_z(X'\cap f^{-1}(y))=\dim(X'\cap f^{-1}(\eta))$。原印中项未带下标，一般不能取整条特殊纤维的维数。例如在复数域上取 $Y=\mathbb G_m\times\mathbb A^1$，取有限平展覆盖 $(u,v)\mapsto(u^2,v)$，再将覆盖空间在 $(1,0)$ 处吹起，令 $f$ 为复合态射。其源不可约。点 $y=(1,0)$ 的纤维由例外曲线及对应于 $(-1,0)$ 的一个孤立点 $z$ 组成。$f$ 在 $z$ 的一个开邻域内为平展态射，泛纤维与 $Z=\{z\}$ 均为零维，而特殊纤维整体为一维。本节下文（14.2.4）所用的结论正是 $\dim Z=\dim(X'\cap f^{-1}(\eta))$。
+
+\egas{14.2.4}{推论}
+沿用（14.2.3）的记号，假设 $f$ 在 $f^{-1}(y)$ 的所有点处开。对每个 $z\in Y$，令 $E(z)$ 为 $f^{-1}(z)$ 的各不可约分支的维数组成的集合，$d(z)=\sup E(z)=\dim(f^{-1}(z))$。则 $E(y)\subseteq E(\eta)$，从而 $d(y)\leq d(\eta)$。
+
+这直接由（14.2.3）得出。
+
+\egas{14.2.5}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为固有态射，$y\in Y$，且 $f$ 在 $f^{-1}(y)$ 的所有点处开。则函数 $z\mapsto\dim(f^{-1}(z))$ 在 $y$ 的一个邻域内为常数。
+
+以 $Y_i$（$1\leq i\leq n$）记 $Y$ 的以含 $y$ 的各不可约分支为底空间的约化闭子预概形。设 $f_i:f^{-1}(Y_i)\to Y_i$ 为 $f$ 的限制。每个 $f_i$ 都是固有态射（II，5.4.5），并在 $f^{-1}(y)$ 的各点处开（14.1.2）。因各 $Y_i$ 的并是 $y$ 在 $Y$ 中的邻域，
+% 物理202／原印203
+故只须考虑 $Y$ 不可约的情形。设 $\eta$ 为其泛点。由（14.2.4），$d(y)\leq d(\eta)$；另一方面，$f$ 固有，由（13.1.5），$z\mapsto\dim(f^{-1}(z))$ 上半连续，特别地 $d(y)\geq d(\eta)$，故 $d(y)=d(\eta)$。又有 $y$ 的一个邻域 $V$，使对每个 $z\in V$ 均有 $d(z)\leq d(y)$。但 $z$ 是 $\eta$ 的特化点，因而 $d(z)\geq d(\eta)$，最终得到对 $z\in V$ 有 $d(z)=d(y)$。
+
+\egas{14.2.6}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为有限型开态射，$y\in Y$。以 $y_i$（$1\leq i\leq n$）记 $Y$ 中含 $y$ 的各不可约分支的泛点。沿用（14.2.4）的记号，则：
+
+（i）若对 $1\leq i\leq n$ 均有 $E(y)=E(y_i)$（相应地，$d(y)=d(y_i)$），则函数 $E$（相应地，$d$）在 $y$ 的一个邻域内为常数。
+
+（ii）$f^{-1}(y)$ 有一个开邻域 $U$，使得函数 $z\mapsto\dim(U\cap f^{-1}(z))$ 在 $y$ 的一个邻域内为常数。
+
+（i）与（14.2.5）同理，可设 $Y$ 不可约，泛点为 $\eta$。若 $y'$ 为 $y$ 的任一泛化点，以 $Y'=\overline{\{y'\}}$，将（14.2.4）用于 $f$ 的限制 $f^{-1}(Y')\to Y'$，并用（14.1.2），便有
+$E(y)\subseteq E(y')\subseteq E(\eta)$ 且 $d(y)\leq d(y')\leq d(\eta)$。
+故 $E(y)=E(\eta)$（相应地，$d(y)=d(\eta)$）蕴含对 $y$ 的每个泛化点 $y'$ 有 $E(y)=E(y')$（相应地，$d(y)=d(y')$）。由（9.5.5），函数 $E,d$ 局部可构造。将（$0_{\mathrm{III}}$，9.2.5）用于满足 $E(z)=E(y)$（相应地，$d(z)=d(y)$）的点 $z$ 所成的集合，便知这一集合是 $y$ 的邻域。
+
+（ii）对每个 $y_i$，因 $f$ 有限型，$f^{-1}(y_i)$ 为诺特空间。以 $x_{ij}$（$1\leq j\leq m_i$）记其不可约分支的泛点，置 $X'_{ij}=\overline{\{x_{ij}\}}$。我们证明，取所有不与 $f^{-1}(y)$ 相交的 $X'_{ij}$ 的并，它在 $X$ 中的补集 $U$ 就满足要求；$U$ 显然是 $f^{-1}(y)$ 的开邻域。事实上，$f$ 的限制 $f|U:U\to Y$ 为有限型开态射（I，6.3.5）。对每一对满足 $x_{ij}\in U$ 的 $(i,j)$，$x_{ij}$ 为 $U\cap f^{-1}(y_i)$ 的极大点。将（13.1.1）用于 $f$ 的限制 $X'_{ij}\to Y_i=\overline{\{y_i\}}$（并用（I，5.2.2）与（1.5.4）），可知 $X'_{ij}\cap f^{-1}(y)$ 的所有不可约分支的维数均不小于 $\dim(X'_{ij}\cap f^{-1}(y_i))$。把（14.2.3）用于 $f$ 的限制 $f^{-1}(Y_i)\to Y_i$，后者由（14.1.2）为开态射。于是对每个 $i$，$f^{-1}(y)$ 都是各 $X'_{ij}\cap f^{-1}(y)$（$1\leq j\leq m_i$）的不可约分支的并。由此 $\dim(f^{-1}(y))\geq\dim(U\cap f^{-1}(y_i))$。又因 $f|U$ 为开态射，由（14.2.4）有 $\dim(f^{-1}(y))\leq\dim(f^{-1}(y_i)\cap U)$。对 $f|U$ 应用（i）即得结论。\transnote{原印先置 $X'_{ij}$，后文把这同一闭包印作 $X_{ij}$；此处统一沿用定义的记号。}
+
+\egas{14.2.7}{注}
+（13.2.12，iii）的例子表明，在（14.2.5）或（14.2.6，ii）的假设下，结论中的函数 $z\mapsto\dim(f^{-1}(z))$ 不能换成 $z\mapsto E(z)$。事实上，在该例中 $f$ 固有且平坦（从而普遍开，见（2.4.6）），而 $f^{-1}(y_0)$ 的唯一一点的任一邻域都含 $f^{-1}(\eta)$ 的各不可约分支的泛点。
+
+% 物理203／原印204
+\subsection{普遍开态射}
+\egap{14.3.1}
+回顾（2.4.2），称态射 $f:X\to Y$ 为普遍开，是说对每个态射 $g:Y'\to Y$，态射 $f_{(Y')}:X_{(Y')}\to Y'$ 都开。实际上，只须对每个 $e$ 在 $Y'=Y[T_1,\ldots,T_e]$ 时成立（8.10.2）。所以，若 $Y$ 局部诺特，只须对一切局部诺特的 $Y'$ 成立。
+
+\egas{14.3.2}{命题}
+设 $f:X\to Y$ 为预概形态射。若 $f$ 普遍开，则对每个态射 $g:Y'\to Y$（$Y'$ 不可约），$X_{(Y')}$ 的每个不可约分支在 $f'=f_{(Y')}:X_{(Y')}\to Y'$ 下的像均在 $Y'$ 中稠密。反之，若对每个不可约的 $Y'$ 与每个有限型态射 $g:Y'\to Y$ 都有此性质，且 $f$ 局部有限表示，则 $f$ 普遍开。
+
+事实上，若 $f$ 普遍开，则由（1.10.4）它满足所述条件。反之，设 $f$ 局部有限表示。我们证明，对每个整数 $e$，置 $Y''=Y[T_1,\ldots,T_e]$ 后，$f_{(Y'')}$ 为开态射。设 $Y'$ 为 $Y''$ 的一个闭子预概形，其底空间为 $Y''$ 的不可约闭子集。复合态射 $Y'\to Y''\to Y$ 有限型，所以由假设，$X_{(Y')}$ 的每个不可约分支均支配 $Y'$。再由（1.10.4），$f_{(Y'')}$ 为开态射。
+
+本命题表明，在这里所考虑的情形，（III，4.3.9）的定义同（2.4.2）所给的普遍开态射的一般定义一致。
+
+相应于在一点处开的态射（14.1.1），还有如下概念。
+
+\egas{14.3.3}{定义}
+设 $f:X\to Y$ 为预概形态射，$x\in X$。若对每个态射 $g:Y'\to Y$，置 $X'=X\times_Y Y'$ 后，$f'=f_{(Y')}:X'\to Y'$ 在 $X'$ 中投影到 $X$ 上的点 $x$ 的每一点 $x'$ 处都开，则称 $f$ \emph{在点 $x$ 处普遍开}。
+
+\egas{14.3.3.1}{注}
+（i）沿用（8.10.1）的记号，其论证表明，若 $x\in X$，$x_\lambda$ 是它在 $X_\lambda$ 中的投影，且对每个 $\mu\geq\lambda$，$f_\mu$ 在 $x_\mu$ 处开，则 $f$ 在 $x$ 处开。只须考虑含 $x$ 的开集 $U$，并注意由假设 $f_\mu(U_\mu)$ 是 $f_\mu(x_\mu)$ 的邻域，因而 $f(v_\mu^{-1}(U_\mu))$ 是 $f(x)$ 的邻域。由此，（8.10.2）中的“普遍开”换成“在点 $x$ 处普遍开”，而“开态射”换成“在 $X_n$ 中投影到 $X$ 的点 $x$ 的每一点 $x_n$ 处开的态射”，所得命题仍成立。只须在证明中限于含这样的一个 $x_n$ 的开集 $V$。
+
+（ii）对态射 $f:X\to Y$，将（14.1.4）中的“开”换成“普遍开”，其结论仍成立。事实上，若 $f$ 在一点 $x\in f^{-1}(y)$ 处并非普遍开，则存在态射 $Y'\to Y$ 与 $X'$ 中投影到 $x$ 的点 $x'$，使 $f'$ 在 $x'$ 处不开。
+% 物理204／原印205
+置 $y'=f'(x')$。投影 $f'^{-1}(y')\to f^{-1}(y)$ 是开态射（2.4.10）。由（14.1.4），$x'$ 在 $f'^{-1}(y')$ 中有一个邻域 $V'$，使 $f'$ 在其中各点处都不开。因此 $f$ 在 $V'$ 于 $f^{-1}(y)$ 中的像的各点处都不是普遍开的，而这个像是 $x$ 在 $f^{-1}(y)$ 中的邻域。
+
+\egas{14.3.4}{命题}
+（i）设 $f:X\to Y$、$g:Y\to Z$ 为两个态射，$x\in X$，$y=f(x)$。若 $f$ 在 $x$ 处普遍开且 $g$ 在 $y$ 处普遍开，则 $g\circ f$ 在 $x$ 处普遍开。反之，若 $g\circ f$ 在 $x$ 处普遍开，则 $g$ 在 $y$ 处普遍开。
+
+（ii）若 $f:X\to Y$ 是在 $x\in X$ 处普遍开的 $S$-态射，则对任一基变换 $S'\to S$，态射 $f_{(S')}:X_{(S')}\to Y_{(S')}$ 在 $X_{(S')}$ 中位于 $x$ 上方的每一点处均普遍开。
+
+（iii）$f:X\to Y$ 在 $x\in X$ 处普遍开的充要条件是 $f_{\mathrm{red}}$ 在该点普遍开。
+
+（iv）设 $f:X\to Y$ 局部有限表示，$x\in X$，$y=f(x)$。置
+$Y_1=\Spec(\OO_y)$、$X_1=X\times_Y Y_1$、$f_1=f_{(Y_1)}$。
+则 $f$ 在 $x$ 处普遍开的充要条件是 $f_1$ 在 $x$ 处普遍开（回顾（I，3.6.5），$X_1$ 典范地等同于 $X$ 的子空间）。
+
+（ii）是定义（14.3.3）的直接推论。由定义，证明（i）只须在每一处都去掉“普遍”二字，此时结论由（14.1.2）得出。（iii）由（ii）及典范态射 $X_{\mathrm{red}}\to X$ 满射得出。最后，（iv）的必要性显然。反之，若条件成立，取任意态射 $g:Y'\to Y$，置 $X'=X_{(Y')}$、$f'=f_{(Y')}$。以 $x'$ 记 $X'$ 中位于 $x$ 上方的一点。$f'$ 局部有限表示，故要证明它在 $x'$ 处开，只须用判据（1.10.3，b）。置 $y'=f'(x')$、$Y'_1=\Spec(\OO_{y'})$、$X'_1=X'\times_{Y'}Y'_1$、$f'_1=f'_{(Y'_1)}$。因 $g(y')=y$，复合态射 $Y'_1\to Y'\xrightarrow{g}Y$ 有分解 $Y'_1\to Y_1\to Y$（I，2.4.4），故 $X'_1=X_1\times_{Y_1}Y'_1$ 且 $f'_1=(f_1)_{(Y'_1)}$。根据假设，$f'_1$ 在 $x'$ 处开，再由（1.10.3）立即得所求。
+
+\egas{14.3.5}{命题}
+设 $X,Y$ 为预概形，$f:X\to Y$ 为态射，$x\in X$。设 $(Y_i)_{1\leq i\leq n}$ 是 $Y$ 的一族局部有限的闭子预概形，各 $Y_i$ 的并为整个空间 $Y$。若对每个满足 $f(x)\in Y_i$ 的 $i$，$f$ 的限制 $f^{-1}(Y_i)\to Y_i$ 在 $x$ 处普遍开，则 $f$ 在 $x$ 处普遍开。
+
+由定义，这归结到对在一点处开的态射所得的相应命题（14.1.2，ii）。
+
+\egas{14.3.6}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射。要使 $f$ 在 $x\in X$ 处普遍开，充要条件如下。对任一态射 $g:Y'\to Y$，其中 $Y'=\Spec(A)$ 为离散赋值环的谱，且 $Y'$ 的闭点 $y'$ 的像 $g(y')$ 等于 $y=f(x)$；对 $X'=X\times_Y Y'$ 中投影到 $X$ 与 $Y'$ 分别为 $x$ 与 $y'$ 的每一点 $x'$，存在 $x'$ 在 $X'$ 中的一个泛化点 $z'$，其在 $Y'$ 中的投影为 $Y'$ 的泛点（换言之，$X'$ 有一个含 $x'$ 且支配 $Y'$ 的不可约分支）。
+% 物理205／原印206
+
+此外，在上述条件中，只须考虑 $A$ 完备、其剩余域代数闭且 $x'$ 在 $k(y')$ 上有理的情形。
+
+当 $Y'$ 如陈述中所设时，由 $f'$ 必须在 $x'$ 处开及判据（1.10.3）可知条件必要。为证充分性，取有限型态射 $Y''\to Y$，置 $X''=X\times_Y Y''$、$f''=f_{(Y'')}:X''\to Y''$，取 $X''$ 中在 $x$ 上方的一点 $x''$。\transnote{原印第206页此处写 $g:Y''\to U$，未指定 $U$，下文纤维积在 $Y$ 上取。这里直接取 $Y''\to Y$；也可先取 $y$ 的开邻域 $U\subseteq Y$。}置 $y''=f''(x'')$，取 $y''$ 在 $Y''$ 中异于自身的泛化点 $t$。因 $Y''$ 局部诺特，由（II，7.1.9）及（$0_{\mathrm{III}}$，10.3.1），存在概形 $Y'=\Spec(A)$ 和态射 $g:Y'\to Y''$，其中 $A$ 为完备离散赋值环，其剩余域为 $k(x'')$ 的一个代数闭包。若 $s$ 与 $y'$ 分别为 $Y'$ 的泛点与闭点，则 $g(s)=t$、$g(y')=y''$。于是 $X'=X\times_Y Y'=X''\times_{Y''}Y'$ 中有一个点 $x'$，它在 $X''$ 与 $Y'$ 中的投影分别为 $x''$ 与 $y'$，并在 $k(y')$ 上有理（I，3.4.9）。由假设，$x'$ 在 $X'$ 中有一个泛化点 $z'$ 在 $Y'$ 中的投影为 $s$。以 $z''$ 记 $z'$ 在 $X''$ 中的投影，则 $z''$ 是 $x''$ 的泛化点，它在 $Y''$ 中的投影为 $t$。\transnote{原印将末一符号写成 $t''$；前文取定的是 $t$。}由（1.10.3），$f''$ 在 $x''$ 处开，从而由（14.3.3.1，i），$f$ 在 $x$ 处普遍开。
+
+\egas{14.3.7}{推论}
+沿用（14.3.6）的记号。
+
+（i）给定 $y\in Y$，$f$ 在 $f^{-1}(y)$ 的所有点处普遍开的充要条件是，对每个态射 $g:Y'\to Y$，其中 $Y'$ 为离散赋值环的谱，且其闭点 $y'$ 满足 $g(y')=y$，$X'=X\times_Y Y'$ 的每个不可约分支都支配 $Y'$。
+
+（ii）$f$ 普遍开的充要条件是，对每个态射 $g:Y'\to Y$，其中 $Y'$ 为离散赋值环的谱，$X'=X\times_Y Y'$ 的每个不可约分支都支配 $Y'$。
+
+显然只须证（i）。（i）的必要性由（14.3.2）得出，充分性由（14.3.6）得出。
+
+\egas{14.3.8}{命题}
+设 $Y$ 为局部诺特、不可约、正则的一维预概形（例如戴德金环的谱），$f:X\to Y$ 为局部有限型态射，$y\in Y$。以下条件等价。
+
+a）$f_{\mathrm{red}}$ 在 $f^{-1}(y)$ 的每一点处平坦。
+
+b）$f$ 在 $f^{-1}(y)$ 的一个邻域内普遍开。\transnote{第三分册原印第206页作 $(f^{-1}y)$。按第四分册勘误清单三A对（14.3.8）的订正，改为 $f^{-1}(y)$。}
+
+c）$f$ 在 $f^{-1}(y)$ 的一个邻域内开。
+
+d）$X$ 的每个与 $f^{-1}(y)$ 相交的不可约分支都支配 $Y$。
+
+由于 $f_{\mathrm{red}}$ 局部有限型（1.3.4），由（11.1.1），a）蕴含 $f_{\mathrm{red}}$ 在 $f^{-1}(y)$ 的一个邻域内平坦。对这个邻域应用（2.4.6），即见 a）蕴含 b）。b）蕴含 c）显然，而将（1.10.4）用于 $f^{-1}(y)$ 的一个邻域就知 c）蕴含 d）。还须证 d）蕴含 a）。由（1.3.4），显然可设 $X$ 约化。问题又在 $X,Y$ 上均为局部的，故可设 $Y=\Spec(A)$、$X=\Spec(B)$ 仿射。若 $X_i$（$1\leq i\leq n$）为 $X$ 的以各不可约分支为底空间的整闭子预概形，
+% 物理206／原印207
+则对每个 $x\in X$，因 $\OO_{X,x}$ 约化，它是各 $\OO_{X_i,x}$ 的直积的子环。在 $y=f(x)$ 时，只须证明每个 $\OO_{X_i,x}$ 均为无挠 $\OO_y$-模，因而 $\OO_{X,x}$ 也是无挠 $\OO_y$-模。若 $y$ 为闭点，由假设 $\OO_y$ 为一维正则局部环，即离散赋值环（II，7.1.6），故由（$0_{\mathrm I}$，6.3.4），$\OO_{X,x}$ 为平坦 $\OO_y$-模。\transnote{原印在此直接说 $\dim\OO_y=1$。若 $y$ 是 $Y$ 的泛点，$\OO_y$ 是域，平坦性已自动成立。直积中只需取含 $x$ 的那些 $X_i$。}写 $X_i=\Spec(B_i)$，$B_i$ 为整环。由 d），对于含所考察点 $x\in f^{-1}(y)$ 的分支，同态 $A\to B_i$ 为单射（I，1.2.7）。于是 $B_i$ 为无挠 $A$-模，$\OO_{X_i,x}$ 更是无挠 $\OO_y$-模。
+
+\egas{14.3.9}{注}
+（i）（14.3.8）中 $Y$ 正则的假设不能略去。沿用（11.7.5）的记号，取 $Y=\Spec(A)$、$X=\Spec(\overline A)$。则 $f:X\to Y$ 为有限满态射。因为 $A$ 与 $\overline A$ 都是一维局部整环，由（1.10.4）立即可知 $f$ 为开态射。然而（11.7.5）表明 $f$ 不是普遍开的，更不是平坦的。若取 $Y$ 为一条有“普通二重点”的代数曲线在其二重点处的局部概形，$X$ 为 $Y$ 的正规化，也可得到相似的例子。
+
+（ii）（14.1.3，i）的例子表明，态射在其上普遍开的点在 $X$ 中组成的集合未必开；在该例中，$f$ 在它为开的所有点上都是普遍开的。上面（i）中的 $f:X\to Y$ 同样表明，态射在其上普遍开的点集未必闭，因为显然除一个点外，$f$ 在 $X$ 的所有点上均普遍开（甚至是局部同构）。态射在其上普遍开的点集是否局部可构造，是值得研究的问题。
+
+下面两个命题由 M. 阿廷向我们指出。
+
+\egas{14.3.10}{引理}
+设 $A$ 为赋值环（未必为离散赋值环），$k$ 为其剩余域，$K$ 为其分式域，置 $S=\Spec(A)$。设 $X$ 为不可约预概形，$f:X\to S$ 为有限型支配态射；令 $X_0=X\otimes_A k$（相应地，$X_1=X\otimes_A K$）为 $f$ 在 $S$ 的闭点（相应地，泛点）处的纤维。若 $X_0\ne\varnothing$，则 $\dim(X_0)=\dim(X_1)$。
+
+只须考虑 $X$ 仿射的情形：必要时以一个仿射开集代替 $X$，使它含 $X_0$ 的一个维数最大的不可约分支的泛点，并用（4.1.1.3）。置 $n=\dim(X_0)\geq0$。由（13.3.1.1），$X_0$ 在 $X$ 中有一个邻域 $U$，并有拟有限 $S$-态射
+$g:U\to Z=S[T_1,\ldots,T_n]$，使限制态射
+$g_0:U_0=U\cap X_0\to Z_0=\Spec(k[T_1,\ldots,T_n])$
+有限且满。作基变换 $\Spec(K)\to S$ 并限制到 $X_1$ 的开集 $U_1=U\cap X_1$，便得拟有限态射 $g_1:U_1\to Z_1=\Spec(K[T_1,\ldots,T_n])$。因 $U_1$ 在 $X_1$ 中稠密，有 $\dim(U_1)=\dim(X_1)$（4.1.1.3）；故由（4.1.2），只须证 $g_1$ 支配。反设不然，则有 $K[T_1,\ldots,T_n]$ 中的非零多项式 $F_1$，满足 $g_1(U_1)\subseteq V(F_1)$。以 $\omega$ 记 $K$ 上与 $A$ 对应的赋值，以 $(a_\alpha)$ 记 $F_1$ 的系数族。将 $F_1$ 乘以 $K$ 的一个非零元素，可设 $\inf_\alpha\omega(a_\alpha)=0$。换言之，$F_1$ 来自（并等同于）一个多项式 $F\in A[T_1,\ldots,T_n]$，其在 $k[T_1,\ldots,T_n]$ 中的像 $F_0$ 非零。考虑 $Z$ 的闭集 $V(F)$。有 $V(F)\cap Z_1=V(F_1)$，而 $U_1$ 因含 $X$ 的泛点而在 $U$ 中稠密，故 $g(U)\subseteq V(F)$。
+% 物理207／原印208
+特别地，$g_0(U_0)\subseteq V(F)\cap Z_0=V(F_0)$。然而 $F_0\ne0$，所以 $V(F_0)$ 为 $Z_0$ 的真闭子集，与 $g_0$ 满射矛盾。证毕。
+
+\egas{14.3.11}{命题}
+设 $f:X\to S$ 为有限型态射，$(g_\lambda)_{\lambda\in L}$ 是一族普遍开态射 $g_\lambda:Y_\lambda\to S$。对每个 $\lambda\in L$，设 $u_\lambda:Y_\lambda\to X$ 为 $S$-态射。对每个 $s\in S$，置 $X_s=X\times_S\Spec(k(s))$、$(Y_\lambda)_s=Y_\lambda\times_S\Spec(k(s))$，设 $(u_\lambda)_s:(Y_\lambda)_s\to X_s$ 为从 $u_\lambda$ 作基变换所得的态射 $u_\lambda\times 1$。以 $Z(s)$ 记各集合 $(u_\lambda)_s((Y_\lambda)_s)$ 的并在 $X_s$ 中的闭包，置 $d(s)=\dim(Z(s))$。则对 $s\in S$ 的每个泛化点 $s'$，有 $d(s)\leq d(s')$。
+
+由（II，7.1.4）知，存在赋值环 $A'$ 与态射 $h:S'=\Spec(A')\to S$，使得若 $a,b$ 分别为 $S'$ 的闭点与泛点，则 $h(a)=s$、$h(b)=s'$。又投影态射 $p:X_s\otimes_{k(s)}k(a)\to X_s$ 为满射且为开态射（2.4.10），故 $X_s$ 是 $X_s\otimes_{k(s)}k(a)$ 对一个开等价关系的商空间。于是对 $X_s$ 的每个子集 $M$，有 $p^{-1}(\overline M)=\overline{p^{-1}(M)}$（布尔巴基，《一般拓扑》，第I章，第4版，§5，第3目，命题7）。对 $X_{s'}$ 同理。结合（I，3.4.8）、（4.2.7）以及各 $g_\lambda$ 普遍开，可将命题归结到基变换 $S'\to S$ 后的情形。故设 $S'=S$，$s$ 为 $S$ 的闭点，$s'$ 为泛点。因为 $g_\lambda$ 开，$Y_\lambda$ 的每个不可约分支均支配 $S$（1.10.4），所以该分支的泛点是 $(Y_\lambda)_{s'}$ 的一个极大点。以 $Z$ 记 $Z(s')$ 在 $X$ 中的闭包，则 $u_\lambda(Y_\lambda)\subseteq Z$，从而 $(u_\lambda)_s((Y_\lambda)_s)\subseteq Z_s=Z\cap X_s$。换言之，$Z(s)\subseteq Z_s$，故 $\dim Z(s)\leq\dim Z_s$。取 $X$ 中以 $Z$ 的任一不可约分支为底空间的约化子预概形，对之应用（14.3.10），得 $\dim Z_s\leq\dim Z_{s'}$（这里写不等号，是因为 $Z$ 可能有与 $X_s$ 不相交的不可约分支）。另一方面，$Z(s')$ 按定义在 $X_{s'}$ 中闭，故 $Z_{s'}=Z(s')$，命题得证。
+
+\egas{14.3.12}{注}
+M. 阿廷所考虑的是对所有 $\lambda$ 均有 $Y_\lambda=S$ 的情形，即 $(u_\lambda)$ 是 $X$ 的一族 $S$-截面的情形。另一种有用的情形是族 $(u_\lambda)$ 只有一个成员。实际上，总能归结到这种情形：取各 $Y_\lambda$ 的和预概形 $Y$，及态射 $g:Y\to S$、$u:Y\to X$，使它们在各 $Y_\lambda$ 上的限制分别为 $g_\lambda,u_\lambda$ 即可。
+
+\egas{14.3.13}{命题}
+设 $f:X\to Y$ 为局部有限型态射，$y\in Y$，$x$ 为纤维 $X_y=X\times_Y\Spec(k(y))$ 的一个极大点。考虑下列条件。
+
+a）$f$ 在 $x$ 处普遍开（或者说在 $X_y$ 中以 $x$ 为泛点的不可约分支的所有点处普遍开，见（14.3.3.1，ii））。
+
+b）对 $Y$ 的每个含 $y$ 的不可约分支 $Y_0$，存在含 $x$ 且支配 $Y_0$ 的 $X$ 的一个不可约分支 $Z$，使得
+\[
+ \dim_x(X_y)=\dim_x(Z\cap X_y)=\dim(Z\cap X_\eta),
+\]
+其中 $\eta$ 为 $Y_0$ 的泛点（因而 $Z$ 在 $x$ 处于 $Y_0$ 上等维，见（13.2.2））。
+
+% 物理208／原印209
+b$'$）对 $x$ 在 $X$ 中的每个开邻域 $U$ 及 $y$ 的每个泛化点 $y'$，都有
+\[
+ \dim(U\cap X_{y'})\geq\dim_x(U\cap X_y).
+\]
+
+则有 a）$\Rightarrow$ b）$\Leftrightarrow$ b$'$）。
+
+为证 b）蕴含 b$'$），注意 $y'$ 属于 $Y$ 中含 $y$ 的某个不可约分支 $Y_0$，设其泛点为 $\eta$。取 b）中的 $Z$，注意 $Z$ 的泛点（也是 $Z\cap X_\eta$ 的泛点，见（$0_{\mathrm I}$，2.1.8））属于 $U$。则 $\dim(U\cap X_{y'})\geq\dim(U\cap Z\cap X_{y'})$；又由（13.1.6），$\dim(U\cap Z\cap X_{y'})\geq\dim(Z\cap X_\eta)$。由（4.1.1.3）知 $\dim_x(U\cap X_y)=\dim_x(X_y)$，故得 b$'$）。
+
+为证 b$'$）蕴含 b），先以 $f^{-1}(Y_0)$ 代替 $X$，故可设 $Y_0=Y$。又因 $\dim_x(U\cap X_y)=\dim_x(X_y)$（4.1.1.3），只须考虑 $X$ 与 $Y$ 仿射的情形。这时诺特预概形 $X_\eta$ 只有有限多个不可约分支 $W_i$。取那些不含 $x$ 的 $\overline{W_i}$（在 $X$ 中的闭包）的并，则其补集是 $x$ 的一个开邻域 $V$。以 $V$ 代替 $X$，可设对所有 $i$ 均有 $x\in\overline{W_i}$（由 b$'$）有 $\dim(V\cap X_\eta)\geq0$，故 $x$ 至少属于一个 $\overline{W_i}$）。此外，各 $\overline{W_i}$ 恰为 $X$ 中支配 $Y$ 的不可约分支（$0_{\mathrm I}$，2.1.8）。若对所有这些分支 $Z$ 均有 $\dim(Z\cap X_\eta)<\dim_x(X_y)$，便有 $\dim(X_\eta)<\dim_x(X_y)$，与 b$'$）矛盾。此时由（13.1.6）得 $\dim_x(Z\cap X_y)=\dim(Z\cap X_\eta)$。
+
+还须证明 a）蕴含 b$'$）。由（II，7.1.4），并考虑到假设与结论在基变换下的不变性（由（4.2.7）），可设 $Y$ 是赋值环的谱，$y$ 为其闭点，$y'$ 为其泛点，且 $U=X$。由 $f$ 在 $x$ 处开，$X$ 有一个含 $x$ 且支配 $Y$ 的不可约分支 $Z$（1.10.3）。对 $x$ 在 $Z$ 中的一个邻域应用（14.3.10），得 $\dim(Z\cap X_{y'})=\dim_x(Z\cap X_y)$。又 $x$ 在 $X_y$ 中极大，故 $Z\cap X_y$ 包含 $X_y$ 的以 $x$ 为泛点的不可约分支，于是 $\dim_x(Z\cap X_y)=\dim_x(X_y)$。另一方面，$\dim(X_{y'})\geq\dim(Z\cap X_{y'})$，由此得 b$'$）。
+
+\noindent\textit{译者校记。}
+原印 b）$\Rightarrow$ b$'$）的证明在应用（13.1.6）时用到了 $U\cap Z\cap X_{y'}\ne\varnothing$，而（13.1.6）只对已经存在的纤维中的点给出维数下界。按本命题印出的假设，这一交集可能为空。设 $k$ 为域，$B=k[u,v]$，$I=(v,u(u-1))B$，置 $A=k+I\subset B$。令 $X=\Spec(B)$、$Y=\Spec(A)$，$f:X\to Y$ 为自然态射。因 $B/I\simeq k\times k$、$A/I=k$ 作对角嵌入，$B=A+Au$，故 $f$ 有限。又因 $vB\subset I\subset A$，有 $A_v=B_v$，故 $f$ 双有理。两空间均不可约。取 $y\in Y$ 为极大理想 $I$，取纤维 $X_y$ 的点 $x=(u,v)$；该纤维恰由 $(u,v)$ 与 $(u-1,v)$ 两点组成。令 $Z=X$、$Y_0=Y$，则 b）中的三个维数都为零。现在取 $y'$ 对应于 $A$ 的素理想 $(u-1)B\cap A\subset I$（包含关系可在点 $(1,0)$ 处取值验证）。这是 $y$ 的泛化点；又 $v$ 不属于此素理想，故由 $A_v=B_v$ 知 $X_{y'}$ 只有点 $(u-1)B$。但 $U=D(u-1)$ 含 $x$，与 $X_{y'}$ 不交，故 b$'$）不成立。此处保留原印的蕴含式和原证明，以上反例针对其中 b）蕴含 b$'$）这一步。
+
+\egas{14.3.14}{注}
+我们不知道，在（14.3.13）中，若将 a）换成较弱的假设“$f$ 在 $x$ 处开”，结论是否仍成立。容易证明，只须处理如下情形：$Y$ 为局部整环的谱，其泛点为孤立点，而 $X$ 是向量丛 $Y[T]$ 的闭子预概形。
+
+% EGAIV.3.pdf 物理208／原印209，接（14.3.14）。
+\subsection{普遍开态射的谢瓦莱判据}
+\egas{14.4.1}{定理}
+设 $f:X\to Y$ 为局部有限表示态射，$y\in Y$，$x$ 为纤维 $X_y=X\times_Y\Spec(k(y))$ 的极大点。假设 $y$ 几何单支，则下列条件等价。
+
+a）$f$ 在 $x$ 处普遍开（亦即在以 $x$ 为泛点的 $X_y$ 的不可约分支的每一点处普遍开，见（14.3.3.1，ii））。
+
+b）若 $Y_0$ 为 $Y$ 的包含 $y$ 的唯一不可约分支，$\eta$ 为其泛点，则 $X$ 有包含 $x$ 且支配 $Y_0$ 的不可约分支 $Z$，满足 $\dim_x(Z\cap X_y)=\dim(Z\cap X_\eta)$（即 $Z$ 在 $x$ 处相对于 $Y_0$ 等维，见（13.2.2））。
+
+$\mathrm b'$）对 $x$ 在 $X$ 中的每个开邻域 $U$ 及 $y$ 的每个泛化 $y'$，有 $\dim(U\cap X_{y'})\ge\dim_x(U\cap X_y)$。
+
+若 $Y$ 还局部诺特，这些条件又等价于：
+
+c）$f$ 在点 $x$ 处开。
+
+\noindent\textit{作者后出勘误（第四分册清单三B，第37项）。}原印假设“局部有限型”，改为“局部有限表示”。原陈述即使在 $f:X\to Y$ 为闭浸入、$X$ 只含 $Y$ 的一个（闭）点 $y$、且 $\OO_{Y,y}$ 为域时也不正确。确有环 $A$ 使 $Y=\Spec(A)$ 紧、全不连通而无孤立点，$A$ 的每一素理想 $\mathfrak p$ 都极大，且 $A_{\mathfrak p}$ 为域（布尔巴基，《交换代数》，第II章，§4，习题16、17）。显然闭浸入 $\{y\}\to Y$ 不是开态射，但满足（14.4.1）的条件 b）和 $\mathrm b'$）。
+
+% 物理209／原印210
+先注意，因 $(\OO_y)_{\mathrm{red}}$ 为整环，只有一个不可约分支 $Y_0$ 包含 $y$。b）与 $\mathrm b'$）等价及 a）蕴含 $\mathrm b'$）由（14.3.13）得出。若 $Y$ 局部诺特，（14.2.3）已说明 c）蕴含 b）。故只须证明，当 $y$ 几何单支时 b）蕴含 a）。\transnote{原印在此援引（14.3.13）的全部蕴含。该条末的译者校记涉及一般底上的 b）$\Rightarrow$ b$\,^{\prime}$）；这里若有后文在几何单支假设下所证的 b）$\Rightarrow$ a），与前条的 a）$\Rightarrow$ b$\,^{\prime}$）$\Rightarrow$ b）合用，便能闭合本定理的三个蕴含。}
+
+\egas{14.4.1.1}{引理}
+设 $Y$ 为预概形，$Y'=Y[T_1,\ldots,T_n]$，$y'\in Y'$，$y$ 为它在 $Y$ 中的像。若 $Y$ 在 $y$ 处几何单支，则 $Y'$ 在 $y'$ 处几何单支。
+
+事实上，对每个 $y\in Y$，$\Spec(k(y)[T_1,\ldots,T_n])$ 在 $k(y)$ 上几何正则（$0$，17.3.7），故结构态射 $Y'\to Y$ 光滑（6.8.1）。应用（11.3.14）即可。
+
+\egas{14.4.1.2}{引理}
+设 $A$ 为单支局部整环，$B$ 为包含 $A$ 且在 $A$ 上整的整环，$\mathfrak n$ 为 $B$ 中位于 $A$ 的极大理想 $\mathfrak m$ 之上的素理想。则态射 $\Spec(B_{\mathfrak n})\to\Spec(A)$ 为满射；亦即，对 $A$ 的任一素理想 $\mathfrak p$，存在 $B$ 的素理想 $\mathfrak q$ 使得 $\mathfrak q\subseteq\mathfrak n$ 且 $\mathfrak q\cap A=\mathfrak p$。
+
+以 $K,L$ 分别记 $A,B$ 的分式域，$A'$ 记 $A$ 的整闭包，$B'$ 记 $L$ 中由 $A'$ 与 $B$ 生成的子环。于是有典范单射的交换图
+\[
+ \begin{tikzcd} B \arrow[r] & B'\\ A \arrow[r]\arrow[u] & A'\arrow[u]\end{tikzcd}
+\]
+由于 $B'$ 在 $B$ 上整，存在 $B'$ 的素理想 $\mathfrak n'$ 使 $\mathfrak n'\cap B=\mathfrak n$（布尔巴基，《交换代数》，第V章，§2，第1目，定理1）。同理 $\Spec(A')\to\Spec(A)$ 满射。因为 $A$ 单支，$A'$ 为局部环，故位于 $\mathfrak m$ 之上的 $\mathfrak n'\cap A'$ 必为 $A'$ 的唯一极大理想 $\mathfrak m'$。依科恩--塞登贝格第二定理（同上，§2，第4目，定理3），$\Spec(B'_{\mathfrak n'})\to\Spec(A')$ 满射，复合 $\Spec(B'_{\mathfrak n'})\to\Spec(A')\to\Spec(A)$ 也满射。但该复合亦即 $\Spec(B'_{\mathfrak n'})\to\Spec(B_{\mathfrak n})\to\Spec(A)$，故 $\Spec(B_{\mathfrak n})\to\Spec(A)$ 满射。
+
+现在回到（14.4.1）中 b）蕴含 a）的证明。由（14.3.3.1，i），只须证明对每个整数 $n\ge0$ 及 $X'=X[T_1,\ldots,T_n]$ 中位于 $x$ 上的每个点 $x'$，由基变换所得 $f':X'\to Y'=Y[T_1,\ldots,T_n]$ 在 $x'$ 处开。由（14.4.1.1）、（2.3.4）及（4.2.7），遂归结到证明 $f$ 在 $x$ 处开。此外显然只须证明 $f$ 在以 $Z$ 为底空间的一个闭子预概形上的限制在 $x$ 处开（14.1.2，iii），故可设 $X=Z$ 不可约。用 $x$ 的一个使 $V\cap X_y$ 不可约的开邻域 $V$ 代替 $X$，由（13.3.1）可设 $f$ 分解为 $X\xrightarrow{g}Y''=Y[T_1,\ldots,T_m]\to Y$，其中 $g$ 拟有限、支配且局部有限型。结构态射 $Y''\to Y$ 为开态射（2.4.6），故只须证 $g:X\to Y''$ 在点 $x$ 处开。又由（14.4.1.1），$g(x)$ 为 $Y''$ 的几何单支点。于是只须证明下列引理。
+
+% 物理210／原印211
+\egas{14.4.1.3}{引理}
+设 $X,Y$ 为两个不可约预概形，$f:X\to Y$ 为局部拟有限、局部有限表示且支配的态射。若 $x\in X$ 满足 $y=f(x)$ 为 $Y$ 的单支点，则 $f$ 在点 $x$ 处开。\transnote{原印为“局部拟有限且支配”。此处采用作者后出勘误清单三B第38项。}
+
+只须证明 $f(\Spec(\OO_{X,x}))=\Spec(\OO_{Y,y})$（1.10.3）。作基变换 $\Spec(\OO_{Y,y})\to Y$，可设 $Y=\Spec(A)$，其中 $A$ 为局部环而 $y$ 为 $Y$ 的闭点（由（I，3.6.5）与（$0_{\mathrm I}$，2.1.8）知 $X\times_Y\Spec(\OO_{Y,y})$ 不可约）。以 $f_{\mathrm{red}}$ 代 $f$，可设 $X,Y$ 约化，从而为整预概形。必要时分别以 $x,y$ 的仿射邻域代替 $X,Y$，可设 $f$ 分解为 $X\xrightarrow{j}X_1\xrightarrow{g}Y$，其中 $j$ 为开浸入，$g$ 为有限态射（且显然支配），见（8.12.9）。由于 $X,X_1$ 仿射，$j$ 仿射，故分离且拟紧，从而分解为 $X\xrightarrow{u}X_2\xrightarrow{h}X_1$，其中 $X_2$ 是 $X$ 在 $j$ 下的闭像，$h$ 是典范嵌入，$u$ 是开浸入（I，9.5.3）。因此可设 $X_1$ 为整概形，即 $X_1=\Spec(B)$，其中 $B$ 是有限的整 $A$-代数，因 $g$ 支配，它包含 $A$。以 $\mathfrak n$ 记 $B$ 中对应于 $x$ 的素理想。由 $A$ 单支及（14.4.1.2），$\Spec(B_{\mathfrak n})\to\Spec(A)$ 满射，即 $\Spec(\OO_{X,x})\to\Spec(\OO_{Y,y})$ 满射。证毕。
+
+\egas{14.4.2}{推论}
+设 $f:X\to Y$ 为局部有限表示态射，$y$ 为 $Y$ 的几何单支点，$\eta$ 为包含 $y$ 的唯一不可约分支 $Y_0$ 的泛点。下列条件等价。\transnote{原印为“局部有限型”。依清单三B第39项订正。}
+
+a）$f$ 在 $X_y$ 的所有点处普遍开（等价地，在 $X_y$ 的极大点处普遍开，见（14.3.3.1，ii））。
+
+b）对每个 $x\in X_y$，$X$ 有一个包含 $x$、在 $x$ 处相对于 $Y$ 等维的不可约分支 $Z$（13.2.2）。
+
+$\mathrm b'$）对每个 $x\in X_y$ 及 $x$ 在 $X$ 中的每个开邻域 $U$，有 $\dim(U\cap X_\eta)\ge\dim_x(U\cap X_y)$。
+
+$\mathrm b''$）对 $X$ 的每个开集 $U$，有 $\dim(U\cap X_\eta)\ge\dim(U\cap X_y)$。
+
+若 $Y$ 还局部诺特，这些条件又等价于：
+
+c）$f$ 在 $X_y$ 的每一点处开（等价地，在 $X_y$ 的极大点处开，见（14.3.3.1，ii））。
+
+% 物理211／原印212
+当 $Y$ 局部诺特时，a）与 c）的等价性由（14.4.1）得出。将 b）或 $\mathrm b'$）用于 $X_y$ 的极大点，再由（14.3.3.1，ii）得 a）。最后 $\mathrm b'$）与 $\mathrm b''$）等价，因为 $\dim(U\cap X_y)=\sup_{x\in X_y}\dim_x(U\cap X_y)$。只须证 a）蕴含对每个 $x\in X_y$ 的 b）和 $\mathrm b'$）。置 $d=\dim_x(X_y)$，取包含 $x$ 的一个 $d$ 维不可约分支的泛点 $x'$。由 a）与（14.4.1），有 $X$ 的一个不可约分支 $Z$ 包含 $x'$ 且在 $x'$ 处相对于 $Y$ 等维，即 $\dim_{x'}(Z\cap X_y)=\dim(Z\cap X_\eta)$。由构造，$\dim_{x'}(Z\cap X_y)=\dim_{x'}(X_y)=d$，且 $\dim_x(Z\cap X_y)\le\dim(Z\cap X_y)=d$。结合（13.1.6），可知 $Z$ 在 $x$ 处相对于 $Y$ 等维，故 a）蕴含 b）。又有 $\dim(X_\eta)\ge\dim(Z\cap X_\eta)=d=\dim_x(X_y)$。用 $x$ 的开邻域 $U$ 代替 $X$，即见 a）蕴含 $\mathrm b'$）。证毕。
+\transnote{原印证明中的全局式 $\dim(Z\cap X_y)=d$ 可在先缩小 $x$ 的开邻域后使用。就此点而言，$\dim_x(Z\cap X_y)\le \dim_x(X_y)=d$，反向不等式由所取的 $d$ 维纤维分支得到。}
+
+\egas{14.4.3}{推论}
+设 $Y$ 为几何单支预概形，$f:X\to Y$ 为局部有限表示态射。\transnote{原印为“局部有限型”。依清单三B第40项订正。}下列条件等价。
+
+a）$f$ 是普遍开态射。
+
+b）对 $X$ 的每个开集 $U$、每个 $y\in Y$ 及 $y$ 的每个泛化 $y'$，有 $\dim(U\cap X_{y'})\ge\dim(U\cap X_y)$。
+
+若 $Y$ 还局部诺特，这些条件又等价于 c）$f$ 是开态射。
+
+\egas{14.4.4}{推论（谢瓦莱判据）}
+设 $f:X\to Y$ 为局部有限表示态射。
+
+（i）若 $f$ 在 $x\in X$ 处等维（13.3.2），且 $y=f(x)$ 是 $Y$ 的几何单支点，则 $f$ 在 $x$ 处普遍开。
+
+（ii）若 $Y$ 几何单支，则 $f$ 在 $X$ 的每一个 $f$ 等维的点处普遍开，且这些点所成的集合在 $X$ 中开。特别地，若 $f$ 局部等维，则 $f$ 普遍开。\transnote{依清单三B第41项，首句的“局部有限型”改为“局部有限表示”，（ii）末句的“等维”改为“局部等维”。}
+
+由（13.3.2）已知 $f$ 等维的点集为开集，故（ii）显然由（i）得出。至于（i），由（13.3.1），假设蕴含（14.4.1）的 b）在 $X_y$ 的一个包含 $x$ 的不可约分支的泛点处成立，故应用（14.4.1）即可。
+
+\egas{14.4.5}{注}
+可证，若 $Y$ 局部诺特且 $y=f(x)$ 的每个泛化都是 $Y$ 的几何单支点（参见（6.15.2）），则 $f$ 在 $x$ 处等维蕴含 $f$ 在 $x$ 的一个邻域上普遍开。
+
+% 物理212／原印213
+\egas{14.4.6}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射。设 $y$ 为 $Y$ 的几何单支点，并假设对每个 $x\in f^{-1}(y)$，环 $\OO_{X,x}$ 等维。则下列条件等价：
+
+a）$f$ 在 $f^{-1}(y)$ 的每一点处等维（13.3.2）。
+
+b）$f$ 在 $f^{-1}(y)$ 的每一点处开。
+
+c）$f$ 在 $f^{-1}(y)$ 的每一点处普遍开。
+
+事实上，c）显然蕴含 b），由（14.4.4）知 a）蕴含 c）；最后由关于 $\OO_y,\OO_x$ 的假设及（14.2.2）知 b）蕴含 a）。更一般地有：
+
+\egas{14.4.7}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，且 $y=f(x)$ 几何单支。下列条件等价：
+
+a）$f$ 在 $x$ 处等维（13.3.2）。
+
+b）环 $\OO_x$ 等维，且 $f$ 在 $f^{-1}(y)$ 的各个包含 $x$ 的不可约分支的泛点处开（从而也在此种分支的每一点处开）。
+
+c）环 $\OO_x$ 等维，且 $f$ 在 $f^{-1}(y)$ 的各个包含 $x$ 的不可约分支的泛点处普遍开（从而也在此种分支的每一点处普遍开）。
+
+此外，这些条件成立时，对 $X$ 的任一约化闭子预概形 $X_i$，若其底空间是 $X$ 的一个包含 $x$ 的不可约分支，则限制 $f_i:X_i\to Y$ 在 $x$ 处等维，且在 $f^{-1}(y)\cap X_i$ 的各个包含 $x$ 的不可约分支的每一点处普遍开。
+
+由 a）知 $f$ 在 $f^{-1}(y)$ 的各个包含 $x$ 的不可约分支的泛点处等维（13.3.1），故由（14.4.4）在这些点普遍开。考虑（13.3.3），对每一 $f_i$ 作同一论证，再由（14.3.3.1，ii），得命题的最后一项断言。又由（14.2.1），有
+\begin{align}
+ \dim(\OO_{X_i,x})&=\dim(\OO_y)+\dim(\OO_{X_i,x}\otimes_{\OO_y}k(y)),\tag{14.4.7.1}\\
+ \dim(\OO_{X,x})&=\dim(\OO_y)+\dim(\OO_{X,x}\otimes_{\OO_y}k(y)).\tag{14.4.7.2}
+\end{align}
+由于 $f$ 在 $x$ 处等维，由（13.3.1）有 $\dim_x(X_i\cap f^{-1}(y))=\dim_x(f^{-1}(y))$。于是由（5.2.3），
+$\dim(\OO_{X_i,x}\otimes_{\OO_y}k(y))=\dim(\OO_{X,x}\otimes_{\OO_y}k(y))$。因此对所有 $i$ 都有 $\dim(\OO_{X_i,x})=\dim(\OO_{X,x})$，即 $\OO_{X,x}$ 等维。这样已证明 a）蕴含 c）。显然 c）蕴含 b）。最后由（14.2.1），b）蕴含（14.4.7.2），再由（13.3.6）得 b）蕴含 a）。
+
+\egas{14.4.8}{命题}
+设 $Y$ 为诺特预概形，$f:X\to Y$ 为局部有限型态射，$y\in Y$，$x$ 为 $X_y=f^{-1}(y)$ 的极大点。下列条件等价：
+
+a）$f$ 在 $x$ 处普遍开。换言之，每个基变换 $g:Y'\to Y$ 都有性质 $\mathbf P(Y')$：对 $X'=X\times_Y Y'$ 中位于 $x$ 上的每一点 $x'$，$f'=f_{(Y')}:X'\to Y'$ 在 $x'$ 处开。
+
+$\mathrm a'$）对每个有限态射 $g:Y'\to Y$，性质 $\mathbf P(Y')$ 都成立。
+
+若 $Y$ 的不可约分支族还局部有限，则这两个条件等价于下列条件。\transnote{本句为第四分册清单三B第42项要求加在 $\mathrm a'$）之后的文字。按本命题原已给出的诺特假设，该局部有限性自动成立。}
+
+$\mathrm a''$）对 $Y_{\mathrm{red}}$ 的正规化 $Y''$（II，6.3.8），性质 $\mathbf P(Y'')$ 成立。
+
+b）对 $X''=X\times_Y Y''$ 中位于 $x$ 上的任一点 $x''$，存在 $X''$ 的一个不可约分支 $Z''$ 包含 $x''$ 且在 $x''$ 处相对于 $Y''$ 等维。
+
+% 物理213／原印214
+a）显然蕴含 $\mathrm a'$）。为证 $\mathrm a'$）蕴含 $\mathrm a''$），注意可写 $Y''=\Spec(\mathcal B)$，其中 $\mathcal B$ 是在 $\OO_Y$ 上整的拟凝聚 $\OO_Y$-代数。因为 $Y$ 诺特，$\mathcal B$ 是其拟凝聚有限型 $\OO_Y$-子代数 $\mathcal B_\lambda$ 的归纳极限（I，9.6.6）。各 $\mathcal B_\lambda$ 是有限 $\OO_Y$-代数（II，6.1.2）。因此 $Y''=\varprojlim Y'_\lambda$，其中 $Y'_\lambda=\Spec(\mathcal B_\lambda)$，从而 $X''=X\times_Y Y''=\varprojlim X'_\lambda$，其中 $X'_\lambda=X\times_Y Y'_\lambda$。由 $\mathrm a'$），$f'_\lambda:X'_\lambda\to Y'_\lambda$ 在 $X'_\lambda$ 中位于 $x$ 上的一切点处开。由（8.10.1）及（14.3.3.1，i），$f''$ 在 $X''$ 中位于 $x$ 上的一切点处开。
+
+由定义 $Y''$ 正规，故对陈述中的等维不可约分支以及 $f''$ 在其上的限制用（14.4.4），知 b）蕴含 $\mathrm a''$）。还须证明 $\mathrm a''$）蕴含 a）、b）。由（1.10.3），可限于 $Y=\Spec(\OO_y)$；只须注意典范态射 $\Spec(\OO_y)\to Y$ 普遍双连续（I，3.6.5），且 $Y''\times_Y\Spec(\OO_y)$ 是 $(\Spec(\OO_y))_{\mathrm{red}}$ 的正规化，这是因为取整闭包与局部化可交换（布尔巴基，《交换代数》，第V章，§1，第5目，命题16）。于是设 $Y=\Spec(A)$，其中 $A$ 为诺特局部环，而 $y$ 为 $Y$ 的闭点。由（$0$，23.2.5），结构态射有分解 $Y''\xrightarrow{u}Y_1\xrightarrow{v}Y$，其中 $v$ 为有限满射，$u$ 整、根式且支配，从而满射（II，6.1.10），故为普遍同胚（2.4.5）。置 $X_1=X\times_Y Y_1$，则投影 $X''\to X_1$ 为同胚，于是 $\mathrm a''$）蕴含 $f_1=f_{(Y_1)}:X_1\to Y_1$ 在 $X_1$ 中位于 $x$ 上的一切点处开。此外，要证明 b），只须把 $Y'',X'',x''$ 分别换为 $Y_1,X_1$ 和 $X_1$ 中位于 $x$ 上的一点 $x_1$ 来证明同样的性质。$Y_1$ 诺特，且由于 $Y''$ 正规而 $u$ 根式，$Y_1$ 几何单支（6.15.1）。故所要证的性质由（14.4.1）得出。为证 $f$ 在 $x$ 处普遍开，还可用下列引理：
+
+\egas{14.4.8.1}{引理}
+设 $v:Y_1\to Y$ 为闭（相应地，普遍闭）且满的态射。态射 $f:X\to Y$ 在 $x\in X$ 处开（相应地，普遍开）的充分条件是：$f_1=f_{(Y_1)}:X_1=X\times_Y Y_1\to Y_1$ 在 $X_1$ 中位于 $x$ 上的一切点处开（相应地，普遍开）。
+
+第二个断言显然由第一个得出，因为对每个基变换 $Y'\to Y$，$v_{(Y')}:Y_1\times_Y Y'\to Y'$ 仍满射，而当 $v$ 普遍闭时它也是闭态射。为证第一项断言，设 $U$ 为 $x$ 在 $X$ 中的开邻域。由于 $v$ 闭且满，$f(U)$ 为 $y=f(x)$ 的邻域的充要条件是 $v^{-1}(f(U))$ 为 $v^{-1}(y)$ 的邻域。若 $p:X_1\to X$ 是典范投影，则 $v^{-1}(f(U))=f_1(p^{-1}(U))$（I，3.4.8），而假设蕴含 $f_1(p^{-1}(U))$ 为 $f_1(p^{-1}(x))=v^{-1}(y)$ 的邻域（I，3.4.8）。
+
+% 物理214／原印215
+\egas{14.4.9}{推论}
+设 $Y$ 为诺特预概形，$f:X\to Y$ 为局部有限型态射。下列条件等价：
+
+a）$f$ 普遍开，即对每个基变换 $Y'\to Y$，$f_{(Y')}:X\times_Y Y'\to Y'$ 都开。
+
+$\mathrm a'$）对每个有限态射 $Y_1\to Y$，$f_{(Y_1)}$ 都开。
+
+$\mathrm a''$）设 $Y''$ 为 $Y_{\mathrm{red}}$ 的正规化，则 $f_{(Y'')}$ 开。
+
+b）对 $X''=X\times_Y Y''$ 的每一点 $x''$，存在 $X''$ 的一个不可约分支 $Z''$ 包含 $x''$ 且在 $x''$ 处相对于 $Y''$ 等维（参见（14.4.10，ii））。
+
+这立即由（14.4.8）与（14.1.4）得出。
+
+\egas{14.4.10}{注}
+（i）对不可约分支族局部有限的预概形 $Y$ 与局部有限表示的态射 $f$，（14.4.8）（相应地，（14.4.9））中的条件 a）、b）仍等价。\transnote{原印为“任意预概形 $Y$”及“局部有限型”。依清单三B第43项改作上文的条件。}事实上，a）由（14.4.1）蕴含 b）。反之，由（14.4.1），b）蕴含 $f''$ 在 $X''$ 中位于 $x$ 上各点（相应地，$X''$ 的每一点）处普遍开；再对整的满射 $Y''\to Y$ 用（14.4.8.1）即得 a）。原印（14.4.1）中关于 a）与 c）等价的附加假设“$Y$ 诺特”可能多余（参见（14.3.14））。若是如此，（14.4.2）、（14.4.3）、（14.4.8）及（14.4.9）中的诺特假设也都是多余的。
+
+（ii）可给出下述态射 $f:X\to Y$ 的例子：$Y$ 为二维诺特正则预概形，$f$ 普遍开且有限型，$X$ 有两个不可约分支 $X_1,X_2$，但 $f$ 在其中一个分支上的限制 $X_1\to Y$ 不是开态射。构造的原理依赖第五章才将介绍的一般“粘合”方法，故在此仅能略述。从 $Y$ 的一个闭点 $y$ 出发，令 $Y_1$ 为吹起 $y$ 所得的 $Y$-概形（II，8.1.3），$f_1:Y_1\to Y$ 为结构态射。已知 $f_1$ 在 $f_1^{-1}(Y\setminus\{y\})$ 上的限制为到 $Y\setminus\{y\}$ 的同构（同上），而 $f_1^{-1}(y)$ 同构于 $\operatorname{Proj}(S)$，其中 $S=\bigoplus_{k=0}^\infty\mathfrak m_y^k/\mathfrak m_y^{k+1}$（II，3.5.3），此处即 $\mathbf P^1_{k(y)}$；由（14.4.1），$f_1$ 在 $f_1^{-1}(y)$ 的泛点处不开。又置 $Y_2=\mathbf P^1_Y$，令 $f_2:Y_2\to Y$ 为结构态射。由（II，8.4.4），$f_2$ 平坦，故普遍开（2.4.6）。而 $f_2^{-1}(y)$ 同构于 $\mathbf P^1_{k(y)}$（II，3.5.3）。沿两个同构纤维 $f_1^{-1}(y)$ 与 $f_2^{-1}(y)$ 将 $Y_1,Y_2$ “粘合”，便得到态射 $f:X\to Y$。$X$ 的不可约分支 $X_1,X_2$ 分别典范地等于 $Y_1,Y_2$，$f$ 在这些分支上的限制分别是 $f_1,f_2$。
+
+但要记住（12.1.1.5）：若 $Y$ 局部诺特，$f:X\to Y$ 有限型且平坦，则 $X$ 的每一不可约分支在 $Y$ 上等维（故若 $Y$ 各点几何单支，$f$ 在这种分支上的限制普遍开）。
+
+（iii）回顾（12.1.2，i），有如下态射 $f:X\to Y$：$Y$ 诺特（非几何单支），$f$ 有限且平坦（甚至平展，见（17.6.3）），但 $f$ 在 $X$ 的一个不可约分支上的限制不是开态射（尽管 $f$ 本身由（2.4.6）为开态射）。\transnote{此处前引的例子见第四分册清单三B第33项对（12.1.2，i）的替换。}
+
+（iv）谢瓦莱判据（14.4.4）说明了普遍开态射概念的重要性。在许多多少已属经典的结果中，它使我们能以某一态射普遍开的假设代替正规性假设。这样得到的更一般的陈述尤其适用于平坦态射（2.4.6），而平坦态射在代数几何中正越来越重要。可以把含有“某一态射普遍开”的假设的命题看作有关正规性的命题与有关平坦性的命题的共同推广。
+
+% 物理215／原印216
+\subsection{普遍开态射与拟截面}
+\egas{14.5.1}{引理}
+设 $Y$ 为不可约局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，且 $f$ 在 $x$ 处等维（13.3.2）。置 $y=f(x)$，$e=\dim_x(f^{-1}(y))$。设 $X'$ 为 $X$ 的一个包含 $x$ 的不可约闭子集，$n$ 为满足
+$\operatorname{codim}(X',X)\le n$ 及 $\dim_x(X'\cap f^{-1}(y))\le e-n$ 的整数。则必有 $\operatorname{codim}(X',X)=n$、$\dim_x(X'\cap f^{-1}(y))=e-n$，且 $f$ 的限制 $X'\to Y$ 在 $x$ 处等维（因而支配）。
+
+问题在 $X$ 上是局部的，可设 $f$ 为有限型且等维，因而对每个 $z\in Y$，$f^{-1}(z)$ 的所有不可约分支都为 $e$ 维（13.3.1，$\mathrm a''$）。令 $x'$ 为 $X'$ 的泛点，$y'=f(x')$，$Y'=\overline{\{y'\}}=\overline{f(X')}$，置 $Z=f^{-1}(Y')$。由（$0$，14.2.2），
+\begin{equation} \operatorname{codim}(X',Z)\le n. \tag{14.5.1.1}\end{equation}
+若两边相等，则必有 $\operatorname{codim}(X',X)=n$ 且 $Z$ 包含 $X$ 的一个不可约分支，从而 $f(X')$ 在 $Y$ 中稠密（13.3.1），故 $Z=X$。因此 $\operatorname{codim}(X',Z)=n$ 等价于 $\operatorname{codim}(X',X)=n$ 与 $Z=X$ 同时成立。
+
+另一方面，在 $Y,X$ 的底空间分别为 $Y',Z$ 的约化子预概形中论证，由（5.1.2）及（I，3.6.5）得
+\begin{equation}
+ \operatorname{codim}(X'\cap f^{-1}(y'),f^{-1}(y'))=\operatorname{codim}(X',Z).
+ \tag{14.5.1.2}
+\end{equation}
+由假设，$f^{-1}(y')$ 是 $e$ 维双等维预概形（5.2.1）。于是用（$0$，14.3.5）、（14.5.1.2）及（14.5.1.1），得
+\begin{equation}
+ e'=\dim(X'\cap f^{-1}(y'))=e-\operatorname{codim}(X',Z)\ge e-n,
+ \tag{14.5.1.3}
+\end{equation}
+等号成立当且仅当 $\operatorname{codim}(X',X)=n$ 且 $f(X')$ 在 $Y$ 中稠密。最后由（13.1.1），有 $\dim_x(X'\cap f^{-1}(y))\ge e'$，再由（14.5.1.3）得到
+\begin{equation}\dim_x(X'\cap f^{-1}(y))\ge e'\ge e-n.\tag{14.5.1.4}\end{equation}
+而由假设 $\dim_x(X'\cap f^{-1}(y))\le e-n$，即得所断言的各结论。
+
+\egas{14.5.2}{推论}
+设 $f,X,Y,x$ 如（14.5.1），并假设 $x$ 不是 $f^{-1}(y)$ 的极大点。则存在 $x$ 在 $X$ 中的一个仿射开邻域 $U$ 及截面 $g\in\Gamma(U,\OO_X)$，使得所有满足 $g(x')=0$ 的 $x'\in U$ 组成的集合 $X'$ 包含 $x$ 而不含 $f^{-1}(y)$ 的任何极大点。对每个具备这些性质的 $g$，$X'$ 在 $x$ 处相对于 $Y$ 等维，且
+\begin{equation}
+ \dim_x(X'\cap f^{-1}(y))=e-1,\qquad \operatorname{codim}(X',X)=1 .
+ \tag{14.5.2.1}
+\end{equation}
+
+% 物理216／原印217
+可设 $X=U$ 为 $x$ 的一个仿射开邻域，且 $f^{-1}(y)$ 的每个不可约分支均包含 $x$。这些分支对应于 $\OO_x/\mathfrak m_y\OO_x$ 的极小素理想。依假设，它们均不同于 $\mathfrak m_x/\mathfrak m_y\OO_x$（布尔巴基，《交换代数》，第II章，§1，第1目，命题2）。要得到所需的 $g\in\Gamma(U,\OO_X)$，只须在对应于 $x$ 的素理想 $\mathfrak j_x$ 中取 $g$，使其在 $\mathfrak m_x$ 中的像模 $\mathfrak m_y\OO_x$ 不属于前述任何素理想。又 $\operatorname{codim}(X',X)\le1$（5.1.8），而 $X'$ 不包含 $f^{-1}(y)$ 的任何不可约分支，且这些分支皆为 $e$ 维，故由（$0$，14.2.2.2）有 $\dim_x(X'\cap f^{-1}(y))\le e-1$。应用（14.5.1）即可。
+
+\egas{14.5.3}{命题}
+设 $Y$ 为不可约局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$。假设 $f$ 在 $x$ 处等维，且 $x$ 在 $f^{-1}(f(x))$ 中闭。则存在 $X$ 的一个局部闭不可约子集 $X'$ 包含 $x$，使 $f$ 的限制 $X'\to Y$ 拟有限且支配（这里作为预概形的 $X'$ 是 $X$ 中以 $X'$ 为底空间的约化子预概形）。
+
+事实上，用（14.5.2）的记号，因为 $x$ 在 $f^{-1}(y)$ 中闭，只要 $e-1\ge1$，$x$ 就不是 $X'\cap f^{-1}(y)$ 的极大点。因而只须反复应用（14.5.2），对 $e=\dim_x(f^{-1}(f(x)))$ 作下降归纳直至 $e=1$。在这最后一步使用（14.5.2），得到 $X'$ 使 $X'\cap f^{-1}(f(x))$ 诺特且零维，因而有限且离散。又 $X'$ 在 $Y$ 上等维，故对每一 $x'\in X'$，$X'\cap f^{-1}(f(x'))$ 都是零维的。因此 $f$ 的限制 $X'\to Y$ 拟有限（II，6.2.2）。
+
+\egas{14.5.4}{推论}
+在（14.5.3）的假设下，再设 $Y=\Spec(A)$，其中 $A$ 为诺特完备局部整环，且 $y=f(x)$ 是 $Y$ 的唯一闭点。则存在包含 $A$ 的局部整环 $A'$，它是有限 $A$-代数且具备如下性质。置 $Y'=\Spec(A')$，$X'=X\times_Y Y'$，则存在 $Y'$-截面 $h:Y'\to X'$ 使复合 $Y'\xrightarrow{h}X'\to X$ 为浸入，且其像包含 $x$。
+
+必要时用其一个约化不可约子预概形代替 $X$，由（14.5.3）可设 $f$ 已拟有限且支配。由（II，6.2.5），$\OO_x=A'$ 为一个整环且为有限 $A$-代数，而 $X$ 为闭子预概形 $Y'=\Spec(A')$ 与一个子预概形 $Y''$ 的不交和。概形 $Y'$ 即满足要求，因为 $Y'\to X'\to X$ 正是典范态射 $\Spec(\OO_x)\to X$。
+
+\egas{14.5.5}{注}
+若在（14.5.4）中不要求 $Y'\to X$ 为浸入，则还可取 $A'$ 整闭。事实上可用其整闭包 $A_1$ 代替 $A'$，因为已知 $A_1$ 为有限型 $A$-模（$0$，23.1.5）。
+
+\egas{14.5.6}{命题}
+设 $Y$ 为一维局部诺特不可约正则预概形，$f:X\to Y$ 为局部有限型态射，$y\in Y$。下列条件等价：
+
+a）$f_{\mathrm{red}}$ 在 $f^{-1}(y)$ 的每一点处平坦。
+
+b）$f$ 在 $f^{-1}(y)$ 的某个邻域上普遍开。
+
+c）$f$ 在 $f^{-1}(y)$ 的某个邻域上开。
+
+d）$X$ 的每个与 $f^{-1}(y)$ 相交的不可约分支都支配 $Y$。
+
+e）对 $f^{-1}(y)$ 中每个在该纤维内闭的点 $x$ 及 $X$ 的每个包含 $x$ 的不可约分支 $X_i$，存在 $X$ 的一个不可约局部闭子集 $X'$，它包含 $x$ 且包含于 $X_i$ 中，而 $f$ 的限制 $X'\to Y$ 拟有限且支配。
+
+% 物理217／原印218
+a）、b）、c）、d）的等价性已在（14.3.8）证出。显然 e）蕴含 d），因为对 $X$ 的任一与 $f^{-1}(y)$ 相交的不可约分支 $X_i$，$X_i\cap f^{-1}(y)$ 中都存在该空间的闭点（5.1.11）。最后，为证 c）蕴含 e），可限于 $f$ 为有限型的情形。取 $f^{-1}(y)$ 的一个闭点 $x$，并设 $X_i$ 为 $X$ 的一个包含 $x$ 的不可约分支。由于限制 $f_i:X_i\to Y$ 支配，由 c）与 d）对 $f_i$ 的等价性知，该态射在 $X_i\cap f^{-1}(y)$ 的各泛点处开。于是由（14.2.2），$f_i$ 在点 $x$ 处等维，再用（14.5.3）即得结论。
+
+\egas{14.5.7}{注}
+若在（14.5.6）中设 $Y=\Spec(A)$，其中 $A$ 是完备离散赋值环且 $y$ 是 $Y$ 的闭点，则还可设 $X'=\Spec(A')$，其中 $A'$ 为离散赋值环且为有限 $A$-代数。这由（14.5.4）的证明及一维正则局部整环是离散赋值环（II，7.1.6）得出。\transnote{原引（14.5.5），作者在第四分册清单三A（原印第347页）订为（14.5.6）。}
+
+\egas{14.5.8}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$y\in Y$。对每个 $Y$-预概形 $Y'$，置 $X(Y')=\operatorname{Hom}_Y(Y',X)$。设 $x\in f^{-1}(y)$，则 $f$ 在 $x$ 处普遍开的充要条件如下：
+
+对每个剩余域代数闭的完备离散赋值环 $A$、每个态射 $g:Y'=\Spec(A)\to Y$（$Y'$ 的闭点 $y'$ 在 $g$ 下的像为 $y$），以及每个满足 $u_0(y')=x$ 的元素 $u_0\in X(\Spec(k(y')))$，存在离散赋值环 $B$、使 $B$ 成为有限 $A$-代数的局部同态 $A\to B$，且置 $Z'=\Spec(B)$ 后，存在 $u\in X(Z')$，使以下的图交换，其中 $z'$ 为 $Z'$ 的闭点：
+\[
+\begin{tikzcd}
+ \Spec(k(z')) \arrow[r]\arrow[d,"\sim"'] & Z'\arrow[d,"u"]\\
+ \Spec(k(y')) \arrow[r,"u_0"'] & X .
+\end{tikzcd}
+\]
+
+注意若 $A,B$ 满足陈述的条件，$B$ 为完备离散赋值环（布尔巴基，《交换代数》，第III章，§3，第3目，命题7及第IV章，§2，第2目，命题9的推论3），且其剩余域同构于 $A$ 的剩余域，从而代数闭。因为 $u(z')=x$，在 $X''=X\times_Y Z'$ 中有一点 $x''$，它在 $X,Z'$ 中的投影为 $x,z'$，且为 $k(z')$-有理点。再者，$X''$ 有一个 $Z'$-截面 $v$ 使 $v(z')=x''$，故 $Z'$ 的泛点 $s$ 在 $v$ 下的像为 $x''$ 的一个泛化 $t$，它在 $Z'$ 中的投影为 $s$。由（14.3.6），陈述中的条件充分。
+
+% 物理218／原印219
+证其必要性。置 $X'=X\times_Y Y'$，$f'=f_{(Y')}:X'\to Y'$。由假设，$X'$ 有一个在 $x,y'$ 之上且在 $k(y')$ 上有理的点 $x'$（I，3.3.14），故它在 $f'^{-1}(y')$ 中闭。由（14.3.6），$X'$ 有一个不可约分支 $T'$ 包含 $x'$ 且支配 $Y'$。所以由（14.3.8）与（14.3.13），限制 $T'\to Y'$ 在 $x'$ 处等维。\transnote{原印作“在 $x$ 处”，此处 $T'\subset X'$，依上下文读 $x'$。}由（14.5.5），有一个有限 $A$-代数 $B$，它是整闭局部整环且支配 $A$（因而是离散赋值环）。置 $Z'=\Spec(B)$，$X''=X\times_Y Z'=X'\times_{Y'}Z'$，有 $Z'$-截面 $v:Z'\to X''$，使 $Z'$ 的闭点 $z'$ 经复合 $Z'\to X''\to X'$ 映到 $x'$。复合 $u:Z'\xrightarrow{v}X''\to X$ 即满足要求。
+
+\egas{14.5.9}{命题}
+设 $Y$ 为不可约局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$y$ 是 $Y$ 的几何单支点。则下列条件等价：
+
+a）$f$ 在 $f^{-1}(y)$ 的每一点处普遍开。
+
+b）$f$ 在 $f^{-1}(y)$ 的每一点处开。
+
+c）对 $f^{-1}(y)$ 的每个不可约分支 $Z$，若其泛点为 $z$，则存在 $X$ 的一个不可约分支 $X_i$，它包含 $z$ 且在 $z$ 处相对于 $Y$ 等维。
+
+d）对 $f^{-1}(y)$ 的每个闭点 $x$，存在 $X$ 的一个不可约局部闭子集 $X'$，它包含 $x$ 且使 $f$ 的限制 $X'\to Y$ 拟有限且支配。
+
+a）、b）、c）的等价性已在（14.4.2）证明。为证 a）蕴含 d），注意由（14.4.2），a）蕴含对点 $x$ 存在 $X$ 的一个包含 $x$ 且在 $x$ 处相对于 $Y$ 等维的不可约分支 $Z$。对限制 $Z\to Y$ 使用（14.5.3）即得所需的 $X'$。反之，若 d）成立，由谢瓦莱判据（14.4.4），$f$ 的限制 $X'\to Y$ 在 $x$ 处普遍开，故 $f$ 在 $x$ 处开。因此 $f$ 在 $X_y=f^{-1}(y)$ 的每一闭点处开。$X_y$ 是局部有限型 $k(y)$-预概形，故为雅各布森预概形。$X_y$ 的闭点集在其中稠密（10.3.1），由（14.1.4）得 $f$ 在 $X_y$ 的一切点处开，故 d）蕴含 b）。
+
+以下结果由 D.~芒福德指出。
+
+\egas{14.5.10}{命题}
+设 $Y$ 为诺特预概形，$f:X\to Y$ 为普遍开、满射且局部有限型的态射。则存在有限满射 $g:Y'\to Y$，使得置 $X'=X\times_Y Y'$，$f'=f_{(Y')}:X'\to Y'$ 后，每个 $y'\in Y'$ 都有一个开邻域 $U'$ 使 $f'^{-1}(U')$ 有一个 $U'$-截面。
+
+分几步证明。
+
+% 物理219／原印220
+\emph{I）归结到 $Y$ 为整预概形的情形。}对每个以 $Y$ 的不可约分支为底空间的约化子预概形 $Y_i$ 以及相应的逆像 $f^{-1}(Y_i)$，若已证明命题，则相应各 $Y'_i$ 的和 $Y'$ 显然满足要求。因此可设 $Y$ 为整预概形，以下只考虑这种情形。这时在结论中还可取 $Y'$ 为整预概形（必要时取它的一个适当的不可约分支）。
+
+\emph{II）问题在 $Y$ 上具有局部性。}若 $Y$ 可由有限多个开集 $U_j$ 覆盖，且对每个 $j$，结论对限制 $f^{-1}(U_j)\to U_j$ 成立，我们要证明结论对 $f$ 也成立。显然可设各 $U_j$ 仿射，$U_j=\Spec(A_j)$，其中 $A_j$ 为诺特整环，其分式域 $K=R(Y)$ 为 $Y$ 的有理函数域。由假设，对每个 $j$，有有限的整 $A_j$-代数 $A'_j$，$A_j\to A'_j$ 单射（I，1.2.7），且对应态射 $g_j:U'_j=\Spec(A'_j)\to\Spec(A_j)=U_j$ 满足对 $U_j,f^{-1}(U_j)$ 的所述条件。取有限扩域 $K'/K$ 包含所有 $A'_j$ 的分式域（它们均为 $K$ 的有限扩域）。考虑 $Y$ 在 $K'$ 中的正规化 $Y''$（II，6.3.8），它形如 $\Spec(\mathcal B)$，其中 $\mathcal B$ 为拟凝聚整 $\OO_Y$-代数，是 $\OO_Y$ 在 $K'$ 中的整闭包（II，6.3.4）。依定义，对每个 $j$，
+\[
+ A'_j=\Gamma(U'_j,\OO_{U'_j})=\Gamma(U_j,(g_j)_*\OO_{U'_j})
+\]
+可视为 $\Gamma(U_j,\mathcal B)$ 的有限 $A_j$-子代数。换言之，$\mathcal A'_j=(g_j)_*\OO_{U'_j}$ 是凝聚 $\OO_{U_j}$-代数，为 $\mathcal B|U_j$ 的子代数。故有 $\mathcal B$ 的一个凝聚 $\OO_Y$-子模 $\mathcal C'_j$，使得 $\mathcal C'_j|U_j=\mathcal A'_j$（I，9.4.7）。置 $\mathcal C'=\sum_j\mathcal C'_j$，则由 $\mathcal C'$ 生成的 $\mathcal B$ 的 $\OO_Y$-子代数 $\mathcal B'$ 是凝聚的，因为 $\mathcal B$ 为整 $\OO_Y$-代数。现证 $Y'=\Spec(\mathcal B')$ 满足要求。显然 $g:Y'\to Y$ 为有限满射且 $Y'$ 为整预概形。而对每个 $j$，$\Gamma(U_j,\mathcal B')$ 为有限 $A'_j$-代数，即限制 $g^{-1}(U_j)\to U_j$ 经过 $g^{-1}(U_j)\to U'_j\to U_j$ 分解。截面的局部存在性在基变换下保持，又每个 $y\in Y$ 属于一个 $U_j$，这就证明了所要的断言。
+
+\emph{III）归结到 $Y$ 为整、局部且几何单支的情形。}先设命题在 $Y$ 整且局部时已得证（$Y'$ 也为整）。来证对任意仿射诺特整概形 $Y$ 也成立。由第II步，只须证每个 $y\in Y$ 都有一个仿射开邻域 $V$ 使得命题对 $V$ 成立。写 $Y=\Spec(A)$，令 $Y_1=\Spec(A_{\mathfrak p})$，其中 $\mathfrak p=\mathfrak j_y$，并置 $X_1=X\times_Y Y_1$。由假设，有有限满射 $g_1:Y'_1\to Y_1$，其中 $Y'_1=\Spec(B_1)$，$B_1$ 为有限整 $A_{\mathfrak p}$-代数，故为半局部环，并且 $g_1$ 对 $Y_1,X_1$ 满足陈述中的条件。若 $y'_j$（$1\le j\le r$）为 $Y'_1$ 的闭点，则有覆盖 $Y'_1$ 的开集 $U'_j$，使 $y'_j\in U'_j$，且对 $1\le j\le r$ 有 $X\times_Y U'_j$ 的 $U'_j$-截面 $h'_j$。$A_{\mathfrak p}$-模 $B_1$ 有形如 $z_i/s$ 的有限生成元组，其中 $s\in A\setminus\mathfrak p$，$z_i$ 在 $A$ 上整。必要时将 $s$ 再乘以 $A$ 的一个元素，可设这些生成元为 $B_1$ 的分式域中在 $A_s$ 上整的元素。于是若 $V$ 为仿射开集 $D(s)=\Spec(A_s)\subset Y$，则 $Y'_1$ 等于 $Y_1\times_V V'$，其中 $V'$ 是由各 $z_i/s$ 生成的有限 $A_s$-代数的谱。故 $g:V'\to V$ 为有限满射，且 $g_1=g_{(Y_1)}$。又用（8.1.2，a）的方法，可设每个 $U'_j$ 是 $V'$ 的开集 $W'_j$ 在 $p:Y'_1\to V'$ 下的逆像，各 $W'_j$ 覆盖 $V'$（8.3.11），且每个 $h'_j$ 都形如 $(v'_j)_{(Y_1)}$，其中 $v'_j$ 为 $X\times_Y W'_j$ 的一个 $W'_j$-截面（8.8.2，i）。这样便归结到 $Y=\Spec(A)$，其中 $A$ 为诺特局部整环。已知存在包含 $A$ 且与 $A$ 同分式域的有限整 $A$-代数 $B$，使 $\Spec(B)$ 几何单支（（$0$，23.2.5）及（6.15.5））。因为 $\Spec(B)\to\Spec(A)$ 满射，证明时显然可以 $\Spec(B)$ 代 $Y$，以 $X\otimes_A B$ 代 $X$。如本步开头那样论证，即可假设 $A$ 局部且整，且 $Y=\Spec(A)$ 几何单支。
+
+% 物理220／原印221
+\emph{IV）归结到 $X$ 整且仿射、$f$ 拟有限、满射、双有理且普遍开的情形。}设 $Y=\Spec(A)$ 整、局部且几何单支。由（14.5.9），存在 $X$ 的一个不可约子预概形 $X_0$，使 $f$ 的限制 $f_0:X_0\to Y$ 拟有限且支配，且 $f_0(X_0)$ 含有 $Y$ 的闭点 $y$。因为 $Y$ 几何单支，由（14.4.1）得 $f_0$ 仍然普遍开。又可设 $X_0$ 约化，故为整预概形。于是以 $X_0$ 代 $X$，可设 $X$ 整，$f$ 拟有限且支配，$f(X)$ 包含 $y$。因为 $f$ 开，且 $Y$ 中每个包含 $y$ 的开集均为 $Y$，故 $f$ 满射。
+
+令 $\xi,\eta$ 分别为 $X,Y$ 的泛点，故 $k(\xi)$ 是 $K=k(\eta)$ 的有限扩域。因此由（4.6.8），存在有限扩域 $K'/K$ 使 $(\Spec(k(\xi)\otimes_K K'))_{\mathrm{red}}$ 在 $K$ 上几何约化，且其不可约分支几何不可约。\transnote{原印作“在 $K$ 上几何约化”。这里按所引结论及随后的论证，所需为在 $K'$ 上几何约化；在 $K$ 上的断言对非平凡纯不可分扩张一般不成立。}由（4.5.9）及（4.6.1），$\Spec(k(\xi)\otimes_K K')$ 的剩余域均为 $K'$ 的有限、准素且可分的扩域，因而均等于 $K'$。再用（$0$，23.2.5）与（6.15.5），有以 $K'$ 为分式域的有限整 $A$-代数 $B$ 包含 $A$ 且使 $\Spec(B)$ 几何单支。因此证明时仍可用 $\Spec(B)$ 代 $Y$，以 $(X\otimes_A B)_{\mathrm{red}}$ 代 $X$；由第III步又可设 $A$ 局部且整，$Y=\Spec(A)$ 几何单支，闭点为 $y$。此外，此时 $f$ 拟有限、满射且普遍开。$X$ 的每个不可约分支 $X_i$（$1\le i\le m$）均支配 $Y$（1.10.4），且在 $Y$ 上双有理。取 $x\in f^{-1}(y)$，并取包含 $x$ 的一个不可约分支 $X_i$。仍以 $X_i$ 记在其上诱导的约化子预概形（故为整预概形），以 $f_i:X_i\to Y$ 记限制。再对拟有限支配态射 $f_i$ 用（14.4.1），得 $f_i$ 普遍开。若 $U$ 为 $X_i$ 中包含 $x$ 的仿射开集，则 $f_i(U)$ 在 $Y$ 中开且含 $y$，故为 $Y$。于是证明时可用 $U$ 代替 $X$。
+
+% 物理221／原印222
+\emph{V）证明的结束。}现设 $Y$ 局部、整且几何单支，$X$ 整且仿射，$f$ 拟有限、满射、双有理且普遍开。此时 $f$ 自动分离。由扎里斯基主定理（8.12.6），有分解 $X\xrightarrow{j}Z\xrightarrow{u}Y$，其中 $j$ 为开浸入，$u$ 为有限态射。再用 $j$ 的闭像代替 $Z$（I，9.5.10），可设 $Z$ 整。由于 $u$ 有限且双有理，且 $Y$ 几何单支，由（III，4.3.5及4.3.4）得 $u$（因而 $f$）为根式态射。$f$ 又普遍开且满射，故为普遍同胚，因而是有限态射（2.4.5，ii）。此时只须取 $Y'=X$、$g=f$，$Y'$-截面为对角态射 $\Delta_f$，即可使 $Y'$ 整并满足陈述的条件。证毕。
+
+此结果可以用来建立各种性质沿普遍开满态射的“下降”判据。特别指出下列归于 D.~芒福德的判据：
+
+\egas{14.5.11}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$g:Y'\to Y$ 为局部有限型、普遍开且满的态射。置 $X'=X\times_Y Y'$，$f'=f_{(Y')}:X'\to Y'$。则 $f$ 为仿射态射的充要条件为 $f'$ 仿射。
+
+只须证明充分性。问题在 $Y$ 上是局部的，可设 $Y$ 仿射，从而诺特。由（14.5.10），存在有限满射 $h:Y_1\to Y$，使置 $Y'_1=Y'\times_Y Y_1$，$g'=g_{(Y_1)}:Y'_1\to Y_1$ 后，每个 $Y_1$ 的点都有开邻域 $U_1$，使 $g'^{-1}(U_1)$ 有一个 $U_1$-截面。若 $X_1=X\times_Y Y_1$，则典范投影 $p:X_1\to X$ 为有限满射。所以若证 $X_1$ 仿射，便先知 $X$ 拟紧、因而诺特，再由谢瓦莱定理（II，6.7.1）知 $X$ 仿射。只须证 $f_1=f_{(Y_1)}:X_1\to Y_1$ 仿射。而若置
+\[
+ X'_1=X_1\times_{Y_1}Y'_1=X'\times_{Y'}Y'_1,\qquad
+ f'_1=(f_1)_{(Y'_1)}=f'_{(Y'_1)}:X'_1\to Y'_1 ,
+\]
+则依假设 $f'_1$ 仿射。因此归结到用 $Y_1,X_1,f_1,Y'_1$ 分别代替 $Y,X,f,Y'$ 来证明推论。换言之，在（14.5.11）中添上如下假设后证明 $f$ 仿射即可：$Y$ 的每一点都有开邻域 $U$ 使得 $g^{-1}(U)$ 有一个 $U$-截面。问题在 $Y$ 上是局部的，甚至可设 $Y'$ 有一个 $Y$-截面 $s$。现在有如下初等引理（在每个具有纤维积的范畴中均有效）：
+
+\egas{14.5.11.1}{引理}
+设 $f:X\to S$、$g:Y\to S$ 为两个态射，$p_1:X\times_S Y\to X$、$p_2:X\times_S Y\to Y$ 为典范投影。若 $s:S\to Y$ 为 $g$ 的截面，则 $s'=(1,s\circ f)_S$ 为 $p_1$ 的截面，且配备态射 $f:X\to S$ 和 $s':X\to X\times_S Y$ 的 $X$ 可视为 $Y$-预概形 $S$ 和 $X\times_S Y$ 关于态射 $s:S\to Y$、$p_2:X\times_S Y\to Y$ 的积。
+
+% 物理222／原印223
+这是（I，3.3.11）的特殊情形，把其中的图换成
+\[
+\begin{tikzcd}
+ X\arrow[d,"f"'] & X\times_S Y\arrow[l,"p_1"']\arrow[d,"p_2"] &
+ X\arrow[l,"s'"']\arrow[d,"f"]\\
+ S & Y\arrow[l,"g"'] & S\arrow[l,"s"']
+\end{tikzcd}
+\]
+\noindent\textit{作者后出勘误。}第四分册清单三A（原印第347页）规定，原印第223页页首此图的全部水平箭头都应从右向左。上图已依勘误校正；左下横箭头原图未标名，按引理的记号标作 $g$。
+
+将引理中的 $S,Y$ 分别换成 $Y,Y'$，可见对基变换 $s:Y\to Y'$，有 $f=(f')_{(Y)}$，故 $f'$ 仿射蕴含 $f$ 仿射。证毕。
+
+此判据还有如下变形：
+
+\egas{14.5.12}{推论}
+沿用（14.5.11）的记号和一般假设，设 $\mathcal L$ 为可逆 $\OO_X$-模。假设存在 $X$ 的一个在 $Y$ 上固有的闭子集 $Z$（II，5.4.10），且 $X$ 在开集 $X\setminus Z$ 上诱导的预概形正规。则 $\mathcal L$ 相对于 $f$ 丰沛的充要条件是 $\mathcal L'=\mathcal L\otimes_{\OO_Y}\OO_{Y'}$ 相对于 $f'$ 丰沛。
+
+沿用（14.5.11）证明中的记号。置 $\mathcal L_1=\mathcal L\otimes_{\OO_Y}\OO_{Y_1}$。由（III，2.6.2），只须证明 $\mathcal L_1$ 相对于 $f\circ p$ 丰沛。而 $f\circ p=h\circ f_1$；由（II，4.6.13，v），只须证明 $\mathcal L_1$ 相对于 $f_1$ 丰沛。问题在 $Y_1$ 上是局部的，又可设 $g'$ 有一个截面 $s$。若 $\mathcal L'_1=\mathcal L'\otimes_{\OO_{Y'}}\OO_{Y'_1}$，则由（14.5.11.1），对基变换 $s:Y_1\to Y'_1$，有 $\mathcal L_1=\mathcal L'_1\otimes_{\OO_{Y'_1}}\OO_{Y_1}$。故应用（II，4.6.13，iii）两次即得结论。
+
+% EGA IV.3，物理222／原印223，（14.5.12）证明之后。
+\section{普遍开态射的纤维研究}
+\subsection{普遍开态射的纤维的重数}
+\egas{15.1.1}{命题}
+设 $Y$ 为不可约局部诺特预概形，泛点为 $\eta$，$f:X\to Y$ 为局部有限型态射，$y\in Y$，$\F$ 为凝聚 $\OO_X$-模。置 $\F_y=\F\otimes_{\OO_Y}k(y)$（纤维 $f^{-1}(y)$ 上的模层）。设 $z$ 为 $\Supp(\F_y)$ 的某个不可约分支的泛点。以 $X_i$（$1\le i\le n$）记 $X$ 的满足下列条件的所有约化闭子预概形：其底空间是 $\Supp(\F)$ 中包含 $z$ 的一个不可约分支，且 $f$ 的限制 $X_i\to Y$ 在 $z$ 处普遍开。令 $z_i$ 为 $X_i$ 的泛点。若 $\lambda_x(\F_y)$ 记 $\F_y$ 在点 $x\in f^{-1}(y)$ 处的几何长度，而 $\lambda_t(\F_\eta)$ 记 $\F_\eta$ 在点 $t\in f^{-1}(\eta)$ 处的几何长度（4.7.5），则
+\begin{equation}
+ \lambda_z(\F_y)\ge\sum_{i=1}^n\lambda_{z_i}(\F_\eta).
+ \tag{15.1.1.1}
+\end{equation}
+若还假设环 $\OO_y$ 正则，则
+\begin{equation}
+ \operatorname{long}((\F_y)_z)\ge\sum_{i=1}^n\operatorname{long}((\F_\eta)_{z_i}).
+ \tag{15.1.1.2}
+\end{equation}
+
+% 物理223／原印224
+原文指出，以 $f_{\mathrm{red}}$ 代替 $f$ 时，各纤维 $f^{-1}(y')$（$y'\in Y$）不变，因而可以假设 $X,Y$ 约化（2.4.3，vi），从而 $Y$ 整。置 $K=k(\eta)$。此外，可以用 $f$ 在以 $\Supp(\F)$ 为底空间的 $X$ 的约化闭子预概形上的限制 $\Supp(\F)\to Y$ 代替 $f$，从而限于 $X=\Supp(\F)$ 的情形。\transnote{此处原文说纤维“不变”。取约化保持底空间和这里的普遍开性，一般却不保持概形纤维及其模的长度。例如基域上的对偶数环，取约化使结构层的长度从 $2$ 变为 $1$。下文所需的化归可改为先作基变换 $Y_{\mathrm{red}}\to Y$，同时拉回 $X$ 和 $\F$，这保持所有剩余域纤维；再把 $X$ 换成由 $\operatorname{Ann}(\F)$ 定义的闭子预概形，其底空间为 $\Supp(\F)$，模及其各纤维的长度保持。只在选择各 $X_i$ 时赋予其约化结构即可。}
+最后，若 $y=\eta$，则 $X$ 只有一个不可约分支 $X_i$ 包含 $z$（$0_{\mathrm I}$，2.1.8），且 $z_i=z$，故（15.1.1.1）与（15.1.1.2）显然成立（无需对 $f$ 作假设）。因而只须考虑 $y\ne\eta$。由假设及（1.10.3），各 $z_i$ 都属于 $f^{-1}(\eta)$，所以上述两个不等式的右端有定义。
+
+设 $Z_i$ 为 $f^{-1}(\eta)$ 中底空间为 $X_i\cap f^{-1}(\eta)$ 的约化闭子预概形。由（4.6.6），存在 $K$ 的有限纯不可分扩域 $K'$，使对每个 $i$，$K'$-预概形 $(Z_i\otimes_K K')_{\mathrm{red}}$ 在 $K'$ 上几何约化。此外，投影 $f^{-1}(\eta)\otimes_K K'\to f^{-1}(\eta)$ 有限、占优且根式（I，3.5.7），因而为同胚（2.4.5）。若 $z'_i$ 为 $f^{-1}(\eta)\otimes_K K'$ 中位于 $z_i$ 之上的唯一点，则由（4.7.9）及（4.7.5），
+\begin{equation}
+ \lambda_{z_i}(\F_\eta)=\lambda_{z'_i}(\F_\eta\otimes_K K')
+ =\operatorname{long}((\F_\eta\otimes_K K')_{z'_i}).
+ \tag{15.1.1.3}
+\end{equation}
+设 $V$ 是分式域为 $K'$、支配 $\OO_y$ 的离散赋值环（II，7.1.7）。置 $Y'=\Spec(V)$、$X'=X\times_Y Y'$、$\F'=\F\otimes_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。以 $g:Y'\to Y$ 记结构态射，$\eta'$、$y'$ 分别记 $Y'$ 的泛点和闭点，则 $g(y')=y$、$g(\eta')=\eta$。态射 $\Spec(k(y'))\to\Spec(k(y))$ 忠实平坦，故投影 $g':f'^{-1}(y')\to f^{-1}(y)$ 也如此（2.2.13）。因而由（2.3.4），$f'^{-1}(y')$ 有一个不可约分支，其泛点 $z'$ 满足 $g'(z')=z$。按构造，$k(\eta')=K'$，故 $f'^{-1}(\eta')=f^{-1}(\eta)\otimes_K K'$。另置 $X'_i=X_i\times_Y Y'$，则 $f'$ 的限制 $X'_i\to Y'$ 在 $z'$ 处普遍开。故由（1.10.3），存在 $z''_i\in f'^{-1}(\eta')$ 为 $z'$ 的泛化，显然可取 $z''_i$ 为 $X'_i\cap f'^{-1}(\eta')$ 的一个不可约分支的泛点。因 $X'_i\cap f'^{-1}(\eta')$ 在 $f^{-1}(\eta)$ 中的投影为 $Z_i$，有 $z''_i=z'_i$。由（4.7.9）、（4.7.5）有
+\begin{equation}
+ \lambda_z(\F_y)=\lambda_{z'}(\F'_{y'})\ge\operatorname{long}((\F'_{y'})_{z'}).
+ \tag{15.1.1.4}
+\end{equation}
+由此式及（15.1.1.3），为证（15.1.1.1），只须证明
+\begin{equation}
+ \operatorname{long}((\F'_{y'})_{z'})\ge
+ \sum_{i=1}^n\operatorname{long}((\F'_{\eta'})_{z'_i}).
+ \tag{15.1.1.5}
+\end{equation}
+现在考虑第二个不等式（15.1.1.2）。我们要用下面的引理。
+
+\egas{15.1.1.6}{引理}
+设 $A$ 为非域的正则局部环，$K$ 为其分式域，$k$ 为其剩余域。存在支配 $A$ 的离散赋值环 $V$，其分式域为 $K$，其剩余域为 $k$ 的纯超越扩张。
+
+置 $S=\Spec(A)$，令 $P$ 为将 $S$ 的闭点 $s$ 爆破所得的 $S$-概形（II，8.1.3）。设 $\mathfrak m$ 为 $A$ 的极大理想，则按定义 $P=\operatorname{Proj}(B)$，其中 $B$ 是分次 $A$-代数 $\bigoplus_{n\ge0}\mathfrak m^n$。
+% 物理224／原印225
+设 $h:P\to S$ 为结构态射，纤维 $h^{-1}(s)$ 同构于 $\operatorname{Proj}(B\otimes_A k)$（II，2.8.10）。按定义 $B\otimes_A k$ 为分次 $k$-代数 $\bigoplus_{n\ge0}\mathfrak m^n/\mathfrak m^{n+1}$。因 $A$ 正则，该代数同构于多项式环 $k[t_1,\ldots,t_e]$，各 $t_i$ 为不定元（0，17.1.1），故 $h^{-1}(s)$ 同构于 $\mathbf P^{e-1}_k$。令 $\zeta$ 为 $h^{-1}(s)$ 的泛点，取 $t'_i\in\mathfrak m$（$1\le i\le e$）使其模 $\mathfrak m^2$ 的类为 $t_i$，则 $B_{(t'_e)}$ 为 $\zeta$ 在 $P$ 中的一个仿射开邻域的环，且 $k(\zeta)=k(t_1,\ldots,t_{e-1})$。\transnote{这里的 $e-1$ 个函数域自变量在上述射影仿射图上可取为 $t_1/t_e,\ldots,t_{e-1}/t_e$。}
+另一方面，因 $A$ 整闭，易验证 $B$ 也整闭（布尔巴基《交换代数》第五章，第1节第8目，命题21的推论1）。因此 $B_{(t'_e)}$ 也整闭，从而局部环 $\OO_\zeta$ 整闭。最后，$A=\OO_s$ 正则，因而是普遍悬链环（5.6.4）。由（5.6.5），因 $h$ 双有理，$\dim(h^{-1}(s))=e-1$，且纤维 $h^{-1}(s)$ 在其泛点 $\zeta$ 处的局部环为零维，有
+\[
+ \dim(\OO_{P,\zeta})=\dim(\OO_s)-(e-1).
+\]
+但 $\dim(\OO_s)=e$，故 $\dim(\OO_{P,\zeta})=1$，于是 $\OO_{P,\zeta}=V$ 是离散赋值环，因为它诺特、一维且整闭（II，7.1.6）。它显然满足所求条件。
+
+有了引理，以 $Y'=\Spec(V)$ 重作证明（15.1.1.1）的论证。这次 $k(y')$ 为 $k(y)$ 的可分扩张，故由（4.7.9），$\operatorname{long}((\F_y)_z)=\operatorname{long}((\F'_{y'})_{z'})$。又有 $f'^{-1}(\eta')=f^{-1}(\eta)$、$\F'_{\eta'}=\F_\eta$，故仍归结到证明（15.1.1.5）。若 $t$ 为 $\OO_{y'}$ 的素元，则 $f'^{-1}(y')$ 是由理想 $t\OO_{X'}$ 定义的 $X'$ 的闭子预概形，且 $\F'_{y'}=\F'/t\F'$。另一方面，立即验证 $(\F'_{\eta'})_{z'_i}=\F'_{z'_i}$（I，9.1.12），于是待证的（15.1.1.5）正是（3.4.1.1）的一个特例。
+
+\egas{15.1.2}{推论}
+在（15.1.1）的假设下，再设 $\lambda_z(\F_y)=1$（相应地，设 $\OO_y$ 正则且 $\operatorname{long}((\F_y)_z)=1$）。则在 $\Supp(\F)$ 的包含 $z$ 的不可约分支中，至多有一个 $X_i$ 使 $f$ 的限制 $X_i\to Y$ 在 $z$ 处普遍开。若 $z_i$ 为这个分支的泛点，则 $\lambda_{z_i}(\F_\eta)=1$（相应地，$\operatorname{long}((\F_\eta)_{z_i})=1$）。
+
+由 $X_i$ 的定义必有 $(\F_\eta)_{z_i}\ne0$（I，9.1.13）。结合（15.1.1）立即得证。
+
+\egas{15.1.3}{推论}
+设 $Y$ 为不可约局部诺特预概形，泛点为 $\eta$，$f:X\to Y$ 为局部有限型态射，$\F$ 为支集为 $X$ 的凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。设 $1^\circ$ 点 $x$ 只属于 $f^{-1}(y)$ 的一个不可约分支 $Z$；$2^\circ$ 模 $\F_y=\F\otimes_{\OO_Y}k(y)$ 在 $k(y)$ 上几何约化。换言之，若 $z$ 是 $Z$ 的泛点，则 $\lambda_z(\F_y)=1$（相应地，$\OO_y$ 正则且 $\operatorname{long}((\F_y)_z)=1$）。\transnote{“换言之”为原文措辞。几何约化蕴含相应泛点处的几何长度为 $1$；单凭一个泛点处的长度等式，不能反过来排除嵌入相伴素循环。此推论的证明只用到所列的泛点长度条件。}
+则 $X$ 中包含 $x$ 且满足下列两项条件的不可约分支 $X'$ 至多一个：有 $\dim_x(X'\cap f^{-1}(y))=\dim_x(f^{-1}(y))$，且 $f$ 的限制 $X'\to Y$ 在 $X'\cap f^{-1}(y)$ 中所有包含 $x$ 的不可约分支的泛点处普遍开。若这样的分支 $X'$ 存在，且 $z'$ 是其泛点，则 $\lambda_{z'}(\F_\eta)=1$（相应地，$\operatorname{long}((\F_\eta)_{z'})=1$）。
+
+% 物理225／原印226
+事实上，若 $X'$ 是 $X$ 中包含 $x$ 且满足 $\dim_x(X'\cap f^{-1}(y))=\dim_x(f^{-1}(y))$ 的不可约分支，则 $X'$ 必包含 $Z$，因为 $X'\cap f^{-1}(y)$ 中有一个包含 $x$ 的不可约分支，其维数必与 $f^{-1}(y)$ 中唯一包含 $x$ 的不可约分支 $Z$ 相等。于是可在 $z$ 处应用（15.1.2）。
+
+\egas{15.1.4}{注}
+（i）在（15.1.1）的陈述中不能以“等维”代替“普遍开”。在（14.4.10，ii）的例子中取 $\F=\OO_X$ 即可看到这一点。此时 $f$ 的各纤维都是约化阿廷概形，故沿用该处记号，$\lambda_{x'}(\F_y)=1$；但有两个包含 $x'$ 的不可约分支 $X_1,X_2$，故（15.1.1.1）的右边等于 $2$，尽管 $f$ 在 $X_1$ 和 $X_2$ 中每一个分支上的限制都是处处等维的态射。这个例子也表明，（15.1.2）与（15.1.3）中不能以“等维”代替“普遍开”的假设。
+
+（ii）为使不等式（15.1.1.2）成立，$\OO_y$ 正则的假设看来不能去掉。
+
+\subsection{纤维几何约化的普遍开态射的平坦性}
+\egap{15.2.1}
+我们已经看到（2.4.6），平坦且局部有限表示的态射普遍开。在若干附加假设下，这一结果有部分逆命题。
+
+\egas{15.2.2}{定理}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。设下列条件成立：
+
+（i）$\Supp(\F)=X$。
+
+（ii）$f$ 在 $f^{-1}(y)$ 中各个包含 $x$ 的不可约分支的泛点处普遍开。
+
+（iii）$\F_y=\F\otimes_{\OO_Y}k(y)$ 在 $x$ 处几何约化（4.6.22）。
+
+（iv）环 $\OO_y$ 约化。
+
+则 $\F$ 在 $x$ 处 $f$-平坦。
+
+由于 $\OO_y$ 约化且诺特，可以应用平坦性的赋值判据（11.8.1）。考虑局部同态 $\OO_y\to A'$，其中 $A'$ 为离散赋值环。置 $Y'=\Spec(A')$、$X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。令 $x'$ 为 $X'$ 中的一个点，它在 $X$ 与 $Y'$ 中的投影分别为 $x$ 与 $Y'$ 的闭点 $y'$。置 $\F'=\F\otimes_Y Y'$，由（I，9.1.13），$\Supp(\F')=X'$。由（4.2.6），$f'^{-1}(y')$ 中包含 $x'$ 的任一不可约分支的泛点 $z'$，投影到 $f^{-1}(y)$ 中均为一个包含 $x$ 的不可约分支的泛点 $z$。故 $f'$ 在 $z'$ 处普遍开。最后，由（4.7.11），$\F'_{y'}$ 在 $x'$ 处几何约化。因此只须证明如下引理。
+
+% 物理226／原印227
+\egas{15.2.2.1}{引理}
+设 $Y=\Spec(A)$ 为离散赋值环的谱，$y$ 为其闭点，$f:X\to Y$ 为局部有限型态射，$x\in f^{-1}(y)$，$\F$ 为凝聚 $\OO_X$-模。设下列条件成立：
+
+（i）$\Supp(\F)=X$。
+
+（ii）$f$ 在 $f^{-1}(y)$ 中各个包含 $x$ 的不可约分支的泛点处开。
+
+（iii）$\F_y=\F\otimes_{\OO_Y}k(y)$ 在 $x$ 处约化（3.2.2）。
+
+则 $\F$ 在 $x$ 处 $f$-平坦。
+
+事实上，取 $A$ 的一个素元 $t$，置 $B=\OO_x$、$M=\F_x$。条件（i）蕴含 $\Supp(M)=\Spec(B)$（I，9.1.13）。由（14.3.2），条件（ii）蕴含 $X$ 中包含 $x$ 的每个不可约分支都支配 $Y$；换言之，$B$ 的每个极小素理想 $\mathfrak p_i$ 在 $A$ 中的原像均为零，也就是说对每个 $i$ 都有 $t\notin\mathfrak p_i$。最后，（iii）表示 $M/tM$ 为约化 $(B/tB)$-模（3.2.2）。所要证明的是，在这些条件下 $M$ 为无挠 $A$-模（$0_{\mathrm I}$，6.3.4）。为此显然只须证明 $t$ 为 $M$-正则元，而这一点由（3.4.6.1）得出。
+
+\egas{15.2.3}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$x\in X$，$y=f(x)$。设下列条件成立：
+
+（i）$f$ 在 $f^{-1}(y)$ 中各个包含 $x$ 的不可约分支的泛点处普遍开。
+
+（ii）$f^{-1}(y)$ 在 $x$ 处（在 $k(y)$ 上）几何约化（4.6.9）。
+
+（iii）环 $\OO_y$ 约化。
+
+在这些条件下 $f$ 在 $x$ 处平坦。
+
+只须在（15.2.2）中取 $\F=\OO_X$（4.6.22）。
+
+\egas{15.2.4}{注}
+（i）原文说，在（15.2.2）中用 $f_{\mathrm{red}}$ 代替 $f$ 时，前三个条件不变。\transnote{如（15.1.1）的译注所述，这里可采用 $Y_{\mathrm{red}}\to Y$ 的基变换，保留整个概形纤维及模的纤维。若又将 $X$ 一律取约化，原来的（iii）未必保持等价。}
+然而若 $\mathfrak N$ 为诺特局部环 $A$ 的幂零根，则 $A/\mathfrak N$ 在自身上平坦，而当 $\mathfrak N\ne0$ 时，它在 $A$ 上并不平坦（布尔巴基《交换代数》第二章，第3节第2目，命题5的推论2）。这说明（15.2.2）中的条件（iv）不能去掉。
+
+（ii）由（2.4.6），若（15.2.2）的结论及其假设（i）成立，$f$ 在 $x$ 的一个邻域内普遍开，特别在 $f^{-1}(y)$ 中包含 $x$ 的各不可约分支的泛点处普遍开。即使（i）、（iii）、（iv）成立，也不能以仅要求 $f$ 在 $x$ 处普遍开的较弱假设代替（ii）。（14.1.3，i）的例子说明了这一点。其中 $f$ 显然在 $X_2$ 的每一点普遍开，特别在 $X_1$ 与 $X_2$ 的交点 $x$ 处普遍开。这个例子也满足（15.2.3）的条件（ii）和（iii）。然而 $\OO_x$ 不是无挠 $\OO_y$-模，因为 $\OO_y$ 可视为 $\OO_x$ 的一个子环，其中有些元素是 $\OO_x$ 中的零因子。因此 $f$ 在 $x$ 处不平坦。
+
+（iii）在（15.2.3）中若以较弱的假设“$f^{-1}(y)$ 作为 $k(y)$-预概形没有嵌入相伴素循环”代替（ii），则结论未必成立。例如取 $Y$ 为具有尖点 $y$ 的曲线，可取 $Y=\Spec(K[S,T]/(S^3-T^2))$，其中 $K$ 为代数闭域，并取 $X$ 为其正规化（II，6.3.8）。若 $s,t$ 为 $S,T$ 在 $A=K[S,T]/(S^3-T^2)$ 中的类，则立即验证 $X=\Spec(B)$，其中 $B=K[s,t,u]$，$u$ 为 $A$ 的分式域中的元素 $t/s$。因 $s=u^2$、$t=u^3$，也有 $B=K[u]$，它同构于 $K$ 上的一元多项式环。对应于极大理想 $(s)+(t)$ 的点 $y$ 之上，$X$ 中的唯一点 $x$ 对应于极大理想 $(u)$。但 $u$ 在 $\OO_x/\mathfrak m_y\OO_x$ 中的类 $\bar u$ 满足 $\bar u^2=0$，故 $f^{-1}(y)$ 不是约化 $k(y)$-预概形。此时 $f$ 有限、满射且根式，因而是普遍同胚（2.4.5）；但 $f$ 在 $x$ 处不平坦，因为若 $\OO_x$ 为平坦 $\OO_y$-模，则它应是由 $\OO_x$ 的元素 $1$ 生成的秩一自由 $\OO_y$-模（布尔巴基《交换代数》第二章，第3节第2目，命题5），这是不可能的。
+
+% 物理227／原印228
+（iv）最后说明，在（15.2.2）或（15.2.3）中不能以“约化”代替“几何约化”。我们要构造具有如下性质的两个环 $A,A'$：
+
+$1)$ $A$ 是极大理想为 $\mathfrak m$ 的诺特局部环，是整的、完备的、一维的且几何单支。
+
+$2)$ $A'$ 为 $A$ 的整闭包，是有限 $A$-代数，其极大理想为 $\mathfrak m A'$，剩余域 $k'$ 为 $A$ 的剩余域 $k=A/\mathfrak m$ 的非平凡有限纯不可分扩张。
+
+于是可取 $Y=\Spec(A)$、$X=\Spec(A')$、$\F=\OO_X$，并令 $y,x$ 分别为 $Y,X$ 的闭点。（15.2.2）的假设（i）、（iv）显然成立。由于 $A$ 一维，$f:X\to Y$ 根式、有限且满射，从而为普遍同胚（2.4.5），这验证了（15.2.3）的假设（i）。最后，$f^{-1}(y)$ 显然约化。然而 $f$ 在 $x$ 处不平坦。否则 $A'$ 将是平坦 $A$-模，从而是秩一自由 $A$-模（因它与 $A$ 具有相同的分式域），且由 $A$ 的元素 $1$ 生成（布尔巴基《交换代数》第二章，第3节第2目，命题5），这是不可能的。
+
+为构造 $A,A'$，从特征 $p>0$ 的非完美域 $k$ 出发。令 $K_0=k((T))$ 为 $k$ 上形式洛朗级数的域，$A_0$ 为 $K_0$ 中对应于取级数阶数的离散赋值的赋值环，因而 $A_0$ 的剩余域是 $k$。取 $a\in k$ 不是 $p$ 次幂，置 $k'=k(a^{1/p})$。则 $K=k'((T))$ 是 $K_0$ 的有限纯不可分扩张。又 $A'=A_0\otimes_k k'$ 为 $K$ 中对应于取级数阶数的离散赋值环。若 $\mathfrak m'$ 是 $A'$ 的极大理想，取 $A=A_0+\mathfrak m'$ 就满足 $1)$、$2)$。事实上，$A_0$ 诺特，$A'$ 是有限型 $A_0$-模，所以 $A$ 是有限 $A_0$-代数，因而诺特。又 $A'$ 在 $A$ 上有限，$\mathfrak m'$ 是 $A$ 的唯一极大理想，故 $A$ 为完备局部环，且显然一维（因它在 $A_0$ 上有限）。它还是几何单支的，因为 $A'$ 整闭且与 $A$ 具有相同的分式域 $K$。
+
+（v）（15.2.2）的证明还表明，若应用平坦性的赋值判据（11.8.1）时可以只用剩余域 $k'$ 在 $k(y)$ 上可分的离散赋值环 $A'$，则可削弱条件（iii），将“几何约化”换为“约化”。事实上，令 $z'$、$z$ 与（15.2.2）中同义，由（4.7.3），纯不可分重数 $\mu_i(k(z')\mid k')$ 与 $\mu_i(k(z)\mid k(y))$ 相同，故由（4.7.9），$\operatorname{long}((\F_y)_z)$ 与 $\operatorname{long}((\F'_{y'})_{z'})$ 相等。于是仍然归结到 $Y$ 为离散赋值环的谱且 $y$ 为其闭点的情形。例如，当 $\OO_y$ 单支且由一个剩余域为 $k(y)$ 的可分扩域的离散赋值环支配时，由（11.6.4），能得到这个较强的结果。\transnote{原印作（11.6.4），第11.6小节实际止于（11.6.2）。就这里关于单支局部整环及所有上方点的平坦性下降而言，可参照（11.6.2）。}当 $\OO_y$ 为正则环时，由（15.1.1.6）即属此例。但是，正如广中向我们指出的，存在不满足上述条件的二维整闭诺特局部环（它们来自非完美域上的代数概形）。
+
+\subsection{应用：约化性与不可约性判据}
+\egas{15.3.1}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。设（15.2.2）的条件（i）、（ii）、（iii）成立。则：
+
+（i）在 $X$ 中存在 $x$ 的邻域 $U$，使 $f|_U$ 普遍开，且对每个 $x'\in U$，$\F_{f(x')}$ 在 $x'$ 处在 $k(f(x'))$ 上几何约化。
+
+（ii）若 $Y$ 在 $y$ 处还约化，则存在 $x$ 的一个邻域 $U_1\subseteq U$，使 $\F|_{U_1}$ 为 $f$-平坦的且约化。
+
+由（I，5.1.8）、（4.2.7）及（4.7.11），若以 $Y_{\mathrm{red}}$ 代替 $Y$、以 $X\times_Y Y_{\mathrm{red}}$ 代替 $X$，则假设及结论（i）均保持。因此在证明（i）时可以假设 $Y$ 约化。由（15.2.2），$\F$ 在 $x$ 处 $f$-平坦，故也在 $x$ 的一个邻域内 $f$-平坦（11.1.1），从而 $f$ 在这个邻域内普遍开（2.4.6）。由（12.1.1，vii），$\F_{f(x')}$ 在 $x$ 的一个邻域中的每个点 $x'$ 处均几何约化。
+% 物理228／原印229
+断言（ii）遂由以上论证及（3.3.4）得出。
+
+\egas{15.3.2}{命题}
+沿用（15.3.1）的记号。设（15.2.2）的条件（i）、（ii）、（iii）成立，且 $f^{-1}(y)$ 在 $x$ 处等维。则 $f$ 在 $x$ 处等维。
+
+对每个 $y'\in Y$ 均有 $\Supp(\F_{y'})=f^{-1}(y')$。由假设，$\F_y$ 约化（故满足 $(S_1)$），且在 $x$ 处等维。由（12.1.1，ii），可以假设，对一切 $x'\in U$，$\F_{f(x')}$ 在 $x'$ 处等维且维数为常数 $e=\dim_x(f^{-1}(y))$；这就意味着 $f^{-1}(f(x'))$ 在 $x'$ 处等维且维数为 $e$。又 $\F|_U$ 为 $f$-平坦的，故由（2.3.4）和（13.3.1，a），$f$ 在 $x$ 处等维。\transnote{这里的平坦性用在前一证明的化归之后，即先以 $Y_{\mathrm{red}}$ 作基变换。在该基变换前后，纤维及其维数、各不可约分支的底空间及其支配关系不变。}
+
+\egas{15.3.3}{推论}
+沿用（15.3.1）的记号。设下列各条件成立：
+
+（i）$\Supp(\F)=X$。
+
+（ii）$f$ 在 $f^{-1}(y)$ 中各个包含 $x$ 的不可约分支的泛点处普遍开。
+
+（iii）$\F_y$ 在点 $x$ 处在 $k(y)$ 上几何逐点整（4.6.22）。
+
+（iv）$Y$ 在点 $y$ 处几何单支。
+
+则 $x$ 只属于 $X$ 的一个不可约分支。若 $Y$ 还在 $y$ 处整且 $\F=\OO_X$，则 $X$ 在 $x$ 处整，且 $f$ 在 $x$ 处平坦。
+
+先注意（i）、（iii）蕴含 $x$ 只属于 $f^{-1}(y)$ 的一个不可约分支 $Z$。由（14.4.7）和（15.3.2），对 $X$ 的每个包含 $x$（因而包含 $Z$）的不可约分支 $X_i$，$f$ 在 $X_i$ 上的限制 $f_i$ 是在 $x$ 处等维的态射，且在 $Z$ 的泛点处普遍开。于是第一条断言由（15.1.3）得出，第二条由（15.3.1）得出。
+
+\egas{15.3.4}{注}
+（i）（14.4.10，ii）的例子表明，在（15.3.3）中不能去掉 $Y$ 在 $y$ 处几何单支的假设。
+
+（ii）注（15.2.4，vi）\transnote{原印作（vi），而（15.2.4）只有（i）至（v）。讨论正则底环并引用（15.1.1.6）的是（v）。}表明，在下述假设下（15.3.3）的结论仍然成立：$\OO_y$ 正则，$\Supp(\F)=X$，且 $\F_y$ 在 $x$ 处整。对于这一断言，我们不知道能否将 $\OO_y$ 正则的假设换成 $\OO_y$ 几何单支，甚至换成它整且整闭。
+
+\subsection{关于 Cohen--Macaulay 态射的补充}
+
+\egas{15.4.1}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为满足 $\operatorname{Supp}(\F)=X$ 的凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。对每个 $z\in X$，置 $X_{f(z)}=f^{-1}(f(z))$、$\F_{f(z)}=\F\otimes_{\OO_Y}k(f(z))$。设 $\F$ 在 $x$ 处 $f$-平坦，且 $\F_y$ 在 $x$ 处为 Cohen--Macaulay $\OO_{X_y}$-模。则 $f$ 在 $x$ 处等维。
+
+事实上，由（11.1.1）及（12.1.1，vi），存在 $x$ 的邻域 $U$，使 $\F|U$ 为 $f$-平坦，且对每个 $x'\in U$，$\F_{f(x')}$ 在 $x'$ 处为 Cohen--Macaulay $\OO_{X_{f(x')}}$-模。后一性质蕴含 $\F_{f(x')}$ 在 $x'$ 处等维，且 $x'$ 不属于 $\F_{f(x')}$ 的任何嵌入相伴素循环（0，16.5.4）。又由（12.1.1，ii），可设 $\operatorname{Supp}(\F_{f(x')}|(U\cap X_{f(x')}))$ 的各不可约分支的维数有一个与 $x'$ 无关的共同值。依假设 $\operatorname{Supp}(\F_{f(x')})=X_{f(x')}$，故由（2.3.4）和（13.3.1，a）知 $f$ 在 $x$ 处等维。
+
+\egas{15.4.2}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为局部有限型态射，$\F$ 为满足 $\operatorname{Supp}(\F)=X$ 的凝聚 $\OO_X$-模，$x\in X$，$y=f(x)$。设 $\OO_y$ 正则，且 $\F$ 在 $x$ 处为 Cohen--Macaulay $\OO_X$-模。沿用（15.4.1）的记号，下列条件等价：
+
+a）$\F$ 在 $x$ 处 $f$-平坦，且 $\F_y$ 在 $x$ 处为 Cohen--Macaulay $\OO_{X_y}$-模。
+
+b）$\F$ 在 $x$ 处 $f$-平坦。
+
+c）$f$ 在 $x$ 的某邻域内普遍开。
+
+d）$f$ 在 $X_y$ 的每个含 $x$ 的不可约分支的泛点处开。
+
+e）$\dim(\F_x)=\dim(\OO_y)+\dim((\F_y)_x)$。
+
+e$'$）$\dim(\OO_{X,x})=\dim(\OO_y)+\dim(\OO_{X,x}\otimes_{\OO_y}k(y))$。
+
+因 $\operatorname{Supp}(\F)=X$，按定义（5.1.12），e）与 e$'$）等价。a）显然蕴含 b）。由 b）知 $\F$ 在 $x$ 的某邻域的各点 $f$-平坦（11.1.1），故 b）蕴含 c）（2.4.6）。c）显然蕴含 d），由（14.2.1）知 d）蕴含 e$'$）。最后，由于 $\OO_y$ 正则而 $\F_x$ 是 Cohen--Macaulay $\OO_{X,x}$-模，由（6.1.5）知 e）蕴含 a）。\transnote{原印第230页引（6.1.4），第四分册勘误清单三A订为（6.1.5）。}
+
+\egas{15.4.3}{命题}
+设 $f:X\to Y$ 局部有限表示，$\F$ 为满足 $\operatorname{Supp}(\F)=X$ 的有限表示 $\OO_X$-模，$x\in X$、$y=f(x)$。沿用（15.4.1）的记号，下列条件等价：
+
+a）$\F$ 在 $x$ 处 $f$-平坦，且 $\F_y$ 在 $x$ 处为 Cohen--Macaulay $\OO_{X_y}$-模。
+
+b）存在 $x$ 在 $X$ 中的开邻域 $U$ 和拟有限 $Y$-态射 $g:U\to Y'=Y[T_1,\ldots,T_n]$（各 $T_i$ 是不定元），使 $\F|U$ 在 $x$ 处 $g$-平坦。
+
+先证 b）蕴含 a）。令 $h:Y'\to Y$ 为投影，则 $k(y)$-预概形 $Y'_y=h^{-1}(y)$ 正则（0，17.3.7）。以 $A$ 为它在 $y'=g(x)$ 处的局部环，$k$ 为其剩余域，$B$ 为 $X_y$ 在 $x$ 处的局部环，$M=(\F_y)_x$ 为相应的有限型 $B$-模。由于 $g$ 拟有限，纤维上的 $g_y:X_y\to Y'_y$（将 $X$ 限于 $U$）也拟有限（II，6.2.4），故 $M\otimes_A k$ 为有限长度的 $(B\otimes_Ak)$-模（II，6.2.2）。依假设 $M$ 在 $A$ 上平坦，且 $A$ 为 Cohen--Macaulay 环，因此 $M$ 为 Cohen--Macaulay $B$-模（6.3.3）。$\F$ 在 $x$ 处 $f$-平坦，则由它在该点 $g$-平坦以及 $h$ 平坦得出（2.1.6）。
+
+现证 a）蕴含 b）。问题在 $X,Y$ 上局部，可设 $X,Y$ 均仿射。利用（8.9.1）、（11.2.7）并计及（6.7.1），可归结到 $X,Y$ 诺特的情形。依假设 $f$ 在 $x$ 处等维（15.4.1），故存在拟有限态射 $g:U\to Y'$，使 $U$ 的每个不可约分支占优于 $Y'$（13.3.1，b），且 $g_y:U_y\to Y'_y$ 有限而满（13.3.1.1）。\transnote{原印第231页作“占优于 $Y'$”。若 $Y$ 可约，所引（13.3.1，b）是说 $U$ 的各不可约分支的像在 $Y'$ 的相应不可约分支中稠密。}另一方面，由于 $h:Y'\to Y$ 平坦，为证 $\F|U$ 在 $x$ 处 $g$-平坦，依据逐纤维平坦性判据（11.3.10），只须证明 $\F_y$ 在 $x$ 处 $g_y$-平坦。依假设 $\F_y$ 在 $x$ 处为 Cohen--Macaulay $\OO_{X_y}$-模，而 $Y'_y$ 正则。又 $g_y$ 有限满，故由（5.6.10）它满足（15.4.2）的条件 e$'$）。对 $g_y$、$\F_y$ 应用（15.4.2）即得结论。
+
+\subsection{拟有限普遍开态射的纤维的可分秩。对固有态射纤维的几何连通分支的应用}
+
+\egas{15.5.1}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为分离拟有限态射。对每个 $z\in Y$，令 $n(z)$ 为 $f^{-1}(z)$ 的点的几何个数（或称 $f^{-1}(z)$ 在 $k(z)$ 上的可分秩，见 I，6.4.8）。有以下各项。
+
+（i）若 $f$ 在 $f^{-1}(y)$ 的各点普遍开，则函数 $z\mapsto n(z)$ 在 $y\in Y$ 处下半连续。
+
+（ii）设 $f$ 在 $f^{-1}(y)$ 的各点普遍开。若 $z\mapsto n(z)$ 在 $y$ 的某邻域内为常数，则 $f$ 在 $y$ 处固有（15.7.1）。
+
+（iii）设 $f$ 普遍开且 $Y$ 的每一点几何单支。若 $z\mapsto n(z)$ 在 $Y$ 中局部常值，则 $X$ 的各不可约分支两两不交。
+
+（i）因 $f$ 拟有限，$n(z)$ 也是 $f^{-1}(z)$ 的连通分支的几何个数。已知函数 $z\mapsto n(z)$ 局部可构造（9.7.9），故由（$0_{\mathrm{III}}$，9.3.4）归结为证明如下推论。
+
+\egas{15.5.2}{推论}
+在（15.5.1）的一般假设下，设 $f$ 在 $f^{-1}(y)$ 的各点普遍开。若 $y'$ 为 $y$ 的泛化，则
+\begin{equation}
+ n(y)\le n(y').\tag{15.5.2.1}
+\end{equation}
+
+对每个基变换 $g:Z\to Y$，$f_{(Z)}:X_{(Z)}\to Z$ 仍分离、拟有限，并在 $X_{(Z)}$ 中投影到 $f^{-1}(y)$ 的各点普遍开。又若 $z,z'\in Z$ 满足 $g(z)=y$、$g(z')=y'$ 且 $z'$ 是 $z$ 的泛化，则 $n(z)=n(y)$、$n(z')=n(y')$（I，6.4.12）。故只须对于适当的 $g$ 证明（15.5.2.1）。显然可设 $y\ne y'$。用以下引理。
+
+\egas{15.5.2.2}{引理}
+在（15.5.1）的一般假设下，若 $y\in Y$、$y'\ne y$ 为 $y$ 的泛化，则存在一个离散赋值环的谱 $Z$，其闭点为 $z$、泛点为 $z'$，以及态射 $g:Z\to Y$，使得 $1^\circ$ $g(z)=y$、$g(z')=y'$；$2^\circ$ 置 $f'=f_{(Z)}$，则 $n(y)$ 等于 $f'^{-1}(z)$ 的点数，$n(y')$ 等于 $f'^{-1}(z')$ 的点数。
+
+事实上，存在离散赋值环 $A_1$ 与态射 $g_1:Z_1=\Spec(A_1)\to Y$，把 $Z_1$ 的闭点 $z_1$ 和泛点 $z'_1$ 分别送到 $y,y'$（II，7.1.9）。故先可设 $Y$ 是离散赋值环 $A$ 的谱，$y$ 为闭点，$y'$ 为泛点。依假设，对每个 $x\in f^{-1}(y)$，$k(x)$ 为 $k(y)$ 的有限扩张（II，6.2.2）。由（4.5.11），存在 $k(y)$ 的有限代数扩张 $k$，使 $f^{-1}(y)\otimes_{k(y)}k$ 的点数等于 $n(y)$。存在支配 $A$ 的离散赋值环 $A_2$，其剩余域有限于 $k(y)$ 且包含 $k$（II，7.1.2），故其次可设 $n(y)$ 即 $f^{-1}(y)$ 的点数。最后，同理存在 $k(y')$ 的有限扩张 $K$，使 $f^{-1}(y')\otimes_{k(y')}K$ 的点数等于 $n(y')$。若 $w$ 为 $k(y')$ 上与 $A$ 对应的赋值，则 $K$ 上存在延拓 $w$ 的离散赋值，其赋值环 $A_3$ 支配 $A$，以 $K$ 为分式域，故满足引理的要求。
+
+于是可设 $Y$ 为离散赋值环的谱，$y,y'$ 分别为其闭点及泛点，$n(y),n(y')$ 分别为 $f^{-1}(y),f^{-1}(y')$ 的点数。原文接着取每个 $x\in f^{-1}(y)$（相应地，每个 $x'\in f^{-1}(y')$）满足 $k(x)=k(y)$（相应地，$k(x')=k(y')$）。\transnote{仅由几何点数等于点数可推出剩余域扩张纯不可分，未必相等。可在刚才的构造中选用使所有有限剩余域完全分裂的有限扩域：先对闭纤维作此选择，再对泛纤维作此选择。后一步的剩余域扩张仍保持闭纤维全体剩余域的有理性。}
+
+以 $X_i$（$1\le i\le m$）为以 $X$ 的各不可约分支为底空间的约化子预概形。由（1.10.4），$f$ 在每个 $X_i$ 上的限制 $X_i\to Y$ 占优。因 $f^{-1}(y')$ 离散，各交 $X_i\cap f^{-1}(y')$ 只含 $X_i$ 的泛点。因此，若以 $n_i(z)$ 为 $X_i\cap f^{-1}(z)$ 的几何点数，则对每个 $i$ 有 $n_i(y')=1$，且 $n(y')=\sum_{i=1}^m n_i(y')=m$。另一方面，$f^{-1}(y)$ 为各 $X_i\cap f^{-1}(y)$ 的并，故
+\begin{equation}
+ n(y)\le\sum_{i=1}^{m}n_i(y).\tag{15.5.2.3}
+\end{equation}
+为证（15.5.2.1），只须证每个 $n_i(y)\le1$。换言之，可设 $X$ 整，$f$ 双有理。于是对每个 $x\in f^{-1}(y)$ 有 $\OO_y\subset\OO_x\subset K$，其中 $K=k(y')$ 为 $\OO_y$ 的分式域。因 $\OO_y$ 为赋值环，且 $\OO_x$ 支配 $\OO_y$，必有 $\OO_y=\OO_x$（II，7.1.1）。故有 $Y$-截面 $h:Y\to X$，使 $h(y)=x$（I，2.4.4）。由于 $Y$ 约化且 $X$ 在 $Y$ 上分离，这样的截面由其在泛点的值唯一决定（I，7.2.2），故 $f^{-1}(y)$ 至多含一个点。（i）得证。
+
+（ii）同（i）之初，只须证明，若对 $y$ 的每个泛化 $y'$，（15.5.2.1）的两端相等，则 $f$ 在 $y$ 处固有。借助局部固有性判据（15.7.5）和开头的说明，仍可设 $Y=\Spec(A)$ 为离散赋值环 $A$ 的谱，$y$ 为闭点，$y'$ 为泛点，此时要证 $f$ 固有。应用（15.5.2.2）：若 $A'$ 是支配 $A$ 的离散赋值环，则 $A'$ 是无挠 $A$-模，故 $\Spec(A')\to\Spec(A)$ 忠实平坦且拟紧。因而 $f$ 固有等价于沿 $\Spec(A')\to\Spec(A)$ 基变换所得的态射固有（2.7.1，vii）。故可设 $n(y),n(y')$ 分别为纤维 $f^{-1}(y),f^{-1}(y')$ 的点数。沿用（i）的记号，由（15.5.2.3）、（15.5.2.1），
+\begin{equation}
+ n(y)\le\sum_i n_i(y)\le\sum_i n_i(y')=n(y').\tag{15.5.2.4}
+\end{equation}
+要使两端相等，必须每个 $i$ 均有 $n_i(y)=n_i(y')=1$。由（i）的证明，若每个 $n_i(y)=1$，则 $X_i\cap f^{-1}(y)$ 非空，且 $f$ 的限制 $X_i\to Y$ 为同构。因 $X_i$ 均为 $X$ 的闭子预概形，遂得 $f$ 固有（II，5.4.5）。
+
+（iii）可设 $Y$ 仿射且约化。因依假设 $Y$ 局部整（I，5.1.4），还可设 $Y$ 整且 $n$ 在 $Y$ 上为常数。仍以 $X_i$（$1\le i\le m$）记 $X$ 的不可约分支。若 $y'$ 为 $Y$ 的泛点，则由（1.10.4），每个 $X_i\cap f^{-1}(y')$ 只含一点。各限制 $f_i:X_i\to Y$ 均拟有限且占优，而 $Y$ 各点几何单支，由谢瓦莱判据（14.4.4）知 $f_i$ 普遍开。于是对任意 $y\in Y$，有 $n_i(y)\le n_i(y')$。另一方面，诸 $X_i\cap f^{-1}(y')$ 两两不交，\transnote{原印第233页此处作 $f^{-1}(y)$，第四分册勘误清单三A订为 $f^{-1}(y')$。}故 $\sum_i n_i(y')=n(y')$，仍有（15.5.2.4）中的各关系。但依假设两端相等，故 $n(y)=\sum_i n_i(y)$，这说明诸 $X_i\cap f^{-1}(y)$ 两两不交，证明完毕。
+
+把这一命题同扎里斯基连通性定理及其推论（III，4.3）结合起来，便得到以下结果，补充（III，4.3.7）及（III，4.3.10）。
+
+\egas{15.5.3}{命题}
+设 $Y$ 为不可约的局部诺特预概形，$f:X\to Y$ 为固有态射。对每个 $y\in Y$，令 $n(y)$ 为 $f^{-1}(y)$ 的连通分支的几何个数（4.5.2）。假设 $f$ 在 $X$ 的每个不可约分支上的限制都占优于 $Y$。则对于 $Y$ 的每个几何单支点 $y_0$，函数 $y\mapsto n(y)$ 在 $y_0$ 处下半连续。
+
+考虑 $f$ 的施泰因分解 $f=g\circ f'$（III，4.3.3），其中 $g:Y'\to Y$ 为有限态射，$f':X\to Y'$ 为满态射，其各纤维都几何连通（III，4.3.4）。\transnote{原印第233页把 $f'$ 的终点写作 $Y$。据同句的分解及下句的原像，读作 $Y'$。}由于 $f'$ 满射，$Y'$ 的每个不可约分支在 $f'$ 下的原像至少包含 $X$ 的一个不可约分支，因而 $Y'$ 的每个不可约分支都占优于 $Y$。故可对 $g$ 在各不可约分支上的限制应用谢瓦莱判据（14.4.4），得到 $g$ 在 $g^{-1}(y_0)$ 的每一点普遍开。由（15.5.2）以及 $f^{-1}(y)$ 的连通分支的几何个数等于 $g^{-1}(y)$ 的点的几何个数（III，4.3.4），即得结论。
+
+\egas{15.5.4}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为固有态射，$y\in Y$，且 $f$ 在 $f^{-1}(y)$ 的各点普遍开。沿用（15.5.3）的记号，则 $z\mapsto n(z)$ 在 $y$ 处下半连续。
+
+仍用（15.5.3）的记号。注意在施泰因分解 $f=g\circ f'$ 中，$f'$ 满射。由于 $f$ 在 $f^{-1}(y)$ 的各点普遍开，$g$ 在 $g^{-1}(y)$ 的各点也普遍开（14.3.4，i）。计及（III，4.3.4），对 $g$ 应用命题（15.5.1，i）即可。
+
+\egas{15.5.5}{注}
+（i）即使 $Y$ 整且正规、$X$ 整、$f$ 有限且满（因而由谢瓦莱判据（14.4.4）知它普遍开），函数 $y\mapsto n(y)$ 仍未必局部常值。例如取 $Y=\Spec(k[T])$，其中 $k$ 为代数闭域，取 $X=\Spec(A)$，其中 $A=k[S,T]/(S^2+T^2-1)$。在 $Y$ 中分别对应于极大理想 $(T-1)$、$(T+1)$ 的点 $y',y''$ 处有 $n(y')=n(y'')=1$，而在 $Y$ 的其余各点 $y$ 有 $n(y)=2$。下面将给出保证 $y\mapsto n(y)$ 局部常值的一个附加条件（15.5.7）。\transnote{原印没有限制 $k$ 的特征。此例须取 $\operatorname{char}k\ne2$；在特征 $2$ 时，方程左边 $S^2+T^2-1$ 是 $(S+T-1)^2$，$X$ 不整。}
+
+（ii）例（14.4.10，ii）表明，（15.5.1，iii）中不能删去 $Y$ 各点均几何单支的假设。
+
+（iii）例（11.7.5）表明，若仅假设 $f$ 为开态射，则（15.5.1，i）的结论不再成立，即使 $f$ 像该例中那样有限且满也是如此。
+
+（iv）最后，在（15.5.1）中不能省去 $f$ 分离的假设。取 $X$ 为把仿射直线上的一个点加倍所成的预概形（I，5.5.11），$Y$ 为仿射直线。这里 $f$ 是局部同构（因而平坦）且拟有限，但 $z\mapsto n(z)$ 不下半连续。
+
+\egas{15.5.6}{引理}
+设 $Y$ 为离散赋值环的谱，$a$ 为其闭点，$b$ 为其泛点。设 $f:X\to Y$ 为局部有限型开态射。若 $X$ 连通，且纤维 $f^{-1}(a)$ 为约化预概形，则 $f^{-1}(b)$ 连通。
+
+我们要用到下面这个纯拓扑引理（它是第三章第三分册中一个更一般的结果的特例）。
+
+\egas{15.5.6.1}{引理}
+设 $X$ 为局部诺特空间，其中每个不可约闭子集都有泛点。设 $Z$ 为 $X$ 的无处稠密闭子集，并具有以下性质：对每个 $x\in Z$，若以 $T_x$ 记 $x$ 在 $X$ 中的所有泛化所成的集合，则 $T_x\setminus\{x\}$ 连通。在这些条件下，若 $X$ 连通，则 $X\setminus Z$ 连通。
+
+我们给出一个独立证明。
+
+\noindent\textit{作者后出增补（第四分册，清单三B第44项）。}
+可以只考虑 $X$ 中每个不可约闭子集都只有唯一泛点的情形。否则，以 $Y=X/R$ 表示 $X$ 关于等价关系 $\overline{\{x\}}=\overline{\{x'\}}$ 的商空间。由定义，$X$ 的每个开集关于 $R$ 都是饱和的，故 $X$ 的拓扑乃是 $Y$ 的拓扑在典范映射 $\pi:X\to X/R$ 下的原像。$X$ 的稠密开集形如 $\pi^{-1}(U)$，其中 $U$ 为 $Y$ 的稠密开集。因而 $X$ 的无处稠密闭集 $Z$ 形如 $\pi^{-1}(S)$，其中 $S=\pi(Z)$ 为 $Y$ 中的无处稠密闭集；$X\setminus Z$ 连通等价于 $Y\setminus S$ 连通。同样，$\pi(T_x)$ 是 $\pi(x)$ 的泛化集，而 $T_x\setminus\{x\}$ 连通等价于 $\pi(T_x)\setminus\{\pi(x)\}$ 连通。最后，按构造 $Y$ 为局部诺特的柯尔莫哥洛夫空间，因而它的每个闭子集都只有一个泛点。由此看来，对 $X$ 或对 $Y$ 证明引理是等价的，因此可设 $X$ 的每个不可约闭子集有唯一泛点。\par
+\noindent\textit{译者校记。}
+增补末段的“每个闭子集”应限于非空不可约闭子集。更实质的问题是，删去 $x$ 未必删去它的整个等价类。取四点空间 $X=\{a,b,u,v\}$，开集恰为 $\varnothing,\{a\},\{b\},\{a,b\},X$。这是连通诺特空间，非空不可约闭集 $\{u,v\}$、$\{a,u,v\}$、$\{b,u,v\}$ 各有泛点。令 $Z=\{u,v\}$，它是无处稠密闭集。$T_u=T_v=X$，删去 $u$ 或 $v$ 后仍连通，但 $X\setminus Z=\{a,b\}$ 离散不连通。因此上述等价性及不加分离条件的原引理均有反例。以下原证适用于每个不可约闭集有唯一泛点的情形。预概形的底空间具此性质，所以对（15.5.6）的应用成立。\par
+
+现用反证法。设 $X$ 中处处稠密的开集 $U=X\setminus Z$ 是两个不交的非空开集 $U',U''$ 的并；记 $X',X''$ 为它们在 $X$ 中的闭包。因 $X=\overline U=X'\cup X''$ 且 $X$ 连通，$X'\cap X''\ne\varnothing$，且显然 $X'\cap X''\subset Z$。取 $X'\cap X''$ 的一个不可约分支的泛点 $x$。由于 $X$ 局部诺特，$x$ 有开邻域 $V$，使 $V\cap U'$、$V\cap U''$ 各只有有限多个不可约分支。因 $x$ 属于 $U'$ 和 $U''$ 的闭包，它必属于 $V\cap U'$ 的某个不可约分支 $Z'$ 的闭包，也属于 $V\cap U''$ 的某个不可约分支 $Z''$ 的闭包。$\overline{Z'}$（相应地，$\overline{Z''}$）在 $X$ 中闭且不可约，因而有泛点 $z'$（相应地，$z''$），且必有 $z'\in U'$、$z''\in U''$。故 $T_x\setminus\{x\}$ 同 $U'$、$U''$ 的交都非空。按定义，$(X'\cap X'')\cap(T_x\setminus\{x\})=\varnothing$；所以 $X'$ 和 $X''$ 同 $T_x\setminus\{x\}$ 的交是该空间中的两个不交非空闭集，其并为该空间全体。这与 $T_x\setminus\{x\}$ 连通矛盾。证毕。
+
+为证（15.5.6），对 $X$ 及其闭子集 $Z=f^{-1}(a)$ 应用（15.5.6.1）；由于 $f$ 开，$Z$ 无处稠密。由假设并计及（15.2.2.1），$f$ 在 $f^{-1}(a)$ 的各点平坦。对这样的点 $x$，$\OO_x$ 是无挠 $\OO_a$-模（$0_{\mathrm I}$，6.3.4）；特别地，若 $t$ 为 $\OO_a$ 的素元，则 $t$ 为 $\OO_x$-正则元。此外，按假设 $\OO_x/t\OO_x$ 约化。若它的深度为零，则它是域（0，16.4.7）；此时 $t\OO_x$ 是 $\OO_x$ 的极大理想，所以 $\OO_x$ 是离散赋值环（0，17.1.4），$\Spec(\OO_x)\setminus\{x\}$ 只有一个点，当然连通。反之，若 $\prof(\OO_x/t\OO_x)\ge1$，则因为 $t$ 是 $\OO_x$-正则元，$\prof(\OO_x)\ge2$（0，16.4.6）。由哈茨霍恩定理（5.10.7），$\Spec(\OO_x)\setminus\{x\}$ 连通，证明完毕。
+
+\egas{15.5.7}{命题}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为固有态射。对每个 $z\in Y$，令 $n(z)$ 为 $f^{-1}(z)$ 的连通分支的几何个数。设 $y\in Y$，$f$ 在 $f^{-1}(y)$ 的各点普遍开，且 $f^{-1}(y)$ 在 $k(y)$ 上几何约化（4.6.2）。则 $z\mapsto n(z)$ 在 $y$ 的某邻域中为常数。
+
+已知在命题的条件下，$z\mapsto n(z)$ 在 $y$ 处下半连续（15.5.4）。只须证明它在该处也上半连续。如同（15.5.1，i）证明之初，只须证明若 $y'$ 是 $y$ 的泛化，则
+\begin{equation}
+ n(y')\le n(y).\tag{15.5.7.1}
+\end{equation}
+利用（15.5.2）证明之初的推理，再对 $f$ 的施泰因分解 $f=g\circ f'$ 中的有限态射 $g$ 应用（15.5.2.2），并注意 $g^{-1}(y)$ 的点的几何个数等于 $f^{-1}(y)$ 的连通分支的几何个数（III，4.3.4），可归结到如下情形：$n(y),n(y')$ 分别是 $f^{-1}(y),f^{-1}(y')$ 的连通分支数，且 $Y$ 为离散赋值环的谱，$y$ 为闭点，$y'$ 为泛点。还可以用 $X$ 的任一连通分支代替 $X$，因为这些分支在 $X$ 中既开又闭，且在 $Y$ 上固有。因此可设 $X$ 连通。由于 $f$ 在 $f^{-1}(y)$ 的各点开，若 $f^{-1}(y)\ne\varnothing$ 则 $f^{-1}(y')\ne\varnothing$（1.10.3）；由于 $f$ 闭，若 $f^{-1}(y')\ne\varnothing$ 则 $f^{-1}(y)\ne\varnothing$（II，7.2.1）。故若 $X\ne\varnothing$（显然可以这样假设，因为否则命题平凡），则 $f^{-1}(y)$ 和 $f^{-1}(y')$ 均非空。此外，由假设 $f^{-1}(y)$ 为约化预概形（4.6.1）；又由于 $f$ 在 $f^{-1}(y)$ 的各点开，由引理（15.5.6）知 $f^{-1}(y')$ 连通，即 $n(y')=1$。因 $f^{-1}(y)$ 非空，（15.5.7.1）得证。
+
+\egas{15.5.8}{注}
+若不假设 $f$ 固有，即使 $f$ 满足（15.5.7）的其余假设，（15.5.7.1）仍未必成立。沿用（15.5.5，i）的记号，只须考虑 $f$ 在 $X\setminus\{x'\}$ 上的限制，其中 $x'$ 是 $X$ 中位于某点 $y\ne y',y''$ 之上的两个点之一。这时 $n(y)=1$，而若 $\eta$ 是 $Y$ 的泛点，则 $n(\eta)=2$。\transnote{可在特征异于 $2$ 时取 $y$ 为这样的一个闭点，从而 $X\setminus\{x'\}$ 是开子预概形。}
+
+\egas{15.5.9}{命题}
+设 $f:X\to Y$ 为平坦且局部有限表示的态射；对每个 $y\in Y$，令 $n(y)$ 为 $f^{-1}(y)$ 的连通分支的几何个数。
+
+（i）若 $f$ 分离且拟有限，则函数 $y\mapsto n(y)$（其值此时等于 $f^{-1}(y)$ 的点的几何个数）在 $Y$ 中下半连续；若此函数在 $y_0$ 的某邻域为常数，则 $f$ 在 $y_0$ 处固有。
+
+（ii）若 $f$ 固有，则函数 $y\mapsto n(y)$ 在 $Y$ 中下半连续；若进一步有 $f^{-1}(y_0)$ 在 $k(y_0)$ 上几何约化，则 $n(y)$ 在 $y_0$ 的某邻域为常数。
+
+两种情形的问题在 $Y$ 上都是局部的，故可设 $Y$ 仿射且 $f$ 为有限表示。利用（8.9.1）、（8.10.5）及（11.2.7），可归结为 $Y$ 诺特的情形（对于（i）的第二个断言还要利用（8.2.11））。此外，$f$ 此时普遍开（2.4.6），故应用（15.5.1）、（15.5.4）及（15.5.7）即得结论。
+
+\egas{15.5.10}{注}
+注意，我们由此得到了（12.2.4，vi）的另一个证明。反过来，也能由（12.2.4，vi）推出（15.5.7）。事实上，可以用 $f_{\mathrm{red}}$ 代替 $f$，而只考虑 $Y$ 约化的情形。由（15.5.7）的假设及（15.2.3）知，$f$ 在 $f^{-1}(y)$ 的某开邻域中平坦。又因为 $f$ 固有，可设此邻域形如 $f^{-1}(U)$，其中 $U$ 为 $y$ 在 $Y$ 中的开邻域。这时由（12.2.4，vi）即得结论。上面给出的（15.5.7）的证明还揭示了具有独立意义的结果（15.5.6）。
+
+% EGA IV.3，物理235—247，原印236—248。
+\subsection{沿截面的纤维连通分支}
+\egas{15.6.1}{命题}
+设 $Y$ 为预概形，$f:X\to Y$ 为局部有限型态射，$g:Y\to X$ 为 $X$ 的一个 $Y$-截面（I，2.5.5）。\transnote{原印假设 $Y$ 局部诺特。第四分册勘误清单三B第45项删去“局部诺特”，说明此命题的证明未用该假设。}对每个 $y\in Y$，以 $X_y^0$ 表示 $f^{-1}(y)$ 中含 $g(y)$ 的连通分支。设 $y\in Y$，$y'$ 为 $y$ 在 $Y$ 中的泛化。则：
+
+（i）若存在 $X_{y'}^0$ 的一个不可约分支 $Z$，其维数等于 $\dim(X_{y'}^0)$ 且它含有 $g(y')$（当 $X_{y'}^0$ 不可约时即如此），则
+\begin{equation}
+ \dim(X_y^0)\ge\dim(X_{y'}^0).\tag{15.6.1.1}
+\end{equation}
+
+（ii）若还有 $X_y^0$ 不可约，且（15.6.1.1）两边相等，则 $X_y^0\subset\overline{X_{y'}^0}$（在 $X$ 中取闭包）。
+
+（i）以 $\overline Z$ 表示 $Z$ 在 $X$ 中的闭包。因 $y\in\overline{\{y'\}}$ 而 $g$ 连续，有 $g(y)\in\overline Z$。又 $Z=\overline Z\cap f^{-1}(y')$；将谢瓦莱半连续性定理（13.1.3）用于 $f$ 在以 $\overline Z$ 为底空间的约化闭子预概形上的限制，得到 $\dim_{g(y)}(\overline Z\cap f^{-1}(y))\ge\dim(Z)$。而 $\overline Z\cap f^{-1}(y)$ 中含 $g(y)$ 的不可约分支显然都包含于 $X_y^0$，故更有（15.6.1.1）。
+
+（ii）上述论证还表明，若（15.6.1.1）两边相等，则必有 $\dim_{g(y)}(\overline Z\cap f^{-1}(y))=\dim_{g(y)}(X_y^0)$。若 $X_y^0$ 不可约，原文由此写出 $\overline Z\cap f^{-1}(y)=X_y^0$，从而 $X_y^0\subset\overline Z\subset\overline{X_{y'}^0}$。\transnote{维数等式推出闭集 $\overline Z\cap X_y^0$ 等于 $X_y^0$，已足以得出所需包含；其他连通分支是否与 $\overline Z$ 相交不在这个局部论证之内。}
+
+\egas{15.6.2}{推论}
+沿用（15.6.1）的记号，再设对每个 $y\in Y$，$X_y^0$ 不可约。则函数 $z\mapsto\dim(X_z^0)$ 在 $Y$ 上上半连续。若该函数在点 $y\in Y$ 的某个邻域上为常数，则对 $y$ 的每个泛化 $y'$，有 $X_y^0\subset\overline{X_{y'}^0}$。
+
+设 $y\in Y$，取 $g(y)$ 在 $X$ 中的仿射开邻域 $U$；则存在 $y$ 在 $Y$ 中的开邻域 $V$ 使得 $g(V)\subset U$。对每个 $z\in V$，$U\cap X_z^0$ 在 $X_z^0$ 中稠密，所以 $\dim(X_z^0)=\dim(U\cap X_z^0)$（4.1.1.3）。以 $U$ 代替 $X$，可设 $f$ 为有限型态射。由（9.7.10），函数 $z\mapsto\dim(X_z^0)$ 局部可构造；故由（15.6.1）和（$0_{\mathrm{III}}$，9.3.4）得推论的两项断言。
+
+\egas{15.6.3}{命题}
+沿用（15.6.1）的记号，设 $f$ 局部有限表示，且对所有 $y\in Y$，$X_y^0$ 几何不可约（4.5.2）。则对使函数 $z\mapsto\dim(X_z^0)$ 在其某个邻域上为常数的每个 $y\in Y$，$f$ 在 $X_y^0$ 的所有点处普遍开。
+
+\noindent\textit{作者后出的替换证明。}由（1.10.3），只须证明：对任意 $x\in X_y^0$ 和 $y$ 的任意泛化 $y'$，存在 $x$ 的一个泛化 $x'$ 使得 $f(x')=y'$。由（15.6.2），取 $X_{y'}^0$ 的泛点作为 $x'$ 即可。\transnote{第四分册清单三B第46项在陈述中加入“$f$ 局部有限表示”，并以此段替换原证明。应用到任意基变换时，带截面的几何不可约分支和其维数由下列原证明中同样的基域扩张公式保持。}
+
+\noindent\textit{第三分册原印证明。}应用判据（14.3.7）。设 $h:Y'\to Y$ 为态射，$Y'$ 为离散赋值环的谱，其闭点、泛点分别记为 $t,t'$；设 $h(t)=y$，于是 $y'=h(t')$ 为 $y$ 的泛化。置 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$、$g'=g_{(Y')}:Y'\to X'$。沿用（15.6.1）的记号，由对各 $X_z^0$ 的假设，$X_t^{\prime0}=X_y^0\otimes_{k(y)}k(t)$、$X_{t'}^{\prime0}=X_{y'}^0\otimes_{k(y')}k(t')$，且两者都不可约（4.4.1）。又有 $\dim(X_y^0)=\dim(X_t^{\prime0})$、$\dim(X_{y'}^0)=\dim(X_{t'}^{\prime0})$（4.1.4），故只须对 $f'$ 和 $X_t^{\prime0}$ 证明命题。换言之，可设 $Y$ 为离散赋值环的谱，$y$ 为闭点，$y'$ 为泛点；若 $x'$ 为 $X_{y'}^0$ 的泛点，则由（15.6.2），$X_y^0$ 的每个点都是 $x'$ 的特化，结论即得。
+
+\egas{15.6.4}{命题}
+在（15.6.1）的原印一般假设下，以 $X^0$ 表示各 $X_y^0$ 在 $y$ 遍历 $Y$ 时的并。若 $y\in Y$ 使得 $X_y^0$ 在 $k(y)$ 上几何约化（4.6.2），且 $f$ 在 $X_y^0$ 的每一点处普遍开，则 $X^0$ 是 $X_y^0$ 在 $X$ 中的一个邻域。特别地，若 $f$ 普遍开，且对每个 $y\in Y$，$X_y^0$ 在 $k(y)$ 上几何约化，则 $X^0$ 在 $X$ 中开。
+
+先说明可归结到 $f$ 为有限型。给定 $x\in X_y^0$，由（5.10.8.1）（取 $\mathfrak F=\{\varnothing\}$），存在由 $f^{-1}(y)$ 的不可约分支构成的有限序列 $(Z_i)_{0\le i\le n}$，使 $g(y)\in Z_0$、$x\in Z_n$，且对 $0\le i\le n-1$ 有 $Z_i\cap Z_{i+1}\ne\varnothing$。因各 $Z_i$ 不可约，在 $f^{-1}(y)$ 中可取仿射开集的有限序列 $(U_i)_{1\le i\le n}$，令 $g(y)\in U_1$、$x\in U_n$，而 $U_i$ 是某个 $x_i\in Z_i\cap Z_{i-1}$ 的仿射邻域（$1\le i\le n$）。对每个 $i$，有 $X$ 的拟紧开集 $W_i$ 使得 $U_i=f^{-1}(y)\cap W_i$；以 $W$ 表示各 $W_i$ 的并，也是拟紧开集。由于 $g$ 连续，存在 $y$ 在 $Y$ 中的仿射开邻域 $V$，使得 $g(V)\subset W$。置 $X'=W\cap f^{-1}(V)$，则 $f$ 在 $X'$ 上的限制有限型。又对每个 $z\in V$，若 $X_z^{\prime0}$ 为 $X'\cap f^{-1}(z)$ 中含 $g(z)$ 的连通分支，则 $X_z^{\prime0}\subset X_z^0$，且 $x\in X_y^{\prime0}$。事实上，每个 $U_i$ 包含相交的两个不可约集 $U_i\cap Z_{i-1}$ 和 $U_i\cap Z_i$，而对 $2\le i\le n$，两个不可约集 $U_i\cap Z_{i-1}$ 和 $U_{i-1}\cap Z_{i-1}$ 相交。所以各 $U_i\cap Z_{i-1}$ 和 $U_i\cap Z_i$（$1\le i\le n$）的并连通，且含 $x$ 与 $g(y)$。由于 $f|X'$ 在 $X_y^{\prime0}$ 的各点处普遍开，归约得证：若 $f$ 有限型时命题成立，则 $z\in V$ 时各 $X_z^{\prime0}$ 的并 $X^{\prime0}$ 为 $x$ 的邻域，故 $X^0$ 亦然。
+
+现设 $f$ 有限型。则 $X^0$ 局部可构造（9.7.12），故只须证明 $X^0$ 包含 $x$ 的每个泛化 $x'$（$0_{\mathrm{III}}$，9.2.5）。置 $y'=f(x')$。存在离散赋值环 $A$ 和态射 $u:Y'=\Spec(A)\to X$，令 $z,z'$ 分别为 $Y'$ 的闭点和泛点，有 $u(z)=x$、$u(z')=x'$（II，7.1.9）。若 $h=f\circ u$，则 $h(z)=y$、$h(z')=y'$。置 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$、$g'=g_{(Y')}$；$f'$ 有限型，$g'$ 为 $X'$ 的一个 $Y'$-截面。原文称 $f'$ 在 $f'^{-1}(z)$ 的各点处普遍开。若 $p_y:f'^{-1}(z)\to f^{-1}(y)$、$p_{y'}:f'^{-1}(z')\to f^{-1}(y')$ 为典范投影，则 $p_y^{-1}(X_y^0)$、$p_{y'}^{-1}(X_{y'}^0)$ 分别是对应纤维中含 $g'(z)$、$g'(z')$ 的连通分支：这是因为每个 $X_t^0$ 都几何连通（4.5.13），应用（4.4.1）即可。又 $u$ 对应于 $X'$ 的 $Y'$-截面 $v$，使得 $p_y(v(z))=x$、$p_{y'}(v(z'))=x'$，故 $v(z')$ 是 $v(z)$ 的泛化；只须证 $v(z')\in p_{y'}^{-1}(X_{y'}^0)$。最后，$p_y^{-1}(X_y^0)$ 显然在 $k(z)$ 上几何约化。\transnote{此处原印若干 $v(y),v(y')$ 按 $v$ 的定义域读作 $v(z),v(z')$。普遍开性的假设只施加在 $p_y^{-1}(X_y^0)$ 上；下一段删去特殊纤维的其余部分后，这正是整个特殊纤维。}
+
+换言之，已归结到 $Y$ 为离散赋值环的谱、$y$ 为闭点而 $y'$ 为泛点的情形。此时 $f^{-1}(y)-X_y^0$ 在 $X$ 中闭，故以开集 $X-(f^{-1}(y)-X_y^0)$ 代替 $X$，可设 $X_y^0=f^{-1}(y)$。又可用含 $g(Y)$ 的开连通分支代替 $X$，这一分支显然包含 $X^0$，故可设 $X$ 连通。只须证明 $X^0=X$，即 $X_{y'}$ 连通。现在 $f^{-1}(y)$ 在 $k(y)$ 上几何约化，当然约化，且 $f$ 在 $f^{-1}(y)$ 的各点处开，可以应用引理（15.5.6），即得结论。\transnote{原印第238页倒数第二段写作 $f^{-1}(y')$ 在 $k(y')$ 上几何约化。本命题的假设及引理（15.5.6）所用的是闭纤维的约化性。}
+
+\egas{15.6.5}{推论}
+设 $f:X\to Y$ 为有限表示平坦态射，$g$ 为 $X$ 的 $Y$-截面。对每个 $y\in Y$，令 $X_y^0$ 为 $f^{-1}(y)$ 中含 $g(y)$ 的连通分支，$X^0$ 为 $y$ 遍历 $Y$ 时各 $X_y^0$ 的并。对每个使得 $X_y^0$ 在 $k(y)$ 上几何约化的 $y\in Y$，$X^0$ 是 $X_y^0$ 在 $X$ 中的邻域。特别地，若 $f$ 约化（6.8.1），则 $X^0$ 在 $X$ 中开。
+
+问题在 $Y$ 上是局部的，可设 $Y=\Spec(A)$ 仿射。存在诺特子环 $A_0\subset A$ 和平坦有限型态射 $f_0:X_0\to Y_0=\Spec(A_0)$，使得 $X=X_0\times_{Y_0}Y$、$f=(f_0)_{(Y)}$（8.9.1及11.2.7）；还可设有 $X_0$ 的 $Y_0$-截面 $g_0$ 使 $g=(g_0)_{(Y)}$（8.8.2）。给定 $y\in Y$，令 $y_0$ 为它在 $Y_0$ 中的投影。由（4.5.13），$(X_0)_{y_0}^0$ 几何连通；对于典范投影 $p:f^{-1}(y)\to f_0^{-1}(y_0)$，有 $X_y^0=p^{-1}((X_0)_{y_0}^0)$（4.4.1）。又因 $X_y^0$ 在 $k(y)$ 上几何约化，由（4.6.10），$(X_0)_{y_0}^0$ 在 $k(y_0)$ 上几何约化。这样即归结到 $Y$ 诺特的情形；由于 $f$ 普遍开（11.1.1），应用（15.6.4）即得。
+
+\egas{15.6.6}{命题}
+设 $f:X\to Y$ 为态射，且满足下列两者之一：$Y$ 局部诺特、$f$ 局部有限型，或 $f$ 有限表示。设 $g$ 为 $X$ 的 $Y$-截面；对每个 $y\in Y$，令 $X_y^0$ 为 $f^{-1}(y)$ 中含 $g(y)$ 的连通分支，$X^0$ 为所有 $X_y^0$ 的并。
+
+设对每个 $y\in Y$，$X_y^0$ 几何不可约。则：
+
+（i）函数 $y\mapsto\dim(X_y^0)$ 在 $Y$ 上上半连续。
+
+（ii）设 $x_0\in X^0$、$y_0=f(x_0)$。若 $y\mapsto\dim(X_y^0)$ 在 $y_0$ 的某个邻域上为常数，则 $y_0$ 有开邻域 $U$，使 $f$ 在 $X^0\cap f^{-1}(U)$ 的各点处普遍开。若还有 $Y$ 约化，且 $f^{-1}(y_0)$ 在 $x_0$ 处在 $k(y_0)$ 上几何约化，则 $f$ 在 $x_0$ 处平坦。
+
+（iii）反之，设 $f$ 在 $X_{y_0}^0$ 的泛点处普遍开，且下列条件之一成立：
+
+$\alpha$）纤维 $f^{-1}(y_0)$ 在 $g(y_0)$ 处在 $k(y_0)$ 上几何约化，且 $\OO_{Y,y_0}$ 为诺特环。
+
+$\beta$）对 $Y$ 的每个含 $y_0$ 的不可约分支的泛点 $y'$，有 $\dim(f^{-1}(y'))=\dim(X_{y'}^0)$。
+
+则函数 $y\mapsto\dim(X_y^0)$ 在 $y_0$ 的某个邻域上为常数。
+
+（iv）满足下列条件的点 $x\in X^0$ 构成 $X$ 的开集 $W$：$y\mapsto\dim(X_y^0)$ 在 $f(x)$ 的某个邻域上为常数，且 $X_{f(x)}^0$ 在 $k(f(x))$ 上几何约化。
+
+问题在 $Y$ 上是局部的，可设 $Y=\Spec(A)$ 仿射。当 $f$ 有限表示时，由（8.9.1），有 $A$ 的一个诺特子环 $A_1$ 和有限型态射 $f_1:X_1\to Y_1=\Spec(A_1)$ 使得 $X=X_1\times_{Y_1}Y$、$f=(f_1)_{(Y)}$；由（8.8.2），还可设存在 $X_1$ 的 $Y_1$-截面 $g_1$ 使得 $g=(g_1)_{(Y)}$。对每个 $y\in Y$，令 $y_1$ 为它在 $Y_1$ 中的投影；由（4.5.13），$(X_1)_{y_1}^0$ 几何连通。若 $p:f^{-1}(y)\to f_1^{-1}(y_1)$ 为典范投影，则 $X_y^0=p^{-1}((X_1)_{y_1}^0)$（4.4.1）。又由（9.7.11）、（9.7.12），可对几何不可约性应用（9.3.3），故可选 $A_1$ 使对每个 $y_1\in Y_1$，$(X_1)_{y_1}^0$ 几何不可约。又 $\dim(X_y^0)=\dim((X_1)_{y_1}^0)$（4.1.4）。再对维数等于给定值的性质应用（9.3.3），并利用（9.5.5）、（9.7.12），必要时把 $Y$ 缩小到 $y_0$ 的一个邻域，即可作如下假定：若 $\dim(X_y^0)$ 在 $Y$ 上为常数，则 $\dim((X_1)_{y_1}^0)$ 在 $Y_1$ 上也为常数。若 $Y$ 约化，则 $Y_1$ 亦然，因为 $A_1\subset A$；若 $f^{-1}(y_0)$ 在 $x_0$ 处几何约化，则 $f_1^{-1}(y_{01})$ 在 $x_{01}$ 处亦然，其中 $x_{01},y_{01}$ 为 $x_0,y_0$ 分别在 $X_1,Y_1$ 中的投影（4.6.10）。
+
+以上说明了为证（i）、（ii），只须考虑 $Y$ 诺特且 $f$ 局部有限型的情形。这时（i）来自（15.6.2），（ii）的第一项断言来自（15.6.3）。又若 $Y$ 约化且 $f^{-1}(y_0)$ 在 $x_0$ 处在 $k(y_0)$ 上几何约化（仍设 $Y$ 诺特），由于 $X_y^0$ 是 $f^{-1}(y)$ 中含 $x\in X_y^0$ 的唯一不可约分支，由（15.6.3）、（15.2.3）可知，若 $\dim(X_y^0)$ 在 $y_0$ 的某个邻域上为常数，则 $f$ 在 $x_0$ 处平坦。
+
+要证（iii），先注意 $X^0$ 在 $X$ 中局部可构造（9.7.12），故由（9.5.5），满足 $\dim(X_y^0)=\dim(X_{y_0}^0)$ 的 $y\in Y$ 所成的集合 $E$ 在 $Y$ 中局部可构造。将（1.10.1）用于 $E$，结合（i），只须对每个含 $y_0$ 的不可约分支的泛点 $y'$，证明 $\dim(X_{y'}^0)=\dim(X_{y_0}^0)$；因此可先设 $Y=\Spec(\OO_{Y,y_0})$。
+
+在 $\alpha$）情形，由（II，7.1.9），并如（15.6.4）中那样利用（4.5.13）、（4.4.1），可归结到 $Y$ 为离散赋值环的谱、$y_0$ 为闭点而 $y'$ 为泛点的情形。由假设和（15.2.2.1），$f$ 在 $g(y_0)$ 处平坦，故在该点的某个邻域 $V$ 上平坦（11.1.1）。为证断言，可用 $V$ 代替 $X$，因为由（2.3.4），$V\cap X_{y'}^0$ 非空，因而为 $X_{y'}^0$ 的稠密开集，两者维数相同（4.1.1.3）；再者 $X_{y'}^0$ 也是 $f^{-1}(y')$ 中含 $g(y')$ 的连通分支，可选 $V$ 使其不遇到 $f^{-1}(y_0)$ 或 $f^{-1}(y')$ 的其他不可约分支，换言之，可设 $X^0=X$。于是由（12.1.1，i）即得结论，因为按假设在上述缩小后 $X_{y_0}^0$ 是整的。
+
+在 $\beta$）情形，如 $\alpha$）中应用（II，7.1.9）那样应用（II，7.1.4），归结到 $Y$ 为不一定离散的赋值环的谱、$y_0$ 为闭点而 $y'$ 为泛点的情形。由（14.3.13），$X$ 有一个不可约分支 $Z$，它包含 $X_{y_0}^0$、支配 $Y$，且 $\dim(Z\cap f^{-1}(y'))=\dim(X_{y_0}^0)$。由于 $\dim(Z\cap f^{-1}(y'))\le\dim(f^{-1}(y'))$，由 $\beta$）推出 $\dim(X_{y_0}^0)\le\dim(X_{y'}^0)$，再由（i）即得等号。
+
+还须证（iv）。以 $f_{(Y_{\mathrm{red}})}:X\times_Y Y_{\mathrm{red}}\to Y_{\mathrm{red}}$ 代替 $f$，所考虑的集合均不变，因为投影 $X\times_Y Y_{\mathrm{red}}\to X$ 为同胚。故可设 $Y$ 约化，这时由（ii），$f$ 在 $W$ 的各点处平坦。取 $x_0\in W$，要证 $W$ 是 $x_0$ 的邻域。如证明之初那样论证，再用（11.2.7），可进一步设 $Y$ 诺特。于是由（ii）、（15.6.4），$X^0$ 是 $x_0$ 在 $X$ 中的邻域，由（12.1.1，vii），$W$ 也是其邻域。
+
+\egas{15.6.7}{推论}
+设 $f$ 满足（15.6.6）的初始条件，又设对每个 $y\in Y$，$X_y^0$ 在 $k(y)$ 上几何整。则下列条件等价：
+
+a）函数 $y\mapsto\dim(X_y^0)$ 在 $Y$ 上局部常值。
+
+b）由 $f$ 经基变换所得的态射 $f_{(Y_{\mathrm{red}})}:X\times_Y Y_{\mathrm{red}}\to Y_{\mathrm{red}}$ 在 $X^0$ 的各点处平坦。
+
+此外，这些条件推出 $X^0$ 在 $X$ 中开。最后，若 $Y$ 局部诺特，或（15.6.6，iii）的条件 $\beta$）成立，则 a）、b）还等价于
+
+b$'$）$f$ 在 $X^0$ 的各点处普遍开。
+
+由（15.6.6，ii）得 a）推出 b），也得此时 $X^0$ 在 $X$ 中开。若 b）成立，可归结到 $Y$ 约化且 $f$ 平坦的情形；如（15.6.6）证明之初那样，同时应用（11.2.7），归结到 $Y$ 诺特。这时由（15.6.6，iii）的 $\alpha$）情形得出结论。若 $Y$ 局部诺特，注意到 $X\times_Y Y_{\mathrm{red}}\to X$ 是普遍同胚，则 b）和 b$'$）的等价性已由（15.2.2.1）证明。
+
+当（15.6.6，iii）的条件 $\beta$）成立时，a）推出 b$'$）由（15.6.6，ii）得到，b$'$）推出 a）由（15.6.6，iii）得到。\transnote{第三分册原印第241页只列 $Y$ 局部诺特的情形。第四分册清单三B第47项增列条件 $\beta$）并补上本段证明。}
+
+\egas{15.6.8}{命题}
+设 $f:X\to Y$ 为有限表示分离态射，$g$ 为 $X$ 的 $Y$-截面。对每个 $y\in Y$，令 $X_y^0$ 为 $f^{-1}(y)$ 中含 $g(y)$ 的连通分支，令 $X^0$ 为 $y$ 遍历 $Y$ 时各 $X_y^0$ 的并。若 $X_y^0$ 在 $k(y)$ 上固有，则 $X^0$ 在点 $y$ 处在 $Y$ 上固有，即（15.7.1），存在 $y$ 在 $Y$ 中的开邻域 $U$，使 $X^0\cap f^{-1}(U)$ 在 $f^{-1}(U)$ 中闭并在 $U$ 上固有。
+
+如（15.6.6）证明之初那样论证，这里用（8.10.5，v），并将（9.7.11）换成（9.6.7），即可归结到 $Y$ 诺特且 $f$ 有限型的情形。由（9.7.12），$X^0$ 在 $X$ 中局部可构造；又由（4.5.13），对每个 $z\in Y$，$X_z^0$ 几何连通。最后，由于 $g(Y)\subset X^0$，$X^0$ 到 $Y$ 为普遍拓扑商（15.7.8）。于是只须对 $X^0$ 应用判据（15.7.9）。
+
+\egas{15.6.9}{推论}
+设 $f:X\to Y$ 为分离态射，且 $Y$ 局部诺特、$f$ 局部有限型，或 $f$ 有限表示。设 $g$ 为 $X$ 的 $Y$-截面；对每个 $y\in Y$，令 $X_y^0$ 为 $f^{-1}(y)$ 中含 $g(y)$ 的连通分支。设 $y\in Y$ 且 $X_y^0$ 在 $k(y)$ 上固有。则对 $y$ 的每个泛化 $y'$，有 $\dim(X_y^0)\ge\dim(X_{y'}^0)$。
+
+先设 $f$ 有限表示。必要时把 $Y$ 换成 $y$ 的一个邻域，即可由（15.6.8）设 $f|X^0$ 固有，对该限制应用（13.1.5）即可。若 $Y$ 局部诺特且 $f$ 局部有限型，则 $X$ 局部诺特。又 $X_y^0$ 在 $k(y)$ 上固有，故 $X_y^0$ 诺特，于是存在含 $X_y^0$ 的诺特开集 $V\subset X$。因而有 $y$ 在 $Y$ 中的开邻域 $W$ 使 $g(W)\subset V$。另给定 $X_{y'}^0$ 的极大点 $z$，可设 $z\in V$。$f$ 在 $V\cap f^{-1}(W)$ 上的限制是有限型态射，而 $g|W$ 为其 $W$-截面。对该态射应用已得的结果，可知若 $Z$ 是以 $z$ 为泛点的 $X_{y'}^0$ 的不可约分支，则 $\dim(Z)\le\dim(X_y^0)$。因 $z$ 为 $X_{y'}^0$ 的任意极大点，故 $\dim(X_{y'}^0)\le\dim(X_y^0)$。\transnote{原印证明末将最后一个不等式的 $y,y'$ 颠倒；这里依前一句对 $Z$ 的不等式及本推论的陈述改读。选择 $V$ 时可并入连接 $g(y')$ 与 $z$ 的有限开集链，如（15.6.4）证明之初，以确保二者仍在截面所在的连通分支。}
+
+\egas{15.6.10}{注}
+（i）（15.6.1）关于存在含 $g(y')$ 且维数等于 $\dim(X_{y'}^0)$ 的不可约分支的附加假设不能省略，如下例所示。设 $A$ 为离散赋值环，$\pi$ 为其素元，$K$ 为它的分式域，$k$ 为其剩余域。取 $Y=\Spec(A)$，以 $y,y'$ 分别记其闭点与泛点。考虑两个 $Y$-概形 $X_1=\Spec(A[t])$、$X_2=\Spec(K[u,v])$，其中 $t,u,v$ 为不定元（$X_2$ 在 $Y$ 中的投影为 $\{y'\}$）。在 $A[t]$ 中，主理想 $(\pi t-1)$ 是极大理想，故对应于 $X_1$ 的闭点 $x_1$，其投影为 $Y$ 的泛点 $y'$，且 $k(x_1)=K$。又取 $X_2$ 中对应于 $K[u,v]$ 的极大理想 $(u-1/\pi)+(v)$ 的闭点 $x_2$，也有 $k(x_2)=K$。如将在第V章说明的，可沿 $X_1,X_2$ 中分别以 $\{x_1\},\{x_2\}$ 为底空间的闭子预概形 $Z_1,Z_2$，借唯一的 $Y$-同构 $Z_1\to Z_2$ 将 $X_1$ 和 $X_2$ 粘合。以 $X$ 表示所得 $Y$-预概形，以 $x$ 表示 $x_1,x_2$ 在 $X$ 中的共同像。$X_1$ 的“零截面”$g$（II，1.7.9）也是 $X$ 的 $Y$-截面。此时 $f^{-1}(y)=(X_1)_y$，而 $f^{-1}(y')$ 有两个不可约分支，分别同构于 $(X_1)_{y'}^0$、$(X_2)_{y'}^0$，其唯一交点是 $x$，维数分别为1和2。亦可参看命题（15.6.9）。\transnote{第三分册第242页第二个纤维原印为 $f^{-1}(y)$；依第四分册清单三A订正为 $f^{-1}(y')$。}
+
+（ii）考虑（12.2.3，ii）所定义的态射 $f$，它固有且平坦；$f$ 在 $X_1\cap f_0^{-1}(Y)$ 上的限制为同构，故其逆态射 $g:Y\to X$ 为 $X$ 的 $Y$-截面。此时 $\dim(X_{y_0}^0)=1$，而 $y\ne y_0$ 时 $\dim(X_y^0)=0$。对每个 $y\in Y$，$X_y^0$ 虽然几何不可约，但 $X_{y_0}^0$ 不约化。可见（15.6.6，iii）中“$\alpha$）或 $\beta$）”的假设不能省略。\transnote{原印作“$\alpha$）和 $\beta$）”，第四分册清单三A订为“$\alpha$）或 $\beta$）”。}此外，$X^0$ 不是 $X_{y_0}^0$ 的邻域，说明（15.6.4）中纤维分支约化的假设不能省略。
+
+（iii）在第VI章，我们将把以上结果用于局部诺特预概形 $Y$ 上局部有限型的 $Y$-群预概形。设 $G$ 为这种预概形，则有典范的 $Y$-截面 $g$，称为“单位截面”。可以证明 $G_y^0$ 总是几何不可约，而且若置 $G_y=f^{-1}(y)$，则 $\dim(G_y^0)=\dim(G_y)$。因而由（15.6.2）、（15.6.3），函数 $z\mapsto\dim(G_z)$ 上半连续；若它在某个点 $y$ 的邻域上为常数，则 $f$ 在 $G_y^0$ 的各点处普遍开。若还有 $G_y$ 在其某一点处在 $k(y)$ 上几何约化，则可证 $G_y$ 在每一点处均在 $k(y)$ 上光滑（6.8.1）。由（15.6.6）可知，若再有 $\OO_y$ 约化，则 $f$ 在 $G_y^0$ 的每一点处光滑（在整个 $G_y$ 的每一点处未必如此）。这些结果例如可用于皮卡概形理论，其中将有一条一般定理保证在某些条件下 $z\mapsto\dim(G_z)$ 局部常值。正是为了这类应用，（15.6.1）这样的陈述才取局部有限型态射，而没有限于有限型态射。
+
+还应注意，对 $Y$-群预概形 $G$，（15.6.6）的假设 $\beta$）总是成立。
+
+\subsection{附录：局部固有性的赋值判据}
+本小节补充（II，7.3.10）已经证明的固有性赋值判据。本小节独立于第15节的其余部分。
+
+\egas{15.7.1}{定义}
+设 $f:X\to Y$ 为预概形的态射，$y\in Y$。若存在 $y$ 在 $Y$ 中的开邻域 $U$ 使得 $f$ 的限制 $f^{-1}(U)\to U$ 是固有态射，就称 $f$ \emph{在点 $y$ 处固有}。若存在 $y$ 的一个开邻域 $U$，使得 $X$ 的子集 $Z$ 满足 $Z\cap f^{-1}(U)$ 在 $f^{-1}(U)$ 中闭且在 $U$ 上固有（II，5.4.10），则称 $Z$ \emph{在点 $y$ 处在 $Y$ 上固有}（即对以 $Z$ 为底空间的 $X$ 的每个闭子预概形，$f$ 在 $Z$ 上的限制 $Z\to Y$ 在点 $y$ 处固有）。\transnote{若 $Z$ 在整个 $X$ 中未必闭，括号中的闭子预概形说法应在缩小到 $f^{-1}(U)$ 以后使用。}
+
+设 $g:Y'\to Y$ 为任意态射，置 $X'=X\times_Y Y'$、$f'=f_{(Y')}$，又令 $p:X'\to X$ 为典范投影，置 $Z'=p^{-1}(Z)$。若 $Z$ 在点 $y$ 处在 $Y$ 上固有，则对 $y$ 上方的每个 $y'$，$Z'$ 均在点 $y'$ 处在 $Y'$ 上固有（II，5.4.2）。
+
+\egas{15.7.2}{命题}
+设 $Y$ 为整的局部诺特预概形，$X$ 为整预概形，$f:X\to Y$ 为分离、支配且有限型的态射，$y\in Y$。下列条件等价：
+
+a）$f$ 在点 $y$ 处固有。
+
+b）取 $Y_1=\Spec(\OO_y)$、$X_1=X\times_Y Y_1$，则 $f_1=f_{(Y_1)}:X_1\to Y_1$ 固有。
+
+c）以 $R(X)$ 为分式域并支配 $\OO_y$ 的每个离散赋值环，都支配 $X$ 中的一个局部环 $\OO_x$（此时原文说必有 $f(x)=y$）。\transnote{使用 c）时，所要求的是在给定的 $y$ 上方有中心 $x$。原文随即在 $y$ 的仿射邻域内论证。在非分离的 $Y$ 上，一个赋值环可以有不止一个中心，故若在整个 $Y$ 中表述，应把 $f(x)=y$ 保留为中心的条件。}
+
+a）推出 b）来自（II，5.4.2），b）推出 c）来自（II，7.3.10）。只须证 c）推出 a）。问题在 $Y$ 上是局部的，可设 $Y$ 仿射，因而诺特。由周氏引理（II，5.6.1），存在整预概形 $X'$、射影态射 $p:P\to Y$、支配的开浸入 $j:X'\to P$ 以及射影双有理（因而满射）态射 $g:X'\to X$，使下图交换：
+\[
+ \begin{tikzcd}
+ P\arrow[d,"p"'] & X'\arrow[l,"j"']\arrow[d,"g"]\\
+ Y & X\arrow[l]
+ \end{tikzcd}
+\]
+由于 $X'$ 整且 $j$ 支配，$P$ 不可约；把 $p$ 换成 $p_{\mathrm{red}}$，可设 $P$ 整（I，5.2.2及II，5.5.5，vi）。归结为证明存在 $y$ 的一个开邻域 $U$，使得 $p^{-1}(U)\subset j(X')$。事实上，此时将 $j$ 限制到 $j^{-1}(p^{-1}(U))=g^{-1}(f^{-1}(U))=V$，得到它到 $p^{-1}(U)$ 的同构，所以 $f\circ g$ 的限制 $V\to U$ 固有。又因 $g$ 的限制 $V\to f^{-1}(U)$ 满射，$f$ 的限制 $f^{-1}(U)\to U$ 也固有（II，5.4.3）。因 $T=P-j(X')$ 在 $P$ 中闭，$p(T)$ 在 $Y$ 中闭，故只须证明 $y\notin p(T)$，即每个满足 $p(z')=y$ 的 $z'\in P$ 都属于 $j(X')$。有理函数域 $R(P)$ 等于 $R(X')$，依构造也等于 $R(X)$；可只考虑 $z'$ 不是 $P$ 的泛点的情形。由（II，7.1.7），有一个以 $R(X)$ 为分式域且支配 $\OO_{z'}$ 的离散赋值环 $A$。因 $p(z')=y$，$A$ 也支配 $\OO_y$，由假设存在 $x\in X$ 使得 $f(x)=y$ 且 $A$ 支配 $\OO_x$。因 $g$ 固有，存在 $x'\in X'$ 使得 $g(x')=x$ 且 $A$ 支配 $\OO_{x'}$（II，7.3.10）。从而 $P$ 的两点 $z',j(x')$ 的局部环 $\OO_{z'}$、$\OO_{j(x')}=\OO_{x'}$ 被同一局部环支配（I，8.1.4）；因为 $P$ 为概形，由（I，8.2.2）便有 $z'=j(x')$，证毕。
+
+\egas{15.7.3}{注}
+在（15.7.2）中，若将条件 c）中的离散赋值环换成任意赋值环，则可去掉 $Y$ 局部诺特的假设；考虑到（II，7.3.10），证明不变。
+
+\egas{15.7.4}{推论}
+设 $Y$ 为诺特预概形，$f:X\to Y$ 为分离有限型态射，$Z\subset X$ 为子集，使得其闭包 $\overline Z$ 的极大点都属于 $Z$（例如 $Z$ 有限，或 $Z$ 可构造（$0_{\mathrm{III}}$，9.2.2））。设 $y\in Y$。下列条件等价：
+
+a）集合 $\overline Z$ 在点 $y$ 处在 $Y$ 上固有。
+
+b）令 $Y_1=\Spec(\OO_y)$、$X_1=X\times_Y Y_1$，$g_1:X_1\to X$ 为典范投影，$Z_1=g_1^{-1}(Z)$，则 $Z_1$ 在 $X_1$ 中的闭包 $\overline{Z_1}$ 在 $Y_1$ 上固有。
+
+c）对任意离散赋值环 $A'$、其谱 $Y'=\Spec(A')$，以及将 $Y'$ 的闭点 $y'$ 映至 $y$ 的每个态射 $g:Y'\to Y$，下述性质成立。置 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$、$g'=g_{(X)}:X'\to X$、$Z'=(g')^{-1}(Z)$，令 $\eta'$ 为 $Y'$ 的泛点。对在 $k(\eta')$ 上有理的每个点 $x'\in Z'\cap(f')^{-1}(\eta')$，存在像含 $x'$ 的 $X'$ 的 $Y'$-截面。
+
+a）推出 b），因为 $\overline{Z_1}\subset g_1^{-1}(\overline Z)$，且 $g_1^{-1}(\overline Z)$ 在 $Y_1$ 上固有（15.7.1）。b）推出 c）来自（II，7.3.3）。为证 c）推出 a），显然只须证明 $\overline Z$ 的每个不可约分支在点 $y$ 处在 $Y$ 上固有；由假设可归结到 $Z$ 只含一点 $z$ 的情形。由（I，5.2.2）、（II，5.4.6），也可设 $X,Y$ 约化。由固有子集的定义（II，5.4.10），可再设 $\overline Z=X=\overline{\{z\}}$，且再用（I，5.2.2）可设 $f$ 支配，从而 $X,Y$ 均整且诺特。此时须证明 $f$ 在 $y$ 处固有。为此验证（15.7.2）的条件 c）。设离散赋值环 $A'$ 以 $R(X)=k(z)$ 为分式域并支配 $\OO_y$；沿用 c）的记号，则 $g(y')=y$，且 $g(\eta')$ 是 $Y$ 的泛点 $\eta=f(z)$。因 $k(\eta')=k(z)$，有将 $\eta'$ 映至 $z$ 的 $k(\eta)$-态射 $\Spec(k(\eta'))\to\Spec(k(z))$，故有 $(f')^{-1}(\eta')$ 的一个 $k(\eta')$-截面（I，3.3.14）。若 $z'$ 是 $\eta'$ 在此截面下的像，则 $z'$ 在 $k(\eta')$ 上有理，且 $g'(z')=z$。由 c），$X'$ 有一个 $Y'$-截面 $h'$ 使 $h'(\eta')=z'$；令 $h=g'\circ h':Y'\to X$ 为相应的 $Y$-态射，$x=h(y')$，显然 $f(x)=y$ 且 $A'=\OO_{y'}$ 支配 $\OO_x$。证毕。
+
+\egas{15.7.5}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为分离有限型态射，$y\in Y$。下列条件等价：
+
+a）$f$ 在 $y$ 处固有。
+
+b）若 $Y_1=\Spec(\OO_y)$、$X_1=X\times_Y Y_1$，则态射 $f_1=f_{(Y_1)}:X_1\to Y_1$ 固有。
+
+c）对任一离散赋值环 $A'$、$Y'=\Spec(A')$ 及将 $Y'$ 的闭点 $y'$ 映至 $y$ 的态射 $g:Y'\to Y$，下述性质成立。若 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$、$\eta'$ 为 $Y'$ 的泛点，则对每个在 $k(\eta')$ 上有理的 $x'\in(f')^{-1}(\eta')$，有像含 $x'$ 的 $X'$ 的 $Y'$-截面。
+
+\egas{15.7.6}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为有限型态射。下列条件等价：
+
+a）存在固有态射 $g:X\to Z$ 与浸入 $h:Z\to Y$ 使 $f=h\circ g$。
+
+b）子空间 $f(X)$ 在 $Y$ 中局部闭；设 $Z'$ 为 $X$ 经 $f$ 的闭像所给出的 $Y$ 的子预概形（I，9.5.3及9.5.1），$Z''$ 为 $Z'$ 在开集 $f(X)$ 上所诱导的预概形，使得 $f$ 唯一分解为 $f=j\circ g$（其中 $j:Z''\to Y$ 为典范包含），则 $g:X\to Z''$ 固有。
+
+c）对任意 $y\in f(X)$，$f$ 在点 $y$ 处固有。
+
+d）对每个离散赋值环 $A'$、$Y'=\Spec(A')$ 和满足 $g(Y')\subset f(X)$ 的每个态射 $g:Y'\to Y$，$X'=X\times_Y Y'$ 的任意有理 $Y'$-截面（I，7.1.2）都唯一延拓为 $X'$ 的一个 $Y'$-截面。
+
+显然 b）推出 a）。为证 a）推出 c），先注意 a）蕴涵 $h(Z)$ 在 $Y$ 中局部闭，$g(X)$ 在 $Z$ 中闭，故 $f(X)$ 在 $Y$ 中局部闭。对每个 $y\in f(X)$，存在 $y$ 在 $Y$ 中的一个开邻域 $U$ 使 $f(X)\cap U$ 在 $U$ 中闭；于是 $h$ 的限制 $h^{-1}(U)\to U$ 是闭浸入，而 $g$ 的限制 $f^{-1}(U)=g^{-1}(h^{-1}(U))\to h^{-1}(U)$ 固有，故 $f$ 的限制 $f^{-1}(U)\to U$ 固有（II，5.4.2）。\transnote{要使关于 $h$ 的这一句成立，可用 $h$ 为浸入而把 $U$ 取得使 $h(Z)\cap U$ 在 $U$ 中闭。}要证 c）推出 b），先注意对每个 $y\in f(X)$，由 c）可取 $y$ 在 $Y$ 中的开邻域 $U$，使 $f(X)\cap U$ 在 $U$ 中闭，因此 $f(X)$ 局部闭，从而在自身的闭包中开。这一闭包是 $Z'$ 的底空间。又有分解 $f=j_0\circ g_0$，其中 $j_0:Z'\to Y$ 为典范包含，$g_0:X\to Z'$ 为态射。因 $g_0(X)=Z''$（它在 $Z'$ 中开），即得 b）的分解。由固有性在 $Z''$ 上为局部性质及（II，5.4.3），得到 $g$ 固有。由（15.7.5），c）显然推出 d）；有理 $Y'$-截面延拓的唯一性来自 $f$ 的分离性（I，7.2.2）。最后证明 d）推出 c）。由 d）及（II，7.2.3和7.2.4），首先得 $f$ 分离。现在可用判据（15.7.5，c），它说明 $f$ 在 $f(X)$ 的每个点处固有。
+
+\egas{15.7.7}{注}
+（i）在（15.7.4，c）、（15.7.5，c）、（15.7.6，d）中，只须考虑离散赋值环 $A'$ 完备且其剩余域代数闭的情形。事实上，在（15.7.4）的证明中，取支配 $A'$、剩余域代数闭的完备离散赋值环 $A''$（$0_{\mathrm{III}}$，10.3.1），则对 $Y''=\Spec(A'')$、$X''=X\times_Y Y''$、$f''=f_{(Y'')}$，假设 c）成立。而 $X''=X'\times_{Y'}Y''$，故由注（II，7.3.9，i）得 $f'$ 固有；因而 $Y',X',f'$ 也满足假设 c）（II，7.3.8）。
+
+（ii）由（II，7.3.8），可将（15.7.5）的条件 c）换成 $f'$ 固有。
+
+\egap{15.7.8}
+若预概形的态射 $f:X\to Y$ 满射，且 $Y$ 的拓扑等于 $X$ 的拓扑关于 $f$ 所定义的等价关系的商拓扑，就称 $f$ 为\emph{拓扑商态射}（submersif）。若对每个基变换 $Y'\to Y$，态射 $f'=f_{(Y')}:X\times_Y Y'\to Y'$ 都是拓扑商态射，则称 $f$ 为\emph{普遍拓扑商态射}。每个普遍开的满态射、普遍闭的满态射，或忠实平坦且拟紧的态射，都是普遍拓扑商态射（2.3.12）。给定态射 $f:X\to Y$，若子空间 $f(Z)\subset Y$ 的拓扑是子空间 $Z\subset X$ 的拓扑关于 $f|Z$ 所定义的等价关系的商拓扑，就称 $Z$ \emph{到 $f(Z)$ 为拓扑商}。若对任意基变换 $g:Y'\to Y$，$Z$ 在投影 $p:X\times_Y Y'\to X$ 下的原像 $Z'=p^{-1}(Z)$ 到 $f'(Z')=g^{-1}(f(Z))$ 为拓扑商，就称 $Z$ \emph{到 $f(Z)$ 为普遍拓扑商}。\transnote{原印第245页将此投影的终点写作 $Y'$。按 $Z\subset X$ 和 $p^{-1}(Z)$，此处应为 $X$。}注意，若 $f$ 有一个 $Y$-截面 $h:Y\to X$，则每个包含 $h(Y)$ 的集合 $Z$ 到 $Y$ 都是普遍拓扑商。
+
+\egas{15.7.9}{命题}
+设 $Y$ 为局部诺特预概形，$y\in Y$，$f:X\to Y$ 为分离有限型态射。设 $Z$ 是 $X$ 的一个局部可构造子集，具有下列性质：
+
+（i）对 $y$ 的每个泛化 $y'$，$Z_{y'}=Z\cap f^{-1}(y')$ 是 $f^{-1}(y')$ 的一个连通分支，且在 $k(y')$ 上几何连通（4.5.2）；
+
+（ii）$Z_y$ 在 $\Spec(k(y))$ 上固有；
+
+（iii）$Z$ 到 $f(Z)$ 为普遍拓扑商（15.7.8）。
+
+则 $Z$ 在点 $y$ 处在 $Y$ 上固有，即（15.7.1），存在 $y$ 的一个开邻域 $U$，使 $Z\cap f^{-1}(U)$ 在 $f^{-1}(U)$ 中闭且在 $U$ 上固有。
+
+利用（8.1.2，a）的方法及（8.10.5，xii），归结为证明：当 $Y=\Spec(A)$ 为诺特局部环的谱时，假设（i）、（ii）、（iii）推出 $Z$ 在 $Y$ 上固有。
+
+先注意，若 $A'$ 是诺特局部环，$\varphi:A\to A'$ 是局部同态，$Y'=\Spec(A')$，$g:Y'\to Y$ 对应于 $\varphi$，则由（1.8.2），$Z$ 在典范投影 $p:X\times_Y Y'\to X$ 下的原像 $Z'$ 对 $Y'$ 也有命题的性质（i）、（ii）、（iii）。应用（2.7.1，vii），只要 $A'$ 是忠实平坦 $A$-模，证明 $Z'$ 在 $Y'$ 上固有就等价于原问题。取 $A'=\widehat A$（$0_{\mathrm I}$，7.3.5），可设 $A$ 完备。由于 $Z_y$ 是 $f^{-1}(y)$ 的一个连通分支，且在 $k(y)$ 上固有，由（III，5.5.2），$X$ 是由其两个既开又闭的子集诱导的子预概形 $X_0,X_1$ 的和，其中 $X_0$ 在 $Y$ 上固有，且 $X_0\cap f^{-1}(y)=Z_y$。置 $Z_0=X_0\cap Z$、$Z_1=X_1\cap Z$，这两个集合把 $Z$ 分成两个在 $Z$ 中既开又闭的部分。各 $Z_{y'}$ 连通，故总有 $Z_{y'}\subset Z_0$ 或 $Z_{y'}\subset Z_1$，从而 $f(Z_0)\cap f(Z_1)=\varnothing$。由于 $Z_0,Z_1$ 对 $f|Z$ 定义的等价关系均饱和，由（iii），$f(Z_0)$ 和 $f(Z_1)$ 在 $f(Z)$ 中开。然而 $y\in f(Z_0)$，且 $Y$ 中 $y$ 的每个邻域都是整个 $Y$，因而 $f(Z_0)=f(Z)$，$f(Z_1)=\varnothing$。故 $Z_1=\varnothing$，$Z\subset X_0$。
+
+因此可进一步设 $f$ 固有，余下只须证 $Z$ 在 $X$ 中闭。换言之，只须证在 $Y$ 上固有的预概形 $X$ 的可构造子集 $Z$，若仅满足（i）和（iii），便在 $X$ 中闭。由（$0_{\mathrm{III}}$，9.2.5），只须验证对每个 $x'\in Z$ 及其在 $X$ 中的每个特化 $x$，均有 $x\in Z$。取完备离散赋值环 $A_1$ 和态射 $u:Y_1=\Spec(A_1)\to X$，使得若 $y_1,y'_1$ 为 $Y_1$ 的闭点和泛点，则 $u(y_1)=x$、$u(y'_1)=x'$（II，7.1.7）。置 $g=f\circ u:Y_1\to Y$、$X_1=X\times_Y Y_1$，则 $f_1=f_{(Y_1)}$ 有 $Y_1$-截面 $u_1:Y_1\to X_1$ 使得 $u=p\circ u_1$，其中 $p:X_1\to X$ 为典范投影。若 $x_1=u_1(y_1)$、$x'_1=u_1(y'_1)$，则 $p(x_1)=x$、$p(x'_1)=x'$，且 $x_1$ 是 $x'_1$ 的特化。又 $x'_1\in Z_1=p^{-1}(Z)$。前面已注意到，条件（i）、（iii）及可构造性在任意基变换下保持，故归结到以下情形：$Y$ 为完备离散赋值环的谱，$X$ 在 $Y$ 上固有，$f(x)=y$ 为 $Y$ 的闭点，$y'=f(x')$ 为其泛点，$X$ 有 $Y$-截面 $h$ 满足 $h(y)=x$、$h(y')=x'$，且 $x'\in Z$。要证 $x\in Z$。现在 $Z_y$ 是 $f^{-1}(y)$ 的一个连通分支，且因 $X$ 在 $Y$ 上固有，它在 $\Spec(k(y))$ 上固有。再应用（III，5.5.2），同上可知 $X$ 有一个既开又闭的子集 $X'$，使 $X'\cap f^{-1}(y)=Z_y$。因 $Z_y$ 连通，必要时可用 $X'$ 中含 $Z_y$ 的连通分支代替 $X'$，于是可设 $X'$ 连通。与证明之初同样的论证表明必有 $Z\subset X'$。由于 $h(Y)$ 连通且含 $x'$，它必包含于 $X'$，从而 $x=h(y)\in X'\cap f^{-1}(y)=Z_y$。证毕。
+
+\egas{15.7.10}{推论}
+设 $Y$ 为局部诺特预概形，$f:X\to Y$ 为分离有限型态射，是普遍拓扑商态射（15.7.8），且所有纤维 $X_y=f^{-1}(y)$ 都几何连通。若 $y\in Y$ 且 $X_y$ 在 $k(y)$ 上固有，则 $f$ 在点 $y$ 处固有。
+
+由于假设在基变换下保持，由（15.7.5）归结为 $Y=\Spec(\OO_y)$ 的情形。此时对 $Z=X$ 应用（15.7.9）即可。
+
+\egas{15.7.11}{推论}
+设 $f:X\to Y$ 为有限表示分离态射；假设存在有限表示满态射 $g:Y'\to Y$，它又固有或平坦，并使得 $X'=X\times_Y Y'$ 有一个 $Y'$-截面（等价地，有 $Y$-态射 $Y'\to X$（I，3.3.14））。最后设纤维 $X_y=f^{-1}(y)$ 都几何连通。则使 $X_y$ 在 $k(y)$ 上固有的 $y\in Y$ 所成的集合 $U$ 在 $Y$ 中开，且 $f$ 的限制 $f^{-1}(U)\to U$ 固有。
+
+问题在 $Y$ 上是局部的，可设 $Y=\Spec(A)$ 仿射。对 $f,g$ 应用（8.9.1），得 $A$ 的一个诺特子环 $A_0$ 及两个有限型态射 $f_0:X_0\to Y_0=\Spec(A_0)$、$g_0:Y'_0\to Y_0$，使得 $X=X_0\times_{Y_0}Y$、$Y'=Y'_0\times_{Y_0}Y$、$f=(f_0)_{(Y)}$、$g=(g_0)_{(Y)}$；又由（8.10.5，v、vi、xii）与（11.2.7），可设 $f_0$ 分离，$g_0$ 满射，且当 $g$ 固有（相应地，平坦）时 $g_0$ 也固有（相应地，平坦）。由（8.8.2）还可设存在一个 $Y'_0$-截面，即一个 $Y_0$-态射 $Y'_0\to X_0$。另一方面，由（9.7.7），可对几何连通性应用（9.3.3），因而可选 $A_0$ 使得对每个 $y_0\in Y_0$，$f_0^{-1}(y_0)$ 都几何连通。最后，由（2.7.1，vii），若 $y_0$ 为 $y$ 在 $Y_0$ 中的投影，则 $f^{-1}(y)$ 在 $k(y)$ 上固有等价于 $f_0^{-1}(y_0)$ 在 $k(y_0)$ 上固有。这些说明将问题归结为 $Y$ 诺特的情形。现在指出下列引理。
+
+\egas{15.7.11.1}{引理}
+设 $f:X\to Y$ 为态射，$g:Y'\to Y$ 为满态射，并且它固有，或平坦且拟紧。置 $X'=X\times_Y Y'$、$f'=f_{(Y')}:X'\to Y'$。若 $f'$ 是拓扑商态射（相应地，普遍拓扑商态射），则 $f$ 亦然。
+
+只须考虑 $f'$ 为拓扑商态射的情形。事实上，设对此情形引理成立，证明若 $f'$ 为普遍拓扑商态射，则 $f$ 亦然。设 $Y_1\to Y$ 为任意态射，置 $Y'_1=Y'\times_Y Y_1$；令 $X'_1=X'\times_{Y'}Y'_1$、$f'_1=(f')_{(Y'_1)}:X'_1\to Y'_1$，则 $f'_1$ 依假设为拓扑商态射。此外 $g_1:Y'_1\to Y_1$ 满射，且若 $g$ 固有（相应地，平坦且拟紧），则 $g_1$ 亦然。于是置 $X_1=X\times_Y Y_1$、$f_1=f_{(Y_1)}$，由所设的引理及 $X'_1=X_1\times_{Y_1}Y'_1$ 知 $f_1$ 为拓扑商态射，故 $f$ 为普遍拓扑商态射。现在仅设 $f'$ 为拓扑商态射。首先，$f$ 显然满射。设 $E\subset Y$ 且 $f^{-1}(E)$ 在 $X$ 中闭。若 $p:X'\to X$ 为典范投影，则 $p^{-1}(f^{-1}(E))=(f')^{-1}(g^{-1}(E))$ 在 $X'$ 中闭，所以由 $f'$ 为拓扑商态射，$g^{-1}(E)$ 在 $Y'$ 中闭。又 $g$ 也是普遍拓扑商态射（15.7.8），故 $E$ 在 $Y$ 中闭，引理得证。
+
+回到推论。由假设，$X'$ 有一个 $Y'$-截面，因而 $f'$ 是普遍拓扑商态射（15.7.8）；由引理（15.7.11.1），$f$ 也如此。注意依定义，使 $f$ 在 $y$ 处固有的各 $y\in Y$ 构成 $Y$ 的开集，应用（15.7.10）即得结论。
+
+\begin{flushright}（待续。）\end{flushright}
+
+% IV.3 物理248／原印249
+\head{第四章第三分册书末资料}
+\egasection{参考书目（续）}
+
+\noindent [39] J.-P. 塞尔，《局部域》（\textit{Corps locaux}），巴黎，Hermann，1962年。
+
+\noindent [40] J.-P. 塞尔，《pro-代数群》（\textit{Groupes proalgébriques}），《高等科学研究所数学出版物》（\textit{Publ. Inst. Hautes Études Sci.}），第7号（1960年）。
+
+% IV.3 物理249／原印250
+\egasection{记号索引}
+\begingroup\small
+\begin{longtable}{@{}p{.78\linewidth}@{\hspace{.018\linewidth}}p{.18\linewidth}@{}}
+\toprule 记号及适用对象 & 原条号\\\midrule\endhead
+$\mathfrak C(X),\mathfrak{Oc}(X),\mathfrak{Fc}(X),\mathfrak{LFc}(X)$（$X$ 为预概形） & 8.3.9\\
+$\mathfrak Q(\F)$（$\F$ 为 $\OO_X$-模） & 8.5.10\\
+$\mathfrak{Spr}(Y),\mathfrak{Spro}(Y),\mathfrak{Sprf}(Y)$（$Y$ 为预概形） & 8.6.1\\
+$\mathbf{Pro}(\mathbf C)$（$\mathbf C$ 为范畴） & 8.13.3\\
+$X_s,\F_s,u_s,g_s,Z_s,h_s$（$X$ 为 $S$-预概形，$s\in S$，$\F$ 为 $\OO_X$-模，$u$ 为 $\OO_X$-模同态，$g$ 为 $\OO_X$-模的截面，$Z$ 为 $X$ 的子集，$h:X\to Y$ 为 $S$-态射） & 9.4.1\\
+$\mathfrak{Qc}(X),\mathfrak{Lqc}(X),\mathfrak O(X),\mathfrak F(X),\mathfrak{Lf}(X),\mathfrak{Lc}(X)$（$X$ 为拓扑空间） & 10.1.1\\
+$\prof_x^*(\F),\prof_Z^*(\F),\prof^*(\F)$（$\F$ 为 $\OO_X$-模） & 10.8.1\\
+$S(X)$（$X$ 为雅各布森预概形） & 10.9.1\\
+$S(f)$（$f$ 为雅各布森预概形之间的态射） & 10.9.2\\
+$\operatorname{Spm}(A),D^m(h)$（$A$ 为雅各布森环，$h\in A$） & 10.9.3\\
+$\operatorname{Tor.dim}_B(M)$（$M$ 为 $B$-模） & 12.3.2\\
+\bottomrule
+\end{longtable}\endgroup
+
+% IV.3 物理250／原印251
+\egasection{术语索引}
+\begingroup\small
+\begin{longtable}{@{}p{.65\linewidth}@{\hspace{.025\linewidth}}p{.30\linewidth}@{}}
+\toprule 术语（依原书次序） & 原条号\\\midrule\endhead
+逐纤维平坦性判据 & 11.3.10\\
+$k$ 上的代数空间、$k$-代数空间、$k$ 上的预代数空间、$k$-预代数空间 & 10.10.2\\
+雅各布森空间 & 10.3.1\\
+约化的 $k$-预代数空间 & 10.10.4\\
+在概形意义下支配的态射族 & 11.10.2\\
+普遍地在概形意义下支配的态射族 & 11.10.7\\
+在概形意义下稠密的子预概形族 & 11.10.2\\
+模层同态的分离族 & 11.9.1\\
+模同态的分离族 & 11.9.4\\
+模层同态的普遍分离族 & 11.9.14\\
+几何同构的（$k$-预概形） & 9.1.4\\
+普遍单射的模同态 & 11.9.14及11.9.18\\
+有限表示态射的周氏引理（Chow 引理） & 8.10.5.1\\
+有限表示态射的扎里斯基“主定理” & 8.12.6\\
+在一点等维的态射、等维态射 & 13.2.2及13.3.2\\
+在一点固有的态射 & 15.7.1\\
+伪有限态射 & 8.12.3\\
+拓扑商态射、普遍拓扑商态射（submersif） & 15.7.8\\
+在一点普遍开的态射 & 14.3.3\\
+超仿射开集 & 10.9.5\\
+代数 $k$-预概形的饱和有限子集 & 9.8.9\\
+（$S$-预概形的）在一点固有的子集 & 15.7.1\\
+拓扑空间的拟可构造子集、局部拟可构造子集 & 10.1.1\\
+拓扑空间的甚稠密子集 & 10.1.3\\
+几何不可约多项式 & 9.7.4\\
+雅各布森预概形 & 10.4.1\\
+在一点于另一预概形上等维、于另一预概形上等维的预概形 & 13.2.2及13.3.2\\
+在另一预概形上本质仿射的预概形 & 8.13.4\\
+有限扩张原理 & 9.1.1\\
+修正深度 & 10.8.1\\
+pro-对象、pro-对象的态射 & 8.13.3\\
+本质仿射的 pro-对象 & 8.13.4、8.14.1\\
+可构造性质、ind-可构造性质 & 9.2.1及9.2.2，i、ii\\
+拓扑空间的拟同胚 & 10.2.2\\
+赋环空间的拟同构 & 10.2.8\\
+代数 $k$-预概形的有限子集的饱和化 & 9.8.9\\
+$S$-预概形中在其像上为拓扑商、普遍拓扑商的子集 & 15.7.8\\
+模的准素骨架、虚骨架 & 9.8.9\\
+雅各布森环的极大谱 & 10.9.3\\
+模的准素类型、模的几何准素类型 & 9.8.9\\
+超预概形、超预概形的态射 & 10.9.5\\
+$R$-超预概形 & 10.10.2\\
+\bottomrule
+\end{longtable}\endgroup
+\noindent\textit{译者校记。}“普遍地在概形意义下支配”照索引原指（11.10.7），正式定义见（11.10.8）。索引沿用原印的“等维”；第13节正文附有作者后出清单三B第34项对术语的更改。
+
+% IV.3 物理251空白（原印页序252，无印刷页码）
+\egasection{原目录}
+\noindent 下列页码均为第三分册原印页码。
+\begin{longtable}{@{}p{.105\linewidth}p{.69\linewidth}r@{}}
+\toprule 原编号 & 标题 & 原页\\\midrule\endhead
+第四章 & 概形与概形态射的局部研究（续） & 5\\
+§8 & 预概形的射影极限 & 5\\
+8.1 & 导言 & 5\\
+8.2 & 预概形的射影极限 & 7\\
+8.3 & 预概形的射影极限中的可构造子集 & 12\\
+8.4 & 预概形的射影极限的不可约性与连通性判据 & 17\\
+8.5 & 预概形的射影极限上的有限表示模 & 19\\
+8.6 & 预概形的射影极限的有限表示子预概形 & 25\\
+8.7 & 预概形的射影极限为约化预概形或整预概形的判据 & 27\\
+8.8 & 预概形的射影极限上的有限表示预概形 & 28\\
+8.9 & 消去诺特性假设的初步应用 & 34\\
+8.10 & 取射影极限时态射性质的保持 & 36\\
+8.11 & 对拟有限态射的应用 & 41\\
+8.12 & 扎里斯基主定理的新证明与推广 & 43\\
+8.13 & 用 pro-对象表述 & 49\\
+8.14 & 用所表示的函子刻画在另一个预概形上局部有限表示的预概形 & 52\\
+§9 & 可构造性质 & 54\\
+9.1 & 有限扩张原理 & 54\\
+9.2 & 可构造性质与 ind-可构造性质 & 56\\
+9.3 & 代数预概形态射的可构造性质 & 60\\
+9.4 & 模的某些性质的可构造性 & 62\\
+9.5 & 拓扑性质的可构造性 & 67\\
+9.6 & 态射的若干性质的可构造性 & 71\\
+9.7 & 可分性、几何不可约性和几何连通性的可构造性 & 76\\
+9.8 & 泛纤维邻域中的准素分解 & 83\\
+9.9 & 纤维的局部性质的可构造性 & 88\\
+§10 & 雅各布森预概形 & 95\\
+10.1 & 拓扑空间的甚稠密子集 & 95\\
+10.2 & 拟同胚 & 97\\
+10.3 & 雅各布森空间 & 101\\
+10.4 & 雅各布森预概形与雅各布森环 & 101\\
+10.5 & 诺特雅各布森预概形 & 104\\
+10.6 & 雅各布森预概形中的维数 & 107\\
+10.7 & 例与反例 & 109\\
+10.8 & 修正深度 & 110\\
+10.9 & 极大谱与超预概形 & 112\\
+10.10 & 塞尔的代数空间 & 114\\
+§11 & 有限表示平坦态射的拓扑性质。平坦性判据 & 116\\
+11.1 & 平坦点集（诺特情形） & 117\\
+11.2 & 预概形射影极限的平坦性 & 119\\
+11.3 & 在消去诺特性假设中的应用 & 132\\
+11.4 & 平坦性沿任意态射的下降：底预概形为阿廷预概形的情形 & 143\\
+11.5 & 平坦性沿任意态射的下降：一般情形 & 150\\
+11.6 & 平坦性沿任意态射的下降：底预概形为单支的情形 & 154\\
+11.7 & 反例 & 157\\
+11.8 & 平坦性的一个赋值判据 & 159\\
+11.9 & 模层同态的分离族与普遍分离族 & 160\\
+11.10 & 在概形意义下支配的态射族和在概形意义下稠密的子预概形族 & 170\\
+§12 & 有限表示平坦态射的纤维研究 & 173\\
+12.0 & 导言 & 173\\
+12.1 & 局部有限表示平坦态射的纤维的局部性质 & 174\\
+12.2 & 固有、平坦且有限表示的态射的纤维的局部与整体性质 & 179\\
+12.3 & 局部有限表示平坦态射的纤维的局部上同调性质 & 183\\
+§13 & 等维态射 & 187\\
+13.1 & 谢瓦莱半连续性定理 & 188\\
+13.2 & 等维态射：不可约预概形之间的支配态射的情形 & 190\\
+13.3 & 等维态射：一般情形 & 194\\
+§14 & 普遍开态射 & 199\\
+14.1 & 开态射 & 200\\
+14.2 & 开态射与维数公式 & 202\\
+14.3 & 普遍开态射 & 204\\
+14.4 & 普遍开态射的谢瓦莱判据 & 209\\
+14.5 & 普遍开态射与拟截面 & 216\\
+§15 & 普遍开态射的纤维研究 & 223\\
+15.1 & 普遍开态射的纤维的重数 & 223\\
+15.2 & 具有几何约化纤维的普遍开态射的平坦性 & 226\\
+15.3 & 应用：约化性与不可约性判据 & 228\\
+15.4 & Cohen–Macaulay态射的补充 & 229\\
+15.5 & 拟有限且普遍开的态射的纤维的可分秩。对固有态射纤维的几何连通分支的应用 & 231\\
+15.6 & 沿一个截面的纤维连通分支 & 236\\
+15.7 & 附录：局部固有性的赋值判据 & 242\\
+ & 参考书目（续） & 249\\
+ & 记号索引 & 250\\
+ & 术语索引 & 251\\
+\bottomrule\end{longtable}
+
+\begin{flushright}原稿于1964年11月15日收到。\end{flushright}
+\end{document}

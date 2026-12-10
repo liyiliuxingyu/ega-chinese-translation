@@ -1,0 +1,2350 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第四分册：微分不变量。微分光滑态射}}
+\title{代数几何基础\\[.8em]第四章第四分册：微分不变量。微分光滑态射}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第四十四版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{15}
+\renewcommand{\newscope}{IV-16}
+% EGAIV.4.pdf 物理页1。NUMDAM后加数字化扉页，无原印页码。
+\head{第四章第四分册}
+\begingroup\small
+\begin{center}
+\textbf{数字化扉页（NUMDAM）}\\[.5em]
+高等科学研究所数学出版物\\
+亚历山大·格罗滕迪克\\
+《代数几何基础》（在让·迪厄多内协作下撰写）\\
+第四章　概形与概形态射的局部研究，第四分册\\
+《高等科学研究所数学出版物》，第32卷（1967年），第5至361页。\\
+\url{http://www.numdam.org/item?id=PMIHES_1967__32__5_0}
+\end{center}
+
+\noindent © 高等科学研究所数学出版物，1967年，保留一切权利。访问《高等科学研究所数学出版物》期刊档案（\url{http://www.ihes.fr/IHES/Publications/Publications.html}），即表示同意一般使用条件（\url{http://www.numdam.org/legal.php}）。任何商业使用或系统性印制均构成刑事违法行为。复制或打印本文件时，必须保留本版权声明。
+
+\noindent NUMDAM。本篇在“数学旧文献数字化”计划下数字化。\url{http://www.numdam.org/}
+
+% 物理页2及3，原版题名页与送存页，未标印刷页码。
+\begin{center}
+\textbf{高等科学研究所}\\[.3em]
+% IHES原扉页徽记。
+\begin{tikzpicture}[x=.22pt,y=.22pt]
+\path[fill=black,even odd rule] (198.0,290.1) -- (195.9,287.0) -- (191.8,265.0) -- (187.2,231.0) -- (186.0,229.8) -- (177.0,229.5) -- (171.0,228.1) -- (156.0,221.5) -- (145.0,213.4) -- (139.3,207.0) -- (135.4,202.0) -- (128.4,189.0) -- (122.6,168.0) -- (122.7,145.0) -- (125.1,133.0) -- (135.1,111.0) -- (110.0,112.4) -- (93.0,110.4) -- (76.0,105.1) -- (61.0,95.3) -- (52.9,86.0) -- (50.8,82.0) -- (46.5,70.0) -- (46.2,60.0) -- (48.2,52.0) -- (52.4,45.0) -- (62.0,36.7) -- (72.0,32.2) -- (72.1,30.0) -- (56.0,18.8) -- (42.0,10.6) -- (34.0,7.2) -- (21.0,3.7) -- (8.0,4.8) -- (2.0,7.2) -- (0.6,6.0) -- (2.0,3.5) -- (9.0,1.7) -- (18.0,1.5) -- (28.0,1.9) -- (37.0,3.8) -- (44.0,6.5) -- (57.9,14.0) -- (80.0,31.2) -- (101.0,30.7) -- (118.0,34.1) -- (140.0,42.9) -- (158.0,54.4) -- (159.4,54.0) -- (159.3,53.0) -- (152.2,8.0) -- (153.0,4.4) -- (156.0,3.5) -- (157.9,6.0) -- (159.2,20.0) -- (165.7,59.0) -- (180.0,72.2) -- (184.0,74.4) -- (203.0,71.6) -- (251.0,30.7) -- (267.0,18.9) -- (284.0,9.4) -- (303.0,4.6) -- (315.0,5.5) -- (321.7,8.0) -- (321.8,9.0) -- (320.0,9.8) -- (310.0,7.6) -- (302.0,7.8) -- (288.0,11.8) -- (280.0,16.0) -- (244.0,41.5) -- (238.0,47.4) -- (233.7,50.0) -- (228.0,56.1) -- (221.0,60.8) -- (210.2,71.0) -- (211.0,72.5) -- (237.0,75.8) -- (250.0,79.6) -- (272.0,89.5) -- (282.4,97.0) -- (290.2,105.0) -- (293.9,110.0) -- (297.4,120.0) -- (298.3,128.0) -- (296.4,136.0) -- (294.1,141.0) -- (286.0,150.0) -- (277.0,155.4) -- (267.0,158.3) -- (256.0,159.2) -- (237.0,156.4) -- (234.4,157.0) -- (236.8,176.0) -- (233.3,193.0) -- (229.3,202.0) -- (221.6,213.0) -- (214.0,220.1) -- (202.0,227.2) -- (194.0,228.8) -- (192.0,230.0) -- (202.4,288.0) -- (201.0,290.5) -- cycle
+(180.2,225.0) -- (185.0,224.7) -- (185.6,223.0) -- (182.2,199.0) -- (178.5,181.0) -- (171.5,130.0) -- (168.8,127.0) -- (158.0,120.1) -- (144.8,109.0) -- (143.0,108.6) -- (139.9,110.0) -- (133.8,123.0) -- (130.5,133.0) -- (128.2,146.0) -- (127.6,156.0) -- (128.4,165.0) -- (132.0,181.0) -- (139.6,197.0) -- (144.5,204.0) -- (150.3,210.0) -- (156.0,215.1) -- (164.0,220.1) -- (170.0,222.8) -- cycle
+(190.6,222.0) -- (192.0,223.0) -- (196.0,222.2) -- (208.0,214.3) -- (215.4,206.0) -- (219.4,199.0) -- (222.3,190.0) -- (224.3,180.0) -- (224.4,166.0) -- (223.3,156.0) -- (221.0,153.5) -- (206.0,148.3) -- (195.0,143.2) -- (180.0,133.9) -- (178.0,133.6) -- (177.2,135.0) -- (177.7,139.0) -- cycle
+(255.8,154.0) -- (264.0,153.6) -- (274.0,151.2) -- (282.6,146.0) -- (288.4,140.0) -- (291.5,134.0) -- (292.5,124.0) -- (290.5,116.0) -- (287.0,109.0) -- (274.0,96.8) -- (266.0,91.8) -- (250.0,84.6) -- (224.0,77.6) -- (209.0,75.8) -- (203.0,76.6) -- (198.0,80.4) -- (194.2,85.0) -- (215.0,109.2) -- (225.2,127.0) -- (233.4,150.0) -- (240.0,152.4) -- cycle
+(218.3,147.0) -- (221.0,147.7) -- (221.4,146.0) -- (215.1,127.0) -- (203.9,107.0) -- (192.0,91.0) -- (189.0,88.3) -- (188.0,88.6) -- (172.2,98.0) -- (171.6,99.0) -- (174.2,112.0) -- (174.8,120.0) -- (176.0,122.0) -- (198.0,137.5) -- cycle
+(165.6,114.0) -- (169.0,114.9) -- (169.4,114.0) -- (168.0,104.0) -- (167.4,102.0) -- (166.0,101.2) -- (156.5,105.0) -- (159.0,108.5) -- cycle
+(107.2,107.0) -- (126.0,107.6) -- (137.0,106.2) -- (138.7,105.0) -- (138.7,103.0) -- (114.5,78.0) -- (93.0,51.5) -- (80.3,38.0) -- (76.0,35.2) -- (73.0,35.4) -- (66.0,38.6) -- (57.0,46.1) -- (54.3,50.0) -- (51.6,58.0) -- (50.7,62.0) -- (51.6,70.0) -- (55.0,79.7) -- (64.0,91.4) -- (76.0,99.4) -- (82.0,102.1) -- (94.0,105.5) -- cycle
+(151.5,101.0) -- (155.0,101.4) -- (166.0,96.7) -- (166.3,93.0) -- (165.0,86.7) -- (163.0,86.7) -- (150.8,97.0) -- (149.7,99.0) -- cycle
+(145.2,95.0) -- (146.9,95.0) -- (156.3,87.0) -- (163.0,83.4) -- (164.1,82.0) -- (164.0,78.0) -- (160.0,60.4) -- (144.0,49.7) -- (123.0,39.6) -- (103.0,34.7) -- (95.0,34.1) -- (85.0,34.6) -- (85.1,36.0) -- (99.8,49.0) -- cycle
+(170.9,93.0) -- (172.0,93.5) -- (177.0,91.2) -- (185.0,85.5) -- (185.4,84.0) -- (183.5,81.0) -- (180.0,79.2) -- (170.0,83.0) -- (169.2,85.0) -- cycle
+(189.8,81.0) -- (192.0,81.3) -- (195.4,77.0) -- (192.0,76.6) -- (188.0,77.8) -- (187.6,79.0) -- cycle
+(168.6,79.0) -- (171.0,79.1) -- (177.2,76.0) -- (174.4,71.0) -- (173.0,71.2) -- (168.0,67.5) -- (167.2,68.0) -- (168.4,71.0) -- (167.7,73.0) -- cycle;
+\end{tikzpicture}
+\\[.3em]
+\textbf{代数几何基础}\\
+A. 格罗滕迪克著，在 J. 迪厄多内协作下撰写\\
+\textbf{IV　概形与概形态射的局部研究}\\
+（第四分册）\\
+1967年，《数学出版物》，第32号\\
+勒布瓦-马里，伊韦特河畔比尔（塞纳-瓦兹省）\\[.6em]
+法定送存　第一版，1967年第三季度。\\
+在所有国家保留一切权利。\\
+© 1967年，高等科学研究所。
+\end{center}
+
+\endgroup
+\clearpage
+
+% 物理页4／原印页5。原书章题下直接开第16节。
+\egasection{第四章（完）　概形与概形态射的局部研究}
+\setcounter{section}{15}
+\section{微分不变量。微分光滑态射}
+本节以整体形式介绍微分学中对代数几何特别有用的一些概念。微分几何中的许多经典课题，如联络、与向量场相伴的无穷小变换、喷射等，我们略去不谈，尽管在概形的框架中，这些概念都可以表述得格外自然。这里也略去正特征 $p>0$ 所特有的现象，其中一部分已在仿射情形下于（0，21）中研究。关于预概形上微分学形式体系的某些补充，读者可参阅文献 [42] 的报告 II 和 VII，以及本书的后续各章。
+
+\subsection{浸入的法向不变量}
+
+\egap{16.1.1}
+设 $(X,\OO_X)$、$(Y,\OO_Y)$ 为两个赋环空间，$f=(\psi,\theta):Y\to X$ 为赋环空间态射（$0_{\rm I}$，4.1.1），并设同态
+\[
+ \theta^{\sharp}:\psi^*(\OO_X)\longrightarrow\OO_Y
+\]
+满射，从而可把 $\OO_Y$ 与商环层 $\psi^*(\OO_X)/\J_f$ 等同。于是可以赋予 $\psi^*(\OO_X)$ 以 $\J_f$-预进滤过。
+
+\egas{16.1.2}{定义}
+带有到 $\OO_Y$ 的增广的环层 $\psi^*(\OO_X)/\J_f^{\,n+1}$ 称为 $f$ 的\emph{第 $n$ 个法向不变量}。赋环空间 $(Y,\psi^*(\OO_X)/\J_f^{\,n+1})$ 称为 $Y$ 对于态射 $f$ 的\emph{第 $n$ 阶无穷小邻域}，记为 $Y_f^{(n)}$，或简记 $Y^{(n)}$。与滤过环层 $\psi^*(\OO_X)$ 相伴的分次环层
+\begin{equation*}
+ \mathscr{G}\!r_\bullet(f)=\bigoplus_{n\ge0}
+    (\J_f^{\,n}/\J_f^{\,n+1})
+ \tag{16.1.2.1}
+\end{equation*}
+称为\emph{与 $f$ 相伴的分次环层}。层 $\mathscr{G}\!r_1(f)=\J_f/\J_f^2$ 称为 $f$ 的\emph{余法层}，若不致混淆，亦记作 $\N_{Y/X}$。
+
+显然，$\OO_{Y^{(n)}}=\psi^*(\OO_X)/\J_f^{\,n+1}$（亦记为 $\OO_{Y_f^{(n)}}$）构成 $Y$ 上的环层的射影系。对于 $n\le m$，过渡同态
+\[
+ \varphi_{nm}:\OO_{Y^{(m)}}\longrightarrow\OO_{Y^{(n)}}
+\]
+将 $\OO_{Y^{(n)}}$ 与 $\OO_{Y^{(m)}}$ 对其增广理想 $\J_f/\J_f^{\,m+1}$ 的 $(n+1)$ 次幂的商等同。该理想就是 $\varphi_{0m}:\OO_{Y^{(m)}}\to\OO_Y$ 的核。\transnote{译者订正。原印第6页将此幂写为 $(\J_f/\J_f^{\,n+1})^m$，并称它是 $\OO_{Y^{(n)}}$ 的增广理想（即 $\varphi_{0n}$ 的核）的幂。按上一行的过渡同态，其核在源环中等于 $\J_f^{\,n+1}/\J_f^{\,m+1}$，故据此改读。}于是 $Y^{(n)}$ 构成赋环空间的归纳系，底空间都是 $Y$。我们有典范的赋环空间态射 $h_n:Y^{(n)}\to X$，它等于 $(\psi,\theta_n)$，其中 $\theta_n^{\sharp}$ 为典范同态 $\psi^*(\OO_X)\to\psi^*(\OO_X)/\J_f^{\,n+1}$。显然，$\mathscr{G}\!r_\bullet(f)$ 是环层 $\OO_Y=\mathscr{G}\!r_0(f)$ 上的分次代数层，而各 $\mathscr{G}\!r_k(f)$ 是 $\OO_Y$-模。
+
+% 物理页5／原印页6续。
+与一般的滤过环层一样，这里有一个分次 $\OO_Y$-代数的典范满同态
+\begin{equation*}
+ \mathbf S^{\bullet}_{\OO_Y}(\mathscr{G}\!r_1(f))
+      \longrightarrow\mathscr{G}\!r_\bullet(f),
+ \tag{16.1.2.2}
+\end{equation*}
+它在零次和一次均为恒等同态。
+
+\egas{16.1.3}{例}
+（i）设 $X$ 为局部赋环空间，$Y$ 仅由一个点 $y$ 构成（其上给定环 $\OO_y$）。设 $x=\psi(y)$，并设 $\theta^\sharp:\OO_x\to\OO_y$ 为满的环同态，其核为 $\OO_x$ 的极大理想 $\mathfrak m_x$。那么 $\OO_{Y^{(n)}}$ 与环 $\OO_x/\mathfrak m_x^{\,n+1}$ 等同，而 $\mathscr{G}\!r_\bullet(f)$ 与局部环 $\OO_x$ 的 $\mathfrak m_x$-预进滤过的相伴分次环等同。
+
+（ii）设 $Y$ 为 $X$ 的一个开子空间 $U$ 的闭子集，$\OO_Y$ 由商层 $\OO_U/\J$ 在 $Y$ 上诱导，其中 $\J$ 为 $\OO_U$ 的理想层，对所有 $x\in U\setminus Y$ 均有 $\J_x=\OO_x$。若 $X$ 为局部赋环空间，我们还设对每个 $x\in Y$ 均有 $\J_x\ne\OO_x$，从而 $(Y,\OO_Y)$ 仍为局部赋环空间。
+
+设 $\psi_0:Y\to U$ 为典范注入，以 $\theta_0:\OO_U\to(\psi_0)_*(\OO_Y)$ 表示使得 $\theta_0^\sharp$ 为典范同态
+\[
+ \psi_0^*(\OO_U)=\OO_U|Y\longrightarrow(\OO_U/\J)|Y
+\]
+的同态。这样，$j_0=(\psi_0,\theta_0):Y\to U$ 是赋环空间态射（若 $X$ 局部赋环，则是局部赋环空间态射）。若 $i:U\to X$ 为典范注入（赋环空间态射），则 $j=i\circ j_0$ 为 $Y$ 到 $X$ 的态射 $(\psi,\theta)$，其中 $\psi:Y\to X$ 为典范注入，$\theta:\OO_X\to\psi_*(\OO_Y)$ 满足 $\theta^\sharp=\theta_0^\sharp$。由于 $\theta^\sharp$ 满射，前面的定义可以应用。此时 $\OO_{Y^{(n)}}=\psi_0^*(\OO_U/\J^{n+1})$，且
+\[
+ \begin{aligned}
+ (\psi_0)_*(\OO_{Y^{(n)}})&=\OO_U/\J^{n+1},\\
+ \mathscr{G}\!r_n(j)&=\mathscr{G}\!r_n(j_0)
+ =\psi_0^*(\J^n/\J^{n+1})=j_0^*(\J^n/\J^{n+1}).
+ \end{aligned}
+\]
+
+\egap{16.1.4}
+例（16.1.3，ii）表明，一般说来，$\OO_{Y^{(n)}}$ 并不典范地带有 $\OO_Y$-模结构，更不用说 $\OO_Y$-代数结构了。给定这样的结构，等价于给定一个环层同态 $\lambda_n:\OO_Y\to\OO_{Y^{(n)}}$，它是增广同态 $\varphi_{0n}$ 的右逆。这也等价于给定赋环空间态射 $(1_Y,\lambda_n):Y^{(n)}\to Y$，它是典范态射 $(1_Y,\varphi_{0n}):Y\to Y^{(n)}$ 的左逆。
+
+\egas{16.1.5}{命题}
+设 $f=(\psi,\theta):Y\to X$ 为预概形的浸入。则有如下结论。
+
+（i）$\mathscr{G}\!r_\bullet(f)$ 是拟凝聚分次 $\OO_Y$-代数。
+
+% 物理页6／原印页7。
+（ii）各 $Y^{(n)}$ 均为预概形，且典范地同构于 $X$ 的子预概形。
+
+（iii）每个作为增广同态 $\varphi_{0n}$ 右逆的环层同态 $\lambda_n:\OO_Y\to\OO_{Y^{(n)}}$，都使 $\OO_{Y^{(n)}}$ 和各 $\OO_{Y^{(k)}}$（$k\le n$）成为拟凝聚 $\OO_Y$-代数。在各 $\mathscr{G}\!r_k(f)$（$k\le n$）上，由上述结构导出的 $\OO_Y$-模结构都与（16.1.2）中所定义的相同。
+
+（i）问题在 $X$ 和 $Y$ 上都是局部的，故可设 $Y$ 是 $X$ 的闭子预概形，由 $\OO_X$ 的拟凝聚理想层 $\J$ 定义。由于 $\OO_Y$ 是 $\OO_X/\J$ 在 $Y$ 上的限制，（i）显然成立，而 $Y^{(n)}$ 正是由 $\OO_X$ 的拟凝聚理想层 $\J^{n+1}$ 定义的闭子预概形。最后，为证明（iii），注意到给定 $\lambda_n$ 就使得增广 $\varphi_{0n}$ 的理想 $\J/\J^{n+1}$ 及其商 $\J/\J^{k+1}$（$1\le k\le n$）成为 $\OO_Y$-模。只须对 $k$ 归纳证明各 $\J/\J^{k+1}$ 是拟凝聚 $\OO_Y$-模，且由此在 $\J^k/\J^{k+1}$ 上得到的商 $\OO_Y$-模结构与（16.1.2）所定义的相同。第二个断言立即得出，因为 $\J/\J^{n+1}$ 零化 $\J^k/\J^{k+1}$。第一个断言由对 $k$ 的归纳得出，因为 $k=1$ 时断言显然成立，且 $\J/\J^{k+1}$ 是以 $\J^k/\J^{k+1}$ 为子模、以 $\J/\J^k$ 为商的扩张（III，1.4.17）。
+
+\egas{16.1.6}{推论}
+在（16.1.5）的一般假设下，若浸入 $f$ 局部有限表示，则各 $\mathscr{G}\!r_n(f)$ 均为有限型拟凝聚 $\OO_Y$-模。
+
+事实上，沿用（16.1.5）证明中的记号，$\J$ 是 $\OO_X$ 的有限型理想层（1.4.7），所以各 $\J^n/\J^{n+1}$ 都是有限型 $\OO_Y$-模，结论即得。
+
+\egas{16.1.7}{推论}
+在（16.1.5）的一般假设下，设 $g:X\to Y$ 为预概形态射，且是 $f$ 的左逆。则对每个 $n$，复合态射
+\[
+ (1,\lambda_n):Y^{(n)}\xrightarrow{h_n}X\xrightarrow{g}Y
+\]
+定义了一个增广 $\varphi_{0n}$ 的右逆环层同态 $\lambda_n:\OO_Y\to\OO_{Y^{(n)}}$，从而使 $\OO_{Y^{(n)}}$ 成为拟凝聚 $\OO_Y$-代数。对于这些同态，过渡同态 $\varphi_{nm}:\OO_{Y^{(m)}}\to\OO_{Y^{(n)}}$（$n\le m$）是 $\OO_Y$-代数同态。此外，若 $g$ 局部有限型，则各 $\OO_{Y^{(n)}}$ 都是有限型拟凝聚 $\OO_Y$-模。
+
+第一个断言立即由定义和（16.1.5）得出。另一方面，若 $g$ 局部有限型，则 $f$ 局部有限表示（1.4.3，v）。由（16.1.6），各 $\mathscr{G}\!r_n(f)$ 都是有限型拟凝聚 $\OO_Y$-模，故 $\OO_Y$-模 $\J/\J^{n+1}$ 也如此，因为它们是由有限个 $\mathscr{G}\!r_k(f)$ 逐次扩张而成的（III，1.4.17）。
+
+\egas{16.1.8}{命题}
+设 $X$ 为局部诺特预概形，$j:Y\to X$ 为浸入。则各 $Y^{(n)}$ 为局部诺特预概形，各 $\mathscr{G}\!r_n(j)$ 为凝聚 $\OO_Y$-模，且 $\mathscr{G}\!r_\bullet(j)$ 是空间 $Y$ 上的凝聚环层。
+
+一切都是 $X$ 和 $Y$ 上的局部问题，故可归结为 $X$ 仿射、$j$ 为闭浸入的情形。于是除了最后一个断言外一切均显然。最后一个断言可由以下事实推出。若 $A$ 为诺特环、$\mathfrak J$ 为 $A$ 的理想，则 $\operatorname{gr}_{\mathfrak J}^{\bullet}(A)$ 为诺特环，这里还要用到函子 $\psi^*$ 的正合性及（$0_{\rm I}$，5.3.7）。
+
+% 物理页7／原印页8。
+\egas{16.1.9}{命题}
+设 $X$ 为预概形，$j:Y\to X$ 为局部有限表示的浸入，$y$ 为 $Y$ 的一点。下列条件等价。
+
+a）存在 $y$ 在 $Y$ 中的开邻域 $U$，使得 $j|U$ 是从 $U$ 到 $X$ 的一个开集的同胚。
+
+b）存在整数 $n>0$，使典范同态
+\[
+ (\varphi_{n-1,n})_y:\OO_{Y^{(n)},y}\longrightarrow\OO_{Y^{(n-1)},y}
+\]
+是双射。\transnote{译者订正。原印同态的下标为 $n,n-1$，源与靶如正文所列。按（16.1.2）的约定，应读作 $n-1,n$。}
+
+c）存在整数 $n>0$，使 $(\mathscr{G}\!r_n(j))_y=0$。
+
+此外，若整数 $n$ 满足 b）或 c），则 $y$ 在 $Y$ 中有邻域 $V$，使得当 $m\ge n$ 时 $\mathscr{G}\!r_m(j)|V=0$，并且当 $m\ge n$ 时 $\varphi_{nm}|V:\OO_{Y^{(m)}}|V\to\OO_{Y^{(n)}}|V$ 是双射。
+
+问题在 $Y$ 上是局部的，故可设 $j$ 为闭浸入，$Y$ 由 $\OO_X$ 的有限型拟凝聚理想层 $\J$ 定义。于是对给定的 $n$，b）与 c）的等价性是显然的。此外，由于 $\J^n/\J^{n+1}$ 是有限型 $\OO_X$-模，在 b）或 c）成立时，$y$ 在 $X$ 中有一个开邻域 $U$，使得 $\J^n|U=\J^{n+1}|U$（$0_{\rm I}$，5.2.2），因而对所有 $m\ge n$ 也有 $\J^n|U=\J^m|U$。这就证明了最后的各断言。为证 a）推出 b），可以归结为 $Y$ 的底空间与 $X$ 的底空间相同，且 $\J$ 由其在 $X$ 上的有限个截面生成的情形。因为此时 $\J$ 包含在 $\OO_X$ 的幂零根 $\N$ 中（I，5.1.2），故 $\J$ 幂零，从而得到 b）。最后，为证 b）推出 a），也可设 $\J^n=\J^{n+1}$。那么对所有 $y\in Y$，因为 $\J_y$ 包含在 $\OO_{X,y}$ 的极大理想 $\mathfrak m_y$ 中，且 $\J_y$ 为有限型理想，由中山引理必有 $\J_y^n=0$。因此使 $\J_x^n=0$ 的点 $x\in X$ 所成的集合是 $X$ 中包含 $Y$ 的开集 $U$（$0_{\rm I}$，5.2.2）。另一方面，$x\notin Y$ 时 $\J_x\ne0$，且在这里 $\J_x=\OO_{X,x}$，故必有 $U=Y$。\transnote{末句原印只写 $x\notin Y$ 时 $\J_x\ne0$；一般理想非零不足以推出其第 $n$ 次幂非零。此处 $\J$ 定义闭子预概形 $Y$，因而在其外等于单位理想。}
+
+\egas{16.1.10}{推论}
+浸入 $j$ 限制在 $y$ 的某个 $Y$ 中邻域上是开浸入（换言之，$j$ 在 $y$ 处是局部同构）的充要条件为
+\[
+ (\mathscr{G}\!r_1(j))_y=(\N_{Y/X})_y=0 .
+\]
+这个条件显然必要，取 $n=1$ 应用上面的论证即可证明其充分性。
+
+\egas{16.1.11}{注记}
+（i）在（16.1.1）的条件下，$Y$ 上环层的射影系 $(\OO_{Y^{(n)}},\varphi_{nm})$ 的射影极限称为 $f$ 的\emph{无穷阶法向不变量}，有时记作 $\OO_{Y^{(\infty)}}$。若 $X$ 为局部诺特预概形，$j:Y\to X$ 为闭浸入，故 $Y$ 为 $X$ 中由一个凝聚理想层 $\J$ 定义的闭子预概形，则 $\OO_{Y^{(\infty)}}$ 就是 $\OO_X$ 沿 $Y$ 的形式完备化（I，10.8.4），而 $Y^{(\infty)}=(Y,\OO_{Y^{(\infty)}})$ 就是 $X$ 沿 $Y$ 的形式完备预概形（I，10.8.5）。在任何情形下，都可以把 $Y^{(\infty)}$ 称为 $Y$ 在 $X$ 中的\emph{形式邻域}（相对于态射 $f$）。在刚讨论的特殊情形，它就是各 $n$ 阶无穷小邻域的归纳极限形式预概形。
+
+（ii）注意，对于预概形态射 $f=(\psi,\theta):Y\to X$，同态 $\theta^\sharp:\psi^*(\OO_X)\to\OO_Y$ 可能是满射，而 $f$ 既不是局部浸入，也不是单射。取 $x\in X$，以一族均同构于 $\Spec(\OO_x)$ 的预概形 $Y_\lambda$ 的和为 $Y$，并令 $f$ 在每个 $Y_\lambda$ 上等于典范态射，即得一例。
+% 原印第9页，至此结束（16.1.11，ii）。下接16.2节题，紧接（16.2.1）。
+
+% EGAIV.4.pdf 物理第8页／原印第9页，第16.1小节末段之后。
+\subsection{浸入的法向不变量的函子性}
+\begingroup
+\newcommand{\normalgr}{\mathscr{G}\!r}
+\egap{16.2.1}
+设 $f=(\psi,\theta):Y\to X$ 和 $f'=(\psi',\theta'):Y'\to X'$ 是两个赋环空间态射，同态 $\theta^\#$ 和 $\theta'^\#$ 均为满射。考虑赋环空间态射的交换图
+\begin{equation}
+\begin{tikzcd}
+Y \arrow[r,"f"] & X\\
+Y' \arrow[u,"u"] \arrow[r,"f'"'] & X' \arrow[u,"v"']
+\end{tikzcd}\tag{16.2.1.1}
+\end{equation}
+置 $u=(\rho,\lambda)$、$v=(\sigma,\mu)$。由
+$\rho^*(\psi^*(\OO_X))=\psi'^*(\sigma^*(\OO_X))$，得到 $Y'$ 上环层同态的交换图
+\[
+\begin{tikzcd}[column sep=large]
+\rho^*(\psi^*(\OO_X))=\psi'^*(\sigma^*(\OO_X))
+ \arrow[r,"\psi'^*(\mu^\#)"] \arrow[d,"\rho^*(\theta^\#)"']&
+\psi'^*(\OO_{X'})\arrow[d,"\theta'^\#"]\\
+\rho^*(\OO_Y)\arrow[r,"\lambda^\#"']&\OO_{Y'} .
+\end{tikzcd}
+\]
+若 $\J$、$\J'$ 分别是 $\theta^\#$、$\theta'^\#$ 的核，则由函子 $\rho^*$ 的正合性得
+$\psi'^*(\mu^\#)(\rho^*(\J))\subset\J'$。随即有
+$\psi'^*(\mu^\#)(\rho^*(\J^n))\subset\J'^{\,n}$ 对每个整数 $n\geq0$ 成立。因此取商后，$\psi'^*(\mu^\#)$ 定义环层同态
+\begin{equation}
+\nu_n:\rho^*\bigl(\psi^*(\OO_X)/\J^{n+1}\bigr)
+\longrightarrow\psi'^*(\OO_{X'})/\J'^{\,n+1}.
+\tag{16.2.1.2}
+\end{equation}
+从而得到赋环空间态射 $w_n=(\rho,\nu_n):Y'^{(n)}\to Y^{(n)}$。当 $n=0$ 时，它就是 $u$。由定义立即可知下图交换，其中水平箭头是（16.1.2）的典范态射：
+\[
+\begin{tikzcd}
+Y^{(n)}\arrow[r,"h_{mn}"] &Y^{(m)}\arrow[r,"h_m"] &X\\
+Y'^{(n)}\arrow[r,"h'_{mn}"']\arrow[u,"w_n"]&
+Y'^{(m)}\arrow[r,"h'_m"']\arrow[u,"w_m"]&X'\arrow[u,"v"']
+\end{tikzcd}\qquad(n\leq m).
+\]
+
+% IV.4 物理9／原印10，承上句。
+由同态（16.2.1.2）取相继的商，再利用 $\rho^*$ 的正合性，得到相对于同态 $\lambda^\#: \rho^*(\OO_Y)\to\OO_{Y'}$ 的分次代数双同态
+\begin{equation}
+\operatorname{gr}(u):\rho^*(\normalgr_{\bullet}(f))\longrightarrow
+\normalgr_{\bullet}(f').
+\tag{16.2.1.3}
+\end{equation}
+也可以说，得到一个 $\rho$-态射 $\normalgr_{\bullet}(f)\to\normalgr_{\bullet}(f')$（$0_{\mathrm I}$，3.5.1）。特别地，有余法层的双同态
+\[
+\operatorname{gr}_1(u):\rho^*(\normalgr_1(f))\longrightarrow\normalgr_1(f').
+\]
+这些同态还给出下列交换图，其中水平箭头是典范同态（16.1.2.2）：
+\begin{equation}
+\begin{tikzcd}[column sep=large]
+\rho^*\bigl(\mathbf S^{\bullet}_{\OO_Y}(\normalgr_1(f))\bigr)
+ \arrow[r]\arrow[d,"\mathbf S(\operatorname{gr}_1(u))"']&
+\rho^*(\normalgr_{\bullet}(f))\arrow[d,"\operatorname{gr}(u)"]\\
+\mathbf S^{\bullet}_{\OO_{Y'}}(\normalgr_1(f'))\arrow[r]&\normalgr_{\bullet}(f').
+\end{tikzcd}\tag{16.2.1.4}
+\end{equation}
+最后，设有赋环空间态射的交换图
+\[
+\begin{tikzcd}
+Y\arrow[r,"f"]&X\\
+Y'\arrow[u,"u"]\arrow[r,"f'"']&X'\arrow[u,"v"']\\
+Y''\arrow[u,"u'"]\arrow[r,"f''"']&X''\arrow[u,"v'"'].
+\end{tikzcd}
+\]
+设 $f''=(\psi'',\theta'')$，其中 $\theta''^\#$ 为满射。若分别由 $u',v'$ 和 $u''=u\circ u',\ v''=v\circ v'$ 定义 $w'_n,w''_n$，则 $w''_n=w_n\circ w'_n$，这直接来自定义及（$0_{\mathrm I}$，3.5.5）。同样，若 $u'=(\rho',\lambda')$，则
+$\operatorname{gr}(u'')=\operatorname{gr}(u')\circ\rho'^*(\operatorname{gr}(u))$。
+因此可以说，$Y^{(n)}$ 和 $\normalgr_{\bullet}(f)$ 函子性地依赖于 $f$。
+
+\egas{16.2.2}{命题}
+沿用（16.2.1）的记号和假设，再设 $f,f',u,v$ 都是预概形态射。则有下列结论。
+
+（i）态射 $w_n:Y'^{(n)}\to Y^{(n)}$ 是预概形态射。
+
+（ii）若 $Y'=Y\times_X X'$，$u$ 和 $f'$ 为典范投影，而且 $f$ 为浸入或 $v$ 平坦，则 $Y'^{(n)}=Y^{(n)}\times_X X'$。
+
+（iii）若 $Y'=Y\times_X X'$，且 $v$ 平坦（相应地，$f$ 为浸入），则同态
+\[
+\operatorname{Gr}(u)=\operatorname{gr}(u)\otimes1:
+ \normalgr_{\bullet}(f)\otimes_{\OO_Y}\OO_{Y'}\longrightarrow\normalgr_{\bullet}(f')
+\]
+为双射（相应地，为满射）。
+
+\emph{证明。}（i）由假设立知，对每个 $y'\in Y'$，在该点所取的同态是局部同态（I，1.6.2）；于是 $w_n$ 为预概形态射（I，2.2.1）。\transnote{原印第10页在此写作 $\rho^*_{y'}(\theta^\#_{\psi'(y')})$，其下标与（16.2.1.2）不合。按该式，$w_n$ 的茎同态由 $v$ 的局部同态 $\mu^\#_{\psi'(y')}$ 取商而来。局部性在取商后保持。一般情形下邻域本身是否为预概形，另见下面关于（16.1.5）的校记。}
+
+% IV.4 物理10／原印11。
+（ii）和（iii）若 $f$ 是浸入，则可只考虑 $f$ 为闭浸入的情形；此时 $Y$ 由 $\OO_X$ 的拟凝聚理想 $\J$ 定义，$Y^{(n)}$ 由理想 $\J^{n+1}$ 定义。于是断言来自（I，4.4.5）。
+
+其次设 $v$ 平坦。可以只考虑 $X=\Spec(A),Y=\Spec(B),X'=\Spec(A')$ 都仿射的情形，其中 $A'$ 是平坦 $A$-模。于是 $Y'=\Spec(B')$，其中 $B'=B\otimes_A A'$。若 $\mathfrak I$ 是同态 $A\to B$ 的核，则由平坦性，$A'\to B'$ 的核 $\mathfrak I'$ 自然等同于 $\mathfrak I\otimes_A A'$，并且
+\[
+\mathfrak I'^{\,n}/\mathfrak I'^{\,n+1}
+ =(\mathfrak I^n/\mathfrak I^{n+1})\otimes_A A'.
+\]
+由此及（$0_{\mathrm I}$，4.3.3），$\OO_{Y'}$-模 $\J'^{\,n}/\J'^{\,n+1}$ 等于
+\[
+\begin{aligned}
+ &\psi'^*\bigl(\sigma^*(\widetilde{\mathfrak I^n/\mathfrak I^{n+1}})
+                   \otimes_{\sigma^*(\OO_X)}\OO_{X'}\bigr)\\
+ &=\psi'^*(\sigma^*(\widetilde{\mathfrak I^n/\mathfrak I^{n+1}}))
+          \otimes_{\psi'^*(\sigma^*(\OO_X))}\psi'^*(\OO_{X'})\\
+ &=\rho^*(\J^n/\J^{n+1})\otimes_{\rho^*(\psi^*(\OO_X))}\psi'^*(\OO_{X'}).
+\end{aligned}
+\]
+特别地，取 $n=0$ 得
+$\OO_{Y'}=\rho^*(\OO_Y)\otimes_{\rho^*(\psi^*(\OO_X))}\psi'^*(\OO_{X'})$，
+从而得到 $\J'^{\,n}/\J'^{\,n+1}$ 到下列模的典范同构
+\[
+\rho^*(\J^n/\J^{n+1})\otimes_{\rho^*(\OO_Y)}\OO_{Y'}
+   =(\J^n/\J^{n+1})\otimes_{\OO_Y}\OO_{Y'}.
+\]
+这就证明了（iii）。现在置 $C_n=\Gamma(Y,\OO_{Y^{(n)}})$，$C'_n=\Gamma(Y',\OO_{Y'^{(n)}})$。因为 $Y^{(n)}$ 和 $Y'^{(n)}$ 是仿射概形（16.1.5），同态 $C_n\to C_{n-1}$（相应地，$C'_n\to C'_{n-1}$）的核 $\mathfrak K_n$（相应地，$\mathfrak K'_n$）就是
+$\Gamma(Y,\J^n/\J^{n+1})$（相应地，$\Gamma(Y',\J'^{\,n}/\J'^{\,n+1})$）。由上文得 $\mathfrak K'_n=\mathfrak K_n\otimes_A A'$。\transnote{此段按原印保留。（16.1.5）以浸入为假设，而这里的平坦分支只假设 $v$ 平坦及 $f$ 的结构层同态满射；原引本身不足以得出仿射性。此外一般 $\ker(\psi^*\OO_X\to\OO_Y)$ 不必是全局环同态的核所给层的逆像。例如取 $A=k[t]$，$B=k\times k(t)$，映射为在零点的求值和到分式域的包含，则全局核为零，而在 $\Spec k$ 所对应的点，其茎核为 $(t)A_{(t)}$。两个分量的茎同态都满射。该例指出原论证有缺口，不判定命题的一般结论。}现有交换图
+\[
+\begin{tikzcd}[column sep=small]
+0\arrow[r]&\mathfrak K_n\otimes_A A'\arrow[r]\arrow[d,"r"']&
+ C_n\otimes_A A'\arrow[r]\arrow[d,"s_n"']&
+ C_{n-1}\otimes_A A'\arrow[r]\arrow[d,"s_{n-1}"]&0\\
+0\arrow[r]&\mathfrak K'_n\arrow[r]&C'_n\arrow[r]&C'_{n-1}\arrow[r]&0 .
+\end{tikzcd}
+\]
+左边的竖箭头为双射，两行均正合（$A'$ 为平坦 $A$-模）。当 $n=0$ 时，$s_n$ 由假设为双射；随后逐次应用五引理，得到 $s_n$ 对每个 $n$ 都是双射。这证明了（ii）的第二种情形。
+
+\egas{16.2.3}{推论}
+设 $g:X\to Y$、$u:Y'\to Y$ 是预概形态射，$X'=X\times_Y Y'$，
+$g':X'\to Y'$ 和 $v:X'\to X$ 是典范投影。设 $f:Y\to X$ 为 $X$ 的一个 $Y$-截面（因而为浸入），$f'=f_{(Y')}:Y'\to X'$ 为由 $f$ 经基变换 $u$ 得到的 $X'$ 的 $Y'$-截面。则有下列结论。
+
+（i）对应于 $f,f',u,v$ 的态射 $w_n:Y'^{(n)}_{f'}\to Y_f^{(n)}$（16.2.1）及典范态射 $h'_n:Y'^{(n)}_{f'}\to X'$，把 $Y'^{(n)}_{f'}$ 等同于积 $Y_f^{(n)}\times_X X'$。
+
+（ii）给 $\OO_{Y_f^{(n)}}$ 赋予由 $g$ 定义的 $\OO_Y$-代数结构，并给 $\OO_{Y'^{(n)}_{f'}}$ 赋予由 $g'$ 定义的 $\OO_{Y'}$-代数结构（16.1.6），\transnote{原引（16.1.6）论述分次模的有限型性；从左逆态射取得代数结构见（16.1.7）。}则由 $\nu_n$（16.2.1.2）导出的 $\OO_{Y'}$-代数同态
+\begin{equation}
+\rho^*(\OO_{Y_f^{(n)}})\otimes_{\rho^*(\OO_Y)}\OO_{Y'}
+\longrightarrow \OO_{Y'^{(n)}_{f'}}\tag{16.2.3.1}
+\end{equation}
+% IV.4 物理11／原印12，承上式。
+是双射。此外，$\OO_{Y'}$-模同态
+\begin{equation}
+\operatorname{Gr}_1(u):\normalgr_1(f)\otimes_{\OO_Y}\OO_{Y'}
+\longrightarrow\normalgr_1(f')\tag{16.2.3.2}
+\end{equation}
+也是双射。
+
+\emph{证明。}（i）首先，态射 $f':Y'\to X'$ 和 $u:Y'\to Y$ 把 $Y'$ 等同于积 $Y\times_X X'$，这里的结构态射为 $f:Y\to X$ 和 $v:X'\to X$（14.5.12.1）。由于 $f$ 是浸入，结论由（16.2.2，ii）得出。\transnote{原印第12页这里写“态射 $g$ 是浸入”。依推论的假设及所用命题，应为截面 $f$。}
+
+（ii）交换图
+\[
+\begin{tikzcd}
+Y_f^{(n)}\arrow[d,"h_n"']&Y'^{(n)}_{f'}\arrow[l,"w_n"']\arrow[d,"h'_n"]\\
+X\arrow[d,"g"']&X'\arrow[l,"v"']\arrow[d,"g'"]\\
+Y&Y'\arrow[l,"u"'].
+\end{tikzcd}
+\]
+把 $Y'^{(n)}_{f'}$ 等同于积 $Y_f^{(n)}\times_X X'$，把 $X'$ 等同于积 $X\times_Y Y'$；于是由（I，3.3.9），它又借助态射 $g'\circ h'_n$ 和 $w_n$ 把 $Y'^{(n)}_{f'}$ 等同于 $Y_f^{(n)}\times_Y Y'$。由于 $Y_f^{(n)}$（相应地，$Y'^{(n)}_{f'}$）是与 $\OO_Y$-代数 $\OO_{Y_f^{(n)}}$（相应地，与 $\OO_{Y'}$-代数 $\OO_{Y'^{(n)}_{f'}}$）对应的在 $Y$（相应地，在 $Y'$）之上仿射的预概形，所以典范同态（16.2.3.1）的双射性来自（II，1.5.2）。最后，这一典范同态与增广 $\OO_{Y_f^{(n)}}\to\OO_Y$、$\OO_{Y'^{(n)}_{f'}}\to\OO_{Y'}$ 相容。作为 $\OO_Y$-模，$\OO_{Y_f^{(n)}}$ 为 $\OO_Y$ 与增广理想 $\J/\J^{n+1}$ 的直和。因此将（16.2.3.1）限制于 $(\J/\J^{n+1})\otimes_{\OO_Y}\OO_{Y'}$，得到从此模到 $\J'/\J'^{\,n+1}$ 的双射。取 $n=1$ 即见 $\operatorname{Gr}_1(u)$ 为双射。
+
+注意在（16.2.3）的假设下，由上文可知 $\operatorname{Gr}_n(u)$ 都是满射，但当 $n\geq2$ 时一般不是双射。不过有如下推论。
+
+\egas{16.2.4}{推论}
+在（16.2.3）的假设下，设 $u:Y'\to Y$ 是平坦态射（相应地，设对 $n\leq m$，$\normalgr_n(f)$ 都是平坦 $\OO_Y$-模）。则同态
+\[
+\operatorname{Gr}_n(u):\normalgr_n(f)\otimes_{\OO_Y}\OO_{Y'}\longrightarrow\normalgr_n(f')
+\]
+对所有 $n$（相应地，对 $n\leq m$）均为双射。
+
+\emph{证明。}若 $u$ 平坦，则由它经基变换得到的 $v:X'\to X$ 也平坦。已知这时 $\operatorname{Gr}(u)$ 为双射（16.2.2，iii）。若 $\normalgr_n(f)$ 对 $n\leq m$ 平坦，则由短正合列
+\[
+0\longrightarrow\J^n/\J^{n+1}\longrightarrow\J/\J^{n+1}
+ \longrightarrow\J/\J^n\longrightarrow0
+\]
+% IV.4 物理12／原印13。
+及（$0_{\mathrm I}$，6.1.2），对 $n\ge1$ 归纳即见 $\J/\J^{n+1}$ 对 $n\leq m$ 也平坦。于是有下列交换图。为便于排印，图中 $T(M)$ 表示 $M\otimes_{\OO_Y}\OO_{Y'}$。
+\[
+\begin{tikzcd}[column sep=small]
+0\arrow[r]&T(\J^n/\J^{n+1})\arrow[r]\arrow[d]&
+ T(\J/\J^{n+1})\arrow[r]\arrow[d]&T(\J/\J^n)\arrow[r]\arrow[d]&0\\
+0\arrow[r]&\J'^{\,n}/\J'^{\,n+1}\arrow[r]&\J'/\J'^{\,n+1}\arrow[r]&\J'/\J'^{\,n}\arrow[r]&0.
+\end{tikzcd}
+\]
+两行均正合，第一行的正合性由平坦性得出（$0_{\mathrm I}$，6.1.2）。后两个竖箭头由（16.2.3，ii）为双射，结论随即成立。
+
+\egas{16.2.5}{注}
+（i）若（16.2.1.1）中的态射是局部赋环空间的态射（勘误表二，（1.8.2）），（16.2.2，i）的论证仍然适用。
+
+（ii）在（16.2.2，ii）中，若只假定 $v$ 和 $f$ 是预概形态射，其中 $f$ 满足（16.1.1）的条件，则原结论未必成立。例如沿用（16.2.2，ii）证明中的记号，可能有 $\mathfrak I=0$，而 $A'\to B'=B\otimes_A A'$ 的核 $\mathfrak I'$ 非零，且 $B'\ne0$。此时对所有 $n$ 有 $Y^{(n)}=Y$，但 $Y'^{(n)}\ne Y'$。取
+\[
+A=\mathbf Z,\qquad B=\mathbf Q,\qquad
+A'=\prod_{h=1}^{\infty}(\mathbf Z/m^h\mathbf Z),\qquad m>1,
+\]
+即得一例。\transnote{此例按原印保留。令 $S=\mathbf Z\setminus\{0\}$，则 $B'=S^{-1}A'$。虽全局核 $\mathfrak I'$ 可以非零，但任取 $\mathfrak q\in\Spec B'$，令 $\mathfrak p$ 为其在 $A'$ 中的逆像，则 $A'_{\mathfrak p}\to B'_{\mathfrak q}$ 为同构。故（16.1.1）定义的层核 $\J'$ 在每个茎均为零，实际有 $Y'^{(n)}=Y'$。全局环核非零不足以支持原例的结论。}
+
+\egap{16.2.6}
+考虑（16.2.1.1）的特殊情形：$X'=X$，$v$ 为恒等态射，$X$ 为预概形，$Y$ 为 $X$ 的子预概形，$Y'$ 为 $Y$ 的子预概形，$f,u$ 和 $f'=f\circ u$ 均为典范包含。将双同态（16.2.1.3）在 $\rho^*(\OO_Y)$ 上与 $\OO_{Y'}$ 作张量积，得到分次 $\OO_{Y'}$-代数的同态
+\begin{equation}
+u^*(\normalgr_{\bullet}(f))\longrightarrow\normalgr_{\bullet}(f').
+\tag{16.2.6.1}
+\end{equation}
+另一方面，$\OO_Y$ 等同于 $\psi^*(\OO_X)/\J_f$，$\OO_{Y'}$ 等同于 $\rho^*(\OO_Y)/\J_u$。由于 $\rho^*$ 是正合函子，有
+\[
+\rho^*(\OO_Y)
+ =\rho^*(\psi^*(\OO_X))/\rho^*(\J_f)
+ =\psi'^*(\OO_X)/\rho^*(\J_f).
+\]
+另一方面，$\OO_{Y'}$ 又等同于 $\psi'^*(\OO_X)/\J_{f'}$，故
+$\J_u=\J_{f'}/\rho^*(\J_f)$。于是对每个整数 $n\geq0$，有典范同态
+$\J_{f'}^{\,n}/\J_{f'}^{\,n+1}\to\J_u^n/\J_u^{n+1}$，从而有分次 $\OO_{Y'}$-代数的典范同态
+\begin{equation}
+\normalgr_{\bullet}(f')\longrightarrow\normalgr_{\bullet}(u).
+\tag{16.2.6.2}
+\end{equation}
+
+\egas{16.2.7}{命题}
+设 $X$ 是预概形，$Y$ 是 $X$ 的子预概形，$Y'$ 是 $Y$ 的子预概形，$j:Y'\to Y$ 为典范包含。则有余法层（$\OO_{Y'}$-模）的正合列
+\begin{equation}
+j^*(\N_{Y/X})\longrightarrow\N_{Y'/X}\longrightarrow\N_{Y'/Y}
+ \longrightarrow 0,
+\tag{16.2.7.1}
+\end{equation}
+其中两个箭头分别是典范同态（16.2.6.1）和（16.2.6.2）的一次分量。
+
+\emph{证明。}问题是局部的，故可只考虑
+$X=\Spec(A),\ Y=\Spec(A/\mathfrak I),\ Y'=\Spec(A/\mathfrak K)$，其中 $\mathfrak I\subset\mathfrak K$ 是 $A$ 的两个理想。此时只须验证典范同态列
+% IV.4 物理13／原印14。
+\[
+\mathfrak I/\mathfrak K\mathfrak I\longrightarrow\mathfrak K/\mathfrak K^2
+ \longrightarrow(\mathfrak K/\mathfrak I)/(\mathfrak K/\mathfrak I)^2\longrightarrow0
+\]
+正合。这是显然的，因为 $\mathfrak I/\mathfrak K\mathfrak I$ 在 $\mathfrak K/\mathfrak K^2$ 中的像是 $(\mathfrak I+\mathfrak K^2)/\mathfrak K^2$，而且
+$(\mathfrak K/\mathfrak I)/(\mathfrak K/\mathfrak I)^2$ 等同于 $\mathfrak K/(\mathfrak I+\mathfrak K^2)$。
+
+在（16.2.7.1）左端补一个 $0$ 所得的列可以不正合。沿用上述记号，只须取
+$A=k[T]$，$\mathfrak I=AT^2$，$\mathfrak K=AT$。因为这时 $(\mathfrak I+\mathfrak K^2)/\mathfrak K^2=0$，而 $\mathfrak I/\mathfrak K\mathfrak I\ne0$。不过，补长后仍正合的一些有用情形见（16.9.13）及（19.1.5）。
+\endgroup
+
+% EGAIV.4.pdf，物理第13页／原印第14页。紧接（16.2.7）末。
+\subsection{预概形态射的基本微分不变量}
+
+\egas{16.3.1}{定义}
+设 $f:X\to S$ 为预概形态射，$\Delta_f:X\to X\times_S X$ 为相应的对角态射，它是一个浸入（I，5.3.9 及 $\mathrm{Err}_{\mathrm{III}}$，10）。$\Delta_f$ 的第 $n$ 个法向不变量（16.1.2）是带有到 $\OO_X$ 的增广的环层，称为 $S$-预概形 $X$ 的\emph{$n$ 阶主部层}，记作 $\PP_f^n$ 或 $\PP_{X/S}^n$。置
+\[
+ \PP_f^\infty=\PP_{X/S}^\infty=\varprojlim_n\PP_{X/S}^n,
+ \qquad \mathscr{G}\!r_n(\PP_f)=\mathscr{G}\!r_n(\PP_{X/S})=\mathscr{G}\!r_n(\Delta_f)
+\]
+（16.1.2）。$\OO_X$-模 $\mathscr{G}\!r_1(\Delta_f)$ 是 $\PP^1_{X/S}$ 的增广理想，亦记作 $\Omega^1_f$ 或 $\Omega^1_{X/S}$，称为 $f$ 的\emph{一阶微分的 $\OO_X$-模}，亦称 $X$ 相对于 $S$ 的一阶微分模或 $S$-预概形 $X$ 的一阶微分模。
+
+由此定义，$\PP^0_{X/S}$ 可与 $\OO_X$ 典范等同（16.1.2）。由（16.1.2.2）有典范的分次 $\OO_X$-代数满同态
+\begin{equation*}
+ \mathbf S^{\bullet}_{\OO_X}(\Omega^1_{X/S})\longrightarrow\mathscr{G}\!r_\bullet(\PP_{X/S}).
+ \tag{16.3.1.1}
+\end{equation*}
+由定义（16.3.1）还知，对 $X$ 的每个开集 $U$，都有
+\[
+ \begin{gathered}
+ \PP^n_{f|U}=\PP_f^n|U,\qquad \PP^\infty_{f|U}=\PP^\infty_f|U,\\
+ \mathscr{G}\!r_n(\PP_{f|U})=\mathscr{G}\!r_n(\PP_f)|U,\qquad
+ \Omega^1_{f|U}=\Omega_f^1|U .
+ \end{gathered}
+\]
+换言之，所引入的概念在 $X$ 上都是局部的。
+
+\egap{16.3.2}
+以 $p_1,p_2$ 表示积 $X\times_S X$ 的两个典范投影。对于态射 $p_1$ 和 $p_2$，$\Delta_f$ 都是 $X\times_S X$ 的一个 $X$-截面。因此，对于每个 $n$，这两个态射各确定一个环层同态 $\OO_X\to\PP^n_{X/S}$，它是增广 $\PP^n_{X/S}\to\OO_X$ 的右逆（16.1.7）。换言之，由此在 $\PP^n_{X/S}$ 上确定两种拟凝聚增广 $\OO_X$-代数结构，而它们在 $\mathscr{G}\!r_n(\PP_{X/S})$ 上所确定的 $\OO_X$-模结构相同。同样，取极限便在 $\PP^\infty_{X/S}$ 上得到两种 $\OO_X$-代数结构。
+
+\egap{16.3.3}
+态射 $s=(p_2,p_1)_S:X\times_S X\to X\times_S X$ 是 $X\times_S X$ 的一个对合自同构，称为\emph{典范对称}。它满足
+\begin{equation*}
+ p_1\circ s=p_2,\qquad p_2\circ s=p_1,\qquad s\circ\Delta_f=\Delta_f .
+ \tag{16.3.3.1}
+\end{equation*}
+若写 $s=(\rho,\lambda)$、$p_i=(\pi_i,\mu_i)$（$i=1,2$）及 $\Delta_f=(\delta,\nu)$，则 $\lambda^\sharp$ 将 $\rho^*(\pi_1^*(\OO_X))$ 同构地映到 $\pi_2^*(\OO_X)$，而 $\delta^*(\lambda^\sharp)$ 保持 $\delta^*(\OO_{X\times_S X})$ 及同态 $\nu^\sharp:\delta^*(\OO_{X\times_S X})\to\OO_X$ 的核 $\J$ 不变。因此得到下列命题。
+
+\egas{16.3.4}{命题}
+由 $s$ 得出的同态 $\sigma=\delta^*(\lambda^\sharp)$ 也称为\emph{典范对称}。它是带有到 $\OO_X$ 的增广的环层的射影系 $(\PP^n_{X/S})$ 的对合自同构，因而也是它们的射影极限 $\PP^\infty_{X/S}$ 的对合自同构。此自同构交换各 $\PP^n_{X/S}$ 上的两种 $\OO_X$-代数结构，也交换 $\PP^\infty_{X/S}$ 上的两种 $\OO_X$-代数结构。
+
+% 物理第14页／原印第15页。上条的陈述跨页。
+\egap{16.3.5}
+以下，$\PP^n_{X/S}$ 和 $\PP^\infty_{X/S}$ 上的两种 $\OO_X$-代数结构将起很不相同的作用。\emph{从现在起，除非明确另作说明，凡将 $\PP^n_{X/S}$ 或 $\PP^\infty_{X/S}$ 看作 $\OO_X$-代数，所指的都是 $p_1$ 定义的代数结构。}
+
+对于 $X$ 的每个开集 $U$ 和每个截面 $t\in\Gamma(U,\OO_X)$，把 $t$ 在结构同态 $\Gamma(U,\OO_X)\to\Gamma(U,\PP^n_{X/S})$（相应地，$\Gamma(U,\OO_X)\to\Gamma(U,\PP^\infty_{X/S})$）下的像简记为 $t\cdot1$，甚或简记为 $t$。这里的结构同态就是对应于 $p_1$ 的同态。
+
+\egas{16.3.6}{定义}
+由 $p_2$ 得出的环层同态 $\OO_X\to\PP^n_f=\PP^n_{X/S}$（相应地，$\OO_X\to\PP^\infty_f=\PP^\infty_{X/S}$），记作 $d_f^n$ 或 $d_{X/S}^n$（相应地，$d_f^\infty$ 或 $d_{X/S}^\infty$），或简记为 $d^n$（相应地，$d^\infty$）。对 $X$ 的每个开集 $U$ 和每个 $t\in\Gamma(U,\OO_X)$，称 $d^nt$（相应地，$d^\infty t$）为 $t$ 的\emph{$n$ 阶主部}（相应地，\emph{无穷阶主部}）。置 $dt=d^1t-t$，称 $dt$ 为 $t$ 的\emph{微分}；它属于 $\Gamma(U,\Omega^1_{X/S})$，亦记为 $d_{X/S}(t)$。
+
+由定义立即得到，对任意 $t_1,t_2\in\Gamma(U,\OO_X)$，均有
+\begin{equation*}
+ d(t_1t_2)=t_1\,dt_2+t_2\,dt_1 .
+ \tag{16.3.6.1}
+\end{equation*}
+换言之，$d$ 是环 $\Gamma(U,\OO_X)$ 到 $\Gamma(U,\OO_X)$-模 $\Gamma(U,\Omega^1_{X/S})$ 的一个导子。
+
+在（16.3.1）和（16.3.6）引入的全部记号中，当 $S=\Spec(A)$ 时，有时将 $S$ 换写为 $A$。
+
+\egap{16.3.7}
+特别地，设 $S=\Spec(A)$ 和 $X=\Spec(B)$ 均为仿射概形，因而 $B$ 是一个 $A$-代数。这时 $\Delta_f$ 对应于典范满同态 $\pi:B\otimes_A B\to B$，其中 $\pi(b\otimes b')=bb'$。其核为 $\frJ=\frJ_{B/A}$（0，20.4.1）。$\PP^n_f$ 是预概形 $\Spec(P^n_{B/A})$ 的结构层，其中
+\[
+ P^n_{B/A}=(B\otimes_A B)/\frJ^{\,n+1} .
+\]
+$\mathscr{G}\!r_\bullet(\PP_f)$ 是与分次 $B$-模
+\[
+ \gr_{\frJ}^{\bullet}(B\otimes_A B)=\bigoplus_{n\ge0}(\frJ^n/\frJ^{\,n+1})
+\]
+对应的拟凝聚 $\OO_X$-模。特别地，$\Omega^1_f=\Omega^1_{X/S}$ 是与 $B$ 相对于 $A$ 的一阶微分的 $B$-模 $\Omega^1_{B/A}$（0，20.4.3）对应的拟凝聚 $\OO_X$-模。投影态射 $p_1:X\times_S X\to X$、$p_2:X\times_S X\to X$ 对应于两个环同态 $j_1,j_2:B\to B\otimes_A B$，由 $j_1(b)=b\otimes1$、$j_2(b)=1\otimes b$ 给出。故按（16.3.5）的约定，始终以复合同态
+\[
+ B\xrightarrow{j_1}B\otimes_A B\longrightarrow P^n_{B/A}
+\]
+将 $P^n_{B/A}$ 看作 $B$-代数。环同态
+\[
+ B\xrightarrow{j_2}B\otimes_A B\longrightarrow P^n_{B/A}
+\]
+记作 $d^n_{B/A}$，它对应于 $d^n_{X/S}$ 在 $\Gamma(X,\OO_X)$ 上的作用。对于每个 $t\in B$，$dt$ 等于（0，20.4.6）定义的 $d_{B/A}t$（参见 $\mathrm{Err}_{\mathrm{IV}}$，11）。\transnote{原印引清单三B第11项；直接涉及微分符号的是第12项（第四分册原印第347页）。第一分册原印第125页（0，20.4.6.1）实作 $p_1-p_2$。勘误的第一句却要求把 $p_2-p_1$ 改成 $p_1-p_2$；同项第二句明确将 $x\otimes1-1\otimes x$ 改成 $1\otimes x-x\otimes1$。按两册均采用的 $j_1(x)=x\otimes1$、$j_2(x)=1\otimes x$，与后一更正和本小节定义相合的读法是 $p_2-p_1$。这是译者对两处原印的辨析。}
+
+若 $\pi_n:B\otimes_A B\to P^n_{B/A}$ 为典范同态，则依上面的定义，有
+\begin{equation*}
+ \pi_n(b\otimes b')=b\cdot\pi_n(1\otimes b')=b\cdot d^n_{B/A}(b')
+ \qquad (b,b'\in B).
+ \tag{16.3.7.1}
+\end{equation*}
+
+% 物理第15页／原印第16页。
+\egas{16.3.8}{命题}
+同态 $d^n_{X/S}:\OO_X\to\PP^n_{X/S}$ 的像生成 $\OO_X$-模 $\PP^n_{X/S}$。
+
+立即可归结为 $X=\Spec(B)$ 与 $S=\Spec(A)$ 都仿射的情形。由于 $\pi_n$ 满射，命题由（16.3.7.1）得出。应注意，一般来说，$d^n_{X/S}$ 并非满射，即使 $n=1$ 时也已如此。
+
+\egas{16.3.9}{命题}
+设 $f:X\to S$ 为局部有限型态射。则各 $\PP^n_f$ 和各 $\mathscr{G}\!r_n(\PP_f)$ 均为有限型拟凝聚 $\OO_X$-模。
+
+这由（16.1.6）及 $\Delta_f$ 局部有限表示（1.4.3.1）得出。
+
+% EGA IV.4，物理15–18页，原印16–19页。记号依原印。
+\subsection{微分不变量的函子性}
+\begingroup
+\newcommand{\gpart}{\mathscr G\!r}
+\egap{16.4.1}
+考虑预概形态射的交换图
+\begin{equation}
+\begin{tikzcd}
+X\arrow[d,"f"'] & X'\arrow[l,"u"']\arrow[d,"f'"]\\
+S & S'\arrow[l,"w"]
+\end{tikzcd}\tag{16.4.1.1}
+\end{equation}
+由此得到交换图
+\[
+\begin{tikzcd}
+X\arrow[d,"\Delta_f"'] & X'\arrow[l,"u"']\arrow[d,"\Delta_{f'}"]\\
+X\times_S X & X'\times_{S'}X'\arrow[l,"v"]
+\end{tikzcd}
+\]
+其中 $v$ 是复合态射（I，5.3.5及5.3.15）
+\begin{equation}
+X'\times_{S'}X'\xrightarrow{(p'_1,p'_2)_S}
+ X'\times_S X'\xrightarrow{u\times_S u}X\times_S X.
+\tag{16.4.1.2}
+\end{equation}
+因此，如（16.2.1）中所述，$u$ 和 $v$ 给出增广环层的同态
+\begin{equation}
+\nu_n:\rho^*(\PP^n_{X/S})\longrightarrow\PP^n_{X'/S'}
+\tag{16.4.1.3}
+\end{equation}
+（这里置 $u=(\rho,\lambda)$）。这些同态组成一个射影系，因而取极限后给出增广环层同态
+\begin{equation}
+\nu_{\infty}:\rho^*(\PP^\infty_{X/S})\longrightarrow\PP^\infty_{X'/S'}.
+\tag{16.4.1.4}
+\end{equation}
+另一方面，取商后，各 $\nu_n$ 给出分次代数的双同态（相对于 $\lambda^\#$）
+\begin{equation}
+\operatorname{gr}(u):\rho^*(\gpart_{\bullet}(\PP_{X/S}))
+ \longrightarrow\gpart_{\bullet}(\PP_{X'/S'}).
+\tag{16.4.1.5}
+\end{equation}
+
+% IV.4 物理16／原印17
+\egap{16.4.2}
+若有交换图
+\[
+\begin{tikzcd}
+ X\arrow[d,"f"'] & X'\arrow[l,"u"']\arrow[d,"f'"] &
+ X''\arrow[l,"u'"']\arrow[d,"f''"]\\
+ S & S'\arrow[l,"w"] & S''\arrow[l,"w'"]
+\end{tikzcd}
+\]
+便得到交换图
+\[
+\begin{tikzcd}[column sep=small]
+ X\arrow[d,"\Delta_f"'] & X'\arrow[l,"u"']\arrow[d,"\Delta_{f'}"] &
+ X''\arrow[l,"u'"']\arrow[d,"\Delta_{f''}"]\\
+ X\times_S X & X'\times_{S'} X'\arrow[l,"v"] &
+ X''\times_{S''}X''\arrow[l,"v'"]
+\end{tikzcd}
+\]
+其中 $v'$ 由 $u',w',f',f''$ 定义，正如 $v$ 由 $u,w,f,f'$ 定义一样。立即可核实，若 $u''=u\circ u'$、$w''=w\circ w'$，则复合态射 $v\circ v'$ 等于态射 $v''$，后者由 $u'',w'',f,f''$ 定义，正如 $v$ 由 $u,w,f,f'$ 定义一样。写 $u'=(\rho',\lambda')$、$u''=(\rho'',\lambda'')$；则由（16.2.1），同态 $\nu''_n:\rho''^*(\PP^n_{X/S})\to\PP^n_{X''/S''}$ 等于复合
+\[
+\rho'^*(\rho^*(\PP^n_{X/S}))
+ \xrightarrow{\rho'^*(\nu_n^\#)}\rho'^*(\PP^n_{X'/S'})
+ \xrightarrow{\nu'_n}\PP^n_{X''/S''}.
+\]
+\noindent\textit{译者校记。}首箭头按原印保留 $\nu_n^\#$。按（16.4.1.3），$\nu_n$ 已经是逆像层上的同态，此箭头即 $\rho'^*(\nu_n)$。
+同态（16.4.1.4）及（16.4.1.5）有同样的传递性，因而可以说，$\PP^n_{X/S}$、$\PP^\infty_{X/S}$ 及 $\gpart_{\bullet}(\PP_{X/S})$ 都函子性地依赖于 $f$。
+
+\egap{16.4.3}
+沿用（16.4.1）的记号，立即可证（例如由（16.3.7）归结到仿射情形）下图交换：
+\begin{equation}
+\begin{tikzcd}
+ \rho^*(\OO_X)\arrow[r,"\lambda^\#"]\arrow[d]&\OO_{X'}\arrow[d]\\
+ \rho^*(\PP^n_{X/S})\arrow[r,"\nu_n"']&\PP^n_{X'/S'}
+\end{tikzcd}\tag{16.4.3.1}
+\end{equation}
+此图的竖箭头定义（16.3.5）中所选的代数结构，即来自第一投影的代数结构。以下图也交换：
+\begin{equation}
+\begin{tikzcd}
+ \rho^*(\OO_X)\arrow[r,"\lambda^\#"]\arrow[d,"\rho^*(d^n_{X/S})"']&
+ \OO_{X'}\arrow[d,"d^n_{X'/S'}"]\\
+ \rho^*(\PP^n_{X/S})\arrow[r,"\nu_n"']&\PP^n_{X'/S'}
+\end{tikzcd}\tag{16.4.3.2}
+\end{equation}
+% IV.4 物理17／原印18，承上句。
+这里的竖箭头定义来自第二投影的代数结构。又若 $\sigma,\sigma'$ 为分别对应于 $f,f'$ 的典范对称（16.3.4），则
+\[
+ \nu_n\circ\rho^*(\sigma)=\sigma'\circ\nu_n,
+\]
+从而可由前一图转到后一图。于是由（16.4.3.1）得增广 $\OO_{X'}$-代数的典范同态
+\begin{equation}
+ \mathbf P^n(u):u^*(\PP^n_{X/S})=\PP^n_{X/S}\otimes_{\OO_X}\OO_{X'}
+ \longrightarrow\PP^n_{X'/S'},
+\tag{16.4.3.3}
+\end{equation}
+由（16.4.3.2），原文写出如下交换图：
+\begin{equation}
+\begin{tikzcd}
+ \OO_{X'}\arrow[r,"\mathrm{id}"]\arrow[d,"u^*(d^n_{X/S})"']&
+ \OO_{X'}\arrow[d,"d^n_{X'/S'}"]\\
+ u^*(\PP^n_{X/S})\arrow[r,"\mathbf P^n(u)"']&\PP^n_{X'/S'}
+\end{tikzcd}\tag{16.4.3.4}
+\end{equation}
+由此得到分次 $\OO_{X'}$-代数的同态
+\begin{equation}
+ \operatorname{Gr}_{\bullet}(u):u^*(\gpart_{\bullet}(\PP_{X/S}))
+ \longrightarrow\gpart_{\bullet}(\PP_{X'/S'}),
+\tag{16.4.3.5}
+\end{equation}
+特别地，有 $\OO_{X'}$-模同态
+\begin{equation}
+ \operatorname{Gr}_1(u):\Omega^1_{X/S}\otimes_{\OO_X}\OO_{X'}
+ \longrightarrow\Omega^1_{X'/S'}.
+\tag{16.4.3.6}
+\end{equation}
+相应的交换图，原印如下：
+\begin{equation}
+\begin{tikzcd}
+ \OO_{X'}\arrow[r,"\mathrm{id}"]\arrow[d,"d_{X/S}\otimes1"']&
+ \OO_{X'}\arrow[d,"d_{X'/S'}"]\\
+ \Omega^1_{X/S}\otimes_{\OO_X}\OO_{X'}\arrow[r]&\Omega^1_{X'/S'}
+\end{tikzcd}\tag{16.4.3.7}
+\end{equation}
+\noindent\textit{译者校记。}上述两图的左上角均照原印。一般情形下，第二投影的环同态 $d^n_{X/S}$ 对第一投影的模结构并非 $\OO_X$-线性，而 $d_{X/S}$ 是导子，不能直接对二者作模的拉回来得到图中左箭头。两图的自然性应当在左上角放 $\rho^*(\OO_X)$，上箭头用 $\lambda^\#$。在由 $a$ 给出的局部截面上，左箭头分别取 $d^n_{X/S}(a)\otimes1$ 及 $d_{X/S}(a)\otimes1$；下边的箭头不变。以 $S=S'=X=\Spec k$、$X'=\Spec k[t]$ 为例，照原印（16.4.3.7），左下角为零，会推出 $d_{k[t]/k}t=0$，实际为 $dt\ne0$。同一问题见（0，20.5.4.2）的译者校记。
+
+\egap{16.4.4}
+当 $S=\Spec(A)$、$S'=\Spec(A')$、$X=\Spec(B)$、$X'=\Spec(B')$ 均为仿射时，我们有环同态的交换图
+\[
+\begin{tikzcd}B\arrow[r]&B'\\A\arrow[u]\arrow[r]&A'\arrow[u]\end{tikzcd}
+\]
+$\frJ_{B/A}$ 在 $B'\otimes_{A'}B'$ 中的像包含于 $\frJ_{B'/A'}$，而同态 $\nu_n$ 对应于由同态 $B\otimes_A B\to B'\otimes_{A'}B'$ 取商后所得的环同态 $\mathbf P^n_{B/A}\to\mathbf P^n_{B'/A'}$。同态（16.4.3.6）对应于（0，20.5.4.1）所定义的同态，交换图（16.4.3.7）对应于（0，20.5.4.2）。
+
+% IV.4 物理18／原印19
+\egas{16.4.5}{命题}
+假设 $X'=X\times_S S'$，且 $f'$ 和 $u$ 为典范投影。则典范同态 $\mathbf P^n(u)$（16.4.3.3）及 $\operatorname{Gr}_1(u)$（16.4.3.6）均为双射。
+
+事实上，此时 $X'\times_{S'}X'=(X\times_S X)\times_S S'$，故可应用（16.2.3，ii），其中以第一投影 $p_1:X\times_S X\to X$ 代替 $g$，以对角态射 $\Delta_f$ 代替 $f$。
+
+还应注意，在（16.4.5）的假设下，同态 $\operatorname{Gr}_{\bullet}(u)$（16.4.3.5）为满射，一般并非双射。然而由（16.2.4）有如下推论。
+
+\egas{16.4.6}{推论}
+除（16.4.5）的假设外，再设 $w:S'\to S$ 平坦（相应地，设 $\gpart_n(\PP_{X/S})$ 对于 $n\le m$ 均为平坦 $\OO_X$-模）。则对于一切 $n$（相应地，对于 $n\le m$），同态
+\[
+ \operatorname{Gr}_n(u):u^*(\gpart_n(\PP_{X/S}))
+ \longrightarrow\gpart_n(\PP_{X'/S'})
+\]
+均为双射。
+
+事实上，若 $w$ 平坦，则 $v:X'\times_{S'}X'\to X\times_S X$ 也平坦，所以结论由（16.2.4）得出。
+
+\egap{16.4.7}
+设 $S$ 为预概形，$\E$ 为拟凝聚 $\OO_S$-模，置 $X=\mathbf V(\E)$（II，1.7.8），即与 $\E$ 相伴的向量丛，等于 $\operatorname{Spec}(\mathbf S_{\OO_S}(\E))$。令 $f:X\to S$ 为结构态射。对 $S$ 的每个开集 $U$ 及每个截面 $t\in\Gamma(U,\E)$，可把 $t$ 看作 $\mathbf S_{\OO_S}(\E)$ 在 $U$ 上的一个截面；令 $t'$ 为它在
+\[
+ \Gamma(f^{-1}(U),\OO_X)=\Gamma(U,f_*(\OO_X))
+ =\Gamma(U,\mathbf S_{\OO_S}(\E))
+\]
+中的像，并置
+\begin{equation}
+ \delta(t)=d^n_{X/S}(t')-t'\in\Gamma(f^{-1}(U),\PP^n_{X/S}).
+\tag{16.4.7.1}
+\end{equation}
+显然，$\delta$ 是从 $\Gamma(U,\E)$ 到 $\Gamma(f^{-1}(U),\PP^n_{X/S})$ 的模的双同态，相对于环同态 $\Gamma(U,\OO_S)\to\Gamma(f^{-1}(U),\OO_X)$；其像还包含在 $\Gamma(f^{-1}(U),\PP^n_{X/S})$ 的增广理想中。让 $U$ 变动，遂得 $\OO_X$-代数的典范同态
+\begin{equation}
+ f^*(\mathbf S_{\OO_S}(\E))\longrightarrow\PP^n_{X/S}.
+\tag{16.4.7.2}
+\end{equation}
+依上面的说明，若 $\mathscr K$ 为增广同态 $\mathbf S_{\OO_S}(\E)\to\OO_S$ 的核理想，则 $\mathscr K^{n+1}$ 在（16.4.7.2）下的像为零。因此经 $\mathscr K^{n+1}$ 取商而分解，最终得到典范同态
+\begin{equation}
+ \delta_n:f^*\bigl(\mathbf S_{\OO_S}(\E)/\mathscr K^{n+1}\bigr)
+ \longrightarrow\PP^n_{X/S}.
+\tag{16.4.7.3}
+\end{equation}
+\endgroup
+
+% EGAIV.4.pdf 物理18／原印19，下部。
+\egas{16.4.8}{命题}
+在（16.4.7）的条件下，各同态 $\delta_n$ 均为双射，且构成一个同构的射影系。从中得到分次 $\OO_X$-代数同构
+\begin{equation*}
+ f^*\bigl(\mathbf S^\bullet_{\OO_S}(\E)\bigr)
+ \longrightarrow\mathscr{G}\!r_\bullet(\PP_{X/S}).
+ \tag{16.4.8.1}
+\end{equation*}
+
+（16.4.7.3）中的各同态构成射影系，这是定义的直接结果。为证这些同态是同构，只须证明（16.4.8.1）是同构，因为（16.4.7.3）两边的滤过都是有限的（布尔巴基，《交换代数》，第三章，第2节，第8目，定理1的推论3）。为此考察 $\OO_S$-模的分裂正合列
+\begin{equation*}
+ 0\longrightarrow\E\xrightarrow{u}\E\oplus\E
+   \xrightarrow{v}\E\longrightarrow0,
+ \tag{16.4.8.2}
+\end{equation*}
+其中，对于 $\E$ 在 $S$ 的开集 $U$ 上的任何两个截面 $s,t$，取 $u(s)=(-s,s)$ 及 $v(s,t)=s+t$。有
+\[
+ \begin{aligned}
+ X\times_S X
+ &=\Spec\bigl(\mathbf S_{\OO_S}(\E)
+          \otimes_{\OO_S}\mathbf S_{\OO_S}(\E)\bigr)\\
+ &=\Spec\bigl(\mathbf S_{\OO_S}(\E\oplus\E)\bigr)
+ \end{aligned}
+\]
+（II，1.4.6与1.7.11），而对角态射 $X\to X\times_S X$ 对应于 $\OO_S$-代数同态 $\mathbf S(v):\mathbf S_{\OO_S}(\E\oplus\E)\to\mathbf S_{\OO_S}(\E)$（II，1.2.7与1.7.4）。于是，若 $\J$ 为这个同态的核，原文写成
+\[
+ \PP_{X/S}^n=f^*\bigl(\mathbf S_{\OO_S}(\E\oplus\E)/\J^{n+1}\bigr).
+\]
+\transnote{按（16.3.5）给定的第一投影结构，此处的商本身就是 $\mathbf S_{\OO_S}(\E)$-模，等式的确切意义是取该模在相对谱 $X$ 上的相伴层。通常的 $\OO_S$-模拉回会再扩一次标量。例如 $S=\Spec k$、$X=\Spec k[T]$、$n=0$ 时，商已是 $k[T]$，若再在 $k$ 上作通常拉回，所得为 $k[T]\otimes_k k[T]$，而零阶主部为 $\OO_X$。}
+
+命题将由以下引理推出。
+
+% 物理19／原印20。
+\egas{16.4.8.3}{引理}
+设 $Y$ 为赋环空间，$0\to\F'\xrightarrow{u}\F\xrightarrow{v}\F''\to0$ 是 $\OO_Y$-模的正合列，使每个点 $y\in Y$ 都有一个开邻域 $V$，在其上正合列 $0\to\F'|V\to\F|V\to\F''|V\to0$ 分裂。令 $\J$ 为同态
+\[
+ \mathbf S(v):\mathbf S_{\OO_Y}(\F)\longrightarrow\mathbf S_{\OO_Y}(\F'')
+\]
+的核理想，令 $\operatorname{gr}_{\J}^{\bullet}(\mathbf S_{\OO_Y}(\F))$ 为赋予 $\J$-预进滤过的 $\OO_Y$-代数 $\mathbf S_{\OO_Y}(\F)$ 的相伴分次 $\OO_Y$-代数。那么 $\OO_Y$-代数的分次同态
+\begin{equation*}
+ \mathbf S^\bullet_{\OO_Y}(\F')\otimes_{\OO_Y}
+ \mathbf S^\bullet_{\OO_Y}(\F'')
+ \longrightarrow\operatorname{gr}_{\J}^{\bullet}(\mathbf S_{\OO_Y}(\F))
+ \tag{16.4.8.4}
+\end{equation*}
+是双射。原文在此说明，左端为带典范分次的两个对称 $\OO_Y$-代数的分次张量积（II，1.7.4与2.1.2），且该同态来自典范注入
+\[
+ \F'\longrightarrow\J=\operatorname{gr}_{\J}^{1}(\mathbf S_{\OO_Y}(\F)).
+\]
+\transnote{原印把理想 $\J$ 与一次商 $\J/\J^2$ 写成相等。所用映射为 $\F'\hookrightarrow\J\twoheadrightarrow\J/\J^2$，其复合由局部分裂可知为单射。须区分对称代数本身的多项式次数与 $\J$-滤过次数。左端可保留两个因子的内部多项式次数，在计算 $\J$-滤过次数时，第一因子取通常次数，第二因子全置于零次。证明末行正是这种分次的第 $n$ 项。}
+
+事实上，注入 $\F'\to\J$ 典范地给出分次 $\OO_Y$-代数同态
+\[
+ \mathbf S^\bullet_{\OO_Y}(\F')
+    \longrightarrow\operatorname{gr}_{\J}^{\bullet}(\mathbf S_{\OO_Y}(\F)).
+\]
+按照定义，后一项是分次的 $\mathbf S^\bullet_{\OO_Y}(\F'')$-代数；因而将前一个同态与 $\mathbf S^\bullet_{\OO_Y}(\F'')$ 作张量扩张，便得到典范同态（16.4.8.4）。问题是局部的，故为证引理可设 $\F=\F'\oplus\F''$，而 $u,v$ 为典范同态。这时分次代数 $\mathbf S^\bullet_{\OO_Y}(\F)$ 典范地等同于分次张量积 $\mathbf S^\bullet_{\OO_Y}(\F')\otimes_{\OO_Y}\mathbf S^\bullet_{\OO_Y}(\F'')$（II，1.7.4）。显然，此时 $\J=\J'\otimes_{\OO_Y}\mathbf S^\bullet_{\OO_Y}(\F'')$，其中 $\J'$ 为 $\mathbf S^\bullet_{\OO_Y}(\F')$ 的增广理想，即各 $\mathbf S^m_{\OO_Y}(\F')$（$m\ge1$）的直和。因此 $\J^n=\J'^{\,n}\otimes_{\OO_Y}\mathbf S^\bullet_{\OO_Y}(\F'')$，而 $\J'^{\,n}$ 是各 $\mathbf S^m_{\OO_Y}(\F')$（$m\ge n$）的直和。于是
+\[
+ \J^n/\J^{n+1}
+   =\mathbf S^n_{\OO_Y}(\F')\otimes_{\OO_Y}\mathbf S^\bullet_{\OO_Y}(\F''),
+\]
+这就证明（16.4.8.4）是双射。
+
+% 物理20／原印21。
+引理已证。还须看出，（16.4.8.1）确实是将 $f^*$ 用于与正合列（16.4.8.2）相应的同态（16.4.8.4）所得的像。考虑 $\PP^n_{X/S}$ 的 $\OO_X$-代数结构及 $d^n_{X/S}$ 的定义（16.3.5与16.3.6），由 $u$ 的定义（16.4.8.2）及 $\delta$ 的定义（16.4.7.1）立即可见。特别地，有如下推论。
+
+\egas{16.4.9}{推论}
+在（16.4.7）的条件下，有典范同构
+\begin{equation*}
+ \operatorname{gr}_1(\delta): f^*(\E)\xrightarrow{\sim}\Omega^1_{X/S}.
+ \tag{16.4.9.1}
+\end{equation*}
+
+\egas{16.4.10}{推论}
+若 $S=\Spec(A)$，$\E=\OO_S^{m}$，因而 $X=\Spec(A[T_1,\dots,T_m])$，则 $\PP^n_{X/S}$ 典范地等同于下述商 $A[T_1,\dots,T_m]$-代数所对应的 $\OO_X$-代数：
+\[
+ A[T_1,\dots,T_m,U_1,\dots,U_m]/\mathfrak K^{n+1},
+\]
+其中 $U_i$（$1\le i\le m$）是 $m$ 个新的不定元，$\mathfrak K$ 是由 $U_1,\dots,U_m$ 生成的理想。
+
+特别地，由此重新得到这种情形下 $\Omega^1_{X/S}$ 的结构（0，20.5.13）。此外，由定义（16.4.7.1）可知，此时 $d^n_{X/S}$ 把多项式 $F(T_1,\dots,T_m)$ 送到 $F(T_1+U_1,\dots,T_m+U_m)$ 模 $\mathfrak K^{n+1}$ 的类。
+
+\egas{16.4.11}{命题}
+设 $f:X\to S$ 为态射，$g:S\to X$ 为 $X$ 的一个 $S$-截面，$S^{(n)}$ 为 $S$ 对于浸入 $g$ 的第 $n$ 阶无穷小邻域（16.1.2）。则存在唯一的 $\OO_S$-代数同构
+\begin{equation*}
+ \varpi_n:g^*(\PP^n_{X/S})\longrightarrow\OO_{S_g^{(n)}}
+ \tag{16.4.11.1}
+\end{equation*}
+使下图交换。这里 $\OO_{S_g^{(n)}}$ 上的 $\OO_S$-代数结构由 $f$ 给出（16.1.7），$\lambda_n$ 为结构同态。
+\begin{equation*}
+\begin{tikzcd}[column sep=1em,row sep=1.7em]
+ \OO_S=g^*(\OO_X) \arrow[rr,"\lambda_n"] \arrow[dr,"{g^*(d^n_{X/S})}"']
+ && \OO_{S_g^{(n)}} \\
+ & g^*(\PP^n_{X/S}) \arrow[ur,"\varpi_n"'] &
+\end{tikzcd}
+\tag{16.4.11.2}
+\end{equation*}
+\transnote{上图保留原印。按（16.3.5至16.3.7），$d^n_{X/S}$ 一般对第一投影的 $\OO_X$-模结构不线性，故不能直接对它施通常的模拉回 $g^*$。精确的交换条件如下。令 $g^{-1}$ 表示层的拓扑逆像。取 $g^{-1}\OO_X$ 为三角的起点，上边取到 $\OO_{S_g^{(n)}}$ 的自然商同态，下斜边取 $g^{-1}(d^n_{X/S})$ 再接 $g^{-1}\PP^n_{X/S}\to g^*\PP^n_{X/S}$。这正给出下文对截面 $t$ 的公式。以 $X=\Spec k[T]$ 的零截面、$n=1$ 为例，在 $g^*\OO_X=k$ 中 $T$ 的像为零，但由截面公式所得为 $T\bmod T^2$。}
+
+在（I，5.3.7）中以 $S,X,S$ 分别代替 $X,Y,S$，以 $g$ 代替 $f$，可知下列两图
+\begin{equation*}
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ S \arrow[r,"g"] \arrow[d,"g"'] & X \arrow[d,"\Delta_f"] \\
+ X \arrow[r,"{(g\circ f,1_X)_S}"'] & X\times_S X
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ S \arrow[r,"g"] \arrow[d,"g"'] & X \arrow[d,"\Delta_f"] \\
+ X \arrow[r,"{(1_X,g\circ f)_S}"'] & X\times_S X
+\end{tikzcd}
+\tag{16.4.11.3}
+\end{equation*}
+将 $S$ 等同于两个 $(X\times_S X)$-预概形 $X$ 与 $X$ 对态射 $\Delta_f$ 和 $(g\circ f,1_X)_S$（相应地，$(1_X,g\circ f)_S$）的纤维积。另一方面，两图
+\begin{equation*}
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ X \arrow[r,"{(g\circ f,1_X)_S}"] \arrow[d,"f"'] & X\times_S X \arrow[d,"p_1"] \\
+ S \arrow[r,"g"'] & X
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ X \arrow[r,"{(1_X,g\circ f)_S}"] \arrow[d,"f"'] & X\times_S X \arrow[d,"p_2"] \\
+ S \arrow[r,"g"'] & X
+\end{tikzcd}
+\tag{16.4.11.4}
+\end{equation*}
+将 $X$ 等同于两个 $X$-预概形 $S$ 与 $X\times_S X$ 对态射 $g$ 和 $p_1$（相应地，$p_2$）的纤维积，这是结合律公式（I，3.3.9.1）的特殊情形。
+
+% 物理21／原印22。
+可以说，把 $\Delta_f$ 看成 $X\times_S X$ 的一个 $X$-截面（相对于 $p_1$ 或 $p_2$）时，它对 $X$ 的各 $S$-截面起着“普遍截面”的作用。事实上，每个这样的截面 $g$ 都可以由它经基变换 $(g\circ f,1_X)_S:X\to X\times_S X$ 得到。把（16.2.3，ii）用于（16.4.11.4）的第一图，结合这些说明，就得到同态 $\varpi_n$ 的定义及其双射性。把（16.2.3，ii）用于（16.4.11.4）的第二图，同样得到（16.4.11.2）的交换性。
+
+为具体写出 $\varpi_n$，可归结为 $g$ 是闭浸入的情形。事实上，对每个 $s\in S$，在 $S$ 中都有 $s$ 的一个开邻域 $W$，使 $g(W)$ 在 $X$ 的某个开集 $U$ 中为闭集。显然，$g|W$ 是态射 $U\cap f^{-1}(W)\to W$（$f$ 的限制）的 $W$-截面，且 $g(W)$ 在 $U\cap f^{-1}(W)$ 中当然是闭集。因此可设 $S$ 为 $X$ 中由拟凝聚理想层 $\K$ 定义的闭子预概形。那么，由前述定义可知，若 $W$ 为 $S$ 的开集、$t$ 为 $\OO_X$ 在 $f^{-1}(W)$ 上的截面，则 $\varpi_n(d^nt|W)$ 等于 $t$ 在 $\Gamma(W,(\OO_X/\K^{n+1})|W)$ 中的典范像。由于 $\OO_X$ 在 $d^n_{X/S}$ 下的像生成 $\OO_X$-模 $\PP^n_{X/S}$（16.3.8），由此便得到 $\varpi_n$ 的唯一性。
+
+\egas{16.4.12}{推论}
+设 $k$ 为域，$X$ 为 $k$-预概形，$x$ 为 $X$ 的一个 $k$-有理点。则 $(\PP^n_{X/k})_x\otimes_{\OO_x}k(x)$ 作为增广 $k(x)$-代数，与 $\OO_x/\mathfrak m_x^{n+1}$ 典范同构。
+
+只须考虑满足 $g(\Spec(k))=\{x\}$ 的唯一的 $X$ 的 $k$-截面 $g$。
+
+\egas{16.4.13}{推论}
+设 $f:X\to S$ 为态射，$s$ 为 $S$ 的一点，$X_s=X\times_S\Spec(k(s))$ 为 $f$ 在 $s$ 处的纤维。若 $x\in X_s$ 是 $k(s)$-有理点，则 $(\PP^n_{X/S})_x\otimes_{\OO_x}k(s)$ 与 $\OO_{X_s,x}/\mathfrak m_x'^{\,n+1}$ 典范同构，其中 $\mathfrak m'_x$ 是 $\OO_{X_s,x}$ 的极大理想。更确切地说，这个同构把 $(d^nt)_x\otimes1$（其中 $t$ 为 $\OO_X$ 在 $X$ 中 $x$ 的一个开邻域上的截面）送到 $t_x\otimes1$ 模 $\mathfrak m_x'^{\,n+1}$ 的类。
+
+这是（16.4.5）和（16.4.12）的结果。
+
+前面这些推论说明了“第 $n$ 阶主部层”这一名称的缘由。
+% 物理21／原印22，下一项为命题（16.4.14）。
+
+% EGAIV.4.pdf 物理第21页／原印第22页，（16.4.13）后的命题。
+\egas{16.4.14}{命题}
+设 $\rho:A\to B$ 是环同态，$S$ 是 $B$ 的乘法封闭子集。则由典范同态 $P^n_{B/A}\to P^n_{S^{-1}B/A}$（16.4.4）导出的典范同态
+\begin{equation}
+S^{-1}P^n_{B/A}\longrightarrow P^n_{S^{-1}B/A}
+\tag{16.4.14.1}
+\end{equation}
+% IV.4 物理22／原印23，续（16.4.14）的陈述和证明。
+组成射影系，且均为双射。
+
+\emph{证明。}只须注意，由平坦性，
+\[
+ S^{-1}\bigl((B\otimes_A B)/\mathfrak I^{n+1}\bigr)
+   = S^{-1}(B\otimes_A B)/(S^{-1}\mathfrak I)^{n+1},
+\]
+并且 $S^{-1}(B\otimes_A B)=(S^{-1}B)\otimes_A(S^{-1}B)$（I，1.3.4）。\transnote{末式若表示同时把 $s\otimes1$ 和 $1\otimes s$（$s\in S$）逆转，则成立。若左边只沿第一种 $B$-代数结构局部化，末式一般并不成立于取商之前。取商后，$1\otimes s-s\otimes1$ 属于对角理想 $\mathfrak I$ 的像，故其 $(n+1)$ 次幂为零。一旦 $s\otimes1$ 可逆，$1\otimes s$ 亦可逆，反之同理。因此在 $P^n_{B/A}$ 上沿任一种结构局部化与同时逆转二者相同，正好给出（16.4.14.1）。}
+
+\egas{16.4.15}{推论}
+沿用（16.4.14）的记号。设 $R$ 是 $A$ 的乘法子集，且 $\rho(R)\subset S$。则有组成射影系的典范同构
+\begin{equation}
+ S^{-1}P^n_{B/A}\xrightarrow{\ \sim\ }P^n_{S^{-1}B/R^{-1}A}.
+\tag{16.4.15.1}
+\end{equation}
+
+\emph{证明。}显然只须定义典范同构
+\begin{equation}
+ P^n_{S^{-1}B/A}\xrightarrow{\ \sim\ }P^n_{S^{-1}B/R^{-1}A},
+\tag{16.4.15.2}
+\end{equation}
+即问题归结为 $\rho(R)$ 中的元素在 $B$ 中均可逆的情形。此时由典范同构 $B\otimes_A B\to B\otimes_{R^{-1}A}B$ 取商，便得到（16.4.15.2）（$0_{\mathrm I}$，1.5.3）。
+
+\egas{16.4.16}{推论}
+设 $f:X\to S$ 为预概形态射，$x$ 为 $X$ 的一点，$s=f(x)$。则有组成射影系的典范同构
+\begin{equation}
+ (\PP^n_{X/S})_x\xrightarrow{\ \sim\ }P^n_{\OO_x/\OO_s}.
+\tag{16.4.16.1}
+\end{equation}
+由此得到伴随分次对象的同构，特别有典范同构
+\begin{equation}
+ (\Omega^1_{X/S})_x\xrightarrow{\ \sim\ }\Omega^1_{\OO_x/\OO_s}.
+\tag{16.4.16.2}
+\end{equation}
+
+\egas{16.4.17}{推论}
+设 $k$ 是域，$K$ 是有理函数域 $k(T_1,\ldots,T_r)$。对每个整数 $n\geq0$，把每个不定元 $U_i$ 映到 $d^nT_i-T_i\cdot1$ 的同态
+$K[U_1,\ldots,U_r]\to P^n_{K/k}$ 是满射；并且它诱导商环
+$K[U_1,\ldots,U_r]/\mathfrak m^{n+1}$ 到 $P^n_{K/k}$ 的同构，其中 $\mathfrak m$ 是由各 $U_i$ 生成的理想。
+
+\emph{证明。}在（16.4.8）、（16.4.10）及（16.4.14）中取 $A=k$、$B=k[T_1,\ldots,T_r]$、$S=B\setminus\{0\}$ 即得。
+
+这样就重新得到 $dT_i$ 构成 $K$-向量空间 $\Omega^1_{K/k}$ 的一组基这一事实（0，20.5.10）。
+
+% EGAIV.4.pdf 物理第22页／原印第23页下部。
+\egas{16.4.18}{命题}
+设 $f:X\to Y$、$g:Y\to Z$ 是两个预概形态射，并考虑增广 $\OO_X$-代数的典范同态（16.4.3.3）
+\begin{align}
+ g_{X/Y/Z}:\PP^n_{X/Z}&\longrightarrow\PP^n_{X/Y},
+ \tag{16.4.18.1}\\
+ f_{X/Y/Z}:f^*(\PP^n_{Y/Z})&\longrightarrow\PP^n_{X/Z}.
+ \tag{16.4.18.2}
+\end{align}
+则 $g_{X/Y/Z}$ 为满射，其核是 $f_{X/Y/Z}$ 下 $f^*(\PP^n_{Y/Z})$ 的增广理想之像所生成的理想。
+
+% IV.4 物理23／原印24。
+\emph{证明。}首先，$g_{X/Y/Z}$ 对应于（16.4.3.3）中取 $X'=X$、$S'=Y$、$S=Z$ 和 $u=1_X$ 的情形；$f_{X/Y/Z}$ 则对应于把 $X',X,S,S'$ 分别换成 $X,Y,Z,Z$，并把 $u,f$ 分别换成 $f,g$ 的情形。
+
+由（I，5.3.5），有交换图
+\begin{equation}
+\begin{tikzcd}
+ X\arrow[r,"\Delta_f"]\arrow[dr,"f"']&
+ X\times_Y X\arrow[r,"j"]\arrow[d,"p"']&
+ X\times_Z X\arrow[d,"f\times_Z f"]\\
+ &Y\arrow[r,"\Delta_g"']&Y\times_Z Y .
+\end{tikzcd}\tag{16.4.18.3}
+\end{equation}
+其中 $j=(1_X,1_X)_Z$ 是浸入，$j\circ\Delta_f=\Delta_{g\circ f}$，$p$ 为结构态射。由于可以只考虑 $X,Y,Z$ 都仿射的情形，可设浸入 $\Delta_f,\Delta_g,j$ 均为闭浸入。于是 $\OO_X$ 和 $\OO_{X\times_Y X}$ 分别等同于 $\OO_{X\times_Z X}/\J$ 和 $\OO_{X\times_Z X}/\LL$，其中 $\J\supset\LL$ 是分别对应于浸入 $\Delta_{g\circ f}$ 和 $j$ 的两个拟凝聚理想。因此 $\OO_X$-代数 $\PP^n_{X/Z}$ 等同于 $\OO_{X\times_Z X}/\J^{n+1}$，而 $\PP^n_{X/Y}$ 等同于
+\[
+ \OO_{X\times_Y X}/(\J/\LL)^{n+1}
+   =\OO_{X\times_Z X}/(\J^{n+1}+\LL),
+\]
+从而等同于 $\PP^n_{X/Z}$ 模 $(\J^{n+1}+\LL)/\J^{n+1}$ 的商。但由前引之处可知，$p$ 和 $j$ 把 $X\times_Y X$ 表示为两个 $(Y\times_Z Y)$-预概形 $Y$ 与 $X\times_Z X$ 的积；所以若 $\OO_Y$ 等同于 $\OO_{Y\times_Z Y}/\mathscr K$，其中 $\mathscr K$ 是对应于 $\Delta_g$ 的理想，则
+\[
+ \LL=(f\times_Z f)^*(\mathscr K)\cdot\OO_{X\times_Z X}
+ \qquad\text{（I，4.4.5）。}
+\]
+由于 $(\J^{n+1}+\LL)/\J^{n+1}$ 为 $\PP^n_{X/Z}$ 中由 $\LL$ 的像生成的理想，命题得证。
+
+\egas{16.4.19}{推论}
+沿用（16.4.18）的记号，有拟凝聚 $\OO_X$-模的正合列
+\begin{equation}
+ f^*(\Omega^1_{Y/Z})\xrightarrow{\,f_{X/Y/Z}\,}\Omega^1_{X/Z}
+ \xrightarrow{\,g_{X/Y/Z}\,}\Omega^1_{X/Y}\longrightarrow0.
+ \tag{16.4.19.1}
+\end{equation}
+当 $X,Y,Z$ 都仿射时，便重新得到正合列（0，20.5.7.1）。
+
+\egas{16.4.20}{命题}
+设 $f:Y\to Z$ 是态射，$j:X\to Y$ 为闭浸入，$\mathscr K$ 是 $\OO_Y$ 中对应于 $j$ 的拟凝聚理想。则
+$\PP^n_{X/Y}=\OO_X=\OO_Y/\mathscr K$，典范同态
+$j_{X/Y/Z}:j^*(\PP^n_{Y/Z})\to\PP^n_{X/Z}$ 为满射，其核是 $j^*(\PP^n_{Y/Z})$ 中由 $j^*(\OO_Y\cdot d^n_{Y/Z}(\mathscr K))$ 生成的理想。注意 $d^n_{Y/Z}(\mathscr K)$ 是 $\PP^n_{Y/Z}$ 的交换群子层，一般并非 $\OO_Y$-模。
+
+\emph{证明。}已知对角态射 $\Delta_j:X\to X\times_Y X$ 为同构（I，5.3.8），由此得到第一项断言。令 $\varpi_1$、$\varpi_2$ 为 $Y\times_Z Y$ 到 $Y$ 的两个典范投影 $p_1,p_2$ 分别对应的代数同态 $\OO_Y\to\PP^n_{Y/Z}$。按定义（16.3.5及16.3.6），$\varpi_1$ 是 $\OO_Y$-代数 $\PP^n_{Y/Z}$ 的结构同态，而 $\varpi_2=d^n_{Y/Z}$。因此 $\OO_X$-代数 $j^*(\PP^n_{Y/Z})$ 等同于
+\[
+ \PP^n_{Y/Z}/\varpi_1(\mathscr K)\PP^n_{Y/Z},
+\]
+它模由 $j^*(d^n_{Y/Z}(\mathscr K))$ 生成的理想的商，等同于
+\[
+ \PP^n_{Y/Z}/\bigl((\varpi_1(\mathscr K)+\varpi_2(\mathscr K))\PP^n_{Y/Z}\bigr).
+\]
+现在注意交换图
+% IV.4 物理24／原印25。
+\[
+\begin{tikzcd}
+ Y\arrow[d,"\Delta_f"'] &X\arrow[l,"j"']\arrow[d,"\Delta_{f\circ j}"]\\
+ Y\times_Z Y&X\times_Z X\arrow[l,"j\times_Z j"'] .
+\end{tikzcd}
+\]
+此图将 $X$ 表示为两个 $(Y\times_Z Y)$-预概形 $Y$ 和 $X\times_Z X$ 的积（I，5.3.7）。由于 $j\times_Z j$ 为浸入，由此及（16.2.2）可知，若 $\Delta^n_{Y/Z}$、$\Delta^n_{X/Z}$ 分别表示在典范浸入 $\Delta_f,\Delta_{f\circ j}$ 下 $Y,X$ 的 $n$ 阶无穷小邻域，则有图
+\[
+\begin{tikzcd}
+ \Delta^n_{Y/Z}\arrow[d]&\Delta^n_{X/Z}\arrow[l]\arrow[d]\\
+ Y\times_Z Y&X\times_Z X\arrow[l,"j\times_Z j"'] .
+\end{tikzcd}
+\]
+此图把 $\Delta^n_{X/Z}$ 表示为两个 $(Y\times_Z Y)$-预概形 $\Delta^n_{Y/Z}$ 和 $X\times_Z X$ 的积。换言之，$\PP^n_{X/Z}$ 等同于环层
+$\PP^n_{Y/Z}\otimes_{\OO_{Y\times_Z Y}}\OO_{X\times_Z X}$。而且立即可见（例如归结到仿射情形），
+\[
+ \OO_{X\times_Z X}
+ =\OO_{Y\times_Z Y}/\bigl((p_1^*(\mathscr K)+p_2^*(\mathscr K))\OO_{Y\times_Z Y}\bigr).
+\]
+所以 $\PP^n_{X/Z}$ 等同于 $\PP^n_{Y/Z}$ 模由 $p_1^*(\mathscr K)+p_2^*(\mathscr K)$ 在 $\PP^n_{Y/Z}$ 中的像生成的理想的商。按定义，此理想亦由 $\varpi_1(\mathscr K)+\varpi_2(\mathscr K)$ 生成。证毕。
+
+\egas{16.4.21}{推论}
+设 $f:Y\to Z$ 是态射，$j:X\to Y$ 为浸入。则有拟凝聚 $\OO_X$-模的正合列
+\begin{equation}
+ \N_{X/Y}\longrightarrow j^*(\Omega^1_{Y/Z})\longrightarrow\Omega^1_{X/Z}
+ \longrightarrow0.
+ \tag{16.4.21.1}
+\end{equation}
+当 $X,Y,Z$ 都仿射时，由此重新得到正合列（0，20.5.12.1）。
+
+\egas{16.4.22}{推论}
+若 $f:X\to S$ 是局部有限表示态射，则 $\PP^n_{X/S}$ 与 $\Omega^1_{X/S}$ 都是有限表示的拟凝聚 $\OO_X$-模。
+
+\emph{证明。}立即可归结为 $S=\Spec(A)$ 仿射、$X=\Spec(B)$ 的情形，其中 $B=A[T_1,\ldots,T_r]/\mathfrak K$，$\mathfrak K$ 是 $C=A[T_1,\ldots,T_r]$ 的有限型理想。令 $Z=S$、$Y=\Spec(C)$、$\mathscr K=\widetilde{\mathfrak K}$，应用（16.4.20）。此时 $j^*(\PP^n_{Y/Z})$ 是有限秩自由 $\OO_X$-模（16.4.10）。关于 $\mathfrak K$ 的假设又蕴涵 $j^*(\OO_Y\cdot d^n_{Y/Z}(\mathscr K))$ 生成有限型拟凝聚 $\OO_X$-模，从而得到结论。
+
+\egas{16.4.23}{命题}
+设 $X,Y$ 是两个 $S$-预概形，$Z=X\times_S Y$ 是它们的积，$p:X\times_S Y\to X$ 和 $q:X\times_S Y\to Y$ 为典范投影。则典范同态
+\begin{equation}
+ p_{Z/X/S}\oplus q_{Z/Y/S}:
+ p^*(\Omega^1_{X/S})\oplus q^*(\Omega^1_{Y/S})\longrightarrow\Omega^1_{(X\times_S Y)/S}
+ \tag{16.4.23.1}
+\end{equation}
+是双射。
+
+% IV.4 物理25／原印26。
+\emph{证明。}交换图
+\[
+\begin{tikzcd}
+ Y\arrow[d,"g"']&X\times_S Y\arrow[l,"q"']\arrow[d,"h"']&
+ X\times_S Y\arrow[l,"\mathrm{id}"']\arrow[d,"p"]\\
+ S&S\arrow[l,"\mathrm{id}"']&X\arrow[l,"f"'] .
+\end{tikzcd}
+\]
+给出典范同构 $P^n(p)$（16.4.5）的分解
+\[
+ p^*(\PP^n_{X/S})\longrightarrow\PP^n_{Z/S}\longrightarrow\PP^n_{Z/Y}.
+\]
+同样，交换 $X,Y$ 的角色，得到同构 $P^n(q)$ 的分解
+\[
+ q^*(\PP^n_{Y/S})\longrightarrow\PP^n_{Z/S}\longrightarrow\PP^n_{Z/X}.
+\]
+这证明典范同态（16.4.18.2）
+\[
+ p_{Z/X/S}:p^*(\PP^n_{X/S})\longrightarrow\PP^n_{Z/S}
+ \quad\text{（相应地，}\ q_{Z/Y/S}:q^*(\PP^n_{Y/S})\longrightarrow\PP^n_{Z/S}\text{）}
+\]
+是单射，而典范满同态（16.4.18.1）
+\[
+ \PP^n_{Z/S}\longrightarrow\PP^n_{Z/Y}
+ \quad\text{（相应地，}\ \PP^n_{Z/S}\longrightarrow\PP^n_{Z/X}\text{）}
+\]
+的核是 $p_{Z/X/S}$（相应地，$q_{Z/Y/S}$）的像的直和补模。\transnote{原印此处将前一个同态引作（16.4.18.1），将后一个引作（16.4.18.2），两号互换。括号中的 $q_{Z/Y/S}$ 的源原印又作 $q^*(\PP^n_{Z/S})$；据紧前的 $P^n(q)$ 分解及 $q:Z\to Y$，校读为 $q^*(\PP^n_{Y/S})$。}另一方面，据（16.4.18），这个核由 $q^*(\PP^n_{Y/S})$（相应地，$p^*(\PP^n_{X/S})$）的增广理想在 $q_{Z/Y/S}$（相应地，在 $p_{Z/X/S}$）下的像生成。考虑 $n=1$ 的情形，便得到命题。
+
+（16.4.23）立即推广到任意有限个 $S$-预概形的积。
+
+\egas{16.4.24}{注}
+（i）我们将看到（17.2.3），若（16.4.18）的态射 $f:X\to Y$ 光滑，则（16.4.19.1）中的同态 $f_{X/Y/Z}$ 局部有左逆，特别是单射。同样，若（16.4.20）的态射 $f\circ j:X\to Z$ 光滑，则（16.4.21.1）的左边同态局部有左逆，从而为单射（17.2.5）。\transnote{原印第26页引作（16.4.21.2）；（16.4.21）只列有（16.4.21.1）。}在第五章，我们还将针对预概形上的模，给出（0，20.6）所研究的“不完美模”及包含这些模的正合列的一种变体。
+
+（ii）设 $X$ 是拓扑空间，$\A$ 是 $X$ 上的环层，$\BB$ 是 $X$ 上的 $\A$-代数。显然，
+\[
+ U\longmapsto P^n_{\Gamma(U,\BB)/\Gamma(U,\A)}
+ \qquad(U\text{ 为 }X\text{ 的开集})
+\]
+给出由增广 $\Gamma(U,\BB)$-代数组成的预层。因此其相伴层 $\PP^n_{\BB/\A}$ 是增广 $\BB$-代数。特别地，当 $X$ 为预概形、$f=(\psi,\theta):X\to S$ 为预概形态射时，由（16.4.16）及归纳极限函子 $\varinjlim$ 的正合性，容易推出 $\PP^n_{X/S}$ 典范同构于 $\PP^n_{\OO_X/\psi^*(\OO_S)}$。因此，本节建立的形式体系可以看作下述情形的微分形式体系的特例：
+% IV.4 物理26／原印27，承上句。
+赋环空间配有其结构层上的一个代数层。不过，我们无意从这一观点出发，因为它较不直观，用于应用也较不方便。此外，似乎对于各种“簇”，采用类似于我们在这里所用的 $\PP^n$ 的“整体”构造，也更适合于应用。
+
+% EGAIV.4.pdf 物理26／原印27。切层符号保留原铅字字形。
+\subsection{相对切层与切丛。导子}
+\begingroup
+\newcommand{\sgDer}{\mathscr{D}\!\mathit{ér}}
+\newcommand{\sgTangent}{\mathord{\text{\resizebox{!}{.72em}{\begin{tikzpicture}[x=1em,y=1em]\path[fill=black,even odd rule] (0.60,-0.02) -- (0.63,-0.02) -- (0.65,-0.03) -- (0.67,-0.04) -- (0.70,-0.06) -- (0.71,-0.07) -- (0.73,-0.08) -- (0.77,-0.08) -- (0.80,-0.08) -- (0.83,-0.08) -- (0.86,-0.07) -- (0.87,-0.06) -- (0.90,-0.06) -- (0.91,-0.07) -- (0.93,-0.10) -- (0.90,-0.13) -- (0.90,-0.14) -- (0.87,-0.15) -- (0.85,-0.17) -- (0.83,-0.18) -- (0.80,-0.19) -- (0.78,-0.20) -- (0.77,-0.21) -- (0.73,-0.21) -- (0.70,-0.21) -- (0.67,-0.21) -- (0.64,-0.20) -- (0.63,-0.20) -- (0.60,-0.18) -- (0.57,-0.17) -- (0.53,-0.18) -- (0.51,-0.20) -- (0.50,-0.22) -- (0.49,-0.23) -- (0.49,-0.27) -- (0.49,-0.30) -- (0.50,-0.33) -- (0.50,-0.33) -- (0.52,-0.37) -- (0.53,-0.40) -- (0.54,-0.40) -- (0.56,-0.43) -- (0.57,-0.44) -- (0.58,-0.43) -- (0.60,-0.42) -- (0.63,-0.40) -- (0.63,-0.39) -- (0.67,-0.38) -- (0.69,-0.37) -- (0.70,-0.36) -- (0.73,-0.36) -- (0.77,-0.36) -- (0.77,-0.37) -- (0.80,-0.38) -- (0.83,-0.38) -- (0.86,-0.40) -- (0.87,-0.40) -- (0.90,-0.42) -- (0.91,-0.43) -- (0.93,-0.47) -- (0.93,-0.47) -- (0.95,-0.50) -- (0.97,-0.53) -- (0.97,-0.53) -- (0.98,-0.57) -- (0.98,-0.60) -- (0.98,-0.63) -- (0.99,-0.67) -- (0.98,-0.70) -- (0.98,-0.73) -- (0.97,-0.76) -- (0.97,-0.77) -- (0.95,-0.80) -- (0.93,-0.83) -- (0.93,-0.83) -- (0.92,-0.87) -- (0.90,-0.89) -- (0.89,-0.90) -- (0.87,-0.93) -- (0.87,-0.93) -- (0.83,-0.97) -- (0.83,-0.97) -- (0.80,-0.99) -- (0.79,-1.00) -- (0.77,-1.02) -- (0.73,-1.03) -- (0.73,-1.03) -- (0.70,-1.04) -- (0.67,-1.05) -- (0.63,-1.06) -- (0.60,-1.06) -- (0.59,-1.07) -- (0.57,-1.07) -- (0.53,-1.08) -- (0.50,-1.07) -- (0.48,-1.07) -- (0.47,-1.06) -- (0.43,-1.05) -- (0.40,-1.05) -- (0.37,-1.05) -- (0.33,-1.05) -- (0.31,-1.03) -- (0.30,-1.03) -- (0.27,-1.01) -- (0.23,-1.00) -- (0.23,-1.00) -- (0.20,-0.97) -- (0.20,-0.97) -- (0.17,-0.94) -- (0.16,-0.93) -- (0.14,-0.90) -- (0.13,-0.89) -- (0.12,-0.87) -- (0.10,-0.84) -- (0.10,-0.83) -- (0.08,-0.80) -- (0.07,-0.78) -- (0.05,-0.77) -- (0.05,-0.73) -- (0.03,-0.70) -- (0.03,-0.70) -- (0.02,-0.67) -- (0.02,-0.63) -- (0.02,-0.60) -- (0.02,-0.57) -- (0.01,-0.53) -- (0.02,-0.50) -- (0.02,-0.47) -- (0.02,-0.43) -- (0.03,-0.40) -- (0.03,-0.40) -- (0.04,-0.37) -- (0.05,-0.33) -- (0.06,-0.30) -- (0.07,-0.29) -- (0.08,-0.27) -- (0.10,-0.24) -- (0.10,-0.23) -- (0.12,-0.20) -- (0.13,-0.18) -- (0.15,-0.17) -- (0.17,-0.15) -- (0.18,-0.13) -- (0.20,-0.11) -- (0.21,-0.10) -- (0.23,-0.08) -- (0.27,-0.07) -- (0.27,-0.07) -- (0.30,-0.05) -- (0.33,-0.04) -- (0.37,-0.03) -- (0.40,-0.05) -- (0.43,-0.06) -- (0.45,-0.07) -- (0.47,-0.09) -- (0.48,-0.10) -- (0.50,-0.11) -- (0.52,-0.10) -- (0.53,-0.09) -- (0.56,-0.07) -- (0.57,-0.05) -- (0.57,-0.03) -- (0.60,-0.02) -- cycle (0.33,-0.10) -- (0.33,-0.10) -- (0.30,-0.12) -- (0.28,-0.13) -- (0.27,-0.14) -- (0.25,-0.17) -- (0.24,-0.20) -- (0.23,-0.22) -- (0.23,-0.23) -- (0.22,-0.27) -- (0.22,-0.30) -- (0.21,-0.33) -- (0.21,-0.37) -- (0.20,-0.40) -- (0.20,-0.40) -- (0.19,-0.43) -- (0.19,-0.47) -- (0.19,-0.50) -- (0.19,-0.53) -- (0.19,-0.57) -- (0.19,-0.60) -- (0.19,-0.63) -- (0.19,-0.67) -- (0.19,-0.70) -- (0.20,-0.71) -- (0.21,-0.73) -- (0.21,-0.77) -- (0.23,-0.80) -- (0.23,-0.81) -- (0.25,-0.83) -- (0.26,-0.87) -- (0.27,-0.88) -- (0.28,-0.90) -- (0.28,-0.93) -- (0.30,-0.95) -- (0.33,-0.96) -- (0.34,-0.97) -- (0.37,-0.98) -- (0.40,-0.98) -- (0.43,-0.99) -- (0.47,-1.00) -- (0.50,-1.00) -- (0.53,-1.00) -- (0.57,-1.00) -- (0.60,-1.00) -- (0.63,-0.99) -- (0.67,-0.98) -- (0.68,-0.97) -- (0.70,-0.95) -- (0.72,-0.93) -- (0.73,-0.92) -- (0.76,-0.90) -- (0.77,-0.88) -- (0.78,-0.87) -- (0.78,-0.83) -- (0.80,-0.80) -- (0.80,-0.80) -- (0.80,-0.77) -- (0.81,-0.73) -- (0.82,-0.70) -- (0.82,-0.67) -- (0.82,-0.63) -- (0.82,-0.60) -- (0.82,-0.57) -- (0.82,-0.53) -- (0.81,-0.50) -- (0.80,-0.49) -- (0.79,-0.47) -- (0.77,-0.44) -- (0.76,-0.43) -- (0.73,-0.43) -- (0.70,-0.43) -- (0.68,-0.43) -- (0.67,-0.44) -- (0.63,-0.46) -- (0.63,-0.47) -- (0.61,-0.50) -- (0.62,-0.53) -- (0.62,-0.57) -- (0.63,-0.60) -- (0.63,-0.60) -- (0.64,-0.63) -- (0.64,-0.67) -- (0.63,-0.68) -- (0.63,-0.70) -- (0.62,-0.73) -- (0.60,-0.75) -- (0.59,-0.77) -- (0.57,-0.80) -- (0.56,-0.80) -- (0.53,-0.83) -- (0.53,-0.83) -- (0.50,-0.86) -- (0.50,-0.87) -- (0.47,-0.89) -- (0.45,-0.90) -- (0.43,-0.91) -- (0.40,-0.91) -- (0.39,-0.90) -- (0.40,-0.87) -- (0.40,-0.87) -- (0.43,-0.84) -- (0.44,-0.83) -- (0.47,-0.81) -- (0.47,-0.80) -- (0.48,-0.77) -- (0.49,-0.73) -- (0.48,-0.70) -- (0.48,-0.67) -- (0.47,-0.65) -- (0.46,-0.63) -- (0.44,-0.60) -- (0.43,-0.59) -- (0.42,-0.57) -- (0.41,-0.53) -- (0.40,-0.52) -- (0.39,-0.50) -- (0.38,-0.47) -- (0.37,-0.43) -- (0.37,-0.41) -- (0.36,-0.40) -- (0.35,-0.37) -- (0.36,-0.33) -- (0.37,-0.30) -- (0.37,-0.30) -- (0.38,-0.27) -- (0.40,-0.24) -- (0.40,-0.23) -- (0.43,-0.20) -- (0.43,-0.19) -- (0.45,-0.17) -- (0.44,-0.13) -- (0.43,-0.12) -- (0.40,-0.10) -- (0.40,-0.10) -- (0.37,-0.08) -- (0.33,-0.10) -- cycle;\end{tikzpicture}}}}}
+\egap{16.5.1}
+设 $f=(\psi,\theta):X\to S$ 为赋环空间态射。给定 $\OO_X$-模 $\F$，称满足下述条件的加法群层同态 $D:\OO_X\to\F$ 为从 $\OO_X$ 到 $\F$ 的\emph{$S$-导子}（也称 $(X/S)$-导子或 $f$-导子）。
+
+a）对 $X$ 的每个开集 $V$ 和 $\OO_X$ 在 $V$ 上的每对截面 $(t_1,t_2)$，有
+\begin{equation*}
+ D(t_1t_2)=t_1D(t_2)+D(t_1)t_2.
+ \tag{16.5.1.1}
+\end{equation*}
+
+b）对 $X$ 的每个开集 $V$、$\OO_X$ 在 $V$ 上的每个截面 $t$、$S$ 的每个满足 $V\subset f^{-1}(U)$ 的开集 $U$ 和 $\OO_S$ 在 $U$ 上的每个截面 $s$，有
+\begin{equation*}
+ D((s|V)t)=(s|V)D(t).
+ \tag{16.5.1.2}
+\end{equation*}
+
+显然，这等价于说对每个 $x\in X$，加法群同态 $D_x:\OO_x\to\F_x$ 都是 $\OO_{f(x)}$-导子。
+
+还有一种解释。考虑 $\OO_X$-代数 $\mathscr D_{\OO_X}(\F)$，它等于 $\OO_X\oplus\F$。其代数结构由如下条件规定。对 $X$ 的任意开集 $V$，$\OO_X$ 在 $V$ 上的两个截面之积由 $\Gamma(V,\OO_X)$ 的环结构给出，而 $\OO_X$ 与 $\F$ 在 $V$ 上各一截面之积由 $\Gamma(V,\F)$ 的 $\Gamma(V,\OO_X)$-模结构给出。$\F$ 在 $V$ 上的两个截面之积则取为零。于是 $\F$ 是 $\mathscr D_{\OO_X}(\F)$ 的理想，即典范增广 $\mathscr D_{\OO_X}(\F)\to\OO_X$ 的核。说 $D$ 为从 $\OO_X$ 到 $\F$ 的 $S$-导子，意思就是 $1_{\OO_X}+D$ 是从 $\OO_X$ 到 $\mathscr D_{\OO_X}(\F)$ 的 $\OO_S$-代数同态，它与增广复合后给出 $1_{\OO_X}$。
+
+从 $\OO_X$ 到 $\F$ 的 $S$-导子显然构成一个 $\Gamma(X,\OO_X)$-模 $\Der_S(\OO_X,\F)$。当 $\F=\OO_X$ 时，从 $\OO_X$ 到自身的 $S$-导子简称为 $\OO_X$ 的 $S$-导子。
+
+\egas{16.5.2}{命题}
+设 $A$ 为环，$B$ 为 $A$-代数，$L$ 为 $B$-模。置 $S=\Spec(A)$、$X=\Spec(B)$、$\F=\widetilde L$。映射 $D\mapsto\Gamma(D)$ 将每个从 $\OO_X$ 到 $\F$ 的 $S$-导子 $D$ 送到 $B$ 至 $L$ 的映射 $\Gamma(D):t\mapsto D(t)$。此映射是从 $\Der_S(\OO_X,\F)$ 到 $\Der_A(B,L)$ 的 $B$-模同构（参看（0，20.1.2））。
+
+这立即由上面用代数同态给出的 $S$-导子的解释、（0，20.1.6）中给出的类似解释，以及 $\OO_X$-代数的同态与 $B$-代数的同态之间的典范对应（I，1.3.13与1.3.8）得出。
+
+% 物理27／原印28。
+\egas{16.5.3}{命题}
+设 $f=(\psi,\theta):X\to S$ 为预概形态射。
+
+（i）微分 $d_{X/S}:\OO_X\to\Omega^1_{X/S}$（16.3.6）是 $S$-导子。
+
+（ii）对任意 $\OO_X$-模 $\F$，映射 $u\mapsto u\circ d_{X/S}$ 给出 $\Gamma(X,\OO_X)$-模同构
+\begin{equation*}
+ \operatorname{Hom}_{\OO_X}(\Omega^1_{X/S},\F)
+  \xrightarrow{\sim}\Der_S(\OO_X,\F).
+ \tag{16.5.3.1}
+\end{equation*}
+
+断言（i）在（16.3.6）中已经指出。另一方面，在每个茎 $\OO_x$ 上考察双方的限制并用（16.4.16.2），立即由（0，20.4.8）看出 $u\mapsto u\circ d_{X/S}$ 为单射。为证（16.5.3.1）满射，考虑一个 $S$-导子 $D:\OO_X\to\F$。对 $X$ 的每个满足 $f(V)$ 包含在 $S$ 的某个仿射开集 $U=\Spec(A)$ 中的仿射开集 $V=\Spec(B)$，$D_V:B\to\Gamma(V,\F)$ 是 $A$-导子。故存在唯一的 $B$-同态 $u_V:\Omega^1_{B/A}\to\Gamma(V,\F)$，使得 $D_V=u_V\circ d_{B/A}$（0，20.4.8）。又由 $u_V$ 的唯一性，立见对每个仿射开集 $W\subset V$ 均有 $u_W=u_V|W$，故各 $u_V$ 给出所求的 $\OO_X$-模同态 $u:\Omega^1_{X/S}\to\F$。\transnote{原印第28页证明末行将 $u$ 的源印为 $\OO_X$。据（16.5.3.1）及刚构造的 $u_V$，源应为 $\Omega^1_{X/S}$。}
+
+\egap{16.5.4}
+沿用（16.5.1）的记号。对 $X$ 的每个开集 $U$，$\Der_S(\OO_U,\F|U)$ 为 $\Gamma(U,\OO_X)$-模，且显然 $U\mapsto\Der_S(\OO_U,\F|U)$ 是预层。实际上，由（16.5.1）中 $S$-导子的逐点刻画，它还是一个层，从而是 $\OO_X$-模。此模记作 $\sgDer_S(\OO_X,\F)$，称为从 $\OO_X$ 到 $\F$ 的\emph{$S$-导子层}。以上所得还可表述为下列推论。
+
+\egas{16.5.5}{推论}
+对每个 $\OO_X$-模 $\F$，由 $u\mapsto u\circ d_{X/S}$ 得到的 $\OO_X$-模同态
+\begin{equation*}
+ \shHom_{\OO_X}(\Omega^1_{X/S},\F)\longrightarrow\sgDer_S(\OO_X,\F)
+ \tag{16.5.5.1}
+\end{equation*}
+是双射。
+
+\egas{16.5.6}{推论}
+（i）若态射 $f:X\to S$ 局部有限表示，且 $\F$ 为拟凝聚 $\OO_X$-模，则 $\sgDer_S(\OO_X,\F)$ 为拟凝聚 $\OO_X$-模。
+
+（ii）若此外 $S$ 局部诺特且 $\F$ 凝聚，则 $\sgDer_S(\OO_X,\F)$ 为凝聚 $\OO_X$-模。
+
+断言（i）由同构（16.5.5.1）、（16.4.22）及（I，1.3.12）得出，断言（ii）由（$0_{\rm I}$，5.3.5）得出。
+
+\egap{16.5.7}
+置
+\begin{equation*}
+ \sgTangent_{X/S}=\shHom_{\OO_X}(\Omega^1_{X/S},\OO_X)
+    =\sgDer_S(\OO_X,\OO_X).
+ \tag{16.5.7.1}
+\end{equation*}
+称它为\emph{$\OO_X$ 的 $S$-导子层}，也称\emph{$X$ 相对于 $S$ 的切层}。它就是 $\OO_X$-模 $\Omega^1_{X/S}$ 的对偶。若 $f$ 局部有限表示，则 $\sgTangent_{X/S}$ 为拟凝聚 $\OO_X$-模。若此外 $S$ 局部诺特，则 $\sgTangent_{X/S}$ 凝聚（16.5.6）。
+
+% 物理28／原印29。
+\egap{16.5.8}
+更具体地，设 $\Omega^1_{X/S}$ 是局部自由（有限秩）$\OO_X$-模（当 $f$ 光滑时就是如此，见（17.2.3））。那么 $\sgTangent_{X/S}$ 也是局部自由 $\OO_X$-模，在每一点的秩都与 $\Omega^1_{X/S}$ 相同。更确切地，设 $\Omega^1_{X/S}$ 在点 $x$ 的秩为 $n$。那么 $\OO_X$ 在 $x$ 的某个仿射邻域 $U$ 上有 $n$ 个截面 $s_i$（$1\le i\le n$），使各 $ds_i$ 在 $\Omega^1_{X/S}\otimes_{\OO_x}k(x)$ 中的典范像构成此 $k(x)$-向量空间的一组基。由中山引理，$ds_i$ 在 $x$ 处的芽 $(ds_i)_x=d((s_i)_x)$ 构成 $\OO_x$-模 $(\Omega^1_{X/S})_x$ 的一组基。因此，缩小 $U$，可以设各 $ds_i$ 构成 $\Gamma(U,\OO_X)$-模 $\Gamma(U,\Omega^1_{X/S})$ 的一组基。于是 $\Gamma(U,\OO_X)$-模 $\Gamma(U,\sgTangent_{X/S})$ 为前一模的对偶。以 $(D_i)_{1\le i\le n}$ 或 $(\partial/\partial s_i)_{1\le i\le n}$ 表示与 $(ds_i)_{1\le i\le n}$ 对偶的基。由（16.5.3），有
+\begin{equation*}
+ D_i s_j=\langle D_i,ds_j\rangle
+ =\left\langle\frac{\partial}{\partial s_i},ds_j\right\rangle
+ =\delta_{ij}\qquad\text{（克罗内克符号）}.
+ \tag{16.5.8.1}
+\end{equation*}
+
+原文据此说，$\Gamma(S,\OO_S)$-代数 $\Gamma(U,\OO_X)$ 的每个 $\Gamma(S,\OO_S)$-导子均可唯一写成\transnote{该断言对 $U$ 上的相对 $S$-导子成立，对仅要求在底的全局截面上为零的导子则未必成立。例如取 $X=S=\mathbf P^1_k$、$f=1_S$、$U=\mathbf A^1_k$，则 $\Omega^1_{X/S}=0$，但 $\Gamma(U,\OO_X)=k[t]$ 上有非零的 $k=\Gamma(S,\OO_S)$-导子 $\partial/\partial t$。亦可取 $U$ 的像所在的仿射底开集并用其截面环作为标量。}
+\[
+ D=\sum_{i=1}^n a_iD_i=\sum_{i=1}^n a_i\frac{\partial}{\partial s_i},
+\]
+其中 $a_i$（$1\le i\le n$）是 $\OO_X$ 在 $U$ 上的截面。对任意截面 $g\in\Gamma(U,\OO_X)$，若写 $dg=\sum_{i=1}^n c_i ds_i$，由（16.5.8.1）有 $c_i=\langle D_i,dg\rangle=D_i g$。换言之，
+\begin{equation*}
+ dg=\sum_{i=1}^n(D_i g)ds_i=\sum_{i=1}^n\frac{\partial g}{\partial s_i}ds_i.
+ \tag{16.5.8.2}
+\end{equation*}
+
+\egap{16.5.9}
+设 $D_1,D_2$ 是 $\OO_X$ 的两个 $S$-导子。对 $X$ 的每个开集 $U$，若 $D_1^U,D_2^U$ 为环 $\Gamma(U,\OO_X)$ 上相应的导子，则括号
+\[
+ [D_1^U,D_2^U]=D_1^U\circ D_2^U-D_2^U\circ D_1^U
+\]
+也是这个环上的导子。因此 $\OO_X$ 的 $\psi^*(\OO_S)$-自同态
+\begin{equation*}
+ [D_1,D_2]=D_1\circ D_2-D_2\circ D_1
+ \tag{16.5.9.1}
+\end{equation*}
+仍是 $S$-导子。容易核实这个括号满足雅可比恒等式，故我们由此在 $\Der_S(\OO_X,\OO_X)$ 上定义了 $\Gamma(S,\OO_S)$-李代数结构。这个结构的定义与限制到 $X$ 的开集相容，故 $\sgTangent_{X/S}$ 典范地带有 $\psi^*(\OO_S)$-李代数结构。应注意，映射 $(D_1,D_2)\mapsto[D_1,D_2]$ 一般并不对 $\Gamma(X,\OO_X)$ 双线性。
+
+\egap{16.5.10}
+对每个基变换 $g:S'\to S$，置 $X'=X\times_S S'$。我们已看到（16.4.5），有典范同构
+\begin{equation*}
+ \Omega^1_{X/S}\otimes_S S'\xrightarrow{\sim}\Omega^1_{X'/S'}.
+ \tag{16.5.10.1}
+\end{equation*}
+由（16.5.10.1）得典范同态（布尔巴基，《代数》，第二章，第3版，第5节，第3目）
+\begin{equation*}
+ \sgTangent_{X/S}\otimes_{\OO_S}\OO_{S'}\longrightarrow\sgTangent_{X'/S'},
+ \tag{16.5.10.2}
+\end{equation*}
+它一般既非单射亦非满射。不过有如下命题。
+
+% 物理29／原印30。
+\egas{16.5.11}{命题}
+（i）若 $g:S'\to S$ 为平坦态射且 $f$ 局部有限型（相应地，局部有限表示），则同态（16.5.10.2）为单射（相应地，为双射）。
+
+（ii）若 $\Omega^1_{X/S}$ 为有限型局部自由 $\OO_X$-模，则同态（16.5.10.2）为双射。
+
+事实上，断言（ii）由布尔巴基《代数》第二章第3版第5节第3目命题7得出。类似地，断言（i）由布尔巴基《交换代数》第一章第2节第10目命题11，以及如下事实得出：若 $f$ 局部有限型（相应地，局部有限表示），则 $\Omega^1_{X/S}$ 为有限型（相应地，有限表示）$\OO_X$-模（（16.3.9）与（16.4.22））。
+
+\egap{16.5.12}
+由于 $\Omega^1_{X/S}$ 是拟凝聚 $\OO_X$-模，可以考察它在 $X$ 上定义的向量丛（II，1.7.8）
+\begin{equation*}
+ \mathrm T_{X/S}=\mathbf V(\Omega^1_{X/S}),
+ \tag{16.5.12.1}
+\end{equation*}
+称为\emph{$X$ 相对于 $S$ 的切丛}。因此，按 $\sgTangent_{X/S}$ 的定义有典范双射（II，1.7.9）
+\[
+ \Gamma(\mathrm T_{X/S}/X)\xrightarrow{\sim}
+ \operatorname{Hom}_{\OO_X}(\Omega^1_{X/S},\OO_X)=\Gamma(X,\sgTangent_{X/S}).
+\]
+在此同构中可以用 $X$ 的任意开集 $U$ 代替 $X$。故可以说，$X$ 相对于 $S$ 的切层同构于 $X$ 相对于 $S$ 的切丛的 $X$-截面芽层。\transnote{原印第30页将截面集合写作 $\Gamma(\mathrm T_{X/S}/S)$，下文亦称 $S$-截面。由（16.5.12.1）与（II，1.7.9），此处考察的是向量丛到 $X$ 的投影的截面，据此改写两处。}
+
+若 $f:X\to Y$ 为 $S$-态射，则由（16.4.19）有典范同态 $f_{X/Y/S}:f^*(\Omega^1_{Y/S})\to\Omega^1_{X/S}$。由于
+\[
+ \mathbf V(f^*(\Omega^1_{Y/S}))=\mathbf V(\Omega^1_{Y/S})\times_Y X
+ \qquad\text{（II，1.7.11）},
+\]
+这给出 $X$-态射 $\mathrm T_{X/S}(f):\mathrm T_{X/S}\to\mathrm T_{Y/S}\times_Y X$。若 $g:Y\to Z$ 是另一 $S$-态射，则
+\[
+ \mathrm T_{X/S}(g\circ f)
+ =(\mathrm T_{Y/S}(g)\times1_X)\circ\mathrm T_{X/S}(f)
+ \qquad\text{（0，20.5.4.1）}.
+\]
+由（16.5.10.1）及（II，1.7.11）可知，对每个基变换 $g:S'\to S$ 有典范同构
+\begin{equation*}
+ \mathrm T_{X'/S'}\xrightarrow{\sim}\mathrm T_{X/S}\times_S S'
+   =\mathrm T_{X/S}\times_X X'.
+ \tag{16.5.12.2}
+\end{equation*}
+
+\egap{16.5.13}
+对每个点 $x\in X$，称纤维 $\mathrm T_{X/S}\times_X\Spec(k(x))$ 的 $k(x)$-有理点的集合为\emph{$X$ 在点 $x$ 处的切空间}（相对于 $S$）。这就是集合
+\begin{equation*}
+ \mathrm T_{X/S}(x)=\operatorname{Hom}_{k(x)}
+    (\Omega^1_{X/S}\otimes_{\OO_x}k(x),k(x)),
+ \tag{16.5.13.1}
+\end{equation*}
+它是 $k(x)$-向量空间 $\Omega^1_{\OO_x/\OO_s}/\mathfrak m_x\Omega^1_{\OO_x/\OO_s}$ 的对偶，其中 $s=f(x)$。当 $\Omega^1_{X/S}$ 是有限型 $\OO_X$-模时，$\mathrm T_{X/S}(x)$ 是有限维 $k(x)$-向量空间，且对任一基变换 $g:S'\to S$ 及 $x$ 上方的任一点 $x'\in X'=X\times_S S'$ 都有典范同构
+\begin{equation*}
+ \mathrm T_{X'/S'}(x')\xrightarrow{\sim}\mathrm T_{X/S}(x)\otimes_{k(x)}k(x').
+ \tag{16.5.13.2}
+\end{equation*}
+
+% 物理30／原印31。
+若 $x$ 在 $k(s)$ 上有理，其中 $s=f(x)$（因而 $k(s)\to k(x)$ 是同构），则由（16.4.13）得到典范同构
+\begin{equation*}
+ \mathrm T_{X/S}(x)=\mathrm T_{X_s/k(s)}(x)
+   =\operatorname{Hom}_{k(s)}(\mathfrak m'_x/\mathfrak m_x'^{\,2},k(s)),
+ \tag{16.5.13.3}
+\end{equation*}
+其中 $\mathfrak m'_x$ 为 $\OO_{X_s,x}=\OO_{X,x}/\mathfrak m_s\OO_{X,x}$ 的极大理想。当 $S$ 为域 $k$ 的谱时，就重新得到扎里斯基对 $k$-有理点 $x\in X$ 的切空间的定义，即 $\mathfrak m_x/\mathfrak m_x^2$ 的对偶。
+
+设 $Y$ 为另一个 $S$-预概形，$g:Y\to X$ 为 $S$-态射。此时有典范的 $\OO_Y$-模同态（16.4.19）
+\begin{equation*}
+ g_{Y/X/S}:g^*(\Omega^1_{X/S})\longrightarrow\Omega^1_{Y/S}.
+ \tag{16.5.13.4}
+\end{equation*}
+若 $y\in Y$ 且 $x=g(y)$，则
+\[
+ g^*(\Omega^1_{X/S})\otimes_{\OO_y}k(y)
+   =(\Omega^1_{X/S}\otimes_{\OO_x}k(x))\otimes_{k(x)}k(y).
+\]
+因此，当 $\Omega^1_{X/S}$ 为有限型 $\OO_X$-模时，
+\[
+ \operatorname{Hom}_{k(y)}
+   (g^*(\Omega^1_{X/S})\otimes_{\OO_y}k(y),k(y))
+\]
+可以与 $\mathrm T_{X/S}(x)\otimes_{k(x)}k(y)$ 等同。于是从（16.5.13.4）得到 $k(y)$-向量空间同态
+\begin{equation*}
+ \mathrm T_y(g):\mathrm T_{Y/S}(y)\longrightarrow\mathrm T_{X/S}(x)\otimes_{k(x)}k(y),
+ \tag{16.5.13.5}
+\end{equation*}
+称为\emph{$g$ 在点 $y$ 的切线性映射}。当 $y$ 在 $k(s)$ 上有理时，$k(s),k(y),k(x)$ 可等同，于是 $\mathrm T_y(g)$ 为 $k(s)$-向量空间同态 $\mathrm T_{Y/S}(y)\to\mathrm T_{X/S}(x)$。在这种情形下，$g^*(\Omega^1_{X/S})\otimes_{\OO_y}k(y)$ 与 $\Omega^1_{X/S}\otimes_{\OO_x}k(x)$ 等同。因此上述同态无需对 $\Omega^1_{X/S}$ 作任何有限性假设就有定义，它就是（16.5.12）的同态 $\mathrm T_{Y/S}(g)$ 限制到 $\mathrm T_{Y/S}$ 在 $y$ 处的纤维上所得的映射（在有理点上取值）。
+
+\egap{16.5.14}
+（0，20.1.1）对 $A$-代数 $B$ 到 $B$-模 $L$ 中的导子的解释，可用预概形语言表述如下。
+
+考虑两个预概形态射 $f:X\to S$、$g:Y\to S$，以及 $Y$ 中由 $\OO_Y$ 的平方零理想层 $\J$ 定义的闭子预概形 $Y_0$（故 $Y$ 与 $Y_0$ 有相同的底拓扑空间）。设已给定 $S$-态射 $u_0:Y_0\to X$，从而有交换图
+\begin{equation*}
+\begin{tikzcd}[column sep=2.8em,row sep=2em]
+ X\arrow[d,"f"'] &Y_0\arrow[l,"u_0"']\arrow[d,"j"]\\
+ S &Y\arrow[l,"g"]\arrow[ul,dashed,"u"']
+\end{tikzcd}
+\tag{16.5.14.1}
+\end{equation*}
+我们要问，是否存在 $S$-态射 $u:Y\to X$ 使得 $u_0=u\circ j$，也就是说，能否将虚线箭头 $u$ 添入上图而保持其交换性。
+
+% 物理31／原印32。
+为此，考察 $Y$ 的一个仿射开集 $U=\Spec(C)$。其逆像 $j^{-1}(U)$ 为仿射开集 $U_0=\Spec(C/\mathfrak L)$，其中 $\mathfrak L=\Gamma(U,\J)$ 为 $C$ 的平方零理想。设 $U$ 足够小，使 $u_0(U_0)$ 包含在 $X$ 的一个仿射开集 $V=\Spec(B)$ 中，而 $g(U)=f(u_0(U_0))$ 包含在 $S$ 的仿射开集 $W=\Spec(A)$ 中。这样 $B,C$ 是 $A$-代数，$u_0|U_0$ 对应于 $A$-同态 $\psi:B\to C/\mathfrak L$。以 $P(U_0)$ 表示所求的态射在 $U$ 上的所有局部提升，它们与满足复合 $B\xrightarrow{\varphi}C\to C/\mathfrak L$ 等于 $\psi$ 的 $A$-代数同态 $\varphi:B\to C$ 典范对应。\transnote{原印先把 $P(U_0)$ 写作所求态射的限制 $u|U$ 的集合，下一段即以所有局部提升作层。此处所用的是局部提升全体，无须预先能延拓为全局提升。}由（0，20.1.1），这些同态的集合或为空，或形如 $\varphi_1+\Der_A(B,\mathfrak L)$。当 $P(U_0)$ 非空时，加法群 $\Der_A(B,\mathfrak L)$ 通过加法作用在 $P(U_0)$ 上。故 $P(U_0)$ 是此加法群的一个仿射空间，亦即 $\Der_A(B,\mathfrak L)$ 下的主齐性空间（或称\emph{扭子}）。
+
+由于 $\mathfrak L$ 通过 $\psi$ 带有 $B$-模结构，$v\mapsto v\circ d_{B/A}$ 给出从 $\operatorname{Hom}_B(\Omega^1_{B/A},\mathfrak L)$ 到 $\Der_A(B,\mathfrak L)$ 的同构（0，20.4.8）。又因 $\mathfrak L$ 平方为零，故为 $(C/\mathfrak L)$-模，每个 $B$-同态 $v:\Omega^1_{B/A}\to\mathfrak L$ 都可看作 $(C/\mathfrak L)$-同态 $\Omega^1_{B/A}\otimes_B(C/\mathfrak L)\to\mathfrak L$。因 $\J$ 平方为零，可把它看作拟凝聚 $\OO_{Y_0}$-模。引入 $\OO_{Y_0}$-模
+\begin{equation*}
+ \G=\shHom_{\OO_{Y_0}}(u_0^*(\Omega^1_{X/S}),\J).
+ \tag{16.5.14.2}
+\end{equation*}
+因 $\Omega^1_{B/A}=\Gamma(V,\Omega^1_{X/S})$（16.3.7），可写 $\Der_A(B,\mathfrak L)=\Gamma(U_0,\G)$。
+
+$P(U_0)$ 定义为一族 $S$-态射 $U\to X$ 所成的集合，故显然 $U_0\mapsto P(U_0)$ 是 $Y_0$ 上的集合层 $\PP$。利用这一点来证明：定义 $P(U_0)$ 的扭子结构的映射 $h:\Gamma(U_0,\G)\times P(U_0)\to P(U_0)$ 也与 $V,W$ 的选择无关；若 $U'\subset U$ 为 $Y$ 的另一个仿射开集、$U'_0$ 为其在 $Y_0$ 中的逆像，则图
+\begin{equation*}
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ \Gamma(U_0,\G)\times P(U_0)\arrow[r,"h"]\arrow[d] &P(U_0)\arrow[d]\\
+ \Gamma(U'_0,\G)\times P(U'_0)\arrow[r,"h'"'] &P(U'_0)
+\end{tikzcd}
+\tag{16.5.14.3}
+\end{equation*}
+交换（竖箭头均为限制）。由前面的说明，只须在 $h$ 如上由仿射开集 $V,W$ 定义，而 $h'$ 由仿射开集 $V'\subset V$、$W'\subset W$ 定义时证明图的交换性。按上面对 $h$ 的描述，这由（0，20.5.4.2）的交换性得出。
+
+% 物理32／原印33。
+于是各映射 $\Gamma(U_0,\G)\times P(U_0)\to P(U_0)$ 定义集合层同态 $m:\G\times\PP\to\PP$，且对每个满足 $\Gamma(U_0,\PP)\ne\varnothing$ 的开集 $U_0$，外运算
+\[
+ m_{U_0}:\Gamma(U_0,\G)\times\Gamma(U_0,\PP)\to\Gamma(U_0,\PP)
+\]
+使 $\Gamma(U_0,\PP)$ 成为群 $\Gamma(U_0,\G)$ 下的扭子。
+
+\egap{16.5.15}
+一般地，设在拓扑空间 $Z$ 上给定一个集合层 $\PP$、一个群层 $\G$（不必交换）和一个集合层同态 $m:\G\times\PP\to\PP$。若对每个满足 $\Gamma(U,\PP)\ne\varnothing$ 的开集 $U\subset Z$，$m_U:\Gamma(U,\G)\times\Gamma(U,\PP)\to\Gamma(U,\PP)$ 使 $\Gamma(U,\PP)$ 成为 $\Gamma(U,\G)$ 下的扭子，就称 $\PP$ 为群层 $\G$ 下的\emph{伪扭子}（或\emph{形式主齐性层}）。若此外，对 $Z$ 的拓扑的某组适当的基中的每个非空开集 $U$ 均有 $\Gamma(U,\PP)\ne\varnothing$，则称 $\PP$ 为 $\G$ 下的\emph{扭子}（或\emph{主齐性层}）。
+
+关于扭子的一般理论，参阅 [42]。这里只回顾给定 $\G$ 后其扭子的同构类与上同调集合 $H^1(Z,\G)$ 的元素之间的典范对应。考察 $\G$ 下的扭子 $\PP$ 以及 $Z$ 的一个开覆盖 $(U_\lambda)$，使对每个 $\lambda$ 均有 $\Gamma(U_\lambda,\PP)\ne\varnothing$。以 $p_\lambda$ 表示 $\Gamma(U_\lambda,\PP)$ 的一个元素。对每对满足 $U_\lambda\cap U_\mu\ne\varnothing$ 的指标 $\lambda,\mu$，恰有一个元素 $\gamma_{\lambda\mu}\in\Gamma(U_\lambda\cap U_\mu,\G)$ 使
+\[
+ \gamma_{\lambda\mu}\cdot(p_\mu|U_\lambda\cap U_\mu)
+   =p_\lambda|U_\lambda\cap U_\mu.
+\]
+又若 $U_\lambda\cap U_\mu\cap U_\nu\ne\varnothing$，则 $\gamma_{\lambda\mu},\gamma_{\mu\nu},\gamma_{\lambda\nu}$ 在三重交上的限制 $\gamma'_{\lambda\mu},\gamma'_{\mu\nu},\gamma'_{\lambda\nu}$ 满足 $\gamma'_{\lambda\nu}=\gamma'_{\lambda\mu}\gamma'_{\mu\nu}$。换言之，$(\lambda,\mu)\mapsto\gamma_{\lambda\mu}$ 是覆盖 $(U_\lambda)$ 取值于 $\G$ 的一个 $1$-上闭链。若对每个 $\lambda$，$p'_\lambda$ 为 $\Gamma(U_\lambda,\PP)$ 的另一个元素，则存在唯一的 $\beta_\lambda\in\Gamma(U_\lambda,\G)$ 使 $p'_\lambda=\beta_\lambda\cdot p_\lambda$。对应于族 $(p'_\lambda)$ 的 $1$-上闭链 $(\gamma'_{\lambda\mu})$ 由 $\gamma'_{\lambda\mu}=\beta_\lambda\gamma_{\lambda\mu}\beta_\mu^{-1}$ 给出，换言之，它与 $(\gamma_{\lambda\mu})$ 上同调。
+
+反过来，给定 $1$-上闭链 $(\gamma_{\lambda\mu})$，对每对 $(\lambda,\mu)$ 定义集合层 $\G|U_\lambda\cap U_\mu$ 的自同构 $\theta_{\lambda\mu}$，即以 $\gamma_{\lambda\mu}$ 作右平移。由上闭链条件，各集合层 $\G|U_\lambda$ 可藉 $\theta_{\lambda\mu}$ 粘合（$0_{\rm I}$，3.3.1）。这样显然得到 $\G$ 下的一个扭子，记作 $\PP$。若取 $p_\lambda$ 为 $U_\lambda$ 上的单位截面，则相应的 $1$-上闭链正是给定的 $(\gamma_{\lambda\mu})$。又若以与其上同调的 $1$-上闭链 $\gamma'_{\lambda\mu}=\beta_\lambda\gamma_{\lambda\mu}\beta_\mu^{-1}$ 替换之，立即可验所得扭子与 $\PP$ 同构。
+
+特别地，若 $(\gamma_{\lambda\mu})$ 为一个 $1$-上边界，即形如 $\gamma_{\lambda\mu}=\beta_\lambda\beta_\mu^{-1}$，则所得扭子 $\PP$ 同构于 $\G$（通过左平移把 $\G$ 看作自身之下的扭子）。此时称 $\PP$ \emph{平凡}，反之也显然。更具体地，由（III，1.3.1）得到如下命题。
+
+\egas{16.5.16}{命题}
+设 $Z$ 为仿射概形，$\G$ 为拟凝聚 $\OO_Z$-模。则 $\G$ 下的每个扭子都是平凡的。
+
+% 物理33／原印34。
+回到（16.5.14）中考察的问题，便得到如下命题。\transnote{原印此处引（16.5.13），所指的平方零提升问题在（16.5.14）。}
+
+\egas{16.5.17}{命题}
+设 $X,Y$ 为两个 $S$-预概形，$Y_0$ 是 $Y$ 中由满足 $\J^2=0$ 的拟凝聚理想层 $\J\subset\OO_Y$ 定义的闭子预概形，$j:Y_0\to Y$ 为典范注入。设 $u_0:Y_0\to X$ 为一个 $S$-态射，$\PP$ 为 $Y$ 上的集合层，对 $Y$ 的每个开集 $U$，$\Gamma(U,\PP)$ 是所有满足 $u_0|U_0=u\circ(j|U_0)$ 的 $S$-态射 $u:U\to X$ 所成的集合，其中 $U_0=j^{-1}(U)$。那么 $\PP$ 具有 $\OO_{Y_0}$-模 $\G=\shHom_{\OO_{Y_0}}(u_0^*(\Omega^1_{X/S}),\J)$ 下的伪扭子结构。
+
+特别地，得到如下推论。
+
+\egas{16.5.18}{推论}
+沿用（16.5.17）的记号，设 $Y$ 仿射且 $\Omega^1_{X/S}$ 有限表示。\transnote{原印推论开头引（16.5.16）。这里使用的 $X,Y,Y_0,j,u_0$ 等记号均在（16.5.17）中。证明所用的仿射扭子命题确为（16.5.16）。}若存在 $Y$ 的开覆盖 $(U_\alpha)$，并且对每个指标 $\alpha$ 存在 $S$-态射 $v_\alpha:U_\alpha\to X$，使得置 $U_\alpha^0=j^{-1}(U_\alpha)$ 后有 $v_\alpha\circ(j|U_\alpha^0)=u_0|U_\alpha^0$，则存在 $S$-态射 $u:Y\to X$，使 $u\circ j=u_0$。
+
+事实上，$\G$ 这时是拟凝聚 $\OO_{Y_0}$-模（I，1.3.12）。由于此时 $Y_0$ 也仿射，依（16.5.16），按假设已经是 $\G$ 下的扭子而非仅伪扭子的层 $\PP$ 是平凡的。若 $w:\G\to\PP$ 是 $\G$ 下的扭子同构，则 $\G$ 的零截面在 $w$ 下的像正是所求的 $S$-态射 $u$。
+\endgroup
+% 接同页16.6小节题及（16.6.1）。
+
+% IV.4 物理33／原印34，（16.5.18）之后。
+\subsection{\texorpdfstring{$p$}{p} 次微分层与外微分}
+\egap{16.6.1}
+设 $f:X\to S$ 为预概形态射。称 $\OO_X$-模 $\Omega^1_{X/S}$ 的第 $p$ 次外幂（$0_{\mathrm I}$，4.1.5）为 $X$ 相对于 $S$ 的\emph{$p$ 次微分层}（$p$ 为整数），记作
+\begin{equation}
+ \Omega^p_{X/S}=\bigwedge^p(\Omega^1_{X/S}).\tag{16.6.1.1}
+\end{equation}
+所以 $\Omega^0_{X/S}=\OO_X$，且当 $p<0$ 时 $\Omega^p_{X/S}=0$。各 $\Omega^p_{X/S}$ 是 $\Omega^1_{X/S}$ 上外代数的各齐次分量：
+\begin{equation}
+ \Omega^{\bullet}_{X/S}=\bigwedge(\Omega^1_{X/S})
+ =\bigoplus_{p\in\mathbf Z}\bigwedge^p(\Omega^1_{X/S}).\tag{16.6.1.2}
+\end{equation}
+这是反交换的拟凝聚分次 $\OO_X$-代数，且其一次元素的平方为零。对于 $X$ 的每个仿射开集 $U$，有 $\Gamma(U,\Omega^{\bullet}_{X/S})=\bigwedge(\Gamma(U,\Omega^1_{X/S}))$，这里把 $\Gamma(U,\Omega^1_{X/S})$ 看作 $\Gamma(U,\OO_X)$-模。当 $S=\Spec(A)$、$X=\Spec(B)$ 均仿射，因而 $B$ 是 $A$-代数时，有 $\Omega^p_{X/S}=\widetilde{\Omega^p_{B/A}}$（$0_{\mathrm I}$，4.1.5），其中 $\Omega^p_{B/A}=\bigwedge^p\Omega^1_{B/A}$。
+
+\egas{16.6.2}{定理}
+加法群层 $\Omega^{\bullet}_{X/S}$ 有且仅有一个满足如下性质的自同态 $d$。
+
+（i）$d\circ d=0$。
+
+（ii）对 $X$ 的每个开集 $U$ 及每个截面 $f\in\Gamma(U,\OO_X)$，有 $df=d_{X/S}f$。
+
+% IV.4 物理34／原印35
+（iii）对 $X$ 的每个开集 $U$、任意两个整数 $p,q$ 及任意两个截面 $\omega'_p\in\Gamma(U,\Omega^p_{X/S})$、$\omega''_q\in\Gamma(U,\Omega^q_{X/S})$，有
+\begin{equation}
+ d(\omega'_p\wedge\omega''_q)=(d\omega'_p)\wedge\omega''_q
+ +(-1)^p\omega'_p\wedge d\omega''_q.\tag{16.6.2.1}
+\end{equation}
+此外，$d$ 是次数为 $+1$ 的分次 $\psi^*(\OO_S)$-模自同态。\transnote{原印此处作 $\psi^*(\OO_X)$。$f$ 的底空间映射为 $\psi:X\to S$，应取 $S$ 上结构层的逆像；在仿射情形说的即是 $A$-线性。}
+
+先假定自同态 $d$ 存在。对 $X$ 的每个仿射开集 $U$，$\Omega^p_{X/S}$ 在 $U$ 上的每个截面都可写成有限个形如 $g(df_1\wedge df_2\wedge\cdots\wedge df_p)$ 的元素的线性组合，其中 $g,f_i$ 都是 $\OO_X$ 在 $U$ 上的截面（由（ii）及（0，20.4.7））。依据（i）、（iii）对 $p$ 作归纳，必有
+\begin{equation}
+ d\bigl(g(df_1\wedge df_2\wedge\cdots\wedge df_p)\bigr)
+ =dg\wedge df_1\wedge df_2\wedge\cdots\wedge df_p .\tag{16.6.2.2}
+\end{equation}
+这就证明了 $d$ 的唯一性以及定理的最后一个断言。有了唯一性，为证明 $d$ 的存在，只须考虑 $S=\Spec(A)$、$X=\Spec(B)$ 均为仿射的情形。原文援引布尔巴基《代数学》第三章第三版第10节，表述如下。设 $M$ 为 $B$-模，$B$ 为 $A$-代数，为定义外代数 $\bigwedge(M)$ 上次数为 $+1$ 的 $A$-反导子 $D$，其值属于反交换分次 $A$-代数 $C=\bigoplus_{n=0}^\infty C_n$，且 $C$ 的一次元素的平方均为零，只须任意给定一个从 $B$ 到 $C_1$ 的 $A$-导子 $D_0$ 及一个从 $M$ 到 $C_2$ 的 $A$-同态 $D_1$。于是从 $\bigwedge(M)$ 到 $C$ 有唯一的 $A$-反导子 $D$，在 $B$ 上等于 $D_0$、在 $M$ 上等于 $D_1$。\transnote{“任意”按原印保留。须给定相容的分次代数映射以定义作用，并满足带系数的莱布尼茨律；本证明中两代数相同，所需相容性为 $D_1(bm)=D_0(b)\wedge m+bD_1(m)$。}
+
+在本情形，由（ii），$D_0$ 必为 $d_{B/A}$。计及（16.6.2.2），只须证存在从 $\Omega^1_{B/A}$ 到 $\Omega^2_{B/A}$ 的 $A$-同态 $u$，满足
+\begin{equation}
+ u(g\,df)=dg\wedge df\tag{16.6.2.3}
+\end{equation}
+对任意 $f,g\in B$ 成立。\transnote{原印作 $f,g\in A$，由（ii）及接下来的构造应读 $B$。}原文说，为此只须证存在 $A$-同态 $v:B\otimes_A\Omega^1_{B/A}\to\Omega^2_{B/A}$，使
+\begin{equation}
+ v(g\otimes\omega)=dg\wedge\omega\qquad(g\in B,\ \omega\in\Omega^1_{B/A}).\tag{16.6.2.4}
+\end{equation}
+最后，因为 $\Omega^1_{B/A}=\frJ/\frJ^2$（$\frJ=\frJ_{B/A}$ 是典范同态 $B\otimes_A B\to B$ 的核），而 $\Omega^1_{B/A}$ 由 $g\,df$ 这种元素生成，只须定义 $A$-同态 $w:B\otimes_A(B\otimes_A B)\to\Omega^2_{B/A}$，使
+\begin{equation}
+ w(g'\otimes g\otimes f)=dg'\wedge(g\,df),\tag{16.6.2.5}
+\end{equation}
+且 $w$ 在 $B\otimes_A\frJ^2$ 的像上为零。因为（16.6.2.5）的右端关于 $g',g,f$ 是 $A$-三线性的，满足（16.6.2.5）的 $w$ 显然存在。另一方面，$\frJ$ 由 $1\otimes x-x\otimes1$（$x\in B$）生成，故归结为验证，对于 $z=(1\otimes x-x\otimes1)(1\otimes y-y\otimes1)$，有 $w(g'\otimes z)=0$。由于 $z=1\otimes(xy)+(xy)\otimes1-x\otimes y-y\otimes x$，公式（16.6.2.4）表明只须验证 $d(xy)-x\,dy-y\,dx=0$，它正表示 $d$ 为导子。
+
+\noindent\textit{译者补证。}（16.6.2.4）的左边原排 $v(g\cdot\omega)$，此处按其定义域排为张量。此 $v$ 的存在还不能直接给出（16.6.2.3）的 $u$。可按如下方式补足。对 $B\otimes_A B$ 定义 $A$-线性映射 $L(a\otimes b)=da\wedge db$。置 $m(a\otimes b)=ab$、$l(a\otimes b)=b\,da$、$r(a\otimes b)=a\,db$。由莱布尼茨律，对于 $x,y\in B\otimes_A B$，
+\[
+ L(xy)=m(x)L(y)+m(y)L(x)+l(x)\wedge r(y)+l(y)\wedge r(x).
+\]
+若 $x,y\in\frJ$，则 $m(x)=m(y)=0$，且 $l(x)+r(x)=d(m(x))=0$，对 $y$ 亦然，故 $L(xy)=0$。因而 $L|_{\frJ}$ 经 $\frJ/\frJ^2$ 定义 $u$。因 $g\,df$ 由 $g\otimes f-gf\otimes1$ 表示，便有 $u(g\,df)=dg\wedge df$。此式又给出 $u(b\omega)=db\wedge\omega+b\,u(\omega)$，可延拓成所需的反导子。
+
+% IV.4 物理35／原印36
+还须证明 $d$ 满足（i）。反导子的平方是导子（布尔巴基，同处）。由于 $\Omega^{\bullet}_{B/A}$ 作为 $B$-代数由 $\Omega^1_{B/A}$ 生成，只须对 $z\in B$ 及 $z\in\Omega^1_{B/A}$ 验证 $d(dz)=0$。第一种情形由（16.6.2.3）中取 $g=1$ 得出。第二种情形只须验证 $z=g\,df$，其中 $f,g\in B$。此时由（16.6.2.1）、（16.6.2.3），
+\[
+ d(d(g\,df))=d(dg\wedge df)
+ =d(dg)\wedge df-dg\wedge d(df)=0 .
+\]
+证毕。
+
+\egas{16.6.3}{定义}
+称（16.6.2）所定义的反导子 $d$（也记作 $d_{X/S}$）为 $X$ 上相对于 $S$ 的\emph{外微分}。
+
+\egas{16.6.4}{命题}
+对任意基变换 $g:S'\to S$，置 $X'=X\times_S S'$，则由同构（16.5.9.1）所得的典范同态
+\begin{equation}
+ \Omega^{\bullet}_{X/S}\otimes_S S'\longrightarrow\Omega^{\bullet}_{X'/S'}
+ \tag{16.6.4.1}
+\end{equation}
+为双射。此外，设 $s$ 为 $\Omega^{\bullet}_{X/S}$ 在 $X$ 的开集 $U$ 上的截面，以 $s\otimes1$ 记其逆像，即 $\Omega^{\bullet}_{X'/S'}$ 在 $U$ 于 $X'$ 中的原像 $U'$ 上的截面。则 $d_{X'/S'}(s\otimes1)=d_{X/S}(s)\otimes1$。
+
+第一断言是直接的，因为形成一个模的外代数与标量环的任意扩张可交换。为证明第二断言，由（16.6.2.2）只须考虑 $s\in\Gamma(U,\OO_X)$，而在此情形断言已经证明（16.4.3.7）。
+
+\egap{16.6.5}
+假设 $\Omega^1_{X/S}$ 在一点 $x$ 处是秩 $n$ 的局部自由 $\OO_X$-模，因而存在 $n$ 个截面 $s_i\in\Gamma(U,\OO_X)$，使各 $ds_i$ 构成 $\Gamma(U,\Omega^1_{X/S})$ 作为 $\Gamma(U,\OO_X)$-模的一组基（16.5.8）。则对每个整数 $p\ge1$，$p$ 次微分 $ds_{i_1}\wedge ds_{i_2}\wedge\cdots\wedge ds_{i_p}$（其中 $1\le i_1<i_2<\cdots<i_p\le n$）构成 $\Gamma(U,\Omega^p_{X/S})$ 在 $\Gamma(U,\OO_X)$ 上的一组基，共 $\binom np$ 个元素。又由（16.6.2.2），对任意 $g\in\Gamma(U,\OO_X)$ 有
+\begin{equation}
+\begin{aligned}
+ d(g\,ds_{i_1}\wedge\cdots\wedge ds_{i_p})
+ &=\sum_k(-1)^r\frac{\partial g}{\partial s_k}\,
+ ds_{i_1}\wedge\cdots\wedge ds_{i_r}\\
+ &\hspace{1.1em}{}\wedge ds_k\wedge ds_{i_{r+1}}\wedge\cdots\wedge ds_{i_p}.
+\end{aligned}\tag{16.6.5.1}
+\end{equation}
+右端的 $k$ 遍历与所有 $i_h$ 不同的 $n-p$ 个指标，$i_r$ 是小于 $k$ 的最大一个所选指标（若无，则 $r=0$）。注意，对所有截面 $g\in\Gamma(U,\OO_X)$ 成立的关系 $d(dg)=0$ 也可写成
+\[
+ D_i(D_jg)=D_j(D_i g)\qquad (i\ne j).
+\]
+换言之，（16.5.7）所定义的导子 $D_i$ 两两可交换。
+
+\subsection{\texorpdfstring{主部层 $\PP^n_{X/S}(\F)$}{模的主部层}}
+\egap{16.7.1}
+设 $f:X\to S$ 为预概形态射，$\F$ 为 $\OO_X$-模。以 $X^{(n)}_{\Delta_f}$ 记对应于对角态射 $\Delta_f:X\to X\times_S X$ 的 $X$ 的第 $n$ 个无穷小邻域，以 $h_n:X^{(n)}_{\Delta_f}\to X\times_S X$ 记典范态射（16.1.2），并考虑两个复合态射
+\[
+ \begin{aligned}
+ p_1^{(n)} &:X^{(n)}_{\Delta_f}\xrightarrow{h_n}X\times_S X\xrightarrow{p_1}X,\\
+ p_2^{(n)} &:X^{(n)}_{\Delta_f}\xrightarrow{h_n}X\times_S X\xrightarrow{p_2}X .
+ \end{aligned}
+\]
+% IV.4 物理36／原印37，承上页。
+按定义，$p_1^{(n)}$ 对应于环层同态 $\OO_X\to\PP^n_{X/S}$，即我们选来定义 $\PP^n_{X/S}$ 的 $\OO_X$-代数结构的同态（16.3.5）；$p_2^{(n)}$ 对应于环层同态 $d^n_{X/S}:\OO_X\to\PP^n_{X/S}$（16.3.6）。由于 $X^{(n)}_{\Delta_f}$ 和 $X$ 有同一底空间，可写
+\begin{equation}
+ \PP^n_{X/S}=(p_1^{(n)})_*\bigl((p_2^{(n)})^*(\OO_X)\bigr).
+ \tag{16.7.1.1}
+\end{equation}
+更一般地，置
+\begin{equation}
+ \PP^n_{X/S}(\F)=(p_1^{(n)})_*\bigl((p_2^{(n)})^*(\F)\bigr).
+ \tag{16.7.1.2}
+\end{equation}
+因而 $\PP^n_{X/S}=\PP^n_{X/S}(\OO_X)$，且 $\PP^n_{X/S}(\F)$ 依定义是 $\OO_X$-模。
+
+\egap{16.7.2}
+回顾赋环空间上模的逆像的定义（$0_{\mathrm I}$，4.3.1），并注意 $X^{(n)}_{\Delta_f}$ 和 $X$ 有同一底空间，便见（16.7.1.2）的定义也可写成
+\begin{equation}
+ \PP^n_{X/S}(\F)=\PP^n_{X/S}\otimes_{\OO_X}\F.\tag{16.7.2.1}
+\end{equation}
+但解释张量积符号时须留意：这里 $\PP^n_{X/S}$ 的 $\OO_X$-模结构是由环层同态 $d^n_{X/S}:\OO_X\to\PP^n_{X/S}$ 定义的。由此式（或直接由（16.7.1.2））知 $\PP^n_{X/S}(\F)$ 典范地带有 $\PP^n_{X/S}$-模结构。
+
+\egas{16.7.3}{命题}
+（i）从 $\OO_X$-模范畴到 $\PP^n_{X/S}$-模范畴的函子 $\F\mapsto\PP^n_{X/S}(\F)$ 右正合，且与任意归纳极限可交换；当 $\PP^n_{X/S}$ 是平坦 $\OO_X$-模时，该函子正合。
+
+（ii）若 $\F$ 是拟凝聚（相应地，有限型、有限表示）$\OO_X$-模，则 $\PP^n_{X/S}(\F)$ 是拟凝聚（相应地，有限型、有限表示）$\PP^n_{X/S}$-模。
+
+（i）中的各断言由（16.7.2.1）及 $\PP^n_{X/S}$ 的对称（16.3.4）直接得出。（ii）的各断言由函子 $\F\mapsto\PP^n_{X/S}(\F)$ 的右正合性推出。
+
+\egap{16.7.4}
+$\PP^n_{X/S}$ 的两种 $\OO_X$-模结构在 $\PP^n_{X/S}(\F)$ 上定义两种彼此可交换的 $\OO_X$-模结构，从而定义 $\OO_X$-双模结构。我们把从结构同态 $\OO_X\to\PP^n_{X/S}$（（16.3.5）中的选择）得到的结构写在左侧，把从同态 $d^n_{X/S}:\OO_X\to\PP^n_{X/S}$ 得到的结构写在右侧。换言之，对 $X$ 的每个开集 $U$ 及任意三个元素 $a\in\Gamma(U,\OO_X)$、$b\in\Gamma(U,\PP^n_{X/S})$、$t\in\Gamma(U,\F)$，按定义有
+\begin{equation}
+ \begin{aligned}
+ a(b\otimes t)&=(ab)\otimes t,\\
+ (b\otimes t)a&=(b\,d^na)\otimes t=b\otimes(at)=(d^na)\cdot(b\otimes t).
+ \end{aligned}\tag{16.7.4.1}
+\end{equation}
+因此按这些约定，由（16.7.1.2）的定义所得的 $\OO_X$-模结构就是左 $\OO_X$-模结构。
+
+% IV.4 物理37／原印38
+若 $\F$ 是拟凝聚 $\OO_X$-模，则对于两种 $\OO_X$-模结构中的任一种，$\PP^n_{X/S}(\F)$ 也是如此。若进一步 $\F$ 为有限型（相应地，有限表示），且 $f:X\to S$ 为局部有限型（相应地，局部有限表示），则 $\PP^n_{X/S}(\F)$ 关于两种 $\OO_X$-模结构中的任一种都是有限型（相应地，有限表示）的；这由（16.3.9）及（16.4.22）得出。
+
+\egap{16.7.5}
+定义（16.7.2.1）给出交换群层同态
+\begin{equation}
+ d^n_{X/S,\F}:\F\longrightarrow\PP^n_{X/S}(\F)
+ \qquad\text{（也记作 $d^n_{X/S}$）}.\tag{16.7.5.1}
+\end{equation}
+沿用（16.7.4）的记号，有
+\begin{equation}
+ d^n_{X/S,\F}(t)=1\otimes t,\tag{16.7.5.2}
+\end{equation}
+从而由（16.7.4.1），
+\begin{equation}
+ d^n_{X/S,\F}(at)=(1\otimes t)a=(d^n_{X/S,\F}(t))\cdot a,\tag{16.7.5.3}
+\end{equation}
+\begin{equation}
+ d^n_{X/S,\F}(at)=(d^n_{X/S}(a))\cdot(1\otimes t)
+ =(d^n_{X/S}(a))(d^n_{X/S,\F}(t)).\tag{16.7.5.4}
+\end{equation}
+所以对于 $\PP^n_{X/S}(\F)$ 的右 $\OO_X$-模结构，此同态是 $\OO_X$-线性的；对于左 $\OO_X$-模结构，此同态相对于自同构 $\sigma$（16.3.4）半线性。
+
+\egas{16.7.6}{命题}
+左 $\OO_X$-模 $\PP^n_{X/S}(\F)$ 由 $\F$ 在典范同态 $d^n_{X/S,\F}$ 下的像生成。
+
+这由（16.7.5.3）及 $\F=\OO_X$ 的特例（16.3.8）直接推出。
+
+\egap{16.7.7}
+对 $n\le m$，环层的典范同态 $\varphi_{nm}:\PP^m_{X/S}\to\PP^n_{X/S}$（16.1.2）借（16.7.2.1）定义典范同态
+\[
+ \PP^m_{X/S}(\F)\longrightarrow\PP^n_{X/S}(\F)\qquad(n\le m).
+\]
+依据（16.1.6）及（16.7.4.1），它们是 $\OO_X$-双模同态。又有交换图
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+ \PP^m_{X/S}(\F)\arrow[rr] & & \PP^n_{X/S}(\F)\\
+ & \F\arrow[ul,"d^m_{X/S,\F}"]\arrow[ur,"d^n_{X/S,\F}"'] &
+\end{tikzcd}
+\]
+这样就得到 $\OO_X$-双模的射影系 $(\PP^n_{X/S}(\F))$，并置
+\begin{equation}
+ \PP^\infty_{X/S}(\F)=\varprojlim_n\PP^n_{X/S}(\F).\tag{16.7.7.1}
+\end{equation}
+此外，上面说明各同态（16.7.5.1）构成一个同态的射影系，因而定义一个典范同态
+\begin{equation}
+ d^\infty_{X/S,\F}:\F\longrightarrow\PP^\infty_{X/S}(\F).\tag{16.7.7.2}
+\end{equation}
+
+% IV.4 物理38／原印39
+\egap{16.7.8}
+设 $\F,\G$ 为两个 $\OO_X$-模。由（16.7.2.1）的定义，立即可得 $\PP^n_{X/S}$-模的典范同构
+\begin{equation}
+ \PP^n_{X/S}(\F\otimes_{\OO_X}\G)
+ \xrightarrow{\sim}\PP^n_{X/S}(\F)\otimes_{\PP^n_{X/S}}\PP^n_{X/S}(\G)
+ \tag{16.7.8.1}
+\end{equation}
+（布尔巴基，《代数学》，第二章，第三版，第5节，第1目，命题3）。特别地，由此可得（或直接由（16.7.2.1）的定义可见），若 $\F$ 带有 $\OO_X$-代数结构（未必结合），则 $\PP^n_{X/S}(\F)$ 典范地带有 $\PP^n_{X/S}$-代数结构。若 $\F$ 是结合代数（相应地，交换代数、有单位元的代数、李代数），则所得代数亦然。此外，这时对于 $n\le m$ 的典范同态 $\PP^m_{X/S}(\F)\to\PP^n_{X/S}(\F)$（16.7.7）为代数的双同态。类似地，若以 $\PP^n_{X/S}(\F)$ 的右 $\OO_X$-模结构赋予它相应的 $\OO_X$-代数结构，则（16.7.5.1）是 $\OO_X$-代数同态。
+
+沿用相同记号，还有典范的 $\PP^n_{X/S}$-模同态
+\begin{equation}
+ \PP^n_{X/S}\bigl(\mathcal H\!om_{\OO_X}(\F,\G)\bigr)\longrightarrow
+ \mathcal H\!om_{\PP^n_{X/S}}\bigl(\PP^n_{X/S}(\F),\PP^n_{X/S}(\G)\bigr)
+ \tag{16.7.8.2}
+\end{equation}
+（布尔巴基，《代数学》，第三版，第5节，第3目）。当 $\PP^n_{X/S}$ 是有限型局部自由 $\OO_X$-模时，此同态为双射（同处，命题7）。
+
+\egap{16.7.9}
+设处于（16.4.1）所述的情形；则由典范同态 $\mathbf P^n(u)$（16.4.3.3）立刻得到典范的 $\OO_{X'}$-双模同态
+\begin{equation}
+ u^*(\PP^n_{X/S}(\F))\longrightarrow\PP^n_{X'/S'}(u^*(\F)).
+ \tag{16.7.9.1}
+\end{equation}
+（16.4）对 $\F=\OO_X$ 所述的性质如何推广到这个同态，留待读者补出。\transnote{“$\OO_{X'}$-双模”按原印保留。若左边 $u^*$ 是通常按左结构取的模拉回，则一般只有自然的左 $\OO_{X'}$ 作用和来自 $\rho^*\OO_X$ 的右作用，不能照此断言普遍的右 $\OO_{X'}$ 线性。取 $S=S'=X=\Spec k$、$X'=\Spec k[t]$、$n=1$、$\F=\OO_X$，左边为 $k[t]$，其像为第一投影的 $k[t]$。像含 $1$，但乘以右侧的 $t$ 得第二投影的 $1\otimes t$，与第一投影的 $t\otimes1$ 相差非零的一阶微分，故像对该右作用不封闭。}
+
+\egas{16.7.10}{注}
+即使 $\F$ 为任意集合层，（16.7.1.2）形式的 $\PP^n_{X/S}(\F)$ 的定义仍有意义（集合层在 $p_2^{(n)}$ 下的逆像已在（$0_{\mathrm I}$，3.7.1）定义）。此定义的一个变式可用来定义任意 $X$-预概形相对于 $S$ 的“喷射概形”。
+
+% EGAIV.4.pdf 物理第38–45页，原印第39–46页。
+\subsection[微分算子]{微分算子\protect\origfootnote{关于更一般的形式体系，参见文献 [42] 的报告 VII，由 P. Gabriel 撰写。}}
+\providecommand{\EgaOpDiff}{\operatorname{Diff}}
+\providecommand{\EgaShDiff}{\mathscr{D}\!iff}
+
+\egas{16.8.1}{定义}
+设 $f=(\psi,\theta):X\to S$ 是预概形态射，$\F,\G$ 是两个 $\OO_X$-模，$n\geq 0$ 为整数。称加法群层同态 $D:\F\to\G$ 为（相对于 $S$ 的）\emph{阶数 $\leq n$ 的微分算子}，若存在 $\OO_X$-模同态 $u:\PP^n_{X/S}(\F)\to\G$，使得 $D=u\circ d^n_{X/S,\F}$。这里 $\PP^n_{X/S}(\F)$ 取其左 $\OO_X$-模结构（16.7.4）。
+
+当 $n\leq m$ 时存在典范同态 $\PP^m_{X/S}(\F)\to\PP^n_{X/S}(\F)$（16.7.7），故阶数 $\leq n$ 的微分算子对每个 $m\geq n$ 也都是阶数 $\leq m$ 的微分算子。若 $D:\F\to\G$ 是阶数 $\leq n$ 的微分算子，则对 $X$ 的每个开集 $U$，$D|U:\F|U\to\G|U$ 也是阶数 $\leq n$ 的微分算子。
+
+若对每个 $x\in X$，存在 $x$ 的开邻域 $U$ 和整数 $n\geq 0$，使得 $D|U:\F|U\to\G|U$ 是阶数 $\leq n$ 的微分算子，则称 $\F,\G$ 的底加法群层之间的同态 $D:\F\to\G$ 为（相对于 $S$ 的）\emph{微分算子}。微分算子 $D:\F\to\G$ 的\emph{阶数}是使 $D$ 成为阶数 $\leq n$ 的微分算子的整数 $n$ 的下确界（若无这样的整数，便是 $+\infty$）。若 $X$ 拟紧，此阶数总是有限的。零阶微分算子恰是 $\OO_X$-模同态 $\F\to\G$。约定阶数 $<0$ 的微分算子都是零。对 $n\geq0$，微分算子一般未必是 $\OO_X$-模同态，却总是 $\psi^*(\OO_S)$-模同态。
+
+当 $\F=\OO_X$ 时，每个从 $\OO_X$ 到 $\G$ 的阶数 $\leq1$ 的微分算子均唯一写成 $v+D$，其中 $v:\OO_X\to\G$ 是 $\OO_X$-同态，$D$ 是从 $\OO_X$ 到 $\G$ 的 $S$-导子（16.5.1）。这由 $P^1_{B/A}$ 的结构（0，20.4.8）得到。
+
+\egap{16.8.2}
+为更具体地描述阶数 $\leq n$ 的微分算子 $D:\F\to\G$，只须对每个在 $S$ 中的像含于仿射开集 $V$ 的 $X$ 的仿射开集 $U$，刻画同态 $D=D_U:\Gamma(U,\F)\to\Gamma(U,\G)$。置 $A=\Gamma(V,\OO_S)$、$B=\Gamma(U,\OO_X)$，使 $B$ 为 $A$-代数。于是
+$\Gamma(U,\PP^n_{X/S})=(B\otimes_A B)/\frJ^{n+1}$，简记 $\frJ=\frJ_{B/A}$。再置 $M=\Gamma(U,\F)$、$N=\Gamma(U,\G)$。$D$ 的定义即谓对满足上述条件的每一对 $(U,V)$，$A$-同态 $D:M\to N$ 分解为
+\[
+ M\longrightarrow ((B\otimes_A B)/\frJ^{n+1})\otimes_B M\xrightarrow{v}N,
+\]
+其中第一支箭头是典范同态 $t\mapsto1\otimes t$，$v$ 是 $B$-同态。中间项的 $B$-模结构来自第一个因子 $B$，而在形成对 $B$ 的张量积时，$(B\otimes_A B)/\frJ^{n+1}$ 的 $B$-模结构来自第二个因子 $B$。
+
+注意此 $B$-模同构于 $(B\otimes_A M)/\frJ^{n+1}(B\otimes_A M)$，其中把 $B\otimes_A M$ 看作 $(B\otimes_A B)$-模，其 $B$-模结构来自 $B\to B\otimes_A B$，$b\mapsto b\otimes1$。令 $D':B\otimes_A M\to N$ 为满足 $D'(b\otimes t)=bD(t)$ 的 $B$-同态。上面对 $D$ 的分解条件也就是说，$D'$ 在 $B$-子模 $\frJ^{n+1}(B\otimes_A M)$ 上为零。
+
+\egap{16.8.3}
+显然，从 $\F$ 到 $\G$ 的阶数 $\leq n$ 的微分算子构成加法群，记作 $\EgaOpDiff^n_{X/S}(\F,\G)$。当 $\F=\G=\OO_X$ 时也写作 $\EgaOpDiff^n_{X/S}$。由（16.8.1），对 $X$ 的两个开集 $U\supset V$，有典范限制同态
+\[
+ \EgaOpDiff^n_{U/S}(\F|U,\G|U)\longrightarrow
+ \EgaOpDiff^n_{V/S}(\F|V,\G|V).
+\]
+故 $U\mapsto\EgaOpDiff^n_{U/S}(\F|U,\G|U)$ 是加法群预层。它实际上是层，因为 $U$ 在 $X$ 的开集中变动时，$u\mapsto u\circ d^n_{U/S,\F|U}$ 是加法群同构
+\begin{equation*}
+ \Hom_{\OO_U}(\PP^n_{U/S}(\F|U),\G|U)
+ \xrightarrow{\sim}\EgaOpDiff^n_{U/S}(\F|U,\G|U).
+ \tag{16.8.3.1}
+\end{equation*}
+这由 $\F$ 在 $d^n_{X/S,\F}$ 下的像生成 $\PP^n_{X/S}(\F)$（16.7.6）而得。此层记作 $\EgaShDiff^n_{X/S}(\F,\G)$。于是有下列命题。
+
+\egas{16.8.4}{命题}
+同构（16.8.3.1）给出加法群层同构
+\begin{equation*}
+ \shHom_{\OO_X}(\PP^n_{X/S}(\F),\G)\xrightarrow{\sim}
+ \EgaShDiff^n_{X/S}(\F,\G).
+ \tag{16.8.4.1}
+\end{equation*}
+当 $\F=\G=\OO_X$ 时也以 $\EgaShDiff^n_{X/S}$ 表示 $\EgaShDiff^n_{X/S}(\OO_X,\OO_X)$。由（16.8.4），$\EgaShDiff^n_{X/S}$ 可典范地与 $\OO_X$-模 $\PP^n_{X/S}$ 的对偶等同。因此，若 $t$ 是 $\PP^n_{X/S}$ 在某个开集上的截面，$u$ 是对应于 $D$ 的从 $\PP^n_{X/S}$ 到 $\OO_X$ 的同态，则也以 $\langle t,D\rangle$ 表示 $u(t)$。
+
+\egap{16.8.5}
+由（16.7.4），$\PP^n_{X/S}(\F)$ 是 $\OO_X$-双模。这使 $\shHom_{\OO_X}(\PP^n_{X/S}(\F),\G)$ 典范地带有 $\OO_X$-双模结构，从而由（16.8.4.1），$\EgaShDiff^n_{X/S}(\F,\G)$ 也是如此。具体而言，由定义（16.8.1），与 $\PP^n_{X/S}(\F)$ 的左 $\OO_X$-模结构对应的 $\EgaShDiff^n_{X/S}(\F,\G)$ 的左 $\OO_X$-模结构如下。对 $X$ 的每个开集 $U$、每个截面 $a\in\Gamma(U,\OO_X)$ 和每个微分算子 $D:\F|U\to\G|U$，$aD$ 把每个截面 $t\in\Gamma(U,\F)$ 映为 $\Gamma(U,\G)$ 中的截面
+\begin{equation*}
+ (aD)(t)=a(D(t)).\tag{16.8.5.1}
+\end{equation*}
+同样，与 $\PP^n_{X/S}(\F)$ 的右 $\OO_X$-模结构对应的 $\EgaShDiff^n_{X/S}(\F,\G)$ 的右 $\OO_X$-模结构如下。沿用上述记号，$Da$ 把 $t\in\Gamma(U,\F)$ 映为
+\begin{equation*}
+ (Da)(t)=D(at).\tag{16.8.5.2}
+\end{equation*}
+
+\egas{16.8.6}{命题}
+若 $f:X\to S$ 是局部有限表示态射，$\F$ 是有限表示拟凝聚 $\OO_X$-模，$\G$ 是拟凝聚 $\OO_X$-模，则对（16.8.5）所定义的两个结构中的任一个，$\EgaShDiff^n_{X/S}(\F,\G)$ 都是拟凝聚 $\OO_X$-模。
+
+事实上，在所给假设下 $\PP^n_{X/S}(\F)$ 是有限表示拟凝聚 $\OO_X$-模（16.7.4），由（I，1.3.12）即得命题。
+
+\egap{16.8.7}
+从 $\F$ 到 $\G$ 的微分算子（不指定阶数，见（16.8.1））的集合记作 $\EgaOpDiff_{X/S}(\F,\G)$。与（16.8.3）一样，$U\mapsto\EgaOpDiff_{U/S}(\F|U,\G|U)$ 是加法群层，记作 $\EgaShDiff_{X/S}(\F,\G)$。显然，它是递增滤过族 $\EgaShDiff^n_{X/S}(\F,\G)$ 中各子层的并。若 $X$ 拟紧，$\EgaOpDiff_{X/S}(\F,\G)$ 同样是其子群 $\EgaOpDiff^n_{X/S}(\F,\G)$ 的并（16.8.1）。于是 $\EgaShDiff^n_{X/S}(\F,\G)$ 上的 $\OO_X$-双模结构给出 $\EgaShDiff_{X/S}(\F,\G)$ 的 $\OO_X$-双模结构，仍由（16.8.5.1）和（16.8.5.2）具体给出。
+
+注意当 $n\leq m$ 时有交换图
+\begin{equation*}
+\begin{tikzcd}[column sep=large]
+ \shHom_{\OO_X}(\PP^n_{X/S}(\F),\G) \arrow[r,"\sim"] \arrow[d] &
+ \EgaShDiff^n_{X/S}(\F,\G) \arrow[d] \\
+ \shHom_{\OO_X}(\PP^m_{X/S}(\F),\G) \arrow[r,"\sim"] &
+ \EgaShDiff^m_{X/S}(\F,\G).
+\end{tikzcd}
+\tag{16.8.7.1}
+\end{equation*}
+其中水平箭头是同构（16.8.4.1），\transnote{原印第 42 页作（16.8.4.2）。该命题只有公式（16.8.4.1），其两端正是图中水平箭头的两端。据此订正。}左侧竖直箭头来自典范同态 $\PP^m_{X/S}(\F)\to\PP^n_{X/S}(\F)$（16.7.7）。于是对 $X$ 的每个开集 $U$，在
+\[
+ \Gamma(U,\PP^\infty_{X/S}(\F))=\varprojlim_n\Gamma(U,\PP^n_{X/S}(\F))
+\]
+上取射影极限拓扑，其中各 $\Gamma(U,\PP^n_{X/S}(\F))$ 均取离散拓扑。于是 $\Gamma(U,\PP^\infty_{X/S}(\F))$ 成为拓扑 $\Gamma(U,\OO_X)$-双模，从而可以把 $\PP^\infty_{X/S}(\F)$ 看成取值于拓扑交换群范畴的层（$0_{\rm I}$，3.2.6）。于是（G，II，1.11），交换群层归纳系 $\bigl(\shHom_{\OO_X}(\PP^n_{X/S}(\F),\G)\bigr)$ 的极限即从 $\PP^\infty_{X/S}(\F)$ 到 $\G$ 的连续同态的芽层，其中 $\G$ 取离散拓扑。事实上，从 $\Gamma(U,\PP^\infty_{X/S}(\F))$ 到离散群 $\Gamma(U,\G)$ 的连续同态，与群同态 $\Gamma(U,\PP^n_{X/S}(\F))\to\Gamma(U,\G)$ 的归纳系一一对应。因此，（16.8.4）还可以表述为有典范同构
+\[
+ \shHom.\mathrm{cont}_{\OO_X}(\PP^\infty_{X/S}(\F),\G)
+ \xrightarrow{\sim}\EgaShDiff_{X/S}(\F,\G),
+\]
+其中左端表示从 $\PP^\infty_{X/S}(\F)$ 到 $\G$ 的连续同态的芽层。
+
+\egas{16.8.8}{命题}
+设 $\F,\G$ 是两个 $\OO_X$-模，$D:\F\to\G$ 是 $\psi^*(\OO_S)$-模同态，$n\geq0$ 是整数。下列条件等价。
+
+\begin{enumerate}[label=\alph*)]
+\item $D$ 是阶数 $\leq n$ 的微分算子。
+\item 对 $\OO_X$ 在开集 $U$ 上的每个截面 $a$，令 $D_a:\F|U\to\G|U$ 为如下同态：对 $\F$ 在每个开集 $V\subset U$ 上的每个截面 $t$ 有
+\begin{equation*}
+ D_a(t)=D(at)-aD(t).\tag{16.8.8.1}
+\end{equation*}
+则 $D_a$ 是阶数 $\leq n-1$ 的微分算子。
+\item 对 $X$ 的每个开集 $U$、$\OO_X$ 在 $U$ 上的每族 $n+1$ 个截面 $(a_i)_{1\leq i\leq n+1}$，以及 $\F$ 在 $U$ 上的每个截面 $t$，有恒等式
+\begin{equation*}
+ \sum_{H\subset I_{n+1}}(-1)^{|H|}\!
+ \left(\prod_{i\in H}a_i\right)
+ D\!\left(\left(\prod_{i\notin H}a_i\right)t\right)=0,
+ \tag{16.8.8.2}
+\end{equation*}
+其中 $I_{n+1}$ 是 $\mathbf N$ 中的区间 $1\leq i\leq n+1$。
+\end{enumerate}
+
+先证 a) 与 c) 等价。按定义，为证 $D$ 是阶数 $\leq n$ 的微分算子，只须证明对 $X$ 的每个仿射开集 $U$，限制 $D|U:\F|U\to\G|U$ 均如此。另一方面，若 c) 对每个仿射开集成立，便对 $X$ 的每个开集成立。因此可只考虑 $S=\Spec(A)$、$X=\Spec(B)$ 都仿射的情形。沿用（16.8.2）的记号，由该条，条件 a) 谓 $A$-同态 $D':B\otimes_A M\to N$，$D'(b\otimes t)=bD(t)$，在 $\frJ^{n+1}(B\otimes_A M)$ 上为零。由（0，20.4.4），这等价于 $D'$ 在下式的所有元素上为零：
+\[
+ \left(\prod_{i=1}^{n+1}(a_i\otimes1-1\otimes a_i)\right)(1\otimes t),
+ \qquad a_i\in B,\quad t\in M.
+\]
+此元素写成
+\[
+ \sum_{H\subset I_{n+1}}(-1)^{n+1-|H|}
+ \left(\prod_{i\in H}a_i\right)\otimes
+ \left(\left(\prod_{i\notin H}a_i\right)t\right).
+\]
+$D'$ 在其上的值与（16.8.8.2）的左端相差整体因子 $(-1)^{n+1}$。\transnote{原印第 43 页此展开式未印逐项符号，并称 $D'$ 的值就是（16.8.8.2）的左端。原印乘积中选择第二项的次数为 $n+1-|H|$，故补入相应符号。整体符号不影响消失条件。}这就证明了 a) 与 c) 等价。
+
+再证 b) 与 c) 等价。对 $n$ 归纳，$n=0$ 时显然。在条件 b) 中将 $a$ 写作 $a_{n+1}$。由归纳假设，条件 b) 谓对 $\OO_X$ 在 $U$ 上的每族 $n$ 个截面 $(a_i)_{1\leq i\leq n}$，及 $\F$ 在 $U$ 上的每个截面 $t$，有
+\[
+ \sum_{H'\subset I_n}(-1)^{|H'|}\!
+ \left(\prod_{i\in H'}a_i\right)
+ D_{a_{n+1}}\!\left(\left(\prod_{i\notin H'}a_i\right)t\right)=0.
+\]
+这里后一个乘积取遍 $I_n\setminus H'$。将 $D_{a_{n+1}}$ 的定义（16.8.8.1）代入此关系式，立即得到（16.8.8.2）的左端，至多相差一个符号。结论得证。
+
+\egas{16.8.9}{命题}
+若 $D:\F\to\G$ 是阶数 $\leq n$ 的微分算子，$D':\G\to\HH$ 是阶数 $\leq n'$ 的微分算子，则 $D'\circ D:\F\to\HH$ 是阶数 $\leq n+n'$ 的微分算子。
+
+由假设可写 $D=u\circ d^n_{X/S,\F}$、$D'=v\circ d^{n'}_{X/S,\G}$，其中 $u:\PP^n_{X/S}\otimes_{\OO_X}\F\to\G$ 和 $v:\PP^{n'}_{X/S}\otimes_{\OO_X}\G\to\HH$ 是 $\OO_X$-同态。只须证明加法群层同态的复合
+\[
+ \F\xrightarrow{d^n_{X/S,\F}}\PP^n_{X/S}\otimes_{\OO_X}\F
+   \xrightarrow{u}\G\xrightarrow{d^{n'}_{X/S,\G}}\PP^{n'}_{X/S}\otimes_{\OO_X}\G
+\]
+可分解为
+\[
+ \F\xrightarrow{d^{n+n'}_{X/S,\F}}\PP^{n+n'}_{X/S}\otimes_{\OO_X}\F
+ \xrightarrow{w}\PP^{n'}_{X/S}\otimes_{\OO_X}\G,
+\]
+其中 $w$ 是 $\OO_X$-同态。为此只须证明下列引理。
+
+\egas{16.8.9.1}{引理}
+存在唯一的 $\OO_X$-同态
+\begin{equation*}
+ \delta:\PP^{n+n'}_{X/S}\longrightarrow\PP^{n'}_{X/S}(\PP^n_{X/S})
+ =\PP^{n'}_{X/S}\otimes_{\OO_X}\PP^n_{X/S}
+ \tag{16.8.9.2}
+\end{equation*}
+使下图交换：
+\begin{equation*}
+ \begin{tikzcd}[column sep=large,row sep=large]
+ \OO_X\arrow[r,"d^{n+n'}_{X/S}"]\arrow[d,"d^n_{X/S}"']&
+ \PP^{n+n'}_{X/S}\arrow[d,"\delta"]\\
+ \PP^n_{X/S}\arrow[r,"{d^{n'}_{X/S,\PP^n_{X/S}}}"']&
+ \PP^{n'}_{X/S}(\PP^n_{X/S}).
+ \end{tikzcd}
+ \tag{16.8.9.3}
+\end{equation*}
+事实上，将（16.8.9.3）与 $\F$ 作张量积得到交换图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \F\arrow[r,"{d^{n+n'}_{X/S,\F}}"]\arrow[d,"{d^n_{X/S,\F}}"']&
+ \PP^{n+n'}_{X/S}(\F)\arrow[d,"\delta\otimes1"]\\
+ \PP^n_{X/S}(\F)\arrow[r,"{d^{n'}_{X/S,\PP^n_{X/S}(\F)}}"']&
+ \PP^{n'}_{X/S}(\PP^n_{X/S}(\F)).
+\end{tikzcd}
+\]
+另一方面，由定义（16.7.5）即可验证下图交换：
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \PP^n_{X/S}(\F)\arrow[r,"u"]\arrow[d,"{d^{n'}_{X/S,\PP^n_{X/S}(\F)}}"']&
+ \G\arrow[d,"{d^{n'}_{X/S,\G}}"]\\
+ \PP^{n'}_{X/S}(\PP^n_{X/S}(\F))\arrow[r,"1\otimes u"']&
+ \PP^{n'}_{X/S}(\G).
+\end{tikzcd}
+\]
+因此，取 $w$ 为 $\OO_X$-同态的复合
+\[
+ \PP^{n+n'}_{X/S}(\F)\xrightarrow{\delta\otimes1}
+ \PP^{n'}_{X/S}(\PP^n_{X/S}(\F))\xrightarrow{1\otimes u}\PP^{n'}_{X/S}(\G)
+\]
+便解决了问题。
+
+还须证明引理（16.8.9.1）。（16.7.6）保证 $\delta$ 的唯一性，故归结为 $S=\Spec(A)$、$X=\Spec(B)$ 都仿射的情形。置 $\frJ=\frJ_{B/A}$，所求的是典范 $B$-模同态
+\[
+ \varphi:(B\otimes_A B)/\frJ^{n+n'+1}\longrightarrow
+ ((B\otimes_A B)/\frJ^{n'+1})\otimes_B((B\otimes_A B)/\frJ^{n+1}).
+\]
+两端的 $B$-模结构均来自第一个因子 $B$。回顾在右端的张量积中，$(B\otimes_A B)/\frJ^{n'+1}$ 是经由其第二个因子 $B$ 取作右 $B$-模，而 $(B\otimes_A B)/\frJ^{n+1}$ 是经由其第一个因子 $B$ 取作左 $B$-模（16.7.2）。等价地，只须定义一个 $B$-模同态
+\[
+ \varphi_0:B\otimes_A B\longrightarrow
+ ((B\otimes_A B)/\frJ^{n'+1})\otimes_B((B\otimes_A B)/\frJ^{n+1})
+\]
+并证明它在 $\frJ^{n+n'+1}$ 上为零。采用（16.3.7）的记号，可由下式直接定义这样的同态：
+\[
+ \varphi_0(b\otimes b')=\pi_{n'}(b\otimes1)\otimes\pi_n(1\otimes b')
+ \qquad(b,b'\in B).
+\]
+显然 $\varphi_0$ 还是环同态。可以写成
+\[
+\begin{aligned}
+ \varphi_0(b\otimes1-1\otimes b)
+ &={}\pi_{n'}(b\otimes1-1\otimes b)\otimes\pi_n(1\otimes1)\\
+ &\quad+\pi_{n'}(1\otimes b)\otimes\pi_n(1\otimes1)
+       -\pi_{n'}(1\otimes1)\otimes\pi_n(1\otimes b).
+\end{aligned}
+\]
+又有
+\[
+\begin{aligned}
+ \pi_{n'}(1\otimes b)\otimes\pi_n(1\otimes1)
+ &=\pi_{n'}(1\otimes1)b\otimes\pi_n(1\otimes1)\\
+ &=\pi_{n'}(1\otimes1)\otimes b\pi_n(1\otimes1)\\
+ &=\pi_{n'}(1\otimes1)\otimes\pi_n(b\otimes1).
+\end{aligned}
+\]
+最终得到
+\begin{equation*}
+\begin{aligned}
+ \varphi_0(b\otimes1-1\otimes b)
+ &={}\pi_{n'}(b\otimes1-1\otimes b)\otimes\pi_n(1\otimes1)\\
+ &\quad+\pi_{n'}(1\otimes1)\otimes\pi_n(b\otimes1-1\otimes b).
+\end{aligned}
+\tag{16.8.9.4}
+\end{equation*}
+因此 $n+n'+1$ 个形如（16.8.9.4）的项的乘积必为零，因为 $n+1$ 个形如 $\pi_n(b\otimes1-1\otimes b)$ 的项之积为零，$n'+1$ 个形如 $\pi_{n'}(b\otimes1-1\otimes b)$ 的项之积也为零。于是由（0，20.4.4）得到结论。
+
+\egas{16.8.10}{推论}
+层 $\EgaShDiff_{X/S}(\OO_X,\OO_X)$（亦记为 $\EgaShDiff_{X/S}$）典范地具有环层结构，$\EgaShDiff^n_{X/S}$ 构成与此结构相容的递增滤过。
+
+特别地，$\EgaShDiff^0_{X/S}$ 是 $\EgaShDiff_{X/S}$ 的子环层，可典范地与 $\OO_X$ 等同（16.8.1）。公式（16.8.5.1）和（16.8.5.2）表明 $\EgaShDiff_{X/S}$ 的 $\OO_X$-双模结构来自 $\OO_X$ 的截面的左乘和右乘，这里把 $\OO_X$ 看作 $\EgaShDiff_{X/S}$ 的子环层。
+
+\egas{16.8.11}{注记}
+（i）设 $\F=\bigoplus_{\lambda\in L}\F_\lambda$，则显然（16.7.2.1）有
+\[
+ \PP^n_{X/S}(\F)=\bigoplus_{\lambda\in L}\PP^n_{X/S}(\F_\lambda).
+\]
+由于函子 $\F\mapsto\Gamma(U,\F)$ 与任意直和的形成可交换，\transnote{原印第 45 页此句没有限制 $U$。对一般层，任意直和须层化，截面函子与之交换可在拟紧开集（特别是仿射开集）上使用。此处也可直接由 $d^n$ 对各典范含入的自然性及层直和的泛性质得到原结论。}$d^n_{X/S,\F}$ 是在每个 $\F_\lambda$ 上的限制为 $d^n_{X/S,\F_\lambda}:\F_\lambda\to\PP^n_{X/S}(\F_\lambda)$ 的同态。立即推出
+\[
+ \EgaOpDiff^n_{X/S}(\F,\G)=\prod_{\lambda\in L}\EgaOpDiff^n_{X/S}(\F_\lambda,\G),
+\]
+从而（$0_{\rm I}$，3.2.6）也有
+\[
+ \EgaShDiff^n_{X/S}(\F,\G)=\prod_{\lambda\in L}\EgaShDiff^n_{X/S}(\F_\lambda,\G).
+\]
+另一方面，若 $\G=\prod_{\mu\in M}\G_\mu$（$0_{\rm I}$，3.2.6），则有
+\[
+ \Hom_{\OO_X}(\PP^n_{X/S}(\F),\G)
+ =\prod_{\mu\in M}\Hom_{\OO_X}(\PP^n_{X/S}(\F),\G_\mu).
+\]
+每个同态 $u:\PP^n_{X/S}(\F)\to\G$ 与它的各复合
+$u_\mu:\PP^n_{X/S}(\F)\to\G\to\G_\mu$ 所成的族一一对应。于是
+\[
+ \EgaOpDiff^n_{X/S}(\F,\G)=\prod_{\mu\in M}\EgaOpDiff^n_{X/S}(\F,\G_\mu),
+\]
+从而也有
+\[
+ \EgaShDiff^n_{X/S}(\F,\G)=\prod_{\mu\in M}\EgaShDiff^n_{X/S}(\F,\G_\mu).
+\]
+
+（ii）迄今遇到的微分算子 $\F\to\G$，几乎都限于 $\F,\G$ 为有限秩局部自由 $\OO_X$-模的情形。此时由（i），其结构局部归结为层 $\EgaShDiff_{X/S}$ 的结构。下文（16.11）将在一个特殊情形中研究后者。
+% 以下接原印第46页小节16.9。
+
+% EGAIV.4.pdf 物理45／原印46，接（16.8）末。
+\subsection{正则浸入与拟正则浸入}
+\egas{16.9.1}{定义}
+设 $X$ 为赋环空间。若对每个点 $x\in\Supp(\OO_X/\J)$，存在 $x$ 在 $X$ 中的开邻域 $U$ 以及 $\Gamma(U,\OO_X)$ 中生成 $\J|U$ 的正则序列（0，15.2.2）（相应地，拟正则序列（0，15.2.2）），就称 $\OO_X$ 的理想 $\J$ 为\emph{正则的}（相应地，\emph{拟正则的}）。
+
+生成 $\J|U$ 的、由 $\OO_X$ 在 $U$ 上的截面组成的正则序列（相应地，拟正则序列），称为 $\J|U$ 的一个\emph{正则生成系}（相应地，\emph{拟正则生成系}）。
+
+\egas{16.9.2}{定义}
+设 $j:Y\to X$ 是预概形的浸入，$U$ 是 $X$ 的开集，满足 $j(Y)\subset U$ 且 $j$ 是 $Y$ 到 $U$ 的闭浸入。若与 $j$ 对应的 $U$ 的闭子预概形 $j(Y)$ 由 $\OO_U$ 的正则理想（相应地，拟正则理想）定义，就称 $j$ 为\emph{正则浸入}（相应地，\emph{拟正则浸入}）。这个条件与选取的开集 $U$ 无关。
+
+称预概形 $X$ 的子预概形 $Y$ \emph{正则地浸入}（相应地，\emph{拟正则地浸入}）$X$，是说典范包含 $j:Y\to X$ 为正则浸入（相应地，拟正则浸入）。若 $Y$ 是 $X$ 的闭子预概形，$\J$ 是定义 $Y$ 的 $\OO_X$-理想，这等价于说 $\J$ 正则（相应地，拟正则）。
+
+例如，若 $A$ 是整环，$f$ 为 $A$ 的非零元素，则 $\Spec(A)$ 的闭子预概形 $V(f)$（同构于 $\Spec(A/fA)$）正则地浸入 $\Spec(A)$。
+
+每个正则理想均拟正则（0，15.2.2），每个正则浸入均拟正则；反向结论的一种情形见（16.9.11）。
+
+\egas{16.9.3}{命题}
+设 $X$ 是赋环空间，$\J$ 是 $\OO_X$ 的理想，$(f_i)_{1\le i\le n}$ 是生成 $\J$ 的有限个 $\OO_X$ 在 $X$ 上的截面。\transnote{原印第46页前一序列的上界写作 $m$，同条后一序列的长度写作 $n$。原证明要求两序列等长，这里统一以 $n$ 表示。}序列 $(f_i)$ 为拟正则序列（0，15.2.2）的充要条件如下。
+
+（i）各 $f_i$ 在 $\J/\J^2$ 中的典范像构成这个 $\OO_X/\J$-模的一组基。
+
+（ii）典范满同态（16.1.2.2）
+\[
+ \mathbf S^\bullet_{\OO_X/\J}(\J/\J^2)\longrightarrow
+ \mathscr{G}\!r^\bullet_{\J}(\OO_X)
+\]
+是双射。
+
+此外，在上述条件成立时，由 $\J$ 在 $X$ 上的 $n$ 个截面组成的任何生成 $\J$ 的序列 $(f'_i)_{1\le i\le n}$ 都拟正则。
+
+% IV.4 物理46／原印47。
+\emph{证明。}由典范同态（0，15.2.1.1）的定义，命题的两个条件正是（0，15.2.2）中定义的另一表述。最后的断言来自下述事实：若交换环 $A$ 上的模 $M$ 有一组由 $n$ 个元素组成的基，则 $M$ 的每个由 $n$ 个元素组成的生成系都是 $M$ 的基（布尔巴基，《交换代数》，第二章，第3节，定理1的推论5）。
+
+\egas{16.9.4}{推论}
+设 $X$ 是局部赋环空间，$\J$ 是 $\OO_X$ 的理想。$\J$ 为拟正则理想，当且仅当它满足下列条件。
+
+（i）$\J$ 有限型。
+
+（ii）$\J/\J^2$ 是局部自由的 $(\OO_X/\J)$-模。
+
+（iii）典范同态
+\begin{equation}
+ \mathbf S^\bullet_{\OO_X/\J}(\J/\J^2)\longrightarrow\mathscr{G}\!r^\bullet_{\J}(\OO_X)
+ \tag{16.9.4.1}
+\end{equation}
+是双射。
+
+\emph{证明。}必要性立即由（16.9.3）得出。为证充分性，据（16.9.3），只须表明：若对某个 $x\in\Supp(\OO_X/\J)$，存在 $x$ 在 $X$ 中的开邻域 $U$ 及 $\J$ 在 $U$ 上的 $n$ 个截面 $f_i$（$1\le i\le n$），它们在 $\J/\J^2$ 中的典范像构成 $(\J/\J^2)|U$ 作为 $(\OO_X/\J)|U$-模的一组基，则 $x$ 有开邻域 $V\subset U$，使 $f_i|V$ 生成 $\J|V$。事实上，由假设 $\J_x\ne\OO_x$，故 $\J_x$ 包含于 $\OO_x$ 的极大理想中。由于 $\J_x$ 为有限型 $\OO_x$-模，且各 $(f_i)_x$ 在 $\J_x/\J_x^2$ 中的类生成这个 $(\OO_x/\J_x)$-模，中山引理给出 $(f_i)_x$ 生成 $\J_x$。再由 $\J$ 有限型，应用（$0_{\mathrm I}$，5.2.2），即得结论。
+
+\egas{16.9.5}{推论}
+设 $X$ 为局部赋环空间，$\J$ 为 $\OO_X$ 的拟正则理想，$(f_i)_{1\le i\le n}$ 为 $\J$ 在 $X$ 上的截面序列，$x$ 为 $\Supp(\OO_X/\J)$ 中一点。下列条件等价。
+
+a）$x$ 在 $X$ 中有开邻域 $U$，使各 $f_i|U$ 构成 $\Gamma(U,\OO_X)$ 中生成 $\J|U$ 的拟正则序列。
+
+b）各 $(f_i)_x$ 构成 $\J_x$ 的生成系，且其元素个数为所有生成系中最小的。
+
+b$'$）各 $(f_i)_x$ 构成 $\J_x$ 的一个极小生成系。
+
+c）令 $\bar f_i$ 为 $f_i$ 在 $\Gamma(X,\J/\J^2)$ 中的典范像，则各 $(\bar f_i)_x$ 构成 $(\OO_x/\J_x)$-模 $\J_x/\J_x^2$ 的一组基。
+
+\emph{证明。}由假设，$\OO_x$ 是局部环，$\J_x$ 为 $\OO_x$ 的有限型理想，包含于 $\OO_x$ 的极大理想。故 b）、b$'$）、c）的等价性来自中山引理（布尔巴基，《交换代数》，第二章，第3节，第2目，命题5）。据（16.9.3），a）显然蕴涵 c）。另一方面，由（$0_{\mathrm I}$，5.2.2），若 c）成立，因而 b）也成立，则 $x$ 在 $X$ 中有邻域 $U$，使 $(\J/\J^2)|U$ 有常秩 $n$，且 $f_i|U$ 生成 $\J|U$。此时只须在 $U$ 上应用（16.9.3）的最后一条断言。
+
+\egas{16.9.6}{注}
+（i）在（16.9.5）的一般假设下，仅有各 $(\bar f_i)_y$ 对每个 $y\in X$ 都构成 $(\OO_y/\J_y)$-模 $\J_y/\J_y^2$ 的一组基，并不足以保证序列 $(f_i)$ 生成 $\J$。
+% IV.4 物理47／原印48。
+例如取 $X=\Spec(A)$，其中 $A$ 为戴德金环，并令 $\J=\widetilde{\mathfrak I}$，其中 $\mathfrak I$ 为 $A$ 的非主素理想。事实上，令 $x\in X$ 为与 $\mathfrak I$ 对应的点，则在每个异于 $x$ 的点 $y$ 上有 $\J_y/\J_y^2=0$，而 $\J_x/\J_x^2$ 在域 $\OO_x/\J_x$ 上的秩为 $1$；此外 $\J$ 显然是正则理想。
+
+（ii）在（16.9.5）中，即便 $X$ 是预概形，也不能把“拟正则”换成“正则”（参见（16.9.12））。事实上，记 $B$ 为 $\mathbf R$ 上在点 $0$ 处的无穷次可微函数芽所成的环。其极大理想 $\mathfrak m$ 由 $\mathbf R$ 的恒等映射在 $0$ 处的芽 $t$ 生成，而各 $\mathfrak m^k$（$k>0$）的交 $\mathfrak n$ 非零。令 $A$ 为商环 $B[T]/\mathfrak n T B[T]$，令 $f_1,f_2$ 分别为 $B[T]$ 中 $t,T$ 在 $A$ 中的典范像。序列 $(f_1,f_2)$ 在 $A$ 中正则。事实上，$f_1$ 在 $A$ 中不是零因子：若多项式 $P\in B[T]$ 满足 $tP[T]\in\mathfrak n T B[T]$，则 $t$ 乘以 $P$ 的每个系数都属于 $\mathfrak n$，随即知各系数自身均属 $\mathfrak n$，故 $P[T]\in\mathfrak n T B[T]$。\transnote{常数项也须为零：$tP(0)=0$，而坐标芽 $t$ 在 $B$ 中为非零因子。对其余系数 $a$，由 $ta\in\bigcap_{k>0}t^kB$ 并约去 $t$，得 $a\in\mathfrak n$。}因为 $B/tB\simeq\mathbf R$，所以 $A/f_1A$ 同构于多项式环 $\mathbf R[T]$，从而是整环；$f_2$ 在 $A/f_1A$ 中的像等于 $T$，因而不是零因子。这就证明了所说的正则性。然而 $f_2$ 在 $A$ 中是零因子：对每个非零元素 $x\in\mathfrak n$，$x$ 在 $A$ 中的像非零，而 $xT$ 的像为零。因此反序列 $(f_2,f_1)$ 在 $A$ 中不正则。另一方面，理想 $\mathfrak I=f_1A+f_2A$ 不等于 $A$；故若把 a）中的“拟正则”换成“正则”，（16.9.5）的 b）、b$'$）及 c）便不能推出 a）。
+
+\egap{16.9.7}
+若 $X=\Spec(A)$ 是仿射概形，我们称 $A$ 的理想 $\mathfrak I$ 为\emph{正则的}（相应地，\emph{拟正则的}），是说 $\OO_X$ 的理想 $\J=\widetilde{\mathfrak I}$ 正则（相应地，拟正则）。注意这是局部概念，绝不蕴涵存在一个 $\mathfrak I$ 的生成系，在 $A$ 中构成正则序列（相应地，拟正则序列），如（16.9.6，i）的例子所示。不过，若 $A$ 是局部环，这样的生成系确实存在（16.9.5）。
+
+用拟正则浸入的语言，（16.9.4）可表述如下。
+
+\egas{16.9.8}{命题}
+设 $j:Y\to X$ 为预概形态射。$j$ 为拟正则浸入，当且仅当它满足下列条件。
+
+（i）$j$ 是局部有限表示的浸入。
+
+（ii）余法层 $\mathscr{G}\!r^1(j)=\N_{Y/X}$（16.1.2）是局部自由的 $\OO_Y$-模。
+
+（iii）典范同态（16.1.2.2）
+\[
+ \mathbf S^\bullet_{\OO_Y}(\mathscr{G}\!r^1(j))\longrightarrow\mathscr{G}\!r^\bullet(j)
+\]
+是双射。
+
+\emph{证明。}问题在 $Y$ 上是局部的，可以只考虑 $j$ 是 $X$ 的闭子预概形 $Y$ 的典范包含的情形。把 $\mathscr{G}\!r^1(j)$ 和 $\mathscr{G}\!r^\bullet(j)$ 用定义子预概形 $Y$ 的 $\OO_X$-理想 $\J$ 写出（16.1.3，ii），就得到由（16.9.4）到（16.9.8）的上述改述。
+
+\egas{16.9.9}{推论}
+设 $Y$ 是预概形，$X$ 是 $Y$-预概形，$j:Y\to X$ 是 $X$ 的一个 $Y$-截面。于是 $j$ 的第 $n$ 个法不变量 $\A^{(n)}$（16.1.2）是增广 $\OO_Y$-代数（16.1.7）。置 $\A^{(\infty)}=\varprojlim_n\A^{(n)}$。$j$ 为拟正则浸入，当且仅当 $j$ 局部有限表示，并且每个 $y\in Y$ 都有一个坐标环为 $C$ 的仿射开邻域 $U$，使 $\A^{(\infty)}|U$ 作为增广拓扑 $\OO_U$-代数同构于 $\OO_U[[T_1,\ldots,T_n]]$。
+
+\emph{证明。}把底限制到 $y$ 的充分小邻域，可以只考虑 $j$ 为闭浸入的情形（见（16.4.11）的论证）。此时 $\OO_Y$ 等同于商代数 $\OO_X/\J$，而典范满同态 $\OO_X\to\OO_Y$ 有右逆
+% IV.4 物理48／原印49。
+（16.1.7）。故可设 $X=\Spec(B)$ 和 $Y=\Spec(A)$ 都仿射，其中 $B$ 是增广 $A$-代数，且增广理想 $\mathfrak I$ 有限型。这时 $\A^{(n)}$ 等同于 $(B/\mathfrak I^{n+1})^{\sim}$，而 $B/\mathfrak I=A$；推论遂由（0，19.5.4）中 b）和 c）的等价性得出。
+
+注意在所考虑的仿射情形，由（0，19.5.4），$j$ 为拟正则浸入还等价于说 $B$ 对 $\mathfrak I$-预进拓扑为形式光滑的 $A$-代数。
+
+还要注意，只要态射 $X\to Y$ 局部有限型，$j$ 是局部有限表示的浸入这一条件就总是满足（1.4.3，v）。
+
+\egas{16.9.10}{命题}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的子预概形，$j:Y\to X$ 为典范包含，$y$ 为 $Y$ 的一点。
+
+（i）$y$ 在 $X$ 中存在开邻域 $U$，使 $j$ 的限制 $Y\cap U\to U$ 是正则浸入，当且仅当满同态 $\OO_{X,y}\to\OO_{Y,y}$ 的核 $\J_y$ 由 $\OO_{X,y}$ 中元素的一个正则序列生成。
+
+（ii）浸入 $j$ 为正则浸入，当且仅当它为拟正则浸入。
+
+\emph{证明。}（i）可以只考虑 $Y$ 为 $X$ 中由 $\OO_X$ 的凝聚理想 $\J$ 定义的闭子预概形的情形。条件显然必要。反之，设 $\J_y$ 由正则序列 $((s_i)_y)_i$ 生成，其中 $s_i$ 为 $\J$ 在 $y$ 的某个开邻域 $U\subset X$ 上的截面。可以缩小 $U$，使 $s_i$ 生成 $\J|U$（$0_{\mathrm I}$，5.2.2），并形成正则序列（0，15.2.4），从而得到断言。
+
+（ii）拟正则浸入为正则浸入，这由（i）及如下事实得出：在 $\OO_{X,y}$ 中，由极大理想的元素组成的拟正则序列与正则序列是同一类序列（0，15.1.11）。
+
+即使不假设 $X$ 诺特，如果 $\OO_{X,y}\to\OO_{Y,y}$ 的核 $\J_y$ 由 $\OO_{X,y}$ 的一个正则序列生成，我们也称浸入 $j$ \emph{在点 $y$ 正则}。
+
+\egas{16.9.11}{推论}
+设 $X$ 为局部诺特预概形。则 $\OO_X$ 的每个拟正则理想都是正则理想。
+
+\egas{16.9.12}{注}
+（i）注意正则浸入一般并非平坦态射，因而更不必是（6.8.1）意义下的\emph{正则态射}。
+
+（ii）设 $A$ 为诺特局部环。由（16.9.4）和（0，17.1.1）立即得到：$A$ 为正则环，当且仅当它的极大理想 $\mathfrak m$ 拟正则（或正则，因 $A$ 诺特，这是一回事）。一个诺特仿射概形 $X$ 为正则概形，当且仅当对每个闭点 $x\in X$，典范包含 $\Spec(k(x))\to X$ 是正则浸入。
+
+\egas{16.9.13}{命题}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的子预概形，$Y'$ 为 $Y$ 的子预概形，并设典范包含 $j:Y'\to Y$ 是正则浸入。则 $\OO_{Y'}$-模列
+\begin{equation}
+ 0\longrightarrow j^*(\N_{Y/X})\longrightarrow\N_{Y'/X}
+ \longrightarrow\N_{Y'/Y}\longrightarrow0
+ \tag{16.9.13.1}
+\end{equation}
+% IV.4 物理49／原印50。
+正合；此外，对于每个 $x\in X$，存在 $x$ 的一个开邻域 $U$，使（16.9.13.1）的各同态在 $U$ 上的限制形成分裂的正合列。\transnote{原印的量词是 $x\in X$。各层定义在 $Y'$ 上，限制于 $U$ 意指限制于 $U\cap Y'$。下文用余法层局部自由，直接证明的是每个 $x\in Y'$ 附近的分裂性；若 $Y'$ 在 $X$ 中闭，外部点可取与 $Y'$ 不交的邻域。对于一般局部闭 $Y'$，该论证未处理其闭包中不属于 $Y'$ 的点，原量词保留待核。}
+
+先证明下列引理。
+
+\egas{16.9.13.2}{引理}
+设 $A$ 为环，$\mathfrak I$ 为 $A$ 的理想，$A'=A/\mathfrak I$，$(f_i)_{1\le i\le r}$ 为 $A$ 中的一个 $A'$-正则序列。置
+\[
+ \mathfrak K=\sum_i f_i A,\qquad \mathfrak L=\mathfrak I+\mathfrak K,\qquad
+ \mathfrak K'=\sum_i f_i A',
+\]
+则 $C=A/\mathfrak L$ 同构于 $A'/\mathfrak K'$。对每个整数 $n>0$ 和每个整数 $N\geq n$ 都有
+\begin{equation}
+ \mathfrak I\cap\mathfrak K^n
+   =\mathfrak I\mathfrak K^n+(\mathfrak I\cap\mathfrak K^N).
+ \tag{16.9.13.3}
+\end{equation}
+
+\emph{证明。}显然，只须证明左边的每个元素属于右边。逐次对指数应用归纳，即可归结为 $N=n+1$ 的情形。（16.9.13.3）左边的元素属于 $\mathfrak K^n$，因此可写作 $P(f_1,\ldots,f_r)$，其中 $P\in A[T_1,\ldots,T_r]$ 是 $n$ 次齐次多项式。令 $f'_i$ 为 $f_i$ 在 $A'$ 中的典范像，则 $P(f_1,\ldots,f_r)\in\mathfrak I$ 意味着 $P(f'_1,\ldots,f'_r)=0$。由于 $P(f'_1,\ldots,f'_r)\in\mathfrak K'^{\,n}$，其在 $\mathfrak K'^{\,n}/\mathfrak K'^{\,n+1}$ 中的典范像为零。而 $(f_i)$ 为 $A'$-正则序列这一假设蕴涵典范同态
+\[
+ \mathbf S_C^n(\mathfrak K'/\mathfrak K'^2)\longrightarrow
+ \mathfrak K'^{\,n}/\mathfrak K'^{\,n+1}
+\]
+是双射（0，15.1.9），故 $P$ 的系数都属于 $\mathfrak L=\mathfrak I+\mathfrak K$。于是立得
+$P(f_1,\ldots,f_r)\in\mathfrak I\mathfrak K^n+\mathfrak K^{n+1}$。再利用 $P(f_1,\ldots,f_r)\in\mathfrak I$，最终得到
+$P(f_1,\ldots,f_r)\in\mathfrak I\mathfrak K^n+(\mathfrak I\cap\mathfrak K^{n+1})$，引理得证。
+
+将（16.9.13.3）两边模去 $\mathfrak I\mathfrak K^n$，可见对 $N\geq n$ 的这些等式蕴涵
+\begin{equation}
+ (\mathfrak I\cap\mathfrak K^n)/(\mathfrak I\mathfrak K^n)
+ \ \subset\ \bigcap_{N\geq n}\bigl[\mathfrak K^N\cdot
+                (A/(\mathfrak I\mathfrak K^n))\bigr].
+ \tag{16.9.13.4}
+\end{equation}
+由此得到如下推论。
+
+\egas{16.9.13.5}{推论}
+设（16.9.13.2）的假设成立，又设环 $A$ 诺特，且 $\mathfrak K$ 包含于 $A$ 的雅各布森根中。则对每个整数 $n>0$ 有
+\begin{equation}
+ \mathfrak I\cap\mathfrak K^n=\mathfrak I\mathfrak K^n.
+ \tag{16.9.13.6}
+\end{equation}
+
+\emph{证明。}由于 $A/(\mathfrak I\mathfrak K^n)$ 是有限型 $A$-模，此时（16.9.13.4）右边为零（布尔巴基，《交换代数》，第三章，第3节，第3目，命题6）。
+
+特别地，在（16.9.13.6）中取 $n=2$，并注意
+$\mathfrak L^2=\mathfrak I^2+\mathfrak I\mathfrak K+\mathfrak K^2
+=\mathfrak I\mathfrak L+\mathfrak K^2$。由于 $\mathfrak I\mathfrak L\subset\mathfrak L^2$，得
+\[
+ \mathfrak I\cap\mathfrak L^2
+ =\mathfrak I\mathfrak L+(\mathfrak I\cap\mathfrak K^2)
+ =\mathfrak I\mathfrak L+\mathfrak I\mathfrak K^2
+ =\mathfrak I\mathfrak L,
+\]
+即
+\begin{equation}
+ \mathfrak I\cap\mathfrak L^2=\mathfrak I\mathfrak L.
+ \tag{16.9.13.7}
+\end{equation}
+也可以说，典范同态 $\mathfrak I/(\mathfrak I\mathfrak L)\to(\mathfrak I+\mathfrak L^2)/\mathfrak L^2$ 是双射。
+
+这些引理证毕，现在证明（16.9.13）的第一项断言。
+% IV.4 物理50／原印51。
+显然，只须证明（16.9.13.1）中各层在任一点 $x\in Y'$ 的茎所成的列正合。置 $A=\OO_{X,x}$，可写 $\OO_{Y,x}=A'=A/\mathfrak I$，其中 $\mathfrak I$ 是包含于 $A$ 的极大理想中的理想；再写 $\OO_{Y',x}=A'/\mathfrak K'$，其中 $\mathfrak K'$ 由 $A'$ 的一个 $A'$-正则序列生成。后者各元素又是 $A$ 中属于极大理想的一个 $A'$-正则序列的元素之像。若 $\mathfrak K$ 为这些提升元素所生成的理想，且 $\mathfrak L=\mathfrak I+\mathfrak K$，则有 $\OO_{Y',x}=A/\mathfrak L$。此时可应用（16.9.13.5），故典范同态
+$\mathfrak I/(\mathfrak I\mathfrak L)\to(\mathfrak I+\mathfrak L^2)/\mathfrak L^2$ 为双射。这就表明列
+\[
+ 0\longrightarrow\mathfrak I/(\mathfrak I\mathfrak L)
+ \longrightarrow\mathfrak L/\mathfrak L^2
+ \longrightarrow(\mathfrak L/\mathfrak I)/(\mathfrak L/\mathfrak I)^2
+ \longrightarrow0
+\]
+正合（见（16.2.7）的证明），而这列中的模恰为（16.9.13.1）中各层在 $x$ 的茎。第二项断言来自 $\N_{Y'/Y}$ 是局部自由的 $\OO_{Y'}$-模（16.9.8）以及布尔巴基《代数》第二章第三版，第1节，第11目，命题21。
+
+% IV.4 物理50／原印51；紧接（16.9.13）证明末。
+\subsection{微分光滑态射}
+\begingroup
+\newcommand{\egaiGr}{\mathscr{G}\!r}
+\newcommand{\egaiDiff}{\mathscr{D}\!\mathit{iff}}
+\newcommand{\egaiP}{\boldsymbol p}
+\newcommand{\egaiQ}{\boldsymbol q}
+\newcommand{\egaiR}{\boldsymbol r}
+
+\egas{16.10.1}{定义}
+若预概形态射 $f:X\to S$ 满足下列条件，则称 $f$ \emph{微分光滑}（或称 $X$ 在 $S$ 上微分光滑）。
+
+（i）$\Omega^1_{X/S}$ 是局部投射的 $\OO_X$-模，即 $X$ 的每一点都有仿射开邻域 $U$，使 $\Gamma(U,\Omega^1_{X/S})$ 是投射的 $\Gamma(U,\OO_X)$-模（未必为有限型）。
+
+（ii）典范同态（16.3.1.1）
+\[
+ \mathbf S^\bullet_{\OO_X}(\Omega^1_{X/S})\longrightarrow
+ \egaiGr_\bullet(\PP_{X/S})
+\]
+为双射。
+
+特别地，若 $\Omega^1_{X/S}$ 局部自由且秩有限，则各 $\PP^n_{X/S}$ 都是有限秩局部自由 $\OO_X$-模，因为它们是这类模的逐次扩张。
+
+若 $x$ 在 $X$ 中有开邻域 $U$ 使 $f|U$ 微分光滑，则称 $f$ \emph{在点 $x\in X$ 处微分光滑}（或称 $X$ 在点 $x$ 处在 $S$ 上微分光滑）。
+
+后面将看到（17.12.4），光滑态射是微分光滑的，这说明了上述术语的由来；逆命题却不成立。事实上，单态射 $f:X\to S$ 是微分光滑的，因为由（I，5.3.8）有 $\Omega^1_{X/S}=0$，从而满同态（16.3.1.1）显然为双射。但单态射甚至未必平坦，更未必光滑。这里仅指出下述命题。
+
+\egas{16.10.2}{命题}
+设 $A$ 为环，$B$ 为对离散拓扑形式光滑的 $A$-代数（0，19.3.1）。则 $\Spec(B)$ 在 $\Spec(A)$ 上微分光滑。
+
+事实上，此时对离散拓扑，$B\otimes_A B$ 是形式光滑的 $B$-代数（对于两个典范同态 $B\to B\otimes_A B$，即 $b\mapsto b\otimes1$ 和 $b\mapsto1\otimes b$，结论均成立），见（0，19.3.5，iii）。
+% IV.4 物理51／原印52，承（16.10.2）证明。
+故 $B\otimes_A B$ 也是对离散拓扑形式光滑的 $A$-代数（0，19.3.5，ii）。置 $\mathfrak I=\mathfrak I_{B/A}$，由此可知 $B\otimes_A B$ 还是对 $\mathfrak I$-预进拓扑形式光滑的 $A$-代数（0，19.3.8）。又依假设 $B=(B\otimes_A B)/\mathfrak I$ 是对离散拓扑形式光滑的 $A$-代数，故命题由（0，19.5.4）中 a）与 b）的等价性得出。
+
+\egas{16.10.3}{命题}
+态射 $f:X\to S$ 微分光滑的充要条件为，对每个 $x\in X$，都存在 $x$ 的仿射开邻域 $U$，其环为 $A$，使得增广拓扑 $A$-代数 $\Gamma(U,\PP^\infty_{X/S})$ 同构于如下完备化代数 $\widehat B$。这里 $B=\mathbf S_A(V)$，$V$ 是投射 $A$-模，而 $B$ 配备 $B^+$-预进拓扑（$B^+$ 为增广理想）。若 $\Omega^1_{X/S}$ 局部自由且秩有限，则可用形式幂级数代数 $A[[T_1,\ldots,T_n]]$ 代替 $\widehat B$。
+
+微分光滑态射这一概念在 $X$ 上显然是局部的，故可限于 $S=\Spec(B)$、$X=\Spec(C)$ 的情形。通过第一个因子把 $C\otimes_B C$ 看作 $C$-代数。置 $\mathfrak I=\mathfrak I_{C/B}$，赋予 $C\otimes_B C$ 以 $\mathfrak I$-预进拓扑。由于 $(C\otimes_B C)/\mathfrak I=C$ 对离散拓扑显然是形式光滑的 $C$-代数，可以对拓扑 $C$-代数 $C\otimes_B C$ 及其理想 $\mathfrak I$ 应用（0，19.5.4）中 b）与 c）的等价性。$\Gamma(U,\PP^\infty_{X/S})$ 上的拓扑显然就是此环的射影极限拓扑（16.1.11）。
+
+应注意，（16.10.3）陈述中的整数 $n$ 就是 $\Omega^1_{X/S}$ 在 $x$ 处的秩。后面将看到（17.13.5），当 $f$ 微分光滑且局部有限型时，$n$ 还等于纤维 $f^{-1}(f(x))$ 在点 $x$ 处的维数。
+
+\egas{16.10.4}{命题}
+设 $f:X\to S$、$g:S'\to S$ 为两个态射，置 $X'=X\times_S S'$、$f'=f_{(S')}:X'\to S'$。
+
+（i）若 $f$ 微分光滑，则 $f'$ 也微分光滑。
+
+（ii）反过来，设 $g$ 忠实平坦且拟紧。若 $f'$ 微分光滑且 $\Omega^1_{X'/S'}$ 是有限型 $\OO_{X'}$-模，则 $f$ 微分光滑且 $\Omega^1_{X/S}$ 是有限型 $\OO_X$-模。
+
+事实上，若 $f$ 微分光滑，则各 $\egaiGr_n(\PP_{X/S})$ 都是平坦 $\OO_X$-模。故由（16.4.6），同态
+\[
+ \egaiGr_n(\PP_{X/S})\otimes_{\OO_X}\OO_{X'}\longrightarrow
+ \egaiGr_n(\PP_{X'/S'})
+\]
+对每个 $n$ 都是双射。于是由图（16.2.1.3）的交换性及定义（16.10.1），得 $f'$ 微分光滑。\transnote{原印引（16.2.1.3），该编号是分次代数之间的双同态。将它同对称代数的同态放在一起所得的交换图编号为（16.2.1.4）。}
+另一方面，若 $g$ 忠实平坦且拟紧，也由（16.4.6）知上述同态对每个 $n$ 都为双射。现设 $f'$ 微分光滑且 $\Omega^1_{X'/S'}$ 秩有限。由于典范投影 $X'\to X$ 忠实平坦且拟紧，先由（2.5.2）得 $\Omega^1_{X/S}$ 是有限秩局部自由 $\OO_X$-模，再由（2.2.7）得典范同态（16.3.1.1）为双射，故 $f$ 微分光滑。
+
+\egas{16.10.5}{命题}
+局部有限型态射 $f:X\to S$ 微分光滑的充要条件是对角浸入 $\Delta_f:X\to X\times_S X$ 拟正则。
+
+% IV.4 物理52／原印53，（16.10.5）证明。
+问题是局部的，故可限于 $S$、$X$ 仿射的情形，于是 $X\times_S X$ 的对角子预概形是闭的。$f$ 局部有限型的假设蕴含 $\Delta_f$ 局部有限表示（1.4.3.1），故 $X\times_S X$ 的对角子预概形由有限型理想层 $\J$ 定义，而 $\Omega^1_{X/S}=\J/\J^2$ 是有限型 $\OO_X$-模。比较（16.10.1）和（16.9.4）中的条件立即得证。
+
+\egas{16.10.6}{注}
+设 $f:X\to S$ 为使 $\OO_X$-模 $\Omega^1_{X/S}$ 局部自由且秩有限的态射。由（0，20.4.7），每个 $x\in X$ 都有开邻域 $U$，使得存在 $\OO_X$ 在 $U$ 上的有限截面族 $(z_\lambda)_{\lambda\in L}$，其中 $(dz_\lambda)_{\lambda\in L}$ 是 $\Gamma(U,\OO_X)$-模 $\Gamma(U,\Omega^1_{X/S})$ 的一组基。
+
+\Needspace{6\baselineskip}
+\subsection{微分光滑的 \texorpdfstring{$S$}{S}-预概形上的微分算子}
+\egap{16.11.1}
+设 $f:X\to S$ 为态射，$U$ 为 $X$ 的开集，$(z_\lambda)_{\lambda\in L}$ 为 $\OO_X$ 在 $U$ 上的一族截面，并设诸 $dz_\lambda$ 生成 $\Omega^1_{X/S}|U=\Omega^1_{U/S}$。设 $m$ 为整数或符号 $\infty$。对每个 $\lambda$ 置
+\begin{equation}
+ \zeta_\lambda=\delta z_\lambda=d^m z_\lambda-z_\lambda
+ \in\Gamma(U,\PP^m_{X/S}). \tag{16.11.1.1}
+\end{equation}
+另一方面，使用分析学中的通常记号。对于任一 $\egaiP=(p_\lambda)\in\mathbf N^{(L)}$（只有有限多个 $p_\lambda$ 非零），置
+\begin{equation}
+ |\egaiP|=\sum_\lambda p_\lambda,\qquad \egaiP!=\prod_\lambda(p_\lambda!).
+ \tag{16.11.1.2}
+\end{equation}
+\begin{equation}
+ \binom{\egaiP}{\egaiQ}=\frac{\egaiP!}{\egaiQ!(\egaiP-\egaiQ)!}
+ \qquad(\egaiP,\egaiQ\in\mathbf N^{(L)},\ \egaiQ\le\egaiP).
+ \tag{16.11.1.3}
+\end{equation}
+约定当 $\egaiQ\nleq\egaiP$ 时 $\binom{\egaiP}{\egaiQ}=0$。另置
+\begin{equation}
+ z^{\egaiP}=\prod_\lambda(z_\lambda)^{p_\lambda},\qquad
+ \zeta^{\egaiP}=\prod_\lambda(\zeta_\lambda)^{p_\lambda}. \tag{16.11.1.4}
+\end{equation}
+在这些记号下有
+\begin{equation}
+ d^m(z^{\egaiP})=(d^m(z))^{\egaiP}=(\zeta+z)^{\egaiP}
+   =\sum_{\egaiQ\le\egaiP}\binom{\egaiP}{\egaiQ}
+      z^{\egaiP-\egaiQ}\zeta^{\egaiQ}, \tag{16.11.1.5}
+\end{equation}
+\begin{equation}
+ \zeta^{\egaiP}=(d^m z-z)^{\egaiP}
+ =\sum_{\egaiQ\le\egaiP}(-1)^{|\egaiP-\egaiQ|}
+   \binom{\egaiP}{\egaiQ}z^{\egaiP-\egaiQ}d^m(z^{\egaiQ}).
+ \tag{16.11.1.6}
+\end{equation}
+
+因为诸 $dz_\lambda$ 生成 $\Omega^1_{U/S}$，且是诸 $\delta z_\lambda$ 的像，而典范同态（16.3.1.1）为满射，故当 $m$ 有限时，诸 $\delta z_\lambda$ 生成 $\OO_U$-代数 $\PP^m_{U/S}$（布尔巴基，《交换代数》，第III章，§2，第8目，定理1的推论2）。于是 $|\egaiP|\le m$ 的诸 $\zeta^{\egaiP}$ 生成 $\OO_U$-模 $\PP^m_{U/S}$。所以微分算子 $D\in\operatorname{Diff}^m_{U/S}$ 完全由 $|\egaiP|\le m$ 时各 $\langle\zeta^{\egaiP},D\rangle$ 的值决定。由（16.11.1.5）和（16.11.1.6），这也等于说，它完全由 $|\egaiP|\le m$ 时各 $\langle d^m(z^{\egaiP}),D\rangle=D(z^{\egaiP})$ 的值决定。
+% IV.4 物理53／原印54，承（16.11.1）。
+确切地说，由（16.11.1.5）得
+\begin{equation}
+ D(z^{\egaiP})=\langle d^m(z^{\egaiP}),D\rangle
+ =\sum_{\egaiQ\le\egaiP}\binom{\egaiP}{\egaiQ}
+   \langle\zeta^{\egaiQ},D\rangle z^{\egaiP-\egaiQ}.
+ \tag{16.11.1.7}
+\end{equation}
+\transnote{原印求和号内配对的第一项为 $\zeta^{\egaiP}$。按（16.11.1.5）逐项配对，该指数须为求和指标 $\egaiQ$，上式依此订读。}
+
+\egas{16.11.2}{定理}
+设 $f:X\to S$ 为态射，$U$ 为 $X$ 的开集，$(z_\lambda)_{\lambda\in L}$ 为 $\OO_X$ 在 $U$ 上的一族截面，且族 $(dz_\lambda)_{\lambda\in L}$ 生成 $\Omega^1_{X/S}|U=\Omega^1_{U/S}$。下列条件等价。
+
+a）$f|U$ 微分光滑，且 $(dz_\lambda)$ 是 $\OO_U$-模 $\Omega^1_{U/S}$ 的一组基。
+
+b）存在一族从 $\OO_U$ 到自身的微分算子 $(D_{\egaiP})_{\egaiP\in\mathbf N^{(L)}}$，满足
+\begin{equation}
+ D_{\egaiP}(z^{\egaiQ})=\binom{\egaiQ}{\egaiP}z^{\egaiQ-\egaiP}
+ \qquad(\egaiP,\egaiQ\in\mathbf N^{(L)}). \tag{16.11.2.1}
+\end{equation}
+\transnote{若 $\egaiP\nleq\egaiQ$，上式右端按前述约定为零，无须定义负指数幂。}
+
+此外，若这些条件成立，族 $(D_{\egaiP})$ 由（16.11.2.1）唯一决定，并满足
+\begin{equation}
+ D_{\egaiP}\circ D_{\egaiQ}=D_{\egaiQ}\circ D_{\egaiP}
+  =\frac{(\egaiP+\egaiQ)!}{\egaiP!\egaiQ!}D_{\egaiP+\egaiQ}
+ \qquad(\egaiP,\egaiQ\in\mathbf N^{(L)}). \tag{16.11.2.2}
+\end{equation}
+最后，若 $L$ 有限，则对每个整数 $m$，$|\egaiP|\le m$ 的诸 $D_{\egaiP}$ 是 $\OO_U$-模 $\egaiDiff^m_{U/S}$ 的一组基。换言之，$U$ 上每个阶数 $\le m$ 的微分算子都唯一写成
+\[
+  D=\sum_{|\egaiP|\le m}a_{\egaiP}D_{\egaiP},
+\]
+其中各 $a_{\egaiP}$ 为 $\OO_X$ 在 $U$ 上的截面。
+
+先注意，由（16.11.1.6）和（16.11.1.5），立即可验（16.11.2.1）等价于
+\begin{equation}
+ \langle\zeta^{\egaiP},D_{\egaiQ}\rangle=\delta_{\egaiP\egaiQ}
+ \qquad\text{（克罗内克符号）}.\tag{16.11.2.3}
+\end{equation}
+满足这些关系的族 $(D_{\egaiP})$ 的存在，首先蕴含（取 $|\egaiP|=1$）诸 $dz_\lambda$ 线性无关，从而组成 $\OO_U$-模 $\Omega^1_{U/S}$ 的一组基。其次，对每个整数 $m\ge1$，由（16.11.2.3）同样推出 $|\egaiP|\le m$ 的诸 $\zeta^{\egaiP}$ 线性无关。因此，典范同态（16.3.1.1）为单射，故为双射。这就证明了 b）蕴含 a）。
+
+反过来，由定义（16.10.1）立即可得逆向的蕴含。事实上，$|\egaiP|\le m$ 的诸 $\zeta^{\egaiP}$ 组成 $\PP^m_{U/S}$ 的一组基，故存在唯一的同态族 $u_{\egaiQ,m}:\PP^m_{U/S}\to\OO_U$（$|\egaiQ|\le m$），使得当 $|\egaiP|\le m$、$|\egaiQ|\le m$ 时都有 $\langle\zeta^{\egaiP},u_{\egaiQ,m}\rangle=\delta_{\egaiP\egaiQ}$。对给定的 $\egaiQ$，对应于各 $u_{\egaiQ,m}$（$m\ge|\egaiQ|$）的微分算子都等同于同一个算子 $D_{\egaiQ}$。这便证明 a）蕴含 b），并同时证明族 $(D_{\egaiP})$ 唯一确定，而且若 $L$ 有限，则 $|\egaiP|\le m$ 的 $D_{\egaiP}$ 组成 $\PP^m_{U/S}$ 的对偶 $\egaiDiff^m_{U/S}$ 的一组基。最后，计算（16.11.2.2）中的三个算子作用于各 $z^{\egaiR}$ 时的值，再利用 $|\egaiR|\le m$ 的诸 $\zeta^{\egaiR}$ 生成 $\PP^m_{U/S}$ 这一事实，立即得到该关系式。
+
+% IV.4 物理54／原印55，止于16.12节题之前。
+\egas{16.11.3}{注}
+（i）由（16.11.2.2），各 $D_{\egaiP}$ 两两可交换。这当然不蕴含 $\OO_U$-代数 $\egaiDiff_{U/S}$ 是交换的，因为只有在零阶时，$D_{\egaiP}$ 才同乘以 $\OO_U$ 的各个截面的算子可交换。\transnote{原印在本句末写作 $n=0$，本注未另设 $n$。此处按算子的阶数读作 $|\egaiP|=0$。}
+
+（ii）满足 $|\egaiP|=1$ 的多重指标是各 $\varepsilon_\lambda=(\varepsilon_{\lambda\mu})_{\mu\in L}$，其中 $\mu\ne\lambda$ 时 $\varepsilon_{\lambda\mu}=0$，而 $\varepsilon_{\lambda\lambda}=1$。若 $L$ 有限，算子 $D_{\varepsilon_\lambda}$ 就是（16.5.7）中引入的 $S$-导子 $D_i$。应注意，一般情形与经典分析不同，任意阶的微分算子未必能写成诸 $D_i$ 的幂的线性组合（参见16.12）。
+
+（iii）对每个整数 $r\ge1$，可以定义一个态射“直到 $r$ 阶微分光滑”。只须把（16.10.1）的条件（ii）换成如下条件：对于每个 $m\le r$，同态
+\[
+ \mathbf S^m_{\OO_X}(\Omega^1_{X/S})\longrightarrow\egaiGr_m(\PP_{X/S})
+\]
+为双射。（16.11.2）的论证说明，在条件 a）中把“微分光滑”换成“直到 $r$ 阶微分光滑”后，所得条件与如下的 b）等价：在 b）中只取满足 $|\egaiP|\le r$、$|\egaiQ|\le r$ 的 $\egaiP,\egaiQ\in\mathbf N^{(L)}$。
+\endgroup
+
+% EGA IV.4，PDF 物理54／原印55。紧接（16.11.3，iii）。
+\subsection{特征零的情形：微分光滑态射的雅可比判据}
+\egap{16.12.1}
+设 $p$ 为零或为素数。若对 $X$ 的每个仿射开集 $U$，环
+$\Gamma(U,\OO_X)$ 均具有特征 $p$（0，21.1.1），就称预概形 $X$ 具有特征 $p$。
+由（0，21.1.3）可知，$X$ 具有特征零的充要条件是，对 $X$ 的每个\emph{闭点} $x$，剩余域 $k(x)$ 的特征均为零；亦即，$X$ 可以赋予一个 $\mathbf Q$-预概形结构（这个结构必定唯一）。\transnote{原印确写“$X$ 的每个闭点”。对任意预概形，（0，21.1.3）给出的是在\emph{每个仿射开集的闭点}上检验的判据；若 $X$ 拟紧，检验 $X$ 的闭点也足够，因为每个非空闭子集含有 $X$ 的闭点。一般情形可取定义在正特征域上的非空而无闭点的概形，此时原句的闭点条件自动成立。构造见本版校勘记录（16.12.1）。这里“环具有特征零”沿用（0，21.1.1）所作的特殊约定，即该环是 $\mathbf Q$-代数。}
+
+\egas{16.12.2}{定理}
+设 $X$ 为特征零的预概形，$f:X\to S$ 为态射。若 $\Omega^1_{X/S}$ 为局部自由的 $\OO_X$-模（无须是有限型），则 $f$ 微分光滑。
+
+这个问题在 $X$ 上是局部的，故可设有一族 $\OO_X$ 在 $X$ 上的截面 $(z_\lambda)$，使得 $(dz_\lambda)$ 是 $\OO_X$-模 $\Omega^1_{X/S}$ 的一组基。\transnote{原印在此直接取微分组成的基。（16.10.6）给出这一取基步骤时，明确假设秩有限；（16.11.3，iii）的有限阶判据仍使用给定的截面族。任意秩的结论可用一般局部自由基的对偶导子在对角理想的分次商上逐项取系数证明，详见本版校勘记录（16.12.2）。}为应用判据（16.11.2），只须注意算子
+\[
+ D_{\mathbf p}=(\mathbf p !)^{-1}\prod_\lambda D_\lambda^{p_\lambda}
+\]
+满足关系（16.11.2.1），其中 $D_\lambda$ 为与基 $(dz_\lambda)$ 对应的坐标线性形式。这些关系是 $D_\lambda$ 均为导子这一事实的推论。
+
+\egap{16.12.3}
+若舍弃“$X$ 的特征为零”这一假设，上述定理便不再成立。例如，设 $S=\Spec(k)$，其中 $k$ 为特征 $p>0$ 的域，并设 $X=\Spec(K)$，其中 $K=k(\alpha)$，$\alpha\notin k$ 而 $\alpha^p\in k$。立即可验，
+% PDF 物理55／原印56页页首，续（16.12.3）。
+$\Omega^1_{X/S}$ 的秩为 $1$，且态射 $X\to S$ 到 $p-1$ 阶为止是微分光滑的（16.11.3，iii），但到 $p$ 阶为止并非如此。另一方面，（16.12.2）的证明表明，若 $\Omega^1_{X/S}$ 局部自由，而且 $n!\,1_{\OO_X}$ 在 $\Gamma(X,\OO_X)$ 中可逆，则 $X$ 在 $S$ 上到 $n$ 阶为止是微分光滑的。
+\end{document}

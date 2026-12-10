@@ -1,0 +1,90 @@
+{
+  "edition": 44,
+  "parent_head": "695db9e44bd0225f895dea95704110f82aa03937",
+  "previous_tex_sha256": "27629b95a0aaf1223052ab4af671ed2af4352281be189c65f9dffa5312766d87",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 55,
+    "printed_page": 56,
+    "description": "下一处是第四章第四分册物理第55页（原印第56页）第17节“光滑态射、非分歧态射与平展态射”的节题与导言，继为第17.1小节和定义（17.1.1）及其映射（17.1.1.1）。"
+  },
+  "full_translation_complete": false,
+  "completed": "本版从第四章第三分册第13节节题译至第15节末与书末，继译第四分册卷首、第16节导言及十二个小节，止于（16.12.3）末。第三章第二分册三页卷首逐页补译。",
+  "source_ranges": [
+    {
+      "file": "archive_20261121/03_sources/EGAIV.3.pdf",
+      "physical": [
+        186,
+        254
+      ],
+      "printed": [
+        187,
+        255
+      ],
+      "end": "原目录及1964年11月15日收稿日期"
+    },
+    {
+      "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+      "physical": [
+        1,
+        55
+      ],
+      "printed_body": [
+        5,
+        56
+      ],
+      "end": "第16.12.3条末"
+    },
+    {
+      "file": "archive_20261121/03_sources/EGAIII.2.pdf",
+      "physical": [
+        1,
+        3
+      ],
+      "end": "第一版、缴存与版权页"
+    }
+  ],
+  "outputs": {
+    "section13-15": {
+      "pages": 73,
+      "new_content_physical_pages": {
+        "section13-15": [
+          5,
+          73
+        ]
+      },
+      "pdf_sha256": "92c54de5506b199af566ab435e30064c34a237cab8681f52581668fa94dcae72",
+      "tex_sha256": "221d169a5b92d42ab85f6bdf5af46a17998aeb027ec6a2fc5c97fb6c80fc5135"
+    },
+    "section16": {
+      "pages": 60,
+      "new_content_physical_pages": {
+        "section16": [
+          5,
+          60
+        ]
+      },
+      "pdf_sha256": "b949ef157a131eef0fdaed87be236018d55a997473c3944a9770b283f21cfb2f",
+      "tex_sha256": "9f4aab0f725b348c4918a61d24ba438fd868793e723a3adf9e9418effdf12477"
+    },
+    "main": {
+      "pages": 1832,
+      "new_content_physical_pages": {
+        "section13-15": [
+          1426,
+          1496
+        ],
+        "section16": [
+          1497,
+          1552
+        ]
+      },
+      "pdf_sha256": "87363d035575b665ec29e987aa43de5971967434791900ac8f04ece868d599af",
+      "tex_sha256": "9265726085998121c4b24479fee9935a21634b5026b4c56d963b3c94208488a4"
+    }
+  },
+  "initial_main": "9b56854c4de5d027e3c7c2c55207852a7a959c9e",
+  "section12_recovery": "a244e48f42ba7b9babe36511097f1a46b50563da",
+  "earlier_pending_seen": "第33版待推包的17项均与正式树一致；先前已保存的第13至15节与卷末稿已接入。",
+  "open_questions": "PENDING_ISSUES.md"
+}
