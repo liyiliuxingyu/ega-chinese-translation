@@ -1,0 +1,882 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第四分册：亚纯函数与伪态射}}
+\title{代数几何基础\\[.8em]第四章第四分册：亚纯函数与伪态射}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第四十八版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{19}
+\head{第四章第四分册　概形与概形态射的局部研究（完）}
+\renewcommand{\newscope}{IV-20}
+% EGA IV.4，原印225页／PDF物理224页，紧接（19.9.9）末。
+\section{亚纯函数与伪态射}
+\setcounter{subsection}{-1}
+\subsection{导言}
+第20、21节的大部分概念与结果直接承接第一章，甚少依赖第二至第四章。例外是偶尔用到深度与正则局部环的概念（20.6，21.11，21.13，21.15），在（20.4）、（21.12）中用到 Zariski 的“主定理”，及在（20.6）、（21.15）中用到横截正则浸入的性质。
+% 原印226页／PDF物理225页。
+第20节引入有理映射概念的几种变体。（I，7）已经研究过有理映射，但当时的观点仍相当接近经典观点，因而不大适合处理未必既约的预概形。第21节（21.1至21.7）将运用第20节的概念与结果，建立一般的除子概念及其最基本的性质。尤其当所考虑预概形的局部环是诺特整闭环时，除子概念用起来很方便；若这些局部环还是析因环，尤为如此（21.6，21.7），因为这时除子就可等同于余维一的循环（余维一的不可约子预概形的线性组合）。（21.9）确定一维而未必正规之诺特预概形上的除子，这在多种应用中有用。（21.11）与（21.12）分别给出 Auslander--Buchsbaum 及 Van der Waerden 的两个重要定理，都与析因环有关；（21.9）、（21.11）、（21.12）三号彼此独立。同样独立于以上三号的（21.13）、（21.14）研究析因局部环概念的一个有用变体，即旁析因局部环（\emph{anneau local parafactoriel}）。它尤其出现在比较域 $k$ 上射影预概形 $X$ 与其一个“超平面截面”的 Picard 群的定理中［41］。由（21.14.1）（Ramanujam--Samuel 定理）将可看到，旁析因局部环比先验所能预料的要多得多。
+
+在（20.5）、（20.6）和（21.15）中，我们从相对于一个固定底预概形的观点重新考察上述概念。目前这些概念使用得还不多，特别地，相对除子的概念几乎只用于正除子；这时可借助余维一的横截正则浸入来直接表述，毋须使用相对亚纯函数，更为方便。初读时可以略过这几小节。
+
+\subsection{亚纯函数}
+\egap{20.1.1}
+设 $(X,\OO_X)$ 为赋环空间，$\mathscr S$ 为 $\OO_X$ 的一个集合子层。对 $X$ 的每个开集 $U$，考虑分式环 $\Gamma(U,\OO_X)[\Gamma(U,\mathscr S)^{-1}]$（Bourbaki，《交换代数》，第II章，§2，第1条）。显然，$U\mapsto\Gamma(U,\OO_X)[\Gamma(U,\mathscr S)^{-1}]$ 是环预层（$0_{\rm I}$，1.5.1，1.5.7）。以 $\OO_X[\mathscr S^{-1}]$ 记此预层所关联的环层，称其为 $\OO_X$ 的以 $\mathscr S$ 中元素为分母的分式环层。它是平坦 $\OO_X$-模。对每个 $x\in X$，显然有典范同构
+\begin{equation}
+ (\OO_X[\mathscr S^{-1}])_x\xrightarrow{\sim}\OO_{X,x}[\mathscr S_x^{-1}].
+ \tag{20.1.1.1}
+\end{equation}
+事实上，（$0_{\rm I}$，1.4.5）的论证立即可推广到如下情形：给定环的归纳系 $(A_\alpha,\varphi_{\beta\alpha})$ 及每个 $A_\alpha$ 的子集 $S_\alpha$，使得
+% 原印227页／PDF物理226页。
+$\alpha\le\beta$ 时 $\varphi_{\beta\alpha}(S_\alpha)\subset S_\beta$；此时取 $S$ 为子集归纳系 $(S_\alpha)$ 在 $A=\varinjlim A_\alpha$ 中的归纳极限。
+
+\egap{20.1.2}
+现设 $\mathcal F$ 为 $\OO_X$-模。置
+\begin{equation}
+ \mathcal F[\mathscr S^{-1}]=\mathcal F\otimes_{\OO_X}\OO_X[\mathscr S^{-1}],
+ \tag{20.1.2.1}
+\end{equation}
+称之为 $\mathcal F$ 的以 $\mathscr S$ 中元素为分母的分式模层。显然，它关联于模预层 $U\mapsto\Gamma(U,\mathcal F)[\Gamma(U,\mathscr S)^{-1}]$，且对每个 $x\in X$ 有典范同构
+\begin{equation}
+ (\mathcal F[\mathscr S^{-1}])_x\xrightarrow{\sim}\mathcal F_x[\mathscr S_x^{-1}].
+ \tag{20.1.2.2}
+\end{equation}
+
+\egap{20.1.3}
+我们关心如下情形：$\mathscr S$ 为 $\OO_X$ 的子层 $\mathscr S(\OO_X)$，使得对每个开集 $U$，$\Gamma(U,\mathscr S)$ 是环 $\Gamma(U,\OO_X)$ 的正则元全体。显然，这给出一个层（而不只是预层），因为 $\OO_X$ 在 $U$ 上的截面的正则性可“逐茎”检验（即对每个 $x\in U$，该截面在 $x$ 处的芽是 $\OO_{X,x}$ 的正则元）；换言之，$\mathscr S(\OO_X)_x$ 就是 $\OO_{X,x}$ 的正则元全体。\transnote{原印把三件事等同：截面环中的非零因子、在每个茎上均为非零因子的截面、在一点处能由这种截面表示的芽。对任意赋环空间，前者对限制未必稳定。可在两点空间上取从全空间到唯一非空真开集的限制同态 $k[t]_{(t)}\to k$，$t\mapsto0$，则正则元 $t$ 限制为零。一般定义取乘法在 $\OO_X|U$ 上单射的截面，即逐茎正则的截面；所得分母层的茎也可能严格小于该局部环的正则元全体。后一区别的反例见本版校勘记录；（20.1.4）在任意开集上与全分式环的认同、（20.1.5）的截面判据也须依此区别理解。}相应的环层
+\[
+ \mathcal M_X=\OO_X[\mathscr S^{-1}]
+\]
+称为 $X$ 上的亚纯函数芽层，而 $\mathcal M_X$ 在 $X$ 上的截面称为 $X$ 上的亚纯函数，它们构成一个环，记为 $M(X)$。对每个 $\OO_X$-模 $\mathcal F$，又把
+\[
+ \mathcal F\otimes_{\OO_X}\mathcal M_X=\mathcal F[\mathscr S^{-1}]
+\]
+记为 $\mathcal M_X(\mathcal F)$，称为 $\mathcal F$ 的亚纯截面芽层。它在 $X$ 上的截面构成 $M(X)$-模 $M(X,\mathcal F)$，其元素称为 $\mathcal F$ 在 $X$ 上的亚纯截面。由定义，对 $X$ 的每个开集 $U$，都有典范同构 $\mathcal M_X(\mathcal F)|U\xrightarrow{\sim}\mathcal M_U(\mathcal F|U)$，特别地，$\mathcal M_X|U\xrightarrow{\sim}\mathcal M_U$。
+
+\egap{20.1.3.1}
+若 $X$ 为既约预概形，且元素 $s\in\Gamma(U,\OO_X)$ 对 $U$ 的每个极大点 $\xi$ 都满足 $s_\xi\ne0$，则 $s$ 正则。事实上，若 $t\in\Gamma(U,\OO_X)$ 满足 $st=0$，便有 $s_\xi t_\xi=0$；因 $\OO_{X,\xi}$ 为域，故 $t_\xi=0$。在所有极大点 $\xi$ 处有 $t_\xi=0$ 意味着 $t=0$，因为可立即归结为 $U$ 仿射的情形，而既约环中属于所有极小素理想的元素依定义为零。若 $X$ 的不可约分支族局部有限，则逆命题也成立。事实上，可立即归结到 $X=\Spec(A)$ 仿射的情形。设 $\mathfrak p_i$（$1\le i\le n$）为 $A$ 的极小素理想，且对某个 $i$ 有 $s\in\mathfrak p_i$。则存在 $t\in A$，对 $j\ne i$ 有 $t\in\mathfrak p_j$，而 $t\notin\mathfrak p_i$（Bourbaki，《交换代数》，第II章，§1，第1条，命题1）。于是 $st$ 属于每个极小素理想，因 $A$ 既约，有 $st=0$，所以 $s$ 非正则。
+
+\egap{20.1.4}
+对 $X$ 的每个开集 $U$，从 $\Gamma(U,\OO_X)$ 到 $\Gamma(U,\OO_X)[\Gamma(U,\mathscr S)^{-1}]$（即 $\Gamma(U,\OO_X)$ 的全分式环）的同态 $t\mapsto t/1$ 单射。这些同态于是定义一个典范单同态
+% 原印228页／PDF物理227页。
+\begin{equation}
+ i:\OO_X\longrightarrow\mathcal M_X, \tag{20.1.4.1}
+\end{equation}
+它将 $\OO_X$ 等同于 $\mathcal M_X$ 的一个子层。给定亚纯函数 $\varphi\in M(X)$，若 $\varphi|U$ 是 $\OO_X$ 在 $U$ 上的截面，就说 $\varphi$ 在 $X$ 的开集 $U$ 中有定义。由层公理，给定 $\varphi$ 时，存在使 $\varphi$ 在其中有定义的最大的开集，称为 $\varphi$ 的定义域，记为 $\operatorname{dom}(\varphi)$。
+
+\egap{20.1.5}
+对每个 $\OO_X$-模 $\mathcal F$，由（20.1.4.1）得到二重同态，它由 $i$ 与如下加法群层同态组成：
+\begin{equation}
+ 1_{\mathcal F}\otimes i:\mathcal F\longrightarrow
+ \mathcal M_X(\mathcal F)=\mathcal F\otimes_{\OO_X}\mathcal M_X .
+ \tag{20.1.5.1}
+\end{equation}
+这个同态一般不单射。若它单射，就称 $\mathcal F$ \emph{无挠}。\footnote{\textbf{作者后出勘误。}（《勘误与增补》清单三B第48项，原印358页。）原印228页（20.1.5）、（20.1.6）、（20.1.7）各作 \emph{strictement sans torsion}（严格无挠）；作者指示在这三处删去 \emph{strictement}（严格）。三处正文均依勘误译为“无挠”。}这意即对 $X$ 的每个开集 $U$ 及 $\Gamma(U,\OO_X)$ 的每个正则元 $s$，数乘映射 $z\mapsto sz$ 在 $\Gamma(U,\mathcal F)$ 上单射。若 $\mathcal F$ 局部自由，这一条件显然成立。
+
+\egas{20.1.6}{命题}
+设 $X$ 为局部诺特预概形，$\mathcal F$ 为拟凝聚 $\OO_X$-模。$\mathcal F$ 无挠的充要条件是 $\operatorname{Ass}(\mathcal F)\subset\operatorname{Ass}(\OO_X)$。
+
+立即可归结为 $X=\Spec(A)$ 仿射、$\mathcal F=\widetilde M$ 的情形。已知 $A$ 中属于 $\operatorname{Ass}(M)$ 的某个素理想的元素 $s$，恰为使数乘映射 $z\mapsto sz$ 不单射的元素（Bourbaki，《交换代数》，第IV章，§1，第1条，命题2的推论2）。
+
+\egap{20.1.7}
+若 $u$ 为 $\mathcal M_X(\mathcal F)$ 在 $X$ 上的截面，而 $x$ 在 $X$ 中有开邻域 $V$，使 $u|V$ 是 $\mathcal F$ 在 $V$ 上的某个截面在二重同态（20.1.5.1）下的像，就说 $u$ 在 $x\in X$ \emph{有定义}。若 $u$ 在开集 $U$ 的每一点都有定义，就说 $u$ 在 $U$ 中有定义。仍有一个最大的这样的开集，称为 $u$ 的定义域，记为 $\operatorname{dom}(u)$。当 $\mathcal F$ 无挠，从而经（20.1.5.1）等同于 $\mathcal M_X(\mathcal F)$ 的子层时，$u$ 在 $U$ 中有定义意即 $u|U$ 是 $\mathcal F$ 在 $U$ 上的截面。\transnote{原印此句将限制写作 $u|V$，而本句的开集在前后均为 $U$。}
+
+\egap{20.1.8}
+依照一般记号（$0_{\rm I}$，5.4.7），以 $\mathcal M_X^*$ 表示如下乘法群层：对 $X$ 的每个开集 $U$，$\Gamma(U,\mathcal M_X^*)$ 是 $\Gamma(U,\mathcal M_X)$ 的可逆元群。这个层就是按（20.1.3）定义的 $\mathscr S(\mathcal M_X)$。事实上，若 $s\in\Gamma(U,\mathscr S(\mathcal M_X))$，则对每个 $x\in U$，$x$ 有开邻域 $V\subset U$，使 $s|V$ 为 $\Gamma(V,\OO_X)$ 的全分式环中的正则元；已知这种元素在该分式环中必可逆。称 $\mathcal M_X^*$ 在 $X$ 上的截面为\emph{正则亚纯函数}（这与某些作者的用语不同，他们把 $\OO_X$ 的截面称为“正则”的亚纯函数，这里 $\OO_X$ 已视为 $\mathcal M_X$ 的子层）。
+
+设 $\mathcal L$ 为可逆 $\OO_X$-模（$0_{\rm I}$，5.4.1），则显然 $\mathcal M_X(\mathcal L)=\mathcal L\otimes_{\OO_X}\mathcal M_X$
+% 原印229页／PDF物理228页。
+是可逆 $\mathcal M_X$-模。取开集 $U$ 使 $\mathcal L|U$ 与 $\OO_U$ 同构。由于 $\mathcal M_U$ 的每个自同构都是乘以 $\Gamma(U,\mathcal M_X)$ 的一个可逆元（$0_{\rm I}$，5.4.7），截面 $s\in\Gamma(U,\mathcal M_X(\mathcal L))$ 在某个到 $\Gamma(U,\mathcal M_X)$ 的平凡化同构下的像可逆，等价于它在每个这样的同构下的像可逆。此时称 $s$ 为 $\mathcal L$ 在 $U$ 上的\emph{正则亚纯截面}。若 $\mathcal L$ 在 $X$ 上的截面 $s$ 对每个使 $\mathcal L|U\simeq\OO_U$ 的开集 $U$ 都满足 $s|U$ 为 $\mathcal L$ 在 $U$ 上的正则亚纯截面，则称 $s$ 为 $\mathcal L$ 的正则亚纯截面。\transnote{原印此句写“$\mathcal L$ 的截面”，前后正在定义的是 $\mathcal M_X(\mathcal L)$ 的截面。全局定义也适用于后者。}以 $(\mathcal M_X(\mathcal L))^*$ 表示 $\mathcal M_X(\mathcal L)$ 的子层，其在每个开集 $U$ 上的截面集为 $\mathcal L$ 在 $U$ 上的正则亚纯截面全体。设 $s$ 为 $\mathcal L$ 在 $X$ 上的亚纯截面（即 $\mathcal M_X(\mathcal L)$ 的截面）。它定义同态 $h_s:\mathcal M_X\to\mathcal M_X(\mathcal L)$，将每个开集 $U$ 上 $\mathcal M_X$ 的截面 $t$ 映为 $(s|U)t$。由上立即得到，$s$ 正则的充要条件是 $h_s$ 单射；并且此时 $h_s$ 实为 $\mathcal M_X$ 到 $\mathcal M_X(\mathcal L)$ 的双射同态，其在 $\mathcal M_X^*$ 上的限制为到 $(\mathcal M_X(\mathcal L))^*$ 的双射。故数乘 $t\mapsto ts$ 是 $M(X)$ 到 $M(X,\mathcal L)$ 的同构。
+
+\egap{20.1.9}
+设 $s$ 为可逆 $\OO_X$-模 $\mathcal L$ 在 $X$ 上的正则亚纯截面。对每个 $\OO_X$-模 $\mathcal F$，$s$ 同样定义一个同态
+\[
+ h_s\otimes1_{\mathcal F}:\mathcal M_X(\mathcal F)\longrightarrow
+ \mathcal M_X(\mathcal F\otimes_{\OO_X}\mathcal L),
+\]
+它仍为双射。
+
+\egap{20.1.10}
+设 $s$ 是可逆 $\OO_X$-模 $\mathcal L$ 在 $X$ 上的一个亚纯截面。它正则的充要条件是：$\mathcal L^{-1}$ 在 $X$ 上有亚纯截面 $s'$，使 $s\otimes s'$ 在 $\mathcal M_X$ 中的典范像（$0_{\rm I}$，5.4.3）为单位截面。此时 $s'$ 唯一。这样的截面在局部存在显然是必要的，而局部唯一性蕴含其整体存在且唯一；反之，$s'$ 的存在显然足以使 $s$ 正则。记 $s'=s^{-1}$。
+
+最后，若 $\mathcal L'$ 是另一个可逆 $\OO_X$-模，而 $s$（分别地，$s'$）是 $\mathcal L$（分别地，$\mathcal L'$）在 $X$ 上的正则亚纯截面，则 $s\otimes s'$ 显然是 $\mathcal L\otimes\mathcal L'$ 在 $X$ 上的正则亚纯截面。
+
+\egap{20.1.11}
+若 $f:X'\to X$ 是赋环空间的态射，一般没有自然映射能给 $X$ 上每个亚纯函数配以 $X'$ 上的亚纯函数。例如，若 $X$ 是局部整环 $A$ 的谱，$X'$ 是其剩余域 $k$ 的谱，就没有从 $A$ 的分式域 $K$ 到 $k$ 的自然同态；只有原已属于 $A$ 的 $K$ 的元素，才可给它配上相应的 $k$ 的元素。
+
+一般地，设 $f=(\psi,\theta)$。对 $X$ 的每个开集 $U$，以 $\mathscr S_f(U)$ 表示其像在映射
+\[
+ \Gamma(\theta^\sharp):\Gamma(U,\OO_X)\longrightarrow\Gamma(f^{-1}(U),\OO_{X'})
+\]
+下仍为正则截面的所有正则截面 $s\in\Gamma(U,\OO_X)$。显然 $U\mapsto\mathscr S_f(U)$ 构成集合层 $\mathscr S(\OO_X)$ 的一个子层，记为 $\mathscr S_f$。置 $\mathcal M_f=\OO_X[\mathscr S_f^{-1}]$；这是 $\mathcal M_X$ 的一个环子层，
+% 原印230页／PDF物理229页。
+且由 $\theta^\sharp:\psi^*(\OO_X)\to\OO_{X'}$ 典范地得到延拓 $\theta^\sharp$ 的环层同态 $\theta'^\sharp:\psi^*(\mathcal M_f)\to\mathcal M_{X'}$（Bourbaki，《交换代数》，第II章，§2，第1条，命题2）。回顾 $f^*(\mathcal M_f)=\psi^*(\mathcal M_f)\otimes_{\psi^*(\OO_X)}\OO_{X'}$，这给出典范的 $\OO_{X'}$-代数同态
+\begin{equation}
+ f^*(\mathcal M_f)\longrightarrow\mathcal M_{X'}. \tag{20.1.11.1}
+\end{equation}
+对 $X$ 上每个属于 $\mathcal M_f$ 的截面的亚纯函数 $\varphi$，$\Gamma(\theta'^\sharp)(\varphi)$ 是 $X'$ 上的亚纯函数，称为 $\varphi$ 经 $f$ 的逆像，不致混淆时记为 $\varphi\circ f$。
+
+同样，若 $\mathcal F$ 为 $\OO_X$-模，置 $\mathcal M_f(\mathcal F)=\mathcal F\otimes_{\OO_X}\mathcal M_f$，由 $\theta'^\sharp$ 立即得到典范同态（亦写作 $u\mapsto u\circ f$）
+\[
+ \Gamma(X,\mathcal M_f(\mathcal F))\longrightarrow
+ \Gamma(X',\mathcal M_{X'}(f^*(\mathcal F))).
+\]
+此外，若 $u\in\Gamma(X,\mathcal M_f(\mathcal F))$ 在一点 $x$ 处有定义（20.1.7），则在 $x$ 的某个邻域 $U$ 中，$u$ 等于形如 $\sum_i h_i\otimes(t_i/s_i)$ 的截面，其中 $h_i\in\Gamma(U,\mathcal F)$、$t_i\in\Gamma(U,\OO_X)$、$s_i\in\Gamma(U,\mathscr S_f)$。因假设保证各 $s_i$ 在 $\Gamma(f^{-1}(U),\OO_{X'})$ 中的像正则，可知 $u\circ f$ 在 $f^{-1}(U)$ 的每一点都有定义。换言之，
+\begin{equation}
+ f^{-1}(\operatorname{dom}(u))\subset\operatorname{dom}(u\circ f). \tag{20.1.11.2}
+\end{equation}
+\transnote{对任意模，左端“有定义”须在 $\mathcal M_f(\mathcal F)$ 中按（20.1.7）的办法理解，即 $u$ 在该模层中局部来自 $\mathcal F$。这样拉回同一个原截面即可。仅能写成前述分式和不足以推出“有定义”；若改在较大的 $\mathcal M_X(\mathcal F)$ 中检验其像，也可能失去该包含，见本版校勘记录。}下文（20.6.5，i）将给出 $\mathcal F=\OO_X$ 且（20.1.11.2）两边不同的例子。
+
+特别考虑 $\mathcal M_f=\mathcal M_X$ 的情形。若 $\mathcal L$ 为可逆 $\OO_X$-模，它在 $X$ 上的正则亚纯截面（20.1.8）经 $\Gamma(\theta'^\sharp)$ 在 $\mathcal M_{X'}(f^*(\mathcal L))$ 中的像，就是 $f^*(\mathcal L)$ 在 $X'$ 上的正则亚纯截面。从这些截面的定义及环同态将可逆元映为可逆元立即可见这一点。
+
+设 $f':X''\to X'$ 为另一个赋环空间态射，并设 $\mathcal M_f=\mathcal M_X$、$\mathcal M_{f'}=\mathcal M_{X'}$。置 $f''=f\circ f'$，则也有 $\mathcal M_{f''}=\mathcal M_X$，且对 $\mathcal F$ 在 $X$ 上的任一亚纯截面 $u$，立即有 $u\circ f''=(u\circ f)\circ f'$。
+
+\egas{20.1.12}{命题}
+若态射 $f:X'\to X$ 平坦（$0_{\rm I}$，6.7.1），则 $\mathcal M_f=\mathcal M_X$，同态 $\varphi\mapsto\varphi\circ f$ 在整个 $M(X)$ 上有定义。此外，若 $f$ 是局部赋环空间的（平坦）态射，则 $\operatorname{dom}(\varphi\circ f)=f^{-1}(\operatorname{dom}(\varphi))$；若 $f$ 还满射（因而忠实平坦），则同态 $\varphi\mapsto\varphi\circ f$ 单射。
+
+第一个断言来自如下事实：若 $A$-代数 $B$ 作为 $A$-模平坦，则 $A$ 的每个非零因子在 $B$ 中仍为非零因子（$0_{\rm I}$，6.3.4）。为证其余断言，注意对每个 $x'\in X'$，若 $x=f(x')$，则 $\OO_{X',x'}$ 是平坦 $\OO_{X,x}$-模，又因为同态 $\OO_{X,x}\to\OO_{X',x'}$ 依假设为局部同态，所以它单射（$0_{\rm I}$，6.5.1，6.6.2）。置 $A=\OO_{X,x}$、$B=\OO_{X',x'}$，于是 $A$ 等同于 $B$ 的一个子环。$(f^*(\mathcal M_X))_{x'}$ 等于 $S^{-1}A\otimes_A B=S^{-1}B$，其中 $S$ 是 $A$ 的正则元全体；$(\mathcal M_{X'})_{x'}$ 等于 $T^{-1}B$，其中 $T$ 是
+% 原印231页／PDF物理230页。
+$B$ 的正则元全体。\transnote{对一般局部赋环空间，应按（20.1.3）的校注取 $S=\mathscr S(\OO_X)_x$、$T=\mathscr S(\OO_{X'})_{x'}$，即实际分母层的茎。平坦性仍将 $S$ 映入 $T$，且 $T$ 的元素都在 $B$ 上正则，余下的单射与忠实平坦性论证原样适用。}已经看到 $S\subset T$，故同态 $S^{-1}B\to T^{-1}B$ 单射。换言之，这就证明同态（20.1.11.1）$f^*(\mathcal M_X)\to\mathcal M_{X'}$ 单射（从而得命题的最后一个断言）。商 $f^*(\mathcal M_X)/\OO_{X'}$ 等同于 $\mathcal M_{X'}/\OO_{X'}$ 的一个 $\OO_{X'}$-子模，而 $(f^*(\mathcal M_X)/\OO_{X'})_{x'}$ 等同于 $(\mathcal M_X/\OO_X)_x\otimes_{\OO_{X,x}}\OO_{X',x'}$。现设 $x\notin\operatorname{dom}(\varphi)$，则 $\varphi_x$ 在 $(\mathcal M_X/\OO_X)_x$ 中的像非零。由忠实平坦性，$(\varphi\circ f)_{x'}$ 在 $(\mathcal M_{X'}/\OO_{X'})_{x'}$ 中的像亦非零，因而 $x'\notin\operatorname{dom}(\varphi\circ f)$。证明完毕。
+
+\egas{20.1.13}{注}
+设 $X$ 是既约复解析空间，则上述 $X$ 上的亚纯函数概念与通常概念吻合。另一方面，考虑复数域 $\mathbf C$ 上局部有限型的预概形 $Y$；已知可对 $Y$ 配以具有相同底拓扑空间的解析空间 $Y^{\rm an}$，且典范态射 $f:Y^{\rm an}\to Y$ 平坦［37］。\transnote{原印确写“具有相同的底拓扑空间”。通常复解析化的点是 $Y$ 的复点，映到 $Y$ 的闭点，并带有解析拓扑；例如复仿射直线的泛点不在其像中。本条所说的单射仍成立：在每个闭点处，解析局部环在代数局部环上忠实平坦。若一个全局截面的像为零，则它的芽在所有闭点都为零；其消失的开集含全部闭点，因局部有限型 $\mathbf C$-预概形的非空闭子集含闭点，这个开集即为全体。}由（20.1.12），典范同态 $M(Y)\to M(Y^{\rm an})$，$u\mapsto u\circ f$，处处有定义且单射，但一般不满射。例如，当 $Y=\mathbf V^r_{\mathbf C}$（$\operatorname{Err}_{\rm III}$，14）为 $\mathbf C$ 上的 $r$ 维仿射空间时，$M(Y)$ 典范地等同于 $Y$ 的有理函数域 $R(Y)$（20.2.13，i），而 $M(Y^{\rm an})$ 是 $\mathbf C^r$ 上通常意义的亚纯函数域。鉴于这个事实，在代数几何中，往往以采用下文将定义的等价用语“伪函数”为宜，而少用本小节引进的用语。
+% 原印231／物理230同页续20.2小节题、未编号说明及（20.2.1）。
+
+
+% EGA IV.4，物理230／原印231，自（20.1.13）以后的20.2节题始。
+\subsection{伪态射与伪函数}
+本小节所涉及的赋环空间均为预概形。
+
+\egap{20.2.1}
+回顾（11.10.2），若对预概形 $X$ 的每个开集 $V$，典范同态 $\Gamma(V,\OO_X)\to\Gamma(V\cap U,\OO_X)$ 均为单射，就称开集 $U$ 在 $X$ 中\emph{在概形意义下稠密}。
+
+考虑两个预概形 $X,Y$ 以及 $X$ 中在概形意义下稠密的两个开集 $U,U'$。若存在 $X$ 中在概形意义下稠密的开集 $U''\subset U\cap U'$，使 $u|_{U''}=u'|_{U''}$，就称态射 $u:U\to Y$、$u':U'\to Y$ \emph{等价}。由定义可知，两个在概形意义下稠密的开集之交仍在概形意义下稠密，所以这的确是一个等价关系。这个关系的一个等价类称为 $X$ 到 $Y$ 的\emph{伪态射}，亦称 $X$ 到 $Y$ 的\emph{严格有理映射}。
+
+若 $S$ 为预概形，$X,Y$ 为两个 $S$-预概形，则从 $X$ 中在概形意义下稠密的一个开集到 $Y$ 的 $S$-态射按上述关系所得的等价类，称为\emph{伪 $S$-态射}。因而伪态射即 $S=\Spec(\mathbf Z)$ 时的伪 $S$-态射。
+
+$X$ 到 $Y$ 的伪态射（相应地，伪 $S$-态射）的集合记为 $\operatorname{Ps.hom}(X,Y)$（相应地，$\operatorname{Ps.hom}_S(X,Y)$）。
+
+\egap{20.2.2}
+由上述定义，若 $U$ 在 $X$ 中在概形意义下稠密，则对每个开集 $V\subset X$，$U\cap V$ 在 $V$ 中也在概形意义下稠密。因此，若 $X$ 的两个在概形意义下稠密的开集到 $Y$ 的态射 $u:U\to Y$、$u':U'\to Y$ 等价，则其限制 $u|_{V\cap U}$、$u'|_{V\cap U'}$ 对于 $V$ 上诱导的预概形也等价。它们的类称为伪态射 $\omega$（即 $u$ 的类）\emph{在 $V$ 上的限制}，记为 $\omega|_V$。若 $W\subset V$ 为 $X$ 的开集，显然 $(\omega|_V)|_W=\omega|_W$。这些限制映射定义了集合预层 $U\mapsto\operatorname{Ps.hom}(U,Y)$，它一般不是层（见（20.2.16））；其相伴层记为 $\mathscr{P}\!s.\mathit{hom}(X,Y)$。对伪 $S$-态射，同样有集合预层 $U\mapsto\operatorname{Ps.hom}_S(U,Y)$，其相伴层记为 $\mathscr{P}\!s.\mathit{hom}_S(X,Y)$。\transnote{第232页此段前面原印限制记号 $\omega|_U$，这里限制到 $V$，与随后的迭代限制式一致。原印在带基底的预层赋值中又写 $U\mapsto\operatorname{Ps.hom}_S(X,Y)$；依限制及（20.2.6）应为 $\operatorname{Ps.hom}_S(U,Y)$。}
+
+若 $V$ 是 $X$ 中在概形意义下稠密的开集，则对 $X$ 中每个在概形意义下稠密的开集 $U$，$U\cap V$ 也在 $X$ 中在概形意义下稠密。因此 $\omega\mapsto\omega|_V$ 是 $\operatorname{Ps.hom}(X,Y)$ 到 $\operatorname{Ps.hom}(V,Y)$（相应地，$\operatorname{Ps.hom}_S(X,Y)$ 到 $\operatorname{Ps.hom}_S(V,Y)$）的双射。
+
+\egap{20.2.3}
+给定从 $X$ 到 $Y$ 的伪 $S$-态射 $\omega$。若存在 $x$ 在 $X$ 中的开邻域 $V$、含 $x$ 且在 $V$ 中在概形意义下稠密的开集 $U\subset V$，以及一个 $S$-态射 $u:U\to Y$，使它在 $\operatorname{Ps.hom}_S(V,Y)$ 中的类等于 $\omega|_V$（20.2.2），就称 $\omega$ \emph{在点 $x\in X$ 处有定义}。使 $\omega$ 有定义的点的集合称为 $\omega$ 的\emph{定义域}，记为 $\operatorname{dom}_S(\omega)$（若 $S=\Spec(\mathbf Z)$，简记为 $\operatorname{dom}(\omega)$），它显然是 $X$ 的开集。由（20.2.2）所述在概形意义下稠密的开集的性质，对 $X$ 的每个开集 $W$ 还有
+\begin{equation}
+ \operatorname{dom}_S(\omega|_W)=\operatorname{dom}_S(\omega)\cap W. \tag{20.2.3.1}
+\end{equation}
+
+\egas{20.2.4}{命题}
+设 $X,Y$ 是 $S$-预概形，且结构态射 $Y\to S$ 分离。若 $\omega$ 是 $X$ 到 $Y$ 的伪 $S$-态射，则在所有满足如下条件的开集 $U$ 中，$\operatorname{dom}_S(\omega)$ 最大：$U$ 在 $X$ 中在概形意义下稠密，并有属于类 $\omega$ 的 $S$-态射 $u:U\to Y$。
+
+显然，只须证明若 $U,U'$ 是 $X$ 中在概形意义下稠密的两个开集，且两个 $S$-态射 $u:U\to Y$ 与 $u':U'\to Y$ 等价，则它们在 $U\cap U'$ 上的限制相等。由假设，存在 $U''\subset U\cap U'$ 在 $X$ 中在概形意义下稠密，且 $u,u'$ 在其上相等。由于 $U''$ 在 $U\cap U'$ 中也在概形意义下稠密，由（11.10.1，d）即得断言。
+
+\egas{20.2.5}{推论}
+设 $S$ 为 $S_0$-概形，$X,Y$ 为两个 $S$-预概形，且复合态射 $Y\to S\to S_0$ 分离（于是 $Y\to S$ 亦分离，见 I，5.5.1）。则对任意从 $X$ 到 $Y$ 的伪 $S$-态射 $\omega$，有 $\operatorname{dom}_S(\omega)=\operatorname{dom}_{S_0}(\omega)$。特别地，若 $Y$ 为概形，则 $\operatorname{dom}_S(\omega)=\operatorname{dom}(\omega)$。
+
+事实上，即使没有分离性假设，也显然有 $\operatorname{dom}_S(\omega)\subset\operatorname{dom}_{S_0}(\omega)$。由（20.2.4）只须证明以下断言。设 $u_0:U_0\to Y$ 是一个 $S_0$-态射，$U_0$ 是 $X$ 中在概形意义下稠密的开集，且复合 $v_0:U_0\xrightarrow{u_0}Y\to S$ 与结构态射 $w_0:U_0\to S$ 在某个 $X$ 中在概形意义下稠密的开集 $U\subset U_0$ 上相等，则 $v_0=w_0$。由于 $S\to S_0$ 分离，这仍由（11.10.1，d）得出。
+
+\egas{20.2.6}{推论}
+在（20.2.4）的假设下，预层 $U\mapsto\operatorname{Ps.hom}_S(U,Y)$ 是层。
+
+事实上，设 $U$ 为 $X$ 的开集，$(U_\alpha)$ 为 $U$ 的开覆盖。设对每个 $\alpha$ 都给出了从 $U_\alpha$ 到 $Y$ 的伪 $S$-态射 $\omega_\alpha$，且对任意两个指标 $\alpha,\beta$，$\omega_\alpha,\omega_\beta$ 在 $U_\alpha\cap U_\beta$ 上的限制（20.2.2）相同。由（20.2.3.1），
+\[
+ \operatorname{dom}_S(\omega_\alpha)\cap U_\beta
+ =\operatorname{dom}_S(\omega_\beta)\cap U_\alpha.
+\]
+设 $W$ 为各开集 $\operatorname{dom}_S(\omega_\alpha)$ 的并。对每个 $\alpha$，令 $u_\alpha:\operatorname{dom}_S(\omega_\alpha)\to Y$ 为属于类 $\omega_\alpha$ 的唯一 $S$-态射（20.2.4）。由假设和（20.2.4），$u_\alpha,u_\beta$ 在 $\operatorname{dom}_S(\omega_\alpha)\cap\operatorname{dom}_S(\omega_\beta)$ 上的限制相等，故有态射 $u:W\to Y$，它在每个 $\operatorname{dom}_S(\omega_\alpha)$ 上的限制为 $u_\alpha$。显然 $W$ 在 $U$ 中在概形意义下稠密，故 $u$ 定义一个从 $U$ 到 $Y$ 的伪 $S$-态射 $\omega$，其在各 $U_\alpha$ 上的限制为 $\omega_\alpha$。
+
+\egas{20.2.7}{注记}
+若 $X$ 约化，则说 $X$ 的一个开集稠密，等价于说它在 $X$ 中在概形意义下稠密（11.10.4）；这时 $X$ 到 $Y$ 的伪态射（相应地，伪 $S$-态射）概念与 $X$ 到 $Y$ 的有理映射（相应地，$S$-有理映射）概念（I，7.1.2）一致。在一般情形，伪态射的概念看来比有理映射的概念更有用。
+
+\egap{20.2.8}
+称从 $X$ 到 $\Spec(\mathbf Z[T])$（$T$ 为不定元）的伪态射为 $X$ 上的\emph{伪函数}。等价地，这是从 $X$ 到 $X\otimes_{\mathbf Z}\mathbf Z[T]$ 的伪 $X$-态射。再等价地（I，3.3.15），$X$ 上的伪函数是 $\OO_X$ 在 $X$ 中在概形意义下稠密的开集上的截面的等价类：在这样的开集上给定 $g\in\Gamma(U,\OO_X)$、$g'\in\Gamma(U',\OO_X)$，当存在 $X$ 中在概形意义下稠密的开集 $U''\subset U\cap U'$ 使 $g,g'$ 在 $U''$ 上相等时，就称它们等价。此处可取 $S=X$、$Y=X\otimes_{\mathbf Z}\mathbf Z[T]$ 应用（20.2.4），故对 $X$ 上的每个伪函数 $\varphi$，存在 $X$ 中在概形意义下稠密的最大开集 $\operatorname{dom}(\varphi)$，使 $\OO_X$ 在其上有属于类 $\varphi$ 的截面。
+
+显然，$\mathscr{P}\!s.\mathit{hom}_X(X,X\otimes_{\mathbf Z}\mathbf Z[T])$ 在此是环层，甚至是 $\OO_X$-代数，记为 $\mathcal M'_X$。由（20.2.6），对 $X$ 的每个开集 $U$，$\Gamma(U,\mathcal M'_X)$ 等于从 $U$ 到 $\Spec(\mathbf Z[T])$ 的伪态射的集合。置 $\mathrm M'(X)=\Gamma(X,\mathcal M'_X)$。说 $\mathcal M'_X$ 在 $U$ 上的截面 $\varphi$ 在环 $\Gamma(U,\mathcal M'_X)$ 中可逆，意谓存在 $\operatorname{dom}(\varphi)$ 中在概形意义下稠密（因而也在 $U$ 中在概形意义下稠密）的开集 $U'$，使得若 $g$ 是 $\OO_X$ 在 $\operatorname{dom}(\varphi)$ 上属于 $\varphi$ 的唯一截面，则 $g|_{U'}$ 在 $\Gamma(U',\OO_X)$ 中可逆。由（I，3.3.15），在 $\Gamma(V,\OO_X)$ 与 $\Hom(V,\Spec(\mathbf Z[T]))$ 的典范对应中（$V$ 为 $X$ 的开集），可逆元素对应于能分解为
+\[
+ V\longrightarrow\Spec(\mathbf Z[T,T^{-1}])\longrightarrow\Spec(\mathbf Z[T])
+\]
+的态射。故 $\mathcal M'_X$ 的可逆截面芽的层 $\mathcal M_X^{\prime *}$ 典范地等同于层 $\mathscr{P}\!s.\mathit{hom}_X(X,X\otimes_{\mathbf Z}\mathbf Z[T,T^{-1}])$。\transnote{第233页在典范对应式内原印 $\Hom(V,\mathbf Z[T])$；由上下文与（I，3.3.15），补明目标是该环的谱。}
+
+\egas{20.2.9}{引理}
+设 $U$ 为 $X$ 的开集，$s$ 为环 $\Gamma(U,\OO_X)$ 的正则元。则由满足 $s(x)\ne0$ 的点 $x\in U$ 组成的开集 $U_s$ 在 $U$ 中在概形意义下稠密。
+
+事实上，设 $V$ 为 $U$ 的开集，$t$ 为 $\OO_X$ 在 $V$ 上的截面，且 $t|_{V\cap U_s}=0$。对每个仿射开集 $W\subset V$，存在整数 $n$ 使 $(s^nt)|_W=0$（I，1.4.1）。原文以 $s$ 为 $\Gamma(U,\OO_X)$ 的正则元为由，推出 $t|_W=0$，从而 $t=0$。\transnote{对一般开集 $U$，此步需要 $s$ 在每点的芽为正则元（在 $U$ 仿射时，全局环正则即足够）。例如令 $Y=\mathbf P^1_k\times\Spec k[t]$，$i:\mathbf P^1_k\hookrightarrow Y$ 为零纤维；在 $Y$ 上取平方零扩张 $\OO_Y\oplus i_*\OO_{\mathbf P^1}(-1)$，得到概形 $U$。因 $\OO_{\mathbf P^1}(-1)$ 无非零全局截面，$\Gamma(U,\OO_U)=k[t]$，故 $t$ 在全局环中正则。但零纤维上非零的平方零理想层由 $t$ 消去，限制到 $U_t$ 后为零，故 $U_t$ 不在概形意义下稠密。后文用作亚纯函数分母的截面应取处处正则者。}
+
+\egap{20.2.10}
+设 $f\in\mathrm M(X)$ 为亚纯函数（20.1.4）。则 $\operatorname{dom}(f)$ 在 $X$ 中在概形意义下稠密。事实上，$X$ 的每点有开邻域 $U$，存在截面 $s\in\Gamma(U,\OO_X)$ 为此环的正则元且满足 $s(f|_U)\in\Gamma(U,\OO_X)$。由于 $s|_{U_s}$ 可逆，故 $f|_{U_s}\in\Gamma(U_s,\OO_X)$，从而由定义（20.1.4）有 $U_s\subset\operatorname{dom}(f)$。断言遂由引理（20.2.9）得出。因而可使 $f$ 对应于如下伪函数：取 $\OO_X$ 在 $\operatorname{dom}(f)$ 上的截面 $f|_{\operatorname{dom}(f)}$ 的类。对 $X$ 的每个开集作同样构造，得到 $\OO_X$-代数的典范同态
+\begin{equation}
+ \mathcal M_X\longrightarrow\mathcal M'_X. \tag{20.2.10.1}
+\end{equation}
+通过限制，它显然给出阿贝尔群层的同态
+\begin{equation}
+ \mathcal M_X^*\longrightarrow\mathcal M_X^{\prime *}, \tag{20.2.10.2}
+\end{equation}
+其中两边分别是 $\mathcal M_X$ 与 $\mathcal M'_X$ 的截面的可逆芽所成的层。
+
+\egas{20.2.11}{命题}
+（i）典范同态（20.2.10.1），从而（20.2.10.2），为单射。
+
+（ii）假设 $X$ 局部诺特，或 $X$ 约化且不可约分支族局部有限。则典范同态（20.2.10.1），从而（20.2.10.2），为双射。
+
+问题在 $X$ 上是局部的，故可仅考虑 $X=\Spec(A)$ 仿射的情形，并证明典范同态 $\mathrm M(X)\to\mathrm M'(X)$ 总是单射，在（ii）的情形还是双射。依层 $\mathcal M_X$ 的定义（20.1.3），（20.2.10.1）实际上来自预层同态
+\[
+ \Gamma(U,\OO_X)[\Gamma(U,\mathscr S)^{-1}]\longrightarrow\Gamma(U,\mathcal M'_X),
+\]
+只须对仿射 $U$ 证明此映射单射（相应地，在（ii）的假设下为双射）。以 $S$ 表示 $A$ 的正则元全体，故 $S^{-1}A$ 为 $A$ 的全分式环。要考察的即典范同态
+\begin{equation}
+ S^{-1}A\longrightarrow\mathrm M'(X), \tag{20.2.11.1}
+\end{equation}
+并须证明它为单射（相应地，在（ii）的条件下为双射）。
+
+可写 $S^{-1}A=\varinjlim_t A_t$，其中 $t$ 遍历 $A$ 的正则元，按「$t$ 整除 $t'$」排序（$0_{\mathrm I}$，1.4.5），还可写 $A_t=\Gamma(D(t),\OO_X)$。另一方面，按定义 $\mathrm M'(X)=\varinjlim_U\Gamma(U,\OO_X)$，其中 $U$ 遍历 $X$ 中在概形意义下稠密的开集，按反包含排序。（20.2.11.1）正是由各 $D(t)$ 构成这些开集的一部分（20.2.9）所给出的典范映射。依在概形意义下稠密的定义，对两个这样的开集 $U'\subset U$，$\Gamma(U,\OO_X)\to\Gamma(U',\OO_X)$ 总是单射，故各同态 $\Gamma(U,\OO_X)\to\mathrm M'(X)$ 亦单射，因而（20.2.11.1）单射。
+
+要证（20.2.11.1）为双射，只须证明各 $D(t)$ 在所有在概形意义下稠密的开集之中共尾，即对每个这样的开集 $U$，$A$ 中存在正则元 $t$ 使 $D(t)\subset U$。若 $X$ 约化且不可约分支族局部有限，则因 $X$ 已假定仿射，该族有限，即 $A$ 只有有限个极小素理想 $\pp_i$。因 $A$ 约化，这些 $\pp_i$ 的交为零，故 $t$ 正则等价于 $t$ 不属于任何 $\pp_i$；用（I，7.1.9.1）的论证即得结论。若 $A$ 诺特，则对闭集 $Y=V(\frJ)\subset X$，其补集 $U=X\setminus Y$ 在概形意义下稠密意谓 $Y$ 与 $\operatorname{Ass}(\OO_X)$ 不交（5.10.2）。由布尔巴基《交换代数》第四章、§1、第4款、命题8，存在对 $A$ 正则的 $t\in\frJ$，因而 $U\supset D(t)$。
+
+证明中还得到了下述推论。
+
+\egas{20.2.12}{推论}
+设 $X=\Spec(A)$，且 $A$ 诺特，或 $A$ 约化并只有有限个极小素理想。则 $X$ 中在概形意义下稠密的开集恰是含有某个 $D(t)$ 的开集，其中 $t$ 为 $A$ 的正则元；$\mathrm M(X)=\mathrm M'(X)$ 是全分式环 $S^{-1}A$，其中 $S$ 是 $A$ 的正则元全体。\transnote{原印第235页末句把 $S$ 说成「$X$ 的正则元」；所取分式环和前文将它确定为环 $A$ 的正则元集合。}
+
+\egas{20.2.13}{注记}
+（i）设 $\varphi\in\mathrm M(X)$，$\varphi'$ 为它在 $\mathrm M'(X)$ 中的像。按定义（20.1.4及20.2.8），显然 $\operatorname{dom}(\varphi)\subset\operatorname{dom}(\varphi')$。实际上二者相等，因为 $\OO_X$ 在 $\operatorname{dom}(\varphi')$ 上有属于 $\varphi'$ 的截面，对应的亚纯函数即 $\varphi$（20.2.11，i），故 $\operatorname{dom}(\varphi')\subset\operatorname{dom}(\varphi)$。
+
+（ii）如上所述，若 $X$ 约化，则 $\mathcal M'_X=\mathscr R(X)$，后者为 $X$ 上的有理函数层（I，7.3.2）。若 $X$ 的不可约分支族还局部有限，则 $\mathcal M_X=\mathcal M'_X=\mathscr R(X)$。一般地，在概形意义下稠密的开集均稠密，因此有典范同态 $\mathcal M'_X\to\mathscr R(X)$；但即使 $X$ 局部诺特，此同态也未必单射。例如令 $X=\Spec(A)$，其中 $A$ 为诺特环，$\operatorname{Ass}(A)$ 含有嵌入素理想（从而 $A$ 不约化）。已经看到，$\mathrm M(X)$ 与 $\mathrm M'(X)$ 均等同于全分式环 $S^{-1}A$，其中 $S$ 为 $A$ 的正则元集合，即 $\operatorname{Ass}(A)$ 中各素理想之并的补集。另一方面，$\mathrm R(X)$ 等同于 $Q^{-1}A$，其中 $Q$ 是 $A$ 的极小素理想之并的补集（I，7.1.9）。典范同态 $A\to Q^{-1}A$ 从而也即 $S^{-1}A\to Q^{-1}A$ 并非单射，因为 $A\setminus Q$ 中有 $A$ 的非零元素被 $Q$ 的元素消去（布尔巴基，《交换代数》，第四章，§1，第1款，命题1的推论2）。
+
+\noindent\textbf{作者后出增补（勘误表三 B，第49项）。}特别地，若 $X$ 约化且只有有限个不可约分支，则（IV，20.1.5）所定义的无挠 $\OO_X$-模的概念与（I，7.4.1）中的概念一致。
+
+（iii）即使 $X$ 局部诺特，$\OO_X$-模 $\mathcal M_X$ 也未必拟凝聚。例如取维数 $\ge2$ 的诺特局部环 $A$，其极大理想 $\mm$ 满足 $\mm\in\operatorname{Ass}(A)$，且置 $X=\Spec(A)$ 时，在开集 $U=X\setminus\{\mm\}$ 上诱导的概形为整概形。那么 $A$ 的正则元只有单位，故 $\Gamma(X,\mathcal M_X)=\mathrm M(X)=A$。若 $\mathcal M_X$ 拟凝聚，便等于 $\OO_X$；但 $U$ 是整概形，故 $\mathcal M_X|_U=\mathrm R(U)$ 是常值层（I，7.3.5），而 $\dim A\ge2$ 意味着 $\OO_U$ 并非常值层。
+
+尚须给出满足上述性质的环 $A$。只须取一个维数 $\ge2$ 的局部整环 $B$，令 $k$ 为其剩余域，置 $A=B\oplus k$，乘法为 $(b,x)(b',x')=(bb',bx'+b'x)$。\transnote{为满足本例所需的诺特性，可取 $B=k[u,v]_{(u,v)}$；原印在此处只写「局部整环」。}
+
+（iv）若 $X$ 局部诺特，由（5.10.2），$X$ 中在概形意义下稠密的开集恰是包含整集合 $\operatorname{Ass}(\OO_X)$ 的开集。
+
+\egap{20.2.14}
+设 $X$ 为预概形，$\F$ 为拟凝聚且无挠的 $\OO_X$-模（20.1.5），故 $\F$ 与 $\mathcal M_X(\F)$ 的一个 $\OO_X$-子模等同。对 $\F$ 在 $X$ 上的任意亚纯截面 $u$，以 $\bar u$ 表示它在 $\mathcal M_X(\F)/\F$ 中的像，称 $\bar u$ 的零化理想 $\J$ 为 $u$ 的\emph{分母理想}。
+
+理想 $\J$ 拟凝聚。事实上，问题在 $X$ 上是局部的，可取 $X$ 仿射，并使得存在截面 $s\in\Gamma(X,\mathscr S(\OO_X))$ 满足 $v=su\in\Gamma(X,\F)$。对开集 $U\subset X$，截面 $f\in\Gamma(U,\OO_X)$ 属于 $\Gamma(U,\J)$，意谓 $f(u|_U)\in\Gamma(U,\F)$；因 $s|_U$ 是 $\Gamma(U,\OO_X)$ 的正则元且 $\F$ 无挠，这又等价于 $f((su)|_U)\in\Gamma(U,s\F)$。若 $\bar v$ 为 $v$ 在 $\F/s\F$ 中的典范像，则 $\J$ 正是乘截面 $\bar v$ 所给同态 $\OO_X\to\F/s\F$ 的核。由于 $\F/s\F$ 拟凝聚，$\J$ 也拟凝聚。
+
+由上述定义立即可知，$\operatorname{dom}(u)$ 就是 $u$ 的分母理想所定义的 $X$ 的闭子预概形的开补集。
+
+\noindent\textbf{作者后出勘误（勘误表三 B，第50项）。}原印第236页第18行与第25行均写「严格无挠」，作者指明两处都删去「严格」。本条上述两处「无挠」均依此改读。
+
+\egas{20.2.15}{命题}
+设 $f:X'\to X$ 为态射，$\F$ 为拟凝聚 $\OO_X$-模，$\varphi$ 为 $\mathcal M_f(\F)$ 在 $X$ 上的截面（20.1.11）。则 $f^{-1}(\operatorname{dom}(\varphi))$ 在 $X'$ 中在概形意义下稠密。
+
+问题显然在 $X,X'$ 上都是局部的，故可设 $X=\Spec(A)$、$X'=\Spec(A')$ 仿射，$\F=\widetilde M$，$\varphi=h\otimes(1/s)$，其中 $h\in M$、$s$ 为 $A$ 的正则元且其在 $A'$ 中的像 $s'$ 也是正则元。由（20.2.9）知 $D(s')$ 在 $X'$ 中在概形意义下稠密，而它是 $D(s)$ 在 $f$ 下的逆像，且 $D(s)\subset\operatorname{dom}(\varphi)$。
+
+\egas{20.2.16}{注记}
+若 $Y$ 不分离，$X$ 上的预层 $U\mapsto\operatorname{Ps.hom}_S(U,Y)$ 即使在 $X$ 诺特时也未必是层，以下给出一例。取 $X$ 为维数 $\ge2$ 的半局部诺特环 $A$ 的谱，设 $A$ 恰有两个极大理想 $\mm',\mm''$（故 $X$ 恰有两个闭点 $x',x''$），且 $\mm',\mm''$ 均属于 $\operatorname{Ass}(A)$，开集 $U=X\setminus\{x',x''\}$ 是整概形。令 $U'=X\setminus\{x'\}$、$U''=X\setminus\{x''\}$，则 $U=U'\cap U''$。注意，$X$ 中在概形意义下稠密的开集恰是包含 $x'$、$x''$ 的开集（20.2.13，iv），所以这样的开集只能是 $X$ 本身。为得到反例，只须取 $S=X$，构造两个 $S$-态射 $u':U'\to Y$、$u'':U''\to Y$，使其在 $U$ 上的限制属于同一个从 $U$ 到 $Y$ 的伪态射，但对 $x''$ 在 $U'$ 中的每个邻域 $V'$ 及 $x'$ 在 $U''$ 中的每个邻域 $V''$，$u'$ 与 $u''$ 在 $V'\cap V''$ 上的限制都不同。
+
+为此，取 $X$ 中一个包含 $x',x''$ 且不等于 $X$ 的不可约闭子集 $Z$。以 $Y$ 表示沿稠密开集 $X\setminus Z$ 粘合两个分别同构于 $X$ 的预概形 $Y',Y''$ 所得的 $X$-预概形（I，2.3.1）。将结构同构 $Y'\xrightarrow{\sim}X$、$Y''\xrightarrow{\sim}X$ 的逆分别限制到 $U',U''$，即得 $u',u''$。由于 $V',V''$ 都包含 $Z$ 的泛点，$u'$ 与 $u''$ 在 $V'\cap V''$ 上的限制不同。但在 $U\setminus(U\cap Z)$ 上它们相等；这个开集在 $U$ 中稠密，且 $U$ 约化，故也在概形意义下稠密。
+
+现在只须给出具有所要求性质的 $A,Z$。设 $X_0=\Spec(B)$ 为仿射整概形（例如域 $k$ 上的仿射平面），$Y$ 为 $X_0$ 的不可约闭子集（例如一条仿射直线），其中有两个不同的闭点 $x',x''$，分别对应于 $B$ 的极大理想 $\nn',\nn''$。考虑环
+\[
+ C=B\oplus(B/\nn'\oplus B/\nn''),\qquad
+ (b,z)(b',z')=(bb',bz'+b'z).
+\]
+若 $X_1=\Spec(C)$，则 $X_0=(X_1)_{\red}$，而 $X_1$ 在 $x',x''$ 以外约化。取 $A=R^{-1}C$，其中 $R$ 为 $C$ 中对应于 $x',x''$ 的两个极大理想之并的补集，再以 $Y$ 在 $X=\Spec(A)$ 上的迹为 $Z$，所求即得。
+
+
+% EGA IV.4，物理236–243／原印237–244。
+\subsection{伪态射的复合}
+\begingroup
+\newcommand{\pshomset}{\operatorname{Ps.hom}}
+\newcommand{\pshomsheaf}{\mathscr{P}\!s.\mathit{hom}}
+\newcommand{\psdom}{\operatorname{dom}}
+\egap{20.3.1}
+设 $X,Y,Z$ 为三个预概形，$\omega$ 为从 $X$ 到 $Y$ 的伪态射，$f:Y\to Z$ 为态射。若 $U',U''$ 是 $X$ 中两个概形稠密的开集，$u':U'\to Y$ 和 $u'':U''\to Y$ 是类 $\omega$ 的两个态射，则 $f\circ u'$ 和 $f\circ u''$ 显然对（20.2.1）定义的关系等价。因此，当 $u$ 遍历类 $\omega$ 中的态射时，$f\circ u$ 均属于同一个等价类。将它记作 $f\circ\omega$，称为由 $f$ 和 $\omega$ \emph{复合}所得的从 $X$ 到 $Z$ 的伪态射。原文写道 $\psdom(f\circ\omega)=\psdom(\omega)$。\transnote{总有包含 $\psdom(\omega)\subseteq\psdom(f\circ\omega)$，等号一般不能成立。例如取 $\omega:\mathbb A^1_k\dashrightarrow\mathbb A^1_k$ 由 $t\mapsto 1/t$ 给出，令 $f$ 为到 $\Spec(k)$ 的结构态射，则复合处处有定义，而 $\omega$ 在原点无定义。}若 $g:Z\to T$ 为态射，显然 $g\circ(f\circ\omega)=(g\circ f)\circ\omega$。
+
+\egap{20.3.2}
+现给定从 $X$ 到 $Y$ 的伪 $S$-态射 $\omega$，其中 $Y$ 在 $S$ 上分离，故存在属于类 $\omega$ 的 $S$-态射 $u:\psdom_S(\omega)\to Y$（20.2.4）。设 $f:X'\to X$ 为 $S$-态射，且开集 $V'=f^{-1}(\psdom_S(\omega))$ 在 $X'$ 中概形稠密。于是 $S$-态射 $u\circ(f|V')$ 对（20.2.1）等价关系的类由此假设有定义，称之为 $\omega$ 与 $f$ 的\emph{复合伪 $S$-态射}，记作 $\omega\circ f$。\transnote{原印在 $u\circ(f|U')$ 中写 $U'$，依本句刚定义的开集订为 $V'$。}显然
+\begin{equation*}
+ f^{-1}(\psdom_S(\omega))\subset\psdom_S(\omega\circ f).\tag{20.3.2.1}
+\end{equation*}
+
+对给定的 $f:X'\to X$，以 $\pshomset_S(X,Y)^f$ 表示满足上述条件的从 $X$ 到 $Y$ 的伪 $S$-态射的集合。若 $\omega$ 为这样的伪 $S$-态射，则对 $X$ 的每个开集 $V$，
+\[
+ f^{-1}(\psdom_S(\omega|V))
+  = f^{-1}(V\cap\psdom_S(\omega))
+  = f^{-1}(V)\cap f^{-1}(\psdom_S(\omega))
+\]
+在 $f^{-1}(V)$ 中概形稠密。故若 $f^V:f^{-1}(V)\to V$ 为 $f$ 的限制，则复合 $(\omega|V)\circ f^V$ 有定义且等于 $(\omega\circ f)|f^{-1}(V)$。这就定义了典范限制映射
+\[
+ \pshomset_S(X,Y)^f\longrightarrow\pshomset_S(V,Y)^{f^V},
+\]
+从而在 $X$ 上定义了集合预层 $V\mapsto\pshomset_S(V,Y)^{f^V}$。它是 $V\mapsto\pshomset_S(V,Y)$ 的子预层，其相伴集合层记作 $\pshomsheaf_S(X,Y)^f$。此外，对 $X$ 的每个开集 $V$，都有映射 $\omega\mapsto\omega\circ f^V$ 从 $\pshomset_S(V,Y)^{f^V}$ 到 $\pshomset_S(f^{-1}(V),Y)$，从而定义了集合层的 $f$-态射
+\[
+ \pshomsheaf_S(X,Y)^f\longrightarrow\pshomsheaf_S(X',Y).
+\]
+
+\egap{20.3.3}
+现设 $f':X''\to X'$ 为 $S$-态射，使开集 $f'^{-1}(f^{-1}(\psdom_S(\omega)))$ 在 $X''$ 中概形稠密。则 $\omega\circ(f\circ f')$ 有定义，且 $u\circ f\circ f'$ 的相应限制属于此伪 $S$-态射。又由（20.3.2.1），$f'^{-1}(\psdom_S(\omega\circ f))$ 更在 $X''$ 中概形稠密，故 $(\omega\circ f)\circ f'$ 也有定义，且上述 $u\circ f\circ f'$ 属于此伪 $S$-态射。于是 $(\omega\circ f)\circ f'=\omega\circ(f\circ f')$。
+
+另一方面，对任一 $S$-态射 $g:Y\to Z$，原文由 $\psdom_S(g\circ\omega)=\psdom_S(\omega)$（20.3.1），得 $(g\circ\omega)\circ f$ 有定义，$g\circ u\circ f$ 属于此伪 $S$-态射，因此 $(g\circ\omega)\circ f=g\circ(\omega\circ f)$。\transnote{上段（20.3.1）译注所述的包含关系已足够保证所需逆像概形稠密；在（20.3.2）的构造适用时，所写的同一代表元即证明复合等式。}
+
+\egap{20.3.4}
+定义（20.3.2）中最重要的是 $\pshomsheaf_S(X,Y)^f=\pshomsheaf_S(X,Y)$ 的情形。为此，只要对 $X$ 的每个开集 $U$ 和 $U$ 中每个概形稠密的开集 $V$，都有 $f^{-1}(V)$ 在 $f^{-1}(U)$ 中概形稠密即可。在此情形，对 $X$ 的每个开集 $U$ 和每个伪 $S$-态射 $\omega:U\dashrightarrow Y$，即使 $Y$ 在 $S$ 上不分离，也可定义复合 $\omega\circ f^U$。事实上，若 $u':U'\to Y$ 和 $u'':U''\to Y$ 为类 $\omega$ 中的两个态射，它们在 $U$ 中某个概形稠密的开集 $U_0$ 上一致。因此复合
+\[
+ f^{-1}(U')\longrightarrow U'\xrightarrow{u'}Y,\qquad
+ f^{-1}(U'')\longrightarrow U''\xrightarrow{u''}Y
+\]
+在 $f^{-1}(U_0)$ 上一致，而按假设该开集在 $f^{-1}(U)$ 中概形稠密。故可取属于 $\omega$ 的任一 $u'$，将 $f^{-1}(U')\to U'\xrightarrow{u'}Y$ 的类定义为 $\omega\circ f^U$。
+
+\egas{20.3.5}{命题}
+设 $X,X'$ 是两个预概形，$f:X'\to X$ 为态射。在下列三种情形中的每一种，对 $X$ 的每个开集 $U$ 和 $U$ 中每个概形稠密的开集 $V$，都有 $f^{-1}(V)$ 在 $f^{-1}(U)$ 中概形稠密。
+
+（i）$f$ 平坦且局部有限表示。
+
+（ii）$f$ 平坦，且 $X$ 的底空间局部诺特。
+
+（iii）$X'$ 约化，$X$ 的不可约分支族局部有限，且 $X'$ 的每一不可约分支都支配 $X$ 的一个不可约分支。
+
+\emph{证明。}（i）由（11.10.5，ii，b）得到。（ii）由（11.10.5，ii，a）得到，因为这时 $U$ 中任一开集 $V$ 都逆紧，亦即典范注入 $j:V\to U$ 拟紧。最后证明（iii）。因 $X'$ 约化，只须证明对 $X$ 的每个开集 $U$ 和 $U$ 中每个稠密开集 $V$，$f^{-1}(V)$ 在 $f^{-1}(U)$ 中稠密。为此，只须 $f^{-1}(V)$ 含有 $X'$ 中属于 $f^{-1}(U)$ 的全部极大点。按假设，这样的每个极大点在 $f$ 下的像都是 $X$ 中属于 $U$ 的极大点；因 $X$ 的不可约分支族局部有限，此像必属于 $V$，结论得证。\transnote{原印第239页跨页后把这句假设中的 $f^{-1}(U)$ 写作 $f^{-1}(V)$，依据前页末句的待证包含订读。}
+
+\egap{20.3.6}
+设 $X,Y$ 为两个 $S$-预概形，并设 $X$ 满足以下假设之一。
+
+a）$X$ 局部诺特。
+
+b）$X$ 约化，且其不可约分支族局部有限。
+
+则对每个 $x\in X$，典范 $S$-态射 $j:\Spec(\OO_{X,x})\to X$ 平坦，在 a）下满足（20.3.5）的条件（ii），在 b）下满足（20.3.5）的条件（iii）。故对每个从 $X$ 到 $Y$ 的伪 $S$-态射 $\omega$，复合 $\omega\circ j$ 有定义。它是从 $\Spec(\OO_{X,x})$ 到 $Y$ 的伪 $S$-态射，称为 $\omega$ 在 $\Spec(\OO_{X,x})$ 上的\emph{限制}。注意，若 $X$ 满足（20.3.6）的条件 a）（分别地，b）），则 $X$ 在含 $x$ 的任一开集 $U$ 上诱导的预概形也满足同一条件。对上述典范映射 $\pshomset_S(U,Y)\to\pshomset_S(\Spec(\OO_{X,x}),Y)$ 取归纳极限，得到典范映射
+\begin{equation*}
+ (\pshomsheaf_S(X,Y))_x\longrightarrow\pshomset_S(\Spec(\OO_{X,x}),Y).\tag{20.3.6.1}
+\end{equation*}
+左端是层 $\pshomsheaf_S(X,Y)$ 在 $x$ 处的茎，亦即从 $x$ 的开邻域到 $Y$ 的伪 $S$-态射在 $x$ 处的芽所成的集合。
+
+\egas{20.3.7}{命题}
+在（20.3.6）的假设下，典范映射（20.3.6.1）为单射。若 $Y$ 在 $S$ 上还局部有限表示，则（20.3.6.1）为双射。
+
+应用（8.1.2，a）的方法，这个命题将是以下命题的一个特例。\transnote{就双射部分，下一命题可直接应用。单射部分在本条未要求 $Y$ 局部有限型，下一命题却有此假设。也可直接验证单射：在 a）下局部只有有限个相伴点，在 b）下局部只有有限个极大点。缩小 $x$ 的邻域以避开其中不泛化 $x$ 的点。在其余这些点，两个代表元在局部谱上的等价给出相同的态射芽：a）中到诺特局部环的局部比较可用两同态差生成的有限型理想；b）中这些点的局部环为域，且只须在各自的不可约分支上比较。把相等处缩成分别含有这些点的开集后取并，即得概形稠密的相等开集。}
+
+\egas{20.3.8}{命题}
+沿用（8.8.1）的记号。设 $X_\alpha$ 拟紧（分别地，拟紧且拟分离），$Y_\alpha$ 在 $S_\alpha$ 上局部有限型（分别地，局部有限表示）。此外设下列条件之一成立。
+
+（i）过渡态射 $S_\mu\to S_\lambda$（$\lambda\le\mu$）平坦，且各 $X_\lambda$ 和 $X$ 均诺特。
+
+（ii）各 $X_\lambda$ 均约化，$X$ 以及每个 $X_\lambda$ 的不可约分支集均有限，且对 $\lambda\le\mu$，$X_\mu$ 的每个不可约分支均支配 $X_\lambda$ 的一个不可约分支。
+
+则典范映射
+\begin{equation*}
+ \varinjlim_\lambda\pshomset_{S_\lambda}(X_\lambda,Y_\lambda)
+ \longrightarrow\pshomset_S(X,Y)\tag{20.3.8.1}
+\end{equation*}
+为单射（分别地，双射）。
+
+首先注意，在（i）的情形，态射 $X_\mu\to X_\lambda$（$\lambda\le\mu$）和 $X\to X_\lambda$ 平坦，故由（20.3.4）及（20.3.5），典范映射
+\[
+ \begin{aligned}
+ \pshomset_{S_\lambda}(X_\lambda,Y_\lambda)&\longrightarrow
+ \pshomset_{S_\mu}(X_\mu,Y_\mu)\quad(\lambda\le\mu),\\
+ \pshomset_{S_\lambda}(X_\lambda,Y_\lambda)&\longrightarrow \pshomset_S(X,Y)
+ \end{aligned}
+\]
+均有定义（无须对 $Y_\lambda$ 或 $Y$ 作分离性假设），因此（20.3.8.1）也有定义。命题将由以下引理得到。
+
+\egas{20.3.8.2}{引理}
+沿用（8.8.1）的记号。设 $X_\alpha$ 拟紧，$U_\alpha$ 为 $X_\alpha$ 的一个开集，并以 $U_\lambda$ 和 $U$ 表示其在 $X_\lambda$（$\lambda\ge\alpha$）和 $X$ 中的逆像。设（20.3.8）的条件（i）、（ii）之一成立。则 $U$ 在 $X$ 中概形稠密的充要条件为存在 $\lambda\ge\alpha$ 使 $U_\lambda$ 在 $X_\lambda$ 中概形稠密；此时对每个 $\mu\ge\lambda$，$U_\mu$ 在 $X_\mu$ 中概形稠密。\transnote{末一指标范围原印为 $\mu\ge1$，由先选定的指标 $\lambda$ 及过渡方向应为 $\mu\ge\lambda$。}
+
+\emph{证明。}先设条件（i）成立。以 $j_\lambda:U_\lambda\to X_\lambda$、$j:U\to X$ 表示典范注入，以 $\J_\lambda$ 表示典范同态 $\OO_{X_\lambda}\to(j_\lambda)_*(\OO_{U_\lambda})$ 的核。浸入 $j_\lambda$ 拟紧且拟分离，故 $(j_\lambda)_*(\OO_{U_\lambda})$ 为拟凝聚 $\OO_{X_\lambda}$-模，$\J_\lambda$ 为 $\OO_{X_\lambda}$ 的拟凝聚理想。因 $X_\lambda$ 诺特，$\J_\lambda$ 凝聚，从而有限型。另一方面，过渡态射 $p_{\lambda\mu}:X_\mu\to X_\lambda$（分别地，$p_\lambda:X\to X_\lambda$）平坦，由（2.3.1），可将 $(j_\mu)_*(\OO_{U_\mu})$ 与 $p_{\lambda\mu}^*((j_\lambda)_*(\OO_{U_\lambda}))$ 等同（分别地，将 $j_*(\OO_U)$ 与 $p_\lambda^*((j_\lambda)_*(\OO_{U_\lambda}))$ 等同）。于是所言由概形稠密开集的定义和（8.5.8，ii）得出。
+
+为了在（ii）下证明（20.3.8.2），先证明两个引理。
+
+\egas{20.3.8.3}{引理}
+在（8.2.2）的假设下，设 $M_\lambda$（分别地，$M$）是 $S_\lambda$（分别地，$S$）的极大点集。设对每个 $\lambda$，$M_\lambda$ 有限，且各 $M_\lambda$ 构成集合的投射系。则 $M$ 为此系的投射极限。
+
+\emph{证明。}先证明 $s\in\varprojlim_\lambda M_\lambda$ 是 $S$ 的极大点。若 $s'$ 为 $s$ 的泛化，则对每个 $\lambda$，$s'$ 在 $S_\lambda$ 中的像 $s'_\lambda$ 是 $s$ 的像 $s_\lambda$ 的泛化，故等于 $s_\lambda$。因 $S$ 的底集是各 $S_\lambda$ 的底集的投射极限（8.2.9），这蕴含 $s'=s$。
+
+反之，设 $s$ 是 $S$ 的一个极大点，证明 $s\in\varprojlim_\lambda M_\lambda$。以 $s_\lambda$ 记 $s$ 在 $S_\lambda$ 中的像，以 $M'_\lambda$ 记 $S_\lambda$ 中为 $s_\lambda$ 的泛化的极大点集。各 $M'_\lambda$ 为非空有限集，构成投射系，因此 $M'=\varprojlim_\lambda M'_\lambda$ 非空。原文并称 $M'\to M'_\lambda$ 是满射（Bourbaki，《集合论》，第三章，第2版，§7，第4号，例 I）。另一方面，由（8.2.12）和（8.2.9），
+\[
+ \Spec(\OO_{S,s})=\varprojlim_\lambda\Spec(\OO_{S_\lambda,s_\lambda}).
+\]
+故由论证的第一部分，$\varprojlim M'_\lambda$ 的各点也是 $\Spec(\OO_{S,s})$ 的极大点。因此 $M'$ 必只含 $s$ 一点。原文由此得 $M'_\lambda$ 只含 $s_\lambda$ 一点，从而各 $s_\lambda$ 在 $S_\lambda$ 中极大，引理得证。\transnote{非空有限集投射系的投射极限非空，但不自动满射到每一级，例如单点到两点的映射。此处只需 $M'$ 非空：其中任一点在 $\Spec(\OO_{S,s})$ 中是 $s$ 的泛化，因 $s$ 极大，它等于 $s$。故其各坐标 $s_\lambda$ 属于 $M'_\lambda\subset M_\lambda$，已得所需结论，无须声称每个 $M'_\lambda$ 是单点。}
+
+\egas{20.3.8.4}{引理}
+在（20.3.8.3）的假设下，再设 $S_\alpha$ 拟紧，$U_\alpha$ 是 $S_\alpha$ 的开子集，$U_\lambda$（$\lambda\ge\alpha$）和 $U$ 是它在各 $S_\lambda$ 和 $S$ 中的逆像。若 $U_\alpha$ 在 $S_\alpha$ 中稠密，则对 $\lambda\ge\alpha$，$U_\lambda$ 在 $S_\lambda$ 中稠密，且 $U$ 在 $S$ 中稠密。反之，若 $U$ 在 $S$ 中稠密且 $S$ 的极大点集 $M$ 有限，则存在 $\lambda\ge\alpha$ 使 $U_\lambda$ 在 $S_\lambda$ 中稠密。\transnote{原印定义开集时写 $V_\alpha,V_\lambda,V$，同一陈述随即改用 $U_\alpha,U_\lambda,U$。两套字母指同一组开集，这里统一采用结论及证明所用的 $U$。}
+
+\emph{证明。}因 $M_\alpha$ 有限，$U_\alpha$ 在 $S_\alpha$ 中稠密蕴含 $M_\alpha\subset U_\alpha$。由（20.3.8.3），对 $\lambda\ge\alpha$ 有 $M_\lambda\subset U_\lambda$，并且 $M\subset U$，第一项断言得证。反之，若 $M$ 有限且 $U$ 在 $S$ 中稠密，则 $M\subset U$。注意各 $U_\lambda$ 开，故 ind-可构造，各 $M_\lambda$ 有限，故 pro-可构造（1.9.6）。第二项断言即由（8.3.2）得出。
+
+\egap{20.3.8.5}
+\emph{（20.3.8.2）证明完结。}设条件（ii）成立。由（8.7.1），$X$ 约化。故 $U_\lambda$（分别地，$U$）在 $X_\lambda$（分别地，$X$）中概形稠密与在其中稠密是一回事。将（20.3.8.4）用于各 $X_\lambda$ 和 $X$，即得结论。
+
+\egap{20.3.8.6}
+\emph{（20.3.8）证明完结。}为证（20.3.8.1）单射，考虑从概形稠密的开集 $U_\lambda\subset X_\lambda$ 到 $Y_\lambda$ 的两个态射 $u'_\lambda,u''_\lambda$，假设它们的像 $u',u'':U\to Y$ 在 $U$ 的某个概形稠密开集 $V$ 上一致。在（i）、（ii）任一假设下均可设 $V$ 拟紧。若 $X$ 诺特，这是显然的。否则 $X$ 约化且只有有限多个极大点，故只须以这些极大点的有限多个仿射开邻域的并代替 $V$，各邻域均可取在 $V$ 内。于是存在 $\lambda\ge\alpha$ 使 $V$ 是 $X_\lambda$ 的某个拟紧开集 $V_\lambda$ 的逆像（8.2.11）。由（20.3.8.2），取 $\lambda$ 充分大，可设 $V_\lambda$ 在 $X_\lambda$ 中概形稠密。由（8.8.2，i），取 $\lambda$ 充分大，$u'_\lambda,u''_\lambda$ 在 $V_\lambda$ 上一致，故属于同一伪态射。
+
+最后证明（20.3.8.1）满射。现考虑从 $X$ 的一个概形稠密开集 $U$ 到 $Y$ 的态射 $u$。同上，可设 $U$ 拟紧且拟分离，在（ii）下可以若干两两不交的仿射开集的有限并代替 $U$。因此又可设存在 $\lambda\ge\alpha$，使 $U$ 为 $X_\lambda$ 的某个拟紧开集 $U_\lambda$ 的逆像（8.2.11）。此 $U_\lambda$ 自动拟分离，由（20.3.8.2）又可设 $U_\lambda$ 在 $X_\lambda$ 中概形稠密。由于假设 $Y_\lambda$ 局部有限表示，由（8.8.2，i），存在 $\lambda$ 使 $u$ 为某态射 $u_\lambda:U_\lambda\to Y_\lambda$ 的像。结论得证。
+
+\egas{20.3.8.7}{注记}
+（i）为证（20.3.8.1）单射，在（20.3.8）的假设（i）中无须要求 $X$ 诺特。事实上，引理（20.3.8.2）并未使用这个假设。沿用（20.3.8.6）的记号，设 $Z_\lambda$ 为 $u'_\lambda$ 和 $u''_\lambda$ 的相等子预概形，$Z$ 为 $u'$ 和 $u''$ 的相等子预概形。由定义（17.4.5）和（I，3.3.10.1），$Z$ 为各 $Z_\mu$（$\mu\ge\lambda$）的投射极限。按假设，$Z$ 包含 $X$ 的一个概形稠密开子预概形。于是由以下引理，$Z$ 本身就是 $X$ 在一个开集上诱导的子预概形。
+
+\egas{20.3.8.8}{引理}
+设 $T$ 为预概形。凡包含 $T$ 的一个概形稠密开集 $V$ 的子预概形 $W$，都是 $T$ 在某个（概形稠密的）开集上诱导的子预概形。
+
+\emph{证明。}$W$ 的底子空间在 $T$ 中局部闭，故在其闭包中开。由此已知 $W$ 的底空间在 $T$ 中开，结论随即由（11.10.1，c）得到。
+
+引理既证，便由（8.6.3）得知对充分大的 $\mu\ge\lambda$，$Z_\mu$ 是 $X_\mu$ 在某个开集上诱导的子预概形。事实上，$Z_\lambda$ 作为诺特预概形的子预概形，在 $X_\lambda$ 上有限表示（1.6.2），故对 $\mu\ge\lambda$，各 $Z_\mu$ 在 $X_\mu$ 上有限表示，$Z$ 也在 $X$ 上有限表示。现在可以应用（20.3.8.2），它说明对充分大的 $\mu\ge\lambda$，$Z_\mu$ 在 $X_\mu$ 中概形稠密，故得结论。\transnote{原印此句以 $\mu$ 充分大为条件，结论却写 $Z$ 在 $X$ 中概形稠密，这是已有的假设。所引引理将这种稠密性下降到 $Z_\mu\subset X_\mu$。}
+
+（ii）在（20.3.8）的假设（i）中若删去 $X$ 诺特的条件，则（20.3.8.6）的论证仍说明，（20.3.8.1）的像由如下伪 $S$-态射组成：它们有一个 $S$-态射代表元 $U\to Y$，其中 $U$ 在 $X$ 中概形稠密且拟紧、拟分离。
+
+\egas{20.3.9}{推论}
+设 $X$ 满足（20.3.6）的条件 a）、b）之一，且 $Y$ 在 $S$ 上局部有限表示。则从 $X$ 到 $Y$ 的伪 $S$-态射 $\omega$ 在点 $x$ 处有定义（20.2.3），当且仅当它在 $\Spec(\OO_{X,x})$ 上的限制处处有定义，亦即该限制为从 $\Spec(\OO_{X,x})$ 到 $Y$ 的一个 $S$-态射。
+
+下面的结果将在（20.3.11）的证明中用到，其证明要用第六章的忠实平坦下降理论。读者可核实，该理论不会用到本小节（20.3）的结果。
+
+\egas{20.3.10}{引理}
+设 $f:X'\to X$ 为忠实平坦且拟紧的 $S$-态射，$X''=X'\times_X X'$，$p_1,p_2$ 为从 $X''$ 到 $X'$ 的典范投影，$Y$ 为在 $S$ 上分离的预概形。设 $U$ 为 $X$ 的开集，$U'=f^{-1}(U)$，$U''=p_1^{-1}(U')=p_2^{-1}(U')$，且 $U''$ 在 $X''$ 中概形稠密。设 $g:U\to Y$ 为 $S$-态射。若 $g\circ(f|U')$ 可延拓为 $S$-态射 $X'\to Y$，则 $g$ 可延拓为 $S$-态射 $X\to Y$。\transnote{原印在引理陈述和证明中两次写 $f|U$。这里 $f$ 的限制的源为 $U'=f^{-1}(U)$，靶为 $U$，故应为 $f|U'$。}
+
+注意，以上假设蕴含 $U$（分别地，$U'$）在 $X$（分别地，$X'$）中概形稠密（11.10.5，i）。故若以 $\omega$ 表示 $g$ 的类所给的伪 $S$-态射，引理（20.3.10）也就是说，若 $\omega\circ f$ 处处有定义，则 $\omega$ 也是如此。
+
+\emph{证明。}设 $g':X'\to Y$ 为延拓 $g\circ(f|U')$ 的一个 $S$-态射，置 $g''_i=g'\circ p_i:X''\to Y$（$i=1,2$）。令 $f''=f\circ p_1=f\circ p_2:X''\to X$，则 $g''_1$ 和 $g''_2$ 在 $U''$ 上显然都同 $g\circ(f''|U'')$ 一致。但 $Y$ 在 $S$ 上分离，$U''$ 在 $X''$ 中概形稠密，故 $g''_1=g''_2$（11.10.1，d）。因 $f$ 忠实平坦且拟紧，由下降理论（第六章）有唯一的 $S$-态射 $h:X\to Y$ 满足 $h\circ f=g'$。$f$ 的限制 $U'\to U$ 忠实平坦且拟紧，又 $U''=U'\times_U U'$，故将前述唯一性结果应用于 $U$ 而非 $X$ 得 $h|U=g$。引理得证。\transnote{这里的“第六章”为原著预告的交叉引用，所收 EGA 影印本没有正式第六章。此处使用的是态射对忠实平坦拟紧覆盖的下降。}
+
+\egas{20.3.11}{命题}
+设 $Y$ 为在 $S$ 上分离的 $S$-预概形，$\omega$ 为从 $X$ 到 $Y$ 的伪 $S$-态射，$f:X'\to X$ 为 $S$-态射。设 $f$ 平坦，并且下列条件之一成立。
+
+（i）$f$ 是开态射，或者 $f$ 满射且拟紧；此外 $\psdom_S(\omega)$ 含有一个既在 $X$ 中概形稠密又在 $X$ 中逆紧的开集 $U$。
+
+（ii）$f$ 局部有限表示。
+
+（iii）$Y$ 在 $S$ 上局部有限表示，且 $X$ 满足（20.3.6）的条件 a）、b）之一。
+
+则 $f^{-1}(\psdom_S(\omega))$ 在 $X'$ 中概形稠密，故 $\omega\circ f$ 有定义（20.3.2），并有
+\begin{equation*}
+ \psdom_S(\omega\circ f)=f^{-1}(\psdom_S(\omega)).\tag{20.3.11.1}
+\end{equation*}
+
+\emph{证明。}先证明 $f^{-1}(\psdom_S(\omega))$ 在 $X'$ 中概形稠密。问题在 $X,X'$ 上是局部的，故可设 $X,X'$ 仿射，且因 $f$ 平坦，由（11.10.5，ii，a），只须证明 $\psdom_S(\omega)$ 含一个在 $X$ 中逆紧且概形稠密的开集 $U$。在（i）下这就是假设。在（iii）下它由（20.2.12）及仿射概形中每个形如 $D(t)$ 的开集都逆紧得出。最后，在（ii）下，可以直接应用（20.3.5，i）看出 $f^{-1}(\psdom_S(\omega))$ 在 $X'$ 中概形稠密。
+
+现在证明（20.3.11.1），亦即对每个 $x'\in\psdom_S(\omega\circ f)$，证明 $x=f(x')\in\psdom_S(\omega)$。先注意可只考虑 $f$ 忠实平坦且拟紧的情形。在（i）的第二种情形这就是假设。在其余情形，问题在 $X'$ 上是局部的，故可先设 $X,X'$ 都仿射，从而 $f$ 拟紧。在（i）的第一种情形和（ii）下，$f$ 为开态射（11.3.1），故将 $X$ 换为开集 $f(X')$ 即可设 $f$ 满射，因而忠实平坦。在（iii）下，利用（20.3.9），只须证明 $\omega$ 在 $\Spec(\OO_{X,x})$ 上的限制处处有定义。因而可将 $X$ 换为 $\Spec(\OO_{X,x})$，将 $X'$ 换为 $X'\times_X\Spec(\OO_{X,x})$，并以相应的基变换代替 $f$。所得态射满射（2.3.4），故忠实平坦。
+
+因此设 $f$ 忠实平坦且拟紧。采用引理（20.3.10）的记号，对 $U$ 取包含于 $\psdom_S(\omega)$ 且在 $X$ 中概形稠密的开集，这时只须看出 $U''$ 在 $X''$ 中概形稠密。由于 $f'':X''\to X$ 平坦，只要 $U$ 在 $X$ 中逆紧，这一点就由（11.10.5，ii，a）得到。在（i）下这样的 $U$ 的存在性就是假设的一部分。在（iii）下它由（20.2.12）及仿射概形 $\Spec(A)$ 中每个形如 $D(t)$ 的开集均逆紧得出。最后，在（ii）下，取 $U=\psdom_S(\omega)$，可以直接证明 $U''$ 在 $X''$ 中概形稠密，只须注意 $f'':X''\to X$ 平坦且局部有限表示，然后应用（11.10.5，ii，b）。\transnote{引理（20.3.10）以复合在整个覆盖上有延拓为前提。若缩小到 $x'$ 附近而仍能覆盖 $x$ 的某个邻域，前文可直接应用该引理。（i）中只有“满射且拟紧”时，这一缩小并无保证，且结论可失败。取无限域 $k$ 及两两不同的 $a_i\in k^\times$，令 $A=k[t,u,\,t b_i,(u-a_i)b_i\mid i\ge1]\subset k[t,u,b_1,b_2,\ldots]$，$X=\Spec A$，$x$ 为全体变量取零的点。以各 $b_i$ 为坐标的伪态射 $X\dashrightarrow\Spec k[B_i\mid i\ge1]$ 在逆紧稠密开集 $D(t)$ 上有定义。各 $b_i$ 都在 $A_x$ 中，却在 $x$ 附近没有共同定义域：点 $z_i$ 由 $t=0,u=a_i,b_j=0$ 给出，在 $A_{z_i}$ 中 $b_i$ 不正则，因为若 $s b_i\in A$，其 $b_i$ 的一次系数迫使 $s(t,u,0,\ldots)\in(t,u-a_i)$。$x$ 的每个主开邻域包含除有限个以外的所有 $z_i$。取平坦满的拟紧态射 $X\amalg\Spec A_x\to X$，则复合已在整个第二分支有定义，但 $x$ 仍不在原定义域。此例与（ii）、（iii）的附加条件无涉。}
+
+\egas{20.3.12}{推论}
+设 $\varphi$ 为预概形 $X$ 上的伪函数。则对每个平坦且局部有限表示的态射 $f:X'\to X$，伪函数 $\varphi\circ f$ 有定义，且 $\psdom(\varphi\circ f)=f^{-1}(\psdom(\varphi))$。
+
+\egas{20.3.13}{注记}
+若 $X$ 满足（20.3.6）的条件 a）、b）之一，则已见 $X$ 上的伪函数可与 $X$ 上的亚纯函数等同（20.2.11）。由（20.1.12）及（20.2.13，i），若仅要求态射 $f:X'\to X$ 平坦，则对 $X$ 上的每个伪函数 $\varphi$，$\varphi\circ f$ 都有定义，且 $\psdom(\varphi\circ f)=f^{-1}(\psdom(\varphi))$。
+\endgroup
+
+
+% EGAIV.4.pdf 物理243／原印244。
+\subsection{有理函数的定义域的性质}
+\egap{20.4.1}
+设 $X,Y$ 为两个 $S$-预概形，$\omega$ 为从 $X$ 到 $Y$ 的伪 $S$-态射。取一个属于 $\omega$ 的 $S$-态射 $u:U\to Y$，其中 $U$ 在 $X$ 中概形稠密。考虑它的图 $\Gamma_u$，这是 $U\times_S Y$ 的子预概形（I，5.3.11），从而也是 $X\times_S Y$ 的子预概形。设它在 $X\times_S Y$ 中有闭包（I，9.5.11）。若 $j:\Gamma_u\to X\times_S Y$ 是典范注入，则当 $\OO_{X\times_S Y}$-模 $j_*(\OO_{\Gamma_u})$ 拟凝聚时，即属于这种情形。原文由等价类 $\omega$ 的定义（20.2.1）称 $j_*(\OO_{\Gamma_u})$ 与所取代表 $u$ 无关，因而 $\Gamma_u$ 的闭包预概形由 $\omega$ 完全确定。\transnote{代表无关性对于给出闭包的理想 $\ker(\OO_{X\times_S Y}\to j_*\OO_{\Gamma_u})$ 成立。整个直像层可随代表而变。例如 $X=\mathbf A^1_k$、$Y=S=\Spec k$，可取整个 $X$ 或去掉原点的开集作为定义域；两直像层的全局截面分别为 $k[t]$ 与 $k[t,t^{-1}]$。}
+称 $X\times_S Y$ 的这一闭子预概形为伪 $S$-态射 $\omega$ 的\emph{图}，记作 $\Gamma_\omega$。注意，若类 $\omega$ 含有一个态射 $u:U\to Y$，使 $U$ 在 $X$ 中逆紧，并且 $Y$ 在 $S$ 上拟分离，则 $\Gamma_\omega$ 有定义，因为此时注入 $j$ 拟紧且拟分离（1.2.2、1.7.4）；若 $X$ 局部诺特，第一个假设总成立。又若 $X$ 约化，则 $\Gamma_u$ 同构于 $U$（I，5.3.11），因而也约化。这时 $\Gamma_\omega$ 存在，且正是 $X\times_S Y$ 的约化子预概形，其底空间为 $\Gamma_u$ 的底空间在 $X\times_S Y$ 中的闭包（I，5.2.1、5.2.2）。
+
+最后注意，若 $Y$ 在 $S$ 上分离，则 $\Gamma_u$ 在 $U\times_S Y$ 中闭（I，5.4.3），故当 $\Gamma_\omega$ 存在时，$\Gamma_u$ 是 $\Gamma_\omega$ 在开集 $\Gamma_\omega\cap(U\times_S Y)$ 上诱导的预概形（I，9.5.10）。当 $Y$ 不分离时，这个诱导预概形一般可与 $\Gamma_u$ 相异。特别地，若 $v:X\to Y$ 为 $S$-态射，则 $v$ 的类 $\omega$ 的图 $\Gamma_\omega$ 也可与 $\Gamma_v$ 相异。因此下文谈到伪 $S$-态射的图时，限于 $Y$ 在 $S$ 上分离的情形。
+
+\egap{20.4.2}
+现设 $\Gamma_\omega$ 有定义，且 $Y$ 在 $S$ 上分离；用 $p,q$ 表示两个典范投影在 $\Gamma_\omega$ 上的限制：
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+ & \Gamma_\omega \arrow[dl,"p"']\arrow[dr,"q"] &\\
+ X &&Y .
+\end{tikzcd}
+\]
+若 $U\subset\operatorname{dom}_S(\omega)$ 为开集，则 $p$ 的限制 $p^{-1}(U)\to U$ 为同构（I，5.3.11）。反之，若 $U$ 为 $X$ 中具此性质的开集，$u$ 为 $p^{-1}(U)\to U$ 的逆同构，则 $q\circ u$ 是从 $U$ 到 $Y$ 的 $S$-态射，在 $U\cap\operatorname{dom}_S(\omega)$ 上与类 $\omega$ 中的一个态射一致。故 $\operatorname{dom}_S(\omega)$ 是 $X$ 中使 $p$ 的限制 $p^{-1}(U)\to U$ 为同构的最大开集。
+
+% 物理244／原印245。
+设 $v:\operatorname{dom}_S(\omega)\to\Gamma_\omega$ 为 $p$ 的限制 $p^{-1}(\operatorname{dom}_S(\omega))\to\operatorname{dom}_S(\omega)$ 的逆 $S$-态射。有时将 $v$ 的类，即从 $X$ 到 $\Gamma_\omega$ 的伪 $S$-态射，记作 $p^{-1}$；其相伴的有理映射（20.2.13（ii））为双有理映射。由于 $p^{-1}(\operatorname{dom}_S(\omega))$ 是 $S$-态射 $u=q\circ v:\operatorname{dom}_S(\omega)\to Y$ 的图，它在 $\Gamma_\omega$ 中概形稠密（11.10.3（iv）），故可将 $\omega$ 看作复合 $q\circ p^{-1}$（20.3.2）。对 $X$ 的底空间的任意子集 $M$，有时记 $\omega(M)=q(p^{-1}(M))$，这相当于把 $\omega$ 看作从 $X$ 到幂集 $\mathfrak P(Y)$ 的映射，或用某些作者的说法，视作“多值函数”。若 $x\in\operatorname{dom}_S(\omega)$，则 $\omega(\{x\})=\{u(x)\}$。一般地，对任意 $x\in X$，设 $s$ 为 $x$ 在 $S$ 中的像，$Y_s$ 为结构态射 $Y\to S$ 在 $s$ 的纤维，则 $\omega(\{x\})$ 为预概形 $Y_s$ 的一个子集。
+
+\egap{20.4.3}
+本小节余下部分限于 $X$ 约化的情形。这时伪 $S$-态射与 $S$-有理映射相同（20.2.7），从 $X$ 到 $Y$ 的每一 $S$-有理映射的图都有定义（20.4.1）。
+
+\egas{20.4.4}{命题}
+设 $X$ 为局部整的 $S$-预概形，$Y$ 为在 $S$ 上局部有限型且分离的 $S$-预概形，$\omega$ 为从 $X$ 到 $Y$ 的 $S$-有理映射，$p:\Gamma_\omega\to X$ 为典范投影。若 $x\in X$ 为正规点，且集合 $p^{-1}(x)$ 含有孤立点，则 $\omega$ 在 $x$ 有定义。
+
+事实上，第一投影 $p_1:X\times_S Y\to X$ 分离且局部有限型，故其限制 $p:\Gamma_\omega\to X$ 也如此，且 $p$ 双有理。又在局部取 $X$ 为整时，由于 $\Gamma_\omega$ 约化，$\Gamma_\omega$ 也整。由卷末勘误（$\mathrm{Err}_{\rm IV}$，30），对 $x$ 的假设就蕴涵存在 $x$ 的开邻域 $U$，使 $p$ 的限制 $p^{-1}(U)\to U$ 为同构，遂得结论（20.4.2）。
+
+应当指出，（20.4.4）是扎里斯基最初陈述其“主定理”的形式，只是他限于一个底域上的代数概形。
+
+\egas{20.4.5}{命题}
+用（20.4.4）的假设和记号，另设 $X$ 正规，$X'$ 为约化预概形，$f:X'\to X$ 为局部有限型且普遍开的态射。则 $\omega\circ f$ 有定义，且 $\operatorname{dom}_S(\omega\circ f)=f^{-1}(\operatorname{dom}_S(\omega))$。换言之，若 $x'\in X'$ 且 $x=f(x')$，则 $\omega$ 在 $x$ 有定义的充要条件为 $\omega\circ f$ 在 $x'$ 有定义。
+
+由于 $X'$ 约化，且由（2.4.11）$f^{-1}(\operatorname{dom}_S(\omega))$ 在 $X'$ 中处处稠密，复合 $\omega\circ f$ 有定义。为证明若 $\omega\circ f$ 在 $x'$ 有定义则 $\omega$ 在 $x$ 有定义，显然可将 $X'$ 换为 $x'$ 的开邻域，从而设 $\omega\circ f$ 处处有定义；又因 $f(X')$ 在 $X$ 中开，可设 $f$ 满射。按对 $f$ 的假设，态射 $f_{(Y)}:X'\times_S Y\to X\times_S Y$ 为开映射，故对 $X\times_S Y$ 的任意子集 $M$ 有 $f_{(Y)}^{-1}(\overline M)=\overline{f_{(Y)}^{-1}(M)}$。取 $M=\Gamma_u$，其中 $u:\operatorname{dom}_S(\omega)\to Y$ 为 $\omega$ 在其定义域上的限制。由此等式和（I，5.3.12），$\Gamma_{\omega\circ f}$ 的底集等于 $f_{(Y)}^{-1}(\Gamma_\omega)$。因 $\Gamma_{\omega\circ f}$ 是约化预概形（20.4.1），$X'$-预概形 $\Gamma_{\omega\circ f}$ 等于 $(\Gamma_\omega\times_X X')_{\rm red}$。
+
+% 物理245／原印246。
+又按假设，复合 $\Gamma_{\omega\circ f}\to\Gamma_\omega\times_X X'\xrightarrow{p_{(X')}}X'$ 为同构，故 $p_{(X')}$ 必为根态射。由于 $f$ 满射，$p:\Gamma_\omega\to X$ 也为根态射（I，3.4.8），且 $p^{-1}(x)$ 是单点集（I，3.6.4）。由（20.4.4），$\omega$ 在 $x$ 有定义。
+
+下面给出有理映射在一点有定义的赋值判据。
+
+\egas{20.4.6}{命题}
+设 $S$ 为预概形，$X,Y$ 为两个 $S$-预概形，$X$ 局部诺特，$Y$ 在 $S$ 上局部有限型。设 $U$ 为 $X$ 的稠密开集，$h:U\to Y$ 为 $S$-态射，$x\in X-U$ 为 $X$ 的正规点，$h'_x:\Spec(k(x))\to Y$ 为 $S$-态射。要使 $h$ 可延拓为一个 $S$-态射 $h':U'\to Y$，其中 $U'$ 是包含 $U$ 和 $x$ 的 $X$ 的开集，且复合 $\Spec(k(x))\to U'\xrightarrow{h'}Y$ 等于给定的 $S$-态射 $h'_x$，充要条件如下。
+
+（P）对离散赋值环的每个谱 $S_1$，以 $a$ 为闭点、$b$ 为泛点，对每个满足 $u(a)=x$、$u(b)\in U$ 的态射 $u:S_1\to X$，复合 $h_1=h\circ(u|_{\{b\}}):\{b\}=u^{-1}(U)\to Y$ 均可延拓为态射 $h'_1:S_1\to Y$，使下图交换：
+\[
+\begin{tikzcd}
+ \Spec(k(a))\arrow[r]\arrow[d] & S_1\arrow[d,"h'_1"]\\
+ \Spec(k(x))\arrow[r,"h'_x"'] &Y .
+\end{tikzcd}
+\]
+\noindent 图中左边是由 $u$ 诱导的剩余域态射。\transnote{原印图中两左端点间未排箭线，按较低点的剩余域在较高点剩余域中的嵌入补画。}
+
+此外，若此条件满足，且 $h'':U''\to Y$ 满足与 $h'$ 相同的条件，则存在一个包含 $U\cup\{x\}$ 的开集，$h'$ 和 $h''$ 在其中一致。
+
+先证最后一项。可设 $h',h''$ 定义在同一开集 $U_0\supset U\cup\{x\}$ 中。$h'$ 与 $h''$ 的重合子预概形 $Z$（17.4.5）包含 $U$ 与 $x$，故 $x$ 在 $U_0$ 中有开邻域 $V$，使 $Z$ 在开集 $Z\cap V$ 上诱导的子预概形为 $X$ 在 $V$ 上诱导的预概形的闭子预概形。这个预概形 $Z\cap V$ 包含 $V$ 在 $U\cap V$ 上诱导的子预概形，而后者在 $V$ 中概形稠密，故 $Z\cap V=V$（20.3.8.8）。这证明 $h'$ 与 $h''$ 在 $U\cup V$ 中一致。
+
+命题所述条件的必要性显然，以下证明充分性。由从 $X$ 到 $Y$ 的 $S$-态射同 $X\times_S Y$ 的 $X$-截面之间的一一对应（I，3.3.15），可限于 $S=X$、从而 $h$ 是 $Y$ 的一个 $U$-截面的情形。此时 $Y$ 局部诺特，在所考察的正规点附近，$X$ 局部整且局部诺特，故可设 $X=S$ 不可约。此外，计及（20.3.7），可设 $X=\Spec(A)$，其中 $A$ 为诺特整闭局部整环。
+
+% 物理246／原印247。
+对每个 $x'\in U$，$y=h'_x(x)$ 都是 $h(x')$ 的一个特殊化。\transnote{此句和下一段首句原印把 $h(x')$ 称作 $y$ 的特殊化。按离散赋值环的闭点、泛点像以及下文的开邻域论证，特殊化方向应倒转。}
+事实上，存在离散赋值环的谱 $S_1$ 和态射 $u:S_1\to X$，使 $u(a)=x$、$u(b)=x'$（II，7.1.9）。应用命题的条件，因 $h(x')=h_1(b)=h'_1(b)$ 且 $y=h'_1(a)$，即得断言。故若 $Y'$ 为 $y$ 的仿射开邻域，则 $h(X\cap U)\subset Y'$。可用 $Y'$ 代替 $Y$，亦即可设 $Y$ 仿射，因而在 $X$ 上分离。设 $\omega$ 是包含 $h$ 的 $Y$ 的有理 $X$-截面，则其图的底集为 $h(U)$ 在 $Y$ 中的闭包。由于 $Y$ 在 $X$ 上分离，可对 $\omega$ 用（20.4.4）。只须证明，若 $p:\Gamma_\omega\to X$ 为典范投影，则 $p^{-1}(x)$ 仅含点 $y=h'_x(x)$。事实上，由（20.4.4），$h$ 将延拓为包含 $U\cup\{x\}$ 的某个开集 $U'$ 上的截面 $h'$，使 $h'(x)=y$。这时把 $x$ 映为 $y$ 的 $X$-态射 $\Spec(k(x))\to Y$ 只有一个，故 $h'_x$ 等于 $\Spec(k(x))\to U'$ 与 $h'$ 的复合。
+
+因 $X\cap U$ 中每点 $x'$ 的像 $h(x')$ 均以 $y$ 为特殊化，故 $y\in p^{-1}(x)$。设 $z$ 为 $p^{-1}(x)$ 的任一点。因为 $\Gamma_\omega$ 为 $h(U)$ 的闭包，而 $h(U)$ 中各点均位于 $h(\xi)$ 的闭包中（$\xi$ 为 $X$ 的泛点），所以 $\Gamma_\omega$ 的底集为 $h(\xi)$ 在 $Y$ 中的闭包。取离散赋值环的谱 $S_1$ 和态射 $v:S_1\to Y$，使 $v(a)=z$、$v(b)=h(\xi)$（II，7.1.9），置 $u=p\circ v$，则 $u(a)=x$、$u(b)=\xi$。对 $u$ 应用命题的条件，得态射 $h'_1:S_1\to Y$，使 $h'_1(a)=y$、$h'_1(b)=h(\xi)$。但因 $Y$ 在 $X$ 上分离，由（II，7.2.3），$v$ 与 $h'_1$ 在泛点 $b$ 相等，故二者相同，于是 $z=y$。证毕。
+
+\egas{20.4.7}{推论}
+对 $S,X,Y,U,h$ 作（20.4.6）的假设。设 $E$ 为 $X-U$ 的子集，$X$ 在其各点正规；对每个 $x\in E$，给定满足（20.4.6）的条件（P）的 $S$-态射 $h'_x:\Spec(k(x))\to Y$。再设各 $h'_x$ 的图（视作 $X\times_S Y$ 的子集，$x\in E$）之并 $F$ 含于 $X\times_S Y$ 的有限多个在 $X$ 上分离的开集 $V_i$ 之并中。当 $Y$ 在 $S$ 上分离时，或者当 $X$ 拟紧、$Y$ 在 $S$ 上为有限型时，此条件自动满足。原文断言此时存在一个延拓 $h$ 的 $S$-态射 $h':U'\to Y$，其中 $U'$ 是包含 $U\cup E$ 的 $X$ 的开集，并且对每个 $x\in E$，复合
+\[
+ \Spec(k(x))\longrightarrow U'\xrightarrow{h'}Y
+\]
+等于 $h'_x$。
+
+先注意到，在（20.4.6）中，若另设 $Y$ 分离，则存在可使 $h$ 延拓的最大开集 $U_0\supset U$，等于 $h$ 所对应的 $S$-有理映射的定义域，且其延拓唯一（I，7.2.2）。故由（20.4.6），在此情形下结论成立。在一般情形下，令 $E_i$ 为满足 $(x,h'_x(x))\in V_i$ 的 $x\in E$ 所成的集合。由（20.4.6），对每个 $x\in E$，有 $h$ 在 $U\cup W^{(x)}$ 上的延拓 $h^{(x)}$，其中 $W^{(x)}$ 为 $x$ 在 $X$ 中的邻域，且 $h^{(x)}|_{W^{(x)}}$ 的图包含在所有满足 $x\in E_i$ 的 $V_i$ 中。由于 $V_i$ 在 $X$ 上分离且 $X$ 约化，对 $E_i$ 的任意两点 $x',x''$，$h^{(x')}$ 和 $h^{(x'')}$ 在 $W^{(x')}\cap W^{(x'')}$ 中一致，因为它们在其中处处稠密的开集 $U\cap W^{(x')}\cap W^{(x'')}$ 上一致。
+
+% 物理247／原印248。
+因此有一个态射 $h_i:U\cup U_i\to Y$，把 $h$ 延拓到包含 $E_i$ 的开集 $U\cup U_i$。原证继称，对任意指标 $i,j$，限制 $h_i|_{U_i\cap U_j}$、$h_j|_{U_i\cap U_j}$ 的图均含于 $V_i\cap V_j$；由于 $V_i\cap V_j$ 在 $X$ 上分离，且这两个态射在 $U_i\cap U_j$ 的处处稠密开集 $U\cap U_i\cap U_j$ 上一致，故它们相等。在 $U$ 中等于 $h$、在每个 $U_i$ 中等于 $h_i$ 的态射 $h'$ 就满足要求。\transnote{一般情形下，两张图各自落入 $V_i$ 与 $V_j$，不能推出都落入其交，原断言有反例。令 $X=\Spec k[t,s]$，$U=D(t)$，$E=V(t)$；令 $Y$ 为把两条仿射直线沿非零点开集粘合所得的双原点直线，取 $h=t$。对 $E$ 的一个闭点指定第二原点，对其余每一点指定第一原点。每一点的赋值条件都可在相应的一条直线上用 $t$ 延拓；两张分离开图覆盖全体图像。然而 $E$ 连通，其像须落在两个原点构成的离散子空间内，无法连续地同时取这两值。}
+
+\egas{20.4.8}{注}
+当 $E=X-U$ 时，若对 $X$ 的每一仿射开集 $T$ 都有 $S$-态射 $h'_T:T\to Y$ 延拓 $h|_{U\cap T}$，且对每个 $x\in T-(U\cap T)$，复合 $\Spec(k(x))\to T\xrightarrow{h'_T}Y$ 等于 $h'_x$，则由（20.4.6）的唯一性断言，显然各 $h'_T$ 为某个（处处有定义的）$S$-态射 $h':X\to Y$ 的限制。因此为证 $h'$ 存在，可归结于 $X$ 仿射的情形。原文继称，此时只要各 $h'_x$ 的图之并 $F$ 在 $X\times_S Y$ 中拟紧，即可应用（20.4.7）。特别地，若各 $h'_x$ 形如 $\Spec(k(x))\to Z\xrightarrow{h_0}Y$，其中 $Z$ 是以 $X-U$ 为底空间的 $X$ 的闭子预概形，$h_0$ 为 $S$-态射，则 $F$ 满足上述拟紧条件。\transnote{（20.4.7）反例中的环境局部诺特且拟紧，$F$ 也拟紧，故仅靠此拟紧性不能拼接。当数据来自一个态射 $h_0$ 时，可在每个边界点选积空间的一个在 $X$ 上分离的开邻域，再在源端缩小，使附近的 $h_0$ 和局部延拓的图都落在这个开邻域；由（20.4.6）和分离性可在附近各点与指定值对照，继而由本注开头的唯一性拼接。}
+
+\egas{20.4.9}{推论}
+设 $S,X$ 为局部诺特预概形，$f:X\to S$ 为平坦态射，$g:Y\to S$ 为局部有限型态射。设 $U$ 为 $S$ 的稠密开集，$h:f^{-1}(U)\to Y$ 为 $S$-态射，$T=S-U$，$Z$ 为以 $f^{-1}(T)$ 为底空间的 $X$ 的约化闭子预概形，$h_0:Z\to Y$ 为 $S$-态射。设 $X$ 在 $Z$ 的各点正规。要使一个延拓 $h$ 和 $h_0$ 的 $S$-态射 $h':X\to Y$ 存在（此时它必唯一），充要条件如下。
+
+对每个闭点为 $a$、泛点为 $b$ 的离散赋值环谱 $S_1$ 及每个满足 $u(a)\in T$、$u(b)\in U$ 的态射 $u:S_1\to S$，存在 $S_1$-态射 $h'_1:X_{(S_1)}\to Y_{(S_1)}$，延拓 $h_{(S_1)}:f_{(S_1)}^{-1}(b)\to Y_{(S_1)}$，并使对每个 $z_1\in Z_{(S_1)}$ 下图交换：
+\[
+\begin{tikzcd}
+ \Spec(k(z_1))\arrow[r]\arrow[d] & Z_{(S_1)}\arrow[d,"(h_0)_{(S_1)}"]\\
+ X_{(S_1)}\arrow[r,"h'_1"'] & Y_{(S_1)} .
+\end{tikzcd}
+\]
+事实上，由 $f$ 平坦知 $f^{-1}(U)$ 在 $X$ 中稠密（2.3.10），于是用（20.4.8）即可。
+
+\egas{20.4.10}{推论}
+在（20.4.6）的假设下，再设 $Y$ 在 $S$ 上分离且局部拟有限。设 $U$ 为 $X$ 的稠密开集，$h:U\to Y$ 为 $S$-态射，$\omega$ 为相应的 $S$-有理映射，$x\in X-U$ 为 $X$ 的正规点。$\omega$ 在 $x$ 有定义的充要条件是，存在一个闭点为 $a$、泛点为 $b$ 的离散赋值环谱 $S_1$ 和一个态射 $u:S_1\to X$，使得 $u(a)=x$、$u(b)\in U$，且 $S$-有理映射 $\omega\circ u$ 处处有定义。
+
+% 物理248／原印249。
+事实上，按假设，投影 $X\times_S Y\to X$ 的每个纤维均由孤立点组成，为应用（20.4.4），只须知道 $\Gamma_\omega$ 中的纤维 $p^{-1}(x)$ 非空。而若 $h_1$ 是类 $\omega\circ u$ 的处处有定义的唯一代表，则由 $a$ 确定的 $X\times_S Y$ 中位于 $x$ 和 $h_1(a)$ 之上的点属于 $\Gamma_\omega$，即得结论。\transnote{原印将它称为两点之上的“唯一点”。一般纤维积在两点之上可有多个点。此处由配对 $(u,h_1):S_1\to X\times_S Y$ 在 $a$ 处指定一个，其为泛点像的特殊化，已足够。}
+
+\egas{20.4.11}{命题}
+设 $X$ 为局部诺特预概形，$Y$ 为在 $S$ 上仿射的 $S$-预概形，$U$ 为 $X$ 的开集，$Z=X-U$。设 $\operatorname{prof}_Z(\OO_X)\ge2$（5.10.1）。则每个 $S$-态射 $f:U\to Y$ 均唯一延拓为从 $X$ 到 $Y$ 的 $S$-态射。
+
+可设 $S$ 和 $X$ 仿射，且由（I，3.3.14）可设 $S=X$。于是 $X=\Spec(A)$、$Y=\Spec(B)$，其中 $B$ 是一个 $A$-代数（原文称为有限型）。\transnote{命题只假设 $Y$ 在 $S$ 上仿射，不蕴涵 $B$ 有限型。下文以任意指标集 $L$ 作多项式表示，证明不需加有限生成假设。}
+因 $B$ 是多项式代数 $A[(T_\lambda)_{\lambda\in L}]$ 的商，$Y$ 是 $Y'=X[(T_\lambda)_{\lambda\in L}]$ 的闭子预概形。另一方面，由（20.2.13（iv））及（5.10.2），关于 $Z$ 的假设蕴涵 $U$ 在 $X$ 中概形稠密。若证明每一 $X$-态射 $u:U\to Y$ 均有唯一的 $X$-延拓 $v':X\to Y'$，则 $v'$ 分解为 $X\xrightarrow{v}Y\to Y'$；事实上，子预概形 $v'^{-1}(Y)$ 闭且包含 $U$（I，4.4.1），故等于 $X$（20.3.8.8）。此时 $v$ 是延拓 $u$ 的唯一的从 $X$ 到 $Y$ 的 $S$-态射。因此可限于 $Y=Y'$。这时从开集 $U\subset X$ 到 $Y'$ 的 $X$-态射与 $\OO_X$ 在 $U$ 上的截面族 $(s_\lambda)_{\lambda\in L}$ 一一对应（II，1.7.9），故由（5.10.5）得到结论。
+
+\egas{20.4.12}{推论}
+设 $X$ 是局部诺特、约化且满足条件 $(S_2)$（5.7.2）的 $S$-预概形（例如局部诺特的正规 $S$-预概形，见5.8.6），$Y$ 是在 $S$ 上仿射的 $S$-预概形，$f$ 是从 $X$ 到 $Y$ 的 $S$-有理映射。则 $X-\operatorname{dom}(f)$ 的每一不可约分支在 $X$ 中的余维为一。
+
+这等价于说，若 $Z^{(2)}$ 是满足 $\dim(\OO_{X,x})\ge2$ 的 $x\in X$ 所成的集合，则对含于 $Z^{(2)}$ 的 $X$ 的每一闭子集 $Z$，从 $X-Z$ 到 $Y$ 的每一 $S$-态射都延拓为从 $X$ 到 $Y$ 的 $S$-态射。而这由关于 $X$ 的假设（5.7.2）和（20.4.11）得出。
+
+
+% IV.4 原印249（物理248），自（20.4.12）证明后起。
+\begingroup
+\newcommand{\EgaRelPs}{\operatorname{Ps.hom}}
+\newcommand{\EgaRelPsSh}{\mathscr{P}\!s.\mathit{hom}}
+\newcommand{\EgaRelDom}{\operatorname{dom}}
+\subsection{相对伪态射}
+
+\egap{20.5.1}
+设 $X,Y$ 为两个 $S$-预概形。由定义（11.10.8），$X$ 的两个相对于 $S$ 普遍概形稠密的开集 $U,U'$ 之交仍有此性质。因此在（20.2.1）中以“相对于 $S$ 普遍概形稠密”代替“概形稠密”，即在诸 $S$-态射 $u:U\to Y$ 之间定义了一个等价关系。按此关系所得的等价类称为\emph{相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射}；这些类的集合记为 $\EgaRelPs_{X/S}(X,Y)$。
+
+\egap{20.5.2}
+由于 $X$ 中相对于 $S$ 普遍概形稠密的开集特别也是概形稠密的，属于同一个相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射的各元素在（20.2.1）的意义下等价，故有典范映射
+\begin{equation*}
+ \EgaRelPs_{X/S}(X,Y)\longrightarrow\EgaRelPs_S(X,Y).
+ \tag{20.5.2.1}
+\end{equation*}
+
+\egas{20.5.3}{命题}
+设 $Y$ 在 $S$ 上分离。则：
+
+（i）映射（20.5.2.1）是单射，它将 $\EgaRelPs_{X/S}(X,Y)$ 与 $\EgaRelPs_S(X,Y)$ 中由满足下述条件的伪 $S$-态射 $\omega$ 组成的子集等同：$\EgaRelDom_S(\omega)$ 相对于 $S$ 普遍概形稠密。
+
+（ii）$X$ 上的预层 $U\mapsto\EgaRelPs_{U/S}(U,Y)$ 是层。
+
+断言（i）是直接的，因为此时两个 $S$-态射 $u:U\to Y$、$u':U'\to Y$ 在（20.2.1）的意义下等价，意即它们是同一态射 $\EgaRelDom_S(\omega)\to Y$ 的限制（20.2.4）；而若 $U,U'$ 相对于 $S$ 普遍概形稠密，则 $\EgaRelDom_S(\omega)$ 当然也如此。为证（ii），注意 $U\mapsto\EgaRelPs_S(U,Y)$ 此时是层（20.2.6）。另一方面，给定 $U$ 的一个开覆盖 $(U_\alpha)$ 及从 $U$ 到 $Y$ 的伪 $S$-态射 $\omega$，由定义立即得出（参见20.2.1），$\EgaRelDom_S(\omega)$ 在 $U$ 中相对于 $S$ 普遍概形稠密的充要条件为，每个集合 $\EgaRelDom_S(\omega)\cap U_\alpha=\EgaRelDom_S(\omega|U_\alpha)$ 在 $U_\alpha$ 中相对于 $S$ 普遍概形稠密。故得（ii）。
+
+当 $Y$ 分离时，以 $\EgaRelPsSh_{X/S}(X,Y)$ 表示 $\EgaRelPsSh_S(X,Y)$ 的子层
+\[
+ U\longmapsto\EgaRelPs_{U/S}(U,Y).
+\]
+当 $X$ 在 $S$ 上平坦且局部有限表示，而 $Y$ 在 $S$ 上分离时，相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射，也与满足下列条件的伪 $S$-态射 $\omega$ 等同：对态射 $X\to S$ 的每个纤维 $X_s$，$\EgaRelDom_S(\omega)\cap X_s$ 在 $X_s$ 中概形稠密（11.10.10）。
+
+\egap{20.5.4}
+$Y$ 在 $S$ 上分离的一个特别重要的情形是 $Y=S[T]=S\otimes_{\mathbf Z}\Spec(\mathbf Z[T])$，其中 $T$ 为不定元。由 $\mathbf Z$-预概形的积的定义，从 $X$ 到 $Y$ 的伪 $S$-态射与 $X$ 上的伪函数（20.2.8）一一对应。此时由（20.5.3），相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射与 $X$ 上满足下述条件的伪函数 $\varphi$ 等同：$\EgaRelDom(\varphi)$ 相对于 $S$ 普遍概形稠密。层 $\EgaRelPsSh_{X/S}(X,Y)$ 是 $\mathscr M'_X$ 的一个环子层，记为 $\mathscr M'_{X/S}$。
+
+于是置 $\EgaRelPs_{X/S}(X,Y)=M'(X/S)$，其元素称为 \emph{$X$ 上相对于 $S$ 的伪函数}。
+
+\egap{20.5.5}
+设 $X,Y,Z$ 为三个 $S$-预概形，$f:Y\to Z$ 为 $S$-态射。在（20.3.1）的论证中，可以处处以“相对于 $S$ 普遍概形稠密”代替“概形稠密”。因而对每个伪态射 $\omega\in\EgaRelPs_{X/S}(X,Y)$，当 $u$ 遍历 $\omega$ 时，各态射 $f\circ u$ 属于同一个等价类（取20.5.1定义的关系），称为相对于 $S$ 的从 $X$ 到 $Z$ 的伪态射，即 $f$ 与 $\omega$ 的\emph{复合}，记为 $f\circ\omega$。若 $g:Z\to T$ 为态射，则立即有 $g\circ(f\circ\omega)=(g\circ f)\circ\omega$。
+
+\egap{20.5.6}
+设 $Y$ 在 $S$ 上分离，$\omega$ 为相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射。若 $f:X'\to X$ 为 $S$-态射，且 $f^{-1}(\EgaRelDom_S(\omega))$ 在 $X'$ 中相对于 $S$ 普遍概形稠密，则由（20.3.2），伪 $S$-态射 $\omega\circ f$ 的定义域相对于 $S$ 普遍概形稠密，故由（20.5.3）可视其为相对于 $S$ 的伪态射。当 $X'$ 在 $S$ 上平坦且局部有限表示时，$f^{-1}(\EgaRelDom_S(\omega))$ 相对于 $S$ 普遍概形稠密这一条件，也等价于对每个 $s\in S$，$(f^{-1}(\EgaRelDom_S(\omega)))_s$（沿用11.10.10的记号）在 $X'_s$ 中概形稠密；或者，若以 $f_s:X'_s\to X_s$ 表示 $f$ 经基变换所得的态射，这又意即 $(\EgaRelDom_S(\omega))_s$ 在 $f_s$ 下的逆像在 $X'_s$ 中概形稠密。特别地，若对每个 $s\in S$，$X_s,X'_s,f_s$ 满足（20.3.5）的三个条件（i）、（ii）、（iii）之一，则后一条件成立。
+
+\egap{20.5.7}
+现设 $X,X'$ 都是在 $S$ 上平坦且局部有限表示的 $S$-预概形，$f:X'\to X$ 为平坦 $S$-态射（等价地，对每个 $s\in S$，$f_s:X'_s\to X_s$ 为平坦态射，见11.3.10）。则对 $X$ 的每个开集 $U$ 及在 $U$ 中相对于 $S$ 普遍概形稠密的每个开集 $V\subset U$，由（11.10.5）及（11.10.9），$f^{-1}(V)$ 在 $f^{-1}(U)$ 中相对于 $S$ 普遍概形稠密。对每个相对于 $S$ 的从 $X$ 到 $Y$ 的伪态射 $\omega$，由（20.3.4），伪 $S$-态射 $\omega\circ f$ 有定义，且为相对于 $S$ 的从 $X'$ 到 $Y$ 的伪态射；即使不假设 $Y$ 在 $S$ 上分离，也成立。由此得出，在此情形对每个 $S$-态射 $g:Y\to Z$，$(g\circ\omega)\circ f$ 也有定义且等于 $g\circ(\omega\circ f)$（采用20.5.1的定义），故为相对于 $S$ 的伪态射。
+
+\egap{20.5.8}
+设 $X$ 为 $S$-预概形，$S'\to S$ 为任意态射，$X'=X_{(S')}$，$g:X'\to X$ 为典范投影。对 $X$ 的每个开集 $U$ 及在 $U$ 中相对于 $S$ 普遍概形稠密的每个开集 $V\subset U$，由定义（11.10.8），$V'=g^{-1}(V)$ 在 $U'=g^{-1}(U)$ 中相对于 $S'$ 普遍概形稠密。现设 $\omega$ 为相对于 $S$ 的从 $X$ 到 $S$-预概形 $Y$ 的伪态射。设 $u_1,u_2$ 为类 $\omega$ 中的两个 $S$-态射，分别定义在 $X$ 中相对于 $S$ 普遍概形稠密的开集 $U_1,U_2$ 上。由上可知，态射 $u'_1=u_1\circ(g|g^{-1}(U_1))$ 与 $u'_2=u_2\circ(g|g^{-1}(U_2))$ 在相对于 $S'$ 普遍概形稠密的某开集 $U'_3$ 上一致。若 $Y'=Y_{(S')}$，$h:Y'\to Y$ 为典范投影，则 $u'_1,u'_2$ 典范地分解为 $u'_1=h\circ v_1$、$u'_2=h\circ v_2$，且 $v_1,v_2$ 为在 $U'_3$ 上一致的、到 $Y'$ 的两个 $S'$-态射。因此当 $u_1$ 遍历类 $\omega$ 时，相应的 $S'$-态射 $v_1$ 属于同一个相对于 $S'$ 的伪态射，称为 $\omega$ 经基变换态射 $S'\to S$ 的\emph{逆像}，记为 $\omega_{(S')}$。显然，若 $S''\to S'$ 为另一个态射，则有 $(\omega_{(S')})_{(S'')}=\omega_{(S'')}$（右边对应于复合基变换态射 $S''\to S'\to S$）。
+\endgroup
+% 至原印251（物理250）页末；原印252（物理251）页首为20.6节题。
+
+
+% EGA IV.4，物理251–254，原印252–255。
+\subsection{相对亚纯函数}
+\egap{20.6.1}
+设 $S$ 为预概形，$X$ 为在 $S$ 上平坦且局部有限表示的 $S$-预概形。对每点 $s\in S$，以 $X_s$ 表示结构态射 $X\to S$ 在 $s$ 的纤维。一般来说，若 $\varphi$ 是 $X$ 上的亚纯函数，并不能对每个 $s\in S$ 都「自然地」赋予它一个在 $X_s$ 上「诱导」的亚纯函数（20.1.11）。对 $X$ 的每个开集 $U$，以 $T_{X/S}(U)$ 表示具有下述性质的截面 $t\in\Gamma(U,\OO_X)$ 所成的集合：对每个 $s\in S$，$t$ 在典范同态 $\Gamma(U,\OO_X)\to\Gamma(U\cap X_s,\OO_{X_s})$ 下的像 $t_s$ 为正则截面。由（11.3.7）中 a）与 b）的等价性，此条件还蕴涵 $t$ 本身为正则截面。显然 $U\mapsto T_{X/S}(U)$ 为集合层 $\mathscr S=\mathscr S(\OO_X)$（记号见（20.1.3））的一个子层，记作 $\mathscr T_{X/S}$。置
+\begin{equation*}
+ \mathcal M_{X/S}=\OO_X[\mathscr T_{X/S}^{-1}],\tag{20.6.1.1}
+\end{equation*}
+其中采用（20.1.1）的记号。称此环层为\emph{$X$ 上相对于 $S$ 的亚纯函数芽层}；它在 $X$ 上的截面称为\emph{$X$ 上相对于 $S$ 的亚纯函数}，其全体记为 $M(X/S)$。显然 $\mathcal M_{X/S}$ 为 $\mathcal M_X=\OO_X[\mathscr S^{-1}]$ 的子层。对每个亚纯函数 $\varphi\in M(X/S)$ 和每个 $s\in S$，$\varphi$ 在典范嵌入态射 $j_s:X_s\to X$ 下的逆像都有定义（20.1.11），记作 $\varphi_s$。
+
+\egap{20.6.2}
+现设 $\F$ 为拟凝聚 $\OO_X$-模。置
+\begin{equation*}
+ \mathcal M_{X/S}(\F)=\F[\mathscr T_{X/S}^{-1}]
+ =\F\otimes_{\OO_X}\mathcal M_{X/S}.\tag{20.6.2.1}
+\end{equation*}
+$\mathcal M_{X/S}(\F)$ 在 $X$ 上的截面称为\emph{$\F$ 在 $X$ 上相对于 $S$ 的亚纯截面}，其全体记作 $M(X/S,\F)$。典范同态 $\F\to\mathcal M_{X/S}(\F)$ 未必单射。当它为单射时，称 $\F$ \emph{相对于 $S$ 无挠}：即对 $X$ 的每个开集 $U$ 和每个截面 $t\in T_{X/S}(U)$，$t$ 均为 $(\F|U)$-正则的。特别地，当 $\F$ 无挠（20.1.5）时，此条件成立。\footnote{\textbf{作者后出勘误。}书末《勘误与增补》清单三 B 第 51 项（原印 358 页）指示在原印 252 页倒数第 13 行删去 \emph{strictement}。原印为「严格无挠」，正文据改。}在后一情形下，由定义（20.1.2）立即可知，$\OO_X$-模的典范同态
+\begin{equation*}
+ \mathcal M_{X/S}(\F)\longrightarrow\mathcal M_X(\F)\tag{20.6.2.2}
+\end{equation*}
+为单射，故 $\F$ 相对于 $S$ 的亚纯截面也是（20.1.3）意义下的 $\F$ 的亚纯截面。
+
+\egas{20.6.3}{命题}
+$\mathcal M_X$ 的子层 $\mathcal M_{X/S}$ 在单同态（20.2.10.1）下的像，是 $X$ 上相对于 $S$ 的伪函数所成的子层 $\mathcal M'_{X/S}$（即定义域相对于 $S$ 普遍概形稠密的伪函数，见（20.5.4））。
+
+显然只须证明 $M(X/S)$ 在典范同态 $M(X)\to M'(X)$ 下的像等于 $M'(X/S)$。于是命题是下述更一般命题的推论。
+
+\egas{20.6.4}{命题}
+设 $\F$ 为有限表示的无挠拟凝聚 $\OO_X$-模。\footnote{\textbf{作者后出勘误。}书末清单三 B 第 52 项（原印 358 页）指示在（20.6.4）删 \emph{strictement}，所指行次原作「第 253 页第 23 与 22 行」。核该页，题陈和证明各出现一次「严格无挠」，两处均依作者订为「无挠」。}则 $\F$ 在 $X$ 上的一个亚纯截面 $\varphi$ 是相对于 $S$ 的亚纯截面，当且仅当 $\operatorname{dom}(\varphi)$ 相对于 $S$ 普遍概形稠密。
+
+结合（11.10.9），将（20.2.15）用于每个典范嵌入 $X_s\to X$（$s\in S$），即得必要性。为证充分性，须证对每个 $x\in X$，$x$ 在 $X$ 中有开邻域 $U$，其上有 $\mathcal M_{X/S}(\F)$ 的一个截面，其在 $U\cap\operatorname{dom}(\varphi)$ 上的限制与 $\varphi$ 在该交集的一个概形稠密开集上一致。考虑 $\varphi$ 的分母理想 $\J$（20.2.14）；它拟凝聚，并定义了一个底空间为 $X-\operatorname{dom}(\varphi)$ 的 $X$ 的闭子预概形。设 $s$ 为 $x$ 在 $S$ 中的像。由假设，$\operatorname{dom}(\varphi)\cap X_s$ 在局部诺特预概形 $X_s$ 中概形稠密，故由（20.2.13）（iv）知它包含 $\operatorname{Ass}(\OO_{X_s})$。因而 $\OO_{X,x}$ 的理想 $\J_x$ 在 $\OO_{X_s,x}=\OO_{X,x}\otimes_{\OO_{S,s}} k(s)$ 中的像不包含在有限多个素理想 $\mathfrak p_i\in\operatorname{Ass}(\OO_{X_s,x})$ 中的任何一个之内。故有元素 $t_x\in\J_x$，其在 $\OO_{X_s,x}$ 中的像不属于任何 $\mathfrak p_i$（Bourbaki，《交换代数》，第二章，第 1 节，第 1 目，命题 2），因而在这个诺特环中正则。取 $x$ 的一个仿射开邻域 $U$ 和 $\J$ 在其上的截面 $t$，使 $t$ 在 $x$ 的芽为 $t_x$。因 $X$ 在 $S$ 上平坦且局部有限表示，可设 $t$ 是 $\OO_X$ 在 $U$ 上的正则截面，且对每个 $s'\in S$，$t$ 在 $\Gamma(U\cap X_{s'},\OO_{X_{s'}})$ 中的像亦正则（11.3.8）。换言之，$t\in T_{X/S}(U)$。
+
+现在由 $\J$ 的定义和 $\F$ 无挠，$t(\varphi|(U\cap\operatorname{dom}(\varphi)))$ 是 $\F$ 在 $U\cap\operatorname{dom}(\varphi)$ 上的截面 $u$。另一方面，$U\cap\operatorname{dom}(\varphi)$ 包含由使 $t(x')\ne0$ 的 $x'\in U$ 所成的开集 $U_t$，后者在 $U$ 中概形稠密（20.2.9）。\transnote{原印此处还说 $U_t$「包含 $x$」。所选 $t_x$ 在纤维上正则，未必是单位，故不能断言 $x\in U_t$。按分母理想的定义，上句在交集上的截面延拓为 $U$ 上的 $\F$-截面，下句 $u/t$ 采用此延拓。比较只需 $U_t$ 在 $U$ 中概形稠密。}由此可见，在 $U_t$ 中，$\varphi$ 与 $\mathcal M_{X/S}(\F)$ 在 $U$ 上的截面 $u/t$ 对 $U_t$ 的限制一致。证毕。
+
+\egas{20.6.5}{评注}
+（i）设 $\varphi$ 为 $X$ 上相对于 $S$ 的亚纯函数。于是对每个 $s\in S$，$\varphi_s$ 是 $X_s$ 上的亚纯函数（20.6.1）。由（20.1.11.1）有
+\begin{equation*}
+ \operatorname{dom}(\varphi)\cap X_s\subset\operatorname{dom}(\varphi_s).\tag{20.6.5.1}
+\end{equation*}
+须注意，即使 $S$ 是离散赋值环 $A$ 的谱且 $X=S[T]$（$T$ 为不定元），（20.6.5.1）两边也未必相等。例如，取 $A$ 的素元 $\pi$，则 $\varphi=\pi/T$ 显然是 $X$ 上相对于 $S$ 的亚纯函数。\transnote{原印例中作「$S$ 上相对于 $S$」，依 $X=S[T]$、下行的两纤维及 $\pi/T$ 的定义订为「$X$ 上」。}事实上，以 $a,b$ 分别为 $S$ 的闭点和泛点，则 $T$ 在 $\Gamma(X_a,\OO_{X_a})=k[T]$ 和 $\Gamma(X_b,\OO_{X_b})=K[T]$ 中均正则，其中 $k,K$ 分别是 $A$ 的剩余域和分式域。在 $X$ 中 $\operatorname{dom}(\varphi)=D(T)$，但因 $\varphi_a=0$，有 $\operatorname{dom}(\varphi_a)=X_a$。
+
+（ii）相对于 $S$ 的亚纯函数 $\varphi$ 在环 $M(X/S)$ 中可逆，当且仅当对每个 $s\in S$，$\varphi_s$ 在 $M(X_s)$ 中可逆（也就是说 $\varphi_s$ 为 $X_s$ 上的正则亚纯函数，见（20.1.8））。必要性显然。反之，设此条件成立，任取 $x\in X$，以 $s$ 为其在 $S$ 中的像。由假设，$x$ 在 $X$ 中有开邻域 $U$，$\OO_X$ 在其上有两个截面 $u,t$，使 $t\in T_{X/S}(U)$ 且 $\varphi|U=u/t$。若 $u_s$ 表示 $u$ 在 $\Gamma(U\cap X_s,\OO_{X_s})$ 中的像，假设蕴涵 $u_s$ 在 $x$ 处正则。由（11.3.8），缩小 $U$ 后可设 $u\in T_{X/S}(U)$，结论即得。
+
+当 $\varphi$ 在 $M(X/S)$ 中可逆时，也称 $\varphi$ 为\emph{相对于 $S$ 的正则亚纯函数}。须注意，$\varphi\in M(X/S)$ 可以在 $M(X)$ 中可逆（即在（20.1.8）的意义下正则），但在 $M(X/S)$ 中不可逆，从（i）的例子即看得出。
+
+（iii）设 $\mathcal L$ 为可逆 $\OO_X$-模，$\varphi$ 为 $\mathcal L$ 在 $X$ 上的正则亚纯截面（20.1.8）。若对 $X$ 的每个使 $\mathcal L|U$ 同构于 $\OO_U$ 的开集 $U$，$\varphi|U$ 所对应的 $\Gamma(U,\mathcal M_X)$ 的元素相对于 $S$ 正则，则称 $\varphi$ \emph{相对于 $S$ 正则}。由（ii）立即可知，为此充要的是对每个 $s\in S$，$\varphi_s$ 是可逆 $\OO_{X_s}$-模 $\mathcal L_s=\mathcal L\otimes_{\OO_S}k(s)$ 的正则亚纯截面（20.1.8）。\transnote{原印末式的张量下标为 $\OO_X$；此处纤维逆像应为 $\mathcal L\otimes_{\OO_X}\OO_{X_s}$，亦即以 $\OO_S$ 为底与 $k(s)$ 张量并取纤维上的层。}若 $\varphi'$ 为 $\varphi$ 在 $\mathcal L^{-1}$ 中的逆（20.1.10），则 $\varphi'$ 也相对于 $S$ 正则。若 $\mathcal L_1$ 是另一个可逆 $\OO_X$-模，$\varphi_1$ 是 $\mathcal L_1$ 在 $X$ 上相对于 $S$ 正则的亚纯截面，则 $\varphi\otimes\varphi_1$ 是 $\mathcal L\otimes\mathcal L_1$ 在 $X$ 上相对于 $S$ 正则的亚纯截面。
+
+\egas{20.6.6}{命题}
+设 $X$ 为在 $S$ 上平坦且局部有限表示的 $S$-预概形，$\F$ 为有限型局部自由 $\OO_X$-模。对每个 $s\in S$ 以 $X_s$ 表示结构态射 $f:X\to S$ 在 $s$ 的纤维。设 $\varphi$ 为 $\F$ 在 $X$ 上相对于 $S$ 的亚纯截面，并设 $\varphi$ 在使 $\operatorname{prof}(\OO_{X_{f(x)},x})=1$ 的所有点 $x\in X$ 均有定义。则 $\varphi$ 处处有定义。
+
+由假设，对每个 $s\in S$，$\operatorname{dom}(\varphi)\cap X_s$ 在 $X_s$ 中概形稠密，故包含 $X_s$ 中使 $\operatorname{prof}(\OO_{X_s,x})=0$ 的各点 $x$（5.10.2）。于是若置 $Z=X-\operatorname{dom}(\varphi)$，假设意味着在 $Z$ 的每点均有 $\operatorname{prof}(\OO_{X_{f(x)},x})\ge2$，只须应用（19.9.8）。
+
+\egap{20.6.7}
+设 $X,X'$ 为在 $S$ 上平坦且局部有限表示的两个 $S$-预概形，$f=(\psi,\theta):X'\to X$ 为 $S$-态射。对 $X$ 的每个开集 $U$，以 $T_f(U)$ 表示其在 $\Gamma(f^{-1}(U),\OO_{X'})$ 中的像属于 $T_{X'/S}(f^{-1}(U))$ 的截面 $t\in T_{X/S}(U)$ 所成的集合。显然 $U\mapsto T_f(U)$ 是集合层 $\mathscr T_{X/S}$ 的一个子层，记为 $\mathscr T_f$。置 $\mathcal M_{X/S,f}=\OO_X[\mathscr T_f^{-1}]$，这是 $\mathcal M_{X/S}$ 的一个子环层。从 $\theta^\sharp:\psi^*(\OO_X)\to\OO_{X'}$ 典范地得到一个延拓 $\theta^\sharp$ 的环层同态
+\[
+ \theta'{}^\sharp:\psi^*(\mathcal M_{X/S,f})\longrightarrow\mathcal M_{X'/S}.
+\]
+若 $X$ 上相对于 $S$ 的亚纯函数 $\varphi$ 是 $\mathcal M_{X/S,f}$ 的截面，则 $\Gamma(\theta'{}^\sharp)(\varphi)$ 是 $X'$ 上的亚纯函数，称为 $\varphi$ 在 $f$ 下的\emph{逆像}，不致混淆时记作 $\varphi\circ f$。同样立即可以推广（20.1.11）中关于 $\OO_X$-模的定义。
+
+\egas{20.6.8}{命题}
+沿用（20.6.7）的记号。若 $S$-态射 $f:X'\to X$ 平坦，则 $\mathcal M_{X/S,f}=\mathcal M_{X/S}$，同态 $\varphi\mapsto\varphi\circ f$ 在整个 $M(X/S)$ 上有定义。
+
+事实上，由（11.3.10），假设蕴涵对每个 $s\in S$，$f_s:X'_s\to X_s$ 平坦。因此，对每个截面 $t\in T_{X/S}(U)$，若 $t'$ 为它在 $\Gamma(f^{-1}(U),\OO_{X'})$ 中的逆像，则 $t'_s$ 是 $t_s$ 的逆像，由（20.1.12）为 $\OO_{X'_s}$ 在 $f^{-1}(U)\cap X'_s$ 上的正则截面。按定义 $t'\in T_{X'/S}(f^{-1}(U))$，命题即得。由此，如同（20.1.12），得到 $\OO_{X'}$-代数的典范同态
+\begin{equation*}
+ f^*(\mathcal M_{X/S})\longrightarrow\mathcal M_{X'/S}.\tag{20.6.8.1}
+\end{equation*}
+
+\egap{20.6.9}
+最后考虑任意态射 $S'\to S$，置 $X'=X\times_S S'$，它在 $S'$ 上平坦且局部有限表示。设 $p:X'\to X$ 为典范投影。取 $X$ 的开集 $U$、截面 $t\in T_{X/S}(U)$，以 $t'$ 表示其在 $\Gamma(p^{-1}(U),\OO_{X'})$ 中的像。对每个 $s'\in S'$，若其像为 $s\in S$，则有 $X'_{s'}=X_s\otimes_{k(s)} k(s')$，故态射 $X'_{s'}\to X_s$ 平坦，从而由（20.1.12），$t_s$ 在 $\Gamma(p^{-1}(U)\cap X'_{s'},\OO_{X'_{s'}})$ 中的逆像 $t'_{s'}$ 正则。这证明了 $t'\in T_{X'/S'}(p^{-1}(U))$。于是，如同（20.6.8），可典范地定义如下 $\OO_{X'}$-代数同态：
+\begin{equation*}
+ p^*(\mathcal M_{X/S})\longrightarrow\mathcal M_{X'/S'}.\tag{20.6.9.1}
+\end{equation*}
+作（20.6.3）给出的等同后，相对亚纯函数的这个换基概念是相对伪态射的对应概念（20.5.8）的特例。
+\end{document}
