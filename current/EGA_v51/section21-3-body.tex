@@ -1,0 +1,135 @@
+% EGA IV.4，原印263页／PDF物理262页，紧接（21.2.12）末。
+\subsection{除子的线性等价}
+\egap{21.3.1}
+称 $X$ 上的除子 $D$ 为\emph{主除子}，如果它具有形式 $\operatorname{div}(f)$，其中 $f$ 是 $X$ 上的正则亚纯函数；此时，满足 $\operatorname{div}(f')=D$ 的正则亚纯函数 $f'$ 恰为 $tf$ 的形式，其中 $t\in\Gamma(X,\OO_X^*)$（21.1.3.4）。主除子全体是 $\operatorname{Div}(X)$ 的一个子群，记为 $\operatorname{Div.princ}(X)$，它同构于
+\[
+ \Gamma(X,\mathcal M_X^*)/\Gamma(X,\OO_X^*).
+\]
+若 $D-D'$ 是主除子，就称两个除子 $D,D'$ \emph{线性等价}；因而主除子正是与 $0$ 线性等价的除子。
+
+\egap{21.3.2}
+回忆（$0_{\rm I}$，5.4.7），可以谈论可逆 $\OO_X$-模关于同构关系的等价类集合；以 $\operatorname{Pic}(X)$ 表示这个集合，并且对每个可逆 $\OO_X$-模 $\mathcal L$，以 $\operatorname{cl}(\mathcal L)$ 表示与 $\mathcal L$ 同构的 $\OO_X$-模的等价类。此外，$\operatorname{Pic}(X)$ 关于下述乘法构成交换群：
+\[
+ \operatorname{cl}(\mathcal L)\operatorname{cl}(\mathcal L')
+ =\operatorname{cl}(\mathcal L\otimes\mathcal L').
+\]
+显然，映射
+\begin{equation}
+ r:\operatorname{cl}(\mathcal L,s)\longmapsto
+ \operatorname{cl}(\mathcal L) 
+ \tag{21.3.2.1}
+\end{equation}
+是群 $\mathrm D(X)$（21.2.10）到群 $\operatorname{Pic}(X)$ 的同态。作复合，遂得到同态
+\begin{equation}
+ l:\operatorname{Div}(X)\xrightarrow{\sim}\mathrm D(X)
+ \xrightarrow{\,r\,}\operatorname{Pic}(X),
+ \tag{21.3.2.2}
+\end{equation}
+它也记为 $l_X$，并且对每个除子 $D$，有
+\begin{equation}
+ l(D)=\operatorname{cl}(\OO_X(D)).
+ \tag{21.3.2.3}
+\end{equation}
+
+最后注意，若 $u:X'\to X$ 是赋环空间的态射，$\mathcal L_1,\mathcal L_2$ 是两个同构的可逆 $\OO_X$-模，则可逆 $\OO_{X'}$-模 $u^*(\mathcal L_1)$ 与 $u^*(\mathcal L_2)$（$0_{\rm I}$，5.4.5）同构；另一方面，对任意两个可逆 $\OO_X$-模 $\mathcal L_1,\mathcal L_2$，在相差一个典范同构的意义下有
+\[
+ u^*(\mathcal L_1\otimes\mathcal L_2)
+ =u^*(\mathcal L_1)\otimes u^*(\mathcal L_2)
+\]
+（$0_{\rm I}$，4.3.3）。由此可见，态射 $u$ 典范地定义交换群同态
+\begin{equation}
+ \operatorname{Pic}(u):\operatorname{Pic}(X)\longrightarrow
+ \operatorname{Pic}(X').
+ \tag{21.3.2.4}
+\end{equation}
+
+\egas{21.3.3}{命题}
+（i）典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 的核是子群 $\operatorname{Div.princ}(X)$；换言之，$\OO_X(D)$ 与 $\OO_X(D')$ 同构的充要条件是 $D$ 与 $D'$ 线性等价。因此，由 $l$ 导出典范单射同态
+\begin{equation}
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \longrightarrow\operatorname{Pic}(X).
+ \tag{21.3.3.1}
+\end{equation}
+
+（ii）可逆 $\OO_X$-模 $\mathcal L$ 的类 $\operatorname{cl}(\mathcal L)$ 具有形式 $l(D)$，或者等价地，$\mathcal L$ 同构于某个形如 $\OO_X(D)$ 的 $\OO_X$-模，其充要条件是 $\mathcal L$ 存在一个正则亚纯截面。
+
+% 原印264页／PDF物理263页。
+命题立即由定义和（21.2.10）得到。
+
+\egas{21.3.4}{命题}
+设预概形 $X$ 满足以下两个假设之一：
+
+\noindent a）$X$ 局部诺特，且 $\operatorname{Ass}(\OO_X)$ 包含于 $X$ 的某个仿射开集；
+
+\noindent b）$X$ 既约，且其不可约分支集合局部有限。
+
+则典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 为满射，并经取商给出同构
+\[
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \xrightarrow{\sim}\operatorname{Pic}(X).
+\]
+
+只须证明每个可逆 $\OO_X$-模 $\mathcal L$ 在 $X$ 上都有正则亚纯截面（21.3.3）。在两种情形中，借助（20.2.11，ii），只须在 $X$ 的一个概形稠密开集 $U$ 上定义 $\mathcal M_X(\mathcal L)^*$ 的一个截面 $s$；在情形 a）中，也可只要求 $U$ 包含 $\operatorname{Ass}(\OO_X)$（20.2.13，iv）。事实上，设 $V$ 是 $X$ 的任意开集，使 $\mathcal L|V$ 同构于 $\OO_V$；于是存在从 $\mathcal M_X(\mathcal L)|V$ 到 $\mathcal M_X|V$ 的同构，它把 $s|(U\cap V)$ 变为 $\mathcal M_X$ 在 $U\cap V$ 上的截面 $f_V$。由于 $U\cap V$ 在 $V$ 中概形稠密，由（20.2.11），存在唯一的正则亚纯函数 $g_V\in\Gamma(V,\mathcal M_X^*)$，使
+\[
+ g_V|(U\cap V)=f_V.
+\]
+因而在所考虑的同构下，这个截面对应于 $\mathcal L$ 在 $V$ 上的正则亚纯截面 $u_V$，且 $u_V|(U\cap V)=s|(U\cap V)$。此外，若 $V'$ 是 $X$ 的另一个使 $\mathcal L|V'$ 同构于 $\OO_{V'}$ 的开集，则 $u_V,u_{V'}$ 在 $V\cap V'$ 上的限制相等：事实上，它们经同构对应于两个在概形稠密开集 $U\cap V\cap V'$ 上相等的亚纯函数，再次由（20.2.11）即可得出结论。因此，诸 $u_V$ 确为 $\mathcal M_X(\mathcal L)^*$ 在 $X$ 上某个截面的限制。
+
+在情形 b）中，对 $X$ 的每个极大点 $x_\lambda$，取一个包含 $x_\lambda$ 的开集 $U_\lambda$，它不与 $X$ 中异于 $\overline{\{x_\lambda\}}$ 的任何不可约分支相交，并使 $\mathcal L|U_\lambda$ 同构于 $\OO_{U_\lambda}$；取 $s$ 为满足如下条件的截面：$s|U_\lambda$ 是 $\mathcal L|U_\lambda$ 的截面，在上述同构下对应于 $\OO_{U_\lambda}$ 的单位截面。
+
+在情形 a）中，由假设可取 $U$ 为仿射开集（因而是诺特的）；换言之，可设 $X=\operatorname{Spec}(A)$，其中 $A$ 为诺特环，而 $\mathcal L=\widetilde P$，其中 $P$ 是秩为 $1$ 的投射 $A$-模。若 $S$ 是 $A$ 的正则元集合，则
+\[
+ \Gamma(X,\mathcal M_X)=S^{-1}A,
+ \qquad
+ \Gamma(X,\mathcal M_X(\mathcal L))=S^{-1}P
+\]
+（20.2.12）。而 $S$ 是不属于 $A$ 的任何相伴理想的元素集合，故 $S^{-1}A$ 是半局部环，其极大理想来自 $\operatorname{Ass}(A)$ 的极大元；并且 $S^{-1}P$ 是秩为 $1$ 的投射 $S^{-1}A$-模，因而在此是秩为 $1$ 的自由模（Bourbaki，《交换代数》，第二章，§5，第3号，命题5）。于是，$S^{-1}P$ 的一个基元素由（20.1.8）给出 $\mathcal L$ 在 $X$ 上的正则亚纯截面。
+
+\egas{21.3.5}{推论}
+设 $X$ 为诺特预概形，并存在一个丰沛可逆 $\OO_X$-模（II，4.5.3）（例如，$X$ 是某个诺特环谱上的拟射影预概形（II，5.3.1和4.6.6）），则典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 为满射。
+
+% 原印265页／PDF物理264页。
+事实上，由（II，4.5.4），有限集 $\operatorname{Ass}(\OO_X)$ 此时有一个仿射开邻域。
+
+\egas{21.3.6}{注}
+回忆（$0_{\rm I}$，5.4.7），有一个按如下方式定义的典范同构
+\[
+ \pi:\mathrm H^1(X,\OO_X^*)\xrightarrow{\sim}\operatorname{Pic}(X).
+\]
+从与 $X$ 的一个开覆盖 $(U_\alpha)$ 相应的、取值于 $\OO_X^*$ 的 $1$-上闭链 $(c_{\alpha\beta})$ 出发，其中 $c_{\alpha\beta}\in\Gamma(U_\alpha\cap U_\beta,\OO_X^*)$；把它配以如下可逆 $\OO_X$-模的类：按照由乘以 $c_{\alpha\beta}$ 所定义的同构
+\[
+ \OO_{U_\alpha}|(U_\alpha\cap U_\beta)
+ \xrightarrow{\sim}
+ \OO_{U_\beta}|(U_\alpha\cap U_\beta)
+\]
+粘合诸 $\OO_{U_\alpha}$ 而得到该可逆模。另一方面，由交换群层的正合序列
+\[
+ 1\longrightarrow\OO_X^*\longrightarrow\mathcal M_X^*
+ \longrightarrow\mathscr D\!iv_X\longrightarrow0
+\]
+得到上同调正合序列的边缘同态
+\begin{equation}
+ \delta:\operatorname{Div}(X)\longrightarrow
+ \mathrm H^1(X,\OO_X^*).
+ \tag{21.3.6.1}
+\end{equation}
+
+我们证明复合同态
+\[
+ \operatorname{Div}(X)
+ \xrightarrow{\,\delta\,}\mathrm H^1(X,\OO_X^*)
+ \xrightarrow{\,\pi\,}\operatorname{Pic}(X)
+\]
+正是（21.3.2.2）中定义的同态 $l$。事实上，应从一个除子 $D$ 和 $X$ 的一个开覆盖 $(U_\alpha)$ 出发，使
+\[
+ D|U_\alpha=\operatorname{div}_{U_\alpha}(g_\alpha),
+\]
+其中 $g_\alpha$ 是 $U_\alpha$ 上的正则亚纯函数；$\delta(D)$ 是上闭链 $(c_{\alpha\beta})$ 的上同调类，其中
+\[
+ c_{\alpha\beta}=g_{\alpha|\beta}g_{\beta|\alpha}^{-1},
+\]
+而 $g_{\alpha|\beta}$ 表示 $g_\alpha$ 在 $U_\alpha\cap U_\beta$ 上的限制。显然，这个上同调类在 $\pi$ 下的像，是如下可逆分式理想 $\mathcal L$ 的类：对每个 $\alpha$，
+\[
+ \mathcal L|U_\alpha=\OO_{U_\alpha}g_\alpha^{-1};
+\]
+依定义，它正是 $\OO_X(D)$（21.2.8）。

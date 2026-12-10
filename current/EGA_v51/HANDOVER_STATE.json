@@ -1,0 +1,45 @@
+{
+  "edition": 51,
+  "previous_tex_sha256": "1ad53daa5796cfd898e16da38368ccc8b06de0551231aa9ab1dfae9a8c194679",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 264,
+    "printed_page": 265,
+    "description": "下一处是第四章第四分册物理第264页（原印第265页）第21.4小节‘除子的逆像’及（21.4.1）。"
+  },
+  "parent_head": "19a6ebcf925fcae7e1affdb39dc9a56777ef23ae",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.3小节，自（21.3.1）至（21.3.6）末。原印第263至265页，含6个主条、6处编号公式，无原注或独立交换图。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [262, 264],
+    "printed_pages": [263, 265],
+    "end": "（21.3.6）末"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 16,
+      "section_physical_pages": [5, 16],
+      "subsection_start_pages": [5, 5, 8, 13],
+      "tex_sha256": "b5df3e09b8559d4179f4ae86c7e2f15b973cccfe3a07772116aa1640a6f10197",
+      "pdf_sha256": "d18e14cd6bbbc51a68defd5415c2e4969f2eea114c302b3e450e327924a937ae"
+    },
+    "main": {
+      "pages": 2048,
+      "section_physical_pages": [1756, 1768],
+      "subsection_start_pages": [1756, 1757, 1760, 1765],
+      "tex_sha256": "7644c6731e300b962418c04213d6fb0ce67a357a6c970e89e7505a0767baca53",
+      "pdf_sha256": "f3621b82c4a60fc83dde0ec39131cef88413cff8d1f0b2633affcaac5f900c07"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.4至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v50/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
