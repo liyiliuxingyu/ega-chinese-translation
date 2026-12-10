@@ -1,0 +1,45 @@
+{
+  "edition": 53,
+  "previous_tex_sha256": "768b9a5243ac121fdb984f9f087214e8be51ef3546a27e2e5edbe6101e1e07db",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 269,
+    "printed_page": 270,
+    "description": "下一处是第四章第四分册物理第269页（原印第270页）第21.6小节‘与除子相伴的余维1循环’及（21.6.1）。"
+  },
+  "parent_head": "65dc789b5a6ad085e391b986f53eaed035eae3ca",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.5小节，自（21.5.1）至（21.5.8）证明末。含8个主条、1个内嵌引理、10处编号公式，无作者原脚注或独立交换图。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [266, 269],
+    "printed_pages": [267, 270],
+    "end": "（21.5.8）证明末"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 27,
+      "section_physical_pages": [5, 27],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24],
+      "tex_sha256": "c81d7666e6044cd0e5dedbb80a5aef06d2c7a444a0039aa4ef45057c790eb306",
+      "pdf_sha256": "8e09a1d50cb4090c3f44390bb374cb9b488612f90528fa3c1b63911287e1a974"
+    },
+    "main": {
+      "pages": 2060,
+      "section_physical_pages": [1756, 1780],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775],
+      "tex_sha256": "cdcb857732fdc717d2896556647c40eb9de5bdf726414cf0b505220d802ce901",
+      "pdf_sha256": "e7f1b5a410e87a3d260ae10297003fc73a6c768ec5ee320226b3b6002a409695"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.6至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v52/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}

@@ -1,0 +1,205 @@
+% EGA IV.4，原印267页／PDF物理266页，紧接（21.4.8）及其后出增补。
+\subsection{除子的直像}
+\egap{21.5.1}
+设 \(X,X'\) 为两个预概形，\(f:X'\to X\) 为态射。我们将在本小节给出一些充分条件，使得可以把 \(X'\) 上的每个除子 \(D'\) 配以 \(X\) 上的除子 \(D\)，称为 \(D'\) 在 \(f\) 下的直像。我们只限于 \(f\) 为有限态射的情形（更一般的条件见本论著专论相交理论的一章）。
+
+\egas{21.5.2}{引理}
+设 \(A\) 为环，\(E\) 为有限秩自由 \(A\)-模。\(E\) 的自同态 \(u\) 为单射的充要条件是 \(\det(u)\) 为 \(A\) 的正则元。
+
+这已在 Bourbaki《代数》第三章第三版§8第2号命题3中证明。
+
+\egap{21.5.3}
+现设态射 \(f:X'\to X\) 有限，并且还满足以下两个性质之一：
+
+\noindent I）\(f\) 为有限局部自由态射；换言之（18.2.7），有限型拟凝聚 \(\OO_X\)-模 \(f_*(\OO_{X'})\) 局部自由。
+
+\noindent II）\(X\) 为局部诺特既约预概形，\(\mathscr R(X)\)-模
+\[
+ f_*(\OO_{X'})\otimes_{\OO_X}\mathscr R(X)
+\]
+局部自由；而且，对 \(X\) 的每个开集 \(U\) 以及每个截面
+\[
+ s'\in\Gamma(f^{-1}(U),\OO_{X'}),
+\]
+范数 \(\operatorname N_{f_*(\OO_{X'})/\OO_X}(s')\) 是 \(\OO_X\) 在 \(U\) 上的截面（参见（II，6.5.1））。（回忆：当 \(X\) 为局部诺特正规预概形时，每个有限态射 \(f\) 都满足条件II（同上引文）。）
+
+于是已知（II，6.5.5），对每个可逆 \(\OO_{X'}\)-模 \(\mathcal L'\)，可以定义其范数
+\[
+ \mathcal L=\operatorname N_{X'/X}(\mathcal L')
+ \quad\text{（也写作 \(\operatorname N(\mathcal L')\)）},
+\]
+它是可逆 \(\OO_X\)-模。此外，对 \(X\) 的每个开集 \(U\) 以及每个正则截面
+\[
+ s'\in\Gamma(f^{-1}(U),\OO_{X'}),
+\]
+范数
+\[
+ \operatorname N_{X'/X}(s')
+ =\operatorname N_{f_*(\OO_{X'})/\OO_X}(s')
+ \quad\text{（也写作 \(\operatorname N(s')\)）}
+\]
+是 \(\Gamma(U,\OO_X)\) 的正则元。事实上，立即可归结到 \(U=X\) 为仿射的情形；在假设I下，结论由（21.5.2）得到。另一方面，在假设II下，\(\mathscr R(X)\) 是平坦 \(\OO_X\)-模，因而截面 \(s'\otimes1\) 在
+\[
+ \Gamma\bigl(U,f_*(\OO_{X'})\otimes_{\OO_X}\mathscr R(X)\bigr)
+\]
+中也正则（\(0_{\rm I}\)，6.1.2）；考虑截面范数的定义（II，6.5.3），再把（21.5.2）应用于环 \(\Gamma(U,\mathscr R(X))\)，仍得结论。
+
+现设 \(u'\) 是 \(\mathcal L'\) 在 \(X'\) 上的一个亚纯截面。由于 \(f\) 为仿射态射，每个点 \(x\in X\) 都有一个开邻域 \(U\)，使 \(u'|f^{-1}(U)\) 具有形式 \(t'/s'\)，其中
+\[
+ t'\in\Gamma(f^{-1}(U),\mathcal L'),
+ \qquad
+ s'\in\Gamma(f^{-1}(U),\OO_{X'})
+\]
+且 \(s'\) 是正则截面。由上文，元素
+\[
+ \frac{\operatorname N(t')}{\operatorname N(s')}
+\]
+（其中 \(\operatorname N(t')\) 是（II，6.5.3）中定义的 \(\mathcal L\) 的截面）是 \(\mathcal L\) 在 \(U\) 上的亚纯截面。由范数的乘法性质（II，6.5.3.1），此截面只依赖于 \(u'|f^{-1}(U)\)，而与把它写成 \(t'/s'\) 的方式无关；出于同一理由，当 \(U\) 变化时，如此定义的各个 \(U\) 上的亚纯截面是 \(\mathcal L\) 在 \(X\) 上同一个亚纯截面的限制。称它为 \(u'\) 的范数，记作 \(\operatorname N_{X'/X}(u')\)（或简记为 \(\operatorname N(u')\)）。如此定义的映射
+\begin{equation}
+ \operatorname N_{X'/X}:
+ \Gamma\bigl(X',\mathcal M_{X'}(\mathcal L')\bigr)
+ \longrightarrow
+ \Gamma\bigl(X,\mathcal M_X(\operatorname N_{X'/X}(\mathcal L'))\bigr)
+ \tag{21.5.3.1}
+\end{equation}
+延拓了（II，6.5.5.3）中定义的范数。若 \(u'\) 是 \(\mathcal L'\) 在 \(X'\) 上的正则亚纯截面，则由上文立即得到 \(\operatorname N(u')\) 是 \(\mathcal L\) 在 \(X\) 上的正则亚纯截面，因为沿用以上记号，当 \(t'\) 正则时，\(\operatorname N(t')\) 也正则。
+
+最后，若 \(\mathcal L'_1,\mathcal L'_2\) 是两个可逆 \(\OO_{X'}\)-模，\(s'_1\)（分别地，\(s'_2\)）是 \(\mathcal L'_1\)（分别地，\(\mathcal L'_2\)）在 \(X'\) 上的亚纯截面，则由以上所述及（II，6.5.3.1），有
+\begin{equation}
+ \operatorname N(s'_1\otimes s'_2)
+ =\operatorname N(s'_1)\otimes\operatorname N(s'_2).
+ \tag{21.5.3.2}
+\end{equation}
+
+% 原印268页／PDF物理267页。
+\egap{21.5.4}
+仍设 \(f\) 满足（21.5.3）的假设I、II之一。设 \((\mathcal L'_1,s'_1)\)、\((\mathcal L'_2,s'_2)\) 是两个偶对，每个偶对都由一个可逆 \(\OO_{X'}\)-模及该模在 \(X'\) 上的一个正则亚纯截面组成，并且它们在（21.2.10）的意义下等价。则偶对
+\[
+ \bigl(\operatorname N(\mathcal L'_1),\operatorname N(s'_1)\bigr),
+ \qquad
+ \bigl(\operatorname N(\mathcal L'_2),\operatorname N(s'_2)\bigr)
+\]
+也等价；这是因为，可逆 \(\OO_{X'}\)-模之间的一个同构以它们的范数之间的同构为范数（II，6.5.3），并且上文已说明 \(\operatorname N_{X'/X}\) 把 \(\Gamma(X',\OO_{X'}^*)\) 的截面变为 \(\Gamma(X,\OO_X^*)\) 的截面。因此可以作如下定义。
+
+% 原印269页／PDF物理268页。
+\egas{21.5.5}{定义}
+给定预概形的有限态射 \(f:X'\to X\)，并设它满足（21.5.3）的条件I、II之一。\(X'\) 上的除子 \(D'\) 在 \(f\) 下的\emph{直像}（或\emph{范数}），记作 \(f_*(D')\)（或 \(\operatorname N_{X'/X}(D')\)），是 \(X\) 上典范地（21.2.11）对应于偶对
+\[
+ \left(
+ \operatorname N_{X'/X}(\OO_{X'}(D')),
+ \operatorname N_{X'/X}(s_{D'})
+ \right)
+\]
+之等价类的除子。
+
+由此定义，并注意（21.2.9.4）和（21.5.3.2），立即得到：若 \(D'_1,D'_2,D'\) 是 \(X'\) 上的除子，则
+\begin{equation}
+ f_*(D'_1+D'_2)=f_*(D'_1)+f_*(D'_2),
+ \tag{21.5.5.1}
+\end{equation}
+而 \(D'\ge0\) 蕴含 \(f_*(D')\ge0\)。换言之，\(D'\mapsto f_*(D')\) 是从有序群 \(\operatorname{Div}(X')\) 到有序群 \(\operatorname{Div}(X)\) 的保序同态。
+
+定义（21.5.5）还立即表明，对 \(X\) 的每个开集 \(U\)，都有
+\[
+ f_*^U\bigl(D'|f^{-1}(U)\bigr)=f_*(D')|U,
+\]
+其中 \(f^U\) 是 \(f\) 的限制 \(f^{-1}(U)\to U\)。因此，随 \(U\) 变化的各同态 \(f_*^U\) 定义有序群层的同态
+\begin{equation}
+ \operatorname N_{X'/X}:f_*(\mathscr D\!iv_{X'})
+ \longrightarrow\mathscr D\!iv_X.
+ \tag{21.5.5.2}
+\end{equation}
+此外，对 \(X\) 的每个开集 \(U\)、每个可逆 \(\OO_{X'}\)-模 \(\mathcal L'\)，以及 \(\mathcal L'\) 在 \(f^{-1}(U)\) 上的每个正则亚纯截面 \(s'\)，由以上定义及（21.1.4），有
+\begin{equation}
+ \operatorname{div}_U\bigl(\operatorname N(s')\bigr)
+ =f_*^U\bigl(\operatorname{div}_{f^{-1}(U)}(s')\bigr).
+ \tag{21.5.5.3}
+\end{equation}
+
+\egas{21.5.6}{命题}
+设 \(f:X'\to X\) 为有限局部自由态射，并设 \(f_*(\OO_{X'})\) 的秩恒为 \(n\)。则对 \(X\) 上每个除子 \(D\)，\(f^*(D)\) 有定义，并且
+\begin{equation}
+ f_*\bigl(f^*(D)\bigr)=nD.
+ \tag{21.5.6.1}
+\end{equation}
+
+第一项断言由 \(f\) 平坦及（21.4.5）得到；第二项是定义和（II，6.5.3.2）的直接推论。
+
+\egas{21.5.7}{命题}
+设 \(f:X'\to X\) 为满足（21.5.3）假设I、II之一的有限态射，\(f':X''\to X'\) 为秩恒为 \(n\) 的有限局部自由态射。则 \(f''=f\circ f':X''\to X\) 满足与 \(f\) 相同的假设；而且，对 \(X''\) 上每个除子 \(D''\)，有
+\begin{equation}
+ f''_*(D'')=f_*\bigl(f'_*(D'')\bigr).
+ \tag{21.5.7.1}
+\end{equation}
+
+注意定义（21.5.5），只须证明以下结果。
+
+\egas{21.5.7.2}{引理}
+在（21.5.7）的假设下，可逆 \(\OO_X\)-模范畴中有函子性同构
+\begin{equation}
+ \operatorname N_{X''/X}(\mathcal L'')
+ \xrightarrow{\sim}
+ \operatorname N_{X'/X}\bigl(\operatorname N_{X''/X'}(\mathcal L'')\bigr).
+ \tag{21.5.7.3}
+\end{equation}
+
+事实上，考虑 \(\mathcal L''\) 的截面范数的定义（II，6.5.3）和定义（21.5.5），立即得到（21.5.7.1）。为证明（21.5.7.2），由（II，6.5.2与6.5.3）的定义，只须证明：对 \(X\) 的某个开集 \(U\) 上的 \(f''_*(\OO_{X''})=f_*(f'_*(\OO_{X''}))\) 的每个截面 \(s\)，有
+\begin{equation}
+ \operatorname N_{f''_*(\OO_{X''})/\OO_X}(s)
+ =\operatorname N_{f_*(\OO_{X'})/\OO_X}
+ \left(
+  \operatorname N_{f''_*(\OO_{X''})/f_*(\OO_{X'})}(s)
+ \right).
+ \tag{21.5.7.4}
+\end{equation}
+
+% 原印270页／PDF物理269页。
+问题显然在 \(X\) 上是局部的，故可归结到 \(X=\operatorname{Spec}(A)\) 为仿射的情形；此时 \(X'=\operatorname{Spec}(A')\)、\(X''=\operatorname{Spec}(A'')\)，并且可以假设 \(A''\) 是秩为 \(n\) 的射影 \(A'\)-模。当 \(f\) 局部自由时，可以假设 \(A'\) 是秩为 \(m\) 的自由 \(A\)-模；于是 \(A''\) 是秩为 \(mn\) 的射影 \(A\)-模。把 \(X\) 限制到适当开集后，又可假设 \(A''\) 是秩为 \(mn\) 的自由 \(A\)-模；公式（21.5.7.4）遂由范数的传递性得到（Bourbaki《代数》第八章§12第2号命题7）。
+
+当 \(f\) 满足假设II时，\(A\) 是诺特既约环。若 \(R\) 是它的全分式环，则 \(A'\otimes_A R\) 是秩为 \(m\) 的自由 \(R\)-模；因而
+\[
+ A''\otimes_A R
+ =A''\otimes_{A'}(A'\otimes_A R)
+\]
+是秩为 \(mn\) 的射影 \(R\)-模。此时 \(R\) 是半局部环，故这个 \(R\)-模自由；命题再次由范数的传递性得到。
+
+\egas{21.5.8}{命题}
+设 \(f:X'\to X\) 为有限态射，\(g:Y\to X\) 为态射；置
+\[
+ Y'=X'\times_XY,
+ \qquad
+ f'=f_{(Y)}:Y'\to Y,
+ \qquad
+ g'=g_{(X')}:Y'\to X'.
+\]
+假设以下条件之一成立：
+
+\noindent（i）\(f\) 局部自由且 \(g\) 平坦；
+
+\noindent（ii）\(f\) 局部自由，\(X,Y\) 局部诺特，并且
+\[
+ g\bigl(\operatorname{Ass}(\OO_Y)\bigr)
+ \subset\operatorname{Ass}(\OO_X),
+ \qquad
+ g'\bigl(\operatorname{Ass}(\OO_{Y'})\bigr)
+ \subset\operatorname{Ass}(\OO_{X'});
+\]
+
+\noindent（iii）\(f\) 满足（21.5.3）的假设II，\(Y\) 局部诺特，\(Y,Y'\) 既约，并且 \(Y\)（分别地，\(Y'\)）的每个不可约分支支配 \(X\)（分别地，\(X'\)）的某个不可约分支。
+
+则对 \(X'\) 上每个除子 \(D'\)，\(g'^*(D')\) 有定义，\(g^*(f_*(D'))\) 有定义，并且
+\begin{equation}
+ g^*\bigl(f_*(D')\bigr)
+ =f'_*\bigl(g'^*(D')\bigr).
+ \tag{21.5.8.1}
+\end{equation}
+
+事实上，在所有情形中，由（II，6.5.8），可逆 \(\OO_Y\)-模范畴中都有函子性同构
+\[
+ g^*\bigl(\operatorname N_{X'/X}(\mathcal L')\bigr)
+ \xrightarrow{\sim}
+ \operatorname N_{Y'/Y}\bigl(g'^*(\mathcal L')\bigr).
+\]
+此外，由（II，6.5.4），若 \(s'\) 是 \(\OO_{X'}\) 在 \(f^{-1}(U)\) 上的截面，而 \(s''\) 是 \(\OO_{Y'}\) 在 \(g'^{-1}(f^{-1}(U))\) 上对应的截面（其中 \(U\) 是 \(X\) 的开集），则 \(\operatorname N_{Y'/Y}(s'')\) 是 \(\OO_Y\) 在 \(g^{-1}(U)\) 上的截面，并对应于 \(\operatorname N_{X'/X}(s')\)，后者是 \(\OO_X\) 在 \(U\) 上的截面。
+
+因此，只要证明：对 \(X'\) 上任意除子 \(D'\) 及 \(X\) 上任意除子 \(D\)，\(g'^*(D')\) 与 \(g^*(D)\) 都有定义，公式（21.5.8.1）便由定义得到。关于 \(D\)，这由所作假设及（21.4.5）得到。关于 \(D'\)，在情形（i）中 \(g'\) 平坦；在情形（ii）、（iii）中也分别由题设的相伴点条件和不可约分支条件得到，故在所有情形中 \(g'^*(D')\) 均由（21.4.5）有定义。
