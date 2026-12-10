@@ -1,0 +1,47 @@
+{
+  "edition": 52,
+  "previous_tex_sha256": "7644c6731e300b962418c04213d6fb0ce67a357a6c970e89e7505a0767baca53",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 266,
+    "printed_page": 267,
+    "description": "下一处是第四章第四分册物理第266页（原印第267页）第21.5小节‘除子的直像’及（21.5.1）。"
+  },
+  "parent_head": "d1bda5e08b17dbad4abcd83939a6a81985f7c283",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.4小节：原印（21.4.1）至（21.4.8），以及作者后出增补（21.4.9）至（21.4.13）。合计13个主条、2处编号公式或交换图，无作者原脚注。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [264, 266],
+    "printed_pages": [265, 267],
+    "addendum_physical_pages": [357, 360],
+    "addendum_printed_pages": [358, 361],
+    "end": "原印（21.4.8）末；作者后出增补（21.4.13）末"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 23,
+      "section_physical_pages": [5, 23],
+      "subsection_start_pages": [5, 5, 8, 13, 16],
+      "tex_sha256": "1c6bc96e63687ae550d0b3a4be090c6443dfb3fc6816d53b2ab2bda2faf237e7",
+      "pdf_sha256": "721ae2f14fb6343d5873f67f4be5aadea48f6c7d620fcc6e768d020bbd131ecc"
+    },
+    "main": {
+      "pages": 2056,
+      "section_physical_pages": [1756, 1776],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768],
+      "tex_sha256": "768b9a5243ac121fdb984f9f087214e8be51ef3546a27e2e5edbe6101e1e07db",
+      "pdf_sha256": "72f028ba8e35900d2fc45dc875b646193863fc423441cf1a6c64a7843383cf9b"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.5至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v51/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}

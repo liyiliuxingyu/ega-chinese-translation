@@ -1,0 +1,967 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+
+\hypersetup{pdftitle={代数几何基础：第四章第四分册：除子（导言与21.1—21.4）}}
+\title{代数几何基础\\[.8em]第四章第四分册：除子（导言与21.1—21.4）}
+\author{A. 格罗滕迪克著，与 J. 迪厄多内合作撰写}
+\date{中文译校第五十二版}
+\begin{document}
+\frontmatter\maketitle\tableofcontents
+\mainmatter
+\setcounter{chapter}{4}
+\setcounter{section}{20}
+\head{第四章第四分册　概形与概形态射的局部研究（完）}
+\renewcommand{\newscope}{IV-21}
+% EGA IV.4，原印255页／PDF物理254页，紧接（20.6.9）末。
+\section{除子}
+\setcounter{subsection}{-1}
+\subsection{导言}
+关于本节的内容，见第20节导言中的说明。至于除子的整体性质，读者可参阅第五章中专门讨论除子的那一节。
+
+\subsection{赋环空间上的除子}
+\egap{21.1.1}
+设 $(X,\OO_X)$ 为赋环空间，$\mathcal M_X$ 为 $X$ 上亚纯函数芽层（20.1.3），$\mathcal M_X^*$ 为 $X$ 上正则亚纯函数芽的（乘法群）层（20.1.8）。显然，$\OO_X$ 的可逆截面芽的（乘法群）层 $\OO_X^*$，典范地等同于 $\mathcal M_X^*$ 的一个（乘法群）子层。
+
+\egas{21.1.2}{定义}
+称商层（交换群层）
+\[
+ \mathscr D\!iv_X=\mathcal M_X^*/\OO_X^*
+\]
+为 $X$ 上的\emph{除子层}；这个层在 $X$ 上的截面称为 $X$ 上的\emph{除子}，它们组成一个交换群，记为 $\operatorname{Div}(X)$。对 $\mathcal M_X^*$ 在 $X$ 上的每个截面 $f$（换言之，对 $X$ 上的每个正则亚纯函数（20.1.8）），称 $f$ 在典范同态
+\[
+ \Gamma(X,\mathcal M_X^*)\longrightarrow\Gamma(X,\mathscr D\!iv_X)
+\]
+下的像为 $f$ 的\emph{除子}，记作 $\operatorname{div}(f)$（或 $\operatorname{div}_X(f)$）。
+
+除子 $D$ 的\emph{支集}是满足 $D_x\ne0$ 的点 $x\in X$ 所成的闭集，记为 $\operatorname{Supp}(D)$。
+
+对 $X$ 的每个开集 $U$，显然有 $\mathcal M_X^*|U=\mathcal M_U^*$、$\OO_X^*|U=\OO_U^*$，从而 $\mathscr D\!iv_X|U=\mathscr D\!iv_U$；因此，层 $\mathscr D\!iv_X$ 等于预层 $U\mapsto\operatorname{Div}(U)$。当 $X=\Spec(A)$ 仿射时，以 $\operatorname{Div}(A)$ 代替 $\operatorname{Div}(\Spec(A))$。
+
+% 原印256页／PDF物理255页。
+\egap{21.1.3}
+我们始终以加法记号书写 $X$ 上的除子群 $\operatorname{Div}(X)$。对 $X$ 上两个正则亚纯函数 $f,g$，于是有
+\begin{align}
+ \operatorname{div}(fg)&=\operatorname{div}(f)+\operatorname{div}(g), \tag{21.1.3.1}\\
+ \operatorname{div}(f^{-1})&=-\operatorname{div}(f). \tag{21.1.3.2}
+\end{align}
+由定义，对 $X$ 上每个正则亚纯函数 $f$，有等价关系
+\begin{equation}
+ \operatorname{div}(f)=0\quad\Longleftrightarrow\quad
+ f\in\Gamma(X,\OO_X^*), \tag{21.1.3.3}
+\end{equation}
+因而对 $X$ 上两个正则亚纯函数 $f,g$，有
+\begin{equation}
+ \operatorname{div}(f)=\operatorname{div}(g)\quad\Longleftrightarrow\quad
+ fg^{-1}\in\Gamma(X,\OO_X^*). \tag{21.1.3.4}
+\end{equation}
+
+\egap{21.1.4}
+现设 $\mathcal L$ 为可逆 $\OO_X$-模，$s$ 为 $\mathcal L$ 在 $X$ 上的一个正则亚纯截面（20.1.8）。每个 $x\in X$ 都有开邻域 $U$，使 $\mathcal L|U$ 同构于 $\OO_U$，从而 $\mathcal M_X(\mathcal L)|U$ 同构于 $\mathcal M_X|U$；在这样的一个同构下，$s|U$ 对应于截面 $f\in\Gamma(U,\mathcal M_X^*)$。由于 $\mathcal L|U$ 到 $\OO_U$ 的任意两个同构只相差乘以 $\Gamma(U,\OO_X^*)$ 的一个元素（$0_{\rm I}$，5.4.3），$\Gamma(U,\mathscr D\!iv_X)$ 的元素 $\operatorname{div}(f)$ 与所选同构无关。显然，当 $U$ 变化时，这些元素是 $\mathscr D\!iv_X$ 在 $X$ 上某一截面的限制；称此截面为 $s$ 的\emph{除子}，记作 $\operatorname{div}(s)$（这样的除子未必形如 $\operatorname{div}(g)$，其中 $g$ 是 $X$ 上的正则亚纯函数；见（21.2.9））。当 $\mathcal L=\OO_X$ 时，$\operatorname{div}(s)$ 的这个定义与（21.1.2）的定义一致。
+
+若 $\mathcal L,\mathcal L'$ 是两个可逆 $\OO_X$-模，而 $s$（分别地，$s'$）是 $\mathcal L$（分别地，$\mathcal L'$）在 $X$ 上的正则亚纯截面，则立即有
+\begin{align}
+ \operatorname{div}(s\otimes s')&=\operatorname{div}(s)+\operatorname{div}(s'), \tag{21.1.4.1}\\
+ \operatorname{div}(s^{\otimes n})&=n\,\operatorname{div}(s)\qquad(n\in\mathbf Z), \tag{21.1.4.2}
+\end{align}
+（$s^{-1}$ 是（20.1.10）所定义的 $\mathcal L^{-1}$ 在 $X$ 上的正则亚纯截面）；又对 $\mathcal L$ 在 $X$ 上两个正则亚纯截面 $s,s'$，有
+\begin{equation}
+ \operatorname{div}(s)=\operatorname{div}(s')\quad\Longleftrightarrow\quad
+ s'=ts\quad\text{且}\quad t\in\Gamma(X,\OO_X^*). \tag{21.1.4.3}
+\end{equation}
+
+\egap{21.1.5}
+层 $\mathscr S(\OO_X)$（20.1.3）在开集 $U\subset X$ 上的截面是 $\Gamma(U,\OO_X)$ 的正则元；它是 $\mathcal M_X^*$ 的一个幺半群子层，并且可写成
+\begin{equation}
+ \mathscr S(\OO_X)=\OO_X\cap\mathcal M_X^*. \tag{21.1.5.1}
+\end{equation}
+
+% 原印257页／PDF物理256页。
+若以 $\mathscr S(\OO_X)^{-1}$ 表示如下层：它在 $U$ 上的截面是 $\Gamma(U,\mathcal M_X)$ 中 $\Gamma(U,\mathscr S(\OO_X))$ 各元素的逆，则显然有
+\[
+ \Gamma(U,\mathscr S(\OO_X))\cap
+ \Gamma(U,\mathscr S(\OO_X)^{-1})=\Gamma(U,\OO_X^*),
+\]
+因而
+\begin{equation}
+ \mathscr S(\OO_X)\cap\mathscr S(\OO_X)^{-1}=\OO_X^*. \tag{21.1.5.2}
+\end{equation}
+
+\egas{21.1.6}{定义}
+称 $\mathscr S(\OO_X)$ 在 $\mathscr D\!iv_X$ 中的典范像 $\mathscr D\!iv_X^+$ 为 $\mathscr D\!iv_X$ 的\emph{正除子子层}；它在 $X$ 上的截面称为 $X$ 上的\emph{正除子}，其集合记为 $\operatorname{Div}^+(X)$。
+
+由于 $\mathscr S(\OO_X)$ 是一个（乘法）幺半群层，有
+\begin{equation}
+ \operatorname{Div}^+(X)+\operatorname{Div}^+(X)\subset\operatorname{Div}^+(X), \tag{21.1.6.1}
+\end{equation}
+而另一方面，由（21.1.5.2）及（21.1.3.3）有
+\begin{equation}
+ \operatorname{Div}^+(X)\cap\bigl(-\operatorname{Div}^+(X)\bigr)=\{0\}. \tag{21.1.6.2}
+\end{equation}
+这两个关系表明，$\operatorname{Div}^+(X)$ 是群 $\operatorname{Div}(X)$ 上一个与其群结构相容的序结构的正元集合；将这个序关系记作 $D\le D'$。换言之，有
+\begin{equation}
+ D\ge0\quad\Longleftrightarrow\quad D\in\operatorname{Div}^+(X). \tag{21.1.6.3}
+\end{equation}
+以下总假定 $\operatorname{Div}(X)$ 赋有此序结构。显然 $\mathscr D\!iv_X^+|U=\mathscr D\!iv_U^+$，从而 $\Gamma(U,\mathscr D\!iv_X^+)=\operatorname{Div}^+(U)$；因此可说，群层 $\mathscr D\!iv_X$ 具有一个有序群层结构。在点 $x$ 处的茎 $(\mathscr D\!iv_X^+)_x$ 是群 $(\mathscr D\!iv_X)_x$ 的一个子幺半群，且是某个与群结构相容的序结构的全体非负元；对 $X$ 上的除子 $D$，说 $D\ge0$ 等价于说对每个 $x\in X$ 都有 $D_x\ge0$。
+
+由定义，对 $X$ 上每个正则亚纯函数 $f$，有
+\begin{equation}
+ \operatorname{div}(f)\ge0\quad\Longleftrightarrow\quad
+ f\in\Gamma(X,\mathscr S(\OO_X)), \tag{21.1.6.4}
+\end{equation}
+换言之，$\operatorname{div}(f)\ge0$ 意味着 $f$ 是 $\OO_X$ 的一个正则截面，亦即 $\OO_X$ 的一个在 $M(X)$ 中可逆的截面。
+
+更一般地，给定 $X$ 上的除子 $D$，关系 $\operatorname{div}(f)\ge D$ 等价于下列条件：对 $X$ 的每个满足 $D|U=\operatorname{div}(g)$ 的开集 $U$，其中 $g\in\Gamma(U,\mathcal M_X^*)$，存在 $\Gamma(U,\OO_X)$ 的正则元 $t$，使 $f|U=tg$。
+
+\egap{21.1.7}
+设 $\mathcal L$ 为可逆 $\OO_X$-模，$s$ 为 $\mathcal L$ 在 $X$ 上的一个正则亚纯截面；则有
+\begin{equation}
+ \operatorname{div}(s)\ge0\quad\Longleftrightarrow\quad
+ s\in\Gamma(X,\mathcal L)\cap
+ \Gamma\bigl(X,(\mathcal M_X(\mathcal L))^*\bigr), \tag{21.1.7.1}
+\end{equation}
+这立即由定义（21.1.4）和（21.1.6）得到。
+
+\egas{21.1.8}{命题}
+设 $X$ 为局部诺特预概形，$D$ 为 $X$ 上的除子。假定对每个满足 $\operatorname{depth}(\OO_{X,x})=1$ 的 $x\in X$，都有 $D_x\ge0$（分别地，$D_x=0$）。则 $D\ge0$（分别地，$D=0$）。
+
+问题在 $X$ 上是局部的，故可设 $D=\operatorname{div}(f)$，其中 $f$ 为 $X$ 上的正则亚纯函数；关系 $D_x\ge0$ 等价于 $x\in\operatorname{dom}(f)$。因此假设意味着：若 $T=X\setminus\operatorname{dom}(f)$，则对每个 $x\in T$ 都有 $\operatorname{depth}(\OO_{X,x})\ge2$（因为 $\operatorname{dom}(f)$ 含有 $X$ 的极大点）。由（5.10.5），限制同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X\setminus T,\OO_X)
+\]
+为双射；故存在 $\OO_X$ 在 $X$ 上的截面 $s$，使 $f=s|_{X\setminus T}$。但由 $T$ 的定义，这蕴含 $T=\varnothing$，从而 $f=s$ 且 $D\ge0$。关于关系 $D_x=0$ 的断言，依据（21.1.6.2）将以上结论应用于 $-D$，即立即得到。
+
+% 原印258页／PDF物理257页。
+\egas{21.1.9}{推论}
+设 $X$ 为局部诺特预概形，$D$ 为 $X$ 上的除子，并令 $S$ 为 $D$ 的支集。则对 $S$ 的每个极大点 $x$，有 $\operatorname{depth}(\OO_{X,x})=1$。
+
+事实上，置 $X_1=\Spec(\OO_{X,x})$；由（20.2.11）和（20.3.6），层 $\mathcal M_{X_1}^*$ 由 $\mathcal M_X^*$ 诱导，故可限于 $X=X_1$ 的情形。这时因为 $x\in S$ 且 $x$ 是 $S$ 的极大点，必有 $S=\{x\}$。若此时 $\operatorname{depth}(\OO_{X,x})\ne1$，由（21.1.8）便可推出 $D=0$，这与 $S$ 的定义矛盾。
+
+\egas{21.1.10}{命题}
+设 $A$ 为诺特局部环。$\operatorname{Div}(A)=0$ 的充要条件是 $\operatorname{depth}(A)=0$（换言之，$A$ 的极大理想 $\mathfrak m$ 属于 $\operatorname{Ass}(A)$（0，16.4.6））。
+
+事实上，$\operatorname{Div}(A)=0$ 意味着 $A$ 的每个正则元都可逆，也就是说 $\mathfrak m$ 的所有元素都是零因子；这正意味着 $\mathfrak m\in\operatorname{Ass}(A)$（Bourbaki，《交换代数》，第IV章，§1，第1条，命题2的推论3）。
+% EGA IV.4，原印258页／PDF物理257页，紧接（21.1.10）证明末。
+\subsection{除子与可逆分式理想}
+\egap{21.2.1}
+设 $(X,\OO_X)$ 为赋环空间。称亚纯函数芽 $\OO_X$-模 $\mathcal M_X$ 的一个 $\OO_X$-子模为 $X$ 上的\emph{分式理想}。若 $X$ 上的分式理想 $\mathcal J$ 是可逆 $\OO_X$-模，就称它为\emph{可逆分式理想}。
+
+\egas{21.2.2}{命题}
+$X$ 上的分式理想 $\mathcal J$ 可逆的充要条件是：对每个 $x\in X$，存在 $x$ 的开邻域 $U$ 及截面 $f\in\Gamma(U,\mathcal M_X^*)$，使
+\[
+ \mathcal J|U=\OO_U f.
+\]
+
+这个条件显然充分：对每个开集 $V\subset U$，映射 $s\mapsto s(f|V)$ 显然是 $\Gamma(V,\OO_X)$ 到 $\Gamma(V,\mathcal J)$ 的双射。为证其必要性，注意由假设，存在 $x$ 的开邻域 $U$ 及 $\OO_X$-模同构 $\OO_U\xrightarrow{\sim}\mathcal J|U$。设 $f$ 是截面 $1\in\Gamma(U,\OO_X)$ 在此同构下的像。缩小 $U$ 后，可设 $f=u/s$，其中 $u\in\Gamma(U,\OO_X)$、$s\in\Gamma(U,\mathscr S(\OO_X))$；所考虑的同构于是把每个截面 $v\in\Gamma(V,\OO_X)$（其中 $V$ 是包含于 $U$ 的开集）映为截面 $v(u|V)/(s|V)$。这个映射为双射，意味着 $u|V$ 是 $\Gamma(V,\OO_X)$ 的正则元，因而 $f\in\Gamma(U,\mathcal M_X^*)$。
+
+还应注意，对 $X$ 的每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，截面 $f$ 在相差乘以 $\Gamma(U,\OO_X^*)$ 的一个元素的意义下唯一，因为乘以这些元素给出 $\OO_U$-模 $\OO_U$ 的全部自同构（$0_{\rm I}$，5.4.3）。
+
+% 原印259页／PDF物理258页。
+\egas{21.2.3}{推论}
+（i）设 $\mathcal J$ 为可逆分式理想。则可逆 $\OO_X$-模 $\mathcal J^{-1}$ 典范地等同于如下定义的分式理想 $\mathcal J'$（$\mathcal J$ 在 $\OO_X$ 中的传递子）：对 $X$ 的每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有
+\[
+ \mathcal J'|U=\OO_U f^{-1}.
+\]
+
+（ii）若 $\mathcal J_1,\mathcal J_2$ 是两个可逆分式理想，则典范映射
+\[
+ \mathcal J_1\otimes_{\OO_X}\mathcal J_2\longrightarrow\mathcal J_1\mathcal J_2
+\]
+是 $\OO_X$-模同构。
+
+断言（ii）立即由（21.2.2）得到。另一方面，（21.2.2）末的说明证明了确实存在由题述条件定义的唯一分式理想 $\mathcal J'$；$\mathcal J'$ 到
+\[
+ \mathcal J^{-1}=\mathscr H\!om_{\OO_X}(\mathcal J,\OO_X)
+\]
+的典范同构如下得到：对每个截面 $s(f^{-1}|V)\in\Gamma(V,\mathcal J')$（其中 $V$ 是包含于 $U$ 的开集，且 $s\in\Gamma(V,\OO_X)$），配以从 $\Gamma(V,\mathcal J)$ 到 $\Gamma(V,\OO_X)$ 的同态 $t(f|V)\mapsto st$。
+
+依据（21.2.3，i），通常把可逆 $\OO_X$-模 $\mathcal J'$ 与 $\mathcal J^{-1}$ 等同，从而把 $\mathcal J^{-1}$ 看作 $\mathcal M_X$ 的一个 $\OO_X$-子模。
+
+\egap{21.2.4}
+由（21.2.3），$X$ 上可逆分式理想的集合 $\operatorname{Id.inv}(X)$ 对合成律
+\[
+ (\mathcal J_1,\mathcal J_2)\longmapsto\mathcal J_1\mathcal J_2
+\]
+具有交换群结构，其单位元为 $\OO_X$。显然，对 $X$ 的每个开集 $U$，有
+\[
+ (\mathcal J_1\mathcal J_2)|U=(\mathcal J_1|U)(\mathcal J_2|U),
+\]
+故限制映射 $\mathcal J\mapsto\mathcal J|U$ 是群同态 $\operatorname{Id.inv}(X)\to\operatorname{Id.inv}(U)$。于是定义了交换群预层 $U\mapsto\operatorname{Id.inv}(U)$；立即可见，它其实是一个交换群层，记为 $\mathscr I\!d.inv_X$。
+
+\egap{21.2.5}
+对每个正则亚纯函数 $f\in\Gamma(X,\mathcal M_X^*)$，由（21.2.2），
+\[
+ \mathcal J(f)=\OO_X f
+\]
+是可逆分式理想；显然 $\mathcal J(f_1f_2)=\mathcal J(f_1)\mathcal J(f_2)$。换言之，映射 $f\mapsto\mathcal J(f)$ 是从交换群 $\Gamma(X,\mathcal M_X^*)$ 到交换群 $\operatorname{Id.inv}(X)$ 的同态。以 $X$ 的任意开集 $U$ 代替 $X$，并注意所得同态与限制运算相容，便得到交换群层的典范同态
+\begin{equation}
+ I_0:\mathcal M_X^*\longrightarrow\mathscr I\!d.inv_X. \tag{21.2.5.1}
+\end{equation}
+注意，若 $f\in\Gamma(X,\OO_X^*)$，则 $\mathcal J(f)=\OO_X$；立即推出同态 $I_0$ 分解为
+\begin{equation}
+ \mathcal M_X^*\longrightarrow
+ \mathcal M_X^*/\OO_X^*=\mathscr D\!iv_X
+ \xrightarrow{\,I\,}\mathscr I\!d.inv_X, \tag{21.2.5.2}
+\end{equation}
+其中 $I$ 是从加法群层 $\mathscr D\!iv_X$ 到乘法群层 $\mathscr I\!d.inv_X$ 的同态。因此，对 $X$ 的每个开集 $U$，有交换群同态
+\[
+ \mathcal J_U:\operatorname{Div}(U)\longrightarrow\operatorname{Id.inv}(U),
+\]
+使每个截面 $f\in\Gamma(U,\mathcal M_X^*)$ 满足
+\begin{equation}
+ \mathcal J_U(\operatorname{div}_U(f))=\OO_U f. \tag{21.2.5.3}
+\end{equation}
+
+% 原印260页／PDF物理259页。
+由此可知，对每个除子 $D\in\operatorname{Div}(X)$，$\mathcal J_X(D)$ 是如下定义的可逆分式理想：对 $X$ 的每个满足 $D|U=\operatorname{div}_U(f)$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有
+\[
+ \mathcal J_X(D)|U=\OO_U f.
+\]
+于是，由（21.1.6），对每个正则亚纯函数 $f\in\Gamma(X,\mathcal M_X^*)$，有
+\begin{equation}
+ f\in\Gamma(X,\mathcal J_X(D))
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(f)\ge D. \tag{21.2.5.4}
+\end{equation}
+
+\egas{21.2.6}{命题}
+同态 $I:\mathscr D\!iv_X\to\mathscr I\!d.inv_X$ 为双射。
+
+事实上，定义同态 $I'_X:\operatorname{Id.inv}(X)\to\operatorname{Div}(X)$：对 $X$ 上每个可逆分式理想 $\mathcal J$，令其对应于如下定义的除子 $I'_X(\mathcal J)$。对每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$（21.2.2），取
+\[
+ I'_X(\mathcal J)|U=\operatorname{div}_U(f).
+\]
+由（21.2.2）后的说明，这个定义与在 $\mathcal J|U$ 中所选生成元 $f$ 无关，且确实确定 $X$ 上的一个除子。此外，这个定义立即表明同态 $\mathcal J_X$ 与 $I'_X$ 互为逆。以任意开集 $U$ 代替 $X$，由此得到 $I$ 的逆同构 $I':\mathscr I\!d.inv_X\to\mathscr D\!iv_X$，命题得证。置 $I'_X(\mathcal J)=\operatorname{div}(\mathcal J)$；于是，对 $X$ 上每个正则亚纯函数 $f$，有
+\begin{equation}
+ \operatorname{div}(\OO_X f)=\operatorname{div}(f). \tag{21.2.6.1}
+\end{equation}
+
+\egap{21.2.7}
+常借助以上同构 $I,I'$（分别地，$\mathcal J_X,I'_X$）把层 $\mathscr D\!iv_X$ 与 $\mathscr I\!d.inv_X$（分别地，群 $\operatorname{Div}(X)$ 与 $\operatorname{Id.inv}(X)$）等同。注意有关系
+\begin{equation}
+ D\ge0\quad\Longleftrightarrow\quad
+ \mathcal J_X(D)\subset\OO_X
+ \qquad(D\in\operatorname{Div}(X)), \tag{21.2.7.1}
+\end{equation}
+这立即由定义（21.1.6）和（21.1.5.1）得到。换言之，像 $\mathcal J_X(\operatorname{Div}^+(X))$ 是 $\OO_X$ 的如下理想全体（有时也称为\emph{整理想}）：它们是可逆 $\OO_X$-模。这样的理想 $\mathcal J$ 还可由以下性质刻画：对每个 $x\in X$，在 $X$ 中存在 $x$ 的开邻域 $U$，使 $\mathcal J|U=\OO_U f$，其中 $f$ 是 $\Gamma(U,\OO_X)$ 的正则元。这些理想的集合 $\mathcal J_X(\operatorname{Div}^+(X))$ 因而是 $\operatorname{Id.inv}(X)$ 的一个子幺半群，并且是某个与 $\operatorname{Id.inv}(X)$ 群结构相容的序关系的正元集合；立即可见，这个序关系正是包含关系的反序。换言之，对 $\operatorname{Id.inv}(X)$ 中的 $\mathcal J_1,\mathcal J_2$，有
+\begin{equation}
+ \mathcal J_1\subset\mathcal J_2
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(\mathcal J_1)\ge\operatorname{div}(\mathcal J_2). \tag{21.2.7.2}
+\end{equation}
+
+\egap{21.2.8}
+对 $X$ 上每个除子 $D$，置
+\begin{equation}
+ \OO_X(D)=(\mathcal J_X(D))^{-1}. \tag{21.2.8.1}
+\end{equation}
+$\OO_X(D)$ 因而是如下定义的可逆分式理想：对每个满足 $D|U=\operatorname{div}_U(f)$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有 $\OO_X(D)|U=\OO_U f^{-1}$。由（21.1.6），对每个正则亚纯函数 $f$，有
+\begin{equation}
+ f\in\Gamma(X,\OO_X(D))
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(f)\ge-D. \tag{21.2.8.2}
+\end{equation}
+此外，由（21.2.3）显然有典范同构
+\begin{equation}
+ \left\{
+ \begin{aligned}
+  \OO_X(0)&=\OO_X,\\
+  \OO_X(D+D')&=\OO_X(D)\OO_X(D')
+    \xrightarrow{\sim}\OO_X(D)\otimes_{\OO_X}\OO_X(D'),\\
+  \OO_X(nD)&=(\OO_X(D))^n
+    \xrightarrow{\sim}(\OO_X(D))^{\otimes n},
+ \end{aligned}\right. \tag{21.2.8.3}
+\end{equation}
+其中 $n\in\mathbf Z$，而 $D,D'$ 是 $X$ 上任意两个除子。
+
+% 原印261页／PDF物理260页。
+\egap{21.2.9}
+设 $\mathcal J$ 为 $X$ 上的可逆分式理想。典范单射 $\mathcal J\to\mathcal M_X$ 经张量积定义 $\OO_X$-模同态
+\begin{equation}
+ \mathcal M_X(\mathcal J)
+ =\mathcal J\otimes_{\OO_X}\mathcal M_X
+ \longrightarrow
+ \mathcal M_X\otimes_{\OO_X}\mathcal M_X
+ =\mathcal M_X, \tag{21.2.9.1}
+\end{equation}
+它是一个同构。事实上，若 $U$ 是 $X$ 的开集，满足 $\mathcal J|U=\OO_U f$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，则（21.2.9.1）在 $U$ 上的限制正是如下同构：对每个 $V\subset U$，把 $\mathcal M_X(\mathcal J)|U=\mathcal M_X|U$ 在 $V$ 上的截面 $t$ 映为同层的截面 $t(f|V)^{-1}$。在同构（21.2.9.1）中，$\mathcal J$ 在 $X$ 上的正则亚纯截面对应于 $X$ 上的正则亚纯函数。
+
+特别考虑 $\mathcal J=\OO_X(D)$ 的情形，其中 $D$ 是 $X$ 上的除子。这时有典范同构
+\begin{equation}
+ \mathcal M_X(\OO_X(D))\xrightarrow{\sim}\mathcal M_X, \tag{21.2.9.2}
+\end{equation}
+以 $s_D$ 表示 $\OO_X(D)$ 在 $X$ 上的如下正则亚纯截面：在这个同构下，它对应于 $\mathcal M_X$ 的单位截面 $1$。若 $U$ 是 $X$ 的开集，满足 $\OO_X(D)|U=\OO_U f^{-1}$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，则在 $\Gamma(U,\mathcal M_X)$ 中有 $s_D|U=1$；而此时 $D|U=\operatorname{div}_U(f)$，故由（21.1.4）得到
+\begin{equation}
+ \operatorname{div}(s_D)=D. \tag{21.2.9.3}
+\end{equation}
+另一方面，由典范同构（21.2.8.3）立即得到公式
+\begin{equation}
+ s_0=1,\qquad
+ s_{D+D'}=s_D\otimes s_{D'},\qquad
+ s_{nD}=s_D^{\otimes n}\quad(n\in\mathbf Z). \tag{21.2.9.4}
+\end{equation}
+
+\egap{21.2.10}
+考虑两个偶对 $(\mathcal L,s)$、$(\mathcal L',s')$，其中 $\mathcal L,\mathcal L'$ 是两个可逆 $\OO_X$-模，$s$（分别地，$s'$）是 $\mathcal L$（分别地，$\mathcal L'$）在 $X$ 上的正则亚纯截面。在这些偶对之间定义如下关系：“存在同构 $u:\mathcal L\xrightarrow{\sim}\mathcal L'$，使 $\bar u(s)=s'$”，其中
+\[
+ \bar u:\Gamma(X,\mathcal M_X(\mathcal L))
+ \xrightarrow{\sim}
+ \Gamma(X,\mathcal M_X(\mathcal L'))
+\]
+是由 $u$ 导出的同构（应注意，满足这个条件的同构 $u$ 此时唯一）。显然这是一个等价关系；又因存在一个可逆 $\OO_X$-模集合，使每个可逆 $\OO_X$-模都同构于这个集合的某个元素（$0_{\rm I}$，5.4.7），故可谈论上述关系下偶对 $(\mathcal L,s)$ 的等价类集合 $\mathrm D(X)$。对每个可逆 $\OO_X$-模 $\mathcal L$ 及其在 $X$ 上的每个正则亚纯截面 $s$，以 $\operatorname{cl}(\mathcal L,s)$ 表示偶对 $(\mathcal L,s)$ 所对应的 $\mathrm D(X)$ 元素。由（$0_{\rm I}$，5.4.3），若 $s,s'$ 是 $\mathcal L$ 在 $X$ 上的两个正则亚纯截面，则关系
+\[
+ \operatorname{cl}(\mathcal L,s)=\operatorname{cl}(\mathcal L,s')
+\]
+等价于存在截面 $t\in\Gamma(X,\OO_X^*)$，使 $s'=ts$。
+
+% 原印262页／PDF物理261页。
+立即可见，若 $(\mathcal L,s)$ 等价于 $(\mathcal L_1,s_1)$，且 $(\mathcal L',s')$ 等价于 $(\mathcal L'_1,s'_1)$，则偶对 $(\mathcal L\otimes\mathcal L',s\otimes s')$ 与 $(\mathcal L_1\otimes\mathcal L'_1,s_1\otimes s'_1)$ 等价。因此可在 $\mathrm D(X)$ 中定义合成律
+\begin{equation}
+ \operatorname{cl}(\mathcal L,s)\operatorname{cl}(\mathcal L',s')
+ =\operatorname{cl}(\mathcal L\otimes\mathcal L',s\otimes s'). \tag{21.2.10.1}
+\end{equation}
+立即可见，这是交换群律，其单位元为 $\operatorname{cl}(\OO_X,1)$，且 $\operatorname{cl}(\mathcal L,s)$ 的逆为 $\operatorname{cl}(\mathcal L^{-1},s^{\otimes(-1)})$。
+
+\egas{21.2.11}{命题}
+映射
+\begin{equation}
+ D\longmapsto\operatorname{cl}(\OO_X(D),s_D),
+ \qquad
+ \operatorname{cl}(\mathcal L,s)\longmapsto\operatorname{div}(s) \tag{21.2.11.1}
+\end{equation}
+分别是从 $\operatorname{Div}(X)$ 到 $\mathrm D(X)$、从 $\mathrm D(X)$ 到 $\operatorname{Div}(X)$ 的互逆同构。
+
+考虑（21.2.8.3）、（21.2.9.4）和（21.2.10.1），只须证明这两个映射的复合分别是 $\operatorname{Div}(X)$ 和 $\mathrm D(X)$ 上的恒等映射。第一个断言正是（21.2.9.3）。另一方面，设 $D=\operatorname{div}(s)$，其中 $s$ 是 $\mathcal L$ 在 $X$ 上的正则亚纯截面；又设 $U$ 是 $X$ 的开集，并存在同构 $\mathcal L|U\xrightarrow{\sim}\OO_U$，它把 $s|U$ 变为 $f\in\Gamma(U,\mathcal M_X^*)$。于是
+\[
+ D|U=\operatorname{div}_U(f),\qquad
+ \OO_X(D)|U=\OO_U f^{-1},
+\]
+且 $s_D|U$ 是 $\Gamma(U,\mathcal M_X)$ 的单位元。故存在同构
+\[
+ v_U:\mathcal L|U\longrightarrow\OO_U f^{-1}=\OO_X(D)|U,
+\]
+使 $\bar v_U$（（21.2.10）的记号）把 $s|U$ 变为 $f\cdot f^{-1}=1$；立即可见，这些同构与限制运算相容，因而定义同构 $v:\mathcal L\xrightarrow{\sim}\OO_X(D)$，使 $\bar v(s)=s_D$。证毕。
+
+可借（21.2.11.1）的第一个同构，把 $\operatorname{Div}(X)$ 的有序群结构移到 $\mathrm D(X)$ 上；于是 $\mathrm D(X)$ 的非负元是满足 $\operatorname{div}(s)\ge0$ 的类 $\operatorname{cl}(\mathcal L,s)$，也就是说（21.1.7.1），满足
+\[
+ s\in\Gamma(X,\mathcal L)\cap
+ \Gamma\bigl(X,(\mathcal M_X(\mathcal L))^*\bigr)
+\]
+的类。
+
+\egap{21.2.12}
+设 $D$ 为预概形 $X$ 上的正除子；分式理想 $\mathcal J_X(D)$ 因而是 $\OO_X$ 的一个理想，同时是可逆 $\OO_X$-模。以 $Y(D)$ 表示它所定义的 $X$ 的闭子预概形。对每个 $x\in Y(D)$，由假设，$x$ 在 $X$ 中有开邻域 $U$，并存在正则截面 $t\in\Gamma(U,\OO_X)$，使
+\[
+ \mathcal J_X(D)|U=\OO_U t
+\]
+（21.2.7）；换言之，典范浸入 $Y(D)\to X$ 在 $Y(D)$ 的每一点都是余维 $1$ 的正则浸入（19.1.4）。反过来，若 $Y$ 是 $X$ 的闭子预概形，并在 $Y$ 的每一点都正则浸入 $X$ 且余维为 $1$，则存在唯一正除子 $D$，使 $Y(D)=Y$；因为对每个 $x\in Y$，存在 $x$ 在 $X$ 中的邻域 $U$，使 $Y\cap U$ 由形如 $\OO_U t$ 的 $\OO_U$-理想定义，其中 $t$ 是 $\Gamma(U,\OO_X)$ 的正则元。
+
+还应注意，此时 $\operatorname{Supp}(D)=Y(D)$；因为说 $D_x\ne0$，意味着（采用以上记号）$t_x$ 不可逆，也就是说 $x\in Y(D)$。
+% EGA IV.4，原印263页／PDF物理262页，紧接（21.2.12）末。
+\subsection{除子的线性等价}
+\egap{21.3.1}
+称 $X$ 上的除子 $D$ 为\emph{主除子}，如果它具有形式 $\operatorname{div}(f)$，其中 $f$ 是 $X$ 上的正则亚纯函数；此时，满足 $\operatorname{div}(f')=D$ 的正则亚纯函数 $f'$ 恰为 $tf$ 的形式，其中 $t\in\Gamma(X,\OO_X^*)$（21.1.3.4）。主除子全体是 $\operatorname{Div}(X)$ 的一个子群，记为 $\operatorname{Div.princ}(X)$，它同构于
+\[
+ \Gamma(X,\mathcal M_X^*)/\Gamma(X,\OO_X^*).
+\]
+若 $D-D'$ 是主除子，就称两个除子 $D,D'$ \emph{线性等价}；因而主除子正是与 $0$ 线性等价的除子。
+
+\egap{21.3.2}
+回忆（$0_{\rm I}$，5.4.7），可以谈论可逆 $\OO_X$-模关于同构关系的等价类集合；以 $\operatorname{Pic}(X)$ 表示这个集合，并且对每个可逆 $\OO_X$-模 $\mathcal L$，以 $\operatorname{cl}(\mathcal L)$ 表示与 $\mathcal L$ 同构的 $\OO_X$-模的等价类。此外，$\operatorname{Pic}(X)$ 关于下述乘法构成交换群：
+\[
+ \operatorname{cl}(\mathcal L)\operatorname{cl}(\mathcal L')
+ =\operatorname{cl}(\mathcal L\otimes\mathcal L').
+\]
+显然，映射
+\begin{equation}
+ r:\operatorname{cl}(\mathcal L,s)\longmapsto
+ \operatorname{cl}(\mathcal L) 
+ \tag{21.3.2.1}
+\end{equation}
+是群 $\mathrm D(X)$（21.2.10）到群 $\operatorname{Pic}(X)$ 的同态。作复合，遂得到同态
+\begin{equation}
+ l:\operatorname{Div}(X)\xrightarrow{\sim}\mathrm D(X)
+ \xrightarrow{\,r\,}\operatorname{Pic}(X),
+ \tag{21.3.2.2}
+\end{equation}
+它也记为 $l_X$，并且对每个除子 $D$，有
+\begin{equation}
+ l(D)=\operatorname{cl}(\OO_X(D)).
+ \tag{21.3.2.3}
+\end{equation}
+
+最后注意，若 $u:X'\to X$ 是赋环空间的态射，$\mathcal L_1,\mathcal L_2$ 是两个同构的可逆 $\OO_X$-模，则可逆 $\OO_{X'}$-模 $u^*(\mathcal L_1)$ 与 $u^*(\mathcal L_2)$（$0_{\rm I}$，5.4.5）同构；另一方面，对任意两个可逆 $\OO_X$-模 $\mathcal L_1,\mathcal L_2$，在相差一个典范同构的意义下有
+\[
+ u^*(\mathcal L_1\otimes\mathcal L_2)
+ =u^*(\mathcal L_1)\otimes u^*(\mathcal L_2)
+\]
+（$0_{\rm I}$，4.3.3）。由此可见，态射 $u$ 典范地定义交换群同态
+\begin{equation}
+ \operatorname{Pic}(u):\operatorname{Pic}(X)\longrightarrow
+ \operatorname{Pic}(X').
+ \tag{21.3.2.4}
+\end{equation}
+
+\egas{21.3.3}{命题}
+（i）典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 的核是子群 $\operatorname{Div.princ}(X)$；换言之，$\OO_X(D)$ 与 $\OO_X(D')$ 同构的充要条件是 $D$ 与 $D'$ 线性等价。因此，由 $l$ 导出典范单射同态
+\begin{equation}
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \longrightarrow\operatorname{Pic}(X).
+ \tag{21.3.3.1}
+\end{equation}
+
+（ii）可逆 $\OO_X$-模 $\mathcal L$ 的类 $\operatorname{cl}(\mathcal L)$ 具有形式 $l(D)$，或者等价地，$\mathcal L$ 同构于某个形如 $\OO_X(D)$ 的 $\OO_X$-模，其充要条件是 $\mathcal L$ 存在一个正则亚纯截面。
+
+% 原印264页／PDF物理263页。
+命题立即由定义和（21.2.10）得到。
+
+\egas{21.3.4}{命题}
+设预概形 $X$ 满足以下两个假设之一：
+
+\noindent a）$X$ 局部诺特，且 $\operatorname{Ass}(\OO_X)$ 包含于 $X$ 的某个仿射开集；
+
+\noindent b）$X$ 既约，且其不可约分支集合局部有限。
+
+则典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 为满射，并经取商给出同构
+\[
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \xrightarrow{\sim}\operatorname{Pic}(X).
+\]
+
+只须证明每个可逆 $\OO_X$-模 $\mathcal L$ 在 $X$ 上都有正则亚纯截面（21.3.3）。在两种情形中，借助（20.2.11，ii），只须在 $X$ 的一个概形稠密开集 $U$ 上定义 $\mathcal M_X(\mathcal L)^*$ 的一个截面 $s$；在情形 a）中，也可只要求 $U$ 包含 $\operatorname{Ass}(\OO_X)$（20.2.13，iv）。事实上，设 $V$ 是 $X$ 的任意开集，使 $\mathcal L|V$ 同构于 $\OO_V$；于是存在从 $\mathcal M_X(\mathcal L)|V$ 到 $\mathcal M_X|V$ 的同构，它把 $s|(U\cap V)$ 变为 $\mathcal M_X$ 在 $U\cap V$ 上的截面 $f_V$。由于 $U\cap V$ 在 $V$ 中概形稠密，由（20.2.11），存在唯一的正则亚纯函数 $g_V\in\Gamma(V,\mathcal M_X^*)$，使
+\[
+ g_V|(U\cap V)=f_V.
+\]
+因而在所考虑的同构下，这个截面对应于 $\mathcal L$ 在 $V$ 上的正则亚纯截面 $u_V$，且 $u_V|(U\cap V)=s|(U\cap V)$。此外，若 $V'$ 是 $X$ 的另一个使 $\mathcal L|V'$ 同构于 $\OO_{V'}$ 的开集，则 $u_V,u_{V'}$ 在 $V\cap V'$ 上的限制相等：事实上，它们经同构对应于两个在概形稠密开集 $U\cap V\cap V'$ 上相等的亚纯函数，再次由（20.2.11）即可得出结论。因此，诸 $u_V$ 确为 $\mathcal M_X(\mathcal L)^*$ 在 $X$ 上某个截面的限制。
+
+在情形 b）中，对 $X$ 的每个极大点 $x_\lambda$，取一个包含 $x_\lambda$ 的开集 $U_\lambda$，它不与 $X$ 中异于 $\overline{\{x_\lambda\}}$ 的任何不可约分支相交，并使 $\mathcal L|U_\lambda$ 同构于 $\OO_{U_\lambda}$；取 $s$ 为满足如下条件的截面：$s|U_\lambda$ 是 $\mathcal L|U_\lambda$ 的截面，在上述同构下对应于 $\OO_{U_\lambda}$ 的单位截面。
+
+在情形 a）中，由假设可取 $U$ 为仿射开集（因而是诺特的）；换言之，可设 $X=\operatorname{Spec}(A)$，其中 $A$ 为诺特环，而 $\mathcal L=\widetilde P$，其中 $P$ 是秩为 $1$ 的投射 $A$-模。若 $S$ 是 $A$ 的正则元集合，则
+\[
+ \Gamma(X,\mathcal M_X)=S^{-1}A,
+ \qquad
+ \Gamma(X,\mathcal M_X(\mathcal L))=S^{-1}P
+\]
+（20.2.12）。而 $S$ 是不属于 $A$ 的任何相伴理想的元素集合，故 $S^{-1}A$ 是半局部环，其极大理想来自 $\operatorname{Ass}(A)$ 的极大元；并且 $S^{-1}P$ 是秩为 $1$ 的投射 $S^{-1}A$-模，因而在此是秩为 $1$ 的自由模（Bourbaki，《交换代数》，第二章，§5，第3号，命题5）。于是，$S^{-1}P$ 的一个基元素由（20.1.8）给出 $\mathcal L$ 在 $X$ 上的正则亚纯截面。
+
+\egas{21.3.5}{推论}
+设 $X$ 为诺特预概形，并存在一个丰沛可逆 $\OO_X$-模（II，4.5.3）（例如，$X$ 是某个诺特环谱上的拟射影预概形（II，5.3.1和4.6.6）），则典范同态 $l:\operatorname{Div}(X)\to\operatorname{Pic}(X)$ 为满射。
+
+% 原印265页／PDF物理264页。
+事实上，由（II，4.5.4），有限集 $\operatorname{Ass}(\OO_X)$ 此时有一个仿射开邻域。
+
+\egas{21.3.6}{注}
+回忆（$0_{\rm I}$，5.4.7），有一个按如下方式定义的典范同构
+\[
+ \pi:\mathrm H^1(X,\OO_X^*)\xrightarrow{\sim}\operatorname{Pic}(X).
+\]
+从与 $X$ 的一个开覆盖 $(U_\alpha)$ 相应的、取值于 $\OO_X^*$ 的 $1$-上闭链 $(c_{\alpha\beta})$ 出发，其中 $c_{\alpha\beta}\in\Gamma(U_\alpha\cap U_\beta,\OO_X^*)$；把它配以如下可逆 $\OO_X$-模的类：按照由乘以 $c_{\alpha\beta}$ 所定义的同构
+\[
+ \OO_{U_\alpha}|(U_\alpha\cap U_\beta)
+ \xrightarrow{\sim}
+ \OO_{U_\beta}|(U_\alpha\cap U_\beta)
+\]
+粘合诸 $\OO_{U_\alpha}$ 而得到该可逆模。另一方面，由交换群层的正合序列
+\[
+ 1\longrightarrow\OO_X^*\longrightarrow\mathcal M_X^*
+ \longrightarrow\mathscr D\!iv_X\longrightarrow0
+\]
+得到上同调正合序列的边缘同态
+\begin{equation}
+ \delta:\operatorname{Div}(X)\longrightarrow
+ \mathrm H^1(X,\OO_X^*).
+ \tag{21.3.6.1}
+\end{equation}
+
+我们证明复合同态
+\[
+ \operatorname{Div}(X)
+ \xrightarrow{\,\delta\,}\mathrm H^1(X,\OO_X^*)
+ \xrightarrow{\,\pi\,}\operatorname{Pic}(X)
+\]
+正是（21.3.2.2）中定义的同态 $l$。事实上，应从一个除子 $D$ 和 $X$ 的一个开覆盖 $(U_\alpha)$ 出发，使
+\[
+ D|U_\alpha=\operatorname{div}_{U_\alpha}(g_\alpha),
+\]
+其中 $g_\alpha$ 是 $U_\alpha$ 上的正则亚纯函数；$\delta(D)$ 是上闭链 $(c_{\alpha\beta})$ 的上同调类，其中
+\[
+ c_{\alpha\beta}=g_{\alpha|\beta}g_{\beta|\alpha}^{-1},
+\]
+而 $g_{\alpha|\beta}$ 表示 $g_\alpha$ 在 $U_\alpha\cap U_\beta$ 上的限制。显然，这个上同调类在 $\pi$ 下的像，是如下可逆分式理想 $\mathcal L$ 的类：对每个 $\alpha$，
+\[
+ \mathcal L|U_\alpha=\OO_{U_\alpha}g_\alpha^{-1};
+\]
+依定义，它正是 $\OO_X(D)$（21.2.8）。
+% EGA IV.4，原印265页／PDF物理264页，紧接（21.3.6）末。
+\subsection{除子的逆像}
+\egap{21.4.1}
+设 \(f:X'\to X\) 为赋环空间的态射；我们要给出一些条件，使得可以把 \(X\) 上的除子 \(D\) 配以 \(X'\) 上的除子 \(D'\)，称为 \(D\) 在 \(f\) 下的逆像。先注意，对每个截面 \(t\in\Gamma(X,\OO_X^*)\)，它在典范同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X',\OO_{X'})
+\]
+下的像仍可逆，换言之，属于 \(\Gamma(X',\OO_{X'}^*)\)。现把 \(D\) 看作由偶对 \((\mathcal L,s)\) 的等价类给出，其中 \(\mathcal L\) 是可逆 \(\OO_X\)-模，而 \(s\) 是 \(\mathcal L\) 在 \(X\) 上的正则亚纯截面（21.2.11）。形成可逆 \(\OO_{X'}\)-模
+\[
+ f^*(\mathcal L)=\mathcal L'.
+\]
+说 \(s\) 在 \(f\) 下的逆像 \(s\circ f\) 存在（20.1.11），且是 \(\mathcal L'\) 在 \(X'\) 上的正则亚纯截面，等价于说 \(s\) 与 \(s^{\otimes(-1)}\) 在 \(f\) 下的逆像都存在；换言之，
+\[
+ s\in\Gamma(X,\mathcal M_f(\mathcal L)),
+ \qquad
+ s^{\otimes(-1)}\in\Gamma(X,\mathcal M_f(\mathcal L^{-1})).
+\]
+上述说明还表明，若 \((\mathcal L_1,s_1)\) 在（21.2.10）的意义下等价于 \((\mathcal L,s)\)，则 \(s_1\circ f\) 的逆像存在，且是 \(\mathcal L'_1=f^*(\mathcal L_1)\) 在 \(X'\) 上的正则亚纯截面，并且偶对 \((\mathcal L',s\circ f)\) 与 \((\mathcal L'_1,s_1\circ f)\) 等价。因此可作如下定义。
+
+\egas{21.4.2}{定义}
+给定赋环空间的态射 \(f:X'\to X\)，若
+\[
+ s_D\in\Gamma\bigl(X,\mathcal M_f(\OO_X(D))\bigr),
+ \qquad
+ s_{-D}\in\Gamma\bigl(X,\mathcal M_f(\OO_X(-D))\bigr)
+\]
+（参见（20.1.11）），就称 \(X\) 上的除子 \(D\) 在 \(f\) 下的逆像存在。此时，把典范地（21.2.11）对应于偶对
+\[
+ \bigl(f^*(\OO_X(D)),s_D\circ f\bigr)
+\]
+之等价类的 \(X'\) 上除子称为 \(D\) 在 \(f\) 下的逆像，并记为 \(f^*(D)\)。
+
+由此定义立即得到：若 \(D,D'\) 在 \(f\) 下都有逆像，则 \(-D\) 与 \(D+D'\) 也有逆像（注意（21.2.9.4）），且
+\[
+ f^*(D+D')=f^*(D)+f^*(D').
+\]
+换言之，在 \(f\) 下逆像存在的 \(X\) 上除子全体 \(\operatorname{Div}^f(X)\) 是 \(\operatorname{Div}(X)\) 的一个子群，而映射 \(D\mapsto f^*(D)\) 是从有序子群 \(\operatorname{Div}^f(X)\) 到有序群 \(\operatorname{Div}(X')\) 的保序同态，并使下图交换：
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+ \operatorname{Div}^f(X) \arrow[r,"l_X"] \arrow[d,"f^*"'] &
+ \operatorname{Pic}(X) \arrow[d,"\operatorname{Pic}(f)"] \\
+ \operatorname{Div}(X') \arrow[r,"l_{X'}"'] &
+ \operatorname{Pic}(X').
+\end{tikzcd}
+\tag{21.4.2.1}
+\end{equation}
+
+% 原印266页／PDF物理265页。
+\egap{21.4.3}
+定义（21.4.2）立即表明，\(f^*(D)\) 存在的充要条件是：对 \(X\) 的每个开集 \(U\)，\(D|U\) 在 \(f^U:f^{-1}(U)\to U\)（\(f\) 的限制）下的逆像存在。又若 \(D=\operatorname{div}(g)\)，其中 \(g\) 是 \(X\) 上的正则亚纯函数，则说 \(s_D\) 在 \(f\) 下的逆像存在且是 \(f^*(\OO_X(D))\) 的正则亚纯截面，按（21.2.9），就是 \(g\) 在 \(f\) 下的逆像存在且是 \(X'\) 上的正则亚纯函数。
+
+由此立即得到 \(\operatorname{Div}^f(X)\) 和 \(f^*(D)\) 的另一描述：考虑 \(\mathcal M_X^*\) 的群子层 \(\mathcal M_X^{*f}\)，它由如下芽组成：这些芽来自 \(X\) 某个开集上的正则亚纯函数，其在 \(f\) 下的逆像存在，并在逆像开集上正则（20.1.11）。若 \(f=(\psi,\theta)\)，则典范同态（20.1.11）
+\[
+ \psi^*(\mathcal M_f)\longrightarrow\mathcal M_{X'}
+\]
+经限制给出群层同态
+\[
+ \psi^*(\mathcal M_X^{*f})\longrightarrow\mathcal M_{X'}^*.
+\]
+置
+\[
+ \mathscr D\!iv_X^f=\mathcal M_X^{*f}/\OO_X^*,
+\]
+则
+\[
+ \operatorname{Div}^f(X)=\Gamma(X,\mathscr D\!iv_X^f),
+\]
+而映射 \(D\mapsto f^*(D)\) 对应于由前述同态取商得到的群层同态
+\[
+ \psi^*(\mathcal M_X^{*f})/\psi^*(\OO_X^*)
+ \longrightarrow
+ \mathcal M_{X'}^*/\OO_{X'}^*=\mathscr D\!iv_{X'}.
+\]
+
+\egap{21.4.4}
+由以上定义立即得到：若 \(f':X''\to X'\) 是另一个赋环空间态射，且 \(D\) 是 \(X\) 上的除子，使 \(f^*(D)\) 与 \(f'^*(f^*(D))\) 都存在，则 \((f\circ f')^*(D)\) 存在，并等于 \(f'^*(f^*(D))\)。
+
+\egas{21.4.5}{命题}
+设 \(f:X'\to X\) 为赋环空间态射。在以下三种情形的每一种中，\(X\) 上每个除子在 \(f\) 下的逆像都有定义：
+
+\noindent（i）\(f\) 平坦；
+
+\noindent（ii）\(X,X'\) 是局部诺特预概形，且
+\[
+ f\bigl(\operatorname{Ass}(\OO_{X'})\bigr)
+ \subset\operatorname{Ass}(\OO_X);
+\]
+
+\noindent（iii）\(X,X'\) 是预概形，\(X\) 的不可约分支集合局部有限，\(X'\) 既约，且 \(X'\) 的每个不可约分支支配 \(X\) 的某个不可约分支。
+
+事实上，只须证明在这三种情形中 \(\mathcal M_f=\mathcal M_X\)。在情形（i）中，这由（20.1.12）得到。在情形（iii）中，可归结到 \(X=\operatorname{Spec}(A)\)、\(X'=\operatorname{Spec}(A')\) 均为仿射的情形；若 \(s\in A\) 是正则元，则 \(s\) 不属于 \(A\) 的任何极小素理想（20.1.3.1），故由假设，其在 \(A'\) 中的像不属于 \(A'\) 的任何极小素理想，因而是 \(A'\) 的正则元（20.1.3.1）。在情形（ii）中，\(X'\) 上的亚纯函数与 \(X'\) 上的伪函数等同（20.2.11）；而假设结合（20.2.13，iv）保证 \(X\) 中每个概形稠密开集在 \(f\) 下的逆像都是 \(X'\) 中的概形稠密开集，于是由（20.3.12）得出结论。
+
+% 原印267页／PDF物理266页。
+\egas{21.4.6}{推论}
+设预概形 \(X\) 具有以下性质之一：
+
+\noindent（i）\(X\) 局部诺特；
+
+\noindent（ii）\(X\) 既约，且其不可约分支集合局部有限。
+
+则对每个 \(x\in X\)，都有典范同构
+\begin{equation}
+ (\mathscr D\!iv_X)_x
+ \xrightarrow{\sim}\operatorname{Div}(\OO_{X,x}).
+ \tag{21.4.6.1}
+\end{equation}
+
+事实上，这由（20.2.11）、（20.3.7）以及 \((\OO_X^*)_x\) 等同于环 \(\OO_{X,x}\) 的可逆元群得到。
+
+\egap{21.4.7}
+设 \(X,X'\) 为两个预概形，\(f:X'\to X\) 为态射。若 \(D\) 是 \(X\) 上的正除子，且逆像 \(f^*(D)\) 有定义（21.4.2），则 \(X'\) 的闭子预概形 \(Y(f^*(D))\) 正是逆像 \(f^{-1}(Y(D))\)；这立即由定义（21.4.2）和（21.2.12）得到。
+
+\egas{21.4.8}{命题}
+设 \(X,Y\) 为两个预概形，\(f:X\to Y\) 为忠实平坦态射。若 \(Y\) 上的除子 \(D\) 满足 \(f^*(D)\ge0\)（\(f^*(D)\) 的存在性由（21.4.5）保证），则 \(D\ge0\)。特别地，映射
+\[
+ D\longmapsto f^*(D)
+\]
+从 \(\operatorname{Div}(Y)\) 到 \(\operatorname{Div}(X)\) 是单射。
+
+问题在 \(Y\) 上是局部的，故可归结到
+\[
+ D=\operatorname{div}(w),\qquad w=uv^{-1},
+\]
+其中 \(u,v\) 是 \(\OO_Y\) 在 \(Y\) 上的两个正则截面。由假设，
+\[
+ u\OO_X\subset v\OO_X.
+\]
+因而，对每个 \(x\in X\)，置 \(y=f(x)\)，有
+\[
+ u_y\OO_{X,x}\subset v_y\OO_{X,x}.
+\]
+由于 \(\OO_{X,x}\) 是忠实平坦 \(\OO_{Y,y}\)-模，由 Bourbaki《交换代数》第一章§3第5号命题10（ii），推出
+\[
+ u_y\OO_{Y,y}\subset v_y\OO_{Y,y}.
+\]
+又因 \(f\) 为满射，遂有 \(u\OO_Y\subset v\OO_Y\)，从而 \(D\ge0\)。
+
+\medskip
+\noindent\textbf{作者后出增补（清单三，\(\operatorname{Err}_{\rm IV},53\)）。}
+原书要求在（21.4.8）之后加入以下命题及推论；作者注明这些结果由 M. Raynaud 指出。
+
+\egas{21.4.9}{命题}
+设 \(X,Y\) 为局部诺特预概形，\(f:X\to Y\) 为忠实平坦态射；另假设 \(f\) 拟紧，或 \(f\) 为开态射。\(X\) 上的除子 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\) 是 \(Y\) 上的除子）的充要条件是：对每个满足
+\[
+ \operatorname{depth}(\OO_{Y,y})\le1
+\]
+的 \(y\in Y\)，置
+\[
+ Y_1=\operatorname{Spec}(\OO_{Y,y}),\qquad
+ X_1=X\times_Y Y_1,\qquad
+ f_1=f|_{Y_1}:X_1\to Y_1,
+\]
+则 \(D'\) 在 \(X_1\) 上的逆像 \(D'_1\) 具有形式 \(f_1^*(D_1)\)，其中 \(D_1\in\operatorname{Div}(Y_1)\)。
+
+该条件的必要性由除子逆像的传递性立即得到，因为所涉及的全部态射均平坦（21.4.4）。对 \(Y\) 的每个开集 \(U\)，以 \(f_U\) 表示 \(f\) 的限制 \(f^{-1}(U)\to U\)；由（21.4.8），映射
+\[
+ D_U\longmapsto f_U^*(D_U)
+\]
+从 \(\operatorname{Div}(U)\) 到 \(\operatorname{Div}(f^{-1}(U))\) 是单射。因此，若 \(U_1,U_2\) 是 \(Y\) 的两个开集，且
+\[
+ D'|f^{-1}(U_1)=f_{U_1}^*(D_1),\qquad
+ D'|f^{-1}(U_2)=f_{U_2}^*(D_2),
+\]
+则必有
+\[
+ D_1|U_1\cap U_2=D_2|U_1\cap U_2.
+\]
+这立即表明，存在最大的开集 \(U\subset Y\)，使
+\[
+ D'|f^{-1}(U)=f_U^*(D_U),\qquad D_U\in\operatorname{Div}(U).
+\]
+只须证明 \(U=Y\)。反设不然，并取 \(Y-U\) 的一个极大点 \(y\)；我们要证明 \(y\) 在 \(Y\) 中有一个开邻域 \(V\)，使
+\[
+ D'|f^{-1}(V)=f_V^*(D_V),\qquad D_V\in\operatorname{Div}(V),
+\]
+这将与 \(U\) 的极大性矛盾。
+
+\noindent\textit{I）\(f\) 拟紧的情形。}
+运用 \(f\) 的拟紧性及（20.3.8），并仿照（8.1.2，a）的方法，可归结为证明：在题述记号下（但开始并不对 \(\operatorname{depth}(\OO_{Y,y})\) 加以限制），\(D'_1\) 具有形式 \(f_1^*(D_1)\)。若 \(\operatorname{depth}(\OO_{Y,y})\le1\)，这正是题设。故设 \(\operatorname{depth}(\OO_{Y,y})\ge2\)。由于 \(y\) 是 \(Y-U\) 的极大点，\(Y_1\) 的开集 \(W=Y_1\cap U\) 等于 \(Y_1-\{y\}\)，因而可归结到
+\[
+ Y=Y_1,\qquad U=Y-\{y\}.
+\]
+由假设，存在 \(D_U\in\operatorname{Div}(U)\)，使 \(f_U^*(D_U)=D'|f^{-1}(U)\)。设 \(D_U\) 是偶对 \((\mathcal L_U,s)\) 的等价类，其中 \(\mathcal L_U\) 是可逆 \(\OO_U\)-模，而 \(s\) 是 \(\mathcal L_U\) 在 \(U\) 上的正则亚纯截面（21.2.11）。于是，由（21.4.1），\(D'|f^{-1}(U)\) 是偶对 \((\mathcal L'_U,s')\) 的等价类，其中
+\[
+ \mathcal L'_U=f_U^*(\mathcal L_U),\qquad s'=s\circ f_U.
+\]
+记
+\[
+ i:U\to Y,\qquad j:f^{-1}(U)\to X
+\]
+为典范浸入，并置
+\[
+ \mathcal L=i_*(\mathcal L_U),\qquad
+ \mathcal L'=j_*(\mathcal L'_U).
+\]
+由于 \(f\) 平坦，\(f^*(\mathcal L)\) 典范同构于 \(\mathcal L'\)（2.3.1）；另一方面，仍由 \(f\) 平坦，关系 \(\operatorname{depth}(\OO_{Y,y})\ge2\) 对每个 \(x\in f^{-1}(y)\) 蕴含 \(\operatorname{depth}(\OO_{X,x})\ge2\)（6.3.1）。
+
+设 \(D'\) 是偶对 \((\mathcal L'',s'')\) 的等价类，其中 \(\mathcal L''\) 是可逆 \(\OO_X\)-模，而 \(s''\) 是 \(\mathcal L''\) 在 \(X\) 上的正则亚纯截面。于是 \(\mathcal L'_U\) 同构于 \(\mathcal L''|f^{-1}(U)\)；由前述事实及（5.9.8）、（5.10.5），\(\mathcal L'\) 是同构于 \(\mathcal L''\) 的可逆 \(\OO_X\)-模。由于 \(f\) 忠实平坦且拟紧，推出 \(\mathcal L\) 是可逆 \(\OO_Y\)-模（2.5.2），又因 \(Y\) 是局部概形，\(\mathcal L\) 同构于 \(\OO_Y\)。此外，因为 \(\operatorname{depth}(\OO_{Y,y})>1\)，\(U=Y-\{y\}\) 在 \(Y\) 中概形稠密（20.2.13，iv），所以 \(\mathcal L_U\) 在 \(U\) 上的正则亚纯截面 \(s\) 延拓为 \(\mathcal L\) 在 \(Y\) 上的正则亚纯截面 \(s_0\)（20.2.11）；偶对 \((\mathcal L,s_0)\) 的等价类因而给出 \(Y\) 上的除子 \(D\)。显然，\(f^*(D)\) 与 \(D'\) 在
+\[
+ f^{-1}(U)=X-f^{-1}(y)
+\]
+上诱导同一除子；但对每个 \(x\in f^{-1}(y)\)，都有 \(\operatorname{depth}(\OO_{X,x})\ge2\)，故由（21.1.8），\(D'=f^*(D)\)。这就完成了此情形的证明。
+
+\noindent\textit{II）\(f\) 为开态射的情形。}
+所要证明的是：存在 \(y\) 在 \(Y\) 中的开邻域 \(V\)，使 \(D'|f^{-1}(V)=f_V^*(D_V)\)，其中 \(D_V\in\operatorname{Div}(V)\)；故可先设 \(Y\) 仿射。由于 \(f\) 为开态射，当 \(W\) 遍历 \(X\) 的仿射开集时，诸 \(f(W)\) 构成 \(Y\) 的开覆盖。因此，由 \(Y\) 拟紧，存在 \(X\) 的拟紧开集 \(T\)，使 \(f(T)=Y\)，且 \(f|T\) 拟紧（1.1.1）。更进一步，对 \(X\) 中每个包含 \(T\) 的拟紧开集 \(T_\alpha\)，都有
+\[
+ f(T_\alpha)=Y,
+\]
+且 \(f|T_\alpha\) 拟紧。于是可把情形 I）的结果应用于 \(f|T_\alpha\)，得到 \(Y\) 上的除子 \(D_\alpha\)，使
+\[
+ (f|T_\alpha)^*(D_\alpha)=D'|T_\alpha.
+\]
+由平坦态射下除子逆像的传递性（21.4.4），还得到
+\[
+ (f|T)^*(D_\alpha)=D'|T.
+\]
+故对任意两个指标 \(\alpha,\beta\)，有
+\[
+ (f|T)^*(D_\alpha)=(f|T)^*(D_\beta),
+\]
+由（21.4.8）推出 \(D_\alpha=D_\beta\)。若 \(D\) 表示诸 \(D_\alpha\) 的共同值，则对每个 \(\alpha\)，
+\[
+ f^*(D)|T_\alpha=D'|T_\alpha,
+\]
+因而 \(f^*(D)=D'\)。证毕。
+
+\egas{21.4.10}{推论}
+除（21.4.9）的一般假设外，再设 \(Y\) 正规，并且对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，纤维 \(X_y=f^{-1}(y)\) 没有嵌入相伴素循环。\(X\) 上的除子 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\in\operatorname{Div}(Y)\)）的充要条件是以下两条成立：
+
+\noindent \(1^\circ\) 对 \(Y\) 的每个极大点 \(y\)，\(D'\) 在 \(\operatorname{Div}(X_y)\) 中的逆像为零；
+
+\noindent \(2^\circ\) 对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，存在整数 \(n_y\)，使得对 \(X_y\) 的每个极大点 \(x\)，\(D'\) 在 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像等于
+\[
+ \operatorname{div}(t_y^{\,n_y}),
+\]
+其中 \(t_y\) 是离散赋值环 \(\OO_{Y,y}\) 的一个素元在同态 \(\OO_{Y,y}\to\OO_{X,x}\) 下的像。
+
+应用判据（21.4.9）。在 \(Y\) 的极大点 \(y\) 处，由于 \(\OO_{Y,y}\) 是阿廷环，有 \(\operatorname{Div}(Y_1)=0\)，故条件 \(1^\circ\) 等价于（21.4.9）在该点的判据。还须证明，条件 \(1^\circ\) 和 \(2^\circ\) 对满足 \(\operatorname{depth}(\OO_{Y,y})=1\) 的点 \(y\) 同样蕴含（21.4.9）的条件。由于 \(Y\) 正规，这些点也正是满足 \(\dim(\OO_{Y,y})=1\) 的点，亦即 \(\OO_{Y,y}\) 为离散赋值环的点（5.8.6）。故可归结到 \(Y=\operatorname{Spec}(\OO_{Y,y})\) 的情形。若 \(t\) 是 \(\OO_{Y,y}\) 的一个素元，则映射
+\[
+ n\longmapsto\operatorname{div}(t^n)
+\]
+是 \(\mathbf Z\) 到 \(\operatorname{Div}(Y)\) 的同构；（21.4.9）的条件意味着，存在 \(n\in\mathbf Z\)，使
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+这立即表明该条件蕴含题述条件 \(2^\circ\)。
+
+反过来，设条件 \(2^\circ\)（以及 \(1^\circ\)）成立；为简化记号，置 \(n=n_y\)。只须证明
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+若 \(\eta\) 是 \(Y\) 的泛点，则由 \(1^\circ\)，\(D'\) 与 \(\operatorname{div}(t^n\circ f)\) 在 \(X_\eta\) 任一点处的芽都为零。同样，由条件 \(2^\circ\)，二者在 \(X_y\) 的每个极大点处的芽相等。但若 \(x\in X_y\) 不是极大点，则因 \(X_y\) 没有嵌入相伴素循环，有 \(\operatorname{depth}(\OO_{X_y,x})\ge1\)；故由（6.3.1），又有 \(\operatorname{depth}(\OO_{X,x})\ge2\)。于是由（21.1.8），得到
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+
+\egas{21.4.11}{推论}
+设（21.4.9）的一般假设成立，并且 \(Y\) 正规；又设对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，纤维 \(X_y\) 都整。则 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\in\operatorname{Div}(Y)\)）的充要条件是：对 \(Y\) 的每个极大点 \(y\)，\(D'\) 在 \(\operatorname{Div}(X_y)\) 中的逆像为零。
+
+只须验证（21.4.10）的条件 \(2^\circ\) 此时自动成立。若 \(\dim(\OO_{Y,y})=1\) 且 \(X_y\) 整，则在 \(X_y\) 的唯一极大点 \(x\) 处，由（6.1.3）有
+\[
+ \dim(\OO_{X,x})=1.
+\]
+此外，由于 \(\OO_{Y,y}\) 是正则环而 \(\OO_{X_y,x}\) 是域，\(\OO_{X,x}\) 是正则环（6.5.1），因而是离散赋值环。若 \(t\) 是 \(\OO_{Y,y}\) 的一个素元，则它在 \(\OO_{X,x}\) 中的像 \(t_y\) 是 \(\OO_{X,x}\) 的素元（\(0_{\rm I}\)，17.3.3）；所以 \(D'\) 在 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像确实具有形式
+\[
+ \operatorname{div}(t_y^n),
+\]
+这正是（21.4.10）的条件 \(2^\circ\)，因为 \(X_y\) 只有一个极大点。
+
+\egas{21.4.12}{注}
+若在（21.4.11）中只假设诸 \(X_y\) 既约，则必须在题述条件中再加上：当 \(x\) 遍历 \(X_y\) 的极大点集合时，\(D'\) 在每个 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像都具有形式
+\[
+ \operatorname{div}(t_x^n),
+\]
+其中 \(t_x\) 是 \(\OO_{X,x}\) 的一个素元，而整数 \(n\) 对所有这些点都相同。
+
+\egas{21.4.13}{推论}
+设（21.4.11）的条件成立。对每个可逆 \(\OO_X\)-模 \(\mathcal L\)，若对 \(Y\) 的每个极大点 \(\eta\)，其逆像
+\[
+ \mathcal L_\eta=\mathcal L\otimes_{\OO_X}\OO_{X_\eta}
+\]
+同构于 \(\OO_{X_\eta}\)，则存在可逆 \(\OO_Y\)-模 \(\mathcal M\) 以及同构
+\[
+ f^*(\mathcal M)\xrightarrow{\sim}\mathcal L.
+\]
+
+只须证明存在 \(\mathcal L\) 在 \(X\) 上的正则亚纯截面 \(s\)，使对应于 \((\mathcal L,s)\) 的除子 \(D'\) 在极大点 \(\eta\) 的纤维 \(X_\eta\) 的每一点 \(x\) 都满足 \(D'_x=0\)。于是可把（21.4.11）应用于 \(D'\)，结论再由（21.4.2）得到。
+
+注意，\(\operatorname{Ass}(\OO_X)\) 的点都位于 \(Y\) 的极大点之上（3.3.1）。由于 \(Y\) 既约且局部诺特，存在 \(Y\) 的稠密开集 \(V\)，它是一族两两不交的仿射开集之并，每个仿射开集只含 \(Y\) 的一个极大点；而 \(f^{-1}(V)\) 在 \(X\) 中概形稠密（5.10.2）。故可归结到 \(Y\) 仿射且整的情形。对 \(Y\) 的唯一极大点 \(\eta\)，\(X_\eta\) 此时整，所以 \(\operatorname{Ass}(\OO_X)\) 只有一个点 \(z\)，即 \(X\) 的泛点。设 \(s_\eta\) 是 \(\mathcal L_\eta\) 在 \(X_\eta\) 上的截面，它在给定同构下对应于 \(\OO_{X_\eta}\) 的单位截面；再取 \(X\) 中点 \(x\in X_\eta\) 的一个仿射开邻域 \(U\)，以及 \(\mathcal L\) 在 \(U\) 上的截面 \(s\)，使 \(s\) 在 \(x\) 处的芽与 \(s_\eta\) 的芽相同。由于 \(U\) 在 \(X\) 中概形稠密（20.2.13，iv），\(s\) 等同于 \(\mathcal L\) 在 \(X\) 上唯一确定的正则亚纯截面；并且由（20.2.11）和（20.3.5）立即可见，\(s\) 在 \(X_\eta\) 上诱导 \(\mathcal L_\eta\) 的正则亚纯截面，且等于 \(s_\eta\)，因而满足要求。
+\end{document}

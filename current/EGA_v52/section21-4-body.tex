@@ -1,0 +1,289 @@
+% EGA IV.4，原印265页／PDF物理264页，紧接（21.3.6）末。
+\subsection{除子的逆像}
+\egap{21.4.1}
+设 \(f:X'\to X\) 为赋环空间的态射；我们要给出一些条件，使得可以把 \(X\) 上的除子 \(D\) 配以 \(X'\) 上的除子 \(D'\)，称为 \(D\) 在 \(f\) 下的逆像。先注意，对每个截面 \(t\in\Gamma(X,\OO_X^*)\)，它在典范同态
+\[
+ \Gamma(X,\OO_X)\longrightarrow\Gamma(X',\OO_{X'})
+\]
+下的像仍可逆，换言之，属于 \(\Gamma(X',\OO_{X'}^*)\)。现把 \(D\) 看作由偶对 \((\mathcal L,s)\) 的等价类给出，其中 \(\mathcal L\) 是可逆 \(\OO_X\)-模，而 \(s\) 是 \(\mathcal L\) 在 \(X\) 上的正则亚纯截面（21.2.11）。形成可逆 \(\OO_{X'}\)-模
+\[
+ f^*(\mathcal L)=\mathcal L'.
+\]
+说 \(s\) 在 \(f\) 下的逆像 \(s\circ f\) 存在（20.1.11），且是 \(\mathcal L'\) 在 \(X'\) 上的正则亚纯截面，等价于说 \(s\) 与 \(s^{\otimes(-1)}\) 在 \(f\) 下的逆像都存在；换言之，
+\[
+ s\in\Gamma(X,\mathcal M_f(\mathcal L)),
+ \qquad
+ s^{\otimes(-1)}\in\Gamma(X,\mathcal M_f(\mathcal L^{-1})).
+\]
+上述说明还表明，若 \((\mathcal L_1,s_1)\) 在（21.2.10）的意义下等价于 \((\mathcal L,s)\)，则 \(s_1\circ f\) 的逆像存在，且是 \(\mathcal L'_1=f^*(\mathcal L_1)\) 在 \(X'\) 上的正则亚纯截面，并且偶对 \((\mathcal L',s\circ f)\) 与 \((\mathcal L'_1,s_1\circ f)\) 等价。因此可作如下定义。
+
+\egas{21.4.2}{定义}
+给定赋环空间的态射 \(f:X'\to X\)，若
+\[
+ s_D\in\Gamma\bigl(X,\mathcal M_f(\OO_X(D))\bigr),
+ \qquad
+ s_{-D}\in\Gamma\bigl(X,\mathcal M_f(\OO_X(-D))\bigr)
+\]
+（参见（20.1.11）），就称 \(X\) 上的除子 \(D\) 在 \(f\) 下的逆像存在。此时，把典范地（21.2.11）对应于偶对
+\[
+ \bigl(f^*(\OO_X(D)),s_D\circ f\bigr)
+\]
+之等价类的 \(X'\) 上除子称为 \(D\) 在 \(f\) 下的逆像，并记为 \(f^*(D)\)。
+
+由此定义立即得到：若 \(D,D'\) 在 \(f\) 下都有逆像，则 \(-D\) 与 \(D+D'\) 也有逆像（注意（21.2.9.4）），且
+\[
+ f^*(D+D')=f^*(D)+f^*(D').
+\]
+换言之，在 \(f\) 下逆像存在的 \(X\) 上除子全体 \(\operatorname{Div}^f(X)\) 是 \(\operatorname{Div}(X)\) 的一个子群，而映射 \(D\mapsto f^*(D)\) 是从有序子群 \(\operatorname{Div}^f(X)\) 到有序群 \(\operatorname{Div}(X')\) 的保序同态，并使下图交换：
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+ \operatorname{Div}^f(X) \arrow[r,"l_X"] \arrow[d,"f^*"'] &
+ \operatorname{Pic}(X) \arrow[d,"\operatorname{Pic}(f)"] \\
+ \operatorname{Div}(X') \arrow[r,"l_{X'}"'] &
+ \operatorname{Pic}(X').
+\end{tikzcd}
+\tag{21.4.2.1}
+\end{equation}
+
+% 原印266页／PDF物理265页。
+\egap{21.4.3}
+定义（21.4.2）立即表明，\(f^*(D)\) 存在的充要条件是：对 \(X\) 的每个开集 \(U\)，\(D|U\) 在 \(f^U:f^{-1}(U)\to U\)（\(f\) 的限制）下的逆像存在。又若 \(D=\operatorname{div}(g)\)，其中 \(g\) 是 \(X\) 上的正则亚纯函数，则说 \(s_D\) 在 \(f\) 下的逆像存在且是 \(f^*(\OO_X(D))\) 的正则亚纯截面，按（21.2.9），就是 \(g\) 在 \(f\) 下的逆像存在且是 \(X'\) 上的正则亚纯函数。
+
+由此立即得到 \(\operatorname{Div}^f(X)\) 和 \(f^*(D)\) 的另一描述：考虑 \(\mathcal M_X^*\) 的群子层 \(\mathcal M_X^{*f}\)，它由如下芽组成：这些芽来自 \(X\) 某个开集上的正则亚纯函数，其在 \(f\) 下的逆像存在，并在逆像开集上正则（20.1.11）。若 \(f=(\psi,\theta)\)，则典范同态（20.1.11）
+\[
+ \psi^*(\mathcal M_f)\longrightarrow\mathcal M_{X'}
+\]
+经限制给出群层同态
+\[
+ \psi^*(\mathcal M_X^{*f})\longrightarrow\mathcal M_{X'}^*.
+\]
+置
+\[
+ \mathscr D\!iv_X^f=\mathcal M_X^{*f}/\OO_X^*,
+\]
+则
+\[
+ \operatorname{Div}^f(X)=\Gamma(X,\mathscr D\!iv_X^f),
+\]
+而映射 \(D\mapsto f^*(D)\) 对应于由前述同态取商得到的群层同态
+\[
+ \psi^*(\mathcal M_X^{*f})/\psi^*(\OO_X^*)
+ \longrightarrow
+ \mathcal M_{X'}^*/\OO_{X'}^*=\mathscr D\!iv_{X'}.
+\]
+
+\egap{21.4.4}
+由以上定义立即得到：若 \(f':X''\to X'\) 是另一个赋环空间态射，且 \(D\) 是 \(X\) 上的除子，使 \(f^*(D)\) 与 \(f'^*(f^*(D))\) 都存在，则 \((f\circ f')^*(D)\) 存在，并等于 \(f'^*(f^*(D))\)。
+
+\egas{21.4.5}{命题}
+设 \(f:X'\to X\) 为赋环空间态射。在以下三种情形的每一种中，\(X\) 上每个除子在 \(f\) 下的逆像都有定义：
+
+\noindent（i）\(f\) 平坦；
+
+\noindent（ii）\(X,X'\) 是局部诺特预概形，且
+\[
+ f\bigl(\operatorname{Ass}(\OO_{X'})\bigr)
+ \subset\operatorname{Ass}(\OO_X);
+\]
+
+\noindent（iii）\(X,X'\) 是预概形，\(X\) 的不可约分支集合局部有限，\(X'\) 既约，且 \(X'\) 的每个不可约分支支配 \(X\) 的某个不可约分支。
+
+事实上，只须证明在这三种情形中 \(\mathcal M_f=\mathcal M_X\)。在情形（i）中，这由（20.1.12）得到。在情形（iii）中，可归结到 \(X=\operatorname{Spec}(A)\)、\(X'=\operatorname{Spec}(A')\) 均为仿射的情形；若 \(s\in A\) 是正则元，则 \(s\) 不属于 \(A\) 的任何极小素理想（20.1.3.1），故由假设，其在 \(A'\) 中的像不属于 \(A'\) 的任何极小素理想，因而是 \(A'\) 的正则元（20.1.3.1）。在情形（ii）中，\(X'\) 上的亚纯函数与 \(X'\) 上的伪函数等同（20.2.11）；而假设结合（20.2.13，iv）保证 \(X\) 中每个概形稠密开集在 \(f\) 下的逆像都是 \(X'\) 中的概形稠密开集，于是由（20.3.12）得出结论。
+
+% 原印267页／PDF物理266页。
+\egas{21.4.6}{推论}
+设预概形 \(X\) 具有以下性质之一：
+
+\noindent（i）\(X\) 局部诺特；
+
+\noindent（ii）\(X\) 既约，且其不可约分支集合局部有限。
+
+则对每个 \(x\in X\)，都有典范同构
+\begin{equation}
+ (\mathscr D\!iv_X)_x
+ \xrightarrow{\sim}\operatorname{Div}(\OO_{X,x}).
+ \tag{21.4.6.1}
+\end{equation}
+
+事实上，这由（20.2.11）、（20.3.7）以及 \((\OO_X^*)_x\) 等同于环 \(\OO_{X,x}\) 的可逆元群得到。
+
+\egap{21.4.7}
+设 \(X,X'\) 为两个预概形，\(f:X'\to X\) 为态射。若 \(D\) 是 \(X\) 上的正除子，且逆像 \(f^*(D)\) 有定义（21.4.2），则 \(X'\) 的闭子预概形 \(Y(f^*(D))\) 正是逆像 \(f^{-1}(Y(D))\)；这立即由定义（21.4.2）和（21.2.12）得到。
+
+\egas{21.4.8}{命题}
+设 \(X,Y\) 为两个预概形，\(f:X\to Y\) 为忠实平坦态射。若 \(Y\) 上的除子 \(D\) 满足 \(f^*(D)\ge0\)（\(f^*(D)\) 的存在性由（21.4.5）保证），则 \(D\ge0\)。特别地，映射
+\[
+ D\longmapsto f^*(D)
+\]
+从 \(\operatorname{Div}(Y)\) 到 \(\operatorname{Div}(X)\) 是单射。
+
+问题在 \(Y\) 上是局部的，故可归结到
+\[
+ D=\operatorname{div}(w),\qquad w=uv^{-1},
+\]
+其中 \(u,v\) 是 \(\OO_Y\) 在 \(Y\) 上的两个正则截面。由假设，
+\[
+ u\OO_X\subset v\OO_X.
+\]
+因而，对每个 \(x\in X\)，置 \(y=f(x)\)，有
+\[
+ u_y\OO_{X,x}\subset v_y\OO_{X,x}.
+\]
+由于 \(\OO_{X,x}\) 是忠实平坦 \(\OO_{Y,y}\)-模，由 Bourbaki《交换代数》第一章§3第5号命题10（ii），推出
+\[
+ u_y\OO_{Y,y}\subset v_y\OO_{Y,y}.
+\]
+又因 \(f\) 为满射，遂有 \(u\OO_Y\subset v\OO_Y\)，从而 \(D\ge0\)。
+
+\medskip
+\noindent\textbf{作者后出增补（清单三，\(\operatorname{Err}_{\rm IV},53\)）。}
+原书要求在（21.4.8）之后加入以下命题及推论；作者注明这些结果由 M. Raynaud 指出。
+
+\egas{21.4.9}{命题}
+设 \(X,Y\) 为局部诺特预概形，\(f:X\to Y\) 为忠实平坦态射；另假设 \(f\) 拟紧，或 \(f\) 为开态射。\(X\) 上的除子 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\) 是 \(Y\) 上的除子）的充要条件是：对每个满足
+\[
+ \operatorname{depth}(\OO_{Y,y})\le1
+\]
+的 \(y\in Y\)，置
+\[
+ Y_1=\operatorname{Spec}(\OO_{Y,y}),\qquad
+ X_1=X\times_Y Y_1,\qquad
+ f_1=f|_{Y_1}:X_1\to Y_1,
+\]
+则 \(D'\) 在 \(X_1\) 上的逆像 \(D'_1\) 具有形式 \(f_1^*(D_1)\)，其中 \(D_1\in\operatorname{Div}(Y_1)\)。
+
+该条件的必要性由除子逆像的传递性立即得到，因为所涉及的全部态射均平坦（21.4.4）。对 \(Y\) 的每个开集 \(U\)，以 \(f_U\) 表示 \(f\) 的限制 \(f^{-1}(U)\to U\)；由（21.4.8），映射
+\[
+ D_U\longmapsto f_U^*(D_U)
+\]
+从 \(\operatorname{Div}(U)\) 到 \(\operatorname{Div}(f^{-1}(U))\) 是单射。因此，若 \(U_1,U_2\) 是 \(Y\) 的两个开集，且
+\[
+ D'|f^{-1}(U_1)=f_{U_1}^*(D_1),\qquad
+ D'|f^{-1}(U_2)=f_{U_2}^*(D_2),
+\]
+则必有
+\[
+ D_1|U_1\cap U_2=D_2|U_1\cap U_2.
+\]
+这立即表明，存在最大的开集 \(U\subset Y\)，使
+\[
+ D'|f^{-1}(U)=f_U^*(D_U),\qquad D_U\in\operatorname{Div}(U).
+\]
+只须证明 \(U=Y\)。反设不然，并取 \(Y-U\) 的一个极大点 \(y\)；我们要证明 \(y\) 在 \(Y\) 中有一个开邻域 \(V\)，使
+\[
+ D'|f^{-1}(V)=f_V^*(D_V),\qquad D_V\in\operatorname{Div}(V),
+\]
+这将与 \(U\) 的极大性矛盾。
+
+\noindent\textit{I）\(f\) 拟紧的情形。}
+运用 \(f\) 的拟紧性及（20.3.8），并仿照（8.1.2，a）的方法，可归结为证明：在题述记号下（但开始并不对 \(\operatorname{depth}(\OO_{Y,y})\) 加以限制），\(D'_1\) 具有形式 \(f_1^*(D_1)\)。若 \(\operatorname{depth}(\OO_{Y,y})\le1\)，这正是题设。故设 \(\operatorname{depth}(\OO_{Y,y})\ge2\)。由于 \(y\) 是 \(Y-U\) 的极大点，\(Y_1\) 的开集 \(W=Y_1\cap U\) 等于 \(Y_1-\{y\}\)，因而可归结到
+\[
+ Y=Y_1,\qquad U=Y-\{y\}.
+\]
+由假设，存在 \(D_U\in\operatorname{Div}(U)\)，使 \(f_U^*(D_U)=D'|f^{-1}(U)\)。设 \(D_U\) 是偶对 \((\mathcal L_U,s)\) 的等价类，其中 \(\mathcal L_U\) 是可逆 \(\OO_U\)-模，而 \(s\) 是 \(\mathcal L_U\) 在 \(U\) 上的正则亚纯截面（21.2.11）。于是，由（21.4.1），\(D'|f^{-1}(U)\) 是偶对 \((\mathcal L'_U,s')\) 的等价类，其中
+\[
+ \mathcal L'_U=f_U^*(\mathcal L_U),\qquad s'=s\circ f_U.
+\]
+记
+\[
+ i:U\to Y,\qquad j:f^{-1}(U)\to X
+\]
+为典范浸入，并置
+\[
+ \mathcal L=i_*(\mathcal L_U),\qquad
+ \mathcal L'=j_*(\mathcal L'_U).
+\]
+由于 \(f\) 平坦，\(f^*(\mathcal L)\) 典范同构于 \(\mathcal L'\)（2.3.1）；另一方面，仍由 \(f\) 平坦，关系 \(\operatorname{depth}(\OO_{Y,y})\ge2\) 对每个 \(x\in f^{-1}(y)\) 蕴含 \(\operatorname{depth}(\OO_{X,x})\ge2\)（6.3.1）。
+
+设 \(D'\) 是偶对 \((\mathcal L'',s'')\) 的等价类，其中 \(\mathcal L''\) 是可逆 \(\OO_X\)-模，而 \(s''\) 是 \(\mathcal L''\) 在 \(X\) 上的正则亚纯截面。于是 \(\mathcal L'_U\) 同构于 \(\mathcal L''|f^{-1}(U)\)；由前述事实及（5.9.8）、（5.10.5），\(\mathcal L'\) 是同构于 \(\mathcal L''\) 的可逆 \(\OO_X\)-模。由于 \(f\) 忠实平坦且拟紧，推出 \(\mathcal L\) 是可逆 \(\OO_Y\)-模（2.5.2），又因 \(Y\) 是局部概形，\(\mathcal L\) 同构于 \(\OO_Y\)。此外，因为 \(\operatorname{depth}(\OO_{Y,y})>1\)，\(U=Y-\{y\}\) 在 \(Y\) 中概形稠密（20.2.13，iv），所以 \(\mathcal L_U\) 在 \(U\) 上的正则亚纯截面 \(s\) 延拓为 \(\mathcal L\) 在 \(Y\) 上的正则亚纯截面 \(s_0\)（20.2.11）；偶对 \((\mathcal L,s_0)\) 的等价类因而给出 \(Y\) 上的除子 \(D\)。显然，\(f^*(D)\) 与 \(D'\) 在
+\[
+ f^{-1}(U)=X-f^{-1}(y)
+\]
+上诱导同一除子；但对每个 \(x\in f^{-1}(y)\)，都有 \(\operatorname{depth}(\OO_{X,x})\ge2\)，故由（21.1.8），\(D'=f^*(D)\)。这就完成了此情形的证明。
+
+\noindent\textit{II）\(f\) 为开态射的情形。}
+所要证明的是：存在 \(y\) 在 \(Y\) 中的开邻域 \(V\)，使 \(D'|f^{-1}(V)=f_V^*(D_V)\)，其中 \(D_V\in\operatorname{Div}(V)\)；故可先设 \(Y\) 仿射。由于 \(f\) 为开态射，当 \(W\) 遍历 \(X\) 的仿射开集时，诸 \(f(W)\) 构成 \(Y\) 的开覆盖。因此，由 \(Y\) 拟紧，存在 \(X\) 的拟紧开集 \(T\)，使 \(f(T)=Y\)，且 \(f|T\) 拟紧（1.1.1）。更进一步，对 \(X\) 中每个包含 \(T\) 的拟紧开集 \(T_\alpha\)，都有
+\[
+ f(T_\alpha)=Y,
+\]
+且 \(f|T_\alpha\) 拟紧。于是可把情形 I）的结果应用于 \(f|T_\alpha\)，得到 \(Y\) 上的除子 \(D_\alpha\)，使
+\[
+ (f|T_\alpha)^*(D_\alpha)=D'|T_\alpha.
+\]
+由平坦态射下除子逆像的传递性（21.4.4），还得到
+\[
+ (f|T)^*(D_\alpha)=D'|T.
+\]
+故对任意两个指标 \(\alpha,\beta\)，有
+\[
+ (f|T)^*(D_\alpha)=(f|T)^*(D_\beta),
+\]
+由（21.4.8）推出 \(D_\alpha=D_\beta\)。若 \(D\) 表示诸 \(D_\alpha\) 的共同值，则对每个 \(\alpha\)，
+\[
+ f^*(D)|T_\alpha=D'|T_\alpha,
+\]
+因而 \(f^*(D)=D'\)。证毕。
+
+\egas{21.4.10}{推论}
+除（21.4.9）的一般假设外，再设 \(Y\) 正规，并且对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，纤维 \(X_y=f^{-1}(y)\) 没有嵌入相伴素循环。\(X\) 上的除子 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\in\operatorname{Div}(Y)\)）的充要条件是以下两条成立：
+
+\noindent \(1^\circ\) 对 \(Y\) 的每个极大点 \(y\)，\(D'\) 在 \(\operatorname{Div}(X_y)\) 中的逆像为零；
+
+\noindent \(2^\circ\) 对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，存在整数 \(n_y\)，使得对 \(X_y\) 的每个极大点 \(x\)，\(D'\) 在 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像等于
+\[
+ \operatorname{div}(t_y^{\,n_y}),
+\]
+其中 \(t_y\) 是离散赋值环 \(\OO_{Y,y}\) 的一个素元在同态 \(\OO_{Y,y}\to\OO_{X,x}\) 下的像。
+
+应用判据（21.4.9）。在 \(Y\) 的极大点 \(y\) 处，由于 \(\OO_{Y,y}\) 是阿廷环，有 \(\operatorname{Div}(Y_1)=0\)，故条件 \(1^\circ\) 等价于（21.4.9）在该点的判据。还须证明，条件 \(1^\circ\) 和 \(2^\circ\) 对满足 \(\operatorname{depth}(\OO_{Y,y})=1\) 的点 \(y\) 同样蕴含（21.4.9）的条件。由于 \(Y\) 正规，这些点也正是满足 \(\dim(\OO_{Y,y})=1\) 的点，亦即 \(\OO_{Y,y}\) 为离散赋值环的点（5.8.6）。故可归结到 \(Y=\operatorname{Spec}(\OO_{Y,y})\) 的情形。若 \(t\) 是 \(\OO_{Y,y}\) 的一个素元，则映射
+\[
+ n\longmapsto\operatorname{div}(t^n)
+\]
+是 \(\mathbf Z\) 到 \(\operatorname{Div}(Y)\) 的同构；（21.4.9）的条件意味着，存在 \(n\in\mathbf Z\)，使
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+这立即表明该条件蕴含题述条件 \(2^\circ\)。
+
+反过来，设条件 \(2^\circ\)（以及 \(1^\circ\)）成立；为简化记号，置 \(n=n_y\)。只须证明
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+若 \(\eta\) 是 \(Y\) 的泛点，则由 \(1^\circ\)，\(D'\) 与 \(\operatorname{div}(t^n\circ f)\) 在 \(X_\eta\) 任一点处的芽都为零。同样，由条件 \(2^\circ\)，二者在 \(X_y\) 的每个极大点处的芽相等。但若 \(x\in X_y\) 不是极大点，则因 \(X_y\) 没有嵌入相伴素循环，有 \(\operatorname{depth}(\OO_{X_y,x})\ge1\)；故由（6.3.1），又有 \(\operatorname{depth}(\OO_{X,x})\ge2\)。于是由（21.1.8），得到
+\[
+ D'=\operatorname{div}(t^n\circ f).
+\]
+
+\egas{21.4.11}{推论}
+设（21.4.9）的一般假设成立，并且 \(Y\) 正规；又设对每个满足 \(\dim(\OO_{Y,y})=1\) 的 \(y\in Y\)，纤维 \(X_y\) 都整。则 \(D'\) 具有形式 \(f^*(D)\)（其中 \(D\in\operatorname{Div}(Y)\)）的充要条件是：对 \(Y\) 的每个极大点 \(y\)，\(D'\) 在 \(\operatorname{Div}(X_y)\) 中的逆像为零。
+
+只须验证（21.4.10）的条件 \(2^\circ\) 此时自动成立。若 \(\dim(\OO_{Y,y})=1\) 且 \(X_y\) 整，则在 \(X_y\) 的唯一极大点 \(x\) 处，由（6.1.3）有
+\[
+ \dim(\OO_{X,x})=1.
+\]
+此外，由于 \(\OO_{Y,y}\) 是正则环而 \(\OO_{X_y,x}\) 是域，\(\OO_{X,x}\) 是正则环（6.5.1），因而是离散赋值环。若 \(t\) 是 \(\OO_{Y,y}\) 的一个素元，则它在 \(\OO_{X,x}\) 中的像 \(t_y\) 是 \(\OO_{X,x}\) 的素元（\(0_{\rm I}\)，17.3.3）；所以 \(D'\) 在 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像确实具有形式
+\[
+ \operatorname{div}(t_y^n),
+\]
+这正是（21.4.10）的条件 \(2^\circ\)，因为 \(X_y\) 只有一个极大点。
+
+\egas{21.4.12}{注}
+若在（21.4.11）中只假设诸 \(X_y\) 既约，则必须在题述条件中再加上：当 \(x\) 遍历 \(X_y\) 的极大点集合时，\(D'\) 在每个 \(\operatorname{Div}(\operatorname{Spec}(\OO_{X,x}))\) 中的逆像都具有形式
+\[
+ \operatorname{div}(t_x^n),
+\]
+其中 \(t_x\) 是 \(\OO_{X,x}\) 的一个素元，而整数 \(n\) 对所有这些点都相同。
+
+\egas{21.4.13}{推论}
+设（21.4.11）的条件成立。对每个可逆 \(\OO_X\)-模 \(\mathcal L\)，若对 \(Y\) 的每个极大点 \(\eta\)，其逆像
+\[
+ \mathcal L_\eta=\mathcal L\otimes_{\OO_X}\OO_{X_\eta}
+\]
+同构于 \(\OO_{X_\eta}\)，则存在可逆 \(\OO_Y\)-模 \(\mathcal M\) 以及同构
+\[
+ f^*(\mathcal M)\xrightarrow{\sim}\mathcal L.
+\]
+
+只须证明存在 \(\mathcal L\) 在 \(X\) 上的正则亚纯截面 \(s\)，使对应于 \((\mathcal L,s)\) 的除子 \(D'\) 在极大点 \(\eta\) 的纤维 \(X_\eta\) 的每一点 \(x\) 都满足 \(D'_x=0\)。于是可把（21.4.11）应用于 \(D'\)，结论再由（21.4.2）得到。
+
+注意，\(\operatorname{Ass}(\OO_X)\) 的点都位于 \(Y\) 的极大点之上（3.3.1）。由于 \(Y\) 既约且局部诺特，存在 \(Y\) 的稠密开集 \(V\)，它是一族两两不交的仿射开集之并，每个仿射开集只含 \(Y\) 的一个极大点；而 \(f^{-1}(V)\) 在 \(X\) 中概形稠密（5.10.2）。故可归结到 \(Y\) 仿射且整的情形。对 \(Y\) 的唯一极大点 \(\eta\)，\(X_\eta\) 此时整，所以 \(\operatorname{Ass}(\OO_X)\) 只有一个点 \(z\)，即 \(X\) 的泛点。设 \(s_\eta\) 是 \(\mathcal L_\eta\) 在 \(X_\eta\) 上的截面，它在给定同构下对应于 \(\OO_{X_\eta}\) 的单位截面；再取 \(X\) 中点 \(x\in X_\eta\) 的一个仿射开邻域 \(U\)，以及 \(\mathcal L\) 在 \(U\) 上的截面 \(s\)，使 \(s\) 在 \(x\) 处的芽与 \(s_\eta\) 的芽相同。由于 \(U\) 在 \(X\) 中概形稠密（20.2.13，iv），\(s\) 等同于 \(\mathcal L\) 在 \(X\) 上唯一确定的正则亚纯截面；并且由（20.2.11）和（20.3.5）立即可见，\(s\) 在 \(X_\eta\) 上诱导 \(\mathcal L_\eta\) 的正则亚纯截面，且等于 \(s_\eta\)，因而满足要求。
