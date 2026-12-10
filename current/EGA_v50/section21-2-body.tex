@@ -1,0 +1,216 @@
+% EGA IV.4，原印258页／PDF物理257页，紧接（21.1.10）证明末。
+\subsection{除子与可逆分式理想}
+\egap{21.2.1}
+设 $(X,\OO_X)$ 为赋环空间。称亚纯函数芽 $\OO_X$-模 $\mathcal M_X$ 的一个 $\OO_X$-子模为 $X$ 上的\emph{分式理想}。若 $X$ 上的分式理想 $\mathcal J$ 是可逆 $\OO_X$-模，就称它为\emph{可逆分式理想}。
+
+\egas{21.2.2}{命题}
+$X$ 上的分式理想 $\mathcal J$ 可逆的充要条件是：对每个 $x\in X$，存在 $x$ 的开邻域 $U$ 及截面 $f\in\Gamma(U,\mathcal M_X^*)$，使
+\[
+ \mathcal J|U=\OO_U f.
+\]
+
+这个条件显然充分：对每个开集 $V\subset U$，映射 $s\mapsto s(f|V)$ 显然是 $\Gamma(V,\OO_X)$ 到 $\Gamma(V,\mathcal J)$ 的双射。为证其必要性，注意由假设，存在 $x$ 的开邻域 $U$ 及 $\OO_X$-模同构 $\OO_U\xrightarrow{\sim}\mathcal J|U$。设 $f$ 是截面 $1\in\Gamma(U,\OO_X)$ 在此同构下的像。缩小 $U$ 后，可设 $f=u/s$，其中 $u\in\Gamma(U,\OO_X)$、$s\in\Gamma(U,\mathscr S(\OO_X))$；所考虑的同构于是把每个截面 $v\in\Gamma(V,\OO_X)$（其中 $V$ 是包含于 $U$ 的开集）映为截面 $v(u|V)/(s|V)$。这个映射为双射，意味着 $u|V$ 是 $\Gamma(V,\OO_X)$ 的正则元，因而 $f\in\Gamma(U,\mathcal M_X^*)$。
+
+还应注意，对 $X$ 的每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，截面 $f$ 在相差乘以 $\Gamma(U,\OO_X^*)$ 的一个元素的意义下唯一，因为乘以这些元素给出 $\OO_U$-模 $\OO_U$ 的全部自同构（$0_{\rm I}$，5.4.3）。
+
+% 原印259页／PDF物理258页。
+\egas{21.2.3}{推论}
+（i）设 $\mathcal J$ 为可逆分式理想。则可逆 $\OO_X$-模 $\mathcal J^{-1}$ 典范地等同于如下定义的分式理想 $\mathcal J'$（$\mathcal J$ 在 $\OO_X$ 中的传递子）：对 $X$ 的每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有
+\[
+ \mathcal J'|U=\OO_U f^{-1}.
+\]
+
+（ii）若 $\mathcal J_1,\mathcal J_2$ 是两个可逆分式理想，则典范映射
+\[
+ \mathcal J_1\otimes_{\OO_X}\mathcal J_2\longrightarrow\mathcal J_1\mathcal J_2
+\]
+是 $\OO_X$-模同构。
+
+断言（ii）立即由（21.2.2）得到。另一方面，（21.2.2）末的说明证明了确实存在由题述条件定义的唯一分式理想 $\mathcal J'$；$\mathcal J'$ 到
+\[
+ \mathcal J^{-1}=\mathscr H\!om_{\OO_X}(\mathcal J,\OO_X)
+\]
+的典范同构如下得到：对每个截面 $s(f^{-1}|V)\in\Gamma(V,\mathcal J')$（其中 $V$ 是包含于 $U$ 的开集，且 $s\in\Gamma(V,\OO_X)$），配以从 $\Gamma(V,\mathcal J)$ 到 $\Gamma(V,\OO_X)$ 的同态 $t(f|V)\mapsto st$。
+
+依据（21.2.3，i），通常把可逆 $\OO_X$-模 $\mathcal J'$ 与 $\mathcal J^{-1}$ 等同，从而把 $\mathcal J^{-1}$ 看作 $\mathcal M_X$ 的一个 $\OO_X$-子模。
+
+\egap{21.2.4}
+由（21.2.3），$X$ 上可逆分式理想的集合 $\operatorname{Id.inv}(X)$ 对合成律
+\[
+ (\mathcal J_1,\mathcal J_2)\longmapsto\mathcal J_1\mathcal J_2
+\]
+具有交换群结构，其单位元为 $\OO_X$。显然，对 $X$ 的每个开集 $U$，有
+\[
+ (\mathcal J_1\mathcal J_2)|U=(\mathcal J_1|U)(\mathcal J_2|U),
+\]
+故限制映射 $\mathcal J\mapsto\mathcal J|U$ 是群同态 $\operatorname{Id.inv}(X)\to\operatorname{Id.inv}(U)$。于是定义了交换群预层 $U\mapsto\operatorname{Id.inv}(U)$；立即可见，它其实是一个交换群层，记为 $\mathscr I\!d.inv_X$。
+
+\egap{21.2.5}
+对每个正则亚纯函数 $f\in\Gamma(X,\mathcal M_X^*)$，由（21.2.2），
+\[
+ \mathcal J(f)=\OO_X f
+\]
+是可逆分式理想；显然 $\mathcal J(f_1f_2)=\mathcal J(f_1)\mathcal J(f_2)$。换言之，映射 $f\mapsto\mathcal J(f)$ 是从交换群 $\Gamma(X,\mathcal M_X^*)$ 到交换群 $\operatorname{Id.inv}(X)$ 的同态。以 $X$ 的任意开集 $U$ 代替 $X$，并注意所得同态与限制运算相容，便得到交换群层的典范同态
+\begin{equation}
+ I_0:\mathcal M_X^*\longrightarrow\mathscr I\!d.inv_X. \tag{21.2.5.1}
+\end{equation}
+注意，若 $f\in\Gamma(X,\OO_X^*)$，则 $\mathcal J(f)=\OO_X$；立即推出同态 $I_0$ 分解为
+\begin{equation}
+ \mathcal M_X^*\longrightarrow
+ \mathcal M_X^*/\OO_X^*=\mathscr D\!iv_X
+ \xrightarrow{\,I\,}\mathscr I\!d.inv_X, \tag{21.2.5.2}
+\end{equation}
+其中 $I$ 是从加法群层 $\mathscr D\!iv_X$ 到乘法群层 $\mathscr I\!d.inv_X$ 的同态。因此，对 $X$ 的每个开集 $U$，有交换群同态
+\[
+ \mathcal J_U:\operatorname{Div}(U)\longrightarrow\operatorname{Id.inv}(U),
+\]
+使每个截面 $f\in\Gamma(U,\mathcal M_X^*)$ 满足
+\begin{equation}
+ \mathcal J_U(\operatorname{div}_U(f))=\OO_U f. \tag{21.2.5.3}
+\end{equation}
+
+% 原印260页／PDF物理259页。
+由此可知，对每个除子 $D\in\operatorname{Div}(X)$，$\mathcal J_X(D)$ 是如下定义的可逆分式理想：对 $X$ 的每个满足 $D|U=\operatorname{div}_U(f)$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有
+\[
+ \mathcal J_X(D)|U=\OO_U f.
+\]
+于是，由（21.1.6），对每个正则亚纯函数 $f\in\Gamma(X,\mathcal M_X^*)$，有
+\begin{equation}
+ f\in\Gamma(X,\mathcal J_X(D))
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(f)\ge D. \tag{21.2.5.4}
+\end{equation}
+
+\egas{21.2.6}{命题}
+同态 $I:\mathscr D\!iv_X\to\mathscr I\!d.inv_X$ 为双射。
+
+事实上，定义同态 $I'_X:\operatorname{Id.inv}(X)\to\operatorname{Div}(X)$：对 $X$ 上每个可逆分式理想 $\mathcal J$，令其对应于如下定义的除子 $I'_X(\mathcal J)$。对每个满足 $\mathcal J|U=\OO_U f$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$（21.2.2），取
+\[
+ I'_X(\mathcal J)|U=\operatorname{div}_U(f).
+\]
+由（21.2.2）后的说明，这个定义与在 $\mathcal J|U$ 中所选生成元 $f$ 无关，且确实确定 $X$ 上的一个除子。此外，这个定义立即表明同态 $\mathcal J_X$ 与 $I'_X$ 互为逆。以任意开集 $U$ 代替 $X$，由此得到 $I$ 的逆同构 $I':\mathscr I\!d.inv_X\to\mathscr D\!iv_X$，命题得证。置 $I'_X(\mathcal J)=\operatorname{div}(\mathcal J)$；于是，对 $X$ 上每个正则亚纯函数 $f$，有
+\begin{equation}
+ \operatorname{div}(\OO_X f)=\operatorname{div}(f). \tag{21.2.6.1}
+\end{equation}
+
+\egap{21.2.7}
+常借助以上同构 $I,I'$（分别地，$\mathcal J_X,I'_X$）把层 $\mathscr D\!iv_X$ 与 $\mathscr I\!d.inv_X$（分别地，群 $\operatorname{Div}(X)$ 与 $\operatorname{Id.inv}(X)$）等同。注意有关系
+\begin{equation}
+ D\ge0\quad\Longleftrightarrow\quad
+ \mathcal J_X(D)\subset\OO_X
+ \qquad(D\in\operatorname{Div}(X)), \tag{21.2.7.1}
+\end{equation}
+这立即由定义（21.1.6）和（21.1.5.1）得到。换言之，像 $\mathcal J_X(\operatorname{Div}^+(X))$ 是 $\OO_X$ 的如下理想全体（有时也称为\emph{整理想}）：它们是可逆 $\OO_X$-模。这样的理想 $\mathcal J$ 还可由以下性质刻画：对每个 $x\in X$，在 $X$ 中存在 $x$ 的开邻域 $U$，使 $\mathcal J|U=\OO_U f$，其中 $f$ 是 $\Gamma(U,\OO_X)$ 的正则元。这些理想的集合 $\mathcal J_X(\operatorname{Div}^+(X))$ 因而是 $\operatorname{Id.inv}(X)$ 的一个子幺半群，并且是某个与 $\operatorname{Id.inv}(X)$ 群结构相容的序关系的正元集合；立即可见，这个序关系正是包含关系的反序。换言之，对 $\operatorname{Id.inv}(X)$ 中的 $\mathcal J_1,\mathcal J_2$，有
+\begin{equation}
+ \mathcal J_1\subset\mathcal J_2
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(\mathcal J_1)\ge\operatorname{div}(\mathcal J_2). \tag{21.2.7.2}
+\end{equation}
+
+\egap{21.2.8}
+对 $X$ 上每个除子 $D$，置
+\begin{equation}
+ \OO_X(D)=(\mathcal J_X(D))^{-1}. \tag{21.2.8.1}
+\end{equation}
+$\OO_X(D)$ 因而是如下定义的可逆分式理想：对每个满足 $D|U=\operatorname{div}_U(f)$ 的开集 $U$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，有 $\OO_X(D)|U=\OO_U f^{-1}$。由（21.1.6），对每个正则亚纯函数 $f$，有
+\begin{equation}
+ f\in\Gamma(X,\OO_X(D))
+ \quad\Longleftrightarrow\quad
+ \operatorname{div}(f)\ge-D. \tag{21.2.8.2}
+\end{equation}
+此外，由（21.2.3）显然有典范同构
+\begin{equation}
+ \left\{
+ \begin{aligned}
+  \OO_X(0)&=\OO_X,\\
+  \OO_X(D+D')&=\OO_X(D)\OO_X(D')
+    \xrightarrow{\sim}\OO_X(D)\otimes_{\OO_X}\OO_X(D'),\\
+  \OO_X(nD)&=(\OO_X(D))^n
+    \xrightarrow{\sim}(\OO_X(D))^{\otimes n},
+ \end{aligned}\right. \tag{21.2.8.3}
+\end{equation}
+其中 $n\in\mathbf Z$，而 $D,D'$ 是 $X$ 上任意两个除子。
+
+% 原印261页／PDF物理260页。
+\egap{21.2.9}
+设 $\mathcal J$ 为 $X$ 上的可逆分式理想。典范单射 $\mathcal J\to\mathcal M_X$ 经张量积定义 $\OO_X$-模同态
+\begin{equation}
+ \mathcal M_X(\mathcal J)
+ =\mathcal J\otimes_{\OO_X}\mathcal M_X
+ \longrightarrow
+ \mathcal M_X\otimes_{\OO_X}\mathcal M_X
+ =\mathcal M_X, \tag{21.2.9.1}
+\end{equation}
+它是一个同构。事实上，若 $U$ 是 $X$ 的开集，满足 $\mathcal J|U=\OO_U f$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，则（21.2.9.1）在 $U$ 上的限制正是如下同构：对每个 $V\subset U$，把 $\mathcal M_X(\mathcal J)|U=\mathcal M_X|U$ 在 $V$ 上的截面 $t$ 映为同层的截面 $t(f|V)^{-1}$。在同构（21.2.9.1）中，$\mathcal J$ 在 $X$ 上的正则亚纯截面对应于 $X$ 上的正则亚纯函数。
+
+特别考虑 $\mathcal J=\OO_X(D)$ 的情形，其中 $D$ 是 $X$ 上的除子。这时有典范同构
+\begin{equation}
+ \mathcal M_X(\OO_X(D))\xrightarrow{\sim}\mathcal M_X, \tag{21.2.9.2}
+\end{equation}
+以 $s_D$ 表示 $\OO_X(D)$ 在 $X$ 上的如下正则亚纯截面：在这个同构下，它对应于 $\mathcal M_X$ 的单位截面 $1$。若 $U$ 是 $X$ 的开集，满足 $\OO_X(D)|U=\OO_U f^{-1}$，其中 $f\in\Gamma(U,\mathcal M_X^*)$，则在 $\Gamma(U,\mathcal M_X)$ 中有 $s_D|U=1$；而此时 $D|U=\operatorname{div}_U(f)$，故由（21.1.4）得到
+\begin{equation}
+ \operatorname{div}(s_D)=D. \tag{21.2.9.3}
+\end{equation}
+另一方面，由典范同构（21.2.8.3）立即得到公式
+\begin{equation}
+ s_0=1,\qquad
+ s_{D+D'}=s_D\otimes s_{D'},\qquad
+ s_{nD}=s_D^{\otimes n}\quad(n\in\mathbf Z). \tag{21.2.9.4}
+\end{equation}
+
+\egap{21.2.10}
+考虑两个偶对 $(\mathcal L,s)$、$(\mathcal L',s')$，其中 $\mathcal L,\mathcal L'$ 是两个可逆 $\OO_X$-模，$s$（分别地，$s'$）是 $\mathcal L$（分别地，$\mathcal L'$）在 $X$ 上的正则亚纯截面。在这些偶对之间定义如下关系：“存在同构 $u:\mathcal L\xrightarrow{\sim}\mathcal L'$，使 $\bar u(s)=s'$”，其中
+\[
+ \bar u:\Gamma(X,\mathcal M_X(\mathcal L))
+ \xrightarrow{\sim}
+ \Gamma(X,\mathcal M_X(\mathcal L'))
+\]
+是由 $u$ 导出的同构（应注意，满足这个条件的同构 $u$ 此时唯一）。显然这是一个等价关系；又因存在一个可逆 $\OO_X$-模集合，使每个可逆 $\OO_X$-模都同构于这个集合的某个元素（$0_{\rm I}$，5.4.7），故可谈论上述关系下偶对 $(\mathcal L,s)$ 的等价类集合 $\mathrm D(X)$。对每个可逆 $\OO_X$-模 $\mathcal L$ 及其在 $X$ 上的每个正则亚纯截面 $s$，以 $\operatorname{cl}(\mathcal L,s)$ 表示偶对 $(\mathcal L,s)$ 所对应的 $\mathrm D(X)$ 元素。由（$0_{\rm I}$，5.4.3），若 $s,s'$ 是 $\mathcal L$ 在 $X$ 上的两个正则亚纯截面，则关系
+\[
+ \operatorname{cl}(\mathcal L,s)=\operatorname{cl}(\mathcal L,s')
+\]
+等价于存在截面 $t\in\Gamma(X,\OO_X^*)$，使 $s'=ts$。
+
+% 原印262页／PDF物理261页。
+立即可见，若 $(\mathcal L,s)$ 等价于 $(\mathcal L_1,s_1)$，且 $(\mathcal L',s')$ 等价于 $(\mathcal L'_1,s'_1)$，则偶对 $(\mathcal L\otimes\mathcal L',s\otimes s')$ 与 $(\mathcal L_1\otimes\mathcal L'_1,s_1\otimes s'_1)$ 等价。因此可在 $\mathrm D(X)$ 中定义合成律
+\begin{equation}
+ \operatorname{cl}(\mathcal L,s)\operatorname{cl}(\mathcal L',s')
+ =\operatorname{cl}(\mathcal L\otimes\mathcal L',s\otimes s'). \tag{21.2.10.1}
+\end{equation}
+立即可见，这是交换群律，其单位元为 $\operatorname{cl}(\OO_X,1)$，且 $\operatorname{cl}(\mathcal L,s)$ 的逆为 $\operatorname{cl}(\mathcal L^{-1},s^{\otimes(-1)})$。
+
+\egas{21.2.11}{命题}
+映射
+\begin{equation}
+ D\longmapsto\operatorname{cl}(\OO_X(D),s_D),
+ \qquad
+ \operatorname{cl}(\mathcal L,s)\longmapsto\operatorname{div}(s) \tag{21.2.11.1}
+\end{equation}
+分别是从 $\operatorname{Div}(X)$ 到 $\mathrm D(X)$、从 $\mathrm D(X)$ 到 $\operatorname{Div}(X)$ 的互逆同构。
+
+考虑（21.2.8.3）、（21.2.9.4）和（21.2.10.1），只须证明这两个映射的复合分别是 $\operatorname{Div}(X)$ 和 $\mathrm D(X)$ 上的恒等映射。第一个断言正是（21.2.9.3）。另一方面，设 $D=\operatorname{div}(s)$，其中 $s$ 是 $\mathcal L$ 在 $X$ 上的正则亚纯截面；又设 $U$ 是 $X$ 的开集，并存在同构 $\mathcal L|U\xrightarrow{\sim}\OO_U$，它把 $s|U$ 变为 $f\in\Gamma(U,\mathcal M_X^*)$。于是
+\[
+ D|U=\operatorname{div}_U(f),\qquad
+ \OO_X(D)|U=\OO_U f^{-1},
+\]
+且 $s_D|U$ 是 $\Gamma(U,\mathcal M_X)$ 的单位元。故存在同构
+\[
+ v_U:\mathcal L|U\longrightarrow\OO_U f^{-1}=\OO_X(D)|U,
+\]
+使 $\bar v_U$（（21.2.10）的记号）把 $s|U$ 变为 $f\cdot f^{-1}=1$；立即可见，这些同构与限制运算相容，因而定义同构 $v:\mathcal L\xrightarrow{\sim}\OO_X(D)$，使 $\bar v(s)=s_D$。证毕。
+
+可借（21.2.11.1）的第一个同构，把 $\operatorname{Div}(X)$ 的有序群结构移到 $\mathrm D(X)$ 上；于是 $\mathrm D(X)$ 的非负元是满足 $\operatorname{div}(s)\ge0$ 的类 $\operatorname{cl}(\mathcal L,s)$，也就是说（21.1.7.1），满足
+\[
+ s\in\Gamma(X,\mathcal L)\cap
+ \Gamma\bigl(X,(\mathcal M_X(\mathcal L))^*\bigr)
+\]
+的类。
+
+\egap{21.2.12}
+设 $D$ 为预概形 $X$ 上的正除子；分式理想 $\mathcal J_X(D)$ 因而是 $\OO_X$ 的一个理想，同时是可逆 $\OO_X$-模。以 $Y(D)$ 表示它所定义的 $X$ 的闭子预概形。对每个 $x\in Y(D)$，由假设，$x$ 在 $X$ 中有开邻域 $U$，并存在正则截面 $t\in\Gamma(U,\OO_X)$，使
+\[
+ \mathcal J_X(D)|U=\OO_U t
+\]
+（21.2.7）；换言之，典范浸入 $Y(D)\to X$ 在 $Y(D)$ 的每一点都是余维 $1$ 的正则浸入（19.1.4）。反过来，若 $Y$ 是 $X$ 的闭子预概形，并在 $Y$ 的每一点都正则浸入 $X$ 且余维为 $1$，则存在唯一正除子 $D$，使 $Y(D)=Y$；因为对每个 $x\in Y$，存在 $x$ 在 $X$ 中的邻域 $U$，使 $Y\cap U$ 由形如 $\OO_U t$ 的 $\OO_U$-理想定义，其中 $t$ 是 $\Gamma(U,\OO_X)$ 的正则元。
+
+还应注意，此时 $\operatorname{Supp}(D)=Y(D)$；因为说 $D_x\ne0$，意味着（采用以上记号）$t_x$ 不可逆，也就是说 $x\in Y(D)$。

@@ -1,0 +1,45 @@
+{
+  "edition": 50,
+  "previous_tex_sha256": "e81e20433efd98b19910d4cc7bcd83dff5eecf79317d203e5d2f5a0452959773",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 262,
+    "printed_page": 263,
+    "description": "下一处是第四章第四分册物理第262页（原印第263页）第21.3小节‘除子的线性等价’及（21.3.1）。"
+  },
+  "parent_head": "e8c6710911dda5b972612b3678aeab411702d33e",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.2小节，自（21.2.1）至（21.2.12）末。原印第258至262页，含12个主条、16处编号公式，无原注或独立交换图。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [257, 261],
+    "printed_pages": [258, 262],
+    "end": "（21.2.12）末"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 13,
+      "section_physical_pages": [5, 13],
+      "subsection_start_pages": [5, 5, 8],
+      "tex_sha256": "ff1a527f244a42ddb2af8ac8cad2a54fd94da70ef6d1eccd570c06b3fa2ab8c7",
+      "pdf_sha256": "5be1beb61c0ae95949bac925fdd16a9c580009b7fc0b7d05f3c2e222001358fc"
+    },
+    "main": {
+      "pages": 2046,
+      "section_physical_pages": [1756, 1766],
+      "subsection_start_pages": [1756, 1757, 1760],
+      "tex_sha256": "1ad53daa5796cfd898e16da38368ccc8b06de0551231aa9ab1dfae9a8c194679",
+      "pdf_sha256": "9e190728e7f468c944320116468222c053eb41e412c38cd171f8f3ff873208e4"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文，须在完成21.3至21.11后逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v49/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
