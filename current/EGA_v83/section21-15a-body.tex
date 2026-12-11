@@ -1,0 +1,86 @@
+% EGA IV.4，原印329--330页／PDF物理327--328页。
+\begingroup
+
+\clearpage
+\subsection{相对除子}
+
+\egap{21.15.1}
+设 $S$ 为预概形，$f:X\to S$ 为平坦且局部有限表示的态射。我们已在
+（20.6.1）中定义了 $X$ 上相对于 $S$ 的亚纯函数芽的环层
+$\mathcal M_{X/S}$，它是 $\mathcal M_X$ 的子层；显然，典范嵌入
+$\OO_X\to\mathcal M_X$ 把 $\OO_X$ 映到 $\mathcal M_{X/S}$ 的一个
+子层上，今后就把 $\OO_X$ 与这个子层等同。以 $\mathcal M_{X/S}^*$
+表示 $\mathcal M_{X/S}$ 的可逆截面芽的层（按乘法成群）；于是
+$\mathcal M_{X/S}^*$ 是 $\mathcal M_X^*$ 的子层，并且包含 $\OO_X^*$
+作为子层。
+
+\egas{21.15.2}{定义}
+称商层（交换群层）
+\[
+ \mathscr D\!iv_{X/S}=\mathcal M_{X/S}^*/\OO_X^*
+\]
+为 $X$ 上\emph{相对于 $S$ 的除子层}，或 $X$ 上\emph{横截于 $f$ 的
+除子层}；这个层在 $X$ 上的截面称为 $X$ 上\emph{相对于 $S$ 的除子}，
+或 $X$ 上\emph{横截于 $f$ 的除子}，它们组成一个交换群，记作
+$\operatorname{Div}(X/S)$。
+
+显然，$\mathscr D\!iv_{X/S}$ 典范地等同于 $\mathscr D\!iv_X$ 的一个
+子层，因而 $\operatorname{Div}(X/S)$ 典范地等同于
+$\operatorname{Div}(X)$ 的一个子群；这个子群仍用加法记号书写。对
+$X$ 的每个开集 $U$，有
+$\mathcal M_{X/S}^*|U=\mathcal M_{U/S}^*$，从而
+$\mathscr D\!iv_{X/S}|U=\mathscr D\!iv_{U/S}$；所以层
+$\mathscr D\!iv_{X/S}$ 等于预层
+$U\mapsto\operatorname{Div}(U/S)$。
+
+由于 $\mathcal M_{X/S}^*$ 是 $\mathcal M_X^*$ 的子层，（21.1.3）中
+关于 $\mathcal M_X^*$ 在 $X$ 上的截面的除子的定义、记号和公式，原样
+适用于 $\mathcal M_{X/S}^*$ 在 $X$ 上的截面。
+
+% 原印330页／PDF物理328页。
+\egap{21.15.3}
+$\mathscr D\!iv_X$ 上的有序群层结构（21.1.6），在子层
+$\mathscr D\!iv_{X/S}$ 上诱导一个有序群层结构；其正截面芽的幺半群层
+为 $\mathscr D\!iv_X^+\cap\mathscr D\!iv_{X/S}$，记作
+$\mathscr D\!iv_{X/S}^+$。有
+$\Gamma(X,\mathscr D\!iv_{X/S}^+)
+=\operatorname{Div}^+(X)\cap\operatorname{Div}(X/S)$；把
+$\operatorname{Div}(X/S)$ 的这个子幺半群记作
+$\operatorname{Div}^+(X/S)$，它恰由 $\operatorname{Div}(X/S)$ 在上述
+有序群结构中的非负元素组成。由（21.1.5.1），
+$\mathscr D\!iv_{X/S}^+$ 是下述幺半群子层在
+$\mathscr D\!iv_{X/S}$ 中的像：
+\begin{equation}
+ \OO_{X/S}^{\mathrm{reg}}
+ =\OO_X\cap\mathcal M_{X/S}^* .
+ \tag{21.15.3.1}
+\end{equation}
+
+对 $X$ 的每个开集 $U$，$\Gamma(U,\OO_{X/S}^{\mathrm{reg}})$ 是
+$\OO_X$ 在 $U$ 上满足下列条件的截面 $t$ 所成的集合：$t$ 正则，并且
+$1/t\in\Gamma(U,\mathcal M_{X/S})$。用（20.6.1）的记号，这正是说
+$t\in T_{X/S}(U)$；所以层 $\OO_{X/S}^{\mathrm{reg}}$ 就是（20.6.1）
+中记作 $\mathscr T_{X/S}$ 的层。因此，在相差一个典范同构的意义下，
+可以写成
+\begin{equation}
+ \mathscr D\!iv_{X/S}^+
+ =\OO_{X/S}^{\mathrm{reg}}/\OO_X^* .
+ \tag{21.15.3.2}
+\end{equation}
+
+\egap{21.15.3.3}
+设 $D\in\operatorname{Div}^+(X/S)$，考虑由 $\OO_X$ 的理想
+$\mathscr I_X(D)$（21.6.5）定义的 $X$ 的闭子预概形 $Y(D)$。由上所述，
+对每个 $x\in Y(D)$，存在 $x$ 在 $X$ 中的开邻域 $U$ 以及截面
+$t\in T_{X/S}(U)$，使
+$\mathscr I_X(D)|U=\OO_Ut$。由于 $x\in Y(D)$，$t$ 在
+$\Gamma(U\cap X_{f(x)},\OO_{X_{f(x)}})$ 中的像 $t_{f(x)}$ 属于
+$\OO_{X_{f(x)},x}$ 的极大理想；此外，按定义，对每个 $s\in S$，
+$t$ 在 $\Gamma(U\cap X_s,\OO_{X_s})$ 中的像 $t_s$ 都是正则截面。
+所以由（11.3.8）和（19.2.4），典范浸入
+$Y(D)\to X$ 在点 $x$ 处是相对于 $S$ 的横截正则浸入，并且余维为
+$1$。逆命题是立即的，因而可把 $X$ 上相对于 $S$ 的正除子典范地等同
+于 $X$ 的闭子预概形 $Y$，其中典范注入 $Y\to X$ 是相对于 $S$ 的
+横截正则浸入且余维为 $1$。以后通常采用这个等同。
+
+\endgroup
