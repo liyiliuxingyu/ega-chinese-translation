@@ -1,0 +1,46 @@
+{
+  "edition": 63,
+  "previous_tex_sha256": "10b9c2df4d1b6b009a7f4c45139d9a73bd613c507d438c788187a17570b295ee",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 305,
+    "printed_page": 306,
+    "description": "下一处是第四章第四分册物理第305页（原印第306页）的定理（21.12.6），从仿射性缺陷闭包的余维与仿射包络满射性开始。"
+  },
+  "parent_head": "ad8f959ec87f0d907b17fb1abb1d131eab53e6d8",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.12小节第一连续单元（21.12.1）至（21.12.5）。含仿射包络及其函子性、平坦基变换、仿射性缺陷，4个主条、6处编号公式、2幅无编号交换图和全部论证；无作者原脚注、原稿缺文、后出勘误或译者订正。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [303, 305],
+    "printed_pages": [304, 306],
+    "end": "（21.12.5）末；同页随后开始定理（21.12.6）"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 76,
+      "section_physical_pages": [5, 76],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40, 46, 52, 71, 73],
+      "tex_sha256": "2ace10f3aac580fd365a111f85fd4120f185c63adb17f813b3402b809d25541b",
+      "pdf_sha256": "23fc07f3f0152fa9474d520676cc6034ccd73ee20042de5b0df75e2fb6cac62f"
+    },
+    "main": {
+      "pages": 2108,
+      "section_physical_pages": [1756, 1828],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791, 1797, 1804, 1823, 1825],
+      "tex_sha256": "5dd6fdc68beb87e2d6f90068ec31428f34c01c0df88045ae65429bb1084e10e0",
+      "pdf_sha256": "135660ebda87e16649e20f8b9e4a78822136010b262525bf88d827523c02475f"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12.6-10-unverified.tex",
+    "sha256": "d8710a75c5aa18e3a5f70c8039d629f531b1335117bd47e9ea097cb8d2ed05a0",
+    "range": "（21.12.6）至（21.12.10）",
+    "status": "已保全，尚未按法文影印逐页验收；下一轮从（21.12.6）开始复核，合格的连续单元才可并入正文。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v62/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
