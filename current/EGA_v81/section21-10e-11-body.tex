@@ -1,0 +1,258 @@
+% EGA IV.4，原印301--304页／PDF物理300--303页。
+\egas{21.10.18}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为有限态射，它把 \(X'\) 的每个极大点变为 \(X\) 的极大点，并且对每个
+\(x'\in X'\)，都满足（21.10.10）的条件（ii）、（iii）、（iv）之一。
+再假设存在一个整数 \(n\)，使得对 \(X\) 的每个极大点 \(x\)，
+\((f_*(\OO_{X'}))_x\) 都是秩为 \(n\) 的自由
+\(\OO_{X,x}\)-模。于是，对 \(X\) 上每个正余维1循环 \(Z\)，都有
+\begin{equation}
+ f_*\bigl(f^*(Z)\bigr)=nZ
+ \tag{21.10.18.1}
+\end{equation}
+（“投影公式”）。
+
+\begin{proof}
+由定义，立即归结到下述情形：\(X\) 是一个维数为1、闭点为 \(x\) 的
+诺特局部环 \(A\) 的谱，并且 \(Z=\{x\}\)；置
+\(X'=\operatorname{Spec}(A')\)，其中 \(A'\) 是有限 \(A\)-代数，而且
+对 \(A\) 的每个极小素理想 \(\mathfrak p_i\)，
+\(A'_{\mathfrak p_i}\) 都是秩为 \(n\) 的自由
+\(A_{\mathfrak p_i}\)-模。我们先证明还可以只考虑 \(A\) 完备的情形。
+事实上，作基变换
+\[
+ h:Y\longrightarrow X,\qquad
+ Y=\operatorname{Spec}(B),\quad B=\widehat A,
+\]
+并置
+\[
+ Y'=X'\times_XY=\operatorname{Spec}(B\otimes_AA'),
+ \qquad g=f_Y:Y'\longrightarrow Y.
+\]
+这时 \(g\) 是有限态射；又因 \(h\) 平坦，\(Y\) 的极大点位于
+\(X\) 的极大点之上。在每个 \(\mathfrak p_i\) 上方只有有限多个
+\(B\) 的极小素理想 \(\mathfrak p_{ij}\)，并且
+\[
+ (B\otimes_AA')_{\mathfrak p_{ij}}
+\]
+是秩为 \(n\) 的自由 \(B_{\mathfrak p_{ij}}\)-模。最后，如果 \(f\) 在
+\(f^{-1}(x)\) 的每个点 \(x'\) 处满足（21.10.10）的条件（ii）、
+（iii）或（iv）之一，那么 \(g\) 在 \(g^{-1}(y)\) 中位于 \(x'\) 上方的
+唯一点 \(y'\) 处满足相应条件；这里 \(y\) 表示 \(Y\) 的闭点。对条件
+（ii）与（iv），这是立即的；对条件（iii），它蕴含 \(A\) 是离散赋值环，
+从而 \(B\) 也是离散赋值环，而
+\[
+ \mathfrak m_{y'}\notin\operatorname{Ass}(\OO_{Y',y'})
+\]
+由平坦性从条件
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)
+得到（3.3.1）。因此，若对 \(g\) 与 \(\{y\}\) 证明了
+（21.10.18.1），则由（21.10.16.1），同一公式也对 \(f\) 与
+\(\{x\}\) 成立。
+
+所以可以假设 \(A\) 完备；于是 \(A'\) 也完备，因而是完备局部环的直积。
+继而只须考虑 \(A'\) 为局部环的情形，并在 \(X'\) 的闭点 \(x'\) 处，
+分别验证（21.10.18.1）的条件（ii）、（iii）、（iv）三种情形。
+
+在情形（ii）中，\(A'\) 是有限型平坦 \(A\)-模，因而是自由
+\(A\)-模（\(0_{\rm III}\)，10.1.3）；由假设，其秩为 \(n\)。而由定义
+（21.10.1）与（21.10.3），
+\[
+ f^*(Z)=\lambda_{x'}\{x'\},
+\]
+其中 \(\lambda_{x'}\) 是 \(A'\)-模
+\(A'/\mathfrak m_xA'\) 的长度；于是
+\[
+ f_*\bigl(f^*(Z)\bigr)
+ =\lambda_{x'}[k(x'):k(x)]\{x\}.
+\]
+但 \(\lambda_{x'}[k(x'):k(x)]\) 是
+\(A'/\mathfrak m_xA'=A'\otimes_Ak(x)\) 作为 \(A\)-模的长度，
+也就是它作为 \(k(x)\)-向量空间的秩，故等于 \(n\)。
+
+在情形（iii）中，\(A\) 是离散赋值环，因而正则；假设
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)
+蕴含 \(A'\) 是 Cohen--Macaulay 环（0，16.4.6）。由于
+\(\dim(A')=\dim(A)=1\)，且 \(A'/\mathfrak m_xA'\) 是阿廷环，
+由（6.1.5）可知 \(A'\) 是平坦 \(A\)-模，从而归结到情形（ii）。
+
+在情形（iv）中，若 \(K\) 是 \(A\) 的全分式环，则按假设
+\[
+ K'=A'\otimes_AK
+\]
+是秩为 \(n\) 的自由 \(K\)-模；由定义（21.10.10），
+\[
+ f^*(Z)=\frac{n}{[k(x'):k(x)]}\{x'\},
+\]
+所以
+\[
+ f_*\bigl(f^*(Z)\bigr)=n\{x\}.
+\]
+证毕。
+\end{proof}
+
+要注意，特别地，当 \(f\) 有限且平坦，并且对 \(X\) 的每个极大点
+\(x\)，\((f_*(\OO_{X'}))_x\) 都是秩为 \(n\) 的自由
+\(\OO_{X,x}\)-模时，公式（21.10.18.1）可以应用。
+
+\egas{21.10.19}{推论}
+在（21.10.18）的假设下，设 \(D\) 是 \(X\) 上的一个除子，并且
+\(f^*(D)\) 有定义（21.4.5）；则
+\begin{equation}
+ f_*\bigl(\operatorname{cyc}(f^*(D))\bigr)
+ =n\operatorname{cyc}(D).
+ \tag{21.10.19.1}
+\end{equation}
+
+这是（21.10.18）与（21.10.13）的结果。
+
+\subsection{正则局部环的析因性}
+
+\egas{21.11.1}{定理（Auslander--Buchsbaum）}
+诺特正则局部环是析因环。
+
+下面的证明出自 I.~Kaplansky。
+
+\begin{proof}
+设 \(A\) 是维数为 \(n\) 的诺特正则局部环；我们对 \(n\) 作归纳。
+当 \(n=0\) 时，\(A\) 是域；当 \(n=1\) 时，\(A\) 是离散赋值环，
+因而是主理想环（更不消说是析因环）。所以设 \(n\geq2\)，并假设对
+维数小于 \(n\) 的正则环，定理已经证明。置
+\[
+ X=\operatorname{Spec}(A),
+\]
+以 \(a\) 表示 \(X\) 的闭点，并置 \(U=X-\{a\}\)。对每个
+\(y\in U\)，有
+\[
+ \dim(\OO_{X,y})\leq n-1;
+\]
+又因 \(A\) 正则，环 \(\OO_{X,y}\) 也正则（0，17.3.2），故由归纳假设，
+它们都是析因环。此外，\(A\) 正则，因而是 Cohen--Macaulay 环
+（0，17.1.3），所以
+\[
+ \operatorname{prof}(A)=\dim(A)\geq2.
+\]
+应用（21.6.14），问题归结为证明 \(\operatorname{Pic}(U)=0\)。
+因此，取一个可逆 \(\OO_U\)-模 \(\mathcal L\)，我们要证明它同构于
+\(\OO_U\)。由（I，9.4.5），存在凝聚 \(\OO_X\)-模 \(\mathcal F\)，
+使得 \(\mathcal F|U=\mathcal L\)。由于 \(A\) 正则，因而上同调维数有限
+（0，17.3.1），\(\mathcal F\) 有一个有限左分解
+\[
+ 0\longleftarrow\mathcal F\longleftarrow\OO_X^{n_1}
+ \longleftarrow\OO_X^{n_2}\longleftarrow\cdots
+ \longleftarrow\OO_X^{n_h}\longleftarrow0
+\]
+（0，17.2.8与0，17.2.2，（iii））。限制到 \(U\)，便得到有限左分解
+\begin{equation}
+ 0\longleftarrow\mathcal L\longleftarrow\OO_U^{n_1}
+ \longleftarrow\OO_U^{n_2}\longleftarrow\cdots
+ \longleftarrow\OO_U^{n_h}\longleftarrow0.
+ \tag{21.11.1.1}
+\end{equation}
+
+现在给出一些一般性论证，由此即可推出定理。设 \(X\) 为赋环空间，
+\(\mathcal E\) 为有限秩局部自由 \(\OO_X\)-模；记
+\(\Lambda^{\max}\mathcal E\) 为如下可逆 \(\OO_X\)-模：在 \(X\) 的每个点
+的某个邻域内，若 \(p\) 是 \(\mathcal E\) 在该邻域上的秩，就令它等于
+\(\Lambda^p\mathcal E\)（这个秩可以随 \(X\) 的连通分支而变）。采用这一
+记号，有下述引理。
+
+\egas{21.11.1.2}{引理}
+设 \(X\) 是茎为局部环的赋环空间，并且
+\[
+ 0\longleftarrow\mathcal E_0\xleftarrow{\,u_0\,}\mathcal E_1
+ \longleftarrow\cdots\longleftarrow\mathcal E_h\longleftarrow0
+\]
+是有限秩局部自由 \(\OO_X\)-模的正合列；则可逆 \(\OO_X\)-模
+\[
+ \bigotimes_{0\leq i\leq h}
+ \bigl(\Lambda^{\max}\mathcal E_i\bigr)^{\otimes(-1)^i}
+\]
+同构于 \(\OO_X\)。
+
+先说明这个引理如何结束（21.11.1）的证明。只须注意，对每个整数
+\(m\)，
+\[
+ \Lambda^{\max}(\OO_U^m)=\Lambda^m\OO_U^m
+\]
+同构于 \(\OO_U\)，其对偶也同构于 \(\OO_U\)。另一方面，对每个可逆
+\(\OO_U\)-模 \(\mathcal L\)，都有
+\(\Lambda^{\max}\mathcal L=\mathcal L\)。把引理（21.11.1.2）应用于
+正合列（21.11.1.1），就得到 \(\mathcal L\simeq\OO_U\)。
+
+还须证明（21.11.1.2）。我们对 \(h\) 作归纳；当 \(h=1\) 时，引理显然。
+当 \(h>1\) 时，
+\[
+ \mathcal N=\operatorname{Ker}(u_0)
+\]
+是有限秩局部自由 \(\OO_X\)-模（\(0_{\rm I}\)，5.5.5），并且有两个正合列
+\[
+ 0\longleftarrow\mathcal E_0\longleftarrow\mathcal E_1
+ \longleftarrow\mathcal N\longleftarrow0,
+\]
+\[
+ 0\longleftarrow\mathcal N\longleftarrow\mathcal E_2
+ \longleftarrow\cdots\longleftarrow\mathcal E_h\longleftarrow0.
+\]
+由归纳假设，
+\[
+ (\Lambda^{\max}\mathcal N)\otimes
+ \left(\bigotimes_{2\leq i\leq h}
+ (\Lambda^{\max}\mathcal E_i)^{\otimes(-1)^{i-1}}\right)
+\]
+同构于 \(\OO_X\)；因而，为完成证明，只须定义一个典范同构
+\[
+ (\Lambda^{\max}\mathcal N)\otimes
+ (\Lambda^{\max}\mathcal E_0)
+ \xrightarrow{\ \sim\ }\Lambda^{\max}\mathcal E_1.
+\]
+存在 \(X\) 的一个开覆盖 \((U_\alpha)\)，使得在每个 \(U_\alpha\) 上，
+\(\mathcal E_1|U_\alpha\) 是 \(\mathcal N|U_\alpha\) 与某个有限秩局部自由
+\(\OO_{U_\alpha}\)-模 \(\mathcal M_\alpha\) 的直和（\(0_{\rm I}\)，5.5.5）；
+由此得到典范同构
+\[
+ v_\alpha:\mathcal M_\alpha\xrightarrow{\ \sim\ }
+ \mathcal E_0|U_\alpha.
+\]
+另一方面，有典范同构
+\[
+ r_\alpha:
+ (\Lambda^{\max}\mathcal N|U_\alpha)\otimes
+ (\Lambda^{\max}\mathcal M_\alpha)
+ \xrightarrow{\ \sim\ }
+ (\Lambda^{\max}\mathcal E_1)|U_\alpha.
+\]
+借助 \(v_\alpha\)，便由它导出同构
+\[
+ u_\alpha:
+ (\Lambda^{\max}\mathcal N|U_\alpha)\otimes
+ (\Lambda^{\max}\mathcal E_0|U_\alpha)
+ \xrightarrow{\ \sim\ }
+ (\Lambda^{\max}\mathcal E_1)|U_\alpha.
+\]
+只须证明，对任意两个指标 \(\alpha,\beta\)，\(u_\alpha\) 与 \(u_\beta\)
+在 \(U_\alpha\cap U_\beta\) 上相同。若 \(v'_\alpha,v'_\beta\) 分别是
+\(v_\alpha,v_\beta\) 在 \(U_\alpha\cap U_\beta\) 上的限制，则
+\[
+ v'_\alpha=v'_\beta\circ w_{\beta\alpha},
+\]
+其中
+\[
+ w_{\beta\alpha}:
+ \mathcal M_\alpha|(U_\alpha\cap U_\beta)
+ \xrightarrow{\ \sim\ }
+ \mathcal M_\beta|(U_\alpha\cap U_\beta)
+\]
+是“沿 \(\mathcal N\) 的平行投影”；也就是说，对每个截面
+\(s\in\Gamma(U_\alpha\cap U_\beta,\mathcal M_\alpha)\)，都有
+\[
+ w_{\beta\alpha}(s)=s+t,
+ \qquad
+ t\in\Gamma(U_\alpha\cap U_\beta,\mathcal N).
+\]
+由此以及典范同构 \(r_\alpha\) 的定义，立即得到 \(u_\alpha=u_\beta\)
+（Bourbaki，《代数学》第III章，第3版）。引理与定理均得证。
+\end{proof}
