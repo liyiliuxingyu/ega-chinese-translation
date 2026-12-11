@@ -1,0 +1,331 @@
+% EGA IV.4，原印297--301页／PDF物理296--300页。
+\egas{21.10.17}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为有限局部自由态射。则 \(f\) 满足（21.10.14）的条件 b），并且对
+\(X'\) 上每个除子 \(D'\)，都有
+\begin{equation}
+ f_*\bigl(\operatorname{cyc}(D')\bigr)
+ =\operatorname{cyc}\bigl(f_*(D')\bigr).
+ \tag{21.10.17.1}
+\end{equation}
+
+\begin{proof}
+由于 \(f\) 平坦且有限，（21.10.14）的条件 b）以及关系
+\[
+ f\bigl(X'^{(1)}\bigr)\subset X^{(1)}
+\]
+均由（6.1.1）得到。定义（21.10.14.1）表明，可以归结到
+\[
+ X=\operatorname{Spec}(A)=\operatorname{Spec}(\OO_{X,x})
+\]
+的情形，其中 \(x\in X^{(1)}\)；这时
+\(X'=\operatorname{Spec}(A')\)，其中 \(A'\) 是作为有限秩自由
+\(A\)-模的 \(A\)-代数。此外，可以假设
+\[
+ D'=\operatorname{div}(t'),
+\]
+其中 \(t'\) 是 \(A'\) 的正则元；于是
+\[
+ f_*(D')=\operatorname{div}(t),
+ \qquad t=N_{A'/A}(t')
+\]
+是 \(A\) 的正则元（21.5.2）。只须考虑 \(t'\) 在 \(A'\) 中不可逆的
+情形；这等价于 \(t\) 在 \(A\) 中不可逆。于是环 \(A/tA\) 的长度有限且
+非零，而 \(A'/tA'\) 是局部阿廷环 \(A'_i\;(1\leq i\leq r)\) 的直积；
+\(A'_i\) 的剩余域为 \(k(x'_i)\)，其中
+\(x'_i\;(1\leq i\leq r)\) 是 \(X'\) 中位于 \(x\) 上方的点。
+若 \(t'_i\;(1\leq i\leq r)\) 是 \(t'\) 在 \(A'_i\) 中的像，则
+\(A'/t'A'\) 是各 \(A'_i/t'_iA'_i\) 的直积。由于
+\[
+ \operatorname{long}_{A'_i}(A'_i/t'_iA'_i)
+ [k(x'_i):k(x)]
+ =\operatorname{long}_{A}(A'_i/t'_iA'_i),
+\]
+可知（21.10.17.1）左端在点 \(x\) 处的重数为
+\(\operatorname{long}_A(A'/t'A')\)。因此，所须证明的公式归结为
+\begin{equation}
+ \operatorname{long}_A(A'/t'A')
+ =\operatorname{long}_A(A/tA).
+ \tag{21.10.17.2}
+\end{equation}
+
+这个关系由下面更一般的引理得到。
+
+\egas{21.10.17.3}{引理}
+设 \(A\) 为维数1的诺特局部环，\(M\) 为有限秩自由 \(A\)-模，
+\(u\) 为 \(M\) 的单射自同态。则
+\begin{equation}
+ \operatorname{long}_A(\operatorname{Coker}u)
+ =\operatorname{long}_A\bigl(A/(\det u)A\bigr).
+ \tag{21.10.17.4}
+\end{equation}
+
+\begin{proof}
+分若干种情形。
+
+\noindent I）\(A\) 是离散赋值环。设 \(\pi\) 是 \(A\) 的一个素元，并注意到
+\[
+ \operatorname{long}_A(A/\pi^kA)=k.
+\]
+若 \(n\) 是 \(M\) 的秩，而 \(\pi^{m_i}\;(1\leq i\leq n)\) 是 \(u\) 的
+不变因子，则 \(\operatorname{Coker}(u)\) 是各 \(A\)-模
+\(A/\pi^{m_i}A\) 的直和，故其长度为
+\[
+ m=\sum_{i=1}^{n}m_i.
+\]
+另一方面，\(\det(u)\) 是一个可逆元与 \(\pi^m\) 的乘积，故在这种情形下
+结论成立（Bourbaki，《代数学》第VII章§4第5目命题4之推论1）。
+
+\noindent II）\(A\) 是完备整环（维数为1）。这时已知（0，19.8.8，ii），
+\(A\) 有一个子环 \(B\)，它是离散赋值环，且 \(B\to A\) 是局部同态，
+并使 \(A\) 成为有限生成 \(B\)-模。这个 \(B\)-模显然无挠，因而是自由的
+（Bourbaki，《交换代数》第VI章§3第6目引理1）。以 \(M'\) 表示赋予
+\(B\)-模结构后的集合 \(M\)（它是自由的），以 \(u'\) 表示把 \(u\)
+看成 \(B\)-自同态所得的自同态。由 I）有
+\begin{equation}
+ \operatorname{long}_B(\operatorname{Coker}u')
+ =\operatorname{long}_B\bigl(B/(\det u')B\bigr).
+ \tag{21.10.17.5}
+\end{equation}
+而又有（Bourbaki，《代数学》第VIII章§12第2目命题7）
+\[
+ \det u'=N_{A/B}(\det u).
+\]
+因此，把（21.10.17.4）的情形 I）应用于自由 \(B\)-模 \(A\) 上的位似
+\[
+ x\longmapsto(\det u)x,
+\]
+得到
+\[
+ \operatorname{long}_B\bigl(B/(\det u')B\bigr)
+ =\operatorname{long}_B\bigl(A/(\det u)A\bigr).
+\]
+将它代入（21.10.17.5），再除以
+\([k(A):k(B)]\)，即 \(B\)-模 \(k(A)\) 的长度，就得到当前情形下的
+（21.10.17.4）。
+
+\noindent III）\(A\) 是完备环。还可以假设 \(\mathfrak m\notin
+\operatorname{Ass}(A)\)。事实上，\(\det(u)\) 是 \(A\) 的正则元；若
+\(\mathfrak m\in\operatorname{Ass}(A)\)，便有
+\(\det(u)\notin\mathfrak m\)，所以 \(\det(u)\) 可逆，\(u\) 是 \(M\) 的
+自同构，而（21.10.17.4）的两端均为零，公式显然成立。
+
+以下设 \(v\) 是环 \(R\) 上模 \(N\) 的一个自同态，且
+\(\operatorname{Ker}v\) 与 \(\operatorname{Coker}v\) 的长度均有限；置
+\[
+ \chi(N,v)=
+ \operatorname{long}_R(\operatorname{Ker}v)
+ -\operatorname{long}_R(\operatorname{Coker}v).
+\]
+应注意，对 \(v\) 的假设等价于复形
+\[
+ K^\bullet:0\longrightarrow N\xrightarrow{v}N\longrightarrow0
+\]
+的上同调模均有有限长度，而且
+\(\chi(N,v)=\chi(H^\bullet(K^\bullet))\)（0\textsubscript{III}，11.10）。
+由此可知，若 \(N',N,N''\) 是三个 \(R\)-模，并有行正合的交换图
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=2.5em]
+0\arrow[r]&N'\arrow[r,"r"]\arrow[d,"v'"']&
+N\arrow[r,"s"]\arrow[d,"v"]&
+N''\arrow[r]\arrow[d,"v''"]&0\\
+0\arrow[r]&N'\arrow[r,"r"]&N\arrow[r,"s"]&N''\arrow[r]&0,
+\end{tikzcd}
+\]
+并且 \(\chi(N,v),\chi(N',v')\) 和 \(\chi(N'',v'')\) 三者中有两个有定义，
+则第三个也有定义，且
+\begin{equation}
+ \chi(N,v)=\chi(N',v')+\chi(N'',v'').
+ \tag{21.10.17.6}
+\end{equation}
+这立即由上同调正合列得到。最后，若 \(N\) 是有限长度 \(R\)-模，则
+\(\chi(N,v)=0\)。
+
+使用这些记号，有下列引理。
+
+\egas{21.10.17.7}{引理}
+设 \(A\) 为维数1的诺特局部环，其极大理想 \(\mathfrak m\) 满足
+\(\mathfrak m\notin\operatorname{Ass}(A)\)；设
+\(\mathfrak p_i\;(1\leq i\leq n)\) 为 \(A\) 的极小素理想。设 \(M\)
+为有限秩自由 \(A\)-模，\(u\) 为 \(M\) 的自同态，并且
+\(\chi(M,u)\) 有定义。对每个 \(i\)，置
+\[
+ M_i=M\otimes_A(A/\mathfrak p_i),
+ \qquad u_i=u\otimes 1_{A/\mathfrak p_i}.
+\]
+若每个 \(\chi(M_i,u_i)\) 都有定义，则
+\begin{equation}
+ \chi(M,u)=
+ \sum_{i=1}^{n}\operatorname{long}(A_{\mathfrak p_i})
+ \chi(M_i,u_i).
+ \tag{21.10.17.8}
+\end{equation}
+
+\begin{proof}
+由于 \(\mathfrak m\notin\operatorname{Ass}(A)\)，可以取一个既约准素分解
+\[
+ (0)=\bigcap_{1\leq i\leq n}\mathfrak q_i,
+\]
+其中 \(\mathfrak q_i\) 对 \(1\leq i\leq n\) 是
+\(\mathfrak p_i\)-准素理想。若置
+\[
+ M'_i=M\otimes_A(A/\mathfrak q_i),
+\]
+就有 \(A\)-模的正合列
+\[
+ 0\longrightarrow M\longrightarrow
+ \bigoplus_i M'_i\longrightarrow M''\longrightarrow0,
+\]
+其中 \(M''\) 的长度有限。事实上，把上面的正合列在每个
+\(\mathfrak p_i\) 处局部化，便得到 \(M''_{\mathfrak p_i}=0\)：这是因为
+\[
+ (\mathfrak q_i)_{\mathfrak p_i}=0,
+ \qquad
+ (\mathfrak q_j)_{\mathfrak p_i}=A_{\mathfrak p_i}\quad(j\ne i)
+\]
+（Bourbaki，《交换代数》第IV章§2第4目命题6）；因而
+\[
+ (M'_i)_{\mathfrak p_i}=M_{\mathfrak p_i},
+ \qquad
+ (M'_j)_{\mathfrak p_i}=0\quad(j\ne i).
+\]
+所以 \(M''\) 的支集约化为 \(\mathfrak m\)，从而 \(M''\) 的长度有限
+（0，16.1.10）。若置
+\[
+ u'_i=u\otimes 1_{A/\mathfrak q_i},
+\]
+并以 \(u''\) 表示由 \(\bigoplus_i u'_i\) 过渡到商模而在 \(M''\) 上诱导的
+自同态，则由（21.10.17.6）得到
+\[
+ \chi(M,u)+\chi(M'',u'')=
+ \sum_{i=1}^{n}\chi(M'_i,u'_i).
+\]
+由于 \(M''\) 的长度有限，\(\chi(M'',u'')=0\)。故为证明
+（21.10.17.8），可以归结到 \(n=1\) 的情形。
+
+此时以 \(\mathfrak p\) 表示唯一的极小素理想；它就是 \(A\) 的幂零根。
+若
+\[
+ A_0=A/\mathfrak p,\qquad
+ M_0=M\otimes_AA_0,\qquad
+ u_0=u\otimes1_{A_0},
+\]
+则只须证明：若 \(\chi(M_0,u_0)\) 有定义，就有
+\begin{equation}
+ \chi(M,u)=
+ \operatorname{long}(A_{\mathfrak p})\chi(M_0,u_0).
+ \tag{21.10.17.9}
+\end{equation}
+
+设 \(\mathfrak n_j\;(0\leq j\leq r)\) 是 \(\mathfrak p\) 的“第 \(j\) 个
+符号幂”：对 \(1\leq j\leq r\)，它是 \(A_{\mathfrak p}\) 的理想
+\((\mathfrak pA_{\mathfrak p})^j\) 在 \(A\) 中的原像，并且
+\(\mathfrak n_0=A\)、\(\mathfrak n_r=0\)。置
+\[
+ M_j=\mathfrak n_jM/\mathfrak n_{j+1}M
+ \qquad(0\leq j\leq r-1),
+\]
+并以 \(v_j\) 表示由 \(u\) 限制到 \(\mathfrak n_jM\)，再过渡到商模而在
+\(M_j\) 上诱导的自同态。先证明每个 \(\chi(M_j,v_j)\) 都有定义，并且
+\begin{equation}
+ \chi(M,u)=\sum_j\chi(M_j,v_j).
+ \tag{21.10.17.10}
+\end{equation}
+第一项断言一旦成立，把（21.10.17.6）应用于每个正合列
+\[
+ 0\longrightarrow
+ \mathfrak n_jM/\mathfrak n_{j+1}M
+ \longrightarrow M/\mathfrak n_{j+1}M
+ \longrightarrow M/\mathfrak n_jM
+ \longrightarrow0
+\]
+就得到第二项断言。
+
+为证明第一项断言，设 \(m\) 是自由 \(A\)-模 \(M\) 的秩。则
+\(M_j\) 同构于 \((\mathfrak n_j/\mathfrak n_{j+1})^m\)；换言之，由于
+\(\mathfrak p\) 零化每个商
+\(\mathfrak n_j/\mathfrak n_{j+1}\)，\(M_j\) 是同构于
+\[
+ M_0\otimes_{A_0}
+ (\mathfrak n_j/\mathfrak n_{j+1})
+\]
+的 \(A_0\)-模。以 \(l_j\) 表示 \(A_0\)-模
+\(\mathfrak n_j/\mathfrak n_{j+1}\) 的秩。由于 \(A_0\) 的分式域
+\(K_0\) 是 \(A_{\mathfrak p}\) 的剩余域，\(l_j\) 也等于
+\(A_{\mathfrak p}\)-模
+\[
+ (\mathfrak pA_{\mathfrak p})^j/
+ (\mathfrak pA_{\mathfrak p})^{j+1}
+\]
+的长度。\(A_0\)-模 \(M_j\) 有一组生成元，其中包含
+\(M_j\otimes_{A_0}K_0\) 的一组基；因此存在 \(A_0\)-同态
+\[
+ w_j:M_0^{,l_j}\longrightarrow M_j,
+\]
+它在 \(A_0\) 的理想 \((0)\) 处的局部化是同构。所以
+\(\operatorname{Ker}(w_j)\) 与 \(\operatorname{Coker}(w_j)\) 的支集均约化为
+\(A_0\) 的极大理想 \(\mathfrak m/\mathfrak p\)；从而二者都是有限长度
+\(A_0\)-模（0，16.1.10）。按假设，\(\chi(M_0,u_0)\) 有定义，故
+\[
+ \chi(M_0^{,l_j},u_0^{,l_j})
+ =l_j\chi(M_0,u_0)
+\]
+也有定义。由（21.10.17.6）以及
+\(\operatorname{Ker}(w_j)\)、\(\operatorname{Coker}(w_j)\) 的有限长度，
+可知 \(\chi(M_j,v_j)\) 有定义，并且等于
+\(l_j\chi(M_0,u_0)\)。于是（21.10.17.10）给出
+\[
+ \chi(M,u)=\left(\sum_jl_j\right)\chi(M_0,u_0).
+\]
+根据前面的说明，\(\sum_jl_j\) 正是 \(A_{\mathfrak p}\) 的长度，这就证明了
+引理（21.10.17.7）。
+\end{proof}
+
+现在设 \(A\) 是完备环且
+\(\mathfrak m\notin\operatorname{Ass}(A)\)，来应用这个引理。若 \(u\)
+是单射，则在该引理的记号下，各 \(u_i\) 也是单射。事实上，这时
+\(\det u\) 是 \(A\) 的正则元，因而不属于任何 \(\mathfrak p_i\)；所以它在
+整环 \(A/\mathfrak p_i\) 中的像 \(\det u_i\) 非零，这就证明了 \(u_i\)
+是单射。由于 \(\operatorname{Coker}(u_i)\) 是
+\(\operatorname{Coker}(u)\) 的像，它也有有限长度，故每个
+\(\chi(M_i,u_i)\) 都有定义；因而（21.10.17.8）成立。
+
+另一方面，由于 \(\det(u)\) 是 \(A\) 的正则元，它不属于任何
+\(\mathfrak p_i\) 中；所以理想 \((\det u)A\) 是
+\(\mathfrak m\)-准素的，而商 \(A/(\det u)A\) 的长度有限。把上述同样的
+论证应用于 \(A\) 上的单射位似
+\[
+ t:\xi\longmapsto(\det u)\xi
+\]
+及其在各 \(A/\mathfrak p_i\) 上的像 \(t_i=\det u_i\)，便有
+\[
+ \chi(A,t)=
+ \sum_i\operatorname{long}(A_{\mathfrak p_i})
+ \chi(A/\mathfrak p_i,t_i).
+\]
+然而各环 \(A/\mathfrak p_i\) 都是完备整环；把 II）的结果应用于每一个
+这样的环，便再次得到 \(M,u\) 的关系（21.10.17.4）。
+
+\noindent IV）一般情形。置
+\[
+ A'=\widehat A,\qquad
+ M'=M\otimes_AA',\qquad
+ u'=u\otimes1_{A'}.
+\]
+有 \(\det(u')=\det(u)\)，并且由平坦性，
+\[
+ \operatorname{Coker}(u')
+ =\operatorname{Coker}(u)\otimes_AA',
+ \qquad
+ A'/(\det u)A'
+ =\bigl(A/(\det u)A\bigr)\otimes_AA'.
+\]
+由 III），公式（21.10.17.4）对 \(A',u'\) 成立；再由（4.7.1），它也对
+\(A,u\) 成立。
+\end{proof}
+
+这就完成了（21.10.17）的证明。
+\end{proof}
