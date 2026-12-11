@@ -1,0 +1,172 @@
+% EGA IV.4，原印317--319页／PDF物理316--318页。
+\begingroup
+
+\egas{21.13.9}{例}
+（i）由（21.13.8），诺特旁析因局部环的维数必至少为 $2$；换言之，维数至多为 $1$ 的诺特局部环不是旁析因的。
+
+（ii）维数至少为 $2$ 的诺特析因局部环 $A$ 是旁析因的；这由（21.13.8）和（21.6.14）得到。
+
+（iii）若 $A$ 是维数至少为 $3$ 的诺特旁析因局部环，则它未必正规，甚至未必约化。考虑维数至少为 $3$ 的正则局部环 $B$，并令
+\[
+ A=D_B(B)\qquad(0,\,18.2.3),
+\]
+它同构于 $B[T]/(T^2)$；立即可见
+\[
+ \prof(A)=\prof(B)=\dim(B)\geq3.
+\]
+因此，沿用（21.13.8）的记号，为证明 $A$ 旁析因，只须证明 $\operatorname{Pic}(U)=0$。设 $\mathfrak J$ 为增广 $A\to B$ 的核；则 $\mathfrak J^2=0$，而且 $\mathfrak J$ 作为 $B$-模同构于 $B$。由于
+\[
+ B=A/\mathfrak J,
+\]
+$X=\operatorname{Spec}(A)$ 与 $X_0=\operatorname{Spec}(B)$ 具有相同的底层空间。若 $\mathscr J=\widetilde{\mathfrak J}$，则 $X_0$ 是由 $\mathscr J$ 定义的闭子概形；以 $U_0$ 表示 $X_0$ 在开集 $U$ 上诱导的子预概形。对每个 $z\in\mathfrak J$，置 $\varphi(z)=1+z$；因为 $(1+z)(1-z)=1$，所以 $1+z$ 在 $A$ 中可逆，而 $\varphi(\mathfrak J)$ 是乘法群的典范满同态 $A^*\to B^*$ 的核。换言之，有交换群正合列
+\[
+ 0\longrightarrow\mathfrak J\xrightarrow{\ \varphi\ }A^*
+ \longrightarrow B^*\longrightarrow1
+\]
+（后三个群采用乘法，前两个群采用加法）。同理，对每个 $t\in A$，有正合列
+\[
+ 0\longrightarrow\mathfrak J_t\xrightarrow{\ \varphi_t\ }(A_t)^*
+ \longrightarrow(B_{t_0})^*\longrightarrow1,
+\]
+其中 $t_0$ 表示 $t$ 在 $B$ 中的像，因为 $B_{t_0}=A_t/\mathfrak J_t$。换言之，在拓扑空间 $X$ 上有交换群层正合列
+\[
+ 0\longrightarrow\mathscr J\xrightarrow{\ u\ }\OO_X^*
+ \longrightarrow\OO_{X_0}^*\longrightarrow1,
+\]
+因而限制到开集 $U$，得到正合列
+\[
+ 0\longrightarrow\mathscr J|U\longrightarrow\OO_U^*
+ \longrightarrow\OO_{U_0}^*\longrightarrow1.
+\]
+由上同调正合列，得到正合列
+\begin{equation}
+ H^1(U,\mathscr J)\longrightarrow H^1(U,\OO_U^*)
+ \xrightarrow{\ u_1\ }H^1(U,\OO_{U_0}^*).
+ \tag{21.13.9.1}
+\end{equation}
+但因 $\mathfrak J$ 是同构于 $B$ 的 $B$-模，故
+\[
+ H^1(U,\mathscr J)=H^1(U_0,\OO_{U_0})=0;
+\]
+最后一个等式由 $\prof(B)\geq3$ 及第三章第三分册的结果得到（亦见 [41，III，例 III-1]）。另一方面，因为 $B$ 析因，故
+\[
+ H^1(U,\OO_{U_0}^*)=\operatorname{Pic}(U_0)=0.
+\]
+于是从上述正合列确实得到
+\[
+ \operatorname{Pic}(U)=H^1(U,\OO_U^*)=0.
+\]
+
+（iv）还存在维数为 $3$、整、整闭且旁析因而非析因的诺特局部环。事实上，设 $B$ 是维数至少为 $2$、完备、整且整闭而非析因的诺特局部环；例如，可取整代数
+\[
+ k[U,V,W]/(W^2-UV)
+\]
+在 $(U)+(V)+(W)$ 的像理想处的局部环之完备化。由以后将见到的（21.14.2），$B$ 上关于 $T$ 的形式幂级数局部环
+\[
+ A=B[[T]]
+\]
+是旁析因的；但它不是析因的，否则由下面的（21.13.12），$B$ 也会是析因的。
+
+（v）可以证明，维数至少为 $4$ 的绝对完全交局部环（19.3.1）是旁析因的（参见 [41，XI，3.13（i）]）。
+
+\begingroup\small
+（vi）我们已经看到（附注（ii）），每个维数为 $2$ 的诺特析因局部环 $A$ 都是旁析因的。然而，也存在维数为 $2$、旁析因而非析因的诺特局部环。可以证明：维数为 $2$ 的诺特局部环 $A$ 旁析因而非析因的充要条件是它满足下列三个条件：
+
+\noindent $1^\circ$ $A$ 是 Cohen--Macaulay 环（换言之，$\prof(A)=2$）。
+
+\noindent $2^\circ$ $A$ 是整环；若 $A'$ 是它的整闭包，则 $A'$ 析因且为有限 $A$-代数。
+
+\noindent $3^\circ$ 设 $\mathfrak J$ 为 $A$ 在 $A'$ 中的导子（即 $A$-模 $A'/A$ 的零化子，也就是 $A'$ 中包含于 $A$ 的最大理想）；置
+\[
+ B=A/\mathfrak J,\qquad B'=A'/\mathfrak J.
+\]
+则 $\dim(B)=1$（这蕴含 $A'\ne A$，换言之，$A$ 不整闭），并且典范映射
+\[
+ \operatorname{Div}(B)\longrightarrow\operatorname{Div}(B')
+\]
+（21.4.5）为满射。
+
+还可以证明，这些条件蕴含下述性质：
+
+\noindent $4^\circ$ 环 $B'$ 是约化的（从而它的子环 $B\subset B'$ 更是约化的），并且态射
+\[
+ \operatorname{Spec}(B')\longrightarrow\operatorname{Spec}(B)
+\]
+为双射。
+
+若置
+\[
+ X=\operatorname{Spec}(A),\quad X'=\operatorname{Spec}(A'),\quad
+ Y=\operatorname{Spec}(B),\quad Y'=\operatorname{Spec}(B'),
+\]
+于是 $Y$（相应地，$Y'$）由 $A$（相应地，$A'$）的理想 $\mathfrak J$ 定义；则结构态射 $f:X'\to X$ 把 $X'-Y'$ 同构地映到 $X-Y$ 上（Bourbaki，《交换代数》，第五章，§1，第5目，命题16的推论5）。因此由 $4^\circ$ 可见，$f$ 是双射；换言之，$X$ 是单支预概形（6.15.1）（特别地，$A'$ 是诺特局部环）；一般说来，$X$ 并非几何单支。维数为 $1$ 的空间 $Y$ 由 $X$ 的闭点 $x$ 及 $Y$ 的极大点 $y_i$（$1\leq i\leq r$）组成，而 $Y'$ 中位于 $y_i$ 上方的唯一点 $y_i'$ 也是 $Y'$ 的极大点。由于 $B$ 与 $B'$ 约化，由此得到
+\[
+ \mathfrak m_z\OO_{X',z'}=\mathfrak m_{z'}
+\]
+对 $z=y_i$、$z'=y_i'$ 成立。对 $z\notin Y$ 及 $f^{-1}(z)$ 的唯一点 $z'$，这个关系也显然成立；故它对每个 $z\in U=X-\{x\}$ 及 $f^{-1}(z)$ 的唯一点 $z'$ 都成立。特别地，若环 $A$ 的特征为 $0$（0，21.1.1），则 $U'$ 在 $U$ 上非分歧（但一般并不平展）。
+
+这里只证明上述条件 $1^\circ$、$2^\circ$、$3^\circ$ 足以推出 $A$ 旁析因。事实上，由条件 $1^\circ$ 和（21.13.8），只须证明 $\operatorname{Pic}(U)=0$。
+
+由 $2^\circ$，$A'$ 析因，故 $\operatorname{Pic}(U')=0$；再由（21.8.5，（iii））得到正合列
+\[
+ 1\longrightarrow
+ \left(\prod_{s\in S}\OO_{U',s}^*/\OO_{U,s}^*\right)
+ \Big/\operatorname{Im}\Gamma(U',\OO_{U'}^*)
+ \longrightarrow\operatorname{Pic}(U)
+ \longrightarrow\operatorname{Pic}(U')\longrightarrow0.
+\]
+所以只须证明这个正合列的第二项仅含中性元；这里取 $S$ 为 $y_i$（$1\leq i\leq r$）的集合，并注意此处
+\[
+ \OO'_X=f_*(\OO_{X'})
+\]
+是对应于 $\OO_X$-代数 $\widetilde{A'}$ 的层。设 $\mathfrak p_i$、$\mathfrak p_i'$ 分别为 $A$、$A'$ 中对应于点 $y_i$、$y_i'$ 的素理想，并注意 $\mathfrak p_i'\cap A=\mathfrak p_i$。对每个 $i$，给定 $A'_{\mathfrak p_i'}$ 中的可逆元 $a_i'/s_i$，其中 $a_i'\in A'$、$s_i\notin\mathfrak p_i'$。由于只须考察商群
+\[
+ A_{\mathfrak p_i'}^{\prime *}/A_{\mathfrak p_i}^*,
+\]
+可设每个 $s_i=1$。令 $b_i'\in B'=A'/\mathfrak J$ 为 $a_i'$ 的典范像；于是 $b_i'/1$ 是
+\[
+ k(y_i)=\OO_{Y',y_i'}
+\]
+中的非零元。由各 $y_i$ 组成的集合 $U\cap Y$ 是 $Y$ 中形如 $D(t)$ 的仿射开集，其中 $t\in\mathfrak m$，$\mathfrak m$ 为 $A$ 的极大理想。因此存在可逆元 $b'\in B_t'$，使各 $b_i'/1$ 都是它的典范像。由于 $t$ 在整环 $A'$ 中是正则元，可设
+\[
+ b'=b''/t^m,
+\]
+其中 $b''\in B'$ 可逆。取 $b''$ 的代表元 $a''\in A'$；它必然可逆。于是 $a'=a''/t^m$ 在 $A_t'$ 中可逆；而且对每个 $i$，有
+\[
+ u_i=a''-a_i't^m\in\mathfrak J,
+\]
+从而
+\[
+ t^m a_i'=a''-u_i=a''(1-a''^{-1}u_i).
+\]
+但是 $a''^{-1}u_i\in\mathfrak J\subset\mathfrak m$，所以 $1-a''^{-1}u_i$ 是 $A$ 的可逆元；故 $a'$ 与 $a_i'$ 在
+\[
+ A_{\mathfrak p_i'}^{\prime *}/A_{\mathfrak p_i}^*
+\]
+中的类相同，证明完成。
+
+为得到一个由此法构造的、维数为 $2$ 且非析因的旁析因环的具体例子，考虑
+\[
+ E=\mathbf R[[U,V]]/(U^2+V^2),
+\]
+其整闭包 $E'$ 可与 $\mathbf C[[U]]$ 等同（6.15.11）。若置 $A=E[[T]]$，则 $A$ 的整闭包为
+\[
+ A'=E'[[T]]
+\]
+（Bourbaki，《交换代数》，第五章，§1，第4目，命题14）。立即可验，$E$ 在 $E'$ 中的导子是 $E$ 的极大理想 $\mathfrak n$，故 $A$ 在 $A'$ 中的导子 $\mathfrak J$ 是 $\mathfrak n[[T]]$，并且
+\[
+ B=A/\mathfrak J\simeq\mathbf R[[T]],\qquad
+ B'=A'/\mathfrak J\simeq\mathbf C[[T]].
+\]
+于是上述条件 $1^\circ$、$2^\circ$、$3^\circ$ 显然都成立，但 $A$ 甚至不是整闭的。
+
+还可改变这个例子：读者不难看出，若 $k$ 是代数闭域，把环
+\[
+ k[U,V,W]/(U^2-WV^2)
+\]
+在由 $U,V,W$ 的像生成的极大理想处局部化所得的环 $A$，也满足上述条件 $1^\circ$、$2^\circ$、$3^\circ$。
+
+这三个条件或许甚至蕴含每个环 $B'/\mathfrak p_i'$ 都是离散赋值环；若果如此，$A'$ 甚至会是正则环。
+\endgroup
+
+\endgroup

@@ -1,0 +1,252 @@
+% EGA IV.4，原印289--293页／PDF物理288--292页。
+\subsection{正余维1循环的逆像与直像}
+
+在以后讨论相交理论的一章中，将系统展开循环的逆像和直像概念。本目只在若干有用的特殊情形中定义这些概念；对于正余维1循环，定义的选择使其与除子的相应定义（21.4和21.5）相容，这里要考虑（21.6）所定义的同态 \(\operatorname{cyc}\)。
+
+\egap{21.10.1}
+设 \(X,X'\) 为两个局部诺特预概形，\(f:X'\to X\) 为态射，\(T\) 为 \(X\) 的一个子集。假设 \(X'\) 的每个极大点经 \(f\) 的像都是 \(X\) 的极大点，并且对每个
+\[
+ x'\in X'^{(1)}
+ \quad\text{（即 }\dim(\OO_{X',x'})=1\text{）},
+\]
+令 \(x=f(x')\)，则下列三个条件之一成立：
+
+\noindent（i）\(x\notin T\)；
+
+\noindent（ii）\(x\in X^{(1)}\)，且 \(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模；
+
+\noindent（iii）环 \(\OO_{X,x}\) 是析因环，且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)。
+
+在这些条件下，对 \(X\) 上支集包含于 \(T\) 的任一正余维1循环 \(Z\)，我们要定义正余维1循环
+\[
+ Z'=f^*(Z),
+\]
+使 \(Z\mapsto f^*(Z)\) 成为有序群同态：其定义域是 \(\mathscr Z^1(X)\) 中由支集包含于 \(T\) 的循环所成的子群，值域是有序群 \(\mathscr Z^1(X')\)。为此，写成
+\begin{equation}
+ Z=\sum_{x\in T\cap X^{(1)}}n_x\,\overline{\{x\}},
+ \tag{21.10.1.1}
+\end{equation}
+其中满足 \(n_x\ne0\) 的 \(x\in T\cap X^{(1)}\) 所成的族局部有限。对每个 \(x'\in X'^{(1)}\)，令 \(x=f(x')\)，如下定义整数 \(n_{x'}\)：
+
+\noindent \(1^\circ\) 若 \(x\notin T\)，取 \(n_{x'}=0\)；
+
+\noindent \(2^\circ\) 若 \(x\in X^{(1)}\)，且 \(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模，则由（6.1.1）
+\[
+ \dim\bigl(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\bigr)=0.
+\]
+换言之，\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 是有限长度的 \(\OO_{X',x'}\)-模；记其长度为 \(\lambda_{x'}\)，并取
+\[
+ n_{x'}=\lambda_{x'}n_x;
+\]
+
+\noindent \(3^\circ\) 若 \(\OO_{X,x}\) 是析因环，且
+\(\mathfrak m_x\notin\operatorname{Ass}(\OO_{X',x'})\)，则由（21.6.9），典范同态
+\[
+ \operatorname{cyc}:\operatorname{Div}(\OO_{X,x})
+ \longrightarrow\mathscr Z^1(\operatorname{Spec}(\OO_{X,x}))
+\]
+是双射。另一方面，由于
+\(\dim(\OO_{X',x'})=1\) 且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)，
+\(\operatorname{Ass}(\OO_{X',x'})\) 只由
+\(\operatorname{Spec}(\OO_{X',x'})\) 的极大点组成；故关于 \(f\) 的假设给出
+\[
+ f\bigl(\operatorname{Ass}(\OO_{X',x'})\bigr)
+ \subset\operatorname{Ass}(\OO_{X,x}).
+\]
+由（21.4.5，ii），同态
+\[
+ f^*:\operatorname{Div}(\OO_{X,x})
+ \longrightarrow\operatorname{Div}(\OO_{X',x'})
+\]
+有定义。最后，\(x'\) 是 \(\operatorname{Spec}(\OO_{X',x'})\) 的唯一闭点，故
+\(\mathscr Z^1(\operatorname{Spec}(\OO_{X',x'}))\) 典范同构于 \(\mathbf Z\)。因此有典范复合同态
+\begin{equation}
+\begin{tikzcd}[column sep=0.70em]
+ \mathscr Z^1(\operatorname{Spec}(\OO_{X,x}))
+ \arrow[r,"\operatorname{cyc}^{-1}","\sim"']&
+ \operatorname{Div}(\OO_{X,x})
+ \arrow[r,"f^*"]&
+ \operatorname{Div}(\OO_{X',x'})
+ \arrow[r,"\operatorname{cyc}"]&
+ \mathscr Z^1(\operatorname{Spec}(\OO_{X',x'}))
+ \arrow[r,"\sim"]&\mathbf Z .
+\end{tikzcd}
+\tag{21.10.1.2}
+\end{equation}
+若 \(Z_x\) 是 \(\operatorname{Spec}(\OO_{X,x})\) 上的循环
+\[
+ Z_x=\sum_{y\in\operatorname{Spec}(\OO_{X,x})\cap X^{(1)}}
+ n_y\bigl(\overline{\{y\}}\cap\operatorname{Spec}(\OO_{X,x})\bigr),
+\]
+则取 \(n_{x'}\) 为 \(Z_x\) 经同态（21.10.1.2）的像。
+
+\egap{21.10.2}
+我们要证明：
+
+\noindent A）当（21.10.1）的 \(1^\circ,2^\circ,3^\circ\) 中有两个条件同时成立时，\(n_{x'}\) 的相应取值相同；
+
+\noindent B）满足 \(n_{x'}\ne0\) 的 \(x'\in X'^{(1)}\) 所成的集合在 \(X'\) 中局部有限。
+
+先证明 A）。假设 \(x\notin T\)，而 \(x\) 又满足（21.10.1）的条件 \(2^\circ\) 或 \(3^\circ\)。这时 \(n_x=0\)；在情形 \(2^\circ\) 中有 \(n_{x'}=0\)，在情形 \(3^\circ\) 中则因
+\(\operatorname{Supp}(Z)\subset T\) 而有 \(Z_x=0\)，故仍有 \(n_{x'}=0\)。只余同时处于情形 \(2^\circ\) 与 \(3^\circ\) 的情形。由于
+\(\dim(\OO_{X,x})=1\)，\(\OO_{X,x}\) 是离散赋值环。若 \(t\) 是该环的一个素元，则 \(Z_x\) 所对应的除子是
+\(\operatorname{div}(t^{n_x})\in\operatorname{Div}(\OO_{X,x})\)，其在
+\(\operatorname{Div}(\OO_{X',x'})\) 中的像是 \(t'^{\,n_x}\) 的除子，其中 \(t'\) 是 \(t\) 在 \(\OO_{X',x'}\) 中的像（它是正则元）。显然只须考虑 \(n_x=1\) 的情形；这时定义（21.6.5.1）表明，\(Z_x\) 经（21.10.1.2）的像为数 \(\lambda_{x'}\)，从而证明了 A）。\transnote{原印在本句及（21.10.4）证明的相应处均引作（21.10.1.1）；但那里所用的是从局部循环到整数的复合同态，故本译文依上下文改为（21.10.1.2）。}
+
+现证明 B）。置
+\[
+ T_0=\operatorname{Supp}(Z)\subset T,\qquad
+ T'_0=f^{-1}(T_0).
+\]
+只须证明 \(n_{x'}\ne0\) 蕴含 \(x'\) 属于 \(T'_0\) 的极大点集；后者在 \(X'\) 中局部有限。显然必有 \(x'\in T'_0\)。若 \(x'\) 不是闭集 \(T'_0\) 的极大点，则 \(T'_0\) 中存在 \(x'\) 的一个不同于 \(x'\) 的一般化 \(y'\)。由于 \(x'\in X'^{(1)}\)，\(y'\) 必为 \(X'\) 的极大点；于是由假设，\(y=f(y')\) 是 \(X\) 的极大点。但 \(y\in T_0\)，而 \(T_0\) 在 \(X\) 中纯为余维1，这是矛盾。
+
+\egap{21.10.3}
+现在可以置
+\[
+ f^*(Z)=\sum_{x'\in X'^{(1)}}n_{x'}\,\overline{\{x'\}},
+\]
+右端之和由（21.10.2）所证是有意义的。称正余维1循环 \(f^*(Z)\) 为 \(Z\) 经 \(f\) 的逆像。按此定义的映射 \(f^*\) 显然是有序群同态。
+
+此外，若 \(U\) 是 \(X\) 的开集，\(V\) 是 \(X'\) 的开集，满足 \(f(V)\subset U\)，而
+\(f':V\to U\) 是 \(f\) 的限制，则由定义立即有
+\begin{equation}
+ f'^*(Z|U)=f^*(Z)|V.
+ \tag{21.10.3.1}
+\end{equation}
+以 \(\Gamma_T(\mathscr Z_X^1)\) 表示 \(\mathscr Z_X^1\) 中支集包含于 \(T\) 的最大交换群子层。由（21.10.3.1），刚才定义的映射
+\[
+ \Gamma\bigl(U,\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow\Gamma(V,\mathscr Z_{X'}^1)
+\]
+定义 \(X'\) 上有序交换群层的同态
+\[
+ \psi^*\bigl(\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow\mathscr Z_{X'}^1,
+\]
+其中 \(\psi\) 是态射 \(f\) 的底层连续映射。
+
+\egas{21.10.4}{命题}
+假设（21.10.1）的条件成立。则对 \(X\) 上每个满足
+\(\operatorname{Supp}(D)\subset T\) 且 \(f^*(D)\) 有定义（21.4.2）的除子 \(D\)，有
+\begin{equation}
+ \operatorname{cyc}(f^*(D))=f^*(\operatorname{cyc}(D)).
+ \tag{21.10.4.1}
+\end{equation}
+
+问题关于 \(X\) 是局部的，故可限于
+\(X=\operatorname{Spec}(A)\) 为仿射的情形；这时
+\[
+ D=\operatorname{div}(t),
+\]
+其中 \(t\) 是 \(A\) 中正则但不可逆的元素，并且子预概形 \(Y(D)\)（21.2.12）只有一个极大点 \(y\)，从而
+\[
+ \operatorname{cyc}(D)=n_y\,\overline{\{y\}},
+\]
+其中 \(n_y\) 是 \(\OO_{X,y}/t_y\OO_{X,y}\) 的长度（21.6.5.1）。在（21.10.2，B）的证明中已经看到，满足
+\[
+ \operatorname{mult}_{x'}\bigl(f^*(\operatorname{cyc}(D))\bigr)\ne0
+\]
+的 \(x'\in X'\) 是 \(f^{-1}(\overline{\{y\}})\) 的极大点。若 \(x'\) 处于（21.10.1）的情形 \(3^\circ\)，则等式（21.10.4.1）两端在 \(x'\) 的重数相等，直接来自用同态（21.10.1.2）对 \(n_{x'}\) 的定义。反之，假设 \(x'\) 处于（21.10.1）的情形 \(2^\circ\)，并置 \(x=f(x')\)。由于
+\[
+ x\in X^{(1)}\cap\overline{\{y\}},
+\]
+必有 \(x=y\)。
+
+现注意
+\[
+ f^*(D)=\operatorname{div}(t'),
+\]
+其中 \(t'\) 是 \(t\) 在 \(\Gamma(X',\OO_{X'})\) 中的像，并且
+\[
+ Y(f^*(D))=f^{-1}(Y(D)).
+\]
+因此，\(f^*(D)\) 在 \(x'\) 的重数是
+\[
+ n_{x'}=\operatorname{long}_{\OO_{X',x'}}
+ \bigl(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\bigr).
+\]
+又因
+\[
+ \OO_{X',x'}/t'_{x'}\OO_{X',x'}
+ =(\OO_{X,y}/t_y\OO_{X,y})\otimes_{\OO_{X,y}}\OO_{X',x'},
+\]
+由（4.7.1）得到 \(n_{x'}=\lambda_{x'}n_y\)。故等式（21.10.4.1）两端在 \(x'\) 的重数仍相等，证明完毕。
+
+\egap{21.10.5}
+现假设 \(f:X'\to X\) 是局部诺特预概形的态射，把 \(X'\) 的每个极大点变为 \(X\) 的极大点；并假设对 \(X\) 的每个稀疏闭子集 \(T\)，\(f\) 都满足（21.10.1）的条件。这又等价于：对每个 \(x'\in X'^{(1)}\)，令 \(x=f(x')\)，则或者 \(x\) 是 \(X\) 的极大点，或者 \(x'\) 满足（21.10.1）的条件（ii）或（iii）。
+
+考虑到每个正余维1循环在 \(X\) 中都有稀疏支集，可知对 \(X\) 上每个正余维1循环 \(Z\)，\(f^*(Z)\) 都有定义。由（21.10.3.1），由此定义了有序交换群层的同态
+\[
+ \psi^*(\mathscr Z_X^1)\longrightarrow\mathscr Z_{X'}^1.
+\]
+若再对 \(X\) 上每个除子 \(D\)，\(f^*(D)\) 都有定义（21.4.5），则 \(D\) 的支集在 \(X\) 中稀疏（21.6.6），所以（21.10.4）适用，并且等式（21.10.4.1）对 \(X\) 上每个除子 \(D\) 成立。特别地：
+
+\egas{21.10.6}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，\(f:X'\to X\) 为平坦态射。则对 \(X\) 上每个正余维1循环 \(Z\)，\(f^*(Z)\) 都有定义；对 \(X\) 上每个除子 \(D\)，\(f^*(D)\) 都有定义；并且等式（21.10.4.1）成立。
+
+事实上，若 \(x'\in X'^{(1)}\)，且 \(x=f(x')\) 不是极大点，则由（6.1.1）必有 \(x\in X^{(1)}\)，因而处于（21.10.1）的情形（ii）。结合（21.4.5）和（2.3.4），可应用（21.10.5）。
+
+\egas{21.10.7}{附注}
+对 \(X\) 上每个正余维1循环 \(Z\)，\(f^*(Z)\) 都存在这一结论，只须假设 \(f\) 在 \(X'\) 中余维 \(\leq1\) 的各点 \(x'\) 处平坦（即满足 \(\dim(\OO_{X',x'})\leq1\)）。事实上，对 \(X'\) 的任一极大点 \(x'\)，由（6.1.1），\(x=f(x')\) 是 \(X\) 的极大点，因为
+\[
+ \dim(\OO_{X,x})\leq\dim(\OO_{X',x'})=0.
+\]
+同样，若 \(x'\in X'^{(1)}\)，则由（6.1.1），\(x=f(x')\) 或为极大点，或属于 \(X^{(1)}\)；故仍可应用（21.10.5）。
+
+\egas{21.10.8}{命题}
+设 \(X,X',X''\) 为三个局部诺特预概形，
+\[
+ f:X'\to X,\qquad g:X''\to X'
+\]
+为两个态射。假设 \(f\)（相应地 \(g\)）在 \(X'\)（相应地 \(X''\)）中余维 \(\leq1\) 的每一点处平坦。则 \(f\circ g\) 在 \(X''\) 中余维 \(\leq1\) 的每一点处平坦；并且对 \(X\) 上任意正余维1循环 \(Z\)，有
+\[
+ (f\circ g)^*(Z)=g^*(f^*(Z)).
+\]
+
+第一项断言由（6.1.1）和（2.1.6）得到。第二项来自如下事实：\(f\)（相应地 \(g\)、\(f\circ g\)）把 \(X'\)（相应地 \(X''\)、\(X''\)）的极大点变为 \(X\)（相应地 \(X'\)、\(X\)）的极大点；并且若
+\[
+ x''\in X''^{(1)},\qquad x'=g(x'')\in X'^{(1)},\qquad
+ x=f(x')\in X^{(1)},
+\]
+则
+\[
+\begin{aligned}
+ \operatorname{long}\bigl(\OO_{X'',x''}/\mathfrak m_x\OO_{X'',x''}\bigr)
+ &=
+ \operatorname{long}\bigl(\OO_{X'',x''}/\mathfrak m_{x'}\OO_{X'',x''}\bigr)\\
+ &\quad{}\cdot
+ \operatorname{long}\bigl(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\bigr).
+\end{aligned}
+\]
+事实上，置
+\[
+ A=\OO_{X,x},\quad A'=\OO_{X',x'},\quad A''=\OO_{X'',x''},
+ \qquad\mathfrak m=\mathfrak m_x,\quad\mathfrak m'=\mathfrak m_{x'},
+\]
+则
+\[
+ A''/\mathfrak mA''
+ =(A'/\mathfrak mA')\otimes_{A'}A'',
+\]
+而公式
+\[
+ \operatorname{long}_{A''}(A''/\mathfrak mA'')
+ =
+ \operatorname{long}_{A'}(A'/\mathfrak mA')\,
+ \operatorname{long}_{A''}(A''/\mathfrak m'A'')
+\]
+由（4.7.1）以及 \(A''\) 在 \(A'\) 上平坦的假设得到。
+
+\egap{21.10.9}
+设 \(X\) 为局部诺特预概形，\(A\) 为按加法记号书写的交换群，因而把它看成 \(\mathbf Z\)-模。仍以 \(\mathbf Z\) 和 \(A\) 表示 \(X\) 上分别与常值预层 \(\mathbf Z\) 和 \(A\) 相伴的单层（\(C_{\mathrm I}\)，3.6）。称交换群层
+\[
+ \mathscr Z_X^1\otimes_{\mathbf Z}A
+\]
+为以 \(A\) 为系数的正余维1循环芽层。若 \(A=\mathbf Q\)，则称其在 \(X\) 上的截面为有理系数正余维1循环。由于 \(\mathscr Z_X^1\) 的纤维是无挠 \(\mathbf Z\)-模（21.6.3），典范同态
+\[
+ \mathscr Z_X^1\longrightarrow
+ \mathscr Z_X^1\otimes_{\mathbf Z}\mathbf Q
+\]
+是单射，故正余维1循环可等同于有理系数正余维1循环。

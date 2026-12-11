@@ -1,0 +1,138 @@
+% EGA IV.4，原印313--315页／PDF物理312--314页。
+\begingroup
+
+\subsection{旁析因偶与旁析因局部环}
+
+\egas{21.13.1}{定义}
+设 $X$ 为加环空间，$Y$ 为 $X$ 的闭子集，$U=X-Y$。若对 $X$ 的每个开集 $V$，从可逆 $\OO_V$-模范畴到可逆 $\OO_{U\cap V}$-模范畴的限制函子
+\[
+ \mathcal L\longmapsto\mathcal L|_{U\cap V}
+\]
+是范畴等价，则称偶 $(X,Y)$ 是\emph{旁析因的}。
+
+因此，偶 $(X,Y)$ 是旁析因的，意指对 $X$ 的每个开集 $V$，下列条件都成立：
+
+\noindent $1^\circ$ 函子 $\mathcal L\mapsto\mathcal L|_{U\cap V}$ 是全忠实的；换言之，对两个可逆 $\OO_V$-模 $\mathcal L,\mathcal L'$，限制映射
+\[
+ \Hom_{\OO_V}(\mathcal L,\mathcal L')\longrightarrow
+ \Hom_{\OO_{U\cap V}}
+ \bigl(\mathcal L|_{U\cap V},\mathcal L'|_{U\cap V}\bigr)
+\]
+是双射；
+
+\noindent $2^\circ$ 函子 $\mathcal L\mapsto\mathcal L|_{U\cap V}$ 是本质满射的；换言之，对每个可逆 $\OO_{U\cap V}$-模 $\mathcal L_0$，存在可逆 $\OO_V$-模 $\mathcal L$，使 $\mathcal L_0$ 同构于 $\mathcal L|_{U\cap V}$。这也可表述为典范同态（21.3.2.4）
+\[
+ \operatorname{Pic}(V)\longrightarrow\operatorname{Pic}(U\cap V)
+\]
+是满射。
+
+\egas{21.13.2}{引理}
+设 $f:X'\to X$ 为加环空间的态射；对 $X$ 的每个开集 $V$，以
+\[
+ f_V:f^{-1}(V)\longrightarrow V
+\]
+表示 $f$ 的限制。下列条件等价：
+
+\noindent a）对 $X$ 的每个开集 $V$，从有限秩局部自由 $\OO_V$-模范畴到有限秩局部自由 $\OO_{f^{-1}(V)}$-模范畴的函子
+\[
+ \mathcal E\longmapsto f_V^*(\mathcal E)
+\]
+是忠实的（分别地，全忠实的）。
+
+\noindent a$'$）对 $X$ 的每个开集 $V$，从秩 $1$ 局部自由 $\OO_V$-模范畴到秩 $1$ 局部自由 $\OO_{f^{-1}(V)}$-模范畴的函子
+\[
+ \mathcal L\longmapsto f_V^*(\mathcal L)
+\]
+是忠实的（分别地，全忠实的）。
+
+\noindent b）对 $X$ 的每个开集 $V$ 及每个有限秩局部自由 $\OO_V$-模 $\mathcal E$，典范同态（$0_{\rm I}$，4.4.3.2）
+\[
+ \mathcal E\longrightarrow(f_V)_*\bigl(f_V^*(\mathcal E)\bigr)
+\]
+是单态射（分别地，同构）。
+
+\noindent b$'$）典范同态
+\[
+ \OO_X\longrightarrow f_*(\OO_{X'})
+\]
+是单态射（分别地，同构）。
+
+假设典范同态 $\OO_X\to f_*(\OO_{X'})$ 为双射。则一个有限秩局部自由 $\OO_{X'}$-模 $\mathcal E'$ 同构于形如 $f^*(\mathcal E)$ 的 $\OO_{X'}$-模（其中 $\mathcal E$ 是有限秩局部自由 $\OO_X$-模）的充要条件是下列两项同时成立：
+
+\noindent（i）$f_*(\mathcal E')$ 是局部自由 $\OO_X$-模；
+
+\noindent（ii）典范同态（$0_{\rm I}$，4.4.3.3）
+\[
+ f^*\bigl(f_*(\mathcal E')\bigr)\longrightarrow\mathcal E'
+\]
+是同构。
+
+当这两个条件成立时，$\mathcal E$ 同构于 $f_*(\mathcal E')$。
+
+函子 $\mathcal E\mapsto f_V^*(\mathcal E)$ 忠实（分别地，全忠实），意指对两个有限秩局部自由 $\OO_V$-模 $\mathcal E_1,\mathcal E_2$，映射
+\[
+ \Hom_{\OO_V}(\mathcal E_1,\mathcal E_2)\longrightarrow
+ \Hom_{\OO_{f^{-1}(V)}}
+ \bigl(f_V^*(\mathcal E_1),f_V^*(\mathcal E_2)\bigr)
+\]
+为单射（分别地，双射）。这一点还须在把 $V$ 换成开集 $W\subset V$，并把 $\mathcal E_1,\mathcal E_2$ 换成 $\mathcal E_1|W,\mathcal E_2|W$ 时成立；又因
+\[
+ \Hom_{\OO_W}(\mathcal E_1|W,\mathcal E_2|W)
+ =\Gamma\bigl(W,\shHom_{\OO_V}(\mathcal E_1,\mathcal E_2)\bigr),
+\]
+该条件等价于典范层同态
+\begin{equation}
+ \shHom_{\OO_V}(\mathcal E_1,\mathcal E_2)
+ \longrightarrow
+ (f_V)_*\!\left(
+ f_V^*\bigl(\shHom_{\OO_V}(\mathcal E_1,\mathcal E_2)\bigr)
+ \right)
+ \tag{21.13.2.1}
+\end{equation}
+为单射（分别地，双射）。但是，因为 $\mathcal E_1,\mathcal E_2$ 都是有限秩局部自由模，
+\[
+ \shHom_{\OO_V}(\mathcal E_1,\mathcal E_2)
+ \simeq \mathcal E_1^\vee\otimes_{\OO_V}\mathcal E_2
+ \qquad\text{（$0_{\rm I}$，5.4.2）}
+\]
+也为有限秩局部自由模。这已经表明 b）蕴含 a）；反过来，计及同构
+\[
+ \mathcal E\simeq\shHom_{\OO_V}(\OO_V,\mathcal E),
+\]
+b）是 a）的特例。显然，a$'$）是 a）的特例，b$'$）是 a$'$）的特例。反过来，因 b）是局部性质，要验证它可限于 $\mathcal E=\OO_V$ 的情形，这表明 b$'$）蕴含 b）。
+
+若典范同态 $\OO_X\to f_*(\OO_{X'})$ 为双射，且条件（i）、（ii）成立，则显然在相差一个同构的意义下，$\mathcal E'=f^*(\mathcal E)$，其中 $\mathcal E=f_*(\mathcal E')$。反过来，假设 $\mathcal E'=f^*(\mathcal E)$，其中 $\mathcal E$ 局部自由。问题在 $X$ 上是局部的，故可假设 $\mathcal E=\OO_X$；于是 $\mathcal E'=\OO_{X'}$，而条件（i）、（ii）由 $\OO_X\to f_*(\OO_{X'})$ 是同构这一假设立即得到。
+
+本小节中，我们将把上一个引理应用于典范单射 $j:U\to X$，其中 $U$ 是 $X$ 的一个开集上由 $X$ 诱导的加环空间。采用这些记号，（21.13.2）化为：
+
+\egas{21.13.3}{推论}
+设 $X$ 为加环空间，$Y$ 为 $X$ 的闭子集，$U=X-Y$，$j:U\to X$ 为典范单射。下列条件等价：
+
+\noindent a）对 $X$ 的每个开集 $V$，从有限秩局部自由 $\OO_V$-模范畴到有限秩局部自由 $\OO_{U\cap V}$-模范畴的限制函子
+\[
+ \mathcal E\longmapsto\mathcal E|_{U\cap V}
+\]
+是忠实的（分别地，全忠实的）。
+
+\noindent a$'$）对 $X$ 的每个开集 $V$，从秩 $1$ 局部自由 $\OO_V$-模范畴到秩 $1$ 局部自由 $\OO_{U\cap V}$-模范畴的限制函子
+\[
+ \mathcal L\longmapsto\mathcal L|_{U\cap V}
+\]
+是忠实的（分别地，全忠实的）。
+
+\noindent b）对 $X$ 的每个开集 $V$ 及每个有限秩局部自由 $\OO_V$-模 $\mathcal E$，典范同态
+\[
+ \mathcal E\longrightarrow
+ (j_V)_*\bigl(\mathcal E|_{U\cap V}\bigr)
+\]
+是单射（分别地，双射）。
+
+\noindent b$'$）典范同态
+\[
+ \OO_X\longrightarrow j_*(\OO_U)
+\]
+是单射（分别地，双射）。
+
+假设典范同态 $\OO_X\to j_*(\OO_U)$ 为双射。则一个有限秩局部自由 $\OO_U$-模 $\mathcal F$ 形如 $\mathcal E|U$（其中 $\mathcal E$ 是有限秩局部自由 $\OO_X$-模）的充要条件是 $j_*(\mathcal F)$ 为局部自由 $\OO_X$-模；在此情形可取 $\mathcal E=j_*(\mathcal F)$。
+
+\endgroup
