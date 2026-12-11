@@ -1,0 +1,245 @@
+% EGA IV.4，原印293--296页／PDF物理292--295页。
+\egap{21.10.10}
+我们将看到，在某些条件下，可以扩张（21.10.3）中对 \(X\) 上正余维1循环 \(Z\) 所给出的 \(f^*(Z)\) 的定义，不过要把 \(f^*(Z)\) 取为 \(X'\) 上具有有理系数的正余维1循环。我们所处的最一般情形是：\(f\) 把 \(X'\) 的每个极大点变为 \(X\) 的极大点，并且对每个点 \(x'\in X'^{(1)}\)，（21.10.1）的条件（i）、（ii）、（iii）之一成立，或者下列第四个条件成立（置 \(x=f(x')\)）：
+
+\noindent（iv）\(x\in X^{(1)}\)，
+\(\mathfrak m_x\notin\operatorname{Ass}(\OO_{X,x})\)；此外，若置
+\[
+ A=\widehat{\OO}_{X,x},\qquad
+ A'=\widehat{\OO}_{X',x'},
+\]
+并以 \(K\) 表示 \(A\) 的全分式环，则 \(A'\) 是有限 \(A\)-代数，且
+\[
+ K'=A'\otimes_A K
+\]
+是自由 \(K\)-模。
+
+记 \(r_{x'}\) 为自由 \(K\)-模 \(K'\) 的秩，\(q_{x'}\) 为
+\(k(x')=k(A')\) 在 \(k(x)=k(A)\) 上的次数，并置
+\[
+ \mu_{x'}=r_{x'}/q_{x'}.
+\]
+设 \(Z\) 是一个支集包含于 \(T\)、由（21.10.1.1）给出的正余维1循环。对每个 \(x'\in X'^{(1)}\)，若处于（21.10.1）的情形 \(1^\circ,2^\circ,3^\circ\) 之一，就把 \(c_{x'}\in\mathbf Q\) 定义为整数 \(n_{x'}\in\mathbf Z\)；这里还剩下第四种可能：
+
+\noindent \(4^\circ\) 若 \(x'\) 满足上面的条件（iv），则取
+\[
+ c_{x'}=\mu_{x'}n_x\in\mathbf Q.
+\]
+
+\egap{21.10.11}
+还须证明：若（21.10.10）的条件 \(4^\circ\) 与（21.10.1）的条件 \(1^\circ,2^\circ,3^\circ\) 之一同时成立，则
+\[
+ n_{x'}=c_{x'}.
+\]
+若 \(x\notin T\)，这是显然的，因为这时 \(n_x=0\)。为研究另外两种情形，注意
+\(\mathfrak m_x\OO_{X',x'}\) 对 \(\mathfrak m_{x'}\)-进拓扑是闭的；因而
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 关于后一拓扑的完备化是
+\(A'/\mathfrak m_xA'\)。若同时处于情形 \(2^\circ\) 与情形 \(4^\circ\)，则
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 对 \(\mathfrak m_{x'}\)-进拓扑是离散的，所以它同构于 \(A'/\mathfrak m_xA'\)。由于 \(A'\) 是有限平坦 \(A\)-代数（\(0_{\rm III}\)，10.2.3），它是自由 \(A\)-模（\(0_{\rm III}\)，10.1.3）；于是
+\(A'/\mathfrak m_xA'\) 在
+\(A/\mathfrak m_xA=k(x)\) 上的秩等于 \(A'\) 在 \(A\) 上的秩，也就等于 \(K'\) 在 \(K\) 上的秩。另一方面，这个秩也等于
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 作为
+\(\OO_{X',x'}\)-模（或作为 \(k(x')\)-模）的长度 \(\lambda_{x'}\)，乘以秩
+\[
+ [k(x'):k(x)]=q_{x'}.
+\]
+因此在此情形中
+\[
+ \mu_{x'}=r_{x'}/q_{x'}=\lambda_{x'}.
+\]
+
+最后假设同时处于情形 \(3^\circ\) 与情形 \(4^\circ\)。这时，由于
+\(\dim(\OO_{X,x})=1\)，\(\OO_{X,x}\) 是离散赋值环，因而是正则环。另一方面，
+\(\OO_{X',x'}\) 的维数为1，并且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)，所以
+\(\OO_{X',x'}\) 是 Cohen--Macaulay 环（0，16.4.6）。最后，由于 \(A'\) 是有限 \(A\)-模，\(A'/\mathfrak m_xA'\) 是有限维 \(k(x)\)-向量空间；而
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 包含于 \(A'/\mathfrak m_xA'\)，故前者也是有限维 \(k(x)\)-向量空间，从而是阿廷环。应用（6.1.5）即知
+\(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模；于是也处于情形 \(2^\circ\)，结论由上文得到。
+
+在所考虑的情形中，现在置
+\[
+ f^*(Z)=\sum_{x'\in X'^{(1)}}c_{x'}\,\overline{\{x'\}},
+\]
+它是 \(X'\) 上具有有理系数的正余维1循环。这样仍定义了满足（21.10.3.1）的有序群同态 \(f^*\)，从而定义了交换群层的同态
+\[
+ \psi^*\bigl(\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q.
+\]
+
+若 \(f\) 对 \(X\) 中每个稀疏闭子集 \(T\) 都满足上述条件，也就是说，对每个 \(x'\in X'^{(1)}\)，或者 \(x=f(x')\) 是 \(X\) 的极大点，或者 \(x'\) 满足条件（ii）、（iii）、（iv）之一，则 \(f^*(Z)\) 对 \(X\) 上每个正余维1循环 \(Z\) 都有定义，并且定义了有序交换群层的同态
+\[
+ \psi^*(\mathscr Z_X^1)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q,
+\]
+由此经张量化得到有序 \(\mathbf Q\)-向量空间层的同态
+\begin{equation}
+ \psi^*(\mathscr Z_X^1\otimes_{\mathbf Z}\mathbf Q)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q.
+ \tag{21.10.11.1}
+\end{equation}
+
+\egas{21.10.12}{附注}
+在（21.10.10）的情形中，对 \(X\) 上的正余维1循环 \(Z\)，\(f^*(Z)\) 确实可能是系数非整数的正余维1循环；换言之，数 \(\mu_{x'}\) 可能不是整数。取（6.15.11，ii）中的完备整环 \(A\) 及其整闭包 \(A'\)，即得到一个例子：
+\(\operatorname{Spec}(A')\) 的闭点 \(x'\) 满足（21.10.10）的条件（iv），并且
+\[
+ \mu_{x'}=\frac12.
+\]
+
+\egas{21.10.13}{引理}
+设 \(A\) 为维数1的诺特局部环，\(t\) 为 \(A\) 的极大理想 \(\mathfrak m\) 中的一个正则元（这蕴含
+\(\mathfrak m\notin\operatorname{Ass}(A)\)）。
+
+\noindent（i）对每个有限型 \(A\)-模 \(M\)，乘以 \(t\) 的位似
+\[
+ t_M:M\longrightarrow M
+\]
+的核 \(N_t(M)\) 与余核 \(P_t(M)\) 都具有有限长度。置
+\[
+ d_t(M)=\operatorname{long}P_t(M)-\operatorname{long}N_t(M).
+\]
+
+\noindent（ii）若
+\[
+ 0\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow0
+\]
+是有限型 \(A\)-模的正合列，则
+\[
+ d_t(M)=d_t(M')+d_t(M'').
+\]
+
+\noindent（iii）对每个有限型 \(A\)-模 \(M\)，都有 \(d_t(M)\geq0\)；并且
+\(d_t(M)=0\) 当且仅当 \(M\) 具有有限长度。
+
+\noindent（iv）若 \(K\) 是 \(A\) 的全分式环，并且
+\(M\otimes_AK\) 是秩为 \(n\) 的自由 \(K\)-模，则
+\[
+ d_t(M)=n\,d_t(A)=n\,\operatorname{long}(A/tA).
+\]
+
+\noindent（v）若 \(M\) 满足（iv）的假设，并且 \(t\) 还是 \(M\)-正则的，则
+\[
+ \operatorname{long}(M/tM)=n\,\operatorname{long}(A/tA).
+\]
+
+\begin{proof}
+（i）\(\operatorname{Spec}(A)\) 由点 \(\mathfrak m\) 和各极小素理想 \(\mathfrak p_i\) 组成；依假设，对每个 \(i\) 都有
+\(t\notin\mathfrak p_i\)（Bourbaki，\emph{Alg. comm.}，第IV章，§1，第1号，命题2的推论3），所以 \(t\) 在每个 \(A_{\mathfrak p_i}\) 中的像可逆。因此，有限型 \(A\)-模
+\(N_t(M)\) 与 \(P_t(M)\) 的支集或者为空，或者约化为 \(\mathfrak m\)；由（0，16.1.10），这些模具有有限长度。
+
+（ii）由于 \(t\) 正则，有正合列
+\[
+ 0\longrightarrow A\xrightarrow{\,t_A\,}A
+ \longrightarrow A/tA\longrightarrow0;
+\]
+又因 \(i\geq1\) 时 \(\operatorname{Tor}_i^A(M,A)=0\)，Tor 正合列一方面给出正合列
+\[
+ 0\longrightarrow\operatorname{Tor}_1^A(M,A/tA)
+ \longrightarrow M\xrightarrow{\,t_M\,}M
+ \longrightarrow M/tM\longrightarrow0,
+\]
+另一方面，对 \(i\geq2\) 给出
+\[
+ 0=\operatorname{Tor}_i^A(M,A)
+ \longrightarrow\operatorname{Tor}_i^A(M,A/tA)
+ \longrightarrow\operatorname{Tor}_{i-1}^A(M,A)=0.
+\]
+故
+\[
+ N_t(M)=\operatorname{Tor}_1^A(M,A/tA),\qquad
+ \operatorname{Tor}_i^A(M,A/tA)=0\quad(i\geq2).
+\]
+Tor 正合列于是给出正合列
+\[
+\begin{aligned}
+0&\longrightarrow\operatorname{Tor}_1^A(M',A/tA)
+ \longrightarrow\operatorname{Tor}_1^A(M,A/tA)
+ \longrightarrow\operatorname{Tor}_1^A(M'',A/tA)\\
+ &\longrightarrow M'\otimes_A(A/tA)
+ \longrightarrow M\otimes_A(A/tA)
+ \longrightarrow M''\otimes_A(A/tA)\longrightarrow0,
+\end{aligned}
+\]
+依上文，这个正合列写成
+\[
+\begin{aligned}
+0&\longrightarrow N_t(M')\longrightarrow N_t(M)
+ \longrightarrow N_t(M'')\longrightarrow P_t(M')\\
+ &\longrightarrow P_t(M)\longrightarrow P_t(M'')\longrightarrow0,
+\end{aligned}
+\]
+这就证明了（ii）。
+
+为证明（iii），注意 \(M\) 有一个合成列 \((M_h)\)，其商
+\(M_h/M_{h+1}\) 同构于 \(A/\mathfrak m\) 或某个 \(A/\mathfrak p_i\)（Bourbaki，\emph{Alg. comm.}，第IV章，§1，第4号，定理1）；而 \(M\) 具有有限长度，当且仅当所有这些商都同构于 \(A/\mathfrak m\)。因此，由（ii），只须证明
+\[
+ d_t(A/\mathfrak m)=0,
+ \qquad d_t(A/\mathfrak p_i)>0.
+\]
+由于 \(t\) 在 \(A/\mathfrak m\) 中的像为0，有
+\[
+ N_t(A/\mathfrak m)=A/\mathfrak m,\qquad
+ P_t(A/\mathfrak m)=A/\mathfrak m,
+\]
+故第一项断言成立。另一方面，\(t\) 在 \(A/\mathfrak p_i\) 中的像是正则的，所以
+\[
+ N_t(A/\mathfrak p_i)=0,\qquad
+ P_t(A/\mathfrak p_i)=A/(tA+\mathfrak p_i),
+\]
+而后者不为0；第二项断言随即成立。
+
+（iv）\(M\otimes_AK\) 有一个形如
+\[
+ (x_i/s)_{1\leq i\leq n}
+\]
+的基，其中 \(s\) 是 \(A\) 的正则元，且 \(x_i\in M\)。考虑同态
+\[
+ u:A^n\longrightarrow M,
+\]
+它把 \(A^n\) 的典范基元素 \(e_i\)（\(1\leq i\leq n\)）变为 \(x_i\)。我们证明 \(\operatorname{Ker}(u)\) 与 \(\operatorname{Coker}(u)\) 具有有限长度。事实上，对每个 \(i\)，\(s\) 在 \(A_{\mathfrak p_i}\) 中的像可逆；又因
+\(K_{\mathfrak p_i}=A_{\mathfrak p_i}\)，\(x_i/s\) 的像在
+\(M_{\mathfrak p_i}\) 中构成这个 \(A_{\mathfrak p_i}\)-模的一个基，所以
+\[
+ u_{\mathfrak p_i}:A_{\mathfrak p_i}^{\,n}
+ \longrightarrow M_{\mathfrak p_i}
+\]
+是双射。与（i）中一样，由此得到 \(\operatorname{Ker}(u)\) 与
+\(\operatorname{Coker}(u)\) 的支集包含于 \(\{\mathfrak m\}\)，故这些模具有有限长度。由（ii）和（iii），于是
+\[
+ d_t(M)=d_t(A^n)=n\,d_t(A)
+ =n\,\operatorname{long}(A/tA),
+\]
+因为 \(t\) 正则。
+
+最后，（v）立即由（iv）得到，因为这时 \(N_t(M)=0\)。
+\end{proof}
+
+这个引理使我们能够推广（21.10.4）：
+
+\egas{21.10.13}{命题}
+\transnote{原印先把上一个引理编号为（21.10.13），紧接着又把本命题编号为（21.10.13）；卷末《勘误与增补》未订正此处。为保持原书交叉引用，本译文保留这一重号。}
+假设 \(f\) 满足（21.10.10）的条件。则对 \(X\) 上每个满足
+\(\operatorname{Supp}(D)\subset T\) 且 \(f^*(D)\) 有定义的除子 \(D\)，都有
+\begin{equation}
+ \operatorname{cyc}(f^*(D))=f^*(\operatorname{cyc}(D)).
+ \tag{21.10.13.1}
+\end{equation}
+
+\begin{proof}
+如同在（21.10.4）中推理，问题归结为证明下述一点（沿用相同记号）：若 \(x'\) 处于（21.10.10）的情形 \(4^\circ\)，而 \(n_y\) 是
+\(\OO_{X,y}/t_y\OO_{X,y}\) 的长度，则
+\(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\) 的长度 \(n_{x'}\) 等于
+\[
+ \mu_{x'}n_y,
+\]
+其中 \(\mu_{x'}\) 是（21.10.10）中定义的有理数。由于
+\(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\) 具有有限长度，它与自己的
+\(\mathfrak m_{x'}\)-进完备化 \(A'/t'_{x'}A'\) 具有相同长度；后者也可写成 \(A'/t_yA'\)。此外，由假设，\(t'_{x'}\) 在
+\(\OO_{X',x'}\) 中正则；由平坦性（\(0_{\rm I}\)，6.3.4），它在 \(A'\) 中也正则；把 \(A'\) 看作 \(A\)-模时，也可以说 \(t_y\) 是 \(A'\)-正则的。
+
+因为 \(A\) 的维数为1，而 \(A'\) 是有限型 \(A\)-模，且
+\(A'\otimes_AK\) 是秩为 \(r_{x'}\) 的自由 \(K\)-模，所以可以把（21.10.13，v）应用于 \(M=A'\) 和 \(t_y\)；于是 \(A'/t_yA'\) 作为 \(A\)-模的长度是 \(r_{x'}n_y\)。由于 \(k(x')\) 是秩为 \(q_{x'}\) 的 \(k(x)\)-向量空间，\(A'/t_yA'\) 作为 \(A'\)-模的长度因而是
+\[
+ r_{x'}n_y/q_{x'}=\mu_{x'}n_y,
+\]
+证明完毕。
+\end{proof}

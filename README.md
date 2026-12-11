@@ -1,11 +1,11 @@
-# 第79版中文译校稿
+# 第80版中文译校稿
 
-最新正式连续译文完整收入第四章第四分册附注（21.14.4）的（i）至（iv）及作者原注，包括旁析因定理的推广方向、有限下降、非约化反例和 Seshadri 的整体判据。本版新增覆盖物理326–327页／原印328–329页。
+最新正式连续译文开始第四章第四分册第21.15小节“相对除子”，完整收入节题及（21.15.1）至（21.15.3.3），定义相对除子层、相对正除子的有序群结构，并给出其与余维1横截正则闭浸入的典范等同。本版新增覆盖物理327–328页／原印329–330页。
 
-[合订本（2138页）](current/EGA_v79/main.pdf) · [可编辑合订本TeX](current/EGA_v79/single.tex) · [第21节导言至（21.14.4）累计单行本（103页）](current/EGA_v79/section21.pdf) · [单行本TeX](current/EGA_v79/section21.tex)
+[合订本（2140页）](current/EGA_v80/main.pdf) · [可编辑合订本TeX](current/EGA_v80/single.tex) · [第21节导言至（21.15.3.3）累计单行本（105页）](current/EGA_v80/section21.pdf) · [单行本TeX](current/EGA_v80/section21.tex)
 
-[底本页表](current/EGA_v79/SOURCE_MAP.md) · [编号核对](current/EGA_v79/NUMBERING.md) · [逐页校勘](current/EGA_v79/COLLATION.md) · [未决表](current/EGA_v79/PENDING_ISSUES.md)
+[底本页表](current/EGA_v80/SOURCE_MAP.md) · [编号核对](current/EGA_v80/NUMBERING.md) · [逐页校勘](current/EGA_v80/COLLATION.md) · [未决表](current/EGA_v80/PENDING_ISSUES.md)
 
-原印在非约化反例中把局部化下标直接写作 $\mathfrak m=(T_1)+(T_2)$；本版保留原式并以译者注记录闭点素理想的根式，不冒充作者勘误。第21.14小节至此完整译毕；下一处是物理327页／原印329页的第21.15小节“相对除子”及（21.15.1）。
+卷末清单三未列出针对本单元的后出勘误；本单元没有译者改读或原稿缺文。下一处是物理328页／原印330页的命题（21.15.4）。
 
-在 `current/EGA_v79` 执行 `bash build.sh`，可从第78版合订源码、既有第21节正文与本版新增正文重建两套TeX并各编译三遍。
+在 `current/EGA_v80` 执行 `bash build.sh`，可从第79版合订源码、既有第21节正文与本版新增正文重建两套TeX并各编译三遍。
