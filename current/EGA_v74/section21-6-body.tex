@@ -1,0 +1,316 @@
+% EGA IV.4，原印270--277页／PDF物理269--276页。
+\subsection{与除子相伴的余维1循环}
+
+\egap{21.6.1}
+设 \(X\) 为局部诺特预概形，以 \(\mathfrak I(X)\) 表示 \(X\) 的不可约闭子集所成的集合；映射 \(x\mapsto\overline{\{x\}}\) 给出 \(X\) 与 \(\mathfrak I(X)\) 之间的一一对应。在积群 \(\Z^X\) 中，考虑由下述元素 \((n_x)_{x\in X}\) 构成的子群 \(\mathscr Z(X)\)：满足 \(n_x\ne0\) 的 \(\overline{\{x\}}\in\mathfrak I(X)\) 所成的集合（等价地，满足 \(n_x\ne0\) 的 \(x\in X\) 所成的集合）局部有限。显然，\(\mathscr Z(X)\) 是 \(\Z^X\) 的子群，包含直和群 \(\Z^{(X)}\)（即以 \(\mathfrak I(X)\) 为基的自由群）；当 \(X\) 诺特时，二者相等。\(\mathscr Z(X)\) 的元素称为 \(X\) 上的\emph{循环}，\(\mathfrak I(X)\) 的元素称为\emph{素循环}；当 \(X\) 非诺特时，素循环一般不构成 \(\mathscr Z(X)\) 的一组基。总以 \(\Z^X\) 的积序在这个子群上诱导的序来使 \(\mathscr Z(X)\) 成为有序群，并以 \(\mathscr Z^+(X)\) 表示所有非负循环的集合。
+
+对任意循环 \(Z=(n_x)_{x\in X}\in\mathscr Z(X)\)，以下述记法表示：
+\[
+ Z=\sum_{x\in X}n_x\,\overline{\{x\}}.
+\]
+整数 \(n_x\)（可正可负）称为 \(Z\) 在点 \(x\) 处的\emph{重数}，记作 \(\operatorname{mult}_x(Z)\)。断言 \(Z\ge0\) 的意思是，对每个 \(x\in X\) 都有 \(\operatorname{mult}_x(Z)\ge0\)。满足 \(\operatorname{mult}_x(Z)\ne0\) 的各 \(\overline{\{x\}}\) 之并称为 \(Z\) 的\emph{支集}，记作 \(\operatorname{Supp}(Z)\)；由 \(\mathscr Z(X)\) 的定义，这是局部有限族闭集的并，因而是 \(X\) 的闭子集。\(Z\) 的\emph{维数}（分别地，\emph{余维数}），记作 \(\dim(Z)\)（分别地，\(\operatorname{codim}(Z)\)），是 \(\operatorname{Supp}(Z)\) 的维数（分别地，在 \(X\) 中的余维数）。
+
+\egap{21.6.2}
+若闭子集 \(Y\subset X\) 的每个不可约分支在 \(X\) 中的余维数均为 \(p\)，就称 \(Y\) 在 \(X\) 中\emph{纯余维 \(p\)}。若一个循环的支集纯余维 \(p\)，就称该循环纯余维 \(p\)，或简略地称为\emph{余维 \(p\) 循环}。记
+\[
+ X^{(p)}=\bigl\{x\in X:\operatorname{codim}(\overline{\{x\}},X)=p\bigr\}
+ =\bigl\{x\in X:\dim(\OO_{X,x})=p\bigr\},
+\]
+第二个等式见（5.1.2.1）。纯余维 \(p\) 的循环构成 \(\mathscr Z(X)\) 的一个子群 \(\mathscr Z^p(X)\)，它同构于 \(\Z^{X^{(p)}}\) 中由下述各族 \((n_x)_{x\in X^{(p)}}\) 构成的子群：满足 \(n_x\ne0\) 的 \(\overline{\{x\}}\)（或点 \(x\)）所成的集合局部有限。这个子群包含自由群 \(\Z^{(X^{(p)})}\)，并且当 \(X\) 诺特时等于该自由群。以 \(\mathscr Z^{p+}(X)\) 表示 \(\mathscr Z^p(X)\) 的非负元素集合。显然，有序群 \(\mathscr Z(X)\) 包含各有序子群 \(\mathscr Z^p(X)\) 的直和；当 \(X\) 诺特时，它等于这个直和。在后一情形，视 \(\mathscr Z(X)\) 为由 \(p\in\mathbf N\) 所标的 \(\mathscr Z^p(X)\) 分次的群。
+
+\egap{21.6.3}
+设 \(Z=\sum_{x\in X}n_x\overline{\{x\}}\) 是 \(X\) 上的循环，\(U\subset X\) 为开集。\(Z\) 在 \(U\) 上的\emph{限制}定义为
+\[
+ Z|U=\sum_{x\in U}n_x\bigl(U\cap\overline{\{x\}}\bigr).
+\]
+于是 \(\operatorname{Supp}(Z|U)=\operatorname{Supp}(Z)\cap U\)。显然，\(Z\mapsto Z|U\) 是从 \(\mathscr Z(X)\) 到 \(\mathscr Z(U)\)（分别地，从 \(\mathscr Z^p(X)\) 到 \(\mathscr Z^p(U)\)）的有序群同态；若 \(V\subset U\) 也开，则 \(Z|V=(Z|U)|V\)。因而 \(U\mapsto\mathscr Z(U)\)（分别地，\(U\mapsto\mathscr Z^p(U)\)）是 \(X\) 上交换有序群的预层。事实上，它是一个层，并且是诸层
+\[
+ (i_x)_*\bigl(\Z_{\overline{\{x\}}}\bigr)
+\]
+的直和，其中 \(x\) 遍历 \(X\)（分别地，\(X^{(p)}\)），\(i_x:\overline{\{x\}}\to X\) 是典范嵌入，而 \(\Z_{\overline{\{x\}}}\) 是 \(\overline{\{x\}}\) 上常值层 \(\Z\) 所伴的单层。这立即来自交换群层直和之截面的描述（G，II，2.7）。这个层记作 \(\mathscr Z_X\)（分别地，\(\mathscr Z_X^p\)）。以 \(\mathscr Z_X^+\)（分别地，\(\mathscr Z_X^{p+}\)）表示由 \(U\mapsto\mathscr Z^+(U)\)（分别地，\(U\mapsto\mathscr Z^{p+}(U)\)）给出的幺半群子层。显然，
+\[
+ \mathscr Z_X=\bigoplus_{p\ge0}\mathscr Z_X^p.
+\]
+
+最后注意，各层 \(\mathscr Z_X^p\)（从而 \(\mathscr Z_X\)）都是软层。事实上，设 \(Z\) 是 \(\mathscr Z_X^p\) 在开集 \(U\) 上的一个截面，于是 \(S=\{x\in U:\operatorname{mult}_x(Z)\ne0\}\) 在 \(U\) 中局部有限。这个集合在 \(X\) 中也局部有限：对每个 \(z\in X\) 及 \(z\) 的每个诺特开邻域 \(V\)，\(U\cap V\) 是诺特的，因而只含 \(S\) 的有限多个点。故公式
+\[
+ Z'=\sum_{x\in U}\operatorname{mult}_x(Z)\,\overline{\{x\}}
+\]
+定义 \(\mathscr Z_X^p\) 在 \(X\) 上的一个截面；由于 \(x\) 在 \(U\) 中的闭包是 \(\overline{\{x\}}\cap U\)，确有 \(Z'|U=Z\)。断言得证。
+
+\egap{21.6.4}
+我们要定义交换群层的典范同态
+\begin{equation}
+ c:\mathscr D\!iv_X\longrightarrow\mathscr Z_X^1.
+ \tag{21.6.4.1}
+\end{equation}
+只须定义从 \(\mathscr M_X^*\) 到 \(\mathscr Z_X^1\) 且在 \(\OO_X^*\) 上为零的同态（21.1.2）。然而按定义，\(\mathscr M_X^*\) 是幺半群层 \(\mathscr S(\OO_X)=\OO_X\cap\mathscr M_X^*\) 的群化；一个同态 \(\mathscr M_X^*\to\mathscr Z_X^1\) 由它在 \(\mathscr S(\OO_X)\) 上的限制唯一确定，而该限制是一个幺半群层同态，唯一附加条件是在 \(\OO_X^*\) 上为零。换言之，为定义 \(c\)，只须定义幺半群层同态
+\begin{equation}
+ c:\mathscr D\!iv_X^+\longrightarrow\mathscr Z_X^{1+}.
+ \tag{21.6.4.2}
+\end{equation}
+
+\egap{21.6.5}
+已知，对 \(X\) 上每个正除子 \(D\)，可以配以 \(X\) 的闭子预概形 \(Y(D)\)；它由理想 \(\mathscr I_X(D)\subset\OO_X\) 定义，并且是余维1的正则浸入。于是对 \(Y(D)\) 的每个极大点 \(x\)，由（19.1.4）和（5.1.2），有
+\[
+ \operatorname{codim}(\overline{\{x\}},X)=\dim(\OO_{X,x})=1,
+\]
+即 \(x\in X^{(1)}\)。这些极大点在 \(X\) 中局部有限（3.1.6），而 \(\OO_{Y(D),x}\) 是阿廷环。若 \(x\in X^{(1)}\) 但不是 \(Y(D)\) 的极大点，则必有 \(x\notin Y(D)\)，故 \(\OO_{Y(D),x}=0\)。置
+\begin{equation}
+ \operatorname{cyc}(D)=\sum_{x\in X^{(1)}}
+ \operatorname{length}(\OO_{Y(D),x})\,\overline{\{x\}},
+ \tag{21.6.5.1}
+\end{equation}
+这便是 \(\mathscr Z^1(X)\) 的一个元素。
+
+\egas{21.6.6}{命题}
+映射 \(D\mapsto\operatorname{cyc}(D)\) 是从幺半群 \(\operatorname{Div}^+(X)\) 到 \(\mathscr Z^1(X)\) 的同态。
+
+只须证明，对任意两个正除子 \(D,D'\)，有
+\[
+ \operatorname{cyc}(D+D')=\operatorname{cyc}(D)+\operatorname{cyc}(D').
+\]
+由（21.2.5），\(\mathscr I_X(D+D')=\mathscr I_X(D)\mathscr I_X(D')\)。故只须验证：若 \(x\in X^{(1)}\)，置 \(A=\OO_{X,x}\)，而 \(t,t'\) 是 \(A\) 的两个正则元，则
+\[
+ \operatorname{length}(A/tt'A)=
+ \operatorname{length}(A/tA)+\operatorname{length}(A/t'A).
+\]
+但因 \(t\) 正则，\(tA/tt'A\) 同构于 \(A/t'A\)，公式以及命题立即得证。
+
+由定义立即可知，对每个开集 \(U\subset X\)，
+\[
+ Y(D|U)=Y(D)\cap U,\qquad
+ \operatorname{cyc}(D|U)=\operatorname{cyc}(D)|U.
+\]
+因而各同态 \(\operatorname{cyc}:\operatorname{Div}^+(U)\to\mathscr Z^1(U)\) 定义幺半群层同态
+\begin{equation}
+ c:\mathscr D\!iv_X^+\longrightarrow\mathscr Z_X^{1+},
+ \tag{21.6.4.3}
+\end{equation}
+从而得到所求的交换群层同态（21.6.4.1）。
+
+对任意除子 \(D\)，都有 \(\operatorname{Supp}(\operatorname{cyc}(D))\subset\operatorname{Supp}(D)\)；并且
+\begin{equation}
+ \operatorname{Supp}(\operatorname{cyc}(D))=\operatorname{Supp}(D)
+ \quad\text{当 }D\ge0.
+ \tag{21.6.6.2}
+\end{equation}
+后一关系已经在（21.2.12）中见过。对一般的 \(D\)，关系 \(D_x=0\) 蕴含存在 \(x\) 的开邻域 \(U\)，使 \(D|U=0\)；于是 \(\operatorname{cyc}(D)|U=0\)，这就证明了前一包含关系。
+
+\egap{21.6.7}
+对 \(X\) 上的截面群取截面以后，同态（21.6.4.1）给出有序群之间的保序同态
+\[
+ \operatorname{Div}(X)\longrightarrow\mathscr Z^1(X),
+ \qquad D\longmapsto\operatorname{cyc}(D).
+\]
+对 \(x\in X^{(1)}\)，数 \(\operatorname{mult}_x(\operatorname{cyc}(D))\) 仍记作 \(\operatorname{mult}_x(D)\) 或 \(\operatorname{mult}_{\overline{\{x\}}}(D)\)，称为除子 \(D\) 在点 \(x\) 处的\emph{重数}，或素循环 \(\overline{\{x\}}\) 在 \(D\) 中的重数。它是可正可负的整数；当 \(D\) 是正除子时，它等于 \(\operatorname{length}(\OO_{Y(D),x})\)。因而按定义
+\begin{equation}
+ \operatorname{cyc}(D)=
+ \sum_{x\in X^{(1)}}\operatorname{mult}_x(D)\,\overline{\{x\}},
+ \tag{21.6.7.1}
+\end{equation}
+并且由于 \(D\mapsto\operatorname{cyc}(D)\) 是同态，对任意两个除子 \(D,D'\)，有
+\begin{equation}
+ \operatorname{mult}_x(-D)=-\operatorname{mult}_x(D),\qquad
+ \operatorname{mult}_x(D+D')=
+ \operatorname{mult}_x(D)+\operatorname{mult}_x(D').
+ \tag{21.6.7.2}
+\end{equation}
+
+特别地，对 \(X\) 上每个正则亚纯函数 \(f\) 及 \(x\in X^{(1)}\)，置
+\begin{equation}
+ o_x(f)=\operatorname{mult}_x(\operatorname{div}(f)),
+ \tag{21.6.7.3}
+\end{equation}
+称整数 \(o_x(f)\) 为 \(f\) 在 \(x\) 处的\emph{阶}。若 \(f_x\in\OO_{X,x}\)（按假设它是这个局部环的正则元），则
+\begin{equation}
+ o_x(f)=\operatorname{length}\bigl(\OO_{X,x}/f_x\OO_{X,x}\bigr).
+ \tag{21.6.7.4}
+\end{equation}
+对 \(X\) 上任意两个正则亚纯函数 \(f,f'\) 以及任意 \(x\in X^{(1)}\)，有
+\begin{equation}
+ o_x(ff')=o_x(f)+o_x(f'),\qquad
+ o_x(f^{-1})=-o_x(f).
+ \tag{21.6.7.5}
+\end{equation}
+余维1循环
+\[
+ Z^+(f)=\sum_{x\in X^{(1)}}\bigl(o_x(f)\bigr)^+\overline{\{x\}},
+ \qquad
+ Z^-(f)=\sum_{x\in X^{(1)}}\bigl(o_x(f)\bigr)^-\overline{\{x\}}
+\]
+分别称为 \(f\) 的\emph{零点循环}与\emph{极点循环}（或\emph{极循环}）。显然
+\[
+ \operatorname{cyc}(\operatorname{div}(f))=Z^+(f)-Z^-(f).
+\]
+形如 \(\operatorname{cyc}(\operatorname{div}(f))\) 的余维1循环称为\emph{主循环}（或与0线性等价的循环）；它们构成 \(\mathscr Z^1(X)\) 的子群 \(\mathscr Z^1_{\mathrm{princ}}(X)\)。像层 \(c(\mathscr D\!iv_X)\subset\mathscr Z_X^1\) 在 \(X\) 上的截面称为\emph{局部主循环}。因此，一个循环 \(Z\) 为局部主循环，正好是说：对每个 \(y\in X\)，存在 \(y\) 在 \(X\) 中的开邻域 \(U\) 及 \(U\) 上的正则亚纯函数 \(f\)，使
+\[
+ Z|U=\sum_{x\in U\cap X^{(1)}}o_x(f)
+ \bigl(\overline{\{x\}}\cap U\bigr).
+\]
+若 \(Z=\sum_{x\in X^{(1)}}n_x\overline{\{x\}}\)，则这又等价于：对每个 \(y\in X\)，置
+\[
+ T_y=\operatorname{Spec}(\OO_{X,y}),\qquad
+ Z_y=\sum_{x\in X^{(1)}\cap T_y}n_x
+ \bigl(\overline{\{x\}}\cap T_y\bigr),
+\]
+循环 \(Z_y\) 是主循环；换言之，\(T_y\) 上存在正则亚纯函数 \(g\)，使 \(Z_y=\operatorname{cyc}(\operatorname{div}(g))\)。这立即来自前述定义和（20.3.7）：当 \(X\) 局部诺特时，\(T_y\) 上的正则亚纯函数与 \(y\) 在 \(X\) 中各开邻域上的正则亚纯函数之芽一一对应。也把 \(Z_y\) 为主循环这件事说成 \(Z\) 在点 \(y\) 处为主循环。由上所述，\(Z\) 为主循环的点所成的集合显然是开集。
+
+由典范同态 \(\operatorname{cyc}:\operatorname{Div}(X)\to\mathscr Z^1(X)\)，以及 \(\mathscr Z^1_{\mathrm{princ}}(X)\) 的定义，得到典范同态
+\[
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \longrightarrow
+ \mathscr Z^1(X)/\mathscr Z^1_{\mathrm{princ}}(X).
+\]
+群 \(\mathscr Z^1(X)/\mathscr Z^1_{\mathrm{princ}}(X)\) 称为 \(X\) 的\emph{余维1循环类群}，记作 \(\operatorname{Cl}(X)\)。\(\mathscr Z^1(X)\) 中在 \(\operatorname{Cl}(X)\) 里有相同像的两个元素称为\emph{线性等价}。
+
+\egap{21.6.8}
+特别考虑 \(X=\operatorname{Spec}(A)\) 的情形，其中 \(A\) 是诺特整闭整环。此时 \(X^{(1)}\) 是 \(A\) 的高度1素理想所成的集合，因而 \(\mathscr Z^1(X)\) 可与 Krull 环 \(A\) 的除子群（Bourbaki 的意义）认同（Bourbaki《交换代数》第VII章§1第3目定理2之推论及第6目定理3）。
+
+另一方面，\(X\) 上的正则亚纯函数可与 \(A\) 的分式域 \(K\) 中的非零元素认同；因而映射 \(f\mapsto\operatorname{cyc}(\operatorname{div}(f))\) 从 \(\mathscr M(X)\) 到 \(\mathscr Z^1(X)\)，可与 Bourbaki 所记的 \(f\mapsto\operatorname{div}(f)\) 认同（同上，§1第1目）。所以，\(\mathscr Z^1_{\mathrm{princ}}(X)\) 可与 Bourbaki 意义下 \(A\) 的主除子群认同，而 \(\operatorname{Cl}(X)\) 可与 Bourbaki 意义下 \(A\) 的除子类群认同（同上，§1第2目及第10目）。
+
+\egas{21.6.9}{定理}
+设 \(X\) 为局部诺特正规预概形。
+
+\noindent（i）典范同态 \(\operatorname{cyc}:\operatorname{Div}(X)\to\mathscr Z^1(X)\) 是单射，其像由局部主循环组成。
+
+\noindent（ii）以下条件等价：
+
+\noindent a）同态 \(\operatorname{cyc}:\operatorname{Div}(X)\to\mathscr Z^1(X)\) 是双射；
+
+\noindent b）每个余维1循环都是局部主循环；
+
+\noindent c）对每个 \(x\in X\)，局部环 \(\OO_{X,x}\) 都是析因环。
+
+在这些条件下，称 \(X\) 为\emph{局部析因预概形}。
+
+\noindent（i）只须证明
+\begin{equation}
+ \operatorname{cyc}^{-1}\bigl(\mathscr Z^{1+}(X)\bigr)
+ =\operatorname{Div}^+(X),
+ \tag{21.6.9.1}
+\end{equation}
+因为
+\[
+ \operatorname{Div}^+(X)\cap\bigl(-\operatorname{Div}^+(X)\bigr)=0,\qquad
+ \mathscr Z^{1+}(X)\cap\bigl(-\mathscr Z^{1+}(X)\bigr)=0.
+\]
+因此只须证明：若 \(D\) 是 \(X\) 上的除子，且对每个 \(x\in X^{(1)}\) 都有 \(\operatorname{mult}_x(D)\ge0\)，则 \(D\ge0\)。若 \(x\notin X^{(1)}\)，局部环 \(\OO_{X,x}\) 是整闭整环，且维数为0或至少为2；故 \(\operatorname{prof}(\OO_{X,x})=0\) 或 \(\operatorname{prof}(\OO_{X,x})\ge2\)（\(0_{\mathrm I}\)，16.5.1）。另一方面，对 \(x\in X^{(1)}\)，环 \(\OO_{X,x}\) 是离散赋值环（II，7.1.6），所以 \(\operatorname{prof}(\OO_{X,x})=1\)（\(0_{\mathrm I}\)，16.5.1）。由此，\(X\) 中满足 \(\operatorname{prof}(\OO_{X,x})=1\) 的点恰为 \(X^{(1)}\) 的点，结论遂由（21.1.8）得到。
+
+\noindent（ii）由（i），a）与b）显然等价。根据（21.6.7）中局部主循环的刻画，以及当 \(A\) 为诺特整闭整环时 \(\operatorname{Spec}(A)\) 上余维1循环与 \(A\) 的除子（Bourbaki 意义）之间的关系（21.6.8），条件b）等价于：对每个 \(x\in X\)，环 \(\OO_{X,x}\) 的每个除子都是主除子；也就是说，\(\OO_{X,x}\) 是析因环（Bourbaki《交换代数》第VII章§3第1目）。故b）与c）等价。
+
+\egap{21.6.9.2}
+若 \(A\) 是诺特析因环，则显然 \(X=\operatorname{Spec}(A)\) 局部析因（Bourbaki《交换代数》第VII章§3第4目命题3）。在此情形，若把 \(A\) 的分式域 \(K\) 中的非零元素 \(f\) 写成 \(r/s\)，其中 \(r,s\) 是 \(A\) 中互素的两个元素，它们的除子已被唯一确定（同上，§3第3目），则这两个除子分别与 \(f\) 的零点除子和极点除子认同（21.6.7）。
+
+\egas{21.6.10}{推论}
+设 \(X\) 为局部诺特正规预概形。
+
+\noindent（i）存在典范单同态
+\begin{equation}
+ \operatorname{Pic}(X)\longrightarrow\operatorname{Cl}(X).
+ \tag{21.6.10.1}
+\end{equation}
+
+\noindent（ii）若 \(X\) 局部析因，则同态（21.6.10.1）是双射；反之亦然。
+
+已知（21.6.7），\(\operatorname{Div.princ}(X)\) 在同态 \(\operatorname{cyc}:\operatorname{Div}(X)\to\mathscr Z^1(X)\) 下的像是 \(\mathscr Z^1_{\mathrm{princ}}(X)\)。所以由（21.6.9），\(\operatorname{cyc}\) 导出的同态
+\[
+ \operatorname{Div}(X)/\operatorname{Div.princ}(X)
+ \longrightarrow
+ \mathscr Z^1(X)/\mathscr Z^1_{\mathrm{princ}}(X)
+ =\operatorname{Cl}(X)
+\]
+为单射，并且它为双射当且仅当 \(X\) 局部析因。最后，当 \(X\) 局部诺特且既约时，典范同态 \(\operatorname{Div}(X)/\operatorname{Div.princ}(X)\to\operatorname{Pic}(X)\)（21.3.3.1）是双射（21.3.4，ii），故得到结论。
+
+\egas{21.6.11}{推论}
+设 \(X\) 为局部诺特且局部析因的预概形。则层 \(\mathscr D\!iv_X\) 是软层；而且对 \(X\) 的每个开集 \(U\)，典范同态 \(\operatorname{Pic}(X)\to\operatorname{Pic}(U)\) 为满射。
+
+由（21.6.9，ii），第一项断言等价于层 \(\mathscr Z_X^1\) 为软层，而这已在（21.6.3）中证明。对每个开集 \(U\subset X\)，典范同态 \(\mathscr Z^1(X)\to\mathscr Z^1(U)\) 因而为满射；又由（21.6.10），同态 \(\operatorname{Pic}(X)\to\operatorname{Pic}(U)\) 可典范地与
+\[
+ \mathscr Z^1(X)/\mathscr Z^1_{\mathrm{princ}}(X)
+ \longrightarrow
+ \mathscr Z^1(U)/\mathscr Z^1_{\mathrm{princ}}(U)
+\]
+认同，故它也是满射。
+
+\egas{21.6.12}{命题}
+设 \(X\) 为诺特既约预概形，\((U_\lambda)_{\lambda\in L}\) 是 \(X\) 的开集所成的递降滤过族，并满足：
+
+\noindent \(1^\circ\)~若 \(Y_\lambda=X-U_\lambda\)，则对每个 \(\lambda\in L\)，有 \(\operatorname{codim}(Y_\lambda,X)\ge2\)；
+
+\noindent \(2^\circ\)~对每个 \(x\in\bigcap_{\lambda\in L}U_\lambda\)，局部环 \(\OO_{X,x}\) 都是析因环。
+
+则存在典范同构
+\begin{equation}
+ \varinjlim_{\lambda}\operatorname{Div}(U_\lambda)
+ \xrightarrow{\sim}\mathscr Z^1(X),\qquad
+ \varinjlim_{\lambda}\operatorname{Pic}(U_\lambda)
+ \xrightarrow{\sim}\operatorname{Cl}(X),
+ \tag{21.6.12.1}
+\end{equation}
+使得对 \(X\) 的每个开集 \(V\)，下列两图交换：
+\begin{equation}
+\begin{gathered}
+\begin{tikzcd}[column sep=large,row sep=large]
+ \varinjlim_\lambda\operatorname{Div}(U_\lambda)
+   \arrow[r,"\sim"]\arrow[d]
+ & \mathscr Z^1(X)\arrow[d]\\
+ \varinjlim_\lambda\operatorname{Div}(U_\lambda\cap V)
+   \arrow[r,"\sim"]
+ & \mathscr Z^1(V)
+\end{tikzcd}\\[1.2em]
+\begin{tikzcd}[column sep=large,row sep=large]
+ \varinjlim_\lambda\operatorname{Pic}(U_\lambda)
+   \arrow[r,"\sim"]\arrow[d]
+ & \operatorname{Cl}(X)\arrow[d]\\
+ \varinjlim_\lambda\operatorname{Pic}(U_\lambda\cap V)
+   \arrow[r,"\sim"]
+ & \operatorname{Cl}(V).
+\end{tikzcd}
+\end{gathered}
+\tag{21.6.12.2}
+\end{equation}
+
+关于 \(U_\lambda\) 的条件 \(1^\circ\) 蕴含：对每个 \(\lambda\in L\)，都有 \(X^{(1)}\subset U_\lambda\)（5.1.3.1）。因此限制同态 \(\mathscr Z^1(X)\to\mathscr Z^1(U_\lambda)\) 是双射，从而得到典范同构
+\[
+ \varinjlim_\lambda\mathscr Z^1(U_\lambda)
+ \xrightarrow{\sim}\mathscr Z^1(X).
+\]
+各典范同态 \(\operatorname{cyc}:\operatorname{Div}(U_\lambda)\to\mathscr Z^1(U_\lambda)\) 在取归纳极限后定义（21.6.12.1）中的第一个典范同态，第二个由取商得到。此外，由条件 \(1^\circ\)，各 \(U_\lambda\) 在 \(X\) 中稠密；因 \(X\) 既约，它们还概形稠密（11.10.4）。所以 \(X\) 上每个亚纯函数完全由它在任一 \(U_\lambda\) 上的限制确定。由此立即得到：在同构 \(\mathscr Z^1(X)\xrightarrow{\sim}\mathscr Z^1(U_\lambda)\) 下，\(\mathscr Z^1_{\mathrm{princ}}(X)\) 的像就是 \(\mathscr Z^1_{\mathrm{princ}}(U_\lambda)\)，故还有典范同构
+\[
+ \varinjlim_\lambda\operatorname{Cl}(U_\lambda)
+ \xrightarrow{\sim}\operatorname{Cl}(X).
+\]
+于是（21.6.12.1）的第二个典范同态若第一个为同构便也是同构。只须证明第一个确为同构；而图（21.6.12.2）的交换性是显然的。
+
+先证同态 \(\varinjlim_\lambda\operatorname{Div}(U_\lambda)\to\mathscr Z^1(X)\) 为单射。置 \(T=\bigcap_\lambda U_\lambda\)。注意，各 \(U_\lambda\) 构成 \(T\) 的一个基本邻域系。事实上，对每个含 \(T\) 的开集 \(V\)，\(X-V\) 是 \(X\) 的闭子空间，因而是一个每个不可约闭子集都有泛点的诺特空间；各集合
+\[
+ (X-V)\cap(X-U_\lambda)
+\]
+在 \(X-V\) 中闭，构成递增滤过族，且其并为 \(X-V\)，所以断言由（\(0_{\mathrm{III}}\)，9.2.4）得到。
+
+现设 \(D\in\operatorname{Div}(U_\lambda)\)，且 \(\operatorname{cyc}(D)=0\) 于 \(\mathscr Z^1(U_\lambda)\)。须证存在 \(\mu\ge\lambda\)，使 \(D|U_\mu=0\)。由上所述，只须证明对每个 \(x\in T\) 都有 \(D_x=0\)；事实上，此时每个 \(x\in T\) 都有一个邻域 \(W(x)\)，使 \(D|W(x)=0\)，而这些 \(W(x)\) 之并含有某个 \(U_\mu\)。利用（21.4.6），问题归结到 \(X=\operatorname{Spec}(\OO_{X,x})\) 的情形；但按假设 \(\OO_{X,x}\) 是析因环，因而是整闭整环，故 \(\operatorname{Spec}(\OO_{X,x})\) 正规。结论遂由（21.6.9，i）得到。
+
+为证该同态为满射，同理只须证明：对每个 \(Z\in\mathscr Z^1(X)\) 和每个 \(x\in T\)，存在 \(x\) 的邻域 \(W(x)\) 以及 \(W(x)\) 上的除子 \(D^{(x)}\)，使
+\[
+ \operatorname{cyc}(D^{(x)})=Z|W(x).
+\]
+事实上，可用有限多个 \(W(x_i)\) 覆盖拟紧集 \(T\)。由证明的第一部分，因指标偶对 \((i,j)\) 只有有限多个，存在某个 \(\lambda\)，使 \(D^{(x_i)}\) 与 \(D^{(x_j)}\) 在每个 \(W(x_i)\cap W(x_j)\cap U_\lambda\) 上的限制相等；还可设 \(U_\lambda\) 包含于各 \(W(x_i)\) 的并。于是各限制
+\[
+ D^{(x_i)}|\bigl(W(x_i)\cap U_\lambda\bigr)
+\]
+是同一个除子 \(D\in\operatorname{Div}(U_\lambda)\) 的限制，并且 \(\operatorname{cyc}(D)=Z|U_\lambda\)。再次归结到 \(X=\operatorname{Spec}(\OO_{X,x})\)、\(x\in T\) 的情形；而 \(\OO_{X,x}\) 是析因环，其各局部化仍为析因环（Bourbaki《交换代数》第VII章§3第4目命题3），故只须应用（21.6.9，ii）。
+
+\egas{21.6.13}{推论}
+设 \(A\) 为维数至少为2的诺特整闭局部整环，置 \(X=\operatorname{Spec}(A)\)，以 \(a\) 表示 \(X\) 的闭点，并置 \(U=X-\{a\}\)。则 \(A\) 是析因环，当且仅当 \(U\) 局部析因并且 \(\operatorname{Pic}(U)=0\)。
+
+事实上，\(A\) 为析因环等价于 \(\operatorname{Cl}(X)=0\)（Bourbaki《交换代数》第VII章§1第4目定理2之推论及§3第2目定理1）；只须在（21.6.12.1）的第二个同构中，取开集族 \((U_\lambda)\) 仅由 \(U\) 组成。
+
+\egas{21.6.14}{推论}
+设 \(A\) 为维数至少为2的诺特局部环，置 \(X=\operatorname{Spec}(A)\)，以 \(a\) 表示 \(X\) 的闭点，并置 \(U=X-\{a\}\)。以下条件等价：
+
+\noindent a）\(A\) 是析因环；
+
+\noindent b）\(\operatorname{Pic}(U)=0\)、\(\operatorname{prof}(A)\ge2\)（以后（21.13）将把这两个条件表述为环 \(A\) 是旁析因的），并且 \(U\) 局部析因。
+
+若 \(A\) 是析因环，则它正规；又因 \(\dim(A)\ge2\)，有 \(\operatorname{prof}(A)\ge2\)（\(0_{\mathrm I}\)，16.5.1），而（21.6.13）表明a）蕴含b）。反之，若b）成立，只须证明 \(A\) 整闭，就可由（21.6.13）推出a）。由 Serre 判据（5.8.6），只须验证 \(X\) 满足条件 \((R_1)\) 与 \((S_2)\)。局部析因的 \(U\) 满足这两个条件，而假设 \(\operatorname{prof}(A)\ge2\) 又保证 \(X\) 也满足它们。

@@ -1,0 +1,152 @@
+% EGA IV.4，原印296--297页／PDF物理295--296页。
+\egap{21.10.14}
+现设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为具有下列两个性质的态射：
+
+\noindent a）\(f\) 是有限的；
+
+\noindent b）\(X'\) 的每个极大点经 \(f\) 的像都是 \(X\) 的极大点。
+
+于是，对每个 \(x\in X^{(1)}\)，各点
+\(x'\in f^{-1}(x)\) 都属于 \(X'^{(1)}\)。事实上，纤维
+\(f^{-1}(x)\) 是离散的，而这一断言由假设 b）和不等式
+（0，16.3.9.1）得到。设
+\[
+ Z'=\sum_{x'\in X'^{(1)}}n_{x'}\,\overline{\{x'\}}
+\]
+为 \(X'\) 上的正余维1循环。对每个 \(x\in X^{(1)}\)，用公式
+\[
+ n_x=\sum_{x'\in f^{-1}(x)}
+ n_{x'}[k(x'):k(x)]
+\]
+定义整数 \(n_x\)。这个公式是有意义的，因为
+\(f^{-1}(x)\) 的点数有限，并且 \(k(x')\) 是 \(k(x)\) 的有限次扩域
+（I，6.4.4）。此外，满足 \(n_x\ne0\) 的 \(x\in X^{(1)}\) 所成的集合
+在 \(X\) 中局部有限：它包含于满足 \(n_{x'}\ne0\) 的
+\(x'\in X'^{(1)}\) 所成集合经 \(f\) 的像中，而结论来自态射 \(f\)
+是拟紧的。因此可以定义 \(X\) 上的正余维1循环
+\begin{equation}
+ f_*(Z')=\sum_{x\in X^{(1)}}n_x\,\overline{\{x\}}.
+ \tag{21.10.14.1}
+\end{equation}
+称 \(f_*(Z')\) 为 \(Z'\) 经 \(f\) 的直像。显然，按此定义的映射
+\[
+ f_*:\mathscr Z^1(X')\longrightarrow\mathscr Z^1(X)
+\]
+是有序群同态。
+
+此外，若 \(U\) 是 \(X\) 的开集，而
+\[
+ f_U:f^{-1}(U)\longrightarrow U
+\]
+是 \(f\) 的限制，则由定义立即有
+\begin{equation}
+ (f_U)_*\bigl(Z'|f^{-1}(U)\bigr)=f_*(Z')|U.
+ \tag{21.10.14.2}
+\end{equation}
+因此，以 \(\psi\) 表示态射 \(f\) 的底层连续映射，刚才定义的各映射
+\[
+ \Gamma\bigl(f^{-1}(U),\mathscr Z_{X'}^1\bigr)
+ \longrightarrow\Gamma(U,\mathscr Z_X^1)
+\]
+定义了 \(X\) 上有序交换群层的同态
+\[
+ \psi_*(\mathscr Z_{X'}^1)\longrightarrow\mathscr Z_X^1.
+\]
+
+\egas{21.10.15}{命题}
+设 \(X,X',X''\) 为三个局部诺特预概形，
+\[
+ f:X'\longrightarrow X,\qquad
+ g:X''\longrightarrow X'
+\]
+为两个满足（21.10.14）的条件 a）和 b）的态射。则
+\(f\circ g\) 满足同样的条件，并且对 \(X''\) 上每个正余维1循环
+\(Z''\)，都有
+\[
+ (f\circ g)_*(Z'')=f_*\bigl(g_*(Z'')\bigr).
+\]
+
+这立即由定义得到。
+
+\egas{21.10.16}{命题}
+设 \(X,X',X_1\) 为三个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为满足（21.10.14）的条件 a）和 b）的态射，
+\[
+ g:X_1\longrightarrow X
+\]
+为平坦态射。置
+\[
+ X'_1=X'\times_X X_1
+\]
+（所以 \(X'_1\) 是局部诺特的），并以
+\[
+ f_1:X'_1\longrightarrow X_1,\qquad
+ g_1:X'_1\longrightarrow X'
+\]
+表示典范投影。则 \(f_1\) 满足（21.10.14）的条件 a）和 b）；并且对
+\(X'\) 上每个正余维1循环 \(Z'\)，都有
+\begin{equation}
+ g^*\bigl(f_*(Z')\bigr)
+ =(f_1)_*\bigl(g_1^*(Z')\bigr).
+ \tag{21.10.16.1}
+\end{equation}
+
+\begin{proof}
+\(f_1\) 显然是有限的；由（2.3.7），它满足（21.10.14）的条件 b）。
+为证明（21.10.16.1），立即可归结到下述情形：
+\(X,X',X_1\) 分别是维数1的诺特局部环
+\(A,A',A_1\) 的谱，其中 \(A'\) 是有限 \(A\)-模，而 \(A_1\) 是平坦
+\(A\)-模。分别以 \(x,x',x_1\) 表示 \(X,X',X_1\) 的闭点；所须证明的是
+\begin{equation}
+ \sum_{x'_1}\lambda_{x'_1}[k(x'_1):k(x_1)]
+ =\lambda_{x_1}[k(x'):k(x)],
+ \tag{21.10.16.2}
+\end{equation}
+其中 \(x'_1\) 遍历 \(X'_1\) 的闭点（即同时在 \(x'\) 与 \(x_1\) 上方的点），并且
+\[
+ \lambda_{x'_1}
+ =\operatorname{long}\bigl(
+ \OO_{X'_1,x'_1}/\mathfrak m_{x'}\OO_{X'_1,x'_1}
+ \bigr),
+ \qquad
+ \lambda_{x_1}=\operatorname{long}(A_1/\mathfrak m_xA_1).
+\]
+由于
+\[
+ [k(x'_1):k(x')]\,[k(x'):k(x)]
+ =[k(x'_1):k(x_1)]\,[k(x_1):k(x)],
+\]
+（21.10.16.2）的左端也可写成
+\[
+ \frac{[k(x'):k(x)]}{[k(x_1):k(x)]}\,
+ \operatorname{long}_{A'}(A'_1/\mathfrak m_{x'}A'_1)
+ =\operatorname{long}_{A_1}(A'_1/\mathfrak m_{x'}A'_1),
+\]
+其中置
+\[
+ A'_1=A'\otimes_AA_1.
+\]
+又有
+\[
+ A'_1/\mathfrak m_{x'}A'_1
+ =(A'/\mathfrak m_{x'})\otimes_AA_1.
+\]
+由于 \(A_1\) 是平坦 \(A\)-模，由（4.7.1）得到
+\[
+\begin{aligned}
+ \operatorname{long}_{A_1}(A'_1/\mathfrak m_{x'}A'_1)
+ &=
+ \operatorname{long}_A(A'/\mathfrak m_{x'})\,
+ \operatorname{long}_{A_1}(A_1/\mathfrak m_xA_1)\\
+ &=[k(x'):k(x)]\,\lambda_{x_1},
+\end{aligned}
+\]
+这就完成了证明。
+\end{proof}
