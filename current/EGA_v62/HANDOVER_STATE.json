@@ -1,0 +1,46 @@
+{
+  "edition": 62,
+  "previous_tex_sha256": "a98ea9140c73babba45e07dbb1948cfb59ddea574e0ac69392b81d07fc799683",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 303,
+    "printed_page": 304,
+    "description": "下一处是第四章第四分册物理第303页（原印第304页）第21.12小节开头（21.12.1），从双有理态射分歧集的Van der Waerden纯性定理及仿射包络开始。"
+  },
+  "parent_head": "e3abc27273c819276b1eacf0db2f15179a616fa4",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.10小节余段及第21.11小节全节。含命题（21.10.18）、推论（21.10.19）、定理（21.11.1）、1个内嵌引理、3处编号公式和全部证明；无作者原脚注、原稿缺文或译者订正。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [300, 303],
+    "printed_pages": [301, 304],
+    "end": "定理（21.11.1）证明末；同页随后开始（21.12.1）"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 73,
+      "section_physical_pages": [5, 73],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40, 46, 52, 71],
+      "tex_sha256": "ef786cb7371d074d1c19e1fb2e62a9262c403f8b524c029cac2b6c82eb241560",
+      "pdf_sha256": "a97d1416cba5f07ebfdeb4c43ad89c3aed6223a2834be218b31fdc18617c1079"
+    },
+    "main": {
+      "pages": 2106,
+      "section_physical_pages": [1756, 1826],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791, 1797, 1804, 1823],
+      "tex_sha256": "10b9c2df4d1b6b009a7f4c45139d9a73bd613c507d438c788187a17570b295ee",
+      "pdf_sha256": "fd8f8ca2c99c2f21471f63b0bb95d0f29045ac2e54832ba4314a98cfaa163703"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "sha256": "40b944b41dff188f824717f6af2800237d1e1d4fe483240c73b4f0075fd0fc19",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按法文影印逐页验收；下一轮从（21.12.1）开始复核，合格的连续单元才可并入正文。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v61/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}

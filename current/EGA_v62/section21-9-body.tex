@@ -1,0 +1,254 @@
+% EGA IV.4，原印284--289页／PDF物理283--288页。
+\subsection{一维预概形上的除子}
+
+\egap{21.9.1}
+设 \(X\) 为拓扑空间，\(x\) 为 \(X\) 的一点，\(i_x:\{x\}\to X\) 为典范嵌入。若 \(A(x)\) 是交换群，则可把它看成单点空间 \(\{x\}\) 上的交换群层，并取其直像
+\[
+ (i_x)_*(A(x)),
+\]
+这是 \(X\) 上的交换群层（\(0_{\mathrm I}\)，3.4.1）。由定义立即可知，对 \(X\) 的任意开集 \(U\)，当 \(x\in U\) 时
+\(\Gamma(U,(i_x)_*(A(x)))=A(x)\)，否则该群为 \(0\)。因此，当 \(y\in\overline{\{x\}}\) 时
+\[
+ ((i_x)_*(A(x)))_y=A(x),
+\]
+而当 \(y\notin\overline{\{x\}}\) 时该纤维为 \(0\)。
+
+现设 \(\mathscr F\) 是 \(X\) 上的交换群层，\(Y\) 是 \(X\) 的一个子集。对 \(X\) 的每个开集 \(U\)，有典范同态
+\begin{equation}
+ \Gamma(U,\mathscr F)\longrightarrow
+ \prod_{x\in U\cap Y}\mathscr F_x
+ =\prod_{x\in Y}\Gamma\bigl(U,(i_x)_*(\mathscr F_x)\bigr).
+ \tag{21.9.1.1}
+\end{equation}
+这些同态与限制算子交换，因而定义层的典范同态
+\begin{equation}
+ j_Y:\mathscr F\longrightarrow\prod_{x\in Y}(i_x)_*(\mathscr F_x).
+ \tag{21.9.1.2}
+\end{equation}
+
+\egas{21.9.2}{引理}
+设 \(X\) 为局部诺特拓扑空间，\(X_0\) 为其闭点集，\(\mathscr F\) 为 \(X\) 上的交换群层。下列条件等价：
+
+\noindent a）典范同态
+\[
+ j_{X_0}:\mathscr F\longrightarrow
+ \prod_{x\in X_0}(i_x)_*(\mathscr F_x)
+\]
+为单射，且其像为
+\[
+ \bigoplus_{x\in X_0}(i_x)_*(\mathscr F_x).
+\]
+
+\noindent a'）存在一族交换群 \((A(x))_{x\in X_0}\)，使 \(\mathscr F\) 同构于
+\[
+ \bigoplus_{x\in X_0}(i_x)_*(A(x)).
+\]
+
+\noindent b）\(\mathscr F\) 在 \(X\) 的任意开集 \(U\) 上的每个截面都有包含于 \(X_0\) 的离散支集。
+
+当这些条件成立时，对每个 \(x\in X_0\)，群 \(A(x)\) 在唯一同构意义下确定，并同构于 \(\mathscr F_x\)。此外，此时层 \(\mathscr F\) 是软层。
+
+由于 \(X_0\) 中的点在 \(X\) 中闭，对所有 \(y\ne x\in X_0\) 均有
+\(((i_x)_*(A(x)))_y=0\)；这就证明了关于群 \(A(x)\) 的唯一性断言，而 a）蕴含 a'）也是显然的。为证明 a'）蕴含 b），只须考虑 \(U\) 为诺特空间的情形；这时（G，II，3.10）给出
+\[
+ \Gamma\left(U,\bigoplus_{x\in X_0}(i_x)_*(A(x))\right)
+ =\bigoplus_{x\in X_0}\Gamma\bigl(U,(i_x)_*(A(x))\bigr).
+\]
+故 \(\mathscr F\) 在 \(U\) 上的任一截面 \(s\) 是有限个截面
+\[
+ s_k\in\Gamma\bigl(U,(i_{x_k})_*(A(x_k))\bigr)
+ \quad(1\le k\le n),\qquad x_k\in X_0,
+\]
+的直和。由于 \(x_k\) 在 \(X\) 中闭，\(s_k\) 的支集约化为 \(x_k\)，所以 \(s\) 的支集包含于有限集 \(\{x_1,\ldots,x_n\}\)；又因这些点在 \(X\) 中闭，该有限集显然是离散的。最后证明 b）蕴含 a）：对任意诺特开集 \(U\)，截面支集既离散又拟紧，因而有限。因此由 b）可知，对每个诺特开集 \(U\)，同态（21.9.1.1）（取 \(Y=X_0\)）的像包含于
+\[
+ \bigoplus_{x\in X_0}\Gamma\bigl(U,(i_x)_*(\mathscr F_x)\bigr),
+\]
+且该同态为单射，这就建立了 a）。
+
+最后，为证明 \(\mathscr F\) 是软层，取 \(\mathscr F\) 在 \(X\) 的开集 \(U\) 上的截面 \(s\)。由于 \(s\) 的支集是 \(X\) 中离散的闭子空间，令 \(s'_x=0\) 于 \(X-U\)，即可把 \(s\) 延拓为 \(\mathscr F\) 在 \(X\) 上的截面 \(s'\)。
+
+\egas{21.9.3}{附注}
+（i）在（21.9.2）的条件 b）中，仅假设 \(\mathscr F\) 在 \(X\) 的任意开集上的每个截面的支集是离散的，并不足够。反例是：取 \(X\) 为离散赋值环的谱，闭点为 \(b\)，一般点为 \(a\)，并取满足 \(\mathscr F_b=0\)、\(\mathscr F_a=\mathbf Z\) 的交换群层 \(\mathscr F\)。
+
+（ii）假设（21.9.2）的条件成立。设 \(E\) 是 \(X_0\) 的离散子集，并对每个 \(x\in E\) 取 \(a(x)\in A(x)\)。则在 \(X\) 上存在唯一的
+\[
+ t\in\Gamma\left(X,\bigoplus_{x\in X_0}(i_x)_*(A(x))\right),
+\]
+使得对每个 \(x\in E\) 有 \(t_x=a(x)\)，且 \(t\) 的支集包含于 \(E\)。事实上，对每个诺特开集 \(U\)，集合 \(E\cap U\) 有限；只须令 \(t\) 在每个这样的 \(U\) 上的限制为所有 \(x\in E\cap U\) 的 \(a(x)\) 之和。
+
+\egas{21.9.4}{命题}
+设 \(X\) 为维数 \(\leq1\) 的局部诺特预概形，\(X^{(1)}\) 为满足
+\(\dim(\OO_{X,x})=1\) 的点 \(x\in X\) 所成的集合。则有典范同构
+\begin{equation}
+ \mathscr D\!iv_X\xrightarrow{\sim}
+ \bigoplus_{x\in X^{(1)}}(i_x)_*\bigl(\operatorname{Div}(\OO_{X,x})\bigr),
+ \tag{21.9.4.1}
+\end{equation}
+并且 \(\mathscr D\!iv_X\) 是软层。
+
+考虑到同构（21.4.6.1），同态（21.9.4.1）由（21.9.1.2）定义；来证明它是双射。因 \(\dim(X)\leq1\)，\(X^{(1)}\) 中的点恰是 \(X\) 的非孤立闭点。于是只须证明：\(1^\circ\) \(\mathscr D\!iv_X\) 满足（21.9.2）的条件 b）；\(2^\circ\) 对每个孤立点 \(x\in X\)，有 \((\mathscr D\!iv_X)_x=0\)。第二点由此得到：此时 \(\OO_{X,x}\) 是阿廷环，故其中每个正则元都是可逆元。至于第一点，只须注意：对 \(X\) 的任一开集 \(U\) 及任一除子 \(D\in\operatorname{Div}(U)\)，\(D\) 的支集 \(S\) 的极大点均满足
+\[
+ \operatorname{prof}(\OO_{X,x})=1
+\]
+（21.1.9），从而更属于 \(X^{(1)}\cap U\)。由于 \(\dim(X)\leq1\)，这些点所成的集合等于 \(S\)；又因 \(S\) 的不可约分支族局部有限，\(S\) 是离散的。
+
+\egas{21.9.5}{推论}
+设 \(X\) 为维数 \(\leq1\) 的局部诺特预概形。对任意离散子集 \(E\subset X^{(1)}\) 以及任意族
+\[
+ (D(x))_{x\in E},\qquad D(x)\in\operatorname{Div}(\OO_{X,x}),
+\]
+在 \(X\) 上存在唯一的除子 \(D\)，其支集包含于 \(E\)，且对每个 \(x\in E\) 有 \(D_x=D(x)\)。
+
+这由（21.9.4）和（21.9.3，ii）得到。
+
+\egas{21.9.6}{推论}
+设 \(X\) 为维数 \(\leq1\) 的局部诺特预概形；则 \(X\) 上每个除子 \(D\) 都可写成
+\[
+ D=D'-D'',
+\]
+其中 \(D',D''\geq0\)，且二者的支集均包含于 \(D\) 的支集。
+
+由（21.9.5），立即归结到 \(X=\operatorname{Spec}(A)\) 的情形，其中 \(A\) 是诺特局部环。这时只须注意 \(M(X)\) 是 \(A\) 的全分式环，并且 \(\mathscr M_X\) 在 \(X\) 上的截面按定义可写成 \(A\) 中两个正则元之商 \(b/a\)。
+
+\egas{21.9.7}{推论}
+设 \(X\) 为维数 \(\leq1\)、没有孤立点的局部诺特预概形，\(U\) 为 \(X\) 中的稠密开集。则 \(X\) 上存在除子 \(D\geq0\)，其支集包含于 \(U\)，并与 \(X\) 的每个不可约分支相交。
+
+可以假设 \(U\) 是两两不交的非空开集 \(U_\alpha\) 的并，并且每个 \(U_\alpha\) 都包含于 \(X\) 的唯一一个不可约分支。于是只须在每个 \(U_\alpha\) 中取一个在 \(X\) 中闭的点 \(x_\alpha\)（这样的点存在，因为由假设 \(U_\alpha\) 的唯一一般点不可能是孤立点），再对离散集 \(\{x_\alpha\}\) 应用（21.9.5）。
+
+此推论的意义在于，它将用来证明域 \(k\) 上的分离代数曲线 \(X\) 是拟射影的：这时由（21.9.7）定义的除子 \(D\geq0\)，根据曲线的黎曼--罗赫定理（第五章），必为丰沛除子。
+
+\egap{21.9.8}
+对维数 \(\leq1\) 的局部诺特预概形 \(X\)，命题（21.9.4）把 \(\mathscr D\!iv_X\) 的确定归结到
+\(X=\operatorname{Spec}(A)\) 的情形，其中 \(A\) 是维数 \(1\) 的诺特局部环。
+
+当 \(A\) 是维数 \(1\) 的正则局部环（换言之，是离散赋值环）时，群 \(\operatorname{Div}(A)\) 典范等同于 \(\mathbf Z\)（21.6.8）；因而由（21.9.2）得到：
+
+\egas{21.9.9}{命题}
+设 \(X\) 为维数 \(\leq1\) 的局部诺特正则预概形。则层 \(\mathscr D\!iv_X\) 典范同构于
+\[
+ \bigoplus_{x\in X^{(1)}}(i_x)_*(\mathbf Z(x)),
+\]
+其中 \(\mathbf Z(x)\) 是作为点空间 \(\{x\}\) 上群层来看的加法群 \(\mathbf Z\)。
+
+\egap{21.9.10}
+现在仅假设维数 \(1\) 的诺特局部环 \(A\) 是约化的。若 \(A'\) 是 \(A\) 的正规化（即 \(A\) 在其全分式环中的整闭包），则由 Krull--Akizuki 定理（Bourbaki《交换代数》第VII章§2第5目命题5），\(A'\) 是诺特环；而（21.8.6）已经说明如何把 \(\operatorname{Div}(A)\) 得到为 \(\operatorname{Div}(A')\) 的扩张，后一个群形如 \(\mathbf Z^r\)。
+
+\egas{21.9.11}{命题}
+设 \(X\) 为诺特预概形，\(X_0\) 为 \(X\) 的闭子预概形，并具有下列性质：
+
+\noindent \(1^\circ\) \(\dim(X_0)\leq1\)；
+
+\noindent \(2^\circ\) 对 \(X\) 的每个局部闭子集 \(Y\)，若 \(Y\cap X_0\) 离散，则 \(Y\) 中存在一个子集 \(Y'\)，它在 \(X\) 中闭、在 \(Y\) 中开，并包含 \(Y\cap X_0\)。
+
+在这些条件下：
+
+\noindent（i）当 \(x\) 遍历 \(\operatorname{Ass}(\OO_X)\) 中满足 \(\overline{\{x\}}\cap X_0\) 有限的点时，令 \(Z_0\) 为各集合 \(\overline{\{x\}}\cap X_0\) 的并。于是，对 \(X_0\) 上支集不与 \(Z_0\) 相交的每个除子 \(D_0\)，在 \(X\) 上存在除子 \(D\)，它对典范嵌入 \(X_0\to X\) 的逆像存在（21.4）并等于 \(D_0\)；若再有 \(D_0\geq0\)，则可令 \(D\geq0\)。
+
+\noindent（ii）再假设 \(X_0\) 中存在仿射开集 \(U_0\)，包含
+\[
+ \operatorname{Ass}(\OO_{X_0})\cup Z_0
+\]
+（当存在丰沛 \(\OO_{X_0}\)-模时，此条件自动成立（II，4.5.4））。则典范同态（21.3.2.4）
+\[
+ \operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(X_0)
+\]
+是满射。
+
+（i）考虑到（21.9.6），只须证明关于 \(D_0\geq0\) 的断言。由（21.9.4），\(D_0\) 的支集 \(T\) 是 \(X_0\) 中有限、离散且闭的集合。可假设 \(D_0\ne0\)，即 \(T\ne\varnothing\)，否则无事可证。对每个 \(x\in T\)，存在 \(s_x\in\OO_{X_0,x}\)，它在该环中不是零因子，属于其极大理想，并且在 \((\mathscr D\!iv_{X_0})_x\) 中的像为 \((D_0)_x\)。在 \(X\) 中存在 \(x\) 的仿射开邻域 \(U^{(x)}\) 以及
+\(g^{(x)}\in\Gamma(U^{(x)},\OO_X)\)，使 \(s_x\) 是芽
+\(g^{(x)}_x\in\OO_{X,x}\) 在 \(\OO_{X_0,x}\) 中的像。我们来说明：把 \(U^{(x)}\) 取得足够小，可使 \(g^{(x)}\) 在 \(\Gamma(U^{(x)},\OO_X)\) 中不是零因子；换言之（3.1.9），若以 \(V^{(x)}\) 表示由满足 \(g^{(x)}(y)=0\) 的点 \(y\) 构成的 \(U^{(x)}\) 的闭子集，则可使
+\[
+ V^{(x)}\cap\operatorname{Ass}(\OO_X)=\varnothing.
+\]
+事实上，若 \(z\in\operatorname{Ass}(\OO_X)\)，则假设 \(x\notin Z_0\) 意味着：或者 \(x\notin\overline{\{z\}}\)，或者 \(x\) 在 \(\overline{\{z\}}\cap X_0\) 中不是孤立点。缩小 \(U^{(x)}\) 后，可以假设对于 \(z\in V^{(x)}\cap\operatorname{Ass}(\OO_X)\) 总是出现后一种情形。于是 \(V^{(x)}\) 将包含 \(X_0\cap U^{(x)}\) 的一个维数 \(1\) 的不可约分支，而该分支含 \(x\)；但这就意味着 \(g^{(x)}\) 在
+\(\Gamma(U^{(x)}\cap X_0,\OO_{X_0})\) 中的像 \(\overline g^{(x)}\) 属于该环的幂零根，从而 \(s_x\) 属于 \(\OO_{X_0,x}\) 的幂零根，这是矛盾。因此，对每个
+\(z\in V^{(x)}\cap\operatorname{Ass}(\OO_X)\)，都有 \(x\notin\overline{\{z\}}\)；而该集合有限，故再次把 \(U^{(x)}\) 换成 \(x\) 的较小开邻域后，可假设
+\(V^{(x)}\cap\operatorname{Ass}(\OO_X)=\varnothing\)。
+
+由 \(U^{(x)}\) 的选择，可在 \(U^{(x)}\) 上定义除子
+\[
+ D'^{(x)}=\operatorname{div}(g^{(x)}).
+\]
+又由上文，\(x\) 必在 \(V^{(x)}\cap X_0\) 中孤立；故再次把 \(U^{(x)}\) 换成 \(x\) 的较小开邻域后，可假设
+\(V^{(x)}\cap X_0=\{x\}\)。由条件 \(2^\circ\)，在 \(V^{(x)}\) 中存在子集 \(W^{(x)}\)，它在 \(X\) 中闭、在 \(V^{(x)}\) 中开，且
+\(W^{(x)}\cap X_0=\{x\}\)。再次缩小 \(U^{(x)}\)，便可假设 \(W^{(x)}=V^{(x)}\)，即 \(V^{(x)}\) 在 \(X\) 中闭。于是可在 \(X\) 上定义除子 \(D^{(x)}\)，使
+\[
+ D^{(x)}|U^{(x)}=D'^{(x)},\qquad
+ D^{(x)}|(X-V^{(x)})=0.
+\]
+这是有意义的，因为在 \(U^{(x)}\cap(X-V^{(x)})\) 上，\(g^{(x)}\) 的限制是可逆截面，故上述分别定义在 \(U^{(x)}\) 与 \(X-V^{(x)}\) 上的两个除子的限制相等。于是取
+\[
+ D=\sum_{x\in T}D^{(x)}
+\]
+即可；由于 \(T\) 有限，此和有意义。
+
+（ii）考虑交换图（21.4.2.1），若能证明每个可逆 \(\OO_{X_0}\)-模 \(\mathscr L_0\) 都同构于形如
+\(\OO_{X_0}(D_0)\)（21.2.8）的 \(\OO_{X_0}\)-模，其中 \(D_0\) 是 \(X_0\) 上支集不与 \(Z_0\) 相交的除子，则结论由（i）得到。因为 \(U_0\) 在 \(X_0\) 中概形稠密（20.2.13，iv），只须证明存在
+\[
+ t\in\Gamma(U_0,\mathscr L_0),
+\]
+使得在 \(\operatorname{Ass}(\OO_{X_0})\cup Z_0\) 的各点 \(z_0\) 上有
+\(t(z_0)\ne0\)（3.1.9）。因而可限于 \(X_0=\operatorname{Spec}(A_0)\) 为仿射的情形；这时 \(\mathscr L_0\) 是丰沛的（II，5.1.4），而集合
+\(\operatorname{Ass}(\OO_{X_0})\cup Z_0\) 有限，故结论由（II，4.5.4）得到。
+
+\egas{21.9.12}{推论}
+设 \(A\) 为亨泽尔局部环（18.5.8），\(S=\operatorname{Spec}(A)\)，\(s_0\) 为 \(S\) 的闭点，\(f:X\to S\) 为有限表示的分离态射，并假设集合
+\(X_0=f^{-1}(s_0)\) 的维数 \(\leq1\)。于是，对 \(X\) 的任一闭子概形 \(X'_0\)，若其底层集合为 \(X_0\)，且它在 \(S\) 上有限表示，则典范同态（21.3.2.4）
+\[
+ \operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(X'_0)
+\]
+是满射。
+
+先证明只须在亨泽尔局部环 \(A\) 还是诺特环时证明此推论。事实上，由（18.6.15），可写
+\[
+ A=\varinjlim A_\lambda,
+\]
+其中 \(A_\lambda\) 是诺特亨泽尔局部环，且同态 \(A_\lambda\to A\) 是局部同态。还存在指标 \(\alpha\) 以及有限表示的分离态射
+\[
+ f_\alpha:X_\alpha\longrightarrow S_\alpha=\operatorname{Spec}(A_\alpha),
+\]
+使 \(X\) 和 \(f\) 由 \(X_\alpha\) 和 \(f_\alpha\) 经基变换 \(S\to S_\alpha\) 得到（8.10.5，v）。沿用通常记号（8.8.1），当 \(\lambda\geq\alpha\) 时态射
+\(f_\lambda:X_\lambda\to S_\lambda\) 分离，并有
+\(X=X_\lambda\times_{S_\lambda}S\)。此外，可以假设：若 \(s_{0\alpha}\) 是 \(S_\alpha\) 的唯一闭点，则 \(X_\alpha\) 中存在闭子概形 \(X'_{0\alpha}\)，其底层集合与
+\(f_\alpha^{-1}(s_{0\alpha})\) 相同，并使
+\[
+ X'_0=X'_{0\alpha}\times_{S_\alpha}S
+\]
+（8.6.3）。由纤维的传递性及（4.1.4），对 \(\lambda\geq\alpha\) 有
+\[
+ \dim(X'_{0\lambda})=\dim(X'_0)\leq1.
+\]
+要说明的是：若对所有 \(\lambda\geq\alpha\) 都已证明
+\(\operatorname{Pic}(X_\lambda)\to\operatorname{Pic}(X'_{0\lambda})\) 为满射，则
+\(\operatorname{Pic}(X)\to\operatorname{Pic}(X'_0)\) 亦为满射。显然有典范同态的交换图
+\[
+\begin{tikzcd}[column sep=4.3em,row sep=3.0em]
+ \operatorname{Pic}(X_\lambda)\arrow[r]\arrow[d]&
+ \operatorname{Pic}(X)\arrow[d]\\
+ \operatorname{Pic}(X'_{0\lambda})\arrow[r]&
+ \operatorname{Pic}(X'_0).
+\end{tikzcd}
+\]
+对任意可逆 \(\OO_{X'_0}\)-模 \(\mathscr L'_0\)，由（8.5.2）和（8.5.5），存在 \(\lambda\geq\alpha\) 及可逆 \(\OO_{X'_{0\lambda}}\)-模 \(\mathscr L'_{0\lambda}\)，使 \(\mathscr L'_0\) 由后者经基变换 \(S\to S_\lambda\) 得到。只须取可逆 \(\OO_{X_\lambda}\)-模 \(\mathscr L_\lambda\)，使
+\(\operatorname{cl}(\mathscr L'_{0\lambda})\) 是 \(\operatorname{cl}(\mathscr L_\lambda)\) 在
+\(\operatorname{Pic}(X'_{0\lambda})\) 中的像，再取由 \(\mathscr L_\lambda\) 经基变换得到的可逆 \(\OO_X\)-模 \(\mathscr L\)。由上图的交换性，\(\operatorname{cl}(\mathscr L'_0)\) 即为
+\(\operatorname{cl}(\mathscr L)\) 的像。
+
+现在假设 \(A\) 为诺特环，因而 \(X\) 也诺特；来验证 \(X\) 和 \(X'_0\) 满足（21.9.11，ii）的条件。由假设
+\(\dim(X'_0)\leq1\)。另一方面，为验证（21.9.11）的条件 \(2^\circ\)，取 \(X\) 的一个子预概形 \(Y\)，其底层集合为 \(Y\)。态射
+\(g:Y\to S\) 是 \(f\) 的限制，它在 \(Y\cap X_0\) 的每个点
+\(x_i\;(1\leq i\leq n)\) 处拟有限。应用（18.5.11，c），可知 \(Y\) 是诸开子预概形
+\[
+ Y_i=\operatorname{Spec}(\OO_{Y,x_i})\quad(1\leq i\leq n)
+\]
+与一个满足 \(Y''\cap X_0=\varnothing\) 的预概形 \(Y''\) 之和；而且典范嵌入
+\(j_i:Y_i\to X\) 满足 \(f\circ j_i\) 为有限态射。因 \(f\) 分离，\(j_i\) 也是有限态射，故 \(Y_i\) 在 \(X\) 中闭；于是取
+\[
+ Y'=\bigcup_{1\leq i\leq n}Y_i
+\]
+便满足要求。
+
+还须验证（21.9.11，ii）的附加假设。由于 \(X'_0\) 是域 \(k(s_0)\) 上的分离曲线，它是拟射影 \(k(s_0)\)-概形（第五章）\origfootnote{请读者验证，在第五章证明这一性质时并未使用（21.9.12）。}，故存在丰沛 \(\OO_{X'_0}\)-模（II，5.3.1），证明完毕。
+
+\egas{21.9.13}{附注}
+在（21.9.12）的条件下，再假设 \(f\) 为固有态射，则 \(f\) 甚至是射影态射。事实上，若 \(\mathscr L_0\) 是丰沛 \(\OO_{X'_0}\)-模，则由（21.9.12），存在可逆 \(\OO_X\)-模 \(\mathscr L\)，其在 \(X'_0\) 上的逆像同构于 \(\mathscr L_0\)，因而是丰沛的。由于 \(S\) 中 \(s_0\) 的每个邻域必为整个 \(S\)，由（9.6.4）可知 \(\mathscr L\) 是丰沛 \(\OO_X\)-模；结论遂由（II，5.3.1）和（II，5.5.3）得到。
