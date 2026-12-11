@@ -1,0 +1,46 @@
+{
+  "edition": 61,
+  "previous_tex_sha256": "6e82569700f94a577c837068e08484c7c8d6dac36c4281a15ec3970e1fd59cd2",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 300,
+    "printed_page": 301,
+    "description": "下一处是第四章第四分册物理第300页（原印第301页）命题（21.10.18），从正余维1循环的投影公式开始。"
+  },
+  "parent_head": "99d31681e7eadf994aae336c5f41bdc902527546",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册命题（21.10.17）全条。含1个主命题、2个内嵌引理、8处编号公式、一幅交换图和四种情形的完整证明；无作者原脚注或译者订正。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [296, 300],
+    "printed_pages": [297, 301],
+    "end": "命题（21.10.17）证明末；同页随后开始命题（21.10.18）"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 69,
+      "section_physical_pages": [5, 69],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40, 46, 52],
+      "tex_sha256": "022c1fbaf9648d13b7702d38b87c4d38cac43961cb7536ad65284144af539843",
+      "pdf_sha256": "9a672bacbf45d0b37b0c69fe80e5038e4df02f86cd244c89cdc42824ef56c944"
+    },
+    "main": {
+      "pages": 2102,
+      "section_physical_pages": [1756, 1822],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791, 1797, 1804],
+      "tex_sha256": "a98ea9140c73babba45e07dbb1948cfb59ddea574e0ac69392b81d07fc799683",
+      "pdf_sha256": "b3037d9c1af200529b2dc24ec4682229efbc62e0bc29a0ef81faa22ac7a4cd2e"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "sha256": "40b944b41dff188f824717f6af2800237d1e1d4fe483240c73b4f0075fd0fc19",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文；须先完成21.10余段及21.11，再逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v60/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
