@@ -1,0 +1,143 @@
+% EGA IV.4，原印277--280页／PDF物理276--279页。
+\subsection{用子预概形解释正余维1循环}
+
+\egap{21.7.1}
+设 \(X\) 为局部诺特预概形，
+\[
+ C=\sum_{x\in X^{(1)}}n_x\overline{\{x\}}
+\]
+为一个正余维1循环（亦即对每个 \(x\in X^{(1)}\) 都有 \(n_x\geq0\)，并且除一个局部有限的点集外均有 \(n_x=0\)）。以 \(Y(C)\) 表示下述预概形之和
+\[
+ Y'(C)=\coprod_{x\in X^{(1)}}
+ \operatorname{Spec}\bigl(\OO_{X,x}/\mathfrak m_x^{\,n_x}\bigr)
+\]
+在典范态射下的闭像（I，9.5.3与9.5.1）；这是 \(X\) 的闭子预概形。以 \(\mathscr I_X(C)\)（或 \(\mathscr J(C)\)）表示定义 \(Y(C)\) 的 \(\OO_X\)-理想。
+
+\egas{21.7.2}{命题}
+设 \(X\) 为满足条件 \((R_1)\)（5.8.2）的局部诺特预概形。\(X\) 的一个闭子预概形 \(Y\) 形如 \(Y(C)\)，其中 \(C\) 是正余维1循环，当且仅当 \(Y\) 满足下列两个条件：
+
+\noindent（i）\(Y\) 纯余维1；
+
+\noindent（ii）\(Y\) 满足条件 \((S_1)\)，换言之（5.7.5），它没有嵌入相伴素循环。
+
+此时有
+\begin{equation}
+ \operatorname{mult}_x(C)=\operatorname{length}(\OO_{Y,x}).
+ \tag{21.7.2.1}
+\end{equation}
+映射 \(C\mapsto Y(C)\) 是从 \(\mathscr Z^{1+}(X)\) 到满足条件（i）、（ii）的 \(X\) 的闭子预概形集合的双射。
+
+先证这些条件是必要的；这里无需假设 \(X\) 满足 \((R_1)\)。问题在 \(X\) 上是局部的，故可设 \(X=\operatorname{Spec}(A)\)，其中 \(A\) 是诺特环。此时 \(Y(C)=\operatorname{Spec}(A/\mathfrak J)\)，而按定义（I，9.5.1），\(\mathfrak J\) 是典范同态
+\[
+ A\longrightarrow\bigoplus_i
+ A_{\mathfrak p_i}/\mathfrak p_i^{\,n_i}A_{\mathfrak p_i}
+\]
+的核；这里 \(\mathfrak p_i\) 是与满足 \(n_x>0\) 的点 \(x\in X^{(1)}\) 对应的素理想，并置 \(n_i=n_x\)。\(\mathfrak p_i^{\,n_i}A_{\mathfrak p_i}\) 在 \(A\) 中的逆像 \(\mathfrak q_i\) 是 \(\mathfrak p_i\)-准素理想，且 \(\mathfrak J=\bigcap_i\mathfrak q_i\)。此外，由于各 \(x\in X^{(1)}\) 满足 \(\overline{\{x\}}\) 的余维为1，\(X^{(1)}\) 中没有一点能黏着于另一点。因此，各 \(\mathfrak p_i\) 是 \(A/\mathfrak J\) 的极小素理想，而且 \(\{\mathfrak p_i\}=\operatorname{Ass}(A/\mathfrak J)\)；这就证明了（i）、（ii）。
+
+再证充分性。以 \(\mathscr J\) 表示定义 \(Y\) 的 \(\OO_X\)-理想。假设（ii）意味着 \(\operatorname{Ass}(\OO_X/\mathscr J)\) 等于 \(Y\) 的极大点集合 \(F\)，而假设（i）意味着 \(F\subset X^{(1)}\)。因此由（3.2.6），\(\OO_X/\mathscr J\) 可视为
+\[
+ \bigoplus_{x\in F}\mathscr G(x)
+\]
+的一个 \(\OO_X\)-子模；对每个 \(x\in F\)，\(\mathscr G(x)\) 是不可约的 \(\OO_X\)-模，且 \(\operatorname{Ass}(\mathscr G(x))=\{x\}\)。由于 \(X\) 满足 \((R_1)\)，对每个 \(x\in F\)，\(\OO_{X,x}\) 是离散赋值环，因而这个环的非零准素理想都是极大理想的幂 \(\mathfrak m_x^{\,n_x}\)。再次设 \(X=\operatorname{Spec}(A)\)，便推出 \(\mathscr J=\widetilde{\mathfrak J}\)，其中
+\[
+ \mathfrak J=\bigcap_i\mathfrak q_i,
+\]
+而 \(\mathfrak q_i\) 是 \(\mathfrak p_i^{\,n_i}A_{\mathfrak p_i}\) 在 \(A\) 中的逆像，\(\mathfrak p_i\) 对应于 \(F\) 中的点。故 \(Y\) 确实形如 \(Y(C)\)。
+
+\egas{21.7.3}{推论}
+设 \(X\) 为局部诺特预概形。对 \(X\) 上任一正除子 \(D\)，若 \(X\) 在闭子预概形 \(Y(D)\)（21.2.12）的各极大点满足 \((R_1)\)，则 \(Y(D)\) 大于闭子预概形 \(Y(\operatorname{cyc}(D))\)（21.7.1）（亦即后者是前者的子预概形），且二者有相同的底空间。二者相等的充要条件是 \(Y(D)\) 满足 \((S_1)\)；这又等价于：对每个不是 \(Y(D)\) 极大点的 \(z\in Y(D)\)，都有 \(\operatorname{prof}(\OO_{X,z})\geq2\)。当 \(X\) 正规时，这个条件总成立。
+
+事实上，问题是局部的，故总可设 \(\mathscr I_X(D)=t\OO_X\)，其中 \(t\) 是 \(\OO_X\) 在 \(X\) 上的正则截面。在 \(Y(D)\) 的每个极大点 \(x\)（它必属于 \(X^{(1)}\)），\(\OO_{X,x}\) 按假设是离散赋值环，因而
+\[
+ t_x\OO_{X,x}=\mathfrak m_x^{\,n_x},
+ \qquad n_x=\operatorname{mult}_x(D).
+\]
+可设 \(X=\operatorname{Spec}(A)\)。若
+\[
+ \mathscr I_X(\operatorname{cyc}(D))=\widetilde{\mathfrak J},
+ \qquad \mathscr I_X(D)=\widetilde{\mathfrak J'},
+\]
+则由前述结果和（21.7.1），\(\mathfrak J\) 与 \(\mathfrak J'\) 有相同的非嵌入准素理想；所以 \(\mathfrak J'\subset\mathfrak J\)，因为 \(\mathfrak J\) 正是这些准素理想之交（21.7.2）。这证明 \(Y(D)\) 大于 \(Y(\operatorname{cyc}(D))\)，并且二者相等当且仅当 \(Y(D)\) 没有嵌入相伴素循环，亦即满足 \((S_1)\)。
+
+对每个 \(x\in Y(D)\)，按假设存在 \(x\) 在 \(X\) 中的开邻域 \(U\) 及正则元 \(t\in\Gamma(U,\OO_X)\)，使 \(\OO_{Y(D)}|_{U\cap Y(D)}\) 是 \(\OO_U/t\OO_U\) 在 \(Y(D)\cap U\) 上的限制。因此，说 \(Y(D)\) 满足 \((S_1)\)，也就是说：在每个非极大点 \(z\in Y(D)\)，有
+\[
+ \operatorname{prof}(\OO_{X,z}/t_z\OO_{X,z})\geq1,
+\]
+亦即（\(0_{\mathrm I}\)，16.4.6）\(\operatorname{prof}(\OO_{X,z})\geq2\)。关于 \(X\) 正规时的断言立即成立，因为 \(X\) 满足 \((S_2)\)，而在 \(Y(D)\) 的每个非极大点 \(z\)，有 \(\dim(\OO_{X,z})\geq2\)（\(0_{\mathrm I}\)，16.3.4）。
+
+\egap{21.7.3.1}
+由此可见，当 \(X\) 正规时，\(\operatorname{Div}^+(X)\) 典范地等同于 \(X\) 的下述闭子预概形 \(Y\) 的集合：\(Y\) 满足（21.7.2）的条件（i）、（ii），并且正则浸入 \(X\)。
+
+\egas{21.7.4}{命题}
+设 \(X\) 为局部诺特预概形，并且在每个孤立点都约化。以下条件等价：
+
+\noindent a）典范同态 \(c:\mathscr D\!iv_X\to\mathscr Z_X^1\)（21.6.4）是有序群层的同构；
+
+\noindent a\(^{\prime}\)）\(X\) 的每个余维1素循环都是某个正除子在 \(\operatorname{cyc}\) 下的像，而且典范同态 \(c:\mathscr D\!iv_X\to\mathscr Z_X^1\) 是单射；
+
+\noindent a\(^{\prime\prime}\)）对 \(X\) 的每个余维1整的闭子预概形 \(Y\)，典范浸入 \(Y\to X\) 都是正则浸入；
+
+\noindent b）\(X\) 正规，并且同态 \(\operatorname{cyc}:\operatorname{Div}(X)\to\mathscr Z^1(X)\) 是双射；
+
+\noindent c）\(X\) 局部析因。
+
+b）与c）的等价性已在（21.6.9）中证明，c）蕴含a）也已在那里证明。此外，由（21.7.3.1），b）蕴含a\(^{\prime\prime}\)），而a）显然蕴含a\(^{\prime}\)）。还须证明a\(^{\prime}\)）或a\(^{\prime\prime}\)）蕴含c）。
+
+先假设a\(^{\prime}\)）成立，并先证 \(X\) 正规。首先注意，若 \(X\) 满足a\(^{\prime}\)），则每个局部概形 \(\operatorname{Spec}(\OO_{X,x})\) 也满足这个条件。现取 \(x\in X^{(1)}\)，于是 \(A=\OO_{X,x}\) 是一维诺特局部环。把a\(^{\prime}\)）用于 \(\operatorname{Spec}(A)\) 及其由闭点构成的余维1素循环，可见 \(A\) 的极大理想由 \(A\) 中一个正则元生成；故（\(0_{\mathrm I}\)，17.1.1）\(A\) 是正则环。各局部化 \(A_{\mathfrak p}\) 也正则（\(0_{\mathrm I}\)，17.3.2），所以 \(X\) 在所有非孤立极大点处正则；又按假设，它在各孤立点处约化（从而正则），故 \(X\) 满足 \((R_1)\)。
+
+还要证明 \(X\) 满足 \((S_1)\)，亦即对每个满足 \(\dim(\OO_{X,x})\geq1\) 的 \(x\in X\)，都有 \(\mathfrak m_x\notin\operatorname{Ass}(\OO_{X,x})\)（\(0_{\mathrm I}\)，16.4.6）。事实上，把a\(^{\prime}\)）用于 \(X_1=\operatorname{Spec}(\OO_{X,x})\)，可见这个预概形上至少存在一个非零除子；换言之，\(\mathscr M_{X_1}^*\ne\OO_{X_1}^*\)，只须应用（21.1.10）。由此已经推出 \(X\) 约化（5.8.5）。
+
+再证 \(X\) 满足 \((S_2)\)；结合 Serre 判据（5.8.6），这将证明 \(X\) 正规。反设 \(X\) 不满足 \((S_2)\) 的点集 \(E\) 非空，取 \(x\in E\) 使 \(\dim(\OO_{X,x})\) 尽可能小。由于 \(X\) 满足 \((S_1)\)，有 \(\dim(\OO_{X,x})\geq2\)。在
+\[
+ X_1=\operatorname{Spec}(\OO_{X,x})
+\]
+中，开集 \(U=X_1-\{x\}\) 满足 \((S_2)\)。只须由（5.10.5）证明：\(\OO_{X_1}\) 在 \(U\) 上的每个截面 \(f\) 都能延拓为它在 \(X_1\) 上的截面。由于 \(X_1\) 约化且 \(U\) 在 \(X_1\) 中稠密，\(U\) 在 \(X_1\) 中还是概形稠密的；所以 \(f\) 是 \(X_1\) 上某个正则亚纯截面 \(g\in\mathscr M(X_1)\) 在 \(U\) 上的限制。又因 \(\dim(\OO_{X,x})\geq2\) 且 \(g|U=f\)，有
+\[
+ \operatorname{cyc}(\operatorname{div}(g))\geq0.
+\]
+典范同态 \(\operatorname{cyc}\) 是单射，故必有 \(\operatorname{div}(g)\geq0\)，从而由（21.6.4），\(g\) 是 \(\OO_{X_1}\) 在 \(X_1\) 上的截面；断言得证。
+
+为证a\(^{\prime}\)）蕴含c），现注意a\(^{\prime}\)）还蕴含典范同态
+\[
+ \operatorname{cyc}:\operatorname{Div}(X)\longrightarrow\mathscr Z^1(X)
+\]
+满射；既已证明 \(X\) 正规，只须应用（21.6.9）。
+
+现证a\(^{\prime\prime}\)）蕴含c）。由（21.6.5），a\(^{\prime\prime}\)）蕴含 \(X\) 上每个余维1素循环都是某个正除子在 \(\operatorname{cyc}\) 下的像；故上面论证的第一部分仍证明 \(X\) 满足 \((R_1)\) 与 \((S_1)\)。还须证明 \(X\) 正规（以后论证即相同）；亦即对每个满足 \(\dim(\OO_{X,x})\geq2\) 的 \(x\in X\)，证明 \(\operatorname{prof}(\OO_{X,x})\geq2\)。取 \(x\) 的一个一般化点 \(y\)，使 \(\overline{\{y\}}\) 在 \(X\) 中余维为1；以 \(\overline{\{y\}}\) 为底空间的 \(X\) 的约化闭子预概形 \(Y\) 是整的，故按假设正则浸入 \(X\)。这蕴含存在 \(\OO_{X,x}\) 的正则元 \(t\)，使理想 \(t\OO_{X,x}\) 是定义 \(Y\) 在
+\[
+ X_1=\operatorname{Spec}(\OO_{X,x})
+\]
+中的逆像 \(Y_1\) 的素理想。由于 \(\OO_{X,x}/t\OO_{X,x}\) 是整环，这就证明 \(\operatorname{prof}(\OO_{X,x})\geq2\)，并完成（21.7.4）的证明。
+
+\egas{21.7.5}{附注}
+在（21.7.4）中，不能把条件a\(^{\prime}\)）换成较弱的条件“\(X\) 的每个余维1素循环都是某个正除子在 \(\operatorname{cyc}\) 下的像”。反例是（14.1.5）中定义的仿射概形 \(X\)（“一个平面与一条同它相交的直线之并”），它并不正规。沿用（14.1.5）的记号，\(X\) 的余维1素循环是平面 \(X_1\) 中的那些循环，以及直线 \(X_2\) 中异于 \(X_1\) 与 \(X_2\) 公共点的各闭点。若 \(t_1,t_2,t_3\) 是 \(T_1,T_2,T_3\) 在 \(A/\mathfrak a\) 中的像，则 \(X\) 的余维1素循环由下列单生成素理想定义：生成元为 \(P(t_1,t_2)\)（其中 \(P\) 在 \(K[T_1,T_2]\) 中不可约），或为 \(t_3-a\)（其中 \(0\ne a\in K\)）。这些元素在 \(A/\mathfrak a\) 中都是正则元，故每个余维1循环确实都是某个正除子的典范像。
+
+\egas{21.7.6}{推论}
+设 \(X\) 为局部诺特预概形，并且在每个孤立点都约化。以下条件等价：
+
+\noindent a）典范同态 \(c:\mathscr D\!iv_X\to\mathscr Z_X^1\) 是有序群层的同构，并且 \(\operatorname{Div}(X)=\operatorname{Div.princ}(X)\)；
+
+\noindent a\(^{\prime}\)）典范同态 \(c:\mathscr D\!iv_X\to\mathscr Z_X^1\) 是单射，并且每个余维1素循环都是某个主正除子在 \(\operatorname{cyc}\) 下的像；换言之，它形如 \(\operatorname{cyc}(\operatorname{div}(f))\)，其中 \(f\) 是 \(\OO_X\) 在 \(X\) 上的正则截面；
+
+\noindent a\(^{\prime\prime}\)）对 \(X\) 的每个余维1整的闭子预概形 \(Y\)，存在 \(\OO_X\) 在 \(X\) 上的正则截面 \(f\)，使 \(Y\) 由理想 \(f\OO_X\) 定义；
+
+\noindent b）\(X\) 正规，并且 \(X\) 上每个余维1素循环都是主循环；
+
+\noindent c）\(X\) 局部析因，并且 \(\operatorname{Pic}(X)=0\)；
+
+\noindent d）\(X\) 正规，并且对 \(X\) 的每个开集 \(U\)，都有 \(\operatorname{Pic}(U)=0\)。
+
+a）、a\(^{\prime}\)）、a\(^{\prime\prime}\)）、b）与c）的等价性立即来自（21.7.4）和（21.6.11）。此外，由a\(^{\prime\prime}\)）立即可知每个非空开集 \(U\) 仍满足这些条件；换言之，这些条件蕴含d）。还须证明d）蕴含b）。
+
+以 \(U_\lambda\) 表示下述开集：它们是有限多个形如 \(\overline{\{x\}}\) 的集合之并的补集，其中 \(\dim(\OO_{X,x})\geq2\)。显然，各 \(U_\lambda\) 构成递降滤过族，并且对每个
+\[
+ x\in\bigcap_\lambda U_\lambda
+\]
+都有 \(\dim(\OO_{X,x})\leq1\)；故由假设，\(\OO_{X,x}\) 是主理想环。于是可对族 \((U_\lambda)\) 应用命题（21.6.12），得到
+\[
+ \operatorname{Cl}(X)\simeq\varinjlim_\lambda\operatorname{Pic}(U_\lambda)=0.
+\]
+按定义，这就证明了b）。
+
+\egas{21.7.7}{附注}
+当 \(X=\operatorname{Spec}(A)\)，其中 \(A\) 是诺特整环时，（21.7.6）的各等价条件等价于说 \(A\) 是析因环。

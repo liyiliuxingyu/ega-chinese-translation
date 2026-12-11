@@ -1,0 +1,186 @@
+% EGA IV.4，原印325—328页／PDF物理323—326页。
+\begingroup
+
+\egas{21.14.3}{命题}
+设 $S$ 为正规预概形，$f:X\to S$ 为光滑态射。
+
+（i）若 $S$ 局部诺特（因而 $X$ 也局部诺特），则对每个满足
+$\dim(\OO_{X,x})\geq2$ 且不是其纤维 $f^{-1}(f(x))$ 的极大点的
+$x\in X$，环 $\OO_{X,x}$ 是旁析因环。$X$ 上的每个余维 $1$ 循环
+$Z$，只要 $\Supp(Z)$ 不包含任何纤维 $f^{-1}(s)=X_s$ 的不可约分支，
+就是局部为主的。
+
+（ii）设 $Y$ 为 $X$ 的闭子集，它不包含任何纤维 $X_s$ 的不可约分支；
+并且对 $S$ 的每个极大点 $\eta$，$Y_\eta=Y\cap X_\eta$ 在 $X_\eta$
+中的余维都至少为 $2$。则偶 $(X,Y)$ 是旁析因的。
+
+应注意，若 $Y$ 是 $X$ 的闭子集，并且对每个 $s\in S$，
+$Y_s=Y\cap X_s$ 在 $X_s$ 中的余维都至少为 $2$，则（ii）的条件成立。
+
+为了证明（21.14.3），先注意，在（i）的假设下，若令
+$Y=\overline{\{x\}}$，则 $x$ 在 $X$ 中存在一个开邻域 $V$，使得
+$Y\cap V$ 与 $V$ 满足（ii）的条件。事实上，由假设和（9.5.3），可取
+$V$ 使 $V\cap Y$ 不包含任何 $X_s$ 的不可约分支。另一方面，对 $S$ 的
+每个满足 $Y\cap X_\eta\ne\varnothing$ 的极大点 $\eta$，$Y\cap X_\eta$
+的点都是 $x$ 的特殊化，故在任一这样的点 $z$ 都有
+$\dim(\OO_{X,z})\geq2$；又因为
+$\OO_{X,z}=\OO_{X_\eta,z}$（由（2.1.13），这里把 $S$ 约化为点
+$\eta$），所以 $Y\cap X_\eta$ 在 $X_\eta$ 中的余维确实至少为 $2$。
+于是，由（ii），偶 $(V,Y\cap V)$ 是旁析因的，再由（21.13.10）即得
+环 $\OO_{X,x}$ 旁析因；这就是（i）的第一个断言。
+
+为证明第二个断言，只需考虑 $Z=\overline{\{z\}}$ 且
+$z\in X^{(1)}$ 的情形。由于 $\OO_{X,z}$ 是维数为 $1$ 的整闭局部环，
+它是离散赋值环，因而 $Z$ 在点 $z$ 为主。对
+$\Supp(Z)$ 中的任一其他点 $x$，由假设有
+$\dim(\OO_{X,x})\geq2$，且 $x$ 不是其纤维的极大点，故
+$\OO_{X,x}$ 旁析因。现在应用（21.13.15），其中取 $S$ 为由 $z$ 与
+$f$ 的各纤维的极大点组成的集合。显然，$Z$ 在 $S$ 的各点为主，因为
+$z$ 是 $S$ 中唯一属于 $\Supp(Z)$ 的点；另一方面，（21.13.15）的
+条件 b）显然满足。因此，$Z$ 局部为主。
+
+% 原印326页／PDF物理324页。
+现在归结为证明（ii）。置 $U=X-Y$，并令 $j:U\to X$ 为典范浸入。
+
+由（21.13.6，（i）），假设和结论在 $S$ 上及 $X$ 上都是局部的，故可
+限于 $S$ 和 $X$ 均为仿射的情形；于是 $f$ 是有限表现的。由于 $f$ 的
+各纤维正则，关于 $Y$ 的假设导致：对每个 $x\in Y$，
+\[
+ \prof(\OO_{X_{f(x)},x})=\dim(\OO_{X_{f(x)},x})\geq1.
+\]
+由（19.9.8），典范同态
+$\OO_X\to j_*(\OO_U)$ 是单射。此外，按照（19.9.8）证明中的方法把
+$Y$ 换成一个较大的闭子集，再使用（21.13.6，（ii）），可设 $Y$ 由
+$X$ 的环的一个有限型理想定义；因而开集 $U=X-Y$ 拟紧且拟分离，
+闭集 $Y$ 可构造。
+
+为证明（ii），只须对给定的任一可逆 $\OO_U$-模 $\mathcal L$ 和任一
+$x\in Y$，证明 $x$ 在 $X$ 中存在一个开邻域 $V$，使得：
+
+1° 典范同态
+$\OO_V\to(j_V)_*(\OO_{U\cap V})$ 是满射；
+
+2° 存在可逆 $\OO_V$-模 $\mathcal L'_V$，使
+$\mathcal L'_V|_{U\cap V}=\mathcal L|_{U\cap V}$
+（（21.13.5）和（21.13.3））。
+
+置 $s=f(x)$；下面说明可以限于
+$S=S_0=\Spec(\OO_{S,s})$ 的情形。设 $(S_\nu)$ 是 $s$ 在 $S$ 中的一个
+仿射开邻域基本系，并置
+\[
+ X_\nu=f^{-1}(S_\nu),\qquad Y_\nu=Y\cap X_\nu,
+ \qquad U_\nu=X_\nu-Y_\nu,
+\]
+$j_\nu:U_\nu\to X_\nu$ 为典范浸入。于是
+$X_0=X\times_S S_0$ 是各 $X_\nu$ 的射影极限（8.1.2，d））。假设命题
+对态射 $f_0:X_0\to S_0$ 和 $Y_0=Y\cap X_0$ 成立，并置
+$U_0=X_0-Y_0$，令 $j_0:U_0\to X_0$ 为典范浸入。投影
+$p_\nu:X_0\to X_\nu$ 是仿射态射，并且
+\[
+ (j_0)_*(\OO_{U_0})
+ =p_\nu^*\bigl((j_\nu)_*(\OO_{U_\nu})\bigr)
+ \qquad\text{（II，1.5.2）}.
+\]
+典范同态
+$\rho_0:\OO_{X_0}\to(j_0)_*(\OO_{U_0})$ 正是
+$p_\nu^*(\rho_\nu)$，其中
+$\rho_\nu:\OO_{X_\nu}\to(j_\nu)_*(\OO_{U_\nu})$ 是典范同态。
+由于假设 $\rho_0$ 为满射，由（8.5.7），当 $\nu$ 充分大时，
+$\rho_\nu$ 也为满射。
+
+另一方面，令 $\mathcal L_0$ 为 $\mathcal L$ 在 $U_0$ 上的限制；注意
+各 $X_\nu$ 都仿射，因而拟紧且拟分离。由假设，存在可逆
+$\OO_{X_0}$-模 $\mathcal L'_0$，使
+$\mathcal L'_0|_{U_0}=\mathcal L_0$。由（8.5.2，（ii）），当 $\nu$
+充分大时，存在有限表现的拟凝聚 $\OO_{X_\nu}$-模
+$\mathcal L'_\nu$，使 $\mathcal L'_0$ 同构于
+$p_\nu^*(\mathcal L'_\nu)$；由（8.5.5），还可假定
+$\mathcal L'_\nu$ 可逆。最后，由于各 $U_\nu$ 都拟紧且拟分离，并且
+$\mathcal L'_0|_{U_0}=\mathcal L_0$，由（8.5.2.5），当 $\nu$ 充分大时，
+$\mathcal L'_\nu|_{U_\nu}$ 与
+$\mathcal L_\nu=\mathcal L|_{U_\nu}$ 同构。
+
+% 原印327页／PDF物理325页。
+这样便归结为 $S=\Spec(A)$、$X=\Spec(B)$ 且 $A$ 为局部环的情形。
+由于 $X$ 正规且 $f$ 光滑，$S$ 正规（17.5.7），故 $A$ 整且整闭。
+把 $A$ 看成它的有限型子 $\mathbf Z$-代数的归纳极限。这样的一个
+子 $\mathbf Z$-代数的整闭包是 $A$ 的子环，并且仍是有限型
+$\mathbf Z$-代数（7.8.3，（ii）、（iii）和（vii））；因此，$A$ 是一族
+整闭的有限型子 $\mathbf Z$-代数 $A_\lambda$ 的滤过归纳极限。
+由（1.8.4.2），存在一个指标 $\lambda$ 和一个有限型
+$A_\lambda$-代数 $B_\lambda$，使得在相差一个 $A$-同构的意义下
+\[
+ B=B_\lambda\otimes_{A_\lambda}A.
+\]
+置 $S_\lambda=\Spec(A_\lambda)$、$X_\lambda=\Spec(B_\lambda)$；若
+$p_\lambda:X\to X_\lambda$ 为典范投影，则由于 $Y$ 可构造，可以再设
+\[
+ Y=p_\lambda^{-1}(Y_\lambda),
+\]
+其中 $Y_\lambda$ 是 $X_\lambda$ 的闭子集（8.3.11）。令
+$f_\lambda:X_\lambda\to S_\lambda$ 为相应态射。由纤维的传递性和
+（4.2.6），对任一 $s_\lambda\in S_\lambda$，$Y_\lambda$ 都不包含
+$f_\lambda^{-1}(s_\lambda)$ 的任何不可约分支。由于 $f$ 光滑，还可假定
+$f_\lambda$ 光滑（17.7.8）。最后，$S$ 的一般点 $\eta$ 在
+$S_\lambda$ 中的像是 $S_\lambda$ 的一般点 $\eta_\lambda$，并且由
+（6.1.4），
+\[
+ \codim\bigl((Y_\lambda)_{\eta_\lambda},
+              (X_\lambda)_{\eta_\lambda}\bigr)
+ =\codim(Y_\eta,X_\eta)\geq2.
+\]
+所以 $S_\lambda$、$X_\lambda$ 和 $Y_\lambda$ 满足（ii）的全部假设；
+对 $\lambda\leq\mu$，置
+$X_\mu=X_\lambda\times_{S_\lambda}S_\mu$，则
+$S_\mu$、$X_\mu$ 和 $Y_\mu$ 也同样满足这些假设。
+
+现在说明：若对每个 $\mu\geq\lambda$ 都已证明偶
+$(X_\mu,Y_\mu)$ 旁析因，则 $(X,Y)$ 也旁析因。事实上，置
+$U=X-Y$、$U_\lambda=X_\lambda-Y_\lambda$，并令
+$j:U\to X$、$j_\lambda:U_\lambda\to X_\lambda$ 为典范浸入。由于投影
+$p_\lambda:X\to X_\lambda$ 为仿射态射，有
+\[
+ j_*(\OO_U)=p_\lambda^*\bigl((j_\lambda)_*(\OO_{U_\lambda})\bigr)
+ \qquad\text{（II，1.5.2）}.
+\]
+因此典范同态 $\rho:\OO_X\to j_*(\OO_U)$ 正是
+$p_\lambda^*(\rho_\lambda)$，其中
+$\rho_\lambda:\OO_{X_\lambda}\to(j_\lambda)_*(\OO_{U_\lambda})$
+是典范同态；后者由假设为双射，故 $\rho$ 也为双射。另一方面，对任一
+可逆 $\OO_U$-模 $\mathcal L$，存在某个 $\mu\geq\lambda$ 以及一个可逆
+$\OO_{U_\mu}$-模 $\mathcal L_\mu$，使
+\[
+ \mathcal L=(p'_\mu)^*(\mathcal L_\mu),
+\]
+这里 $p'_\mu:U\to U_\mu$ 表示 $p_\mu$ 的限制（8.5.2和8.5.5）；这是
+因为 $X_\lambda$ 诺特，所以 $U_\lambda$ 拟紧。由假设，存在可逆
+$\OO_{X_\mu}$-模 $\mathcal L'_\mu$，其在 $U_\mu$ 上的限制同构于
+$\mathcal L_\mu$；于是
+$\mathcal L'=p_\mu^*(\mathcal L'_\mu)$ 是可逆 $\OO_X$-模，且
+$\mathcal L'|_U$ 同构于 $\mathcal L$，这便证明了断言。
+
+这样便归结为证明（ii）中 $A$ 是整闭有限型 $\mathbf Z$-代数的情形。
+此时 $S$ 的各局部环 $\OO_{S,s}$ 都是整闭优秀环，故其完备化也整闭
+（7.8.3，（ii）、（iii）和（vii））。为了证明偶 $(X,Y)$ 旁析因，
+由（21.13.10），只须证明对每个 $x\in Y$，环 $\OO_{X,x}$ 旁析因。
+取 $Y_{f(x)}$ 中一个为 $x$ 的特殊化的闭点 $y$（5.1.11）；若置
+$s=f(x)=f(y)$，则 $\OO_{S,s}$ 有整闭的完备化，并且
+$\OO_{X,y}$ 对预赋拓扑而言是形式光滑的 $\OO_{S,s}$-代数
+（17.5.3）。由于 $Y_s$ 不包含 $X_s$ 的任何不可约分支，有
+\[
+ \dim(\OO_{X,y})>\dim(\OO_{S,s})
+ \qquad\text{（17.5.8）}.
+\]
+若 $s\ne\eta$，则 $\dim(\OO_{S,s})\geq1$；反之，若 $s=\eta$，则由
+假设 $\dim(\OO_{X,y})\geq2$。所以在所有情形下都有
+$\dim(\OO_{X,y})\geq2$。此外，$\OO_{X,y}$ 中对应于点 $x$ 的素理想
+不包含于 $\mathfrak m_s\OO_{X,y}$，因为 $Y$ 不包含 $X_s$ 的任何
+不可约分支。最后，由于 $y$ 在 $X_s$ 中闭，$k(y)$ 是 $k(s)$ 的有限
+扩张（I，6.4.2）。因此在所有情形下，都可以对
+\[
+ A=\OO_{S,s},\qquad B=\OO_{X,y},\qquad
+ B_{\mathfrak q}=\OO_{X,x}
+\]
+应用（21.14.2）；这就完成了证明。
+
+\endgroup
