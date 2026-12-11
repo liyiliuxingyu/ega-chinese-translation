@@ -1,0 +1,27 @@
+% EGA IV.4，原印322--323页／PDF物理320--321页。
+\begingroup
+
+\egas{21.13.15}{推论}
+设 $X$ 为局部诺特正规预概形，$S$ 为 $X$ 的一个子集。下列条件等价：
+
+\noindent a）$X$ 上每个在 $S$ 的各点处为主循环的余维 $1$ 循环，都是局部主循环。
+
+\noindent b）对每个 $x\in X$，若 $x$ 不是 $S$ 中任何一点的一般化点（换言之，$\overline{\{x\}}\cap S=\varnothing$），且 $\dim(\OO_{X,x})\geq2$，则环 $\OO_{X,x}$ 旁析因。
+
+$X$ 中作为 $S$ 内各点的一般化点的点所成的集合 $S'$，显然是 $S$ 的所有开邻域之交。可以限于 $X$ 诺特的情形（因为性质 a）和 b）在 $X$ 上都是局部的）；又因 $X$ 上每个在 $S$ 的各点处为主循环的余维 $1$ 循环，也在 $S$ 的某个开邻域的各点处为主循环，所以（21.13.15）的条件 a）等价于把（21.13.14）的条件 a）应用于 $S$ 的各开邻域所成的族 $(U_\lambda)$。于是，本推论由（21.13.14）中 a）与 b）的等价性得到。
+
+\egas{21.13.16}{附注}
+在（21.13.14）的一般条件下，再假设
+$\varinjlim_\lambda\operatorname{Pic}(U_\lambda)=0$。则（21.13.14）的条件 a）还等价于下列条件：
+
+\noindent c）$X$ 上每个支集包含在某个 $X-U_\lambda$ 中的余维 $1$ 循环，都是局部主循环。
+
+可以限于 $X$ 不可约且所有 $U_\lambda$ 都非空的情形。显然 a）蕴含 c）：若 $X$ 上余维 $1$ 循环 $Z$ 的支集包含在 $X-U_\lambda$ 中，则 $Z|U_\lambda=0$，故 $Z|U_\lambda$ 局部主。反过来，c）蕴含 a）。事实上，设 $Z$ 是 $X$ 上的余维 $1$ 循环，并且 $Z|U_\lambda$ 局部主；由于 $X$ 正规，有 $Z|U_\lambda=\operatorname{cyc}(D_\lambda)$，其中 $D_\lambda$ 是 $U_\lambda$ 上的一个除子（21.6.10，（i））。上述假设以及（21.3.4）蕴含：存在 $U_\mu\subset U_\lambda$，使 $D_\mu=D_\lambda|U_\mu$ 等价于 $0$。若 $D_\mu=\operatorname{div}(f_\mu)$，其中 $f_\mu$ 是 $U_\mu$ 上的正则亚纯函数，则 $f_\mu$ 可视为 $X$ 上的正则亚纯函数。若置 $Z'=\operatorname{cyc}(\operatorname{div}(f_\mu))$，则 $Z''=Z-Z'$ 的支集包含在 $X-U_\mu$ 中；由假设，$Z''$ 局部主，结论随即得到。
+
+特别地，当 $(U_\lambda)$ 是点 $z\in X$ 的各开邻域所成的族时，条件 $\varinjlim_\lambda\operatorname{Pic}(U_\lambda)=0$ 成立：事实上，对任意可逆 $\OO_{U_\lambda}$-模 $\mathscr L_\lambda$，依定义存在 $U_\mu\subset U_\lambda$，使 $\mathscr L_\lambda|U_\mu$ 同构于 $\OO_{U_\mu}$。因此，在（21.13.15）的陈述中，若 $S=\{z\}$，则条件 a）和 b）还等价于：
+
+\noindent c）$X$ 上每个支集不含 $z$ 的余维 $1$ 循环，都是局部主循环。
+
+若再有 $\operatorname{Pic}(X)=0$，则可推出：此条件蕴含每个支集不含 $z$ 的余维 $1$ 循环都是主循环。
+
+\endgroup
