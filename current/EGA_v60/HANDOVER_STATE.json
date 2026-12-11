@@ -1,0 +1,46 @@
+{
+  "edition": 60,
+  "previous_tex_sha256": "6c9b8e6c19f9a13058a79ee9051104e5105ab336405a5c8ee401bf5a1fda9ddf",
+  "next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "physical_page": 296,
+    "printed_page": 297,
+    "description": "下一处是第四章第四分册物理第296页（原印第297页）命题（21.10.17），从有限局部自由态射下直像循环与除子直像的相容性开始。"
+  },
+  "parent_head": "296a7f3c3c0d1bebce2b2f9843772a1ae62a74c0",
+  "full_translation_complete": false,
+  "completed": "第四章第四分册第21.10小节第三连续单元，自（21.10.14）至命题（21.10.16）证明末。含3个主条、4处编号公式、全部证明；无作者原脚注或译者订正。",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "physical_pages": [295, 296],
+    "printed_pages": [296, 297],
+    "end": "命题（21.10.16）证明末；同页随后开始命题（21.10.17）"
+  },
+  "outputs": {
+    "section21": {
+      "pages": 64,
+      "section_physical_pages": [5, 64],
+      "subsection_start_pages": [5, 5, 8, 13, 16, 24, 28, 35, 40, 46, 52],
+      "tex_sha256": "72eae544e68e66a9efac35ad3f9950a0c84267e0a73d28cbdb034e9bb58fc633",
+      "pdf_sha256": "87b8c971b8a42716e6a1cf24c92c3cb134e82b8ceb6d33de5ba12f920642bf6a"
+    },
+    "main": {
+      "pages": 2096,
+      "section_physical_pages": [1756, 1816],
+      "subsection_start_pages": [1756, 1757, 1760, 1765, 1768, 1775, 1779, 1787, 1791, 1797, 1804],
+      "tex_sha256": "6e82569700f94a577c837068e08484c7c8d6dac36c4281a15ec3970e1fd59cd2",
+      "pdf_sha256": "8802a14ea4b5ffbd345a85efeb5483a136a51438521f6cf567e095291cfe7fc5"
+    }
+  },
+  "unpublished_later_draft": {
+    "file": "later_drafts/21.12-unverified.tex",
+    "sha256": "40b944b41dff188f824717f6af2800237d1e1d4fe483240c73b4f0075fd0fc19",
+    "range": "（21.12.1）至（21.12.10）",
+    "status": "已保全，尚未按原序并入正文；须先完成（21.10.17）以后及21.11，再逐页复核。"
+  },
+  "all_corpus_verified_complete": false,
+  "source_inventory": "../EGA_v44/INVENTORY.md",
+  "earlier_pending_issues": "../EGA_v59/PENDING_ISSUES.md",
+  "predecessor_verification": "VERIFIED_PREDECESSOR.json"
+}
