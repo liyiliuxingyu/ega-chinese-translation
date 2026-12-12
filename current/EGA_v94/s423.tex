@@ -1,0 +1,236 @@
+\Needspace{9\baselineskip}
+\subsection{\texorpdfstring{$\A$}{A}-模层的直像}\hypertarget{heading:0:4.2}{}
+\src{39—40}
+
+\egapar{4.2.1}
+设 $(X,\A)$ 和 $(Y,\BB)$ 为两个赋环空间，
+$\Psi=(\psi,\theta)\colon(X,\A)\to(Y,\BB)$ 为态射。
+于是 $\psi_*(\A)$ 是 $Y$ 上的环层\footnote{\textbf{作者后出勘误。}原印第39页第10行作 $\psi_*(\mathrm A)$，第三卷第二分册清单二 A（$0_{\mathrm I}$，4.2.1）改作 $\psi_*(\A)$。}，
+$\theta\colon\BB\to\psi_*(\A)$ 是环层同态。
+现在设 $\F$ 为 $\A$-模层。它的直像 $\psi_*(\F)$ 是 $Y$ 上的阿贝尔群层。
+此外，对每个开集 $U\subseteq Y$，
+\[
+ \Gamma(U,\psi_*(\F))=\Gamma(\psi^{-1}(U),\F)
+\]
+具有环 $\Gamma(U,\psi_*(\A))=\Gamma(\psi^{-1}(U),\A)$ 上的模结构。
+定义这些模结构的双线性映射与限制运算相容，因而在 $\psi_*(\F)$ 上定义了
+一个 $\psi_*(\A)$-模层结构。
+借助同态 $\theta\colon\BB\to\psi_*(\A)$，还可在 $\psi_*(\F)$ 上定义一个 $\BB$-模层结构。
+我们称这个 $\BB$-模层为\emph{$\F$ 在态射 $\Psi$ 下的直像}，记作 $\Psi_*(\F)$。
+
+若 $\F_1,\F_2$ 是 $X$ 上的两个 $\A$-模层，$u\colon\F_1\to\F_2$ 为 $\A$-同态，
+则考察 $Y$ 上各开集的截面，立即可见 $\psi_*(u)$ 是
+$\psi_*(\F_1)\to\psi_*(\F_2)$ 的 $\psi_*(\A)$-同态，因而也是
+$\Psi_*(\F_1)\to\Psi_*(\F_2)$ 的 $\BB$-同态。
+把它看成 $\BB$-同态时，记作 $\Psi_*(u)$。
+由此可见，$\Psi_*$ 是从 $\A$-模层范畴到 $\BB$-模层范畴的\emph{协变函子}。
+而且，立即可见该函子\emph{左正合}（G，II，2.12）。
+
+在 $\psi_*(\A)$ 上，$\BB$-模层结构与环层结构\footnote{\textbf{作者后出勘误。}原印第39页倒数第11行的 \textit{structure de faisceaux d'anneaux} 中，第二卷清单一（0，4.2.1）将复数 \textit{faisceaux} 改为单数 \textit{faisceau}。}
+共同定义了一个 $\BB$-代数层结构。这个 $\BB$-代数层记作 $\Psi_*(\A)$。
+
+\egapar{4.2.2}
+设 $\M,\N$ 是两个 $\A$-模层。对 $Y$ 的每个开集 $U$，有典范映射
+\[
+ \Gamma(\psi^{-1}(U),\M)\times\Gamma(\psi^{-1}(U),\N)
+ \longrightarrow\Gamma(\psi^{-1}(U),\M\otimes_{\A}\N).
+\]
+它在环 $\Gamma(\psi^{-1}(U),\A)=\Gamma(U,\psi_*(\A))$ 上双线性，
+因而在 $\Gamma(U,\BB)$ 上也双线性。于是得到同态
+\[
+ \Gamma(U,\Psi_*(\M))\otimes_{\Gamma(U,\BB)}\Gamma(U,\Psi_*(\N))
+ \longrightarrow\Gamma(U,\Psi_*(\M\otimes_{\A}\N)).
+\]
+立即可验证，这些同态与限制运算相容，因而给出一个具有函子性的典范 $\BB$-模层同态
+\begin{equation}
+ \Psi_*(\M)\otimes_{\BB}\Psi_*(\N)
+ \longrightarrow\Psi_*(\M\otimes_{\A}\N).
+ \tag{4.2.2.1}\label{eq:0:4.2.2.1}
+\end{equation}
+这个同态一般既非单射，也非满射。
+若 $\PP$ 是第三个 $\A$-模层，则立即可验证下图交换。
+\begin{equation}
+\begin{tikzcd}[column sep=small,row sep=large]
+\Psi_*(\M)\otimes_{\BB}\Psi_*(\N)\otimes_{\BB}\Psi_*(\PP)
+ \arrow[r]\arrow[d] &
+\Psi_*(\M\otimes_{\A}\N)\otimes_{\BB}\Psi_*(\PP)\arrow[d]\\
+\Psi_*(\M)\otimes_{\BB}\Psi_*(\N\otimes_{\A}\PP)\arrow[r]&
+\Psi_*(\M\otimes_{\A}\N\otimes_{\A}\PP)
+\end{tikzcd}
+\tag{4.2.2.2}\label{eq:0:4.2.2.2}
+\end{equation}
+
+\egapar{4.2.3}
+设 $\M,\N$ 为两个 $\A$-模层。
+对每个开集 $U\subseteq Y$，为简化记号，置 $V=\psi^{-1}(U)$。依定义，有
+\[
+ \Gamma(\psi^{-1}(U),\shHom_{\A}(\M,\N))
+ =\Hom_{\A|V}(\M|V,\N|V).
+\]
+对于 $\Gamma(U,\BB)$-模结构，映射 $u\mapsto\Psi_*(u)$ 给出同态
+\[
+ \Hom_{\A|V}(\M|V,\N|V)
+ \longrightarrow
+ \Hom_{\BB|U}(\Psi_*(\M)|U,\Psi_*(\N)|U).
+\]
+这些同态与限制运算相容，因而定义了一个具有函子性的典范 $\BB$-模层同态
+\begin{equation}
+ \Psi_*(\shHom_{\A}(\M,\N))
+ \longrightarrow\shHom_{\BB}(\Psi_*(\M),\Psi_*(\N)).
+ \tag{4.2.3.1}\label{eq:0:4.2.3.1}
+\end{equation}
+
+\egapar{4.2.4}
+若 $\C$ 是 $\A$-代数层，则由（\hyperref[eq:0:4.2.2.2]{4.2.2.2}）可知，复合同态
+\[
+ \Psi_*(\C)\otimes_{\BB}\Psi_*(\C)
+ \longrightarrow\Psi_*(\C\otimes_{\A}\C)
+ \longrightarrow\Psi_*(\C)
+\]
+在 $\Psi_*(\C)$ 上定义了一个 $\BB$-代数层结构。
+同样，若 $\M$ 是 $\C$-模层，则 $\Psi_*(\M)$ 典范地具有 $\Psi_*(\C)$-模层结构。
+
+\egapar{4.2.5}
+特别考察 $X$ 是 $Y$ 的\emph{闭}子空间、$\psi$ 是典范包含映射 $j\colon X\to Y$ 的情形。
+设 $\BB'=\BB|X=j^*(\BB)$ 是环层 $\BB$ 在 $X$ 上的限制。
+利用同态 $\theta^\sharp\colon\BB'\to\A$，可把 $\A$-模层 $\M$ 看作 $\BB'$-模层。
+于是 $\Psi_*(\M)$ 就是在 $X$ 上诱导 $\M$、在其余部分诱导零层的 $\BB$-模层。
+因此，若 $\N$ 是另一个 $\A$-模层，就有下列典范等同。\transnote{原印两式右端均用 $\Psi_*$。此处先将 $\M,\N$ 视作 $\BB'$-模层，再对所得的张量积层及同态层取闭子空间的直像。严格说，这一步用的是典范包含态射 $(X,\BB')\to(Y,\BB)$ 的直像。}
+\[
+ \begin{gathered}
+ \Psi_*(\M)\otimes_{\BB}\Psi_*(\N)
+ \simeq\Psi_*(\M\otimes_{\BB'}\N),\\
+ \shHom_{\BB}(\Psi_*(\M),\Psi_*(\N))
+ \simeq\Psi_*(\shHom_{\BB'}(\M,\N)).
+ \end{gathered}
+\]
+
+\egapar{4.2.6}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 是态射。
+若 $\Psi''$ 是复合态射 $\Psi'\circ\Psi$\transnote{原印第40页此处作 $\Psi''\circ\Psi$。
+由于 $\Psi$ 的靶为 $(Y,\BB)$，下一步应施以 $\Psi'$。据紧接的直像等式及（\hyperlink{para:0:4.3.6}{4.3.6}）改读为 $\Psi'\circ\Psi$。}，则显然
+\[
+ \Psi''_*=\Psi'_*\circ\Psi_*.
+\]
+
+\Needspace{9\baselineskip}
+\subsection{\texorpdfstring{$\BB$}{B}-模层的逆像}\hypertarget{heading:0:4.3}{}
+\src{40—42}
+
+\egapar{4.3.1}
+假设及记号仍如（\hyperlink{para:0:4.2.1}{4.2.1}）。设 $\G$ 是 $\BB$-模层，$\psi^*(\G)$ 为其逆像（\hyperlink{para:0:3.7.1}{3.7.1}），
+它是 $X$ 上的阿贝尔群层。
+由 $\psi^*(\G)$ 与 $\psi^*(\BB)$ 的截面定义（\hyperlink{para:0:3.7.1}{3.7.1}），
+可见 $\psi^*(\G)$ 典范地具有 $\psi^*(\BB)$-模层结构。
+另一方面，同态 $\theta^\sharp\colon\psi^*(\BB)\to\A$ 赋予 $\A$ 以
+$\psi^*(\BB)$-模层结构。必要时，为免混淆，把这样得到的模层记作 $\A_{[\theta]}$。
+于是张量积
+\[
+ \psi^*(\G)\otimes_{\psi^*(\BB)}\A_{[\theta]}
+\]
+具有 $\A$-模层结构。
+称这个 $\A$-模层为\emph{$\G$ 在态射 $\Psi$ 下的逆像}，记作 $\Psi^*(\G)$。
+
+若 $\G_1,\G_2$ 是 $Y$ 上的两个 $\BB$-模层，$v\colon\G_1\to\G_2$ 为 $\BB$-同态，
+则立即可验证 $\psi^*(v)$ 是 $\psi^*(\G_1)\to\psi^*(\G_2)$ 的 $\psi^*(\BB)$-同态。
+因此 $\psi^*(v)\otimes 1$ 是 $\Psi^*(\G_1)\to\Psi^*(\G_2)$ 的 $\A$-同态，
+记为 $\Psi^*(v)$。
+这样就把 $\Psi^*$ 定义成从 $\BB$-模层范畴到 $\A$-模层范畴的\emph{协变函子}。
+这里，与 $\psi^*$ 不同，这个函子一般不再正合，而只\emph{右正合}，
+因为在 $\psi^*(\BB)$-模层范畴中，与 $\A$ 作张量积是右正合函子。
+
+依（\hyperlink{para:0:3.7.2}{3.7.2}），对每个 $x\in X$，有
+\[
+ (\Psi^*(\G))_x
+ =\G_{\psi(x)}\otimes_{\BB_{\psi(x)}}\A_x.
+\]
+因此，$\Psi^*(\G)$ 的支集包含于 $\psi^{-1}(\Supp\G)$。
+
+\egapar{4.3.2}
+设 $(\G_\lambda)$ 是 $\BB$-模层的归纳系，$\G=\ilim\G_\lambda$ 是其归纳极限。
+典范同态 $\G_\lambda\to\G$ 定义了 $\psi^*(\BB)$-同态
+$\psi^*(\G_\lambda)\to\psi^*(\G)$，从而得到典范同态
+\[
+ \ilim\psi^*(\G_\lambda)\longrightarrow\psi^*(\G).
+\]
+层的归纳极限在一点的茎等于各层在该点的茎的归纳极限（G，II，1.11），
+故上述典范同态是\emph{双射}（\hyperlink{para:0:3.7.2}{3.7.2}）。
+又因张量积与层的归纳极限可交换，故有 $\A$-模层的\emph{典范函子性同构}
+\[
+ \ilim\Psi^*(\G_\lambda)
+ \xrightarrow{\sim}\Psi^*(\ilim\G_\lambda).
+\]
+另一方面，对于 $\BB$-模层的有限直和 $\bigoplus_i\G_i$，显然
+$\psi^*(\bigoplus_i\G_i)=\bigoplus_i\psi^*(\G_i)$。
+与 $\A_{[\theta]}$ 作张量积，得到
+\begin{equation}
+ \Psi^*\!\left(\bigoplus_i\G_i\right)
+ =\bigoplus_i\Psi^*(\G_i).
+ \tag{4.3.2.1}\label{eq:0:4.3.2.1}
+\end{equation}
+取归纳极限，利用前面的结果，便知上述等式对\emph{任意}直和仍成立。
+
+\egapar{4.3.3}
+设 $\G_1,\G_2$ 是两个 $\BB$-模层。
+由阿贝尔群层逆像的定义（\hyperlink{para:0:3.7.1}{3.7.1}），立即得到典范 $\psi^*(\BB)$-模层同态
+\[
+ \psi^*(\G_1)\otimes_{\psi^*(\BB)}\psi^*(\G_2)
+ \longrightarrow\psi^*(\G_1\otimes_{\BB}\G_2).
+\]
+因为层的张量积在一点的茎就是各层在该点的茎的张量积（G，II，2.8），
+由（\hyperlink{para:0:3.7.2}{3.7.2}）可知，上述同态实际上是\emph{同构}。
+与 $\A$ 作张量积，得到\emph{典范函子性同构}
+\begin{equation}
+ \Psi^*(\G_1)\otimes_{\A}\Psi^*(\G_2)
+ \xrightarrow{\sim}\Psi^*(\G_1\otimes_{\BB}\G_2).
+ \tag{4.3.3.1}\label{eq:0:4.3.3.1}
+\end{equation}
+
+\egapar{4.3.4}
+设 $\C$ 是 $\BB$-代数层。
+给定 $\C$ 的代数层结构，等价于给定一个满足结合性与交换性条件的 $\BB$-同态
+$\C\otimes_{\BB}\C\to\C$（这些条件可在各茎上验证）。
+利用上一个同构，可将此同态搬移为满足相同条件的 $\A$-模层同态
+\[
+ \Psi^*(\C)\otimes_{\A}\Psi^*(\C)\longrightarrow\Psi^*(\C),
+\]
+于是 $\Psi^*(\C)$ 具有 $\A$-代数层结构。
+特别地，由定义立即可见，在典范同构的意义下，$\A$-代数层 $\Psi^*(\BB)$ \emph{等于 $\A$}。
+
+同样，若 $\M$ 是 $\C$-模层，则给定该模层结构，等价于给定满足结合性条件的
+$\BB$-同态 $\C\otimes_{\BB}\M\to\M$。
+将此同态搬移过去，就得到 $\Psi^*(\M)$ 上的 $\Psi^*(\C)$-模层结构。
+\transnote{原文只列出乘法的结合性与交换性、模作用的结合性。依（\hyperlink{para:0:4.1.3}{4.1.3}）的定义，还须搬移单位。对单位同态 $\BB\to\C$ 取逆像，得到 $\A\simeq\Psi^*(\BB)\to\Psi^*(\C)$。单位律由同一函子及（\hyperref[eq:0:4.3.3.1]{4.3.3.1}）传递到逆像上。}
+
+\egapar{4.3.5}
+设 $\J$ 是 $\BB$ 的理想层。
+因函子 $\psi^*$ 正合，$\psi^*(\BB)$-模层 $\psi^*(\J)$ 典范地等同于 $\psi^*(\BB)$ 的一个理想层。
+典范包含同态 $\psi^*(\J)\to\psi^*(\BB)$ 给出 $\A$-模层同态
+\[
+ \Psi^*(\J)=\psi^*(\J)\otimes_{\psi^*(\BB)}\A_{[\theta]}
+ \longrightarrow\A.
+\]
+把 $\Psi^*(\J)$ 在此同态下的像记为 $\Psi^*(\J)\A$，在不致混淆时也记为 $\J\A$。
+因此，依定义有
+\[
+ \J\A=\theta^\sharp(\psi^*(\J))\A.
+\]
+特别地，利用 $\psi^*(\J)$ 与 $\J$ 的茎的典范等同（\hyperlink{para:0:3.7.2}{3.7.2}），对每个 $x\in X$，有
+\[
+ (\J\A)_x=\theta_x^\sharp(\J_{\psi(x)})\A_x.
+\]
+若 $\J_1,\J_2$ 是 $\BB$ 的两个理想层，则
+\[
+ (\J_1\J_2)\A=\J_1(\J_2\A)=(\J_1\A)(\J_2\A).
+\]
+
+若 $\F$ 是 $\A$-模层，则置 $\J\F=(\J\A)\F$。
+
+\egapar{4.3.6}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 是态射，$\Psi''=\Psi'\circ\Psi$。
+由定义（\hyperlink{para:0:4.3.1}{4.3.1}）及（\hyperref[eq:0:4.3.3.1]{4.3.3.1}），有
+\[
+ \Psi''{}^*=\Psi^*\circ\Psi'{}^*.
+\]

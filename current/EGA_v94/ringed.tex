@@ -1,0 +1,1571 @@
+% !TeX program = xelatex
+% BEGIN preamble.tex
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+% END preamble.tex
+\hypersetup{pdftitle={代数几何基础：赋环空间、拟凝聚层与凝聚层},pdfsubject={第九十四版，第一卷第0章，原印第35至54页}}
+\begin{document}
+\mainmatter
+\renewcommand{\B}{\mathfrak B}
+\setcounter{chapter}{-1}
+\chapter{预备知识}
+\setcounter{section}{3}
+\Needspace{10\baselineskip}
+\section{赋环空间}\hypertarget{heading:0:4}{}
+\subsection{赋环空间、\texorpdfstring{$\A$}{A}-模层与\texorpdfstring{$\A$}{A}-代数层}\hypertarget{heading:0:4.1}{}
+\src{35—39}
+
+\egapar{4.1.1}
+一个\emph{赋环空间}是一个二元组 $(X,\A)$，其中 $X$ 是拓扑空间，$\A$ 是 $X$ 上的环层，环不必交换。
+相应地，若取 $\A$ 为 $X$ 上的拓扑环层，就得到一个\emph{拓扑赋环空间}。
+称 $X$ 为赋环空间 $(X,\A)$ 的\emph{底拓扑空间}，称 $\A$ 为其\emph{结构层}。
+结构层记作 $\OO_X$。它在点 $x\in X$ 的茎记作 $\OO_{X,x}$，在不会引起混淆时也简记为 $\OO_x$。
+
+用 $1$ 或 $e$ 表示 $\OO_X$ 在 $X$ 上的\emph{单位截面}，即环 $\Gamma(X,\OO_X)$ 的单位元。
+
+本书主要考察交换环层。因此，凡谈到赋环空间 $(X,\A)$ 而未另加说明时，均默认 $\A$ 是交换环层。
+
+结构层不必交换的赋环空间（分别地，拓扑赋环空间）按如下方式构成一个\emph{范畴}。
+把一个\emph{态射} $(X,\A)\to(Y,\BB)$ 定义为二元组 $(\psi,\theta)=\Psi$，
+其中 $\psi\colon X\to Y$ 是连续映射，$\theta\colon\BB\to\A$ 是环层（分别地，拓扑环层）的一个
+$\psi$-态射（3.5.1）。\footnote{\textbf{作者后出勘误。}
+第一卷原印第36页第12行作 $\theta\colon\G\to\F$。据第二卷《勘误与增补》清单一（0，4.1.1）改为
+$\theta\colon\BB\to\A$。}
+另一个态射 $\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 与 $\Psi$ 的复合，
+记为 $\Psi''=\Psi'\circ\Psi$，是态射 $(\psi'',\theta'')$，其中
+$\psi''=\psi'\circ\psi$，而 $\theta''$ 是 $\theta$ 与 $\theta'$ 的复合，即
+\[
+ \theta''=\psi'_*(\theta)\circ\theta'
+\]
+（参见 3.5.2）。回顾（3.5.5），在赋环空间的情形有
+\[
+ \theta''{}^\sharp=\theta^\sharp\circ\psi^*(\theta'{}^\sharp).
+\]
+所以，若 $\theta'{}^\sharp$ 与 $\theta^\sharp$ 都是单射同态（分别地，满射同态），
+则 $\theta''{}^\sharp$ 也如此，因为对每个 $x\in X$，$\psi_x\circ\rho_{\psi(x)}$ 都是同构
+（3.7.2）。
+由上立即可知，当 $\psi$ 是连续单射，且 $\theta^\sharp$ 是环层的满射同态时，
+态射 $(\psi,\theta)$ 是赋环空间范畴中的\emph{单态射}（T，1.1）。
+
+在不会引起混淆时，我们往往略去记号上的区别，以 $\Psi$ 代替 $\psi$。
+例如，对 $Y$ 的子集 $U$，把 $\psi^{-1}(U)$ 写作 $\Psi^{-1}(U)$。
+
+\egapar{4.1.2}
+对于 $X$ 的任意子集 $M$，二元组 $(M,\A|M)$ 显然是赋环空间，称为由赋环空间 $(X,\A)$
+\emph{在 $M$ 上诱导的赋环空间}，也称为 $(X,\A)$ \emph{在 $M$ 上的限制}。
+若 $j\colon M\to X$ 是典范包含映射，$\omega$ 是 $\A|M$ 的恒等映射，则
+\[
+ (j,\omega^\flat)\colon(M,\A|M)\longrightarrow(X,\A)
+\]
+是赋环空间的单态射，称为\emph{典范嵌入}。
+态射 $\Psi\colon(X,\A)\to(Y,\BB)$ 与这一嵌入的复合，称为 $\Psi$ 在 $M$ 上的\emph{限制}。
+
+\egapar{4.1.3}
+我们不再重述赋环空间 $(X,\A)$ 上的 $\A$-\emph{模层}（亦称\emph{代数层}，
+\textit{faisceaux algébriques}）的定义（G，II，2.2）。
+当 $\A$ 是不必交换的环层时，除非明确作相反说明，$\A$-模层始终指\emph{左 $\A$-模层}。
+$\A$ 的子模层称为 $\A$ 中的\emph{理想层}（左、右或双边理想层），也称为 $\A$-\emph{理想层}。
+
+当 $\A$ 是交换环层时，在 $\A$-模层的定义中处处以代数结构代替模结构，
+就得到 $X$ 上的 $\A$-\emph{代数层}的定义。
+等价地，一个不必交换的 $\A$-代数层是一个 $\A$-模层 $\C$，连同一个 $\A$-模层同态
+$\varphi\colon\C\otimes_{\A}\C\to\C$ 和一个在 $X$ 上的截面 $e$，满足下列两个条件。
+
+$1^\circ$ 下图交换。
+\[
+\begin{tikzcd}[column sep=large]
+\C\otimes_{\A}\C\otimes_{\A}\C
+ \arrow[r,"\varphi\otimes1"]\arrow[d,"1\otimes\varphi"'] &
+\C\otimes_{\A}\C\arrow[d,"\varphi"]\\
+\C\otimes_{\A}\C\arrow[r,"\varphi"'] & \C
+\end{tikzcd}
+\]
+$2^\circ$ 对每个开集 $U\subseteq X$ 及每个截面 $s\in\Gamma(U,\C)$，有
+\[
+ \varphi\bigl((e|U)\otimes s\bigr)
+ =\varphi\bigl(s\otimes(e|U)\bigr)=s.
+\]
+说 $\C$ 是\emph{交换的} $\A$-代数层，就等于再要求下图交换。
+\[
+\begin{tikzcd}[column sep=large]
+ \C\otimes_{\A}\C\arrow[rr,"\sigma"]\arrow[dr,"\varphi"']&&
+ \C\otimes_{\A}\C\arrow[dl,"\varphi"]\\
+ &\C&
+\end{tikzcd}
+\]
+其中 $\sigma$ 是张量积 $\C\otimes_{\A}\C$ 的典范对称同构。
+
+$\A$-代数层同态也像（G，II，2.2）中的 $\A$-模层同态那样定义，
+但它们当然不再构成一个阿贝尔群。
+
+若 $\M$ 是 $\A$-代数层 $\C$ 的一个子 $\A$-模层，
+则\emph{由 $\M$ 生成的 $\C$ 的子 $\A$-代数层}是各同态
+\[
+ \bigotimes^{n}\M\longrightarrow\C\qquad(n\geq0)
+\]
+的像之和。它也是代数预层 $U\mapsto\BB(U)$ 的相伴层，
+其中 $\BB(U)$ 是由子模 $\Gamma(U,\M)$ 生成的 $\Gamma(U,\C)$ 的子代数。
+
+\egapar{4.1.4}
+称拓扑空间 $X$ 上的环层 $\A$ \emph{在点 $x$ 约化}，是指茎 $\A_x$ 是约化环（1.1.1）。
+称 $\A$ \emph{约化}，是指它在 $X$ 的每一点都约化。
+回顾一下，一个环 $A$ 称为\emph{正则环}，是指对 $A$ 的每个素理想 $\mathfrak p$，
+局部环 $A_{\mathfrak p}$ 都是正则局部环。
+称 $X$ 上的环层 $\A$ \emph{在点 $x$ 正则}（分别地，\emph{正则}），
+是指茎 $\A_x$ 是正则环（分别地，$\A$ 在每一点都正则）。
+最后，称 $\A$ \emph{在点 $x$ 正规}（分别地，\emph{正规}），是指茎 $\A_x$ 是整闭整环
+（分别地，$\A$ 在每一点都正规）。
+称赋环空间 $(X,\A)$ 具有上述某一性质，是指其环层 $\A$ 具有该性质。
+
+一个\emph{分次环层} $\A$，按定义是作为阿贝尔群层等于一族阿贝尔群层
+$(\A_n)_{n\in\mathbf Z}$ 的直和（G，II，2.7）的环层，并满足
+$\A_m\A_n\subseteq\A_{m+n}$。
+一个\emph{分次 $\A$-模层}是一个 $\A$-模层 $\F$，它等于一族阿贝尔群层
+$(\F_n)_{n\in\mathbf Z}$ 的直和，并满足 $\A_m\F_n\subseteq\F_{m+n}$。
+这些条件也分别等价于在每一点 $x$ 都有
+\[
+ (\A_m)_x(\A_n)_x\subseteq(\A_{m+n})_x,
+ \qquad
+ (\A_m)_x(\F_n)_x\subseteq(\F_{m+n})_x.
+\]
+
+\egapar{4.1.5}
+给定一个结构层不必交换的赋环空间 $(X,\A)$，我们不再重述双函子
+\[
+ \F\otimes_{\A}\G,\qquad
+ \shHom_{\A}(\F,\G),\qquad
+ \Hom_{\A}(\F,\G)
+\]
+的定义（G，II，2.8 与 2.2）。视具体情形，它们定义在左或右 $\A$-模层的范畴上，
+取值于阿贝尔群层的范畴（更一般地，若 $\C$ 是 $\A$ 的中心，则取值于 $\C$-模层的范畴）。
+\transnote{原文将三种记号并列。其中前两种为层，而 $\Hom_{\A}(\F,\G)$ 表示模层的全体同态所成的阿贝尔群。后者与同态层的关系由下文的截面公式给出。}
+对于每个 $x\in X$，茎 $(\F\otimes_{\A}\G)_x$ 典范地等同于
+$\F_x\otimes_{\A_x}\G_x$。
+还可以定义典范函子性同态
+\[
+ \bigl(\shHom_{\A}(\F,\G)\bigr)_x
+ \longrightarrow\Hom_{\A_x}(\F_x,\G_x),
+\]
+它一般既不是单射，也不是满射。
+上述双函子都是加性的，特别地，与有限直和可交换。
+$\F\otimes_{\A}\G$ 关于 $\F$ 和 $\G$ 均右正合，并与归纳极限可交换。
+$\A\otimes_{\A}\G$ 与 $\F\otimes_{\A}\A$ 分别典范地等同于 $\G$ 与 $\F$。
+函子 $\shHom_{\A}(\F,\G)$ 与 $\Hom_{\A}(\F,\G)$ 关于 $\F$ 和 $\G$ 均左正合。
+更准确地说，若有正合列 $0\to\G'\to\G\to\G''$，则
+\[
+ 0\longrightarrow\shHom_{\A}(\F,\G')
+ \longrightarrow\shHom_{\A}(\F,\G)
+ \longrightarrow\shHom_{\A}(\F,\G'')
+\]
+正合。若有正合列 $\F'\to\F\to\F''\to0$，则
+\[
+ 0\longrightarrow\shHom_{\A}(\F'',\G)
+ \longrightarrow\shHom_{\A}(\F,\G)
+ \longrightarrow\shHom_{\A}(\F',\G)
+\]
+正合。函子 $\Hom$ 也具有相应的性质。
+此外，$\shHom_{\A}(\A,\G)$ 典范地等同于 $\G$。最后，对每个开集 $U\subseteq X$，有
+\[
+ \Gamma\bigl(U,\shHom_{\A}(\F,\G)\bigr)
+ =\Hom_{\A|U}(\F|U,\G|U).
+\]
+
+对于每个左 $\A$-模层（分别地，右 $\A$-模层）$\F$，
+称右 $\A$-模层（分别地，左 $\A$-模层）$\shHom_{\A}(\F,\A)$ 为 $\F$ 的\emph{对偶}，
+记为 $\dual{\F}$。
+
+最后，若 $\A$ 是交换环层，$\F$ 是 $\A$-模层，则
+$U\mapsto\bigwedge^p\Gamma(U,\F)$ 是一个预层，
+其相伴层是一个 $\A$-模层，记为 $\bigwedge^p\F$，称为 $\F$ 的\emph{第 $p$ 次外幂}。
+容易验证，从预层 $U\mapsto\bigwedge^p\Gamma(U,\F)$ 到相伴层 $\bigwedge^p\F$ 的典范映射是单射，
+并且对每个 $x\in X$，有
+\[
+ \left(\bigwedge^p\F\right)_x=\bigwedge^p(\F_x).
+\]
+显然，$\bigwedge^p\F$ 是关于 $\F$ 的协变函子。
+\transnote{原印第38页断言上述典范映射为单射，照译。在所列的一般性下，这一断言有如下反例。
+取（I，2.3.2）中由 $s=t^{-1}$ 粘合两张仿射图所得的 $X$，底域记为 $K$。
+把两张图上的自由秩一模层按 $e_s=t e_t$ 粘合，得到可逆层 $\LL$。
+有 $\Gamma(X,\OO_X)=K$，而 $\LL$ 的全局截面对应于满足 $b(t)=t\,a(1/t)$
+的多项式对 $(a(s),b(t))$，故 $\Gamma(X,\LL)\simeq K^2$。
+另一方面，$\bigwedge^2\LL=0$，所以从非零的 $\bigwedge_K^2\Gamma(X,\LL)\simeq K$
+到 $\Gamma(X,\bigwedge^2\LL)=0$ 的典范映射不是单射。各外幂分别在相应的截面环或茎环上取。}
+
+\egapar{4.1.6}
+设 $\A$ 是不必交换的环层，$\J$ 是 $\A$ 的左理想层，$\F$ 是左 $\A$-模层。
+用 $\J\F$ 表示 $\F$ 的如下子 $\A$-模层，即 $\J\otimes_{\mathbf Z}\F$
+在典范映射 $\J\otimes_{\mathbf Z}\F\to\F$ 下的像，
+这里 $\mathbf Z$ 表示常值预层 $U\mapsto\mathbf Z$ 的相伴层。
+显然，对于每个 $x\in X$，有 $(\J\F)_x=\J_x\F_x$。
+当 $\A$ 交换时，$\J\F$ 也是 $\J\otimes_{\A}\F\to\F$ 的典范像。
+立即可见，$\J\F$ 也是预层
+\[
+ U\longmapsto\Gamma(U,\J)\Gamma(U,\F)
+\]
+的相伴 $\A$-模层。
+若 $\J_1,\J_2$ 是 $\A$ 的两个左理想层，则
+$\J_1(\J_2\F)=(\J_1\J_2)\F$。
+
+\Needspace{6\baselineskip}
+\egapar{4.1.7}
+设 $(X_\lambda,\A_\lambda)_{\lambda\in L}$ 是一族赋环空间。
+对于每对指标 $(\lambda,\mu)$，假定给定了 $X_\lambda$ 的一个开子集 $V_{\lambda\mu}$，以及赋环空间的同构
+\[
+ \varphi_{\lambda\mu}\colon
+ (V_{\mu\lambda},\A_\mu|V_{\mu\lambda})
+ \xrightarrow{\sim}
+ (V_{\lambda\mu},\A_\lambda|V_{\lambda\mu}),
+\]
+其中 $V_{\lambda\lambda}=X_\lambda$，$\varphi_{\lambda\lambda}$ 为恒等态射。
+再假定，对于每个三元组 $(\lambda,\mu,\nu)$，若以 $\varphi'_{\mu\lambda}$ 表示
+$\varphi_{\mu\lambda}$ 在 $V_{\lambda\mu}\cap V_{\lambda\nu}$ 上的限制，则它是
+\[
+ (V_{\lambda\mu}\cap V_{\lambda\nu},
+  \A_\lambda|(V_{\lambda\mu}\cap V_{\lambda\nu}))
+\]
+到
+\[
+ (V_{\mu\nu}\cap V_{\mu\lambda},
+  \A_\mu|(V_{\mu\nu}\cap V_{\mu\lambda}))
+\]
+的同构，并且有
+\[
+ \varphi'_{\lambda\nu}
+ =\varphi'_{\lambda\mu}\circ\varphi'_{\mu\nu}
+\]
+（各 $\varphi_{\lambda\mu}$ 的\emph{粘合条件}）。
+这时首先可以考虑沿各 $V_{\lambda\mu}$，借助各 $\varphi_{\lambda\mu}$ 粘合各 $X_\lambda$ 所得的拓扑空间 $X$。
+把 $X_\lambda$ 与 $X$ 中相应的开子集 $X'_\lambda$ 等同，则由假设，三个集合
+\[
+ V_{\lambda\mu}\cap V_{\lambda\nu},\quad
+ V_{\mu\nu}\cap V_{\mu\lambda},\quad
+ V_{\nu\lambda}\cap V_{\nu\mu}
+\]
+都与 $X'_\lambda\cap X'_\mu\cap X'_\nu$ 等同。
+于是可以把 $X_\lambda$ 的赋环空间结构搬移到 $X'_\lambda$ 上。
+若 $\A'_\lambda$ 是由 $\A_\lambda$ 搬移所得的环层，则各 $\A'_\lambda$ 满足粘合条件（3.3.1），
+因而定义了 $X$ 上的环层 $\A$。
+称 $(X,\A)$ 是\emph{沿各 $V_{\lambda\mu}$、利用各 $\varphi_{\lambda\mu}$ 粘合各
+$(X_\lambda,\A_\lambda)$ 所得的赋环空间}。
+
+\Needspace{9\baselineskip}
+\subsection{\texorpdfstring{$\A$}{A}-模层的直像}\hypertarget{heading:0:4.2}{}
+\src{39—40}
+
+\egapar{4.2.1}
+设 $(X,\A)$ 和 $(Y,\BB)$ 为两个赋环空间，
+$\Psi=(\psi,\theta)\colon(X,\A)\to(Y,\BB)$ 为态射。
+于是 $\psi_*(\A)$ 是 $Y$ 上的环层\footnote{\textbf{作者后出勘误。}原印第39页第10行作 $\psi_*(\mathrm A)$，第三卷第二分册清单二 A（$0_{\mathrm I}$，4.2.1）改作 $\psi_*(\A)$。}，
+$\theta\colon\BB\to\psi_*(\A)$ 是环层同态。
+现在设 $\F$ 为 $\A$-模层。它的直像 $\psi_*(\F)$ 是 $Y$ 上的阿贝尔群层。
+此外，对每个开集 $U\subseteq Y$，
+\[
+ \Gamma(U,\psi_*(\F))=\Gamma(\psi^{-1}(U),\F)
+\]
+具有环 $\Gamma(U,\psi_*(\A))=\Gamma(\psi^{-1}(U),\A)$ 上的模结构。
+定义这些模结构的双线性映射与限制运算相容，因而在 $\psi_*(\F)$ 上定义了
+一个 $\psi_*(\A)$-模层结构。
+借助同态 $\theta\colon\BB\to\psi_*(\A)$，还可在 $\psi_*(\F)$ 上定义一个 $\BB$-模层结构。
+我们称这个 $\BB$-模层为\emph{$\F$ 在态射 $\Psi$ 下的直像}，记作 $\Psi_*(\F)$。
+
+若 $\F_1,\F_2$ 是 $X$ 上的两个 $\A$-模层，$u\colon\F_1\to\F_2$ 为 $\A$-同态，
+则考察 $Y$ 上各开集的截面，立即可见 $\psi_*(u)$ 是
+$\psi_*(\F_1)\to\psi_*(\F_2)$ 的 $\psi_*(\A)$-同态，因而也是
+$\Psi_*(\F_1)\to\Psi_*(\F_2)$ 的 $\BB$-同态。
+把它看成 $\BB$-同态时，记作 $\Psi_*(u)$。
+由此可见，$\Psi_*$ 是从 $\A$-模层范畴到 $\BB$-模层范畴的\emph{协变函子}。
+而且，立即可见该函子\emph{左正合}（G，II，2.12）。
+
+在 $\psi_*(\A)$ 上，$\BB$-模层结构与环层结构\footnote{\textbf{作者后出勘误。}原印第39页倒数第11行的 \textit{structure de faisceaux d'anneaux} 中，第二卷清单一（0，4.2.1）将复数 \textit{faisceaux} 改为单数 \textit{faisceau}。}
+共同定义了一个 $\BB$-代数层结构。这个 $\BB$-代数层记作 $\Psi_*(\A)$。
+
+\egapar{4.2.2}
+设 $\M,\N$ 是两个 $\A$-模层。对 $Y$ 的每个开集 $U$，有典范映射
+\[
+ \Gamma(\psi^{-1}(U),\M)\times\Gamma(\psi^{-1}(U),\N)
+ \longrightarrow\Gamma(\psi^{-1}(U),\M\otimes_{\A}\N).
+\]
+它在环 $\Gamma(\psi^{-1}(U),\A)=\Gamma(U,\psi_*(\A))$ 上双线性，
+因而在 $\Gamma(U,\BB)$ 上也双线性。于是得到同态
+\[
+ \Gamma(U,\Psi_*(\M))\otimes_{\Gamma(U,\BB)}\Gamma(U,\Psi_*(\N))
+ \longrightarrow\Gamma(U,\Psi_*(\M\otimes_{\A}\N)).
+\]
+立即可验证，这些同态与限制运算相容，因而给出一个具有函子性的典范 $\BB$-模层同态
+\begin{equation}
+ \Psi_*(\M)\otimes_{\BB}\Psi_*(\N)
+ \longrightarrow\Psi_*(\M\otimes_{\A}\N).
+ \tag{4.2.2.1}\label{eq:0:4.2.2.1}
+\end{equation}
+这个同态一般既非单射，也非满射。
+若 $\PP$ 是第三个 $\A$-模层，则立即可验证下图交换。
+\begin{equation}
+\begin{tikzcd}[column sep=small,row sep=large]
+\Psi_*(\M)\otimes_{\BB}\Psi_*(\N)\otimes_{\BB}\Psi_*(\PP)
+ \arrow[r]\arrow[d] &
+\Psi_*(\M\otimes_{\A}\N)\otimes_{\BB}\Psi_*(\PP)\arrow[d]\\
+\Psi_*(\M)\otimes_{\BB}\Psi_*(\N\otimes_{\A}\PP)\arrow[r]&
+\Psi_*(\M\otimes_{\A}\N\otimes_{\A}\PP)
+\end{tikzcd}
+\tag{4.2.2.2}\label{eq:0:4.2.2.2}
+\end{equation}
+
+\egapar{4.2.3}
+设 $\M,\N$ 为两个 $\A$-模层。
+对每个开集 $U\subseteq Y$，为简化记号，置 $V=\psi^{-1}(U)$。依定义，有
+\[
+ \Gamma(\psi^{-1}(U),\shHom_{\A}(\M,\N))
+ =\Hom_{\A|V}(\M|V,\N|V).
+\]
+对于 $\Gamma(U,\BB)$-模结构，映射 $u\mapsto\Psi_*(u)$ 给出同态
+\[
+ \Hom_{\A|V}(\M|V,\N|V)
+ \longrightarrow
+ \Hom_{\BB|U}(\Psi_*(\M)|U,\Psi_*(\N)|U).
+\]
+这些同态与限制运算相容，因而定义了一个具有函子性的典范 $\BB$-模层同态
+\begin{equation}
+ \Psi_*(\shHom_{\A}(\M,\N))
+ \longrightarrow\shHom_{\BB}(\Psi_*(\M),\Psi_*(\N)).
+ \tag{4.2.3.1}\label{eq:0:4.2.3.1}
+\end{equation}
+
+\egapar{4.2.4}
+若 $\C$ 是 $\A$-代数层，则由（\hyperref[eq:0:4.2.2.2]{4.2.2.2}）可知，复合同态
+\[
+ \Psi_*(\C)\otimes_{\BB}\Psi_*(\C)
+ \longrightarrow\Psi_*(\C\otimes_{\A}\C)
+ \longrightarrow\Psi_*(\C)
+\]
+在 $\Psi_*(\C)$ 上定义了一个 $\BB$-代数层结构。
+同样，若 $\M$ 是 $\C$-模层，则 $\Psi_*(\M)$ 典范地具有 $\Psi_*(\C)$-模层结构。
+
+\egapar{4.2.5}
+特别考察 $X$ 是 $Y$ 的\emph{闭}子空间、$\psi$ 是典范包含映射 $j\colon X\to Y$ 的情形。
+设 $\BB'=\BB|X=j^*(\BB)$ 是环层 $\BB$ 在 $X$ 上的限制。
+利用同态 $\theta^\sharp\colon\BB'\to\A$，可把 $\A$-模层 $\M$ 看作 $\BB'$-模层。
+于是 $\Psi_*(\M)$ 就是在 $X$ 上诱导 $\M$、在其余部分诱导零层的 $\BB$-模层。
+因此，若 $\N$ 是另一个 $\A$-模层，就有下列典范等同。\transnote{原印两式右端均用 $\Psi_*$。此处先将 $\M,\N$ 视作 $\BB'$-模层，再对所得的张量积层及同态层取闭子空间的直像。严格说，这一步用的是典范包含态射 $(X,\BB')\to(Y,\BB)$ 的直像。}
+\[
+ \begin{gathered}
+ \Psi_*(\M)\otimes_{\BB}\Psi_*(\N)
+ \simeq\Psi_*(\M\otimes_{\BB'}\N),\\
+ \shHom_{\BB}(\Psi_*(\M),\Psi_*(\N))
+ \simeq\Psi_*(\shHom_{\BB'}(\M,\N)).
+ \end{gathered}
+\]
+
+\egapar{4.2.6}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 是态射。
+若 $\Psi''$ 是复合态射 $\Psi'\circ\Psi$\transnote{原印第40页此处作 $\Psi''\circ\Psi$。
+由于 $\Psi$ 的靶为 $(Y,\BB)$，下一步应施以 $\Psi'$。据紧接的直像等式及（\hyperlink{para:0:4.3.6}{4.3.6}）改读为 $\Psi'\circ\Psi$。}，则显然
+\[
+ \Psi''_*=\Psi'_*\circ\Psi_*.
+\]
+
+\Needspace{9\baselineskip}
+\subsection{\texorpdfstring{$\BB$}{B}-模层的逆像}\hypertarget{heading:0:4.3}{}
+\src{40—42}
+
+\egapar{4.3.1}
+假设及记号仍如（\hyperlink{para:0:4.2.1}{4.2.1}）。设 $\G$ 是 $\BB$-模层，$\psi^*(\G)$ 为其逆像（3.7.1），
+它是 $X$ 上的阿贝尔群层。
+由 $\psi^*(\G)$ 与 $\psi^*(\BB)$ 的截面定义（3.7.1），
+可见 $\psi^*(\G)$ 典范地具有 $\psi^*(\BB)$-模层结构。
+另一方面，同态 $\theta^\sharp\colon\psi^*(\BB)\to\A$ 赋予 $\A$ 以
+$\psi^*(\BB)$-模层结构。必要时，为免混淆，把这样得到的模层记作 $\A_{[\theta]}$。
+于是张量积
+\[
+ \psi^*(\G)\otimes_{\psi^*(\BB)}\A_{[\theta]}
+\]
+具有 $\A$-模层结构。
+称这个 $\A$-模层为\emph{$\G$ 在态射 $\Psi$ 下的逆像}，记作 $\Psi^*(\G)$。
+
+若 $\G_1,\G_2$ 是 $Y$ 上的两个 $\BB$-模层，$v\colon\G_1\to\G_2$ 为 $\BB$-同态，
+则立即可验证 $\psi^*(v)$ 是 $\psi^*(\G_1)\to\psi^*(\G_2)$ 的 $\psi^*(\BB)$-同态。
+因此 $\psi^*(v)\otimes 1$ 是 $\Psi^*(\G_1)\to\Psi^*(\G_2)$ 的 $\A$-同态，
+记为 $\Psi^*(v)$。
+这样就把 $\Psi^*$ 定义成从 $\BB$-模层范畴到 $\A$-模层范畴的\emph{协变函子}。
+这里，与 $\psi^*$ 不同，这个函子一般不再正合，而只\emph{右正合}，
+因为在 $\psi^*(\BB)$-模层范畴中，与 $\A$ 作张量积是右正合函子。
+
+依（3.7.2），对每个 $x\in X$，有
+\[
+ (\Psi^*(\G))_x
+ =\G_{\psi(x)}\otimes_{\BB_{\psi(x)}}\A_x.
+\]
+因此，$\Psi^*(\G)$ 的支集包含于 $\psi^{-1}(\Supp\G)$。
+
+\egapar{4.3.2}
+设 $(\G_\lambda)$ 是 $\BB$-模层的归纳系，$\G=\ilim\G_\lambda$ 是其归纳极限。
+典范同态 $\G_\lambda\to\G$ 定义了 $\psi^*(\BB)$-同态
+$\psi^*(\G_\lambda)\to\psi^*(\G)$，从而得到典范同态
+\[
+ \ilim\psi^*(\G_\lambda)\longrightarrow\psi^*(\G).
+\]
+层的归纳极限在一点的茎等于各层在该点的茎的归纳极限（G，II，1.11），
+故上述典范同态是\emph{双射}（3.7.2）。
+又因张量积与层的归纳极限可交换，故有 $\A$-模层的\emph{典范函子性同构}
+\[
+ \ilim\Psi^*(\G_\lambda)
+ \xrightarrow{\sim}\Psi^*(\ilim\G_\lambda).
+\]
+另一方面，对于 $\BB$-模层的有限直和 $\bigoplus_i\G_i$，显然
+$\psi^*(\bigoplus_i\G_i)=\bigoplus_i\psi^*(\G_i)$。
+与 $\A_{[\theta]}$ 作张量积，得到
+\begin{equation}
+ \Psi^*\!\left(\bigoplus_i\G_i\right)
+ =\bigoplus_i\Psi^*(\G_i).
+ \tag{4.3.2.1}\label{eq:0:4.3.2.1}
+\end{equation}
+取归纳极限，利用前面的结果，便知上述等式对\emph{任意}直和仍成立。
+
+\egapar{4.3.3}
+设 $\G_1,\G_2$ 是两个 $\BB$-模层。
+由阿贝尔群层逆像的定义（3.7.1），立即得到典范 $\psi^*(\BB)$-模层同态
+\[
+ \psi^*(\G_1)\otimes_{\psi^*(\BB)}\psi^*(\G_2)
+ \longrightarrow\psi^*(\G_1\otimes_{\BB}\G_2).
+\]
+因为层的张量积在一点的茎就是各层在该点的茎的张量积（G，II，2.8），
+由（3.7.2）可知，上述同态实际上是\emph{同构}。
+与 $\A$ 作张量积，得到\emph{典范函子性同构}
+\begin{equation}
+ \Psi^*(\G_1)\otimes_{\A}\Psi^*(\G_2)
+ \xrightarrow{\sim}\Psi^*(\G_1\otimes_{\BB}\G_2).
+ \tag{4.3.3.1}\label{eq:0:4.3.3.1}
+\end{equation}
+
+\egapar{4.3.4}
+设 $\C$ 是 $\BB$-代数层。
+给定 $\C$ 的代数层结构，等价于给定一个满足结合性与交换性条件的 $\BB$-同态
+$\C\otimes_{\BB}\C\to\C$（这些条件可在各茎上验证）。
+利用上一个同构，可将此同态搬移为满足相同条件的 $\A$-模层同态
+\[
+ \Psi^*(\C)\otimes_{\A}\Psi^*(\C)\longrightarrow\Psi^*(\C),
+\]
+于是 $\Psi^*(\C)$ 具有 $\A$-代数层结构。
+特别地，由定义立即可见，在典范同构的意义下，$\A$-代数层 $\Psi^*(\BB)$ \emph{等于 $\A$}。
+
+同样，若 $\M$ 是 $\C$-模层，则给定该模层结构，等价于给定满足结合性条件的
+$\BB$-同态 $\C\otimes_{\BB}\M\to\M$。
+将此同态搬移过去，就得到 $\Psi^*(\M)$ 上的 $\Psi^*(\C)$-模层结构。
+\transnote{原文只列出乘法的结合性与交换性、模作用的结合性。依（\hyperlink{para:0:4.1.3}{4.1.3}）的定义，还须搬移单位。对单位同态 $\BB\to\C$ 取逆像，得到 $\A\simeq\Psi^*(\BB)\to\Psi^*(\C)$。单位律由同一函子及（\hyperref[eq:0:4.3.3.1]{4.3.3.1}）传递到逆像上。}
+
+\egapar{4.3.5}
+设 $\J$ 是 $\BB$ 的理想层。
+因函子 $\psi^*$ 正合，$\psi^*(\BB)$-模层 $\psi^*(\J)$ 典范地等同于 $\psi^*(\BB)$ 的一个理想层。
+典范包含同态 $\psi^*(\J)\to\psi^*(\BB)$ 给出 $\A$-模层同态
+\[
+ \Psi^*(\J)=\psi^*(\J)\otimes_{\psi^*(\BB)}\A_{[\theta]}
+ \longrightarrow\A.
+\]
+把 $\Psi^*(\J)$ 在此同态下的像记为 $\Psi^*(\J)\A$，在不致混淆时也记为 $\J\A$。
+因此，依定义有
+\[
+ \J\A=\theta^\sharp(\psi^*(\J))\A.
+\]
+特别地，利用 $\psi^*(\J)$ 与 $\J$ 的茎的典范等同（3.7.2），对每个 $x\in X$，有
+\[
+ (\J\A)_x=\theta_x^\sharp(\J_{\psi(x)})\A_x.
+\]
+若 $\J_1,\J_2$ 是 $\BB$ 的两个理想层，则
+\[
+ (\J_1\J_2)\A=\J_1(\J_2\A)=(\J_1\A)(\J_2\A).
+\]
+
+若 $\F$ 是 $\A$-模层，则置 $\J\F=(\J\A)\F$。
+
+\egapar{4.3.6}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 是态射，$\Psi''=\Psi'\circ\Psi$。
+由定义（\hyperlink{para:0:4.3.1}{4.3.1}）及（\hyperref[eq:0:4.3.3.1]{4.3.3.1}），有
+\[
+ \Psi''{}^*=\Psi^*\circ\Psi'{}^*.
+\]
+
+\Needspace{7\baselineskip}
+\subsection{直像与逆像的关系}\hypertarget{heading:0:4.4}{}
+\src{42—44}
+
+\egapar{4.4.1}
+沿用（\hyperlink{para:0:4.2.1}{4.2.1}）的假设和记号，设 $\G$ 为 $\BB$-模层。
+按定义，$\BB$-模层同态 $u\colon\G\to\Psi_*(\F)$ 也称为从 $\G$ 到 $\F$ 的
+\emph{$\Psi$-态射}，或简称从 $\G$ 到 $\F$ 的\emph{同态}；
+在不会引起混淆时，写作 $u\colon\G\to\F$。
+给定这样的同态，等价于对每一对满足 $\psi(U)\subseteq V$ 的开集 $U\subseteq X$、$V\subseteq Y$，
+给定一个 $\Gamma(V,\BB)$-模同态
+\[
+ u_{U,V}\colon\Gamma(V,\G)\longrightarrow\Gamma(U,\F),
+\]
+其中利用环同态 $\theta_{U,V}\colon\Gamma(V,\BB)\to\Gamma(U,\A)$，
+把 $\Gamma(U,\F)$ 看作 $\Gamma(V,\BB)$-模。
+各 $u_{U,V}$ 还须使图（3.5.1.1）交换。
+再者，要定义 $u$，只需对 $X,Y$ 的拓扑基 $\B,\B'$ 中的 $U,V$ 给定这些 $u_{U,V}$，
+并对相应的限制映射验证（3.5.1.1）的交换性。
+
+\egapar{4.4.2}
+在（\hyperlink{para:0:4.2.1}{4.2.1}）及（\hyperlink{para:0:4.2.6}{4.2.6}）的假设下，设 $\HH$ 为 $\C$-模层，
+$v\colon\HH\to\Psi'_*(\G)$ 为 $\Psi'$-态射。则
+\[
+ w\colon\HH\xrightarrow{v}\Psi'_*(\G)
+ \xrightarrow{\Psi'_*(u)}\Psi'_*(\Psi_*(\F))
+\]
+是一个 $\Psi''$-态射，称为 $u$ 与 $v$ 的\emph{复合}。
+
+\egapar{4.4.3}
+现在我们要说明，可以定义关于 $\F$ 和 $\G$ 的双函子之间的一个典范同构
+\begin{equation}
+ \Hom_{\A}(\Psi^*(\G),\F)
+ \xrightarrow{\sim}\Hom_{\BB}(\G,\Psi_*(\F)).
+ \tag{4.4.3.1}\label{eq:0:4.4.3.1}
+\end{equation}
+将它记为 $v\mapsto v^\flat_{\theta}$，在不致混淆时简记为 $v\mapsto v^\flat$；
+其逆同构记为 $u\mapsto u^\sharp_{\theta}$ 或 $u\mapsto u^\sharp$。
+为定义这个同构，把 $v\colon\Psi^*(\G)\to\F$ 与典范映射 $\psi^*(\G)\to\Psi^*(\G)$ 复合，
+得到群层同态 $v'\colon\psi^*(\G)\to\F$；它也是 $\psi^*(\BB)$-模层同态。
+由（3.7.1），得到同态
+\[
+ v'{}^\flat\colon\G\longrightarrow\psi_*(\F)=\Psi_*(\F).
+\]
+不难验证，它也是 $\BB$-模层同态；令 $v^\flat_\theta=v'{}^\flat$。
+同样，从 $\BB$-模层同态 $u\colon\G\to\Psi_*(\F)$，由（3.7.1）得到
+$\psi^*(\BB)$-模层同态 $u^\sharp\colon\psi^*(\G)\to\F$。
+与 $\A$ 作张量积，得到 $\A$-模层同态 $\Psi^*(\G)\to\F$，记为 $u^\sharp_\theta$。
+立即验证
+\[
+ (u^\sharp_\theta)^\flat_\theta=u,\qquad(v^\flat_\theta)^\sharp_\theta=v,
+\]
+以及同构 $v\mapsto v^\flat_\theta$ 关于 $\F$ 的函子性。
+再像（3.5.4）那样，形式地推得 $u\mapsto u^\sharp_\theta$ 关于 $\G$ 的函子性；
+这一论证也能证明（\hyperlink{para:0:4.3.1}{4.3.1}）中已直接证明的 $\Psi^*$ 的函子性。
+
+若 $v$ 取为 $\Psi^*(\G)$ 的恒等同态，则 $v^\flat_\theta$ 为同态
+\begin{equation}
+ \rho_{\G}\colon\G\longrightarrow\Psi_*(\Psi^*(\G));
+ \tag{4.4.3.2}\label{eq:0:4.4.3.2}
+\end{equation}
+若 $u$ 取为 $\Psi_*(\F)$ 的恒等同态，则 $u^\sharp_\theta$ 为同态
+\begin{equation}
+ \sigma_{\F}\colon\Psi^*(\Psi_*(\F))\longrightarrow\F.
+ \tag{4.4.3.3}\label{eq:0:4.4.3.3}
+\end{equation}
+这些同态称为\emph{典范同态}。它们一般既不是单射，也不是满射。
+这里也有与（3.5.3.3）及（3.5.4.4）类似的典范分解。
+
+注意，若 $s$ 是 $\G$ 在 $Y$ 的开集 $V$ 上的截面，则 $\rho_{\G}(s)$ 是
+$\Psi^*(\G)$ 在 $\psi^{-1}(V)$ 上的截面 $s'\otimes1$，其中对每个
+$x\in\psi^{-1}(V)$，有 $s'_x=s_{\psi(x)}$。
+还要注意，若 $u\colon\G\to\psi_*(\F)$ 为同态，则对每个 $x\in X$，它在茎上定义同态
+\[
+ u_x\colon\G_{\psi(x)}\longrightarrow\F_x.
+\]
+它是典范同态 $s_x\mapsto s_x\otimes1$ 与 $(u^\sharp)_x$ 的复合，\transnote{这里依原印保留 $s_x$。按所示定义域，它表示 $\G_{\psi(x)}$ 的元素。若沿用上一句的截面 $s$，这个元素应写作 $s_{\psi(x)}$。本段先用 $u^\sharp$ 表示群层的伴随同态，再用 $u^\sharp_\theta$ 表示扩张标量后的同态。此处在茎上取的是后者，原文按段首约定略去下标。}即
+\[
+ \G_{\psi(x)}\longrightarrow
+ \G_{\psi(x)}\otimes_{\BB_{\psi(x)}}\A_x
+ =(\Psi^*(\G))_x
+ \xrightarrow{(u^\sharp)_x}\F_x.
+\]
+$u_x$ 也可由同态
+\[
+ \Gamma(V,\G)\xrightarrow{u}\Gamma(\psi^{-1}(V),\F)
+ \longrightarrow\F_x
+\]
+取归纳极限得到，其中 $V$ 遍历 $\psi(x)$ 的邻域。
+
+\egapar{4.4.4}
+设 $\F_1,\F_2$ 为 $\A$-模层，$\G_1,\G_2$ 为 $\BB$-模层，
+$u_i$ 是从 $\G_i$ 到 $\F_i$ 的同态（$i=1,2$）。
+记 $u_1\otimes u_2$ 为满足
+\[
+ u^\sharp=(u_1)^\sharp\otimes(u_2)^\sharp
+\]
+的同态 $u\colon\G_1\otimes_{\BB}\G_2\to\F_1\otimes_{\A}\F_2$，
+这里使用了（\hyperref[eq:0:4.3.3.1]{4.3.3.1}）的等同。
+可以验证，$u$ 也是复合同态
+\[
+ \G_1\otimes_{\BB}\G_2
+ \longrightarrow\Psi_*(\F_1)\otimes_{\BB}\Psi_*(\F_2)
+ \longrightarrow\Psi_*(\F_1\otimes_{\A}\F_2),
+\]
+其中第一个箭头是通常的张量积 $u_1\otimes_{\BB}u_2$，第二个箭头是典范同态（\hyperref[eq:0:4.2.2.1]{4.2.2.1}）。
+
+\egapar{4.4.5}
+设 $(\G_\lambda)_{\lambda\in L}$ 是 $\BB$-模层的归纳系；对每个 $\lambda\in L$，
+设 $u_\lambda\colon\G_\lambda\to\Psi_*(\F)$ 为同态，且它们组成一个归纳系。
+置 $\G=\ilim\G_\lambda$，$u=\ilim u_\lambda$。
+则各 $(u_\lambda)^\sharp$ 组成同态 $\Psi^*(\G_\lambda)\to\F$ 的归纳系，
+其归纳极限恰为 $u^\sharp$。
+
+\egapar{4.4.6}
+设 $\M,\N$ 为两个 $\BB$-模层，$V$ 是 $Y$ 的开集，$U=\psi^{-1}(V)$。
+映射 $v\mapsto\Psi^*(v)$ 是同态
+\[
+ \Hom_{\BB|V}(\M|V,\N|V)
+ \longrightarrow
+ \Hom_{\A|U}(\Psi^*(\M)|U,\Psi^*(\N)|U),
+\]
+这里所说的是关于 $\Gamma(V,\BB)$-模结构的同态。右端自然具有
+$\Gamma(U,\psi^*(\BB))$-模结构，再借助典范同态（3.7.2）
+\[
+ \Gamma(V,\BB)\longrightarrow\Gamma(U,\psi^*(\BB)),
+\]
+也成为 $\Gamma(V,\BB)$-模。
+立即可见，这些同态与限制相容，因而定义典范函子性同态
+\[
+ \gamma\colon\shHom_{\BB}(\M,\N)
+ \longrightarrow\Psi_*\bigl(\shHom_{\A}(\Psi^*(\M),\Psi^*(\N))\bigr).
+\]
+与之对应的同态为
+\[
+ \gamma^\sharp\colon\Psi^*(\shHom_{\BB}(\M,\N))
+ \longrightarrow\shHom_{\A}(\Psi^*(\M),\Psi^*(\N)).
+\]
+这些典范同态关于 $\M,\N$ 均具有函子性。
+
+\egapar{4.4.7}
+设 $\F$ 是 $\A$-代数层，$\G$ 是 $\BB$-代数层。
+若 $u\colon\G\to\Psi_*(\F)$ 是 $\BB$-代数层同态，
+则 $u^\sharp\colon\Psi^*(\G)\to\F$ 是 $\A$-代数层同态。
+这由图
+\[
+\begin{tikzcd}[column sep=large]
+ \G\otimes_{\BB}\G\arrow[r]\arrow[d]&\G\arrow[d,"u"]\\
+ \Psi_*(\F\otimes_{\A}\F)\arrow[r]&\Psi_*(\F)
+\end{tikzcd}
+\]
+的交换性及（\hyperlink{para:0:4.4.4}{4.4.4}）得到。
+同样，若 $v\colon\Psi^*(\G)\to\F$ 是 $\A$-代数层同态，
+则 $v^\flat\colon\G\to\Psi_*(\F)$ 是 $\BB$-代数层同态。
+
+\egapar{4.4.8}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 为态射，
+$\Psi''\colon(X,\A)\to(Z,\C)$ 为复合态射 $\Psi'\circ\Psi$。
+设 $\HH$ 为 $\C$-模层，$v'$ 是从 $\HH$ 到 $\G$ 的同态。\transnote{原印第44页在引入这个同态时写作 $u'$，紧接的复合式和两个箭头标记均用 $v'$。此处据后文读为 $v'$。其中 $v$ 表示从 $\G$ 到 $\F$ 的 $\Psi$-态射，即同态 $\G\to\Psi_*(\F)$。末式的最后一个箭头照原印作 $v^\sharp$。}
+复合 $v''=v\circ v'$ 按定义是由
+\[
+ \HH\xrightarrow{v'}\Psi'_*(\G)
+ \xrightarrow{\Psi'_*(v)}\Psi'_*(\Psi_*(\F))
+\]
+给出的从 $\HH$ 到 $\F$ 的同态。
+可以验证，$v''{}^\sharp$ 就是同态
+\[
+ \Psi^*(\Psi'{}^*(\HH))
+ \xrightarrow{\Psi^*(v'{}^\sharp)}\Psi^*(\G)
+ \xrightarrow{v^\sharp}\F.
+\]
+
+% END chapters/ch0_s4.tex
+
+\par
+
+% BEGIN chapters/ch0_s5.tex
+
+\Needspace{13\baselineskip}
+\section{拟凝聚层与凝聚层}\hypertarget{heading:0:5}{}
+\subsection{拟凝聚层}\hypertarget{heading:0:5.1}{}
+\src{44—45}
+
+\egapar{5.1.1}
+设 $(X,\OO_X)$ 是赋环空间，$\F$ 是 $\OO_X$-模层。
+给定一个 $\OO_X$-模层同态 $u\colon\OO_X\to\F$，等价于给定截面
+$s=u(1)\in\Gamma(X,\F)$。
+事实上，给定 $s$ 后，对每个截面 $t\in\Gamma(U,\OO_X)$，必有
+$u(t)=t\cdot(s|U)$。称 $u$ 是\emph{由截面 $s$ 定义的}。
+现在设 $I$ 为任意指标集，考察直和层 $\OO_X^{(I)}$。
+对每个 $i\in I$，令 $h_i$ 为第 $i$ 个因子到 $\OO_X^{(I)}$ 的典范包含同态。
+已知映射 $u\mapsto(u\circ h_i)_{i\in I}$ 给出同构
+\[
+ \Hom_{\OO_X}(\OO_X^{(I)},\F)
+ \xrightarrow{\ \sim\ }
+ \bigl(\Hom_{\OO_X}(\OO_X,\F)\bigr)^I.
+\]
+因此，同态 $u\colon\OO_X^{(I)}\to\F$ 与 $\F$ 在 $X$ 上的\emph{截面族}
+$(s_i)_{i\in I}$ 之间有典范的一一对应。
+与 $(s_i)$ 对应的同态 $u$ 把
+$(a_i)\in\Gamma(U,\OO_X)^{(I)}$ 映到 $\sum_{i\in I}a_i\cdot(s_i|U)$。
+
+若由 $(s_i)$ 定义的同态 $\OO_X^{(I)}\to\F$ 是满射，则称 $\F$ \emph{由截面族 $(s_i)$ 生成}。
+这也就是说，对每个 $x\in X$，$\OO_x$-模 $\F_x$ 都由各 $(s_i)_x$ 生成。
+若 $\F$ 由其在 $X$ 上的全部截面组成的族，或其中某个子族生成，
+则称 $\F$ \emph{由其在 $X$ 上的截面生成}。
+换言之，存在某个适当的 $I$，使得有满射同态 $\OO_X^{(I)}\to\F$。
+
+注意，对某个 $\OO_X$-模层 $\F$，可能存在一点 $x_0\in X$，
+使得\emph{无论取 $x_0$ 的哪个开邻域 $U$}，$\F|U$ 都不由其在 $U$ 上的截面生成。
+只需取 $X=\mathbf R$，$\OO_X$ 为常值层 $\mathbf Z$，
+$\F$ 为 $\OO_X$ 中满足 $\F_0=\{0\}$ 而 $\F_x=\mathbf Z$（$x\ne0$）的子模层，
+最后取 $x_0=0$。对于 $0$ 的一个邻域 $U$，$\F|U$ 在 $U$ 上的截面只有零截面。%
+\transnote{末句对 $0$ 的连通开邻域成立。一般地，$U$ 上的截面是局部常值的，
+在含 $0$ 的连通分支上恒为零，在别的分支上则未必如此。
+取含 $0$ 的分支中任一非零点 $y$，这些截面在 $y$ 处的芽都为零，因而不能生成 $\F_y=\mathbf Z$。
+所以原文关于任意开邻域的反例仍然成立。}
+
+\egapar{5.1.2}
+设 $f\colon X\to Y$ 为赋环空间态射。
+若 $\OO_X$-模层 $\F$ 由其在 $X$ 上的截面生成，则典范同态
+\[
+ f^*(f_*(\F))\longrightarrow\F
+\]
+（\hyperref[eq:0:4.4.3.3]{4.4.3.3}）是满射。
+事实上，沿用（\hyperlink{para:0:5.1.1}{5.1.1}）的记号，$s_i\otimes1$ 是 $f^*(f_*(\F))$ 在 $X$ 上的截面，
+它在 $\F$ 中的像是 $s_i$。
+在（\hyperlink{para:0:5.1.1}{5.1.1}）的例子中取 $f$ 为恒等态射，可见此命题的逆命题一般不成立。%
+\footnote{\textbf{作者后出勘误。}清单一（0，5.1.2）在原印第45页第14行后增补如下。
+若 $\OO_Y$-模层 $\G$ 由其在 $Y$ 上的截面生成，则 $f^*(\G)$ 由其在 $X$ 上的截面生成，
+因为 $f^*$ 是右正合函子。}
+
+\egapar{5.1.3}
+称 $\OO_X$-模层 $\F$ 是\emph{拟凝聚的}，是指对每个 $x\in X$，
+存在 $x$ 的一个开邻域 $U$，使 $\F|U$\footnote{\textbf{作者后出勘误。}清单二 A（$0_{\mathrm I}$，5.1.3）将原印第45页第16行的 $\F|V$ 改为 $\F|U$。}同构于某个形如
+\[
+ \OO_X^{(I)}|U\longrightarrow\OO_X^{(J)}|U
+\]
+的同态的余核，其中 $I,J$ 是任意指标集。%
+\transnote{原印同态的源和靶也都限制在 $V$ 上。清单二 A 只指明改动上文的 $\F|V$。
+这里两处限制都随之改用给定的开邻域 $U$。}
+显然，$\OO_X$ 自身是拟凝聚 $\OO_X$-模层，
+拟凝聚 $\OO_X$-模层的任一\emph{有限直和}也是拟凝聚 $\OO_X$-模层。%
+\footnote{\textbf{作者后出勘误。}清单二 B（$\mathrm{Err}_{\mathrm{III}}$，1）将原印第45页第18行的“直和”改为“有限直和”。}
+称 $\OO_X$-代数层 $\A$ \emph{拟凝聚}，是指它作为 $\OO_X$-模层拟凝聚。
+
+\egapar{5.1.4}
+设 $f\colon X\to Y$ 为赋环空间态射。
+若 $\G$ 是拟凝聚 $\OO_Y$-模层，则 $f^*(\G)$ 是拟凝聚 $\OO_X$-模层。
+事实上，对每个 $x\in X$，在 $Y$ 中存在 $f(x)$ 的开邻域 $V$，
+使 $\G|V$ 为同态 $\OO_Y^{(I)}|V\to\OO_Y^{(J)}|V$ 的余核。
+若 $U=f^{-1}(V)$，$f_U$ 是 $f$ 在 $U$ 上的限制，则
+\[
+ f^*(\G)|U=f_U^*(\G|V).
+\]
+由于 $f_U^*$ 右正合且与直和可交换，$f_U^*(\G|V)$ 是同态
+$\OO_X^{(I)}|U\to\OO_X^{(J)}|U$ 的余核。
+
+\Needspace{9\baselineskip}
+\subsection{有限型层}\hypertarget{heading:0:5.2}{}
+\src{45—47}
+
+\egapar{5.2.1}
+称 $\OO_X$-模层 $\F$ 是\emph{有限型的}，是指对每个 $x\in X$，
+存在 $x$ 的一个开邻域 $U$，使 $\F|U$ 由它在 $U$ 上的\emph{有限}个截面生成。
+等价地，$\F|U$ 同构于某个形如 $(\OO_X|U)^p$ 的层的商层，其中 $p$ 有限。
+有限型层的每个商层仍是有限型层。有限个有限型层的直和、张量积也都是有限型层。
+有限型 $\OO_X$-模层未必拟凝聚，例如 $\OO_X/\F$，其中 $\F$ 是（\hyperlink{para:0:5.1.1}{5.1.1}）中的例子。
+若 $\F$ 有限型，则对每个 $x\in X$，$\F_x$ 都是有限型 $\OO_x$-模。
+然而（\hyperlink{para:0:5.1.1}{5.1.1}）的例子表明，这个必要条件一般并不充分。
+
+\egapar{5.2.2}
+设 $\F$ 是有限型 $\OO_X$-模层。
+若 $s_i$（$1\leq i\leq n$）是 $\F$ 在点 $x\in X$ 的一个开邻域 $U$ 上的截面，
+且各 $(s_i)_x$ 生成 $\F_x$，则存在 $x$ 的开邻域 $V\subseteq U$，
+使得对每个 $y\in V$，各 $(s_i)_y$ 都生成 $\F_y$（FAC，I，2，12，命题 1）。
+特别地，由此得到 $\F$ 的支集是闭集。
+
+同样，若同态 $u\colon\F\to\G$ 满足 $u_x=0$，
+则存在 $x$ 的邻域 $U$，使得对每个 $y\in U$，都有 $u_y=0$。
+
+\egapar{5.2.3}
+假设 $X$ 拟紧，$\F,\G$ 是两个 $\OO_X$-模层，其中 $\G$ 有限型，
+$u\colon\F\to\G$ 是满射同态。
+再假设 $\F$ 是某个 $\OO_X$-模层归纳系 $(\F_\lambda)$ 的归纳极限。
+则存在指标 $\mu$，使同态 $\F_\mu\to\G$ 是满射。
+
+事实上，对每个 $x\in X$，存在 $x$ 的开邻域 $U(x)$ 及 $\G$ 在其上的有限个截面 $s_1,\ldots,s_n$，
+使得对每个 $y\in U(x)$，各 $(s_i)_y$ 都生成 $\G_y$。
+于是存在 $x$ 的开邻域 $V(x)\subseteq U(x)$ 及 $\F$ 在 $V(x)$ 上的 $n$ 个截面 $t_i$，
+使每个 $i$ 都满足 $s_i|V(x)=u(t_i)$。
+还可假设这些 $t_i$ 是同一个层 $\F_{\lambda(x)}$ 在 $V(x)$ 上的截面的典范像。
+取有限个这样的邻域 $V(x_k)$ 覆盖 $X$，再取一个不小于所有 $\lambda(x_k)$ 的指标 $\mu$。
+显然，这个指标满足要求。
+
+仍假设 $X$ 拟紧。若有限型 $\OO_X$-模层 $\F$ 由其在 $X$ 上的截面生成（\hyperlink{para:0:5.1.1}{5.1.1}），
+则 $\F$ 由这些截面的某个\emph{有限}子族生成。
+事实上，只需用有限个开邻域 $U_k$ 覆盖 $X$，使得对每个 $k$，
+存在 $\F$ 在 $X$ 上的有限个截面 $s_{ik}$，其在 $U_k$ 上的限制生成 $\F|U_k$。
+显然，这些 $s_{ik}$ 就生成 $\F$。
+
+\egapar{5.2.4}
+设 $f\colon X\to Y$ 为赋环空间态射。
+若 $\G$ 是有限型 $\OO_Y$-模层，则 $f^*(\G)$ 是有限型 $\OO_X$-模层。
+事实上，对每个 $x\in X$，存在 $f(x)$ 的开邻域 $V$ 以及满射同态
+$v\colon\OO_Y^p|V\to\G|V$。
+若 $U=f^{-1}(V)$，$f_U$ 为 $f$ 在 $U$ 上的限制，则
+$f^*(\G)|U=f_U^*(\G|V)$。
+因为 $f_U^*$ 右正合（\hyperlink{para:0:4.3.1}{4.3.1}）且与直和可交换（\hyperlink{para:0:4.3.2}{4.3.2}），
+$f_U^*(v)$ 是满射同态 $\OO_X^p|U\to f^*(\G)|U$。%
+\footnote{\textbf{作者后出勘误。}清单一（0，5.2.4）将原印第46页倒数第18行论右正合性时的 $f_U$ 改为 $f_U^*$。}
+
+\egapar{5.2.5}
+称 $\OO_X$-模层 $\F$ \emph{具有有限表示}，是指对每个 $x\in X$，
+存在 $x$ 的开邻域 $U$，使 $\F|U$ 同构于某个 $(\OO_X|U)$-同态
+\[
+ \OO_X^p|U\longrightarrow\OO_X^q|U
+\]
+的余核，其中 $p,q$ 是两个正整数。
+这样的 $\OO_X$-模层因而是有限型且拟凝聚的。
+若 $f\colon X\to Y$ 为赋环空间态射，$\G$ 为具有有限表示的 $\OO_Y$-模层，
+则（\hyperlink{para:0:5.1.4}{5.1.4}）的论证表明，$f^*(\G)$ 也具有有限表示。
+
+\egapar{5.2.6}
+设 $\F$ 是具有有限表示的 $\OO_X$-模层（\hyperlink{para:0:5.2.5}{5.2.5}）。
+则对每个 $\OO_X$-模层 $\HH$，典范函子性同态
+\[
+ \bigl(\shHom_{\OO_X}(\F,\HH)\bigr)_x
+ \longrightarrow\Hom_{\OO_x}(\F_x,\HH_x)
+\]
+是双射（T，4.1.1）。
+
+\egapar{5.2.7}
+设 $\F,\G$ 是两个具有有限表示的 $\OO_X$-模层。
+若对于某个 $x\in X$，$\F_x$ 与 $\G_x$ 是同构的 $\OO_x$-模，
+则存在 $x$ 的开邻域 $U$，使 $\F|U$ 与 $\G|U$ 同构。
+事实上，设 $\varphi\colon\F_x\to\G_x$ 与 $\psi\colon\G_x\to\F_x$ 为互逆同构。
+依（\hyperlink{para:0:5.2.6}{5.2.6}），存在 $x$ 的开邻域 $V$，以及
+$\shHom_{\OO_X}(\F,\G)$、$\shHom_{\OO_X}(\G,\F)$ 在 $V$ 上的截面 $u,v$，
+分别满足 $u_x=\varphi,v_x=\psi$。
+由于 $(u\circ v)_x$ 与 $(v\circ u)_x$ 是恒等自同构，
+存在 $x$ 的开邻域 $U\subseteq V$，使 $(u\circ v)|U$ 与 $(v\circ u)|U$ 都是恒等自同构。
+命题得证。
+
+\Needspace{9\baselineskip}
+\subsection{凝聚层}\hypertarget{heading:0:5.3}{}
+\src{47—48}
+
+\egapar{5.3.1}
+若 $\OO_X$-模层 $\F$ 满足以下两个条件，就称它是\emph{凝聚的}。
+\begin{enumerate}[label=\alph*)]
+\item $\F$ 是有限型的。
+\item 对每个开集 $U\subseteq X$、每个正整数 $n$，以及每个同态
+$u\colon\OO_X^n|U\to\F|U$，$u$ 的核都是有限型的。
+\end{enumerate}
+注意，这两个条件都具有\emph{局部性}。
+以下回顾的凝聚层性质，其大部分证明可参阅（FAC），I，2。
+
+\egapar{5.3.2}
+每个凝聚 $\OO_X$-模层都具有有限表示（\hyperlink{para:0:5.2.5}{5.2.5}）。
+逆命题未必成立，因为 $\OO_X$ 本身未必是凝聚 $\OO_X$-模层。
+
+凝聚 $\OO_X$-模层的每个\emph{有限型}子 $\OO_X$-模层都是凝聚的。
+有限个凝聚 $\OO_X$-模层的直和也是凝聚 $\OO_X$-模层。
+
+\egapar{5.3.3}
+若 $0\to\F\to\G\to\HH\to0$ 是 $\OO_X$-模层的正合列，
+且其中两个模层凝聚，则第三个也凝聚。
+
+\egapar{5.3.4}
+若 $\F,\G$ 是两个凝聚 $\OO_X$-模层，$u\colon\F\to\G$ 为同态，
+则 $\Im(u),\Ker(u),\Coker(u)$ 都是凝聚 $\OO_X$-模层。
+特别地，若 $\F,\G$ 是某个凝聚 $\OO_X$-模层的凝聚子模层，
+则 $\F+\G$ 与 $\F\cap\G$ 都凝聚。%
+\footnote{\textbf{作者后出勘误。}清单一（0，5.3.4）在原印第47页倒数第16行之前增补如下。
+若 $\A\to\BB\to\C\to\mathscr D\to\E$ 是 $\OO_X$-模层的正合列，
+且 $\A,\BB,\mathscr D,\E$ 都凝聚，则 $\C$ 凝聚。}
+
+\egapar{5.3.5}
+若 $\F,\G$ 是两个凝聚 $\OO_X$-模层，则
+$\F\otimes_{\OO_X}\G$ 与 $\shHom_{\OO_X}(\F,\G)$ 也凝聚。
+
+\egapar{5.3.6}
+设 $\F$ 是凝聚 $\OO_X$-模层，$\J$ 是 $\OO_X$ 的凝聚理想层。
+则 $\OO_X$-模层 $\J\F$ 凝聚，因为它是典范同态
+$\J\otimes_{\OO_X}\F\to\F$ 的像（\hyperlink{para:0:5.3.4}{5.3.4} 与 \hyperlink{para:0:5.3.5}{5.3.5}）。
+
+\egapar{5.3.7}
+称 $\OO_X$-代数层 $\A$ \emph{凝聚}，是指 $\A$ 作为 $\OO_X$-模层凝聚。
+特别地，$\OO_X$ 是\emph{凝聚环层}，当且仅当对每个开集 $U\subseteq X$，
+以及每个形如 $u\colon\OO_X^p|U\to\OO_X|U$ 的同态，
+其核都是有限型 $(\OO_X|U)$-模层。
+
+若 $\OO_X$ 是凝聚环层，则由（\hyperlink{para:0:5.3.4}{5.3.4}），每个具有有限表示（\hyperlink{para:0:5.2.5}{5.2.5}）的 $\OO_X$-模层 $\F$ 都凝聚。
+
+$\OO_X$-模层 $\F$ 的\emph{零化理想层}是典范同态
+\[
+ \OO_X\longrightarrow\shHom_{\OO_X}(\F,\F)
+\]
+的核 $\J$。该同态把每个截面 $s\in\Gamma(U,\OO_X)$ 映到
+$\Hom(\F|U,\F|U)$ 中由乘以 $s$ 给出的同态。
+若 $\OO_X$ 与 $\F$ 都凝聚，则 $\J$ 凝聚（\hyperlink{para:0:5.3.4}{5.3.4} 与 \hyperlink{para:0:5.3.5}{5.3.5}），
+且对每个 $x\in X$，$\J_x$ 是 $\F_x$ 的零化理想（\hyperlink{para:0:5.2.6}{5.2.6}）。
+
+\egapar{5.3.8}
+假设 $\OO_X$ 凝聚。设 $\F$ 是凝聚 $\OO_X$-模层，$x\in X$，
+$M$ 是 $\F_x$ 的一个有限型子模。
+则存在 $x$ 的开邻域 $U$，以及 $\F|U$ 的一个凝聚子 $(\OO_X|U)$-模层 $\G$，
+使 $\G_x=M$（T，4.1，引理 1）。
+
+这一结果，连同凝聚 $\OO_X$-模层的子模层的性质，给出了 $\OO_X$ 凝聚时各环 $\OO_x$ 必须满足的条件。
+例如，依（\hyperlink{para:0:5.3.4}{5.3.4}），$\OO_x$ 中两个有限型理想的交仍须是有限型理想。
+
+\egapar{5.3.9}
+假设 $\OO_X$ 凝聚。设 $M$ 为具有有限表示的 $\OO_x$-模，
+因此它同构于某个同态 $\varphi\colon\OO_x^p\to\OO_x^q$ 的余核。
+则存在 $x$ 的开邻域 $U$ 以及一个凝聚 $(\OO_X|U)$-模层 $\F$，使 $\F_x$ 同构于 $M$。%
+\transnote{原印此处作“$X$ 的一个开邻域 $U$”。据下文及清单二 A 在证明中的增补，将此处的大写 $X$ 读作小写 $x$。}
+事实上，依（\hyperlink{para:0:5.2.6}{5.2.6}），
+$\shHom_{\OO_X}(\OO_X^p,\OO_X^q)$ 在 $x$ 的某一开邻域 $U$ 上有一个截面 $u$，
+使 $u_x=\varphi$。%
+\footnote{\textbf{作者后出勘误。}清单二 A（$0_{\mathrm I}$，5.3.9）在原印第48页第12行“使得”之前补入“在 $x$ 的一个开邻域 $U$ 上”。}
+同态 $u\colon\OO_X^p|U\to\OO_X^q|U$ 的余核 $\F$ 就满足要求（\hyperlink{para:0:5.3.4}{5.3.4}）。
+
+\egapar{5.3.10}
+假设 $\OO_X$ 凝聚，$\J$ 是 $\OO_X$ 的凝聚理想层。
+一个 $(\OO_X/\J)$-模层 $\F$ 凝聚，当且仅当它作为 $\OO_X$-模层凝聚。
+特别地，$\OO_X/\J$ 是凝聚环层。
+
+\egapar{5.3.11}
+设 $f\colon X\to Y$ 为赋环空间态射，并假设 $\OO_X$ 凝聚。
+则对每个凝聚 $\OO_Y$-模层 $\G$，$f^*(\G)$ 都是凝聚 $\OO_X$-模层。
+事实上，沿用（\hyperlink{para:0:5.2.4}{5.2.4}）的记号，可假设 $\G|V$ 是同态
+$v\colon\OO_Y^q|V\to\OO_Y^p|V$ 的余核。
+由于 $f_U^*$ 右正合，$f^*(\G)|U=f_U^*(\G|V)$ 是同态
+$f_U^*(v)\colon\OO_X^q|U\to\OO_X^p|U$ 的余核，由此得到结论。
+
+\egapar{5.3.12}
+设 $Y$ 是 $X$ 的闭子集，$j\colon Y\to X$ 为典范包含映射，
+$\OO_Y$ 是 $Y$ 上的环层，并置 $\OO_X=j_*(\OO_Y)$。
+一个 $\OO_Y$-模层 $\G$ 是有限型的（分别地，拟凝聚的、凝聚的），
+当且仅当 $j_*(\G)$ 是有限型 $\OO_X$-模层（分别地，拟凝聚 $\OO_X$-模层、凝聚 $\OO_X$-模层）。
+
+\Needspace{7\baselineskip}
+\subsection{局部自由层}\hypertarget{heading:0:5.4}{}
+\src{48—53}
+
+\egapar{5.4.1}
+设 $X$ 是赋环空间。称 $\OO_X$-模层 $\F$ \emph{局部自由}，是指对每个 $x\in X$，
+存在 $x$ 的开邻域 $U$，使 $\F|U$ 同构于形如 $\OO_X^{(I)}|U$ 的 $(\OO_X|U)$-模层，
+其中 $I$ 可以依赖于 $U$。
+若对每个这样的 $U$，$I$ 都是有限集，则称 $\F$ 具有\emph{有限秩}。
+若对每个这样的 $U$，$I$ 的元素个数都是同一个有限数 $n$，则称 $\F$ 的\emph{秩为 $n$}。
+秩为 $1$ 的局部自由 $\OO_X$-模层也称为\emph{可逆层}（参见（\hyperlink{para:0:5.4.3}{5.4.3}））。
+若 $\F$ 是有限秩局部自由 $\OO_X$-模层，则对每个 $x\in X$，
+$\F_x$ 是有限秩 $n(x)$ 的自由 $\OO_x$-模，且存在 $x$ 的邻域 $U$，
+使 $\F|U$ 的秩为 $n(x)$。因此，若 $X$ 连通，$n(x)$ 就是\emph{常数}。
+
+显然，每个局部自由层都是拟凝聚的。若 $\OO_X$ 是凝聚环层，
+则每个有限秩局部自由 $\OO_X$-模层都凝聚。
+
+若 $\LL$ 局部自由，则 $\LL\otimes_{\OO_X}\F$ 是 $\OO_X$-模层范畴中关于 $\F$ 的\emph{正合}函子。
+
+我们主要考察有限秩局部自由 $\OO_X$-模层。以后未加说明地谈到局部自由层时，均默认其\emph{秩有限}。\footnote{\textbf{作者后出勘误。}
+第二卷《勘误与增补》清单一（0，5.4.1），原印第217页，指定在第一卷第49页第2行后增入下文。
+假设 $\OO_X$ 凝聚，$\F$ 是凝聚 $\OO_X$-模层。若在某点 $x\in X$，
+$\F_x$ 是秩为 $n$ 的自由 $\OO_x$-模，则存在 $x$ 的邻域 $U$，使 $\F|U$ 局部自由且秩为 $n$。
+事实上，此时 $\F_x$ 同构于 $\OO_x^n$，命题由（\hyperlink{para:0:5.2.7}{5.2.7}）得出。}
+
+\egapar{5.4.2}
+若 $\LL,\F$ 是两个 $\OO_X$-模层，则有典范函子性同态
+\begin{equation}
+ \dual{\LL}\otimes_{\OO_X}\F
+ =\shHom_{\OO_X}(\LL,\OO_X)\otimes_{\OO_X}\F
+ \longrightarrow\shHom_{\OO_X}(\LL,\F).
+ \tag{5.4.2.1}\label{eq:0:5.4.2.1}
+\end{equation}
+这个同态按下述方式定义。对任一开集 $U$ 和任一满足
+\[
+ u\in\Gamma(U,\shHom_{\OO_X}(\LL,\OO_X))
+ =\Hom(\LL|U,\OO_X|U),
+ \qquad t\in\Gamma(U,\F),
+\]
+的二元组 $(u,t)$，令其对应于 $\Hom(\LL|U,\F|U)$ 中在每个 $x\in U$
+把 $s_x\in\LL_x$ 映到 $\F_x$ 中的元素 $u_x(s_x)t_x$ 的那个同态。
+若 $\LL$ \emph{局部自由且秩有限}，则（\hyperref[eq:0:5.4.2.1]{5.4.2.1}）是\emph{双射}。
+因为这是局部性质，只需考虑 $\LL=\OO_X^n$ 的情形。
+又因对每个 $\OO_X$-模层 $\G$，$\shHom_{\OO_X}(\OO_X^n,\G)$ 都典范同构于 $\G^n$，
+所以进一步归结到 $\LL=\OO_X$ 的情形，而此时结论显然成立。
+
+\egapar{5.4.3}
+若 $\LL$ 可逆，则其对偶 $\dual{\LL}=\shHom_{\OO_X}(\LL,\OO_X)$ 也可逆，
+因为问题是局部的，立即归结到 $\LL=\OO_X$ 的情形。
+此外，有典范同构
+\begin{equation}
+ \shHom_{\OO_X}(\LL,\OO_X)\otimes_{\OO_X}\LL
+ \xrightarrow{\sim}\OO_X.
+ \tag{5.4.3.1}\label{eq:0:5.4.3.1}
+\end{equation}
+事实上，依（\hyperlink{para:0:5.4.2}{5.4.2}），只需定义典范同构
+$\shHom_{\OO_X}(\LL,\LL)\xrightarrow{\sim}\OO_X$。
+而对\emph{每个} $\OO_X$-模层 $\F$，已有典范同态
+$\OO_X\to\shHom_{\OO_X}(\F,\F)$（\hyperlink{para:0:5.3.7}{5.3.7}）。\transnote{原印第49页在此箭头上也印有 $\sim$。
+据（5.3.7）及下一句，对任意 $\F$ 尚不能断言此同态是同构，故译文在此删去 $\sim$。}
+只须证明当 $\F=\LL$ 可逆时此同态为双射。这是局部问题，仍归结到 $\LL=\OO_X$ 的显然情形。
+
+由此，置 $\LL^{-1}=\shHom_{\OO_X}(\LL,\OO_X)$，并称 $\LL^{-1}$ 为 $\LL$ 的\emph{逆层}。
+当 $X$ 只有一个点且 $\OO_X$ 是极大理想为 $\mathfrak m$ 的局部环 $A$ 时，
+“可逆层”这一术语可作如下解释。
+设 $M,M'$ 是两个 $A$-模，其中 $M$ 有限型，并且 $M\otimes_A M'$ 同构于 $A$。
+因为
+\[
+ (A/\mathfrak m)\otimes_A(M\otimes_A M')
+ \simeq(M/\mathfrak mM)\otimes_{A/\mathfrak m}(M'/\mathfrak mM'),
+\]
+右端这两个 $A/\mathfrak m$-向量空间的张量积同构于 $A/\mathfrak m$，
+故 $M/\mathfrak mM$ 与 $M'/\mathfrak mM'$ 的维数都必须为 $1$。
+于是，对每个不属于 $\mathfrak mM$ 的元素 $z\in M$，有
+$M=Az+\mathfrak mM$。因 $M$ 有限型，由 Nakayama 引理，$M=Az$。
+再者，$z$ 的零化理想零化 $M\otimes_A M'\simeq A$，故该理想为 $\{0\}$。
+所以 $M$ 同构于 $A$。
+
+在一般情形，由此可知，若 $\LL$ 是有限型 $\OO_X$-模层，
+存在 $\OO_X$-模层 $\F$ 使 $\LL\otimes_{\OO_X}\F\simeq\OO_X$，
+并且各环 $\OO_x$ 都是局部环，则每个 $\LL_x$ 都是同构于 $\OO_x$ 的 $\OO_x$-模。
+若还假设 $\OO_X$ 与 $\LL$ 凝聚，则由（\hyperlink{para:0:5.2.7}{5.2.7}）可得 $\LL$ 可逆。
+
+\par\smallskip
+\begingroup\small
+\noindent\textbf{作者后出勘误。}第三卷第二分册《勘误与增补》清单二 B，
+（$\mathrm{Err}_{\mathrm{III}}$，2），连续印页218至219。第一卷原印第49页倒数第8至第4行，
+从“在一般情形”起，改为下文。
+
+在一般情形，设 $X$ 是赋环空间，对每个 $x\in X$，$\OO_x$ 都是\emph{局部环}。
+若 $\LL$ 是\emph{有限型} $\OO_X$-模层，且存在 $\OO_X$-模层 $\F$，
+使 $\LL\otimes_{\OO_X}\F$ \emph{同构}于 $\OO_X$，
+则前面的论证表明，对每个 $x\in X$，$\LL_x$ 都同构于 $\OO_x$。
+由此推出 $\LL$ \emph{可逆}。事实上，对任意 $x\in X$，取 $x$ 的开邻域 $U$，
+使 $\LL|U$ 由 $U$ 上的 $n$ 个截面 $s_i$（$1\leq i\leq n$）生成（\hyperlink{para:0:5.2.1}{5.2.1}）。
+例如可设 $s=s_1$ 满足 $s_x\neq0$。\transnote{后出改文印作 $s_x\neq0$。
+仅有芽非零并不足够。例如在局部环 $k[[t]]$ 上，$t,1$ 生成自由模 $k[[t]]$，而 $t$ 单独不能生成。
+此处可从各 $s_i$ 中选取满足 $s(x)\neq0$ 的一个，因为它们的值生成一维剩余向量空间。
+由 Nakayama 引理，这样的芽 $s_x$ 生成 $\LL_x$。记号 $s(x)$ 见（\hyperlink{para:0:5.5.1}{5.5.1}）。}
+因为 $\LL_x$ 同构于 $\OO_x$，所以对每个 $i$，存在 $x$ 的开邻域 $V_i\subseteq U$
+及 $\OO_X$ 在 $V_i$ 上的截面 $t_i$，使 $(t_i)_xs_x=(s_i)_x$。
+于是存在 $x$ 的开邻域 $V\subseteq\bigcap_{i=1}^n V_i$，使得在 $V$ 上有 $t_i s=s_i$，
+换言之，$\LL|V$ 由\emph{单个}截面 $s|V$ 生成。
+再设 $z$ 为由 $s$ 定义的同态 $\OO_X|V\to\LL|V$（\hyperlink{para:0:5.1.1}{5.1.1}）的核在开集 $W\subseteq V$ 上的截面。
+则对每个 $y\in W$，$z_y$ 零化 $\LL_y$，故由假设 $z_y=0$，从而 $z=0$。这就证明了我们的断言。
+此外，考察张量积 $\LL^{-1}\otimes\LL\otimes\F$，立即可知 $\F$ 同构于 $\LL^{-1}$。
+\par\endgroup\smallskip
+
+\egapar{5.4.4}
+若 $\LL,\LL'$ 是两个可逆 $\OO_X$-模层，则 $\LL\otimes_{\OO_X}\LL'$ 也可逆。
+因为这是局部问题，可假设 $\LL=\OO_X$，此时结果显然。
+对每个整数 $n\geq1$，以 $\LL^{\otimes n}$ 表示 $n$ 个 $\LL$ 的张量积。
+约定 $\LL^{\otimes0}=\OO_X$，并对 $n\geq1$ 置
+$\LL^{\otimes(-n)}=(\LL^{-1})^{\otimes n}$。
+采用这些记号，则对任意整数 $m,n$，存在典范函子性同构
+\begin{equation}
+ \LL^{\otimes m}\otimes_{\OO_X}\LL^{\otimes n}
+ \xrightarrow{\sim}\LL^{\otimes(n+m)}.
+ \tag{5.4.4.1}\label{eq:0:5.4.4.1}
+\end{equation}
+事实上，依定义，立即归结到 $m=-1,n=1$ 的情形，而此时该同构已在（\hyperlink{para:0:5.4.3}{5.4.3}）中定义。
+
+\egapar{5.4.5}
+设 $f\colon Y\to X$ 为赋环空间态射。
+若 $\LL$ 为局部自由 $\OO_X$-模层（分别地，可逆 $\OO_X$-模层），
+则 $f^*(\LL)$ 为局部自由 $\OO_Y$-模层（分别地，可逆 $\OO_Y$-模层）。
+这是因为局部同构的两个 $\OO_X$-模层的逆像仍局部同构，
+$f^*$ 与有限直和可交换，并且 $f^*(\OO_X)=\OO_Y$（\hyperlink{para:0:4.3.4}{4.3.4}）。
+此外，已知存在典范函子性同态
+\[
+ f^*(\dual{\LL})\longrightarrow(f^*(\LL))^\vee
+\]
+（\hyperlink{para:0:4.4.6}{4.4.6}）。若 $\LL$ 局部自由，则此同态为\emph{双射}。
+事实上，仍可归结到 $\LL=\OO_X$ 的显然情形。
+由此得到，若 $\LL$ 可逆，则对每个整数 $n$，
+$f^*(\LL^{\otimes n})$ 典范地等同于 $(f^*(\LL))^{\otimes n}$。
+
+\egapar{5.4.6}
+设 $\LL$ 为可逆 $\OO_X$-模层。
+以 $\Gamma_*(X,\LL)$，或简记 $\Gamma_*(\LL)$，表示阿贝尔群直和
+\[
+ \bigoplus_{n\in\mathbf Z}\Gamma(X,\LL^{\otimes n}).
+\]
+按下述方式赋予它\emph{分次环}结构。
+若 $s_n\in\Gamma(X,\LL^{\otimes n})$、$s_m\in\Gamma(X,\LL^{\otimes m})$，\transnote{原印第50页把 $s_m$ 所属项的张量幂指数也印成 $n$。
+依下文 $s_n\otimes s_m$ 所属的张量积，第二项的指数应为 $m$，译文据此改读。}
+令 $(s_n,s_m)$ 对应于 $\LL^{\otimes(n+m)}$ 在 $X$ 上的截面，
+即在典范同构（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）下与 $\LL^{\otimes n}\otimes_{\OO_X}\LL^{\otimes m}$
+的截面 $s_n\otimes s_m$ 对应的截面。
+立即可验证此乘法的结合性。
+显然，$\Gamma_*(X,\LL)$ 是关于 $\LL$ 的协变函子，取值于分次环范畴。
+\transnote{本条的分次遍及所有整数。对于一般同态 $\LL\to\LL'$，对偶给出的箭头方向相反。
+在只取同构为态射时，负次数可用逆同构的对偶来定义，因而有这里和下文所说的关于 $\LL$ 的协变函子性。
+若允许任意同态，这一说法一般不成立。例如在域 $k$ 上的单点空间中，平凡可逆层的零自同态
+在一次部分应诱导零映射，但分次环 $k[t,t^{-1}]$ 的可逆元 $t$ 不能被保幺环同态送到零。
+关于 $\F$ 的函子性及下文赋环空间态射下的逆像构造不受影响。}
+
+若 $\F$ 是任意 $\OO_X$-模层，置
+\[
+ \Gamma_*(\LL,\F)
+ =\bigoplus_{n\in\mathbf Z}
+   \Gamma(X,\F\otimes_{\OO_X}\LL^{\otimes n}).
+\]
+按下述方式赋予这个阿贝尔群以分次环 $\Gamma_*(\LL)$ 上的\emph{分次模}结构。
+对于 $s_n\in\Gamma(X,\LL^{\otimes n})$、
+$u_m\in\Gamma(X,\F\otimes_{\OO_X}\LL^{\otimes m})$，
+令 $(s_n,u_m)$ 对应于 $\F\otimes\LL^{\otimes(m+n)}$ 的截面，
+即利用（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）与 $s_n\otimes u_m$ 典范对应的截面。
+模公理的验证是直接的。
+固定 $X,\LL$ 时，$\Gamma_*(\LL,\F)$ 是关于 $\F$ 的协变函子，
+取值于分次 $\Gamma_*(\LL)$-模范畴。固定 $X,\F$ 时，它是关于 $\LL$ 的协变函子，取值于阿贝尔群范畴。
+
+若 $f\colon Y\to X$ 为赋环空间态射，则典范同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}）
+\[
+ \rho\colon\LL^{\otimes n}\longrightarrow f_*(f^*(\LL^{\otimes n}))
+\]
+定义阿贝尔群同态
+\[
+ \Gamma(X,\LL^{\otimes n})\longrightarrow\Gamma(Y,f^*(\LL^{\otimes n})).
+\]
+因为 $f^*(\LL^{\otimes n})=(f^*(\LL))^{\otimes n}$，
+由典范同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}）与（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）的定义可见，以上同态定义了函子性分次环同态
+\[
+ \Gamma_*(\LL)\longrightarrow\Gamma_*(f^*(\LL)).
+\]
+同一个典范同态（\hyperlink{para:0:4.4.3}{4.4.3}）还定义阿贝尔群同态
+\[
+ \Gamma(X,\F\otimes\LL^{\otimes n})
+ \longrightarrow\Gamma(Y,f^*(\F\otimes\LL^{\otimes n})).
+\]
+又因
+\[
+ f^*(\F\otimes\LL^{\otimes n})
+ =f^*(\F)\otimes(f^*(\LL))^{\otimes n}
+ \qquad\text{（\hyperref[eq:0:4.3.3.1]{4.3.3.1}），}
+\]
+故当 $n$ 变化时，这些同态定义了\emph{分次模的双同态}
+\[
+ \Gamma_*(\LL,\F)\longrightarrow\Gamma_*(f^*(\LL),f^*(\F)).
+\]
+
+\egapar{5.4.7}
+可以证明，存在一个由可逆 $\OO_X$-模层组成的\emph{集合} $\mathfrak M$，
+也记为 $\mathfrak M(X)$，使每个可逆 $\OO_X$-模层恰好与 $\mathfrak M$ 中的一个元素同构。
+\origfootnote{参见导言中提到的那部正在准备的著作。}
+在 $\mathfrak M$ 中定义一种合成律，令 $\mathfrak M$ 中两个元素 $\LL,\LL'$ 的乘积为
+$\mathfrak M$ 中唯一与 $\LL\otimes\LL'$ 同构的元素。
+在此合成律下，$\mathfrak M$ 是一个\emph{群}，且\emph{同构于上同调群}
+$H^1(X,\OO_X^*)$。
+这里 $\OO_X^*$ 是 $\OO_X$ 的子层，具有如下性质。对每个开集 $U\subseteq X$，
+$\Gamma(U,\OO_X^*)$ 是环 $\Gamma(U,\OO_X)$ 的可逆元群，
+因此 $\OO_X^*$ 是乘法记法的阿贝尔群层。
+
+为证明这一点，注意对于每个开集 $U\subseteq X$，
+截面群 $\Gamma(U,\OO_X^*)$ 典范地等同于 $(\OO_X|U)$-模层 $\OO_X|U$ 的自同构群。
+这一等同把 $\OO_X^*$ 在 $U$ 上的截面 $\varepsilon$ 对应到 $\OO_X|U$ 的自同构 $u$，
+对每个 $x\in U$ 和每个 $s_x\in\OO_x$，都有 $u_x(s_x)=\varepsilon_xs_x$。\transnote{原印第51页作“每个 $x\in X$”。
+此处的 $\varepsilon$ 及 $u$ 均只在 $U$ 上给定，译文据此改读为 $x\in U$。}
+设 $\mathfrak U=(U_\lambda)$ 是 $X$ 的开覆盖。
+对每对指标 $(\lambda,\mu)$ 给定 $\OO_X|(U_\lambda\cap U_\mu)$ 的自同构 $\theta_{\lambda\mu}$，
+等价于给定覆盖 $\mathfrak U$ 的一个取值于 $\OO_X^*$ 的 $1$-余链。
+各 $\theta_{\lambda\mu}$ 满足粘合条件（3.3.1），等价于相应余链是余闭链。
+同样，对每个 $\lambda$ 给定 $\OO_X|U_\lambda$ 的自同构 $\omega_\lambda$，
+等价于给定覆盖 $\mathfrak U$ 的一个取值于 $\OO_X^*$ 的 $0$-余链，
+它的余边界对应于自同构族
+\[
+ (\omega_\lambda|(U_\lambda\cap U_\mu))
+ \circ(\omega_\mu|(U_\lambda\cap U_\mu))^{-1}.
+\]
+
+对于 $\mathfrak U$ 的每个取值于 $\OO_X^*$ 的 $1$-余闭链，
+利用与之对应的自同构族 $(\theta_{\lambda\mu})$ 粘合，得到一个可逆 $\OO_X$-模层。
+令该余闭链对应到 $\mathfrak M$ 中与所得模层同构的元素。
+上同调等价的两个余闭链，对应于 $\mathfrak M$ 中相同的元素（3.3.2）。
+也就是说，我们定义了映射
+$\varphi_{\mathfrak U}\colon H^1(\mathfrak U,\OO_X^*)\to\mathfrak M$。
+若 $\mathfrak V$ 是 $X$ 的另一个开覆盖，且比 $\mathfrak U$ 更细，则图
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+ H^1(\mathfrak U,\OO_X^*)\arrow[dd]\arrow[dr,"\varphi_{\mathfrak U}"]&\\
+ &\mathfrak M\\
+ H^1(\mathfrak V,\OO_X^*)\arrow[ur,"\varphi_{\mathfrak V}"']&
+\end{tikzcd}
+\]
+交换，其中竖直箭头为典范同态（G，II，5.7）。这由（3.3.3）得到。
+取归纳极限，便得到映射
+\[
+ H^1(X,\OO_X^*)\longrightarrow\mathfrak M,
+\]
+这里用到 Čech 上同调群 $\check H^1(X,\OO_X^*)$ 与第一上同调群
+$H^1(X,\OO_X^*)$ 的已知等同（G，II，5.9，定理 5.9.1 的推论）。
+此映射为\emph{满射}。事实上，依定义，对于每个可逆 $\OO_X$-模层 $\LL$，
+存在 $X$ 的开覆盖 $(U_\lambda)$，使 $\LL$ 由各 $\OO_X|U_\lambda$ 粘合而成（3.3.1）。
+此映射也为\emph{单射}，因为只须对各映射 $H^1(\mathfrak U,\OO_X^*)\to\mathfrak M$ 证明这一点，
+而它由（3.3.2）得到。
+
+剩下只需证明所得双射是群同态。
+给定两个可逆 $\OO_X$-模层 $\LL,\LL'$，可以取开覆盖 $(U_\lambda)$，
+使 $\LL|U_\lambda$ 与 $\LL'|U_\lambda$ 对每个 $\lambda$ 都同构于 $\OO_X|U_\lambda$。
+于是，对每个指标 $\lambda$，存在
+$a_\lambda\in\Gamma(U_\lambda,\LL)$（分别地，$a'_\lambda\in\Gamma(U_\lambda,\LL')$），
+使得当 $s_\lambda$ 遍历 $\Gamma(U_\lambda,\OO_X)$ 时，
+$s_\lambda a_\lambda$（分别地，$s_\lambda a'_\lambda$）遍历
+$\Gamma(U_\lambda,\LL)$（分别地，$\Gamma(U_\lambda,\LL')$）。
+对于相应的余闭链 $(\varepsilon_{\lambda\mu})$ 与 $(\varepsilon'_{\lambda\mu})$，
+在 $U_\lambda\cap U_\mu$ 上分别有
+\[
+ \begin{aligned}
+ s_\lambda a_\lambda=s_\mu a_\mu
+ &\quad\Longleftrightarrow\quad
+ s_\lambda=\varepsilon_{\lambda\mu}s_\mu,\\
+ s_\lambda a'_\lambda=s_\mu a'_\mu
+ &\quad\Longleftrightarrow\quad
+ s_\lambda=\varepsilon'_{\lambda\mu}s_\mu.
+ \end{aligned}
+\]
+当 $s_\lambda$ 与 $s'_\lambda$ 遍历 $\Gamma(U_\lambda,\OO_X)$ 时，
+各 $s_\lambda s'_\lambda(a_\lambda\otimes a'_\lambda)$ 的有限和
+恰为 $\LL\otimes_{\OO_X}\LL'$ 在 $U_\lambda$ 上的各截面。
+显然，余闭链 $(\varepsilon_{\lambda\mu}\varepsilon'_{\lambda\mu})$
+对应于 $\LL\otimes_{\OO_X}\LL'$。
+证明完成。
+\origfootnote{关于本结果的一般形式，参见原书第 51 页脚注所引著作。}
+
+\egapar{5.4.8}
+设 $f=(\psi,\omega)\colon Y\to X$ 为赋环空间态射。
+可逆 $\OO_X$-模层范畴中的函子 $f^*(\LL)$ 定义了从集合 $\mathfrak M(X)$
+到集合 $\mathfrak M(Y)$ 的映射，略去记号上的区别，也把它记为 $f^*$。
+\transnote{原印第52页此处作“自由 $\OO_X$-模层的范畴”（\textit{Modules libres}）。
+按前后文的 $\mathfrak M(X)$ 定义，此处所指是可逆模层，译文据此注明其对象范围。}
+另一方面，有典范同态（T，3.2.2）
+\begin{equation}
+ H^1(X,\OO_X^*)\longrightarrow H^1(Y,\OO_Y^*).
+ \tag{5.4.8.1}\label{eq:0:5.4.8.1}
+\end{equation}
+在（\hyperlink{para:0:5.4.7}{5.4.7}）的典范等同
+$\mathfrak M(X)=H^1(X,\OO_X^*)$、$\mathfrak M(Y)=H^1(Y,\OO_Y^*)$ 下，
+同态（\hyperref[eq:0:5.4.8.1]{5.4.8.1}）与映射 $f^*$ 等同。
+
+事实上，若 $\LL$ 来自与 $X$ 的开覆盖 $(U_\lambda)$ 对应的余闭链
+$(\varepsilon_{\lambda\mu})$，则只需证明 $f^*(\LL)$ 来自一个余闭链，
+其上同调类是 $(\varepsilon_{\lambda\mu})$ 的上同调类在（\hyperref[eq:0:5.4.8.1]{5.4.8.1}）下的像。
+设 $\theta_{\lambda\mu}$ 是与 $\varepsilon_{\lambda\mu}$ 对应的
+$\OO_X|(U_\lambda\cap U_\mu)$ 的自同构。
+显然，$f^*(\LL)$ 是利用自同构 $f^*(\theta_{\lambda\mu})$，
+粘合各 $\OO_Y|\psi^{-1}(U_\lambda)$ 所得的层。
+所以只需验证这些自同构对应于余闭链 $(\omega^\sharp(\varepsilon_{\lambda\mu}))$，
+而这由定义立即得到。
+这里把 $\varepsilon_{\lambda\mu}$ 与其在 $\rho$ 下的典范像等同（3.7.2），
+即把它看作 $\psi^*(\OO_X^*)$ 在 $\psi^{-1}(U_\lambda\cap U_\mu)$ 上的截面。
+
+\egapar{5.4.9}
+设 $\E,\F$ 是两个 $\OO_X$-模层，且 $\F$ 局部自由。
+设 $\G$ 是 $\F$ 以 $\E$ 为核的一个扩张，即存在正合列
+\[
+ 0\longrightarrow\E\xrightarrow{j}\G\xrightarrow{p}\F\longrightarrow0.
+\]
+则对每个 $x\in X$，存在 $x$ 的开邻域 $U$，
+使 $\G|U$ 同构于直和 $\E|U\oplus\F|U$。
+事实上，只需考虑 $\F=\OO_X^n$ 的情形。
+设 $e_i$（$1\leq i\leq n$）是 $\OO_X^n$ 的典范截面（\hyperlink{para:0:5.5.5}{5.5.5}）。
+存在 $x$ 的开邻域 $U$，以及 $\G$ 在 $U$ 上的 $n$ 个截面 $s_i$，
+使 $p(s_i|U)=e_i|U$（$1\leq i\leq n$）。
+令 $f\colon\F|U\to\G|U$ 为截面 $s_i|U$ 所定义的同态（\hyperlink{para:0:5.1.1}{5.1.1}）。
+立即可见，对于每个开集 $V\subseteq U$ 及每个截面 $s\in\Gamma(V,\G)$，
+都有 $s-f(p(s))\in\Gamma(V,\E)$，从而得到结论。
+
+\egapar{5.4.10}
+设 $f\colon X\to Y$ 为赋环空间态射，$\F$ 是 $\OO_X$-模层，
+$\LL$ 是有限秩局部自由 $\OO_Y$-模层。则存在典范同构
+\begin{equation}
+ f_*(\F)\otimes_{\OO_Y}\LL
+ \xrightarrow{\sim}f_*(\F\otimes_{\OO_X}f^*(\LL)).
+ \tag{5.4.10.1}\label{eq:0:5.4.10.1}
+\end{equation}
+事实上，对于任意 $\OO_Y$-模层 $\LL$，都有典范同态
+\[
+ \begin{aligned}
+ f_*(\F)\otimes_{\OO_Y}\LL
+ &\xrightarrow{1\otimes\rho}
+ f_*(\F)\otimes_{\OO_Y}f_*(f^*(\LL))\\
+ &\xrightarrow{\alpha}f_*(\F\otimes_{\OO_X}f^*(\LL)),
+ \end{aligned}
+\]
+其中 $\rho$ 是同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}），$\alpha$ 是同态（\hyperref[eq:0:4.2.2.1]{4.2.2.1}）。
+要证明当 $\LL$ 局部自由时此同态为双射，只需注意问题在 $Y$ 上是局部的，
+从而可设 $\LL=\OO_Y^n$。
+又因 $f_*$ 与 $f^*$ 都与有限直和可交换，可进一步设 $n=1$。
+这时，命题由定义及等式 $f^*(\OO_Y)=\OO_X$ 立即得到。
+
+\Needspace{9\baselineskip}
+\subsection{茎为局部环的赋环空间上的层}\hypertarget{heading:0:5.5}{}
+\src{53—54}
+
+\egapar{5.5.1}
+若对每个 $x\in X$，$\OO_x$ 都是局部环，就称赋环空间 $(X,\OO_X)$ 为\emph{茎为局部环的赋环空间}。
+在本书所考察的赋环空间中，这类空间将最为常见。
+此时，用 $\mathfrak m_x$ 表示 $\OO_x$ 的\emph{极大理想}，
+用 $k(x)$ 表示\emph{剩余域} $\OO_x/\mathfrak m_x$。
+对于任意 $\OO_X$-模层 $\F$、任意开集 $U\subseteq X$、任意 $x\in U$，
+以及任意截面 $f\in\Gamma(U,\F)$，
+以 $f(x)$ 表示芽 $f_x\in\F_x$ 模 $\mathfrak m_x\F_x$ 的类，
+称它为\emph{$f$ 在点 $x$ 的值}。
+因此，关系 $f(x)=0$ 表示 $f_x\in\mathfrak m_x\F_x$。
+当此关系成立时，稍稍滥用术语，便说 $f$ \emph{在 $x$ 处为零}。
+务必注意区分这个关系和 $f_x=0$。
+
+\egapar{5.5.2}
+设 $X$ 是茎为局部环的赋环空间，$\LL$ 是可逆 $\OO_X$-模层，$f$ 是 $\LL$ 在 $X$ 上的截面。
+在点 $x\in X$ 处，下列三个性质\emph{等价}。
+\begin{enumerate}[label=\alph*)]
+\item $f_x$ 是 $\LL_x$ 的一个生成元。
+\item $f_x\notin\mathfrak m_x\LL_x$，也就是说，$f(x)\ne0$。
+\item 存在 $x$ 的开邻域 $V$ 和 $\LL^{-1}$ 在 $V$ 上的截面 $g$，
+使 $f\otimes g$ 在 $\Gamma(V,\OO_X)$ 中的典范像（\hyperlink{para:0:5.4.3}{5.4.3}）为单位截面。
+\end{enumerate}
+事实上，问题是局部的，可以只考虑 $\LL=\OO_X$ 的情形。
+此时 a) 与 b) 的等价性显然，c) 推出 b) 也显然。
+另一方面，若 $f_x\notin\mathfrak m_x$，则 $f_x$ 在 $\OO_x$ 中可逆，即存在 $g_x$ 使得 $f_xg_x=1_x$。
+依截面芽的定义，这表示存在 $x$ 的邻域 $V$ 和 $\OO_X$ 在 $V$ 上的截面 $g$，
+使得在 $V$ 上有 $fg=1$，从而得到 c)。
+
+由条件 c) 立即可知，满足等价条件 a)、b)、c) 的各点组成的集合 $X_f$ 是 $X$ 的开集。
+用（\hyperlink{para:0:5.5.1}{5.5.1}）引入的术语来说，它就是 $f$ \emph{不为零}的点的集合。
+
+\egapar{5.5.3}
+在（\hyperlink{para:0:5.5.2}{5.5.2}）的假设下，再设 $\LL'$ 为另一个可逆 $\OO_X$-模层。
+若 $f\in\Gamma(X,\LL)$，$g\in\Gamma(X,\LL')$，则
+\[
+ X_f\cap X_g=X_{f\otimes g}.
+\]
+事实上，问题是局部的，立即可归结到 $\LL=\LL'=\OO_X$ 的情形。
+此时 $f\otimes g$ 典范地等同于乘积 $fg$，命题显然成立。
+
+\egapar{5.5.4}
+设 $\F$ 是秩为 $n$ 的局部自由 $\OO_X$-模层。
+立即可见，当 $p\leq n$ 时，$\bigwedge^p\F$ 是秩为 $\binom np$ 的局部自由 $\OO_X$-模层。
+当 $p>n$ 时，它为零层。
+这是因为问题是局部的，可归结到 $\F=\OO_X^n$ 的情形。
+此外，对每个 $x\in X$，
+\[
+ (\bigwedge^p\F)_x\big/\mathfrak m_x(\bigwedge^p\F)_x
+\]
+是 $k(x)$ 上维数为 $\binom np$ 的向量空间，
+并且典范地等同于 $\bigwedge^p(\F_x/\mathfrak m_x\F_x)$。
+设 $s_1,\ldots,s_p$ 为 $\F$ 在 $X$ 的一个开集 $U$ 上的截面，
+置 $s=s_1\wedge\cdots\wedge s_p$，它是 $\bigwedge^p\F$ 在 $U$ 上的截面（\hyperlink{para:0:4.1.5}{4.1.5}）。
+于是有
+\[
+ s(x)=s_1(x)\wedge\cdots\wedge s_p(x).
+\]
+因此，说 $s_1(x),\ldots,s_p(x)$ \emph{线性相关}，就等于说 $s(x)=0$。
+由此得出，使 $s_1(x),\ldots,s_p(x)$ \emph{线性无关}的点 $x\in X$ 所成的集合在 $X$ 中是\emph{开集}。
+\transnote{原印作 $x\in X$。由于各截面只在 $U$ 上给出，此处取值的点限于 $U$。下文的开集是各投影截面不为零的点集之并。}
+事实上，归结到 $\F=\OO_X^n$ 的情形后，只需把 $s$ 投影到
+$\bigwedge^p\F=\OO_X^{\binom np}$ 的 $\binom np$ 个因子中的任一个，
+对所得的截面应用（\hyperlink{para:0:5.5.2}{5.5.2}）。
+
+特别地，若 $s_1,\ldots,s_n$ 是 $\F$ 在 $U$ 上的 $n$ 个截面，
+且对每个 $x\in U$，$s_1(x),\ldots,s_n(x)$ 都线性无关，
+则由这些截面定义的同态 $u\colon\OO_X^n|U\to\F|U$（\hyperlink{para:0:5.1.1}{5.1.1}）是\emph{同构}。
+事实上，可以只考虑 $\F=\OO_X^n$ 并把 $\bigwedge^n\F$ 与 $\OO_X$ 典范等同的情形。
+这时，$s=s_1\wedge\cdots\wedge s_n$ 是 $\OO_X$ 在 $U$ 上的可逆截面，
+利用 Cramer 公式即可定义 $u$ 的逆同态。
+
+\egapar{5.5.5}
+设 $\E,\F$ 是两个有限秩局部自由 $\OO_X$-模层，$u\colon\E\to\F$ 为同态。
+点 $x\in X$ 有一个邻域 $U$，使得 $u|U$ 为\emph{单射}，且 $\F|U$ 是 $u(\E)|U$
+与某个局部自由的 $(\OO_X|U)$-子模层 $\G$ 的\emph{直和}，
+当且仅当 $u_x\colon\E_x\to\F_x$ 取商后给出的向量空间同态
+\[
+ \E_x/\mathfrak m_x\E_x\longrightarrow\F_x/\mathfrak m_x\F_x
+\]
+为单射。
+
+这个条件是\emph{必要的}，因为此时 $\F_x$ 是自由 $\OO_x$-模 $u_x(\E_x)$ 与 $\G_x$ 的直和，
+因此 $\F_x/\mathfrak m_x\F_x$ 是
+$u_x(\E_x)/\mathfrak m_xu_x(\E_x)$ 与 $\G_x/\mathfrak m_x\G_x$ 的直和。
+
+为证这个条件是\emph{充分的}，可以只考虑 $\E=\OO_X^m$ 的情形。
+取 $\OO_X^m$ 的截面 $e_i$，使得对每个 $y\in X$，
+$(e_i)_y$ 都等于 $\OO_y^m$ 的典范基的第 $i$ 个元素（这些截面称为 $\OO_X^m$ 的\emph{典范截面}）。
+令 $s_1,\ldots,s_m$ 为这些截面在 $u$ 下的像。
+按假设，$s_1(x),\ldots,s_m(x)$ 线性无关。
+若 $\F$ 的秩为 $n$，则存在 $x$ 的邻域 $V$，以及 $\F$ 在 $V$ 上的 $n-m$ 个截面
+$s_{m+1},\ldots,s_n$，使各 $s_i(x)$（$1\leq i\leq n$）构成
+$\F_x/\mathfrak m_x\F_x$ 的一组基。
+于是由（\hyperlink{para:0:5.5.4}{5.5.4}），存在 $x$ 的一个邻域 $U\subseteq V$，使得对每个 $y\in U$，
+各 $s_i(y)$（$1\leq i\leq n$）都构成 $\F_y/\mathfrak m_y\F_y$ 的一组基。
+\transnote{原印在本条开头将邻域印作小写 $u$，依紧接的 $u|U$ 读作 $U$。此处原印作“对每个 $y\in V$”。上一步只在 $x$ 处补成一组基，（5.5.4）保证在缩小后的邻域上仍为基，故译者读作 $y\in U$。}
+再依（\hyperlink{para:0:5.5.4}{5.5.4}），得到从 $\F|U$ 到 $\OO_X^n|U$ 的同构，
+把 $s_i|U$（$1\leq i\leq m$）分别映到 $e_i|U$。这就完成了证明。
+
+% END chapters/ch0_s5.tex
+\end{document}

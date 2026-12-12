@@ -1,0 +1,102 @@
+\Needspace{9\baselineskip}
+\subsection{茎为局部环的赋环空间上的层}\hypertarget{heading:0:5.5}{}
+\src{53—54}
+
+\egapar{5.5.1}
+若对每个 $x\in X$，$\OO_x$ 都是局部环，就称赋环空间 $(X,\OO_X)$ 为\emph{茎为局部环的赋环空间}。
+在本书所考察的赋环空间中，这类空间将最为常见。
+此时，用 $\mathfrak m_x$ 表示 $\OO_x$ 的\emph{极大理想}，
+用 $k(x)$ 表示\emph{剩余域} $\OO_x/\mathfrak m_x$。
+对于任意 $\OO_X$-模层 $\F$、任意开集 $U\subseteq X$、任意 $x\in U$，
+以及任意截面 $f\in\Gamma(U,\F)$，
+以 $f(x)$ 表示芽 $f_x\in\F_x$ 模 $\mathfrak m_x\F_x$ 的类，
+称它为\emph{$f$ 在点 $x$ 的值}。
+因此，关系 $f(x)=0$ 表示 $f_x\in\mathfrak m_x\F_x$。
+当此关系成立时，稍稍滥用术语，便说 $f$ \emph{在 $x$ 处为零}。
+务必注意区分这个关系和 $f_x=0$。
+
+\egapar{5.5.2}
+设 $X$ 是茎为局部环的赋环空间，$\LL$ 是可逆 $\OO_X$-模层，$f$ 是 $\LL$ 在 $X$ 上的截面。
+在点 $x\in X$ 处，下列三个性质\emph{等价}。
+\begin{enumerate}[label=\alph*)]
+\item $f_x$ 是 $\LL_x$ 的一个生成元。
+\item $f_x\notin\mathfrak m_x\LL_x$，也就是说，$f(x)\ne0$。
+\item 存在 $x$ 的开邻域 $V$ 和 $\LL^{-1}$ 在 $V$ 上的截面 $g$，
+使 $f\otimes g$ 在 $\Gamma(V,\OO_X)$ 中的典范像（\hyperlink{para:0:5.4.3}{5.4.3}）为单位截面。
+\end{enumerate}
+事实上，问题是局部的，可以只考虑 $\LL=\OO_X$ 的情形。
+此时 a) 与 b) 的等价性显然，c) 推出 b) 也显然。
+另一方面，若 $f_x\notin\mathfrak m_x$，则 $f_x$ 在 $\OO_x$ 中可逆，即存在 $g_x$ 使得 $f_xg_x=1_x$。
+依截面芽的定义，这表示存在 $x$ 的邻域 $V$ 和 $\OO_X$ 在 $V$ 上的截面 $g$，
+使得在 $V$ 上有 $fg=1$，从而得到 c)。
+
+由条件 c) 立即可知，满足等价条件 a)、b)、c) 的各点组成的集合 $X_f$ 是 $X$ 的开集。
+用（\hyperlink{para:0:5.5.1}{5.5.1}）引入的术语来说，它就是 $f$ \emph{不为零}的点的集合。
+
+\egapar{5.5.3}
+在（\hyperlink{para:0:5.5.2}{5.5.2}）的假设下，再设 $\LL'$ 为另一个可逆 $\OO_X$-模层。
+若 $f\in\Gamma(X,\LL)$，$g\in\Gamma(X,\LL')$，则
+\[
+ X_f\cap X_g=X_{f\otimes g}.
+\]
+事实上，问题是局部的，立即可归结到 $\LL=\LL'=\OO_X$ 的情形。
+此时 $f\otimes g$ 典范地等同于乘积 $fg$，命题显然成立。
+
+\egapar{5.5.4}
+设 $\F$ 是秩为 $n$ 的局部自由 $\OO_X$-模层。
+立即可见，当 $p\leq n$ 时，$\bigwedge^p\F$ 是秩为 $\binom np$ 的局部自由 $\OO_X$-模层。
+当 $p>n$ 时，它为零层。
+这是因为问题是局部的，可归结到 $\F=\OO_X^n$ 的情形。
+此外，对每个 $x\in X$，
+\[
+ (\bigwedge^p\F)_x\big/\mathfrak m_x(\bigwedge^p\F)_x
+\]
+是 $k(x)$ 上维数为 $\binom np$ 的向量空间，
+并且典范地等同于 $\bigwedge^p(\F_x/\mathfrak m_x\F_x)$。
+设 $s_1,\ldots,s_p$ 为 $\F$ 在 $X$ 的一个开集 $U$ 上的截面，
+置 $s=s_1\wedge\cdots\wedge s_p$，它是 $\bigwedge^p\F$ 在 $U$ 上的截面（\hyperlink{para:0:4.1.5}{4.1.5}）。
+于是有
+\[
+ s(x)=s_1(x)\wedge\cdots\wedge s_p(x).
+\]
+因此，说 $s_1(x),\ldots,s_p(x)$ \emph{线性相关}，就等于说 $s(x)=0$。
+由此得出，使 $s_1(x),\ldots,s_p(x)$ \emph{线性无关}的点 $x\in X$ 所成的集合在 $X$ 中是\emph{开集}。
+\transnote{原印作 $x\in X$。由于各截面只在 $U$ 上给出，此处取值的点限于 $U$。下文的开集是各投影截面不为零的点集之并。}
+事实上，归结到 $\F=\OO_X^n$ 的情形后，只需把 $s$ 投影到
+$\bigwedge^p\F=\OO_X^{\binom np}$ 的 $\binom np$ 个因子中的任一个，
+对所得的截面应用（\hyperlink{para:0:5.5.2}{5.5.2}）。
+
+特别地，若 $s_1,\ldots,s_n$ 是 $\F$ 在 $U$ 上的 $n$ 个截面，
+且对每个 $x\in U$，$s_1(x),\ldots,s_n(x)$ 都线性无关，
+则由这些截面定义的同态 $u\colon\OO_X^n|U\to\F|U$（\hyperlink{para:0:5.1.1}{5.1.1}）是\emph{同构}。
+事实上，可以只考虑 $\F=\OO_X^n$ 并把 $\bigwedge^n\F$ 与 $\OO_X$ 典范等同的情形。
+这时，$s=s_1\wedge\cdots\wedge s_n$ 是 $\OO_X$ 在 $U$ 上的可逆截面，
+利用 Cramer 公式即可定义 $u$ 的逆同态。
+
+\egapar{5.5.5}
+设 $\E,\F$ 是两个有限秩局部自由 $\OO_X$-模层，$u\colon\E\to\F$ 为同态。
+点 $x\in X$ 有一个邻域 $U$，使得 $u|U$ 为\emph{单射}，且 $\F|U$ 是 $u(\E)|U$
+与某个局部自由的 $(\OO_X|U)$-子模层 $\G$ 的\emph{直和}，
+当且仅当 $u_x\colon\E_x\to\F_x$ 取商后给出的向量空间同态
+\[
+ \E_x/\mathfrak m_x\E_x\longrightarrow\F_x/\mathfrak m_x\F_x
+\]
+为单射。
+
+这个条件是\emph{必要的}，因为此时 $\F_x$ 是自由 $\OO_x$-模 $u_x(\E_x)$ 与 $\G_x$ 的直和，
+因此 $\F_x/\mathfrak m_x\F_x$ 是
+$u_x(\E_x)/\mathfrak m_xu_x(\E_x)$ 与 $\G_x/\mathfrak m_x\G_x$ 的直和。
+
+为证这个条件是\emph{充分的}，可以只考虑 $\E=\OO_X^m$ 的情形。
+取 $\OO_X^m$ 的截面 $e_i$，使得对每个 $y\in X$，
+$(e_i)_y$ 都等于 $\OO_y^m$ 的典范基的第 $i$ 个元素（这些截面称为 $\OO_X^m$ 的\emph{典范截面}）。
+令 $s_1,\ldots,s_m$ 为这些截面在 $u$ 下的像。
+按假设，$s_1(x),\ldots,s_m(x)$ 线性无关。
+若 $\F$ 的秩为 $n$，则存在 $x$ 的邻域 $V$，以及 $\F$ 在 $V$ 上的 $n-m$ 个截面
+$s_{m+1},\ldots,s_n$，使各 $s_i(x)$（$1\leq i\leq n$）构成
+$\F_x/\mathfrak m_x\F_x$ 的一组基。
+于是由（\hyperlink{para:0:5.5.4}{5.5.4}），存在 $x$ 的一个邻域 $U\subseteq V$，使得对每个 $y\in U$，
+各 $s_i(y)$（$1\leq i\leq n$）都构成 $\F_y/\mathfrak m_y\F_y$ 的一组基。
+\transnote{原印在本条开头将邻域印作小写 $u$，依紧接的 $u|U$ 读作 $U$。此处原印作“对每个 $y\in V$”。上一步只在 $x$ 处补成一组基，（5.5.4）保证在缩小后的邻域上仍为基，故译者读作 $y\in U$。}
+再依（\hyperlink{para:0:5.5.4}{5.5.4}），得到从 $\F|U$ 到 $\OO_X^n|U$ 的同构，
+把 $s_i|U$（$1\leq i\leq m$）分别映到 $e_i|U$。这就完成了证明。

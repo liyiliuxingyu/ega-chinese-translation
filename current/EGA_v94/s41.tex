@@ -1,0 +1,237 @@
+\Needspace{10\baselineskip}
+\section{赋环空间}\hypertarget{heading:0:4}{}
+\subsection{赋环空间、\texorpdfstring{$\A$}{A}-模层与\texorpdfstring{$\A$}{A}-代数层}\hypertarget{heading:0:4.1}{}
+\src{35—39}
+
+\egapar{4.1.1}
+一个\emph{赋环空间}是一个二元组 $(X,\A)$，其中 $X$ 是拓扑空间，$\A$ 是 $X$ 上的环层，环不必交换。
+相应地，若取 $\A$ 为 $X$ 上的拓扑环层，就得到一个\emph{拓扑赋环空间}。
+称 $X$ 为赋环空间 $(X,\A)$ 的\emph{底拓扑空间}，称 $\A$ 为其\emph{结构层}。
+结构层记作 $\OO_X$。它在点 $x\in X$ 的茎记作 $\OO_{X,x}$，在不会引起混淆时也简记为 $\OO_x$。
+
+用 $1$ 或 $e$ 表示 $\OO_X$ 在 $X$ 上的\emph{单位截面}，即环 $\Gamma(X,\OO_X)$ 的单位元。
+
+本书主要考察交换环层。因此，凡谈到赋环空间 $(X,\A)$ 而未另加说明时，均默认 $\A$ 是交换环层。
+
+结构层不必交换的赋环空间（分别地，拓扑赋环空间）按如下方式构成一个\emph{范畴}。
+把一个\emph{态射} $(X,\A)\to(Y,\BB)$ 定义为二元组 $(\psi,\theta)=\Psi$，
+其中 $\psi\colon X\to Y$ 是连续映射，$\theta\colon\BB\to\A$ 是环层（分别地，拓扑环层）的一个
+$\psi$-态射（\hyperlink{para:0:3.5.1}{3.5.1}）。\footnote{\textbf{作者后出勘误。}
+第一卷原印第36页第12行作 $\theta\colon\G\to\F$。据第二卷《勘误与增补》清单一（0，4.1.1）改为
+$\theta\colon\BB\to\A$。}
+另一个态射 $\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 与 $\Psi$ 的复合，
+记为 $\Psi''=\Psi'\circ\Psi$，是态射 $(\psi'',\theta'')$，其中
+$\psi''=\psi'\circ\psi$，而 $\theta''$ 是 $\theta$ 与 $\theta'$ 的复合，即
+\[
+ \theta''=\psi'_*(\theta)\circ\theta'
+\]
+（参见 \hyperlink{para:0:3.5.2}{3.5.2}）。回顾（\hyperlink{para:0:3.5.5}{3.5.5}），在赋环空间的情形有
+\[
+ \theta''{}^\sharp=\theta^\sharp\circ\psi^*(\theta'{}^\sharp).
+\]
+所以，若 $\theta'{}^\sharp$ 与 $\theta^\sharp$ 都是单射同态（分别地，满射同态），
+则 $\theta''{}^\sharp$ 也如此，因为对每个 $x\in X$，$\psi_x\circ\rho_{\psi(x)}$ 都是同构
+（\hyperlink{para:0:3.7.2}{3.7.2}）。
+由上立即可知，当 $\psi$ 是连续单射，且 $\theta^\sharp$ 是环层的满射同态时，
+态射 $(\psi,\theta)$ 是赋环空间范畴中的\emph{单态射}（T，1.1）。
+
+在不会引起混淆时，我们往往略去记号上的区别，以 $\Psi$ 代替 $\psi$。
+例如，对 $Y$ 的子集 $U$，把 $\psi^{-1}(U)$ 写作 $\Psi^{-1}(U)$。
+
+\egapar{4.1.2}
+对于 $X$ 的任意子集 $M$，二元组 $(M,\A|M)$ 显然是赋环空间，称为由赋环空间 $(X,\A)$
+\emph{在 $M$ 上诱导的赋环空间}，也称为 $(X,\A)$ \emph{在 $M$ 上的限制}。
+若 $j\colon M\to X$ 是典范包含映射，$\omega$ 是 $\A|M$ 的恒等映射，则
+\[
+ (j,\omega^\flat)\colon(M,\A|M)\longrightarrow(X,\A)
+\]
+是赋环空间的单态射，称为\emph{典范嵌入}。
+态射 $\Psi\colon(X,\A)\to(Y,\BB)$ 与这一嵌入的复合，称为 $\Psi$ 在 $M$ 上的\emph{限制}。
+
+\egapar{4.1.3}
+我们不再重述赋环空间 $(X,\A)$ 上的 $\A$-\emph{模层}（亦称\emph{代数层}，
+\textit{faisceaux algébriques}）的定义（G，II，2.2）。
+当 $\A$ 是不必交换的环层时，除非明确作相反说明，$\A$-模层始终指\emph{左 $\A$-模层}。
+$\A$ 的子模层称为 $\A$ 中的\emph{理想层}（左、右或双边理想层），也称为 $\A$-\emph{理想层}。
+
+当 $\A$ 是交换环层时，在 $\A$-模层的定义中处处以代数结构代替模结构，
+就得到 $X$ 上的 $\A$-\emph{代数层}的定义。
+等价地，一个不必交换的 $\A$-代数层是一个 $\A$-模层 $\C$，连同一个 $\A$-模层同态
+$\varphi\colon\C\otimes_{\A}\C\to\C$ 和一个在 $X$ 上的截面 $e$，满足下列两个条件。
+
+$1^\circ$ 下图交换。
+\[
+\begin{tikzcd}[column sep=large]
+\C\otimes_{\A}\C\otimes_{\A}\C
+ \arrow[r,"\varphi\otimes1"]\arrow[d,"1\otimes\varphi"'] &
+\C\otimes_{\A}\C\arrow[d,"\varphi"]\\
+\C\otimes_{\A}\C\arrow[r,"\varphi"'] & \C
+\end{tikzcd}
+\]
+$2^\circ$ 对每个开集 $U\subseteq X$ 及每个截面 $s\in\Gamma(U,\C)$，有
+\[
+ \varphi\bigl((e|U)\otimes s\bigr)
+ =\varphi\bigl(s\otimes(e|U)\bigr)=s.
+\]
+说 $\C$ 是\emph{交换的} $\A$-代数层，就等于再要求下图交换。
+\[
+\begin{tikzcd}[column sep=large]
+ \C\otimes_{\A}\C\arrow[rr,"\sigma"]\arrow[dr,"\varphi"']&&
+ \C\otimes_{\A}\C\arrow[dl,"\varphi"]\\
+ &\C&
+\end{tikzcd}
+\]
+其中 $\sigma$ 是张量积 $\C\otimes_{\A}\C$ 的典范对称同构。
+
+$\A$-代数层同态也像（G，II，2.2）中的 $\A$-模层同态那样定义，
+但它们当然不再构成一个阿贝尔群。
+
+若 $\M$ 是 $\A$-代数层 $\C$ 的一个子 $\A$-模层，
+则\emph{由 $\M$ 生成的 $\C$ 的子 $\A$-代数层}是各同态
+\[
+ \bigotimes^{n}\M\longrightarrow\C\qquad(n\geq0)
+\]
+的像之和。它也是代数预层 $U\mapsto\BB(U)$ 的相伴层，
+其中 $\BB(U)$ 是由子模 $\Gamma(U,\M)$ 生成的 $\Gamma(U,\C)$ 的子代数。
+
+\egapar{4.1.4}
+称拓扑空间 $X$ 上的环层 $\A$ \emph{在点 $x$ 约化}，是指茎 $\A_x$ 是约化环（\hyperlink{para:0:1.1.1}{1.1.1}）。
+称 $\A$ \emph{约化}，是指它在 $X$ 的每一点都约化。
+回顾一下，一个环 $A$ 称为\emph{正则环}，是指对 $A$ 的每个素理想 $\mathfrak p$，
+局部环 $A_{\mathfrak p}$ 都是正则局部环。
+称 $X$ 上的环层 $\A$ \emph{在点 $x$ 正则}（分别地，\emph{正则}），
+是指茎 $\A_x$ 是正则环（分别地，$\A$ 在每一点都正则）。
+最后，称 $\A$ \emph{在点 $x$ 正规}（分别地，\emph{正规}），是指茎 $\A_x$ 是整闭整环
+（分别地，$\A$ 在每一点都正规）。
+称赋环空间 $(X,\A)$ 具有上述某一性质，是指其环层 $\A$ 具有该性质。
+
+一个\emph{分次环层} $\A$，按定义是作为阿贝尔群层等于一族阿贝尔群层
+$(\A_n)_{n\in\mathbf Z}$ 的直和（G，II，2.7）的环层，并满足
+$\A_m\A_n\subseteq\A_{m+n}$。
+一个\emph{分次 $\A$-模层}是一个 $\A$-模层 $\F$，它等于一族阿贝尔群层
+$(\F_n)_{n\in\mathbf Z}$ 的直和，并满足 $\A_m\F_n\subseteq\F_{m+n}$。
+这些条件也分别等价于在每一点 $x$ 都有
+\[
+ (\A_m)_x(\A_n)_x\subseteq(\A_{m+n})_x,
+ \qquad
+ (\A_m)_x(\F_n)_x\subseteq(\F_{m+n})_x.
+\]
+
+\egapar{4.1.5}
+给定一个结构层不必交换的赋环空间 $(X,\A)$，我们不再重述双函子
+\[
+ \F\otimes_{\A}\G,\qquad
+ \shHom_{\A}(\F,\G),\qquad
+ \Hom_{\A}(\F,\G)
+\]
+的定义（G，II，2.8 与 2.2）。视具体情形，它们定义在左或右 $\A$-模层的范畴上，
+取值于阿贝尔群层的范畴（更一般地，若 $\C$ 是 $\A$ 的中心，则取值于 $\C$-模层的范畴）。
+\transnote{原文将三种记号并列。其中前两种为层，而 $\Hom_{\A}(\F,\G)$ 表示模层的全体同态所成的阿贝尔群。后者与同态层的关系由下文的截面公式给出。}
+对于每个 $x\in X$，茎 $(\F\otimes_{\A}\G)_x$ 典范地等同于
+$\F_x\otimes_{\A_x}\G_x$。
+还可以定义典范函子性同态
+\[
+ \bigl(\shHom_{\A}(\F,\G)\bigr)_x
+ \longrightarrow\Hom_{\A_x}(\F_x,\G_x),
+\]
+它一般既不是单射，也不是满射。
+上述双函子都是加性的，特别地，与有限直和可交换。
+$\F\otimes_{\A}\G$ 关于 $\F$ 和 $\G$ 均右正合，并与归纳极限可交换。
+$\A\otimes_{\A}\G$ 与 $\F\otimes_{\A}\A$ 分别典范地等同于 $\G$ 与 $\F$。
+函子 $\shHom_{\A}(\F,\G)$ 与 $\Hom_{\A}(\F,\G)$ 关于 $\F$ 和 $\G$ 均左正合。
+更准确地说，若有正合列 $0\to\G'\to\G\to\G''$，则
+\[
+ 0\longrightarrow\shHom_{\A}(\F,\G')
+ \longrightarrow\shHom_{\A}(\F,\G)
+ \longrightarrow\shHom_{\A}(\F,\G'')
+\]
+正合。若有正合列 $\F'\to\F\to\F''\to0$，则
+\[
+ 0\longrightarrow\shHom_{\A}(\F'',\G)
+ \longrightarrow\shHom_{\A}(\F,\G)
+ \longrightarrow\shHom_{\A}(\F',\G)
+\]
+正合。函子 $\Hom$ 也具有相应的性质。
+此外，$\shHom_{\A}(\A,\G)$ 典范地等同于 $\G$。最后，对每个开集 $U\subseteq X$，有
+\[
+ \Gamma\bigl(U,\shHom_{\A}(\F,\G)\bigr)
+ =\Hom_{\A|U}(\F|U,\G|U).
+\]
+
+对于每个左 $\A$-模层（分别地，右 $\A$-模层）$\F$，
+称右 $\A$-模层（分别地，左 $\A$-模层）$\shHom_{\A}(\F,\A)$ 为 $\F$ 的\emph{对偶}，
+记为 $\dual{\F}$。
+
+最后，若 $\A$ 是交换环层，$\F$ 是 $\A$-模层，则
+$U\mapsto\bigwedge^p\Gamma(U,\F)$ 是一个预层，
+其相伴层是一个 $\A$-模层，记为 $\bigwedge^p\F$，称为 $\F$ 的\emph{第 $p$ 次外幂}。
+容易验证，从预层 $U\mapsto\bigwedge^p\Gamma(U,\F)$ 到相伴层 $\bigwedge^p\F$ 的典范映射是单射，
+并且对每个 $x\in X$，有
+\[
+ \left(\bigwedge^p\F\right)_x=\bigwedge^p(\F_x).
+\]
+显然，$\bigwedge^p\F$ 是关于 $\F$ 的协变函子。
+\transnote{原印第38页断言上述典范映射为单射，照译。在所列的一般性下，这一断言有如下反例。
+取（I，\hyperlink{para:1:2.3.2}{2.3.2}）中由 $s=t^{-1}$ 粘合两张仿射图所得的 $X$，底域记为 $K$。
+把两张图上的自由秩一模层按 $e_s=t e_t$ 粘合，得到可逆层 $\LL$。
+有 $\Gamma(X,\OO_X)=K$，而 $\LL$ 的全局截面对应于满足 $b(t)=t\,a(1/t)$
+的多项式对 $(a(s),b(t))$，故 $\Gamma(X,\LL)\simeq K^2$。
+另一方面，$\bigwedge^2\LL=0$，所以从非零的 $\bigwedge_K^2\Gamma(X,\LL)\simeq K$
+到 $\Gamma(X,\bigwedge^2\LL)=0$ 的典范映射不是单射。各外幂分别在相应的截面环或茎环上取。}
+
+\egapar{4.1.6}
+设 $\A$ 是不必交换的环层，$\J$ 是 $\A$ 的左理想层，$\F$ 是左 $\A$-模层。
+用 $\J\F$ 表示 $\F$ 的如下子 $\A$-模层，即 $\J\otimes_{\mathbf Z}\F$
+在典范映射 $\J\otimes_{\mathbf Z}\F\to\F$ 下的像，
+这里 $\mathbf Z$ 表示常值预层 $U\mapsto\mathbf Z$ 的相伴层。
+显然，对于每个 $x\in X$，有 $(\J\F)_x=\J_x\F_x$。
+当 $\A$ 交换时，$\J\F$ 也是 $\J\otimes_{\A}\F\to\F$ 的典范像。
+立即可见，$\J\F$ 也是预层
+\[
+ U\longmapsto\Gamma(U,\J)\Gamma(U,\F)
+\]
+的相伴 $\A$-模层。
+若 $\J_1,\J_2$ 是 $\A$ 的两个左理想层，则
+$\J_1(\J_2\F)=(\J_1\J_2)\F$。
+
+\Needspace{6\baselineskip}
+\egapar{4.1.7}
+设 $(X_\lambda,\A_\lambda)_{\lambda\in L}$ 是一族赋环空间。
+对于每对指标 $(\lambda,\mu)$，假定给定了 $X_\lambda$ 的一个开子集 $V_{\lambda\mu}$，以及赋环空间的同构
+\[
+ \varphi_{\lambda\mu}\colon
+ (V_{\mu\lambda},\A_\mu|V_{\mu\lambda})
+ \xrightarrow{\sim}
+ (V_{\lambda\mu},\A_\lambda|V_{\lambda\mu}),
+\]
+其中 $V_{\lambda\lambda}=X_\lambda$，$\varphi_{\lambda\lambda}$ 为恒等态射。
+再假定，对于每个三元组 $(\lambda,\mu,\nu)$，若以 $\varphi'_{\mu\lambda}$ 表示
+$\varphi_{\mu\lambda}$ 在 $V_{\lambda\mu}\cap V_{\lambda\nu}$ 上的限制，则它是
+\[
+ (V_{\lambda\mu}\cap V_{\lambda\nu},
+  \A_\lambda|(V_{\lambda\mu}\cap V_{\lambda\nu}))
+\]
+到
+\[
+ (V_{\mu\nu}\cap V_{\mu\lambda},
+  \A_\mu|(V_{\mu\nu}\cap V_{\mu\lambda}))
+\]
+的同构，并且有
+\[
+ \varphi'_{\lambda\nu}
+ =\varphi'_{\lambda\mu}\circ\varphi'_{\mu\nu}
+\]
+（各 $\varphi_{\lambda\mu}$ 的\emph{粘合条件}）。
+这时首先可以考虑沿各 $V_{\lambda\mu}$，借助各 $\varphi_{\lambda\mu}$ 粘合各 $X_\lambda$ 所得的拓扑空间 $X$。
+把 $X_\lambda$ 与 $X$ 中相应的开子集 $X'_\lambda$ 等同，则由假设，三个集合
+\[
+ V_{\lambda\mu}\cap V_{\lambda\nu},\quad
+ V_{\mu\nu}\cap V_{\mu\lambda},\quad
+ V_{\nu\lambda}\cap V_{\nu\mu}
+\]
+都与 $X'_\lambda\cap X'_\mu\cap X'_\nu$ 等同。
+于是可以把 $X_\lambda$ 的赋环空间结构搬移到 $X'_\lambda$ 上。
+若 $\A'_\lambda$ 是由 $\A_\lambda$ 搬移所得的环层，则各 $\A'_\lambda$ 满足粘合条件（\hyperlink{para:0:3.3.1}{3.3.1}），
+因而定义了 $X$ 上的环层 $\A$。
+称 $(X,\A)$ 是\emph{沿各 $V_{\lambda\mu}$、利用各 $\varphi_{\lambda\mu}$ 粘合各
+$(X_\lambda,\A_\lambda)$ 所得的赋环空间}。

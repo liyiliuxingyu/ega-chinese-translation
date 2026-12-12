@@ -1,5 +1,7 @@
 # 《代数几何基础》中文译校稿
 
+[第94版](current/EGA_v94/README.md) 据第一卷原印第35至54页回校第0章第4节《赋环空间》和第5节《拟凝聚层与凝聚层》，至（5.5.5）证明末。共65条、5幅交换图，核对11处作者后出改文、63项索引和11项目录。另据第四章四个分册逐节核对起页。
+
 [第93版](current/EGA_v93/README.md) 依据第一卷原印第23至35页，回校第0章第2.2小节《诺特空间》和第3节《层的补充知识》全部39条，核对4幅交换图、6条原注、4项作者后出勘误及两种索引中的32项。
 
 [第92版](current/EGA_v92/README.md) 依据第一卷原印第21至22页，回校第0章第2.1小节《不可约空间》全部8条；对读第二卷清单一的两项勘误，并把（2.1.6）的疑似坏勘误和（2.1.8）的译者订正分开记录。
@@ -10,14 +12,15 @@
 
 | 读本 | PDF | 可编辑 TeX |
 |---|---|---|
-| 最新中文工作合订稿 | [2180页](current/EGA_v93/main.pdf) | [single.tex](current/EGA_v93/single.tex) |
+| 最新中文工作合订稿 | [2182页](current/EGA_v94/main.pdf) | [single.tex](current/EGA_v94/single.tex) |
+| 第一卷第0章第4、5节 | [25页](current/EGA_v94/ringed.pdf) | [ringed.tex](current/EGA_v94/ringed.tex) |
 | 第一卷第0章第2.2小节及第3节 | [16页](current/EGA_v93/sheaves.pdf) | [sheaves.tex](current/EGA_v93/sheaves.tex) |
 | 第一卷第0章第2.1小节《不可约空间》 | [3页](current/EGA_v92/irreducible.pdf) | [irreducible.tex](current/EGA_v92/irreducible.tex) |
 | 第四卷第21节和第四分册书末资料 | [142 页](current/EGA_v90/section21.pdf) | [section21.tex](current/EGA_v90/section21.tex) |
 | 第四卷《勘误与增补（清单三）》 | [21 页](current/EGA_v90/errata.pdf) | [errata.tex](current/EGA_v90/errata.tex) |
 
-[底本原件](archive_20261121/03_sources/) · [全库清点](current/EGA_v90/CORPUS.md) · [原件复核与译文定位](current/EGA_v93/INVENTORY.md) · [底本页表](current/EGA_v93/SOURCE_MAP.md) · [校勘记录](current/EGA_v93/COLLATION.md) · [编号核对](current/EGA_v93/NUMBERING.md) · [编译和复核](current/EGA_v93/README.md#编译和复核)
+[底本原件](archive_20261121/03_sources/) · [全库清点](current/EGA_v90/CORPUS.md) · [原件复核与译文定位](current/EGA_v94/INVENTORY.md) · [第四章21节定位](current/EGA_v94/IV_SECTIONS.md) · [底本页表](current/EGA_v94/SOURCE_MAP.md) · [校勘记录](current/EGA_v94/COLLATION.md) · [编号核对](current/EGA_v94/NUMBERING.md) · [编译和复核](current/EGA_v94/README.md#编译和复核)
 
-**全套仍在译校。** 第四卷第四分册已至末页。下一处为第一卷文件第34页（原印第35页）下部，第0章第4节“赋环空间”节题、4.1及（4.1.1）。全库13件底本中有重合见证，旧卷各项和第五卷手稿仍须逐页核对。
+**全套仍在译校。** 第四卷第四分册已至末页。下一处为第一卷文件第53页（原印第54页）下部，第0章第6节“平坦性”节题、（6.0）和原注（1）。全库13件底本中有重合见证，旧卷各项和第五卷手稿仍须逐页核对。
 
-[接续说明](CONTINUE_HERE.md) · [交接状态](current/EGA_v93/HANDOVER_STATE.json) · [未决事项](current/EGA_v93/PENDING_ISSUES.md) · [历版目录](current/)
+[接续说明](CONTINUE_HERE.md) · [交接状态](current/EGA_v94/HANDOVER_STATE.json) · [未决事项](current/EGA_v94/PENDING_ISSUES.md) · [历版目录](current/)

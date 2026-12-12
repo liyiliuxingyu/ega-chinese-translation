@@ -1,0 +1,84 @@
+{
+  "edition": 94,
+  "formal_predecessor": 93,
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      34,
+      53
+    ],
+    "physical_pages_zero_based": [
+      33,
+      52
+    ],
+    "printed_pages": [
+      35,
+      54
+    ],
+    "end": "（5.5.5）证明末，第一卷第54页下部第6节标题前。"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 53,
+    "physical_page_zero_based": 52,
+    "printed_page": 54,
+    "description": "同页下部第0章第6节“平坦性”节题、（6.0）及原注（1）。原印第55页首接张量积映射之像的记号，随后是6.1和（6.1.1）。"
+  },
+  "outputs": {
+    "ringed": {
+      "pages": 25,
+      "section_reader_pages": [
+        1,
+        25
+      ],
+      "pdf_sha256": "5394675fe2c71d6cebc74e37e6c81c2d8b25bb8746a1c1855b2f4dccf8350aa8",
+      "tex_sha256": "2f3726f57d20d4ed77c37a330459add17a2a8a53fa9396fc94dade62692a3744",
+      "resolved_section_links": 101,
+      "section_links_by_type": {
+        "Hfootnote": 30,
+        "AMS": 17,
+        "para": 54
+      }
+    },
+    "main": {
+      "pages": 2182,
+      "section_reader_pages": [
+        71,
+        95
+      ],
+      "pdf_sha256": "9532879de99e92650cd2bf010f14e0f8fd67abeedc13eac75f0fab4b964cb843",
+      "tex_sha256": "6ea1c89bf07e687d2008d940a05ab1c3d7e4d90d1687bbd12d8c63e15e5404ba",
+      "resolved_section_links": 129,
+      "section_links_by_type": {
+        "para": 78,
+        "Hfootnote": 30,
+        "AMS": 21
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "parent_remote_main": "dbf7ecb7484409cb61e9b2471b3ac4f765c2650e",
+  "completed": {
+    "description": "第一卷第0章第4节“赋环空间”、第5节“拟凝聚层与凝聚层”全节回校。",
+    "subsections": 9,
+    "existing_paragraphs_collated": 65,
+    "cross_page_paragraphs": 17,
+    "diagrams": 5,
+    "diagram_arrows": 18,
+    "numbered_displays": 13,
+    "author_footnotes": 2,
+    "author_errata_entries": 11,
+    "translator_notes": 18,
+    "notation_index": 17,
+    "terminology_index": 46,
+    "contents_entries": 11
+  },
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "source_numbering": "source-numbering.json"
+}

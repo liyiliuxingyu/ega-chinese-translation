@@ -1,0 +1,172 @@
+\Needspace{7\baselineskip}
+\subsection{直像与逆像的关系}\hypertarget{heading:0:4.4}{}
+\src{42—44}
+
+\egapar{4.4.1}
+沿用（\hyperlink{para:0:4.2.1}{4.2.1}）的假设和记号，设 $\G$ 为 $\BB$-模层。
+按定义，$\BB$-模层同态 $u\colon\G\to\Psi_*(\F)$ 也称为从 $\G$ 到 $\F$ 的
+\emph{$\Psi$-态射}，或简称从 $\G$ 到 $\F$ 的\emph{同态}；
+在不会引起混淆时，写作 $u\colon\G\to\F$。
+给定这样的同态，等价于对每一对满足 $\psi(U)\subseteq V$ 的开集 $U\subseteq X$、$V\subseteq Y$，
+给定一个 $\Gamma(V,\BB)$-模同态
+\[
+ u_{U,V}\colon\Gamma(V,\G)\longrightarrow\Gamma(U,\F),
+\]
+其中利用环同态 $\theta_{U,V}\colon\Gamma(V,\BB)\to\Gamma(U,\A)$，
+把 $\Gamma(U,\F)$ 看作 $\Gamma(V,\BB)$-模。
+各 $u_{U,V}$ 还须使图（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）交换。
+再者，要定义 $u$，只需对 $X,Y$ 的拓扑基 $\B,\B'$ 中的 $U,V$ 给定这些 $u_{U,V}$，
+并对相应的限制映射验证（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）的交换性。
+
+\egapar{4.4.2}
+在（\hyperlink{para:0:4.2.1}{4.2.1}）及（\hyperlink{para:0:4.2.6}{4.2.6}）的假设下，设 $\HH$ 为 $\C$-模层，
+$v\colon\HH\to\Psi'_*(\G)$ 为 $\Psi'$-态射。则
+\[
+ w\colon\HH\xrightarrow{v}\Psi'_*(\G)
+ \xrightarrow{\Psi'_*(u)}\Psi'_*(\Psi_*(\F))
+\]
+是一个 $\Psi''$-态射，称为 $u$ 与 $v$ 的\emph{复合}。
+
+\egapar{4.4.3}
+现在我们要说明，可以定义关于 $\F$ 和 $\G$ 的双函子之间的一个典范同构
+\begin{equation}
+ \Hom_{\A}(\Psi^*(\G),\F)
+ \xrightarrow{\sim}\Hom_{\BB}(\G,\Psi_*(\F)).
+ \tag{4.4.3.1}\label{eq:0:4.4.3.1}
+\end{equation}
+将它记为 $v\mapsto v^\flat_{\theta}$，在不致混淆时简记为 $v\mapsto v^\flat$；
+其逆同构记为 $u\mapsto u^\sharp_{\theta}$ 或 $u\mapsto u^\sharp$。
+为定义这个同构，把 $v\colon\Psi^*(\G)\to\F$ 与典范映射 $\psi^*(\G)\to\Psi^*(\G)$ 复合，
+得到群层同态 $v'\colon\psi^*(\G)\to\F$；它也是 $\psi^*(\BB)$-模层同态。
+由（\hyperlink{para:0:3.7.1}{3.7.1}），得到同态
+\[
+ v'{}^\flat\colon\G\longrightarrow\psi_*(\F)=\Psi_*(\F).
+\]
+不难验证，它也是 $\BB$-模层同态；令 $v^\flat_\theta=v'{}^\flat$。
+同样，从 $\BB$-模层同态 $u\colon\G\to\Psi_*(\F)$，由（\hyperlink{para:0:3.7.1}{3.7.1}）得到
+$\psi^*(\BB)$-模层同态 $u^\sharp\colon\psi^*(\G)\to\F$。
+与 $\A$ 作张量积，得到 $\A$-模层同态 $\Psi^*(\G)\to\F$，记为 $u^\sharp_\theta$。
+立即验证
+\[
+ (u^\sharp_\theta)^\flat_\theta=u,\qquad(v^\flat_\theta)^\sharp_\theta=v,
+\]
+以及同构 $v\mapsto v^\flat_\theta$ 关于 $\F$ 的函子性。
+再像（\hyperlink{para:0:3.5.4}{3.5.4}）那样，形式地推得 $u\mapsto u^\sharp_\theta$ 关于 $\G$ 的函子性；
+这一论证也能证明（\hyperlink{para:0:4.3.1}{4.3.1}）中已直接证明的 $\Psi^*$ 的函子性。
+
+若 $v$ 取为 $\Psi^*(\G)$ 的恒等同态，则 $v^\flat_\theta$ 为同态
+\begin{equation}
+ \rho_{\G}\colon\G\longrightarrow\Psi_*(\Psi^*(\G));
+ \tag{4.4.3.2}\label{eq:0:4.4.3.2}
+\end{equation}
+若 $u$ 取为 $\Psi_*(\F)$ 的恒等同态，则 $u^\sharp_\theta$ 为同态
+\begin{equation}
+ \sigma_{\F}\colon\Psi^*(\Psi_*(\F))\longrightarrow\F.
+ \tag{4.4.3.3}\label{eq:0:4.4.3.3}
+\end{equation}
+这些同态称为\emph{典范同态}。它们一般既不是单射，也不是满射。
+这里也有与（\hyperref[eq:0:3.5.3.3]{3.5.3.3}）及（\hyperref[eq:0:3.5.4.4]{3.5.4.4}）类似的典范分解。
+
+注意，若 $s$ 是 $\G$ 在 $Y$ 的开集 $V$ 上的截面，则 $\rho_{\G}(s)$ 是
+$\Psi^*(\G)$ 在 $\psi^{-1}(V)$ 上的截面 $s'\otimes1$，其中对每个
+$x\in\psi^{-1}(V)$，有 $s'_x=s_{\psi(x)}$。
+还要注意，若 $u\colon\G\to\psi_*(\F)$ 为同态，则对每个 $x\in X$，它在茎上定义同态
+\[
+ u_x\colon\G_{\psi(x)}\longrightarrow\F_x.
+\]
+它是典范同态 $s_x\mapsto s_x\otimes1$ 与 $(u^\sharp)_x$ 的复合，\transnote{这里依原印保留 $s_x$。按所示定义域，它表示 $\G_{\psi(x)}$ 的元素。若沿用上一句的截面 $s$，这个元素应写作 $s_{\psi(x)}$。本段先用 $u^\sharp$ 表示群层的伴随同态，再用 $u^\sharp_\theta$ 表示扩张标量后的同态。此处在茎上取的是后者，原文按段首约定略去下标。}即
+\[
+ \G_{\psi(x)}\longrightarrow
+ \G_{\psi(x)}\otimes_{\BB_{\psi(x)}}\A_x
+ =(\Psi^*(\G))_x
+ \xrightarrow{(u^\sharp)_x}\F_x.
+\]
+$u_x$ 也可由同态
+\[
+ \Gamma(V,\G)\xrightarrow{u}\Gamma(\psi^{-1}(V),\F)
+ \longrightarrow\F_x
+\]
+取归纳极限得到，其中 $V$ 遍历 $\psi(x)$ 的邻域。
+
+\egapar{4.4.4}
+设 $\F_1,\F_2$ 为 $\A$-模层，$\G_1,\G_2$ 为 $\BB$-模层，
+$u_i$ 是从 $\G_i$ 到 $\F_i$ 的同态（$i=1,2$）。
+记 $u_1\otimes u_2$ 为满足
+\[
+ u^\sharp=(u_1)^\sharp\otimes(u_2)^\sharp
+\]
+的同态 $u\colon\G_1\otimes_{\BB}\G_2\to\F_1\otimes_{\A}\F_2$，
+这里使用了（\hyperref[eq:0:4.3.3.1]{4.3.3.1}）的等同。
+可以验证，$u$ 也是复合同态
+\[
+ \G_1\otimes_{\BB}\G_2
+ \longrightarrow\Psi_*(\F_1)\otimes_{\BB}\Psi_*(\F_2)
+ \longrightarrow\Psi_*(\F_1\otimes_{\A}\F_2),
+\]
+其中第一个箭头是通常的张量积 $u_1\otimes_{\BB}u_2$，第二个箭头是典范同态（\hyperref[eq:0:4.2.2.1]{4.2.2.1}）。
+
+\egapar{4.4.5}
+设 $(\G_\lambda)_{\lambda\in L}$ 是 $\BB$-模层的归纳系；对每个 $\lambda\in L$，
+设 $u_\lambda\colon\G_\lambda\to\Psi_*(\F)$ 为同态，且它们组成一个归纳系。
+置 $\G=\ilim\G_\lambda$，$u=\ilim u_\lambda$。
+则各 $(u_\lambda)^\sharp$ 组成同态 $\Psi^*(\G_\lambda)\to\F$ 的归纳系，
+其归纳极限恰为 $u^\sharp$。
+
+\egapar{4.4.6}
+设 $\M,\N$ 为两个 $\BB$-模层，$V$ 是 $Y$ 的开集，$U=\psi^{-1}(V)$。
+映射 $v\mapsto\Psi^*(v)$ 是同态
+\[
+ \Hom_{\BB|V}(\M|V,\N|V)
+ \longrightarrow
+ \Hom_{\A|U}(\Psi^*(\M)|U,\Psi^*(\N)|U),
+\]
+这里所说的是关于 $\Gamma(V,\BB)$-模结构的同态。右端自然具有
+$\Gamma(U,\psi^*(\BB))$-模结构，再借助典范同态（\hyperlink{para:0:3.7.2}{3.7.2}）
+\[
+ \Gamma(V,\BB)\longrightarrow\Gamma(U,\psi^*(\BB)),
+\]
+也成为 $\Gamma(V,\BB)$-模。
+立即可见，这些同态与限制相容，因而定义典范函子性同态
+\[
+ \gamma\colon\shHom_{\BB}(\M,\N)
+ \longrightarrow\Psi_*\bigl(\shHom_{\A}(\Psi^*(\M),\Psi^*(\N))\bigr).
+\]
+与之对应的同态为
+\[
+ \gamma^\sharp\colon\Psi^*(\shHom_{\BB}(\M,\N))
+ \longrightarrow\shHom_{\A}(\Psi^*(\M),\Psi^*(\N)).
+\]
+这些典范同态关于 $\M,\N$ 均具有函子性。
+
+\egapar{4.4.7}
+设 $\F$ 是 $\A$-代数层，$\G$ 是 $\BB$-代数层。
+若 $u\colon\G\to\Psi_*(\F)$ 是 $\BB$-代数层同态，
+则 $u^\sharp\colon\Psi^*(\G)\to\F$ 是 $\A$-代数层同态。
+这由图
+\[
+\begin{tikzcd}[column sep=large]
+ \G\otimes_{\BB}\G\arrow[r]\arrow[d]&\G\arrow[d,"u"]\\
+ \Psi_*(\F\otimes_{\A}\F)\arrow[r]&\Psi_*(\F)
+\end{tikzcd}
+\]
+的交换性及（\hyperlink{para:0:4.4.4}{4.4.4}）得到。
+同样，若 $v\colon\Psi^*(\G)\to\F$ 是 $\A$-代数层同态，
+则 $v^\flat\colon\G\to\Psi_*(\F)$ 是 $\BB$-代数层同态。
+
+\egapar{4.4.8}
+设 $(Z,\C)$ 是第三个赋环空间，
+$\Psi'=(\psi',\theta')\colon(Y,\BB)\to(Z,\C)$ 为态射，
+$\Psi''\colon(X,\A)\to(Z,\C)$ 为复合态射 $\Psi'\circ\Psi$。
+设 $\HH$ 为 $\C$-模层，$v'$ 是从 $\HH$ 到 $\G$ 的同态。\transnote{原印第44页在引入这个同态时写作 $u'$，紧接的复合式和两个箭头标记均用 $v'$。此处据后文读为 $v'$。其中 $v$ 表示从 $\G$ 到 $\F$ 的 $\Psi$-态射，即同态 $\G\to\Psi_*(\F)$。末式的最后一个箭头照原印作 $v^\sharp$。}
+复合 $v''=v\circ v'$ 按定义是由
+\[
+ \HH\xrightarrow{v'}\Psi'_*(\G)
+ \xrightarrow{\Psi'_*(v)}\Psi'_*(\Psi_*(\F))
+\]
+给出的从 $\HH$ 到 $\F$ 的同态。
+可以验证，$v''{}^\sharp$ 就是同态
+\[
+ \Psi^*(\Psi'{}^*(\HH))
+ \xrightarrow{\Psi^*(v'{}^\sharp)}\Psi^*(\G)
+ \xrightarrow{v^\sharp}\F.
+\]

@@ -1,0 +1,350 @@
+\Needspace{7\baselineskip}
+\subsection{局部自由层}\hypertarget{heading:0:5.4}{}
+\src{48—53}
+
+\egapar{5.4.1}
+设 $X$ 是赋环空间。称 $\OO_X$-模层 $\F$ \emph{局部自由}，是指对每个 $x\in X$，
+存在 $x$ 的开邻域 $U$，使 $\F|U$ 同构于形如 $\OO_X^{(I)}|U$ 的 $(\OO_X|U)$-模层，
+其中 $I$ 可以依赖于 $U$。
+若对每个这样的 $U$，$I$ 都是有限集，则称 $\F$ 具有\emph{有限秩}。
+若对每个这样的 $U$，$I$ 的元素个数都是同一个有限数 $n$，则称 $\F$ 的\emph{秩为 $n$}。
+秩为 $1$ 的局部自由 $\OO_X$-模层也称为\emph{可逆层}（参见（\hyperlink{para:0:5.4.3}{5.4.3}））。
+若 $\F$ 是有限秩局部自由 $\OO_X$-模层，则对每个 $x\in X$，
+$\F_x$ 是有限秩 $n(x)$ 的自由 $\OO_x$-模，且存在 $x$ 的邻域 $U$，
+使 $\F|U$ 的秩为 $n(x)$。因此，若 $X$ 连通，$n(x)$ 就是\emph{常数}。
+
+显然，每个局部自由层都是拟凝聚的。若 $\OO_X$ 是凝聚环层，
+则每个有限秩局部自由 $\OO_X$-模层都凝聚。
+
+若 $\LL$ 局部自由，则 $\LL\otimes_{\OO_X}\F$ 是 $\OO_X$-模层范畴中关于 $\F$ 的\emph{正合}函子。
+
+我们主要考察有限秩局部自由 $\OO_X$-模层。以后未加说明地谈到局部自由层时，均默认其\emph{秩有限}。\footnote{\textbf{作者后出勘误。}
+第二卷《勘误与增补》清单一（0，5.4.1），原印第217页，指定在第一卷第49页第2行后增入下文。
+假设 $\OO_X$ 凝聚，$\F$ 是凝聚 $\OO_X$-模层。若在某点 $x\in X$，
+$\F_x$ 是秩为 $n$ 的自由 $\OO_x$-模，则存在 $x$ 的邻域 $U$，使 $\F|U$ 局部自由且秩为 $n$。
+事实上，此时 $\F_x$ 同构于 $\OO_x^n$，命题由（\hyperlink{para:0:5.2.7}{5.2.7}）得出。}
+
+\egapar{5.4.2}
+若 $\LL,\F$ 是两个 $\OO_X$-模层，则有典范函子性同态
+\begin{equation}
+ \dual{\LL}\otimes_{\OO_X}\F
+ =\shHom_{\OO_X}(\LL,\OO_X)\otimes_{\OO_X}\F
+ \longrightarrow\shHom_{\OO_X}(\LL,\F).
+ \tag{5.4.2.1}\label{eq:0:5.4.2.1}
+\end{equation}
+这个同态按下述方式定义。对任一开集 $U$ 和任一满足
+\[
+ u\in\Gamma(U,\shHom_{\OO_X}(\LL,\OO_X))
+ =\Hom(\LL|U,\OO_X|U),
+ \qquad t\in\Gamma(U,\F),
+\]
+的二元组 $(u,t)$，令其对应于 $\Hom(\LL|U,\F|U)$ 中在每个 $x\in U$
+把 $s_x\in\LL_x$ 映到 $\F_x$ 中的元素 $u_x(s_x)t_x$ 的那个同态。
+若 $\LL$ \emph{局部自由且秩有限}，则（\hyperref[eq:0:5.4.2.1]{5.4.2.1}）是\emph{双射}。
+因为这是局部性质，只需考虑 $\LL=\OO_X^n$ 的情形。
+又因对每个 $\OO_X$-模层 $\G$，$\shHom_{\OO_X}(\OO_X^n,\G)$ 都典范同构于 $\G^n$，
+所以进一步归结到 $\LL=\OO_X$ 的情形，而此时结论显然成立。
+
+\egapar{5.4.3}
+若 $\LL$ 可逆，则其对偶 $\dual{\LL}=\shHom_{\OO_X}(\LL,\OO_X)$ 也可逆，
+因为问题是局部的，立即归结到 $\LL=\OO_X$ 的情形。
+此外，有典范同构
+\begin{equation}
+ \shHom_{\OO_X}(\LL,\OO_X)\otimes_{\OO_X}\LL
+ \xrightarrow{\sim}\OO_X.
+ \tag{5.4.3.1}\label{eq:0:5.4.3.1}
+\end{equation}
+事实上，依（\hyperlink{para:0:5.4.2}{5.4.2}），只需定义典范同构
+$\shHom_{\OO_X}(\LL,\LL)\xrightarrow{\sim}\OO_X$。
+而对\emph{每个} $\OO_X$-模层 $\F$，已有典范同态
+$\OO_X\to\shHom_{\OO_X}(\F,\F)$（\hyperlink{para:0:5.3.7}{5.3.7}）。\transnote{原印第49页在此箭头上也印有 $\sim$。
+据（5.3.7）及下一句，对任意 $\F$ 尚不能断言此同态是同构，故译文在此删去 $\sim$。}
+只须证明当 $\F=\LL$ 可逆时此同态为双射。这是局部问题，仍归结到 $\LL=\OO_X$ 的显然情形。
+
+由此，置 $\LL^{-1}=\shHom_{\OO_X}(\LL,\OO_X)$，并称 $\LL^{-1}$ 为 $\LL$ 的\emph{逆层}。
+当 $X$ 只有一个点且 $\OO_X$ 是极大理想为 $\mathfrak m$ 的局部环 $A$ 时，
+“可逆层”这一术语可作如下解释。
+设 $M,M'$ 是两个 $A$-模，其中 $M$ 有限型，并且 $M\otimes_A M'$ 同构于 $A$。
+因为
+\[
+ (A/\mathfrak m)\otimes_A(M\otimes_A M')
+ \simeq(M/\mathfrak mM)\otimes_{A/\mathfrak m}(M'/\mathfrak mM'),
+\]
+右端这两个 $A/\mathfrak m$-向量空间的张量积同构于 $A/\mathfrak m$，
+故 $M/\mathfrak mM$ 与 $M'/\mathfrak mM'$ 的维数都必须为 $1$。
+于是，对每个不属于 $\mathfrak mM$ 的元素 $z\in M$，有
+$M=Az+\mathfrak mM$。因 $M$ 有限型，由 Nakayama 引理，$M=Az$。
+再者，$z$ 的零化理想零化 $M\otimes_A M'\simeq A$，故该理想为 $\{0\}$。
+所以 $M$ 同构于 $A$。
+
+在一般情形，由此可知，若 $\LL$ 是有限型 $\OO_X$-模层，
+存在 $\OO_X$-模层 $\F$ 使 $\LL\otimes_{\OO_X}\F\simeq\OO_X$，
+并且各环 $\OO_x$ 都是局部环，则每个 $\LL_x$ 都是同构于 $\OO_x$ 的 $\OO_x$-模。
+若还假设 $\OO_X$ 与 $\LL$ 凝聚，则由（\hyperlink{para:0:5.2.7}{5.2.7}）可得 $\LL$ 可逆。
+
+\par\smallskip
+\begingroup\small
+\noindent\textbf{作者后出勘误。}第三卷第二分册《勘误与增补》清单二 B，
+（$\mathrm{Err}_{\mathrm{III}}$，2），连续印页218至219。第一卷原印第49页倒数第8至第4行，
+从“在一般情形”起，改为下文。
+
+在一般情形，设 $X$ 是赋环空间，对每个 $x\in X$，$\OO_x$ 都是\emph{局部环}。
+若 $\LL$ 是\emph{有限型} $\OO_X$-模层，且存在 $\OO_X$-模层 $\F$，
+使 $\LL\otimes_{\OO_X}\F$ \emph{同构}于 $\OO_X$，
+则前面的论证表明，对每个 $x\in X$，$\LL_x$ 都同构于 $\OO_x$。
+由此推出 $\LL$ \emph{可逆}。事实上，对任意 $x\in X$，取 $x$ 的开邻域 $U$，
+使 $\LL|U$ 由 $U$ 上的 $n$ 个截面 $s_i$（$1\leq i\leq n$）生成（\hyperlink{para:0:5.2.1}{5.2.1}）。
+例如可设 $s=s_1$ 满足 $s_x\neq0$。\transnote{后出改文印作 $s_x\neq0$。
+仅有芽非零并不足够。例如在局部环 $k[[t]]$ 上，$t,1$ 生成自由模 $k[[t]]$，而 $t$ 单独不能生成。
+此处可从各 $s_i$ 中选取满足 $s(x)\neq0$ 的一个，因为它们的值生成一维剩余向量空间。
+由 Nakayama 引理，这样的芽 $s_x$ 生成 $\LL_x$。记号 $s(x)$ 见（\hyperlink{para:0:5.5.1}{5.5.1}）。}
+因为 $\LL_x$ 同构于 $\OO_x$，所以对每个 $i$，存在 $x$ 的开邻域 $V_i\subseteq U$
+及 $\OO_X$ 在 $V_i$ 上的截面 $t_i$，使 $(t_i)_xs_x=(s_i)_x$。
+于是存在 $x$ 的开邻域 $V\subseteq\bigcap_{i=1}^n V_i$，使得在 $V$ 上有 $t_i s=s_i$，
+换言之，$\LL|V$ 由\emph{单个}截面 $s|V$ 生成。
+再设 $z$ 为由 $s$ 定义的同态 $\OO_X|V\to\LL|V$（\hyperlink{para:0:5.1.1}{5.1.1}）的核在开集 $W\subseteq V$ 上的截面。
+则对每个 $y\in W$，$z_y$ 零化 $\LL_y$，故由假设 $z_y=0$，从而 $z=0$。这就证明了我们的断言。
+此外，考察张量积 $\LL^{-1}\otimes\LL\otimes\F$，立即可知 $\F$ 同构于 $\LL^{-1}$。
+\par\endgroup\smallskip
+
+\egapar{5.4.4}
+若 $\LL,\LL'$ 是两个可逆 $\OO_X$-模层，则 $\LL\otimes_{\OO_X}\LL'$ 也可逆。
+因为这是局部问题，可假设 $\LL=\OO_X$，此时结果显然。
+对每个整数 $n\geq1$，以 $\LL^{\otimes n}$ 表示 $n$ 个 $\LL$ 的张量积。
+约定 $\LL^{\otimes0}=\OO_X$，并对 $n\geq1$ 置
+$\LL^{\otimes(-n)}=(\LL^{-1})^{\otimes n}$。
+采用这些记号，则对任意整数 $m,n$，存在典范函子性同构
+\begin{equation}
+ \LL^{\otimes m}\otimes_{\OO_X}\LL^{\otimes n}
+ \xrightarrow{\sim}\LL^{\otimes(n+m)}.
+ \tag{5.4.4.1}\label{eq:0:5.4.4.1}
+\end{equation}
+事实上，依定义，立即归结到 $m=-1,n=1$ 的情形，而此时该同构已在（\hyperlink{para:0:5.4.3}{5.4.3}）中定义。
+
+\egapar{5.4.5}
+设 $f\colon Y\to X$ 为赋环空间态射。
+若 $\LL$ 为局部自由 $\OO_X$-模层（分别地，可逆 $\OO_X$-模层），
+则 $f^*(\LL)$ 为局部自由 $\OO_Y$-模层（分别地，可逆 $\OO_Y$-模层）。
+这是因为局部同构的两个 $\OO_X$-模层的逆像仍局部同构，
+$f^*$ 与有限直和可交换，并且 $f^*(\OO_X)=\OO_Y$（\hyperlink{para:0:4.3.4}{4.3.4}）。
+此外，已知存在典范函子性同态
+\[
+ f^*(\dual{\LL})\longrightarrow(f^*(\LL))^\vee
+\]
+（\hyperlink{para:0:4.4.6}{4.4.6}）。若 $\LL$ 局部自由，则此同态为\emph{双射}。
+事实上，仍可归结到 $\LL=\OO_X$ 的显然情形。
+由此得到，若 $\LL$ 可逆，则对每个整数 $n$，
+$f^*(\LL^{\otimes n})$ 典范地等同于 $(f^*(\LL))^{\otimes n}$。
+
+\egapar{5.4.6}
+设 $\LL$ 为可逆 $\OO_X$-模层。
+以 $\Gamma_*(X,\LL)$，或简记 $\Gamma_*(\LL)$，表示阿贝尔群直和
+\[
+ \bigoplus_{n\in\mathbf Z}\Gamma(X,\LL^{\otimes n}).
+\]
+按下述方式赋予它\emph{分次环}结构。
+若 $s_n\in\Gamma(X,\LL^{\otimes n})$、$s_m\in\Gamma(X,\LL^{\otimes m})$，\transnote{原印第50页把 $s_m$ 所属项的张量幂指数也印成 $n$。
+依下文 $s_n\otimes s_m$ 所属的张量积，第二项的指数应为 $m$，译文据此改读。}
+令 $(s_n,s_m)$ 对应于 $\LL^{\otimes(n+m)}$ 在 $X$ 上的截面，
+即在典范同构（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）下与 $\LL^{\otimes n}\otimes_{\OO_X}\LL^{\otimes m}$
+的截面 $s_n\otimes s_m$ 对应的截面。
+立即可验证此乘法的结合性。
+显然，$\Gamma_*(X,\LL)$ 是关于 $\LL$ 的协变函子，取值于分次环范畴。
+\transnote{本条的分次遍及所有整数。对于一般同态 $\LL\to\LL'$，对偶给出的箭头方向相反。
+在只取同构为态射时，负次数可用逆同构的对偶来定义，因而有这里和下文所说的关于 $\LL$ 的协变函子性。
+若允许任意同态，这一说法一般不成立。例如在域 $k$ 上的单点空间中，平凡可逆层的零自同态
+在一次部分应诱导零映射，但分次环 $k[t,t^{-1}]$ 的可逆元 $t$ 不能被保幺环同态送到零。
+关于 $\F$ 的函子性及下文赋环空间态射下的逆像构造不受影响。}
+
+若 $\F$ 是任意 $\OO_X$-模层，置
+\[
+ \Gamma_*(\LL,\F)
+ =\bigoplus_{n\in\mathbf Z}
+   \Gamma(X,\F\otimes_{\OO_X}\LL^{\otimes n}).
+\]
+按下述方式赋予这个阿贝尔群以分次环 $\Gamma_*(\LL)$ 上的\emph{分次模}结构。
+对于 $s_n\in\Gamma(X,\LL^{\otimes n})$、
+$u_m\in\Gamma(X,\F\otimes_{\OO_X}\LL^{\otimes m})$，
+令 $(s_n,u_m)$ 对应于 $\F\otimes\LL^{\otimes(m+n)}$ 的截面，
+即利用（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）与 $s_n\otimes u_m$ 典范对应的截面。
+模公理的验证是直接的。
+固定 $X,\LL$ 时，$\Gamma_*(\LL,\F)$ 是关于 $\F$ 的协变函子，
+取值于分次 $\Gamma_*(\LL)$-模范畴。固定 $X,\F$ 时，它是关于 $\LL$ 的协变函子，取值于阿贝尔群范畴。
+
+若 $f\colon Y\to X$ 为赋环空间态射，则典范同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}）
+\[
+ \rho\colon\LL^{\otimes n}\longrightarrow f_*(f^*(\LL^{\otimes n}))
+\]
+定义阿贝尔群同态
+\[
+ \Gamma(X,\LL^{\otimes n})\longrightarrow\Gamma(Y,f^*(\LL^{\otimes n})).
+\]
+因为 $f^*(\LL^{\otimes n})=(f^*(\LL))^{\otimes n}$，
+由典范同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}）与（\hyperref[eq:0:5.4.4.1]{5.4.4.1}）的定义可见，以上同态定义了函子性分次环同态
+\[
+ \Gamma_*(\LL)\longrightarrow\Gamma_*(f^*(\LL)).
+\]
+同一个典范同态（\hyperlink{para:0:4.4.3}{4.4.3}）还定义阿贝尔群同态
+\[
+ \Gamma(X,\F\otimes\LL^{\otimes n})
+ \longrightarrow\Gamma(Y,f^*(\F\otimes\LL^{\otimes n})).
+\]
+又因
+\[
+ f^*(\F\otimes\LL^{\otimes n})
+ =f^*(\F)\otimes(f^*(\LL))^{\otimes n}
+ \qquad\text{（\hyperref[eq:0:4.3.3.1]{4.3.3.1}），}
+\]
+故当 $n$ 变化时，这些同态定义了\emph{分次模的双同态}
+\[
+ \Gamma_*(\LL,\F)\longrightarrow\Gamma_*(f^*(\LL),f^*(\F)).
+\]
+
+\egapar{5.4.7}
+可以证明，存在一个由可逆 $\OO_X$-模层组成的\emph{集合} $\mathfrak M$，
+也记为 $\mathfrak M(X)$，使每个可逆 $\OO_X$-模层恰好与 $\mathfrak M$ 中的一个元素同构。
+\origfootnote{参见导言中提到的那部正在准备的著作。}
+在 $\mathfrak M$ 中定义一种合成律，令 $\mathfrak M$ 中两个元素 $\LL,\LL'$ 的乘积为
+$\mathfrak M$ 中唯一与 $\LL\otimes\LL'$ 同构的元素。
+在此合成律下，$\mathfrak M$ 是一个\emph{群}，且\emph{同构于上同调群}
+$H^1(X,\OO_X^*)$。
+这里 $\OO_X^*$ 是 $\OO_X$ 的子层，具有如下性质。对每个开集 $U\subseteq X$，
+$\Gamma(U,\OO_X^*)$ 是环 $\Gamma(U,\OO_X)$ 的可逆元群，
+因此 $\OO_X^*$ 是乘法记法的阿贝尔群层。
+
+为证明这一点，注意对于每个开集 $U\subseteq X$，
+截面群 $\Gamma(U,\OO_X^*)$ 典范地等同于 $(\OO_X|U)$-模层 $\OO_X|U$ 的自同构群。
+这一等同把 $\OO_X^*$ 在 $U$ 上的截面 $\varepsilon$ 对应到 $\OO_X|U$ 的自同构 $u$，
+对每个 $x\in U$ 和每个 $s_x\in\OO_x$，都有 $u_x(s_x)=\varepsilon_xs_x$。\transnote{原印第51页作“每个 $x\in X$”。
+此处的 $\varepsilon$ 及 $u$ 均只在 $U$ 上给定，译文据此改读为 $x\in U$。}
+设 $\mathfrak U=(U_\lambda)$ 是 $X$ 的开覆盖。
+对每对指标 $(\lambda,\mu)$ 给定 $\OO_X|(U_\lambda\cap U_\mu)$ 的自同构 $\theta_{\lambda\mu}$，
+等价于给定覆盖 $\mathfrak U$ 的一个取值于 $\OO_X^*$ 的 $1$-余链。
+各 $\theta_{\lambda\mu}$ 满足粘合条件（\hyperlink{para:0:3.3.1}{3.3.1}），等价于相应余链是余闭链。
+同样，对每个 $\lambda$ 给定 $\OO_X|U_\lambda$ 的自同构 $\omega_\lambda$，
+等价于给定覆盖 $\mathfrak U$ 的一个取值于 $\OO_X^*$ 的 $0$-余链，
+它的余边界对应于自同构族
+\[
+ (\omega_\lambda|(U_\lambda\cap U_\mu))
+ \circ(\omega_\mu|(U_\lambda\cap U_\mu))^{-1}.
+\]
+
+对于 $\mathfrak U$ 的每个取值于 $\OO_X^*$ 的 $1$-余闭链，
+利用与之对应的自同构族 $(\theta_{\lambda\mu})$ 粘合，得到一个可逆 $\OO_X$-模层。
+令该余闭链对应到 $\mathfrak M$ 中与所得模层同构的元素。
+上同调等价的两个余闭链，对应于 $\mathfrak M$ 中相同的元素（\hyperlink{para:0:3.3.2}{3.3.2}）。
+也就是说，我们定义了映射
+$\varphi_{\mathfrak U}\colon H^1(\mathfrak U,\OO_X^*)\to\mathfrak M$。
+若 $\mathfrak V$ 是 $X$ 的另一个开覆盖，且比 $\mathfrak U$ 更细，则图
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+ H^1(\mathfrak U,\OO_X^*)\arrow[dd]\arrow[dr,"\varphi_{\mathfrak U}"]&\\
+ &\mathfrak M\\
+ H^1(\mathfrak V,\OO_X^*)\arrow[ur,"\varphi_{\mathfrak V}"']&
+\end{tikzcd}
+\]
+交换，其中竖直箭头为典范同态（G，II，5.7）。这由（\hyperlink{para:0:3.3.3}{3.3.3}）得到。
+取归纳极限，便得到映射
+\[
+ H^1(X,\OO_X^*)\longrightarrow\mathfrak M,
+\]
+这里用到 Čech 上同调群 $\check H^1(X,\OO_X^*)$ 与第一上同调群
+$H^1(X,\OO_X^*)$ 的已知等同（G，II，5.9，定理 5.9.1 的推论）。
+此映射为\emph{满射}。事实上，依定义，对于每个可逆 $\OO_X$-模层 $\LL$，
+存在 $X$ 的开覆盖 $(U_\lambda)$，使 $\LL$ 由各 $\OO_X|U_\lambda$ 粘合而成（\hyperlink{para:0:3.3.1}{3.3.1}）。
+此映射也为\emph{单射}，因为只须对各映射 $H^1(\mathfrak U,\OO_X^*)\to\mathfrak M$ 证明这一点，
+而它由（\hyperlink{para:0:3.3.2}{3.3.2}）得到。
+
+剩下只需证明所得双射是群同态。
+给定两个可逆 $\OO_X$-模层 $\LL,\LL'$，可以取开覆盖 $(U_\lambda)$，
+使 $\LL|U_\lambda$ 与 $\LL'|U_\lambda$ 对每个 $\lambda$ 都同构于 $\OO_X|U_\lambda$。
+于是，对每个指标 $\lambda$，存在
+$a_\lambda\in\Gamma(U_\lambda,\LL)$（分别地，$a'_\lambda\in\Gamma(U_\lambda,\LL')$），
+使得当 $s_\lambda$ 遍历 $\Gamma(U_\lambda,\OO_X)$ 时，
+$s_\lambda a_\lambda$（分别地，$s_\lambda a'_\lambda$）遍历
+$\Gamma(U_\lambda,\LL)$（分别地，$\Gamma(U_\lambda,\LL')$）。
+对于相应的余闭链 $(\varepsilon_{\lambda\mu})$ 与 $(\varepsilon'_{\lambda\mu})$，
+在 $U_\lambda\cap U_\mu$ 上分别有
+\[
+ \begin{aligned}
+ s_\lambda a_\lambda=s_\mu a_\mu
+ &\quad\Longleftrightarrow\quad
+ s_\lambda=\varepsilon_{\lambda\mu}s_\mu,\\
+ s_\lambda a'_\lambda=s_\mu a'_\mu
+ &\quad\Longleftrightarrow\quad
+ s_\lambda=\varepsilon'_{\lambda\mu}s_\mu.
+ \end{aligned}
+\]
+当 $s_\lambda$ 与 $s'_\lambda$ 遍历 $\Gamma(U_\lambda,\OO_X)$ 时，
+各 $s_\lambda s'_\lambda(a_\lambda\otimes a'_\lambda)$ 的有限和
+恰为 $\LL\otimes_{\OO_X}\LL'$ 在 $U_\lambda$ 上的各截面。
+显然，余闭链 $(\varepsilon_{\lambda\mu}\varepsilon'_{\lambda\mu})$
+对应于 $\LL\otimes_{\OO_X}\LL'$。
+证明完成。
+\origfootnote{关于本结果的一般形式，参见原书第 51 页脚注所引著作。}
+
+\egapar{5.4.8}
+设 $f=(\psi,\omega)\colon Y\to X$ 为赋环空间态射。
+可逆 $\OO_X$-模层范畴中的函子 $f^*(\LL)$ 定义了从集合 $\mathfrak M(X)$
+到集合 $\mathfrak M(Y)$ 的映射，略去记号上的区别，也把它记为 $f^*$。
+\transnote{原印第52页此处作“自由 $\OO_X$-模层的范畴”（\textit{Modules libres}）。
+按前后文的 $\mathfrak M(X)$ 定义，此处所指是可逆模层，译文据此注明其对象范围。}
+另一方面，有典范同态（T，3.2.2）
+\begin{equation}
+ H^1(X,\OO_X^*)\longrightarrow H^1(Y,\OO_Y^*).
+ \tag{5.4.8.1}\label{eq:0:5.4.8.1}
+\end{equation}
+在（\hyperlink{para:0:5.4.7}{5.4.7}）的典范等同
+$\mathfrak M(X)=H^1(X,\OO_X^*)$、$\mathfrak M(Y)=H^1(Y,\OO_Y^*)$ 下，
+同态（\hyperref[eq:0:5.4.8.1]{5.4.8.1}）与映射 $f^*$ 等同。
+
+事实上，若 $\LL$ 来自与 $X$ 的开覆盖 $(U_\lambda)$ 对应的余闭链
+$(\varepsilon_{\lambda\mu})$，则只需证明 $f^*(\LL)$ 来自一个余闭链，
+其上同调类是 $(\varepsilon_{\lambda\mu})$ 的上同调类在（\hyperref[eq:0:5.4.8.1]{5.4.8.1}）下的像。
+设 $\theta_{\lambda\mu}$ 是与 $\varepsilon_{\lambda\mu}$ 对应的
+$\OO_X|(U_\lambda\cap U_\mu)$ 的自同构。
+显然，$f^*(\LL)$ 是利用自同构 $f^*(\theta_{\lambda\mu})$，
+粘合各 $\OO_Y|\psi^{-1}(U_\lambda)$ 所得的层。
+所以只需验证这些自同构对应于余闭链 $(\omega^\sharp(\varepsilon_{\lambda\mu}))$，
+而这由定义立即得到。
+这里把 $\varepsilon_{\lambda\mu}$ 与其在 $\rho$ 下的典范像等同（\hyperlink{para:0:3.7.2}{3.7.2}），
+即把它看作 $\psi^*(\OO_X^*)$ 在 $\psi^{-1}(U_\lambda\cap U_\mu)$ 上的截面。
+
+\egapar{5.4.9}
+设 $\E,\F$ 是两个 $\OO_X$-模层，且 $\F$ 局部自由。
+设 $\G$ 是 $\F$ 以 $\E$ 为核的一个扩张，即存在正合列
+\[
+ 0\longrightarrow\E\xrightarrow{j}\G\xrightarrow{p}\F\longrightarrow0.
+\]
+则对每个 $x\in X$，存在 $x$ 的开邻域 $U$，
+使 $\G|U$ 同构于直和 $\E|U\oplus\F|U$。
+事实上，只需考虑 $\F=\OO_X^n$ 的情形。
+设 $e_i$（$1\leq i\leq n$）是 $\OO_X^n$ 的典范截面（\hyperlink{para:0:5.5.5}{5.5.5}）。
+存在 $x$ 的开邻域 $U$，以及 $\G$ 在 $U$ 上的 $n$ 个截面 $s_i$，
+使 $p(s_i|U)=e_i|U$（$1\leq i\leq n$）。
+令 $f\colon\F|U\to\G|U$ 为截面 $s_i|U$ 所定义的同态（\hyperlink{para:0:5.1.1}{5.1.1}）。
+立即可见，对于每个开集 $V\subseteq U$ 及每个截面 $s\in\Gamma(V,\G)$，
+都有 $s-f(p(s))\in\Gamma(V,\E)$，从而得到结论。
+
+\egapar{5.4.10}
+设 $f\colon X\to Y$ 为赋环空间态射，$\F$ 是 $\OO_X$-模层，
+$\LL$ 是有限秩局部自由 $\OO_Y$-模层。则存在典范同构
+\begin{equation}
+ f_*(\F)\otimes_{\OO_Y}\LL
+ \xrightarrow{\sim}f_*(\F\otimes_{\OO_X}f^*(\LL)).
+ \tag{5.4.10.1}\label{eq:0:5.4.10.1}
+\end{equation}
+事实上，对于任意 $\OO_Y$-模层 $\LL$，都有典范同态
+\[
+ \begin{aligned}
+ f_*(\F)\otimes_{\OO_Y}\LL
+ &\xrightarrow{1\otimes\rho}
+ f_*(\F)\otimes_{\OO_Y}f_*(f^*(\LL))\\
+ &\xrightarrow{\alpha}f_*(\F\otimes_{\OO_X}f^*(\LL)),
+ \end{aligned}
+\]
+其中 $\rho$ 是同态（\hyperref[eq:0:4.4.3.2]{4.4.3.2}），$\alpha$ 是同态（\hyperref[eq:0:4.2.2.1]{4.2.2.1}）。
+要证明当 $\LL$ 局部自由时此同态为双射，只需注意问题在 $Y$ 上是局部的，
+从而可设 $\LL=\OO_Y^n$。
+又因 $f_*$ 与 $f^*$ 都与有限直和可交换，可进一步设 $n=1$。
+这时，命题由定义及等式 $f^*(\OO_Y)=\OO_X$ 立即得到。
