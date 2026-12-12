@@ -1,0 +1,183 @@
+% EGA IV.4，原印304--306页／PDF物理303--305页。
+\begingroup
+\newcommand{\EgaAff}{\operatorname{Aff}}
+\newcommand{\EgaDaf}{\operatorname{Daf}}
+
+\subsection{双有理态射分歧集的范德瓦尔登纯性定理}
+
+\egap{21.12.1}
+设 \(X,U\) 为两个预概形，
+\[
+ f:U\longrightarrow X
+\]
+为拟紧且拟分离的态射，因而 \(f_*(\OO_U)\) 是拟凝聚
+\(\OO_X\)-代数（1.7.4）。称如下在 \(X\) 上仿射的 \(X\)-预概形为
+\(X\)-预概形 \(U\) 的\emph{仿射包络}：
+\[
+ U^0=\EgaAff(U/X)=\Spec(f_*(\OO_U))=\Spec(\A(U))
+ \qquad\text{（II，1.1.1）。}
+\]
+若 \(f^0:U^0\to X\) 是结构态射，则按定义
+\[
+ \A(U^0)=f^0_*(\OO_{U^0})=f_*(\OO_U)=\A(U),
+\]
+而 \(f_*(\OO_U)\) 的恒等同构依（II，1.2.7）对应于典范
+\(X\)-态射
+\begin{equation}
+ i_U:U\longrightarrow U^0.
+ \tag{21.12.1.1}
+\end{equation}
+显然，\(i_U\) 是同构的充要条件是态射 \(f:U\to X\) 仿射。
+
+对每个在 \(X\) 上仿射的 \(X\)-预概形 \(V\)，映射
+\(u\mapsto u\circ i_U\) 是关于 \(V\) 函子性的双射
+\[
+ \Hom_X(U^0,V)\xrightarrow{\ \sim\ }\Hom_X(U,V).
+\]
+这是因为存在典范双射（II，1.2.7）
+\[
+ \Hom_X(U,V)\xrightarrow{\ \sim\ }
+ \Hom_{\OO_X}(\A(V),\A(U))
+\]
+以及
+\[
+ \Hom_X(U^0,V)\xrightarrow{\ \sim\ }
+ \Hom_{\OO_X}(\A(V),\A(U^0)).
+\]
+因此可以说，在 \(X\) 上仿射的 \(X\)-预概形范畴中，\(U^0\) 表示协变函子
+\[
+ V\longmapsto\Hom_X(U,V)
+\]
+（\(0_{\rm III}\)，8.1.11）。由此得到（\(0_{\rm III}\)，8.1.7）：当
+\(X\) 固定时，\(U\mapsto\EgaAff(U/X)\) 是从 \(X\) 上拟紧且拟分离的
+\(X\)-预概形范畴到 \(X\) 上仿射的 \(X\)-预概形范畴的协变函子。
+更确切地，若 \(U_1,U_2\) 是两个在 \(X\) 上拟紧且拟分离的
+\(X\)-预概形，则对每个 \(X\)-态射 \(g:U_1\to U_2\)，存在唯一的
+\(X\)-态射 \(g^0:U_1^0\to U_2^0\)，使图
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=2.5em]
+ U_1\arrow[r,"g"]\arrow[d,"i_{U_1}"']&
+ U_2\arrow[d,"i_{U_2}"]\\
+ U_1^0\arrow[r,"g^0"']&U_2^0
+\end{tikzcd}
+\]
+交换。
+
+更一般地，考虑交换图
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=2.5em]
+ U\arrow[r,"v"]\arrow[d,"f"']&U'\arrow[d,"f'"]\\
+ X\arrow[r,"u"']&X',
+\end{tikzcd}
+\]
+其中 \(f,f'\) 拟紧且拟分离，而 \(u\) 仿射。若置 \(h=u\circ f\)，则
+\[
+ h_*(\OO_U)=u_*(f_*(\OO_U))
+ =u_*(f^0_*(\OO_{U^0})),
+\]
+且 \(u\circ f^0\) 是仿射态射；因此，相对于态射 \(h\)，有
+\[
+ U^0=\EgaAff(U/X').
+\]
+从而存在唯一的 \(X'\)-态射 \(v^0:U^0\to U'{}^0\)，使图
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=2.5em]
+ U\arrow[r,"v"]\arrow[d,"i_U"']&U'\arrow[d,"i_{U'}"]\\
+ U^0\arrow[r,"v^0"']&U'{}^0
+\end{tikzcd}
+\]
+交换。
+
+\egas{21.12.2}{命题}
+设 \(f:U\to X\) 拟紧且拟分离，\(h:X'\to X\) 平坦；置
+\[
+ U'=U\times_XX',\qquad f'=f_{(X')}:U'\longrightarrow X'.
+\]
+则存在典范 \(X'\)-同构
+\begin{equation}
+ \EgaAff(U'/X')\xrightarrow{\ \sim\ }
+ \EgaAff(U/X)\times_XX'.
+ \tag{21.12.2.1}
+\end{equation}
+
+事实上，
+\[
+ \EgaAff(U'/X')=\Spec(f'_*(\OO_{U'})),
+\]
+而
+\[
+ \EgaAff(U/X)\times_XX'=\Spec(h^*(f_*(\OO_U)))
+\]
+（II，1.5.1）；命题中的同构来自典范同构
+\[
+ h^*(f_*(\OO_U))\xrightarrow{\ \sim\ }f'_*(\OO_{U'})
+\]
+（2.3.1）。
+
+\egas{21.12.3}{推论}
+对每个拟紧且拟分离态射 \(f:U\to X\) 及每个 \(x\in X\)，在相差一个
+典范同构的意义下，有
+\[
+ U^0\times_X\Spec(\OO_{X,x})
+ =\bigl(U\times_X\Spec(\OO_{X,x})\bigr)^0.
+\]
+
+由（21.12.2）还可知，对 \(X\) 的每个开集 \(V\)，在相差一个典范同构的
+意义下，有
+\begin{equation}
+ \bigl(f^{-1}(V)\bigr)^0=(f^0)^{-1}(V).
+ \tag{21.12.4}
+\end{equation}
+
+\egap{21.12.5}
+现在特别考察 \(f:U\to X\) 是开浸入的情形，因而可把 \(U\) 等同于
+\(X\) 的一个开集上诱导的预概形。由于态射 \(f^{-1}(U)\to U\) 是恒等态射，
+由（21.12.4），\(f^0\) 的限制
+\[
+ (f^0)^{-1}(U)\longrightarrow U
+\]
+是同构；故 \(i_U:U\to U^0\) 是开浸入，可以借此把 \(U\) 等同于
+\(U^0\) 的一个开集上诱导的预概形。
+
+更一般地，对 \(X\) 的一个开集 \(V\)，\(f^0\) 的限制
+\[
+ (f^0)^{-1}(V)\longrightarrow V
+\]
+把 \((f^0)^{-1}(V)\) 同构到开集 \(V\cap U\) 上的诱导预概形，当且仅当
+开浸入 \(U\cap V\to V\) 是仿射态射。显然（II，1.2.1），这些开集
+\(V\) 的并是其中最大的一个，记为 \(U_1\)，并且 \(U_1\) 包含 \(U\)；
+由上文，\(U_1\) 也是不与集合
+\[
+ \EgaDaf(U/X)=f^0(U^0)-U
+\]
+相交的最大开集。称 \(\EgaDaf(U/X)\) 为开集 \(U\) 相对于 \(X\) 的
+“\emph{仿射性缺陷}”；它为空当且仅当 \(U\) 在 \(X\) 上仿射。换言之，
+闭集
+\[
+ Z=X-U_1
+\]
+是集合 \(\EgaDaf(U/X)\) 的闭包。
+
+注意，对每个平坦态射 \(h:X'\to X\)，若置 \(U'=h^{-1}(U)\)，则由
+（21.12.2.1）及（I，3.4.8）立即得到
+\begin{equation}
+ \EgaDaf(U'/X')=h^{-1}(\EgaDaf(U/X)).
+ \tag{21.12.5.1}
+\end{equation}
+特别地，对 \(X\) 的每个开集 \(V\)，有
+\begin{equation}
+ \EgaDaf((U\cap V)/V)=\EgaDaf(U/X)\cap V,
+ \tag{21.12.5.2}
+\end{equation}
+而对每个 \(x\in X\)，有
+\begin{equation}
+ \EgaDaf\bigl((U\cap\Spec(\OO_{X,x}))/\Spec(\OO_{X,x})\bigr)
+ =\EgaDaf(U/X)\cap\Spec(\OO_{X,x}).
+ \tag{21.12.5.3}
+\end{equation}
+
+当 \(X\) 局部诺特时，我们将更确切地说明集合 \(\EgaDaf(U/X)\) 的性质；
+例如，这些说明将表明：当 \(U\) 在 \(X\) 中处处稠密时，
+\(\EgaDaf(U/X)\) 不会是任意的无处稠密闭集：
+
+\endgroup

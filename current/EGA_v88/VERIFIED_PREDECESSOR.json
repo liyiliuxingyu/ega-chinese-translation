@@ -1,0 +1,17 @@
+{
+  "remote_main_before_v88": "cb247b0aa71c6c34949ee86d23ceb36276472bcb",
+  "remote_main_tree_before_v88": "081285b277701011d1eea99662114588dbba361b",
+  "formal_predecessor_commit": "b75d4e4e568007324f0cac9ec7368e65edf2555f",
+  "formal_predecessor_tree": "c5199ef498b70be5180246a2063583cefbe98f36",
+  "formal_predecessor_single_tex": {
+    "path": "current/EGA_v86/single.tex",
+    "sha256": "c6ad0cea76716b2338810ce4dd95570ac79b9f83af01d5c079580bbd36081564"
+  },
+  "pending_v87": {
+    "commit": "cb247b0aa71c6c34949ee86d23ceb36276472bcb",
+    "path": "pending/EGA_v87/section21-backmatter-index-body.tex",
+    "integrated_into_v88": true,
+    "entries": 96
+  },
+  "verification": "v88 build regenerated both self-contained TeX files; checker confirmed byte-for-byte inheritance outside the replaced front matter, two inserted index blocks, and continuation marker."
+}

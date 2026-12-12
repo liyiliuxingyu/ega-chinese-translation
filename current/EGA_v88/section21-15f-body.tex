@@ -1,0 +1,46 @@
+% EGA IV.4，原印331--332页／PDF物理329--330页。
+\begingroup
+
+\egap{21.15.9}
+最后，考虑任意态射 $S'\to S$，并且（在（21.15.1）的假设下）置
+$X'=X\times_S S'$；它在 $S'$ 上平坦且局部有限表示。若
+$p:X'\to X$ 是典范投影，则已由（20.6.9）看到有典范同态
+\[
+ p^*(\mathcal M_{X/S})\longrightarrow\mathcal M_{X'/S'}.
+\]
+它显然把 $\mathcal M_{X/S}$ 在开集 $U$ 上相对于 $S$ 正则的每个截面，
+变为 $\mathcal M_{X'/S'}$ 在 $p^{-1}(U)$ 上相对于 $S'$ 正则的一个截面
+（20.6.5，（iii））。\transnote{原印在本句末作“相对于 $S$ 正则”；但所得
+截面属于 $\mathcal M_{X'/S'}$，且所引（20.6.5，（iii））给出的基变换
+结论是相对于 $S'$ 正则，故依类型订为 $S'$。卷末勘误清单三未列此项。}
+于是由定义（21.15.2）和函子 $p^*$ 的右正合性，前述同态经取商定义
+典范同态
+\begin{equation}
+ \operatorname{Div}(X/S)\longrightarrow\operatorname{Div}(X'/S'),
+ \tag{21.15.9.1}
+\end{equation}
+它显然把 $\operatorname{Div}^+(X/S)$ 的元素变为
+$\operatorname{Div}^+(X'/S')$ 的元素。仍置
+\[
+ \operatorname{Div}(X'/S')=\operatorname{Div}_{X/S}(S'),\qquad
+ \operatorname{Div}^+(X'/S')=\operatorname{Div}_{X/S}^+(S'),
+\]
+便立即看出，这样定义了两个反变函子
+\[
+ \operatorname{Div}_{X/S}:\mathbf{Sch}_{/S}\longrightarrow\mathbf{Ab},
+ \qquad
+ \operatorname{Div}_{X/S}^+:\mathbf{Sch}_{/S}\longrightarrow\mathbf{Ens},
+\]
+即从 $S$-预概形范畴分别到交换群范畴和集合范畴的函子。以后
+（第六章）将看到函子 $\operatorname{Div}_{X/S}^+$ 可表的一些重要情形
+（$0_{\mathrm{III}}$，8.1.8）。
+
+此外，对每个除子 $D\in\operatorname{Div}(X/S)$，$D$ 在同态
+（21.15.9.1）下的像正是逆像 $p^*(D)$（取（21.4.2）的意义）；这个逆像
+的存在性和上述断言，事实上都是（20.6.5，（iii））及（20.6.9）的直接推论。
+
+$\operatorname{Div}(X'/S')$ 的元素常被语言上略加滥用地称为
+\emph{相对于 $S$ 的 $X$ 上除子族，以 $S$-预概形 $S'$ 为参数}；主要是在
+这些除子为正除子时采用这一术语。
+
+\endgroup
