@@ -1,0 +1,112 @@
+\subsection{环与代数}\hypertarget{heading:0:1.0}{}
+\src{11—12}
+
+\egapar{1.0.1}
+本专著所考虑的一切环都具有\emph{单位元}。这样的环上的一切模都假定为\emph{酉模}。
+环同态总是假定\emph{将单位元映为单位元}。
+除非明确作出相反说明，环 $A$ 的子环总是假定\emph{包含 $A$ 的单位元}。
+我们主要考虑\emph{交换环}。当不加限定地说到环时，即默认为交换环。
+若 $A$ 是一个不一定交换的环，则除非明确作出相反说明，$A$-模总是指\emph{左模}。
+
+\egapar{1.0.2}
+设 $A,B$ 为两个不一定交换的环，$\varphi\colon A\to B$ 为同态。
+任一左 $B$-模（分别地，右 $B$-模）$M$ 都可以通过规定
+\[
+ a\cdot m=\varphi(a)\cdot m
+ \qquad\text{（分别地， }m\cdot a=m\cdot\varphi(a)\text{）}
+\]
+而赋予左 $A$-模（分别地，右 $A$-模）结构。
+需要区别 $M$ 上的 $A$-模结构与 $B$-模结构时，将如此定义的左（分别地，右）$A$-模记为 $M_{[\varphi]}$。
+因此，若 $L$ 为 $A$-模，则同态 $u\colon L\to M_{[\varphi]}$ 就是一个交换群同态，满足
+\[
+ u(a\cdot x)=\varphi(a)\cdot u(x)\qquad(a\in A,\ x\in L).
+\]
+也称它为一个\emph{$\varphi$-同态} $L\to M$，并称二元组 $(\varphi,u)$
+（或略不严格地说，$u$）为从 $(A,L)$ 到 $(B,M)$ 的\emph{双同态}
+（\textit{di-homomorphisme}）。
+因此，由环 $A$ 及 $A$-模 $L$ 组成的二元组 $(A,L)$ 构成一个以双同态为态射的\emph{范畴}。
+
+\egapar{1.0.3}
+在（\hyperlink{para:0:1.0.2}{1.0.2}）的假设下，若 $\mathfrak I$ 为 $A$ 的左理想（分别地，右理想），
+则以 $B\mathfrak I$（分别地，$\mathfrak I B$）表示由 $\varphi(\mathfrak I)$ 生成的
+$B$ 的左理想 $B\varphi(\mathfrak I)$（分别地，右理想 $\varphi(\mathfrak I)B$）。
+这个理想也是下列左 $B$-模（分别地，右 $B$-模）的典范同态的像
+\[
+ B\otimes_A\mathfrak I\longrightarrow B
+ \qquad\text{（分别地， }\mathfrak I\otimes_A B\longrightarrow B\text{）}.
+\]
+
+\egapar{1.0.4}
+若 $A$ 为交换环，而 $B$ 为不一定交换的环，则在 $B$ 上给定一个\emph{$A$-代数}结构，
+等价于给定一个环同态 $\varphi\colon A\to B$，使得 $\varphi(A)$ 包含在 $B$ 的中心内。
+这时，对 $A$ 的任一理想 $\mathfrak I$，$\mathfrak I B=B\mathfrak I$ 是 $B$ 的双边理想；
+对任一 $B$-模 $M$，$\mathfrak I M$ 是一个 $B$-模，并且等于 $(B\mathfrak I)M$。
+
+\egapar{1.0.5}
+我们不再重述\emph{有限型模}及\emph{有限型交换代数}的概念。
+说 $A$-模 $M$ 是有限型的，就是说存在正合列
+\[
+ A^p\longrightarrow M\longrightarrow0.
+\]
+若一个 $A$-模 $M$ 同构于某个同态 $A^p\to A^q$ 的余核，换言之，若存在正合列
+\[
+ A^p\longrightarrow A^q\longrightarrow M\longrightarrow0,
+\]
+则称 $M$ 具有\emph{有限表示}。
+注意，在\emph{诺特环} $A$ 上，每个有限型 $A$-模都具有有限表示。
+
+回忆一下，若 $A$-代数 $B$ 的每个元素都是某个以 $A$ 中元素为系数的首一多项式在 $B$ 中的根，
+则称 $B$ 在 $A$ 上是\emph{整的}。
+等价地，对 $B$ 的每个元素，$B$ 都有一个包含该元素的子代数，且此子代数作为 $A$-模是\emph{有限型}的。
+当此条件成立且 $B$ 交换时，由 $B$ 的任一有限子集生成的子代数都是有限型 $A$-模。
+因此，交换代数 $B$ 在 $A$ 上既整又有限型，当且仅当 $B$ 是有限型 $A$-模；
+此时也称 $B$ 为\emph{有限整 $A$-代数}，或在不致混淆时简称为\emph{有限 $A$-代数}。
+须注意，这些定义并不要求定义 $A$-代数结构的同态 $A\to B$ 是单射。
+
+\egapar{1.0.6}
+若环中任一有限族非零元素的乘积都非零，则称该环为\emph{整环}。
+等价地说，在这样的环中，$0\ne1$，且两个非零元素的乘积非零。
+环 $A$ 的\emph{素理想}是使 $A/\mathfrak p$ 成为整环的理想 $\mathfrak p$；
+这特别蕴含 $\mathfrak p\ne A$。
+环 $A$ 至少具有一个素理想，当且仅当 $A\ne\{0\}$。
+
+\egapar{1.0.7}
+\emph{局部环}是恰有一个极大理想的环 $A$；这个极大理想就是可逆元集合的补集，
+并包含所有不等于 $A$ 的理想。
+设 $A,B$ 为两个局部环，$\mathfrak m,\mathfrak n$ 分别为其极大理想。
+设 $\varphi\colon A\to B$ 为同态。若
+$\varphi(\mathfrak m)\subseteq\mathfrak n$，或等价地，
+$\varphi^{-1}(\mathfrak n)=\mathfrak m$，则称 $\varphi$ 是\emph{局部同态}。
+通过取商，这样的同态定义了一个从剩余域 $A/\mathfrak m$ 到剩余域 $B/\mathfrak n$ 的单同态。
+两个局部同态的复合仍为局部同态。
+
+\Needspace{8\baselineskip}
+\subsection{理想的根；环的幂零根与根}\hypertarget{heading:0:1.1}{}
+\src{12}
+
+\egapar{1.1.1}
+设 $\mathfrak a$ 为环 $A$ 的理想。
+$\mathfrak a$ 的\emph{根}记为 $\mathfrak r(\mathfrak a)$，是由满足
+“至少存在一个整数 $n>0$ 使 $x^n\in\mathfrak a$”的所有元素 $x\in A$ 组成的集合。
+它是包含 $\mathfrak a$ 的理想。
+有 $\mathfrak r(\mathfrak r(\mathfrak a))=\mathfrak r(\mathfrak a)$；
+$\mathfrak a\subseteq\mathfrak b$ 蕴含
+$\mathfrak r(\mathfrak a)\subseteq\mathfrak r(\mathfrak b)$；
+有限个理想之交的根等于这些理想的根之交。
+若 $\varphi$ 为从环 $A'$ 到 $A$ 的同态，则对任一理想 $\mathfrak a\subseteq A$，有
+\[
+ \mathfrak r\bigl(\varphi^{-1}(\mathfrak a)\bigr)
+ =\varphi^{-1}\bigl(\mathfrak r(\mathfrak a)\bigr).
+\]
+一个理想是某个理想的根，当且仅当它是素理想的交。
+理想 $\mathfrak a$ 的根等于包含 $\mathfrak a$ 的素理想中所有\emph{极小}者之交。
+若 $A$ 是诺特环，则这样的极小者只有有限个。
+
+理想 $(0)$ 的根也称为 $A$ 的\emph{幂零根}；它是 $A$ 的所有幂零元组成的集合 $\mathfrak N$。
+若 $\mathfrak N=(0)$，则称环 $A$ 是\emph{约化的}。
+任意环 $A$ 对其幂零根的商环 $A/\mathfrak N$ 都是约化环。
+
+\egapar{1.1.2}
+回忆一下，环 $A$（不一定交换）的\emph{根} $\mathfrak R(A)$，是 $A$ 的所有极大左理想的交，
+也等于所有极大右理想的交。
+$A/\mathfrak R(A)$ 的根为 $(0)$。

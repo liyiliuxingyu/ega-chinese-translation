@@ -1,0 +1,849 @@
+% !TeX program = xelatex
+% BEGIN preamble.tex
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+% END preamble.tex
+\hypersetup{pdftitle={代数几何基础：第0章第1节 分式环},pdfsubject={中文译校第九十一版，原印第11至20页}}
+\begin{document}
+\mainmatter
+\renewcommand{\B}{\mathfrak B}
+\setcounter{chapter}{-1}
+\chapter{预备知识}
+
+% BEGIN chapters/ch0_s1.tex
+\section{分式环}\hypertarget{heading:0:1}{}
+\setcounter{subsection}{-1}
+\subsection{环与代数}\hypertarget{heading:0:1.0}{}
+\src{11—12}
+
+\egapar{1.0.1}
+本专著所考虑的一切环都具有\emph{单位元}。这样的环上的一切模都假定为\emph{酉模}。
+环同态总是假定\emph{将单位元映为单位元}。
+除非明确作出相反说明，环 $A$ 的子环总是假定\emph{包含 $A$ 的单位元}。
+我们主要考虑\emph{交换环}。当不加限定地说到环时，即默认为交换环。
+若 $A$ 是一个不一定交换的环，则除非明确作出相反说明，$A$-模总是指\emph{左模}。
+
+\egapar{1.0.2}
+设 $A,B$ 为两个不一定交换的环，$\varphi\colon A\to B$ 为同态。
+任一左 $B$-模（分别地，右 $B$-模）$M$ 都可以通过规定
+\[
+ a\cdot m=\varphi(a)\cdot m
+ \qquad\text{（分别地， }m\cdot a=m\cdot\varphi(a)\text{）}
+\]
+而赋予左 $A$-模（分别地，右 $A$-模）结构。
+需要区别 $M$ 上的 $A$-模结构与 $B$-模结构时，将如此定义的左（分别地，右）$A$-模记为 $M_{[\varphi]}$。
+因此，若 $L$ 为 $A$-模，则同态 $u\colon L\to M_{[\varphi]}$ 就是一个交换群同态，满足
+\[
+ u(a\cdot x)=\varphi(a)\cdot u(x)\qquad(a\in A,\ x\in L).
+\]
+也称它为一个\emph{$\varphi$-同态} $L\to M$，并称二元组 $(\varphi,u)$
+（或略不严格地说，$u$）为从 $(A,L)$ 到 $(B,M)$ 的\emph{双同态}
+（\textit{di-homomorphisme}）。
+因此，由环 $A$ 及 $A$-模 $L$ 组成的二元组 $(A,L)$ 构成一个以双同态为态射的\emph{范畴}。
+
+\egapar{1.0.3}
+在（\hyperlink{para:0:1.0.2}{1.0.2}）的假设下，若 $\mathfrak I$ 为 $A$ 的左理想（分别地，右理想），
+则以 $B\mathfrak I$（分别地，$\mathfrak I B$）表示由 $\varphi(\mathfrak I)$ 生成的
+$B$ 的左理想 $B\varphi(\mathfrak I)$（分别地，右理想 $\varphi(\mathfrak I)B$）。
+这个理想也是下列左 $B$-模（分别地，右 $B$-模）的典范同态的像
+\[
+ B\otimes_A\mathfrak I\longrightarrow B
+ \qquad\text{（分别地， }\mathfrak I\otimes_A B\longrightarrow B\text{）}.
+\]
+
+\egapar{1.0.4}
+若 $A$ 为交换环，而 $B$ 为不一定交换的环，则在 $B$ 上给定一个\emph{$A$-代数}结构，
+等价于给定一个环同态 $\varphi\colon A\to B$，使得 $\varphi(A)$ 包含在 $B$ 的中心内。
+这时，对 $A$ 的任一理想 $\mathfrak I$，$\mathfrak I B=B\mathfrak I$ 是 $B$ 的双边理想；
+对任一 $B$-模 $M$，$\mathfrak I M$ 是一个 $B$-模，并且等于 $(B\mathfrak I)M$。
+
+\egapar{1.0.5}
+我们不再重述\emph{有限型模}及\emph{有限型交换代数}的概念。
+说 $A$-模 $M$ 是有限型的，就是说存在正合列
+\[
+ A^p\longrightarrow M\longrightarrow0.
+\]
+若一个 $A$-模 $M$ 同构于某个同态 $A^p\to A^q$ 的余核，换言之，若存在正合列
+\[
+ A^p\longrightarrow A^q\longrightarrow M\longrightarrow0,
+\]
+则称 $M$ 具有\emph{有限表示}。
+注意，在\emph{诺特环} $A$ 上，每个有限型 $A$-模都具有有限表示。
+
+回忆一下，若 $A$-代数 $B$ 的每个元素都是某个以 $A$ 中元素为系数的首一多项式在 $B$ 中的根，
+则称 $B$ 在 $A$ 上是\emph{整的}。
+等价地，对 $B$ 的每个元素，$B$ 都有一个包含该元素的子代数，且此子代数作为 $A$-模是\emph{有限型}的。
+当此条件成立且 $B$ 交换时，由 $B$ 的任一有限子集生成的子代数都是有限型 $A$-模。
+因此，交换代数 $B$ 在 $A$ 上既整又有限型，当且仅当 $B$ 是有限型 $A$-模；
+此时也称 $B$ 为\emph{有限整 $A$-代数}，或在不致混淆时简称为\emph{有限 $A$-代数}。
+须注意，这些定义并不要求定义 $A$-代数结构的同态 $A\to B$ 是单射。
+
+\egapar{1.0.6}
+若环中任一有限族非零元素的乘积都非零，则称该环为\emph{整环}。
+等价地说，在这样的环中，$0\ne1$，且两个非零元素的乘积非零。
+环 $A$ 的\emph{素理想}是使 $A/\mathfrak p$ 成为整环的理想 $\mathfrak p$；
+这特别蕴含 $\mathfrak p\ne A$。
+环 $A$ 至少具有一个素理想，当且仅当 $A\ne\{0\}$。
+
+\egapar{1.0.7}
+\emph{局部环}是恰有一个极大理想的环 $A$；这个极大理想就是可逆元集合的补集，
+并包含所有不等于 $A$ 的理想。
+设 $A,B$ 为两个局部环，$\mathfrak m,\mathfrak n$ 分别为其极大理想。
+设 $\varphi\colon A\to B$ 为同态。若
+$\varphi(\mathfrak m)\subseteq\mathfrak n$，或等价地，
+$\varphi^{-1}(\mathfrak n)=\mathfrak m$，则称 $\varphi$ 是\emph{局部同态}。
+通过取商，这样的同态定义了一个从剩余域 $A/\mathfrak m$ 到剩余域 $B/\mathfrak n$ 的单同态。
+两个局部同态的复合仍为局部同态。
+
+\Needspace{8\baselineskip}
+\subsection{理想的根；环的幂零根与根}\hypertarget{heading:0:1.1}{}
+\src{12}
+
+\egapar{1.1.1}
+设 $\mathfrak a$ 为环 $A$ 的理想。
+$\mathfrak a$ 的\emph{根}记为 $\mathfrak r(\mathfrak a)$，是由满足
+“至少存在一个整数 $n>0$ 使 $x^n\in\mathfrak a$”的所有元素 $x\in A$ 组成的集合。
+它是包含 $\mathfrak a$ 的理想。
+有 $\mathfrak r(\mathfrak r(\mathfrak a))=\mathfrak r(\mathfrak a)$；
+$\mathfrak a\subseteq\mathfrak b$ 蕴含
+$\mathfrak r(\mathfrak a)\subseteq\mathfrak r(\mathfrak b)$；
+有限个理想之交的根等于这些理想的根之交。
+若 $\varphi$ 为从环 $A'$ 到 $A$ 的同态，则对任一理想 $\mathfrak a\subseteq A$，有
+\[
+ \mathfrak r\bigl(\varphi^{-1}(\mathfrak a)\bigr)
+ =\varphi^{-1}\bigl(\mathfrak r(\mathfrak a)\bigr).
+\]
+一个理想是某个理想的根，当且仅当它是素理想的交。
+理想 $\mathfrak a$ 的根等于包含 $\mathfrak a$ 的素理想中所有\emph{极小}者之交。
+若 $A$ 是诺特环，则这样的极小者只有有限个。
+
+理想 $(0)$ 的根也称为 $A$ 的\emph{幂零根}；它是 $A$ 的所有幂零元组成的集合 $\mathfrak N$。
+若 $\mathfrak N=(0)$，则称环 $A$ 是\emph{约化的}。
+任意环 $A$ 对其幂零根的商环 $A/\mathfrak N$ 都是约化环。
+
+\egapar{1.1.2}
+回忆一下，环 $A$（不一定交换）的\emph{根} $\mathfrak R(A)$，是 $A$ 的所有极大左理想的交，
+也等于所有极大右理想的交。
+$A/\mathfrak R(A)$ 的根为 $(0)$。
+
+\subsection{分式模与分式环}\hypertarget{heading:0:1.2}{}
+\src{13—14}
+
+\egapar{1.2.1}
+若环 $A$ 的子集 $S$ 满足 $1\in S$，且 $S$ 中任意两个元素的乘积仍在 $S$ 中，
+则称 $S$ 是\emph{乘法子集}。
+对后文最重要的有以下两个例子。
+$1^\circ$，某个元素 $f\in A$ 的所有幂 $f^n$（$n\ge0$）组成的集合 $S_f$；
+$2^\circ$，$A$ 的一个\emph{素理想} $\mathfrak p$ 的补集 $A\setminus\mathfrak p$。
+
+\egapar{1.2.2}
+设 $S$ 为环 $A$ 的乘法子集，$M$ 为 $A$-模。
+在集合 $M\times S$ 中，规定二元组 $(m_1,s_1)$ 与 $(m_2,s_2)$ 之间的关系为
+\[
+ \text{“存在 }s\in S\text{，使得 }s(s_1m_2-s_2m_1)=0\text{”}.
+\]
+这是一个等价关系。
+以 $S^{-1}M$ 表示 $M\times S$ 对此关系的商集，以 $m/s$ 表示二元组 $(m,s)$ 在 $S^{-1}M$ 中的典范像；
+称映射 $i_M^S\colon m\mapsto m/1$（也记为 $i^S$）为从 $M$ 到 $S^{-1}M$ 的\emph{典范映射}。
+这个映射通常既不是单射也不是满射；其核由那些满足 $sm=0$（对某个 $s\in S$）的 $m\in M$ 组成。
+
+在 $S^{-1}M$ 中，通过规定
+\[
+ \frac{m_1}{s_1}+\frac{m_2}{s_2}
+ =\frac{s_2m_1+s_1m_2}{s_1s_2}
+\]
+定义加法群运算；可以验证，这与所考虑的 $S^{-1}M$ 中元素的表达方式无关。
+在 $S^{-1}A$ 上，再通过
+\[
+ \frac{a_1}{s_1}\frac{a_2}{s_2}=\frac{a_1a_2}{s_1s_2}
+\]
+定义乘法。最后，在 $S^{-1}M$ 上以 $S^{-1}A$ 为算子集合，通过
+\[
+ \frac a s\frac m{s'}=\frac{am}{ss'}
+\]
+定义外部运算。
+于是可以验证，$S^{-1}A$ 被赋予一个环结构，称为 $A$ 的\emph{以 $S$ 中元素为分母的分式环}；
+$S^{-1}M$ 被赋予一个 $S^{-1}A$-模结构，称为 $M$ 的\emph{以 $S$ 中元素为分母的分式模}。
+对每个 $s\in S$，$s/1$ 在 $S^{-1}A$ 中可逆，其逆元为 $1/s$。
+典范映射 $i_A^S$ 是环同态，$i_M^S$ 是 $A$-模同态；
+这里借助同态 $i_A^S\colon A\to S^{-1}A$ 将 $S^{-1}M$ 看作 $A$-模。
+
+\egapar{1.2.3}
+若对某个 $f\in A$ 有 $S_f=\{f^n\}_{n\ge0}$，则将 $S_f^{-1}A,S_f^{-1}M$ 分别记为 $A_f,M_f$。
+把 $A_f$ 看作 $A$ 上的代数时，也可以写成 $A_f=A[1/f]$。
+$A_f$ 同构于商代数 $A[T]/(fT-1)A[T]$。
+当 $f=1$ 时，$A_f,M_f$ 分别典范地等同于 $A,M$；若 $f$ 是幂零元，则 $A_f,M_f$ 均为零。
+
+当 $S=A\setminus\mathfrak p$，其中 $\mathfrak p$ 为 $A$ 的素理想时，
+将 $S^{-1}A,S^{-1}M$ 分别记为 $A_{\mathfrak p},M_{\mathfrak p}$。
+$A_{\mathfrak p}$ 是\emph{局部环}，其极大理想 $\mathfrak q$ 由 $i_A^S(\mathfrak p)$ 生成，且
+$(i_A^S)^{-1}(\mathfrak q)=\mathfrak p$。
+通过取商，$i_A^S$ 给出从整环 $A/\mathfrak p$ 到域 $A_{\mathfrak p}/\mathfrak q$ 的单同态；
+后者等同于 $A/\mathfrak p$ 的分式域。
+
+\egapar{1.2.4}
+分式环 $S^{-1}A$ 连同典范同态 $i_A^S$ 是一个\emph{泛映射问题}的解：
+凡是从 $A$ 到环 $B$ 的同态 $u$，只要 $u(S)$ 中的元素在 $B$ 中均\emph{可逆}，就唯一地分解为
+\[
+ u\colon A\xrightarrow[i_A^S]{}S^{-1}A\xrightarrow[u^*]{}B,
+\]
+其中 $u^*$ 为环同态。
+在相同假设下，设 $M$ 为 $A$-模，$N$ 为 $B$-模，$v\colon M\to N$ 为 $A$-模同态；
+这里使用 $u\colon A\to B$ 在 $N$ 上诱导的 $A$-模结构。\transnote{
+原版第 14 页括号内印作“由 $u\colon A\to B$ 定义的 $N$ 上的 $B$-模结构”。
+结合本句的“$A$-模同态”以及（\hyperlink{para:0:1.0.2}{1.0.2}），此处应为限制标量所得的 $A$-模结构，译文据此作了明示的记号校订。}
+则 $v$ 唯一地分解为
+\[
+ v\colon M\xrightarrow[i_M^S]{}S^{-1}M\xrightarrow[v^*]{}N,
+\]
+其中 $v^*$ 是 $S^{-1}A$-模同态；$N$ 上的 $S^{-1}A$-模结构由 $u^*$ 给定。
+
+\egapar{1.2.5}
+将元素 $(a/s)\otimes m$ 映为 $(am)/s$，就定义了一个 $S^{-1}A$-模的典范同构
+\[
+ S^{-1}A\otimes_A M\xrightarrow{\sim}S^{-1}M.
+\]
+其逆同构将 $m/s$ 映为 $(1/s)\otimes m$。
+
+\egapar{1.2.6}
+对 $S^{-1}A$ 的每个理想 $\mathfrak a'$，$\mathfrak a=(i_A^S)^{-1}(\mathfrak a')$ 是 $A$ 的理想，
+且 $\mathfrak a'$ 是 $S^{-1}A$ 中由 $i_A^S(\mathfrak a)$ 生成的理想，它等同于 $S^{-1}\mathfrak a$（\hyperlink{para:0:1.3.2}{1.3.2}）。
+映射 $\mathfrak p'\mapsto(i_A^S)^{-1}(\mathfrak p')$ 是从 $S^{-1}A$ 的\emph{素理想}集合到
+$A$ 中满足 $\mathfrak p\cap S=\varnothing$ 的素理想集合的序同构。
+此外，这时局部环 $A_{\mathfrak p}$ 与 $(S^{-1}A)_{S^{-1}\mathfrak p}$ 典范同构（\hyperlink{para:0:1.5.1}{1.5.1}）。
+
+\egapar{1.2.7}
+若 $A$ 为\emph{整环}，以 $K$ 表示其分式域，则对每个不含 $0$ 的乘法子集 $S$，
+典范映射 $i_A^S\colon A\to S^{-1}A$ 都是单射；
+于是 $S^{-1}A$ 典范地等同于 $K$ 的一个包含 $A$ 的子环。
+特别地，对 $A$ 的任一素理想 $\mathfrak p$，$A_{\mathfrak p}$ 是包含 $A$ 的局部环，
+其极大理想为 $\mathfrak pA_{\mathfrak p}$，并有 $\mathfrak pA_{\mathfrak p}\cap A=\mathfrak p$。
+
+\egapar{1.2.8}
+若 $A$ 是\emph{约化环}（\hyperlink{para:0:1.1.1}{1.1.1}），则 $S^{-1}A$ 也约化。
+事实上，若 $x\in A,s\in S$ 且 $(x/s)^n=0$，则存在 $s'\in S$ 使 $s'x^n=0$，
+从而 $(s'x)^n=0$。由假设得 $s'x=0$，所以 $x/s=0$。
+
+\subsection{函子性质}\hypertarget{heading:0:1.3}{}
+\src{14—15}
+
+\egapar{1.3.1}
+设 $M,N$ 为两个 $A$-模，$u\colon M\to N$ 为 $A$-同态。
+若 $S$ 为 $A$ 的乘法子集，则由
+\[
+ (S^{-1}u)(m/s)=u(m)/s
+\]
+定义一个 $S^{-1}A$-同态 $S^{-1}M\to S^{-1}N$，记为 $S^{-1}u$。
+若将 $S^{-1}M,S^{-1}N$ 分别典范地等同于 $S^{-1}A\otimes_A M,S^{-1}A\otimes_A N$（\hyperlink{para:0:1.2.5}{1.2.5}），
+则 $S^{-1}u$ 等同于 $1\otimes u$。
+若 $P$ 为第三个 $A$-模，$v\colon N\to P$ 为 $A$-同态，则
+\[
+ S^{-1}(v\circ u)=(S^{-1}v)\circ(S^{-1}u).
+\]
+换言之，在固定 $A,S$ 时，$S^{-1}M$ 是关于 $M$ 的\emph{协变函子}，
+从 $A$-模范畴取值于 $S^{-1}A$-模范畴。
+
+\egapar{1.3.2}
+函子 $S^{-1}M$ 是\emph{正合的}。换言之，若列
+\[
+ M\xrightarrow{u}N\xrightarrow{v}P
+\]
+正合，则列
+\[
+ S^{-1}M\xrightarrow{S^{-1}u}S^{-1}N\xrightarrow{S^{-1}v}S^{-1}P
+\]
+也正合。
+特别地，若 $u\colon M\to N$ 为单射（分别地，满射），则 $S^{-1}u$ 也为单射（分别地，满射）。
+若 $N,P$ 是 $M$ 的两个子模，则 $S^{-1}N,S^{-1}P$ 典范地等同于 $S^{-1}M$ 的子模，且有
+\[
+ \begin{aligned}
+ S^{-1}(N+P)&=S^{-1}N+S^{-1}P,\\
+ S^{-1}(N\cap P)&=(S^{-1}N)\cap(S^{-1}P).
+ \end{aligned}
+\]
+
+\egapar{1.3.3}
+设 $(M_\alpha,\varphi_{\beta\alpha})$ 为 $A$-模的一个归纳系，
+则 $(S^{-1}M_\alpha,S^{-1}\varphi_{\beta\alpha})$ 是 $S^{-1}A$-模的归纳系。
+将 $S^{-1}M_\alpha$ 及 $S^{-1}\varphi_{\beta\alpha}$ 写为张量积（\hyperlink{para:0:1.2.5}{1.2.5}、\hyperlink{para:0:1.3.1}{1.3.1}），
+由张量积运算与归纳极限可交换，得到典范同构
+\[
+ S^{-1}\bigl(\ilim M_\alpha\bigr)\xrightarrow{\sim}\ilim S^{-1}M_\alpha.
+\]
+也就是说，关于 $M$ 的函子 $S^{-1}M$ \emph{与归纳极限可交换}。
+
+\egapar{1.3.4}
+设 $M,N$ 为两个 $A$-模。存在一个关于 $M,N$ 都具有\emph{函子性}的典范同构
+\[
+ (S^{-1}M)\otimes_{S^{-1}A}(S^{-1}N)
+ \xrightarrow{\sim}S^{-1}(M\otimes_A N),
+\]
+它将 $(m/s)\otimes(n/t)$ 映为 $(m\otimes n)/(st)$。
+
+\egapar{1.3.5}
+同样，有一个关于 $M,N$ 都具有\emph{函子性}的同态
+\[
+ S^{-1}\Hom_A(M,N)\longrightarrow
+ \Hom_{S^{-1}A}(S^{-1}M,S^{-1}N),
+\]
+将 $u/s$ 映为同态 $m/t\mapsto u(m)/(st)$。
+当 $M$ 具有\emph{有限表示}时，上述同态是\emph{同构}。
+当 $M$ 形如 $A^r$ 时，这一点是显然的。从正合列
+$A^p\to A^q\to M\to0$ 出发，利用函子 $S^{-1}M$ 的正合性以及函子
+$\Hom_A(M,N)$ 关于 $M$ 的左正合性，即可由此过渡到一般情形。
+注意，当 $A$ 是\emph{诺特环}而 $A$-模 $M$ 为\emph{有限型}时，$M$ 总具有有限表示。
+
+\subsection{乘法子集的变换}\hypertarget{heading:0:1.4}{}
+\src{15—17}
+
+\egapar{1.4.1}
+设 $S,T$ 为环 $A$ 的两个乘法子集，且 $S\subseteq T$。
+存在一个典范同态 $\rho_A^{T,S}$（或简记为 $\rho^{T,S}$）从 $S^{-1}A$ 到 $T^{-1}A$，
+将 $S^{-1}A$ 中记为 $a/s$ 的元素映为 $T^{-1}A$ 中记为 $a/s$ 的元素。于是有
+$i_A^T=\rho_A^{T,S}\circ i_A^S$。
+对任一 $A$-模 $M$，同样存在一个 $S^{-1}A$-线性映射 $S^{-1}M\to T^{-1}M$
+（这里借助同态 $\rho_A^{T,S}$ 将 $T^{-1}M$ 看作 $S^{-1}A$-模），
+它将 $S^{-1}M$ 中的 $m/s$ 映为 $T^{-1}M$ 中的 $m/s$。
+这个映射记为 $\rho_M^{T,S}$，或简记为 $\rho^{T,S}$，并且仍有
+$i_M^T=\rho_M^{T,S}\circ i_M^S$。
+在（\hyperlink{para:0:1.2.5}{1.2.5}）的典范等同下，$\rho_M^{T,S}$ 等同于 $\rho_A^{T,S}\otimes1$。
+同态 $\rho_M^{T,S}$ 是从函子 $S^{-1}M$ 到函子 $T^{-1}M$ 的\mbox{\emph{函子态射}}（或称自然变换）。
+换言之，对任一同态 $u\colon M\to N$，下图交换。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{-1}M \arrow[r,"S^{-1}u"] \arrow[d,"\rho_M^{T,S}"'] & S^{-1}N \arrow[d,"\rho_N^{T,S}"]\\
+T^{-1}M \arrow[r,"T^{-1}u"'] & T^{-1}N
+\end{tikzcd}
+\]
+还须注意，$T^{-1}u$ 完全由 $S^{-1}u$ 决定，因为对 $m\in M,t\in T$，有
+\[
+ (T^{-1}u)(m/t)=(t/1)^{-1}\rho^{T,S}\bigl((S^{-1}u)(m/1)\bigr).
+\]
+
+\egapar{1.4.2}
+沿用上述记号。对两个 $A$-模 $M,N$，下列两个图交换（参阅（\hyperlink{para:0:1.3.4}{1.3.4}）和（\hyperlink{para:0:1.3.5}{1.3.5}））。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+(S^{-1}M)\otimes_{S^{-1}A}(S^{-1}N) \arrow[r,"\sim"] \arrow[d] & S^{-1}(M\otimes_A N) \arrow[d]\\
+(T^{-1}M)\otimes_{T^{-1}A}(T^{-1}N) \arrow[r,"\sim"'] & T^{-1}(M\otimes_A N)
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S^{-1}\Hom_A(M,N) \arrow[r] \arrow[d] & \Hom_{S^{-1}A}(S^{-1}M,S^{-1}N) \arrow[d]\\
+T^{-1}\Hom_A(M,N) \arrow[r] & \Hom_{T^{-1}A}(T^{-1}M,T^{-1}N)
+\end{tikzcd}
+\]
+
+\egapar{1.4.3}
+在一个重要的情形中，即当 $T$ 中每个元素都是 $S$ 中某个元素的因子时，同态 $\rho^{T,S}$ 是\emph{双射}。
+这时通过 $\rho^{T,S}$ 将模 $S^{-1}M$ 与 $T^{-1}M$ 等同。
+若 $S$ 中元素在 $A$ 中的任一因子都属于 $S$，则称 $S$ 是\emph{饱和的}。
+将 $S$ 换成其所有元素的所有因子组成的集合 $T$，这个集合既是乘法子集又是饱和的，
+便知如有需要，总可以只考虑 $S$ 饱和时的分式模 $S^{-1}M$。
+
+\egapar{1.4.4}
+若 $S,T,U$ 为 $A$ 的三个乘法子集，且 $S\subseteq T\subseteq U$，则
+\[
+ \rho^{U,S}=\rho^{U,T}\circ\rho^{T,S}.
+\]
+
+\egapar{1.4.5}
+考虑 $A$ 的乘法子集组成的一个\emph{滤过递增族} $(S_\alpha)$。以 $\alpha\le\beta$ 表示
+$S_\alpha\subseteq S_\beta$。令 $S=\bigcup_\alpha S_\alpha$，这是一个乘法子集。
+当 $\alpha\le\beta$ 时，置 $\rho_{\beta\alpha}=\rho_A^{S_\beta,S_\alpha}$。
+由（\hyperlink{para:0:1.4.4}{1.4.4}），同态 $\rho_{\beta\alpha}$ 定义了一个环 $A'$，它是环的归纳系
+$(S_\alpha^{-1}A,\rho_{\beta\alpha})$ 的\emph{归纳极限}。
+以 $\rho_\alpha$ 表示典范映射 $S_\alpha^{-1}A\to A'$，并置
+$\varphi_\alpha=\rho_A^{S,S_\alpha}$。
+
+
+\Needspace{9\baselineskip}
+由（\hyperlink{para:0:1.4.4}{1.4.4}），对 $\alpha\le\beta$ 有
+$\varphi_\alpha=\varphi_\beta\circ\rho_{\beta\alpha}$，故可以唯一定义同态
+\mbox{$\varphi\colon A'\to S^{-1}A$，使下图交换。}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+& S_\alpha^{-1}A \arrow[d,"\rho_{\beta\alpha}"] \arrow[ddl,"\rho_\alpha"',bend right=12] \arrow[ddr,"\varphi_\alpha",bend left=12] &\\
+& S_\beta^{-1}A \arrow[dl,"\rho_\beta"] \arrow[dr,"\varphi_\beta"'] &\\
+A' \arrow[rr,"\varphi"'] && S^{-1}A
+\end{tikzcd}
+\qquad(\alpha\le\beta)
+\]
+事实上，$\varphi$ 是\emph{同构}。由构造立即可知它是满射。
+另一方面，若 $\rho_\alpha(a/s_\alpha)\in A'$ 满足
+$\varphi(\rho_\alpha(a/s_\alpha))=0$，则 $a/s_\alpha=0$ 在 $S^{-1}A$ 中成立，
+即存在 $s\in S$ 使 $sa=0$。
+但存在 $\beta\ge\alpha$ 使 $s\in S_\beta$，于是
+\[
+ \rho_\alpha\left(\frac{a}{s_\alpha}\right)=\rho_\beta\left(\frac{sa}{ss_\alpha}\right)=0,
+\]
+故 $\varphi$ 也是单射。
+$A$-模 $M$ 的情形同样处理，由此得到典范同构
+\[
+ \begin{aligned}
+ \ilim S_\alpha^{-1}A&\xrightarrow{\sim}(\ilim S_\alpha)^{-1}A,\\
+ \ilim S_\alpha^{-1}M&\xrightarrow{\sim}(\ilim S_\alpha)^{-1}M,
+ \end{aligned}
+\]
+第二个同构关于 $M$ 具有\emph{函子性}。
+
+\egapar{1.4.6}
+设 $S_1,S_2$ 为 $A$ 的两个乘法子集，则 $S_1S_2$ 也是 $A$ 的乘法子集。
+以 $S'_2$ 表示 $S_2$ 在环 $S_1^{-1}A$ 中的典范像，它是这个环的乘法子集。
+对任一 $A$-模 $M$，此时存在函子性同构
+\[
+ (S'_2)^{-1}(S_1^{-1}M)\xrightarrow{\sim}(S_1S_2)^{-1}M,
+\]
+将 $(m/s_1)/(s_2/1)$ 映为 $m/(s_1s_2)$。
+
+\subsection{环的变换}\hypertarget{heading:0:1.5}{}
+\src{17—19}
+
+\egapar{1.5.1}
+设 $A,A'$ 为两个环，$\varphi\colon A'\to A$ 为同态，
+$S,S'$ 分别为 $A,A'$ 的乘法子集，且 $\varphi(S')\subseteq S$。
+由（\hyperlink{para:0:1.2.4}{1.2.4}），复合同态 $A'\xrightarrow{\varphi}A\to S^{-1}A$ 分解为
+\[
+ A'\longrightarrow S'^{-1}A'\xrightarrow{\varphi^{S'}}S^{-1}A;
+\]
+有 $\varphi^{S'}(a'/s')=\varphi(a')/\varphi(s')$。
+若 $A=\varphi(A')$ 且 $S=\varphi(S')$，则 $\varphi^{S'}$ 是\emph{满射}。
+若 $A'=A$ 且 $\varphi$ 为恒等映射，则 $\varphi^{S'}$ 就是（\hyperlink{para:0:1.4.1}{1.4.1}）中定义的同态 $\rho_A^{S,S'}$。
+
+\egapar{1.5.2}
+在（\hyperlink{para:0:1.5.1}{1.5.1}）的假设下，设 $M$ 为 $A$-模。
+存在 $S'^{-1}A'$-模的典范函子性同态
+\[
+ \sigma\colon S'^{-1}(M_{[\varphi]})\longrightarrow
+ (S^{-1}M)_{[\varphi^{S'}]},
+\]
+它将 $S'^{-1}(M_{[\varphi]})$ 的每个元素 $m/s'$ 映为
+$(S^{-1}M)_{[\varphi^{S'}]}$ 中的 $m/\varphi(s')$。
+立即可以验证，这一定义与所考虑元素的表达式 $m/s'$ 无关。
+当 $S=\varphi(S')$ 时，同态 $\sigma$ 是\emph{双射}。
+当 $A'=A$ 且 $\varphi$ 为恒等映射时，$\sigma$ 就是（\hyperlink{para:0:1.4.1}{1.4.1}）中定义的同态 $\rho_M^{S,S'}$。
+
+特别取 $M=A$ 时，同态 $\varphi$ 在 $A$ 上定义一个 $A'$-代数结构。
+这时 $S'^{-1}(A_{[\varphi]})$ 带有环结构，借此环结构，它与 $(\varphi(S'))^{-1}A$ 等同。
+同态 $\sigma\colon S'^{-1}(A_{[\varphi]})\to S^{-1}A$ 是 $S'^{-1}A'$-代数同态。
+
+\egapar{1.5.3}
+设 $M,N$ 为两个 $A$-模。
+复合（\hyperlink{para:0:1.3.4}{1.3.4}）与（\hyperlink{para:0:1.5.2}{1.5.2}）中定义的同态，得到同态
+\[
+ \bigl((S^{-1}M)\otimes_{S^{-1}A}(S^{-1}N)\bigr)_{[\varphi^{S'}]}
+ \longleftarrow S'^{-1}\bigl((M\otimes_A N)_{[\varphi]}\bigr),
+\]
+当 $\varphi(S')=S$ 时它是同构。
+同样，复合（\hyperlink{para:0:1.3.5}{1.3.5}）与（\hyperlink{para:0:1.5.2}{1.5.2}）中的同态，得到同态
+\[
+ \begin{split}
+ S'^{-1}\bigl((\Hom_A(M,N))_{[\varphi]}\bigr)
+ \longrightarrow{}&\bigl(\Hom_{S^{-1}A}(S^{-1}M,S^{-1}N)\bigr)_{[\varphi^{S'}]},
+ \end{split}
+\]
+当 $\varphi(S')=S$ 且 $M$ 具有有限表示时，它是同构。
+
+\egapar{1.5.4}
+现在考虑一个 $A'$-模 $N'$，并构造张量积 $N'\otimes_{A'}A_{[\varphi]}$。
+通过规定 $a\cdot(n'\otimes b)=n'\otimes(ab)$，可将它看作 $A$-模。
+存在 $S^{-1}A$-模的函子性同构
+\[
+ \tau\colon (S'^{-1}N')\otimes_{S'^{-1}A'}(S^{-1}A)_{[\varphi^{S'}]}
+ \xrightarrow{\sim} S^{-1}(N'\otimes_{A'}A_{[\varphi]}),
+\]
+% 原印第18页续（1.5.4）
+它将 $(n'/s')\otimes(a/s)$ 映为 $(n'\otimes a)/(\varphi(s')s)$。
+事实上，可分别验证，把 $n'/s'$ 或 $a/s$ 换成同一元素的另一表达式时，
+$(n'\otimes a)/(\varphi(s')s)$ 不变。
+另一方面，令 $(n'\otimes a)/s$ 映到 $(n'/1)\otimes(a/s)$，就可定义 $\tau$ 的逆同态。
+这里用到的事实是，
+$S^{-1}(N'\otimes_{A'}A_{[\varphi]})$ 典范同构于
+$(N'\otimes_{A'}A_{[\varphi]})\otimes_A S^{-1}A$（\hyperlink{para:0:1.2.5}{1.2.5}），
+因而也典范同构于 $N'\otimes_{A'}(S^{-1}A)_{[\psi]}$，
+其中 $\psi$ 表示从 $A'$ 到 $S^{-1}A$ 的复合同态 $a'\mapsto\varphi(a')/1$。
+
+\egapar{1.5.5}
+若 $M',N'$ 为两个 $A'$-模，则复合（\hyperlink{para:0:1.3.4}{1.3.4}）与（\hyperlink{para:0:1.5.4}{1.5.4}）的同构，得到同构
+\[
+ \begin{split}
+ S'^{-1}M'\otimes_{S'^{-1}A'}S'^{-1}N'\otimes_{S'^{-1}A'}S^{-1}A
+ \xrightarrow{\sim}{}&
+ S^{-1}(M'\otimes_{A'}N'\otimes_{A'}A).
+ \end{split}
+\]
+同样，若 $M'$ 具有有限表示，则由（\hyperlink{para:0:1.3.5}{1.3.5}）及（\hyperlink{para:0:1.5.4}{1.5.4}）得到同构
+\[
+ \begin{split}
+ \Hom_{S'^{-1}A'}(S'^{-1}M',S'^{-1}N')\otimes_{S'^{-1}A'}S^{-1}A
+ \xrightarrow{\sim}{}& S^{-1}\bigl(\Hom_{A'}(M',N')\otimes_{A'}A\bigr).
+ \end{split}
+\]
+
+\egapar{1.5.6}
+在（\hyperlink{para:0:1.5.1}{1.5.1}）的假设下，设 $T,T'$ 分别为 $A,A'$ 的另一个乘法子集，
+且 $S\subseteq T$、$S'\subseteq T'$、$\varphi(T')\subseteq T$。
+于是有如下交换图。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ S'^{-1}A' \arrow[r,"\varphi^{S'}"] \arrow[d,"\rho^{T',S'}"'] & S^{-1}A \arrow[d,"\rho^{T,S}"]\\
+ T'^{-1}A' \arrow[r,"\varphi^{T'}"'] & T^{-1}A.
+\end{tikzcd}
+\]
+若 $M$ 为 $A$-模，则有如下交换图。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ S'^{-1}(M_{[\varphi]}) \arrow[r,"\sigma"] \arrow[d,"\rho^{T',S'}"'] & (S^{-1}M)_{[\varphi^{S'}]} \arrow[d,"\rho^{T,S}"]\\
+ T'^{-1}(M_{[\varphi]}) \arrow[r,"\sigma"'] & (T^{-1}M)_{[\varphi^{T'}]}.
+\end{tikzcd}
+\]
+最后，若 $N'$ 为 $A'$-模，则有如下交换图。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ (S'^{-1}N')\otimes_{S'^{-1}A'}(S^{-1}A)_{[\varphi^{S'}]}
+ \arrow[r,"{\overset{\tau}{\sim}}"] \arrow[d]
+ & S^{-1}(N'\otimes_{A'}A_{[\varphi]}) \arrow[d,"\rho^{T,S}"]\\
+ (T'^{-1}N')\otimes_{T'^{-1}A'}(T^{-1}A)_{[\varphi^{T'}]}
+ \arrow[r,"\sim","\tau"'] & T^{-1}(N'\otimes_{A'}A_{[\varphi]}).
+\end{tikzcd}
+\]
+其中左侧竖箭头由在 $S'^{-1}N'$ 上应用 $\rho_{N'}^{T',S'}$，
+并在 $S^{-1}A$ 上应用 $\rho_A^{T,S}$ 得到。
+
+% 原印第19页
+\egapar{1.5.7}
+设 $A''$ 为第三个环，$\varphi'\colon A''\to A'$ 为环同态，
+$S''$ 为 $A''$ 的乘法子集，且 $\varphi'(S'')\subseteq S'$。
+置 $\varphi''=\varphi\circ\varphi'$，则有
+\[
+ (\varphi'')^{S''}=\varphi^{S'}\circ(\varphi')^{S''}.
+\]
+设 $M$ 为 $A$-模，显然有 $M_{[\varphi'']}=(M_{[\varphi]})_{[\varphi']}$。
+若同态 $\sigma',\sigma''$ 分别由 $\varphi',\varphi''$ 定义，其定义方式与（\hyperlink{para:0:1.5.2}{1.5.2}）中从 $\varphi$ 定义 $\sigma$ 相同，
+则有传递公式
+\[
+ \sigma''=\sigma\circ\sigma'.
+\]
+最后，设 $N''$ 为 $A''$-模。
+$A$-模 $N''\otimes_{A''}A_{[\varphi'']}$ 典范地等同于
+$(N''\otimes_{A''}A'_{[\varphi']})\otimes_{A'}A_{[\varphi]}$。
+同样，$S^{-1}A$-模
+\[
+ (S''^{-1}N'')\otimes_{S''^{-1}A''}(S^{-1}A)_{[(\varphi'')^{S''}]}
+\]
+典范地等同于
+\[
+ \bigl((S''^{-1}N'')\otimes_{S''^{-1}A''}
+       (S'^{-1}A')_{[(\varphi')^{S''}]}\bigr)
+       \otimes_{S'^{-1}A'}(S^{-1}A)_{[\varphi^{S'}]}.
+\]
+在这些等同之下，若同构 $\tau',\tau''$ 分别由 $\varphi',\varphi''$ 定义，其方式与（\hyperlink{para:0:1.5.4}{1.5.4}）中
+从 $\varphi$ 定义 $\tau$ 相同，则有传递公式
+\[
+ \tau''=\tau\circ(\tau'\otimes1).
+\]
+
+\egapar{1.5.8}
+设 $A$ 为环 $B$ 的子环。
+对 $A$ 的每个\emph{极小}素理想 $\mathfrak p$，都存在 $B$ 的一个\emph{极小}素理想 $\mathfrak q$，
+使得 $\mathfrak p=A\cap\mathfrak q$。
+事实上，$A_{\mathfrak p}$ 是 $B_{\mathfrak p}$ 的子环（\hyperlink{para:0:1.3.2}{1.3.2}），并且 $A_{\mathfrak p}$ \emph{只有一个}素理想
+$\mathfrak p'$（\hyperlink{para:0:1.2.6}{1.2.6}）。
+由于 $B_{\mathfrak p}$ 非零，它至少有一个素理想 $\mathfrak q'$，
+且必有 $\mathfrak q'\cap A_{\mathfrak p}=\mathfrak p'$。
+于是，$\mathfrak q'$ 在 $B$ 中的逆像是一个满足
+$\mathfrak q_1\cap A=\mathfrak p$ 的素理想 $\mathfrak q_1$。
+因此，对 $B$ 中包含在 $\mathfrak q_1$ 内的每个极小素理想 $\mathfrak q$，当然也有
+$\mathfrak q\cap A=\mathfrak p$。
+
+\subsection{将模 \texorpdfstring{$M_f$}{Mf} 等同于一个归纳极限}\hypertarget{heading:0:1.6}{}
+\src{19—20}
+
+\egapar{1.6.1}
+设 $M$ 为 $A$-模，$f$ 为 $A$ 的元素。
+考虑一个 $A$-模序列 $(M_n)$，其中每个模都等于 $M$。
+对每对整数 $m\le n$，令 $\varphi_{nm}\colon M_m\to M_n$ 为同态
+$z\mapsto f^{n-m}z$。
+立即可见，$((M_n),(\varphi_{nm}))$ 是一个 $A$-模\emph{归纳系}。
+以 $N=\ilim M_n$ 表示其归纳极限。
+我们将定义一个从 $N$ 到 $M_f$ 的典范 $A$-同构，它具有\emph{函子性}。
+
+为此，注意到对每个 $n$，$\theta_n\colon z\mapsto z/f^n$ 是从 $M=M_n$ 到 $M_f$ 的 $A$-同态，\transnote{原印第19页等号右边 $M$ 的下标印迹较淡。据下文的 $M_n\to N$ 和 $\theta_n=\theta\circ\varphi_n$，此处读作 $n$。}
+并且由定义，当 $m\le n$ 时有 $\theta_n\circ\varphi_{nm}=\theta_m$。
+因此存在 $A$-同态 $\theta\colon N\to M_f$，使得对每个 $n$ 有
+$\theta_n=\theta\circ\varphi_n$，其中 $\varphi_n$ 为典范同态 $M_n\to N$。
+按假设，对 $M_f$ 的每个元素，至少存在一个 $n$，使该元素可写成 $z/f^n$ 的形式。故 $\theta$ 显然是满射。
+另一方面，若 $\theta(\varphi_n(z))=0$，即 $z/f^n=0$，
+则存在整数 $k>0$ 使 $f^kz=0$，从而 $\varphi_{n+k,n}(z)=0$，故 $\varphi_n(z)=0$。
+因此可以通过 $\theta$ 将 $M_f$ 与 $\ilim M_n$ 等同。
+
+\egapar{1.6.2}
+现在将 $M_n,\varphi_{nm},\varphi_n$ 分别记为 $M_{f,n},\varphi^f_{nm},\varphi^f_n$。
+设 $g$ 为 $A$ 的另一个元素。
+由于 $f^n$ 整除 $f^ng^n$，有函子性同态
+\[
+ \rho_{fg,f}\colon M_f\longrightarrow M_{fg}
+ \qquad\text{（\hyperlink{para:0:1.4.1}{1.4.1}、\hyperlink{para:0:1.4.3}{1.4.3}）。}
+\]
+% 原印第20页起，续（1.6.2）。
+若分别将 $M_f,M_{fg}$ 等同于 $\ilim M_{f,n},\ilim M_{fg,n}$，
+则 $\rho_{fg,f}$ 等同于由
+\[
+ \rho^n_{fg,f}\colon M_{f,n}\longrightarrow M_{fg,n},
+ \qquad \rho^n_{fg,f}(z)=g^nz
+\]
+定义的各映射的\emph{归纳极限}。
+事实上，这由下图的交换性立即得出。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ M_{f,n} \arrow[r,"\rho^n_{fg,f}"] \arrow[d,"\varphi^f_n"']
+ & M_{fg,n} \arrow[d,"\varphi^{fg}_n"]\\
+ M_f \arrow[r,"\rho_{fg,f}"] & M_{fg}
+\end{tikzcd}
+\]
+
+\subsection{模的支集}\hypertarget{heading:0:1.7}{}
+\src{20}
+
+\egapar{1.7.1}
+给定 $A$-模 $M$，称 $A$ 中所有满足 $M_{\mathfrak p}\ne0$ 的素理想 $\mathfrak p$ 组成的集合为
+$M$ 的\emph{支集}，记为 $\Supp(M)$。
+$M=0$ 当且仅当 $\Supp(M)=\varnothing$。
+这是因为，若对所有 $\mathfrak p$ 都有 $M_{\mathfrak p}=0$，
+则每个元素 $x\in M$ 的零化理想都不能包含在 $A$ 的任何素理想中，因而等于整个 $A$。
+
+\egapar{1.7.2}
+若 $0\to N\to M\to P\to0$ 为 $A$-模的正合列，则
+\[
+ \Supp(M)=\Supp(N)\cup\Supp(P).
+\]
+因为对 $A$ 的每个素理想 $\mathfrak p$，列
+$0\to N_{\mathfrak p}\to M_{\mathfrak p}\to P_{\mathfrak p}\to0$ 正合（\hyperlink{para:0:1.3.2}{1.3.2}），
+而 $M_{\mathfrak p}=0$ 当且仅当 $N_{\mathfrak p}=P_{\mathfrak p}=0$。
+
+\egapar{1.7.3}
+若 $M$ 是一族子模 $(M_\lambda)$ 的和，则对 $A$ 的每个素理想 $\mathfrak p$，
+$M_{\mathfrak p}$ 是各 $(M_\lambda)_{\mathfrak p}$ 的和（\hyperlink{para:0:1.3.3}{1.3.3}、\hyperlink{para:0:1.3.2}{1.3.2}），故
+\[
+ \Supp(M)=\bigcup_\lambda\Supp(M_\lambda).
+\]
+
+\egapar{1.7.4}
+若 $M$ 是\emph{有限型} $A$-模，则 $\Supp(M)$ 是所有\emph{包含 $M$ 的零化理想}的素理想所成的集合。
+事实上，若 $M$ 由单个元素 $x$ 生成，则 $M_{\mathfrak p}=0$ 的意思是存在
+$s\notin\mathfrak p$ 使 $s\cdot x=0$，也就是 $\mathfrak p$ 不包含 $x$ 的零化理想。
+现在若 $M$ 有有限生成元系 $(x_i)_{1\le i\le n}$，并以 $\mathfrak a_i$ 表示 $x_i$ 的零化理想，
+则由（\hyperlink{para:0:1.7.3}{1.7.3}），$\Supp(M)$ 是包含至少一个 $\mathfrak a_i$ 的素理想所成的集合，
+等价地，也是包含 $\mathfrak a=\bigcap_i\mathfrak a_i$ 的素理想的集合。
+而 $\mathfrak a$ 恰为 $M$ 的零化理想。
+
+\Needspace{14\baselineskip}
+\egapar{1.7.5}
+若 $M,N$ 为两个\emph{有限型} $A$-模，则
+\[
+ \Supp(M\otimes_A N)=\Supp(M)\cap\Supp(N).
+\]
+由（\hyperlink{para:0:1.3.4}{1.3.4}），只须证明对 $A$ 的每个素理想 $\mathfrak p$，
+条件 $M_{\mathfrak p}\otimes_{A_{\mathfrak p}}N_{\mathfrak p}\ne0$
+等价于“$M_{\mathfrak p}\ne0$ 且 $N_{\mathfrak p}\ne0$”。
+换言之，问题归结为证明，若 $P,Q$ 是\emph{局部}环 $B$ 上的两个非零有限型模，则 $P\otimes_B Q\ne0$。
+设 $\mathfrak m$ 为 $B$ 的极大理想。
+由 Nakayama 引理，向量空间 $P/\mathfrak mP$ 和 $Q/\mathfrak mQ$ 均非零，故它们的张量积
+\[
+ (P/\mathfrak mP)\otimes_{B/\mathfrak m}(Q/\mathfrak mQ)
+ =(P\otimes_B Q)\otimes_B(B/\mathfrak m)
+\]
+也非零，由此得到结论。
+
+特别地，若 $M$ 是有限型 $A$-模，$\mathfrak a$ 是 $A$ 的理想，则
+$\Supp(M/\mathfrak aM)$ 是同时包含 $\mathfrak a$ 与 $M$ 的零化理想 $\mathfrak n$ 的素理想的集合（\hyperlink{para:0:1.7.4}{1.7.4}），
+也就是包含 $\mathfrak a+\mathfrak n$ 的素理想的集合。
+
+
+% END chapters/ch0_s1.tex
+\end{document}

@@ -1,0 +1,102 @@
+\subsection{将模 \texorpdfstring{$M_f$}{Mf} 等同于一个归纳极限}\hypertarget{heading:0:1.6}{}
+\src{19—20}
+
+\egapar{1.6.1}
+设 $M$ 为 $A$-模，$f$ 为 $A$ 的元素。
+考虑一个 $A$-模序列 $(M_n)$，其中每个模都等于 $M$。
+对每对整数 $m\le n$，令 $\varphi_{nm}\colon M_m\to M_n$ 为同态
+$z\mapsto f^{n-m}z$。
+立即可见，$((M_n),(\varphi_{nm}))$ 是一个 $A$-模\emph{归纳系}。
+以 $N=\ilim M_n$ 表示其归纳极限。
+我们将定义一个从 $N$ 到 $M_f$ 的典范 $A$-同构，它具有\emph{函子性}。
+
+为此，注意到对每个 $n$，$\theta_n\colon z\mapsto z/f^n$ 是从 $M=M_n$ 到 $M_f$ 的 $A$-同态，\transnote{原印第19页等号右边 $M$ 的下标印迹较淡。据下文的 $M_n\to N$ 和 $\theta_n=\theta\circ\varphi_n$，此处读作 $n$。}
+并且由定义，当 $m\le n$ 时有 $\theta_n\circ\varphi_{nm}=\theta_m$。
+因此存在 $A$-同态 $\theta\colon N\to M_f$，使得对每个 $n$ 有
+$\theta_n=\theta\circ\varphi_n$，其中 $\varphi_n$ 为典范同态 $M_n\to N$。
+按假设，对 $M_f$ 的每个元素，至少存在一个 $n$，使该元素可写成 $z/f^n$ 的形式。故 $\theta$ 显然是满射。
+另一方面，若 $\theta(\varphi_n(z))=0$，即 $z/f^n=0$，
+则存在整数 $k>0$ 使 $f^kz=0$，从而 $\varphi_{n+k,n}(z)=0$，故 $\varphi_n(z)=0$。
+因此可以通过 $\theta$ 将 $M_f$ 与 $\ilim M_n$ 等同。
+
+\egapar{1.6.2}
+现在将 $M_n,\varphi_{nm},\varphi_n$ 分别记为 $M_{f,n},\varphi^f_{nm},\varphi^f_n$。
+设 $g$ 为 $A$ 的另一个元素。
+由于 $f^n$ 整除 $f^ng^n$，有函子性同态
+\[
+ \rho_{fg,f}\colon M_f\longrightarrow M_{fg}
+ \qquad\text{（\hyperlink{para:0:1.4.1}{1.4.1}、\hyperlink{para:0:1.4.3}{1.4.3}）。}
+\]
+% 原印第20页起，续（1.6.2）。
+若分别将 $M_f,M_{fg}$ 等同于 $\ilim M_{f,n},\ilim M_{fg,n}$，
+则 $\rho_{fg,f}$ 等同于由
+\[
+ \rho^n_{fg,f}\colon M_{f,n}\longrightarrow M_{fg,n},
+ \qquad \rho^n_{fg,f}(z)=g^nz
+\]
+定义的各映射的\emph{归纳极限}。
+事实上，这由下图的交换性立即得出。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ M_{f,n} \arrow[r,"\rho^n_{fg,f}"] \arrow[d,"\varphi^f_n"']
+ & M_{fg,n} \arrow[d,"\varphi^{fg}_n"]\\
+ M_f \arrow[r,"\rho_{fg,f}"] & M_{fg}
+\end{tikzcd}
+\]
+
+\subsection{模的支集}\hypertarget{heading:0:1.7}{}
+\src{20}
+
+\egapar{1.7.1}
+给定 $A$-模 $M$，称 $A$ 中所有满足 $M_{\mathfrak p}\ne0$ 的素理想 $\mathfrak p$ 组成的集合为
+$M$ 的\emph{支集}，记为 $\Supp(M)$。
+$M=0$ 当且仅当 $\Supp(M)=\varnothing$。
+这是因为，若对所有 $\mathfrak p$ 都有 $M_{\mathfrak p}=0$，
+则每个元素 $x\in M$ 的零化理想都不能包含在 $A$ 的任何素理想中，因而等于整个 $A$。
+
+\egapar{1.7.2}
+若 $0\to N\to M\to P\to0$ 为 $A$-模的正合列，则
+\[
+ \Supp(M)=\Supp(N)\cup\Supp(P).
+\]
+因为对 $A$ 的每个素理想 $\mathfrak p$，列
+$0\to N_{\mathfrak p}\to M_{\mathfrak p}\to P_{\mathfrak p}\to0$ 正合（\hyperlink{para:0:1.3.2}{1.3.2}），
+而 $M_{\mathfrak p}=0$ 当且仅当 $N_{\mathfrak p}=P_{\mathfrak p}=0$。
+
+\egapar{1.7.3}
+若 $M$ 是一族子模 $(M_\lambda)$ 的和，则对 $A$ 的每个素理想 $\mathfrak p$，
+$M_{\mathfrak p}$ 是各 $(M_\lambda)_{\mathfrak p}$ 的和（\hyperlink{para:0:1.3.3}{1.3.3}、\hyperlink{para:0:1.3.2}{1.3.2}），故
+\[
+ \Supp(M)=\bigcup_\lambda\Supp(M_\lambda).
+\]
+
+\egapar{1.7.4}
+若 $M$ 是\emph{有限型} $A$-模，则 $\Supp(M)$ 是所有\emph{包含 $M$ 的零化理想}的素理想所成的集合。
+事实上，若 $M$ 由单个元素 $x$ 生成，则 $M_{\mathfrak p}=0$ 的意思是存在
+$s\notin\mathfrak p$ 使 $s\cdot x=0$，也就是 $\mathfrak p$ 不包含 $x$ 的零化理想。
+现在若 $M$ 有有限生成元系 $(x_i)_{1\le i\le n}$，并以 $\mathfrak a_i$ 表示 $x_i$ 的零化理想，
+则由（\hyperlink{para:0:1.7.3}{1.7.3}），$\Supp(M)$ 是包含至少一个 $\mathfrak a_i$ 的素理想所成的集合，
+等价地，也是包含 $\mathfrak a=\bigcap_i\mathfrak a_i$ 的素理想的集合。
+而 $\mathfrak a$ 恰为 $M$ 的零化理想。
+
+\Needspace{14\baselineskip}
+\egapar{1.7.5}
+若 $M,N$ 为两个\emph{有限型} $A$-模，则
+\[
+ \Supp(M\otimes_A N)=\Supp(M)\cap\Supp(N).
+\]
+由（\hyperlink{para:0:1.3.4}{1.3.4}），只须证明对 $A$ 的每个素理想 $\mathfrak p$，
+条件 $M_{\mathfrak p}\otimes_{A_{\mathfrak p}}N_{\mathfrak p}\ne0$
+等价于“$M_{\mathfrak p}\ne0$ 且 $N_{\mathfrak p}\ne0$”。
+换言之，问题归结为证明，若 $P,Q$ 是\emph{局部}环 $B$ 上的两个非零有限型模，则 $P\otimes_B Q\ne0$。
+设 $\mathfrak m$ 为 $B$ 的极大理想。
+由 Nakayama 引理，向量空间 $P/\mathfrak mP$ 和 $Q/\mathfrak mQ$ 均非零，故它们的张量积
+\[
+ (P/\mathfrak mP)\otimes_{B/\mathfrak m}(Q/\mathfrak mQ)
+ =(P\otimes_B Q)\otimes_B(B/\mathfrak m)
+\]
+也非零，由此得到结论。
+
+特别地，若 $M$ 是有限型 $A$-模，$\mathfrak a$ 是 $A$ 的理想，则
+$\Supp(M/\mathfrak aM)$ 是同时包含 $\mathfrak a$ 与 $M$ 的零化理想 $\mathfrak n$ 的素理想的集合（\hyperlink{para:0:1.7.4}{1.7.4}），
+也就是包含 $\mathfrak a+\mathfrak n$ 的素理想的集合。
