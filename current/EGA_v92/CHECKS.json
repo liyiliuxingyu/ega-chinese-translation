@@ -1,0 +1,39 @@
+{
+  "outputs": {
+    "irreducible": {
+      "pages": 3,
+      "section_reader_pages": [1, 3],
+      "pdf_sha256": "2760731d2e1fa9ddf0391846146c0e50a1be67e4efd9f89b839283187940a30b",
+      "tex_sha256": "128d89bf87b72cb0ce4c856476a676712fd41782b1da336e5d549ac91b68548b",
+      "resolved_section_links": 3,
+      "build": {"pages_by_pass":[3,3,3],"overfull":0,"missing_glyph":0,"undefined_reference_or_fatal_errors":0,"underfull_hbox":0,"underfull_vbox":0,"font_warnings":3,"largest_size_substitution_pt":["0.47188"]}
+    },
+    "main": {
+      "pages": 2178,
+      "section_reader_pages": [53, 55],
+      "pdf_sha256": "b4b61c8e98fb0d074f9808807a34e86052a1e51734f2af0ccce63da42cf2e404",
+      "tex_sha256": "32043226ae2df6092e6d516eecb00b85c03724a22473e25303745a6635f08e4c",
+      "resolved_section_links": 3,
+      "build": {"pages_by_pass":[2158,2178,2178],"overfull":0,"missing_glyph":0,"undefined_reference_or_fatal_errors":0,"underfull_hbox":58,"underfull_vbox":27,"font_warnings":4,"largest_size_substitution_pt":["0.65625"]}
+    }
+  },
+  "source_sha256": {
+    "EGAI.pdf": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "EGAII.pdf": "14e6ae796a454d5d3de2b7b8ff2b263496f5f3d90a50a0d0860348b12226180e"
+  },
+  "paragraphs": 8,
+  "source_printed_pages": [21, 22],
+  "diagrams": 0,
+  "numbered_formulas": 0,
+  "author_footnotes": 0,
+  "author_errata_notes": 1,
+  "translator_collation_notes": 1,
+  "translator_corrections": 1,
+  "resolved_section_links": 3,
+  "preserved_main_reader_pages": [41, 52, 56, 101, 1880, 2080, 2178],
+  "visual_review": {
+    "source": ["EGAI reader pages 20—21", "EGAII reader page 214"],
+    "output": ["irreducible pages 1—3", "main pages 53—55"],
+    "conclusion": "正文、公式、脚注和分页可读；无裁切、重叠或缺字。"
+  }
+}
