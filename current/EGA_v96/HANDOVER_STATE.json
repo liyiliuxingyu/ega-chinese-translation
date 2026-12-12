@@ -1,0 +1,199 @@
+{
+  "edition": 96,
+  "formal_predecessor": 95,
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      59,
+      68
+    ],
+    "physical_pages_zero_based": [
+      58,
+      67
+    ],
+    "printed_pages": [
+      60,
+      69
+    ],
+    "end": "（7.4.5）证明末"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 68,
+    "physical_page_zero_based": 67,
+    "printed_page": 69,
+    "description": "7.5 限制形式幂级数环及（7.5.1）"
+  },
+  "outputs": {
+    "adic": {
+      "pages": 14,
+      "tex_sha256": "76696f0cab9530516cd9c7ff1df8e5c560f028bf4ddd9387c0e15079f1b8461f",
+      "pdf_sha256": "35c386af87f5de1c6539b4b74664ea7507bff41bbd866fc97d8055f43acdb1ef",
+      "section7_1_4": [
+        1,
+        12
+      ],
+      "verified_links_on_pages": 68,
+      "bib": [
+        13,
+        14
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          14,
+          14,
+          14
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 1,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "direct": {
+      "pages": 6,
+      "tex_sha256": "b01dcd0f5c4483e8a9f1b733dfe2b66c6a5b162477bfec1b7c425716145c9eb3",
+      "pdf_sha256": "a2cb17484a14d9e7a16a24d77c96134b3175650417c0c619eada6e1c445839ba",
+      "length": [
+        1,
+        6
+      ],
+      "lemmas": [
+        2,
+        3
+      ],
+      "tags": [
+        "21.10.17.1",
+        "21.10.17.2",
+        "21.10.17.4",
+        "21.10.17.5",
+        "21.10.17.6",
+        "21.10.17.8",
+        "21.10.17.9",
+        "21.10.17.10"
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          6,
+          6,
+          6
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 0,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "main": {
+      "pages": 2182,
+      "tex_sha256": "8f89a86222f9419c544a11bfed3a31798ed7f9040b204cdb760eba20f813e461",
+      "pdf_sha256": "105e7abf9044da3b467d9ca0fb6f6723b20d0d0ab78e1a40c5d9222570eb8141",
+      "section7_1_4": [
+        103,
+        114
+      ],
+      "verified_links_on_pages": 92,
+      "bib": [
+        2083,
+        2084
+      ],
+      "index_links": 12,
+      "length": [
+        1826,
+        1831
+      ],
+      "lemmas": [
+        1827,
+        1828
+      ],
+      "tags": [
+        "21.10.17.1",
+        "21.10.17.2",
+        "21.10.17.4",
+        "21.10.17.5",
+        "21.10.17.6",
+        "21.10.17.8",
+        "21.10.17.9",
+        "21.10.17.10"
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          2162,
+          2182,
+          2182
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 57,
+        "underfull_vbox": 28,
+        "font_warnings": 4,
+        "font_substitution_max_pt": [
+          "0.65625"
+        ]
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "parent_remote_main": "9367ee19210b1a0780e7182a5a93b29b1bb4ebe5",
+  "completed": {
+    "description": "第一卷第0章7.1至7.4及第四章（21.10.17）全证",
+    "first_volume": {
+      "existing_paragraphs_collated": 39,
+      "author_errata_entries": 2,
+      "translator_notes": 9,
+      "translator_proofs": 1,
+      "diagrams": 1,
+      "index_rows": 10,
+      "index_links": 12,
+      "contents_entries": 5,
+      "index_original_footnotes": 1
+    }
+  },
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "source_numbering": "NUMBERING.md",
+  "IV_21_10": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "pdf_reader_pages": [
+      296,
+      300
+    ],
+    "printed_pages": [
+      297,
+      301
+    ],
+    "scope": "（21.10.17）及引理 .3、.7，8个编号公式，1幅交换图，3条译注",
+    "next": "文件第300页（原印301页）中部（21.10.18）"
+  },
+  "previous_checks": {
+    "previous_manifest_passed": 22,
+    "refs": {
+      "translation/iv2-section2-v29": "df02e031c6f7695d32aea0f078e250300583ecf1",
+      "translation/iv2-section3-v30": "ddc53af130fb7aa6a9ac776fb96e411c03e38504",
+      "translation/iv2-section5-v34": "c77f258ad70c0f85d772cc35bd9ecf34c883c0bc",
+      "translation/iv3-working-recovery": "a244e48f42ba7b9babe36511097f1a46b50563da"
+    },
+    "open_pr": [],
+    "closed_pr": [
+      1,
+      2
+    ],
+    "saved": "第95版与远端一致，历史四分支未变，未发现更新待发稿。"
+  }
+}

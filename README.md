@@ -1,5 +1,7 @@
 # 《代数几何基础》中文译校稿
 
+[第96版](current/EGA_v96/README.md) 回校第一卷第0章 7.1–7.4 共39条，另核第四章（21.10.17）的除子直像和长度公式，含两条引理和完整证明。
+
 [第95版](current/EGA_v95/README.md) 回校第一卷第0章第6节《平坦性》全部30条及第一卷书目22项，订正第四章21.10题文中26处误加的循环正性条件。
 
 [第94版](current/EGA_v94/README.md) 据第一卷原印第35至54页回校第0章第4节《赋环空间》和第5节《拟凝聚层与凝聚层》，至（5.5.5）证明末。共65条、5幅交换图，核对11处作者后出改文、63项索引和11项目录。另据第四章四个分册逐节核对起页。
@@ -14,17 +16,19 @@
 
 | 读本 | PDF | 可编辑 TeX |
 |---|---|---|
-| 最新中文工作合订稿 | [2182页](current/EGA_v95/main.pdf) | [single.tex](current/EGA_v95/single.tex) |
+| 最新中文工作合订稿 | [2182页](current/EGA_v96/main.pdf) | [single.tex](current/EGA_v96/single.tex) |
+| 第0章 7.1–7.4 进制环，附第一卷书目 | [14页](current/EGA_v96/adic.pdf) | [adic.tex](current/EGA_v96/adic.tex) |
+| 第四章（21.10.17）除子直像及长度公式 | [6页](current/EGA_v96/direct.pdf) | [direct.tex](current/EGA_v96/direct.tex) |
 | 第0章第6节与第一卷书目 | [10页](current/EGA_v95/flat.pdf) | [flat.tex](current/EGA_v95/flat.tex) |
-| 第四章21.10 余维1循环的逆像与直像 | [20页](current/EGA_v95/cycles.pdf) | [cycles.tex](current/EGA_v95/cycles.tex) |
+| 第四章21.10 余维1循环的逆像与直像（其中 21.10.17 请用第96版） | [20页](current/EGA_v95/cycles.pdf) | [cycles.tex](current/EGA_v95/cycles.tex) |
 | 第一卷第0章第4、5节 | [25页](current/EGA_v94/ringed.pdf) | [ringed.tex](current/EGA_v94/ringed.tex) |
 | 第一卷第0章第2.2小节及第3节 | [16页](current/EGA_v93/sheaves.pdf) | [sheaves.tex](current/EGA_v93/sheaves.tex) |
 | 第一卷第0章第2.1小节《不可约空间》 | [3页](current/EGA_v92/irreducible.pdf) | [irreducible.tex](current/EGA_v92/irreducible.tex) |
 | 第四卷第21节和第四分册书末资料 | [142 页](current/EGA_v90/section21.pdf) | [section21.tex](current/EGA_v90/section21.tex) |
 | 第四卷《勘误与增补（清单三）》 | [21 页](current/EGA_v90/errata.pdf) | [errata.tex](current/EGA_v90/errata.tex) |
 
-[底本原件](archive_20261121/03_sources/) · [全库清点](current/EGA_v90/CORPUS.md) · [原件复核与译文定位](current/EGA_v95/INVENTORY.md) · [第四章21节定位](current/EGA_v95/IV_SECTIONS.md) · [底本页表](current/EGA_v95/SOURCE_MAP.md) · [校勘记录](current/EGA_v95/COLLATION.md) · [编号核对](current/EGA_v95/NUMBERING.md) · [编译和复核](current/EGA_v95/README.md#编译和复核)
+[底本原件](archive_20261121/03_sources/) · [全库清点](current/EGA_v90/CORPUS.md) · [原件复核与译文定位](current/EGA_v96/INVENTORY.md) · [第四章21节定位](current/EGA_v96/IV_SECTIONS.md) · [底本页表](current/EGA_v96/SOURCE_MAP.md) · [校勘记录](current/EGA_v96/COLLATION.md) · [编号核对](current/EGA_v96/NUMBERING.md) · [编译和复核](current/EGA_v96/README.md#编译和复核)
 
-**全套仍在译校。** 第四卷第四分册已至末页。下一处为第一卷文件第59页（原印第60页）下部，第0章第7节“进制环”、7.1“可容许环”及（7.1.1）。全库13件底本中有重合见证，旧卷各项和第五卷手稿仍须逐页核对。
+**全套仍在译校。** 第四卷第四分册已至末页。下一处为第一卷文件第68页（原印第69页）下部，7.5“限制形式幂级数环”及（7.5.1）。全库13件底本中有重合见证，旧卷各项和第五卷手稿仍须逐页核对。
 
-[接续说明](CONTINUE_HERE.md) · [交接状态](current/EGA_v95/HANDOVER_STATE.json) · [未决事项](current/EGA_v95/PENDING_ISSUES.md) · [历版目录](current/)
+[接续说明](CONTINUE_HERE.md) · [交接状态](current/EGA_v96/HANDOVER_STATE.json) · [未决事项](current/EGA_v96/PENDING_ISSUES.md) · [历版目录](current/)
