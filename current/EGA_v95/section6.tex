@@ -1,0 +1,402 @@
+\Needspace{10\baselineskip}
+\section{平坦性}\hypertarget{heading:0:6}{}
+\src{54—55（引言）}
+
+\egapar{6.0}
+平坦性这一概念由 J.-P. Serre 提出\cite{b16}。
+下文凡 N. Bourbaki 的《交换代数》已经阐述的结果，均略去证明，请读者参阅该书。
+我们假定所有环均为交换环。\origfootnote{关于这些结果中的大部分如何推广到非交换情形，参见上述 N. Bourbaki 的论述。}
+
+若 $M,N$ 为两个 $A$-模，$M'$ 是 $M$ 的子模，$N'$ 是 $N$ 的子模，
+则以 $\Im(M'\otimes_A N')$ 表示典范映射
+$M'\otimes_A N'\to M\otimes_A N$ 的像，即 $M\otimes_A N$ 的相应子模。
+
+\Needspace{8\baselineskip}
+\subsection{平坦模}\hypertarget{heading:0:6.1}{}
+\src{55}
+
+\egapar{6.1.1}
+设 $M$ 为 $A$-模。以下性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $M\otimes_A N$ 作为 $N$ 的函子，在 $A$-模范畴中是正合的。
+\item 对每个 $i>0$ 和每个 $A$-模 $N$，都有 $\Tor_i^A(M,N)=0$。
+\item 对每个 $A$-模 $N$，都有 $\Tor_1^A(M,N)=0$。
+\end{enumerate}
+当 $M$ 满足这些条件时，称 $M$ 是\emph{平坦 $A$-模}。
+显然，每个自由 $A$-模都是平坦的。
+
+要使 $M$ 为平坦 $A$-模，只需对于 $A$ 的每个有限型理想 $\mathfrak I$，
+典范映射 $M\otimes_A\mathfrak I\to M\otimes_A A=M$ 为单射。
+
+\egapar{6.1.2}
+平坦 $A$-模的归纳极限仍为平坦 $A$-模。
+$A$-模的直和 $\bigoplus_{\lambda\in L}M_\lambda$ 平坦，当且仅当每个 $M_\lambda$ 都平坦。
+特别地，每个射影 $A$-模都平坦。
+
+设 $0\to M'\to M\to M''\to0$ 为 $A$-模的正合列，且 $M''$ 平坦。
+则对每个 $A$-模 $N$，序列
+\[
+ 0\longrightarrow M'\otimes_A N\longrightarrow M\otimes_A N
+ \longrightarrow M''\otimes_A N\longrightarrow0
+\]
+正合。此外，此时 $M$ 平坦，当且仅当 $M'$ 平坦。
+（不过，仅由 $M$ 和 $M'$ 都平坦，不能推出 $M''=M/M'$ 平坦。）
+
+\egapar{6.1.3}
+设 $M$ 为平坦 $A$-模，$N$ 为任意 $A$-模。对于 $N$ 的两个子模 $N',N''$，有
+\[
+ \begin{aligned}
+ \Im\bigl(M\otimes_A(N'+N'')\bigr)
+ &=\Im(M\otimes_A N')+\Im(M\otimes_A N''),\\
+ \Im\bigl(M\otimes_A(N'\cap N'')\bigr)
+ &=\Im(M\otimes_A N')\cap\Im(M\otimes_A N''),
+ \end{aligned}
+\]
+这里的像都取在 $M\otimes_A N$ 中。
+
+\egapar{6.1.4}
+设 $M,N$ 为两个 $A$-模，$M'\subseteq M,N'\subseteq N$ 为子模，
+并假设 $M/M'$ 与 $N/N'$ 中至少一个平坦。则
+\[
+ \Im(M'\otimes_A N')
+ =\Im(M'\otimes_A N)\cap\Im(M\otimes_A N'),
+\]
+这里的像取在 $M\otimes_A N$ 中。
+特别地，若 $\mathfrak I$ 是 $A$ 的理想，且 $M/M'$ 平坦，则
+$\mathfrak I M'=M'\cap\mathfrak I M$。
+
+\Needspace{8\baselineskip}
+\subsection{底环的变更}\hypertarget{heading:0:6.2}{}
+\src{55—56}
+
+当一个加法群 $M$ 具有相对于环 $A,B,\ldots$ 的若干模结构时，
+我们有时说 $M$ 是 $A$-平坦的、$B$-平坦的，等等，
+来代替“$M$ 作为 $A$-模、$B$-模等是平坦的”这一说法。
+
+\egapar{6.2.1}
+设 $A,B$ 为两个环，$M$ 为 $A$-模，$N$ 为 $(A,B)$-双模。
+若 $M$ 平坦，且 $N$ 是 $B$-平坦的，则 $M\otimes_A N$ 是 $B$-平坦的。
+特别地，若 $M,N$ 都是平坦 $A$-模，则 $M\otimes_A N$ 是平坦 $A$-模。
+若 $B$ 为 $A$-代数，$M$ 为平坦 $A$-模，则 $B$-模 $M_{(B)}=M\otimes_A B$ 平坦。
+最后，若 $B$ 为作为 $A$-模平坦的 $A$-代数，$N$ 为平坦 $B$-模，则 $N$ 也是 $A$-平坦的。
+
+\egapar{6.2.2}
+设 $A$ 为环，$B$ 为作为 $A$-模平坦的 $A$-代数。
+设 $M,N$ 为两个 $A$-模，且 $M$ 具有有限表示。
+则典范同态
+\begin{equation}
+ \Hom_A(M,N)\otimes_A B
+ \longrightarrow\Hom_B(M\otimes_A B,N\otimes_A B)
+ \tag{6.2.2.1}\label{eq:0:6.2.2.1}
+\end{equation}
+是同构；此同态把 $u\otimes b$ 映到同态
+$m\otimes b'\mapsto u(m)\otimes b'b$。
+
+\egapar{6.2.3}
+设 $(A_\lambda,\varphi_{\mu\lambda})$ 为环的滤过归纳系，$A=\ilim A_\lambda$。
+另设对每个 $\lambda$，$M_\lambda$ 是 $A_\lambda$-模；
+对 $\lambda\leq\mu$，$\theta_{\mu\lambda}\colon M_\lambda\to M_\mu$ 是
+$\varphi_{\mu\lambda}$-同态，且 $(M_\lambda,\theta_{\mu\lambda})$ 构成归纳系。
+于是 $M=\ilim M_\lambda$ 是 $A$-模。
+若对每个 $\lambda$，$M_\lambda$ 都是平坦 $A_\lambda$-模，则 $M$ 是平坦 $A$-模。
+
+事实上，设 $\mathfrak I$ 是 $A$ 的有限型理想。
+依归纳极限的定义，存在指标 $\lambda$ 及 $A_\lambda$ 的理想 $\mathfrak I_\lambda$，
+使 $\mathfrak I=\mathfrak I_\lambda A$。
+对 $\mu\geq\lambda$，置 $\mathfrak I'_\mu=\mathfrak I_\lambda A_\mu$，
+则还有 $\mathfrak I=\ilim_{\mu\geq\lambda}\mathfrak I'_\mu$。
+因归纳极限函子正合且与张量积可交换，有
+\[
+ M\otimes_A\mathfrak I
+ =\ilim_{\mu\geq\lambda}(M_\mu\otimes_{A_\mu}\mathfrak I'_\mu)
+ =\ilim_{\mu\geq\lambda}\mathfrak I'_\mu M_\mu
+ =\mathfrak I M.
+\]
+
+\Needspace{8\baselineskip}
+\subsection{平坦性的局部化}\hypertarget{heading:0:6.3}{}
+\src{56—57}
+
+\egapar{6.3.1}
+若 $A$ 为环，$S$ 为 $A$ 的乘法子集，则 $S^{-1}A$ 是平坦 $A$-模。
+事实上，对每个 $A$-模 $N$，$N\otimes_A S^{-1}A$ 与 $S^{-1}N$ 等同（\hyperlink{para:0:1.2.5}{1.2.5}），
+而已知 $S^{-1}N$ 是关于 $N$ 的正合函子（\hyperlink{para:0:1.3.2}{1.3.2}）。
+
+若 $M$ 为平坦 $A$-模，则 $S^{-1}M=M\otimes_A S^{-1}A$ 为平坦 $S^{-1}A$-模（\hyperlink{para:0:6.2.1}{6.2.1}），
+由以上结果及（\hyperlink{para:0:6.2.1}{6.2.1}），它也是 $A$-平坦的。
+特别地，若 $P$ 为 $S^{-1}A$-模，则可把它看作与 $S^{-1}P$ 同构的 $A$-模；
+$P$ 是 $A$-平坦的，当且仅当它是 $S^{-1}A$-平坦的。
+
+\egapar{6.3.2}
+设 $A$ 为环，$B$ 为 $A$-代数，$T$ 为 $B$ 的乘法子集。
+若 $P$ 为 $A$-平坦的 $B$-模，则 $T^{-1}P$ 是 $A$-平坦的。
+事实上，对每个 $A$-模 $N$，有
+\[
+ \begin{aligned}
+ (T^{-1}P)\otimes_A N
+ &=(T^{-1}B\otimes_B P)\otimes_A N\\
+ &=T^{-1}B\otimes_B(P\otimes_A N)
+ =T^{-1}(P\otimes_A N).
+ \end{aligned}
+\]
+而 $T^{-1}(P\otimes_A N)$ 是关于 $N$ 的正合函子，
+因为它是关于 $N$ 的正合函子 $P\otimes_A N$ 与关于 $Q$ 的正合函子 $T^{-1}Q$ 的复合。
+若 $S$ 是 $A$ 的乘法子集，且其在 $B$ 中的像包含于 $T$，
+则 $T^{-1}P=S^{-1}(T^{-1}P)$，因而依（\hyperlink{para:0:6.3.1}{6.3.1}）也是 $S^{-1}A$-平坦的。
+
+\egapar{6.3.3}
+设 $\varphi\colon A\to B$ 为环同态，$M$ 为 $B$-模。以下性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $M$ 是平坦 $A$-模。
+\item 对 $B$ 的每个极大理想 $\mathfrak n$，$M_{\mathfrak n}$ 是平坦 $A$-模。
+\item 对 $B$ 的每个极大理想 $\mathfrak n$，置 $\mathfrak m=\varphi^{-1}(\mathfrak n)$，
+则 $M_{\mathfrak n}$ 是平坦 $A_{\mathfrak m}$-模。
+\end{enumerate}
+由于 $M_{\mathfrak n}=(M_{\mathfrak n})_{\mathfrak m}$，
+b) 与 c) 的等价性由（\hyperlink{para:0:6.3.1}{6.3.1}）得到；a) 推出 b) 是（\hyperlink{para:0:6.3.2}{6.3.2}）的特殊情形。
+还须证明 b) 推出 a)，也就是要证明，对任一单射的 $A$-模同态 $u\colon N'\to N$，
+同态 $v=1\otimes u\colon M\otimes_A N'\to M\otimes_A N$ 为单射。
+$v$ 也是 $B$-模同态；已知要使它为单射，只需对 $B$ 的每个极大理想 $\mathfrak n$，
+同态 $v_{\mathfrak n}\colon(M\otimes_A N')_{\mathfrak n}\to(M\otimes_A N)_{\mathfrak n}$ 为单射。
+而
+\[
+ (M\otimes_A N)_{\mathfrak n}
+ =B_{\mathfrak n}\otimes_B(M\otimes_A N)
+ =M_{\mathfrak n}\otimes_A N,
+\]
+所以 $v_{\mathfrak n}$ 正是
+$1\otimes u\colon M_{\mathfrak n}\otimes_A N'\to M_{\mathfrak n}\otimes_A N$；
+因 $M_{\mathfrak n}$ 为 $A$-平坦的，该同态为单射。
+
+特别地，取 $B=A$ 可知：$A$-模 $M$ 平坦，当且仅当对 $A$ 的每个极大理想 $\mathfrak m$，
+$M_{\mathfrak m}$ 都是 $A_{\mathfrak m}$-平坦的。
+
+\egapar{6.3.4}
+设 $M$ 为 $A$-模。若 $M$ 平坦，且 $f\in A$ 不是 $A$ 中的零因子，
+则 $f$ 不零化 $M$ 的任何非零元素。
+因为把 $M$ 与 $M\otimes_A A$ 等同后，同态 $m\mapsto fm$ 写成 $1\otimes u$，
+其中 $u$ 是 $A$ 中的乘法 $a\mapsto fa$；
+若 $u$ 为单射，则因 $M$ 平坦，$1\otimes u$ 也为单射。
+特别地，若 $A$ 是整环，则 $M$ \emph{无挠}。
+
+反之，假设 $A$ 为整环，$M$ 无挠，且对 $A$ 的每个极大理想 $\mathfrak m$，
+$A_{\mathfrak m}$ 都是离散赋值环，则 $M$ 是 $A$-平坦的。
+事实上，只需证明 $M_{\mathfrak m}$ 是 $A_{\mathfrak m}$-平坦的（\hyperlink{para:0:6.3.3}{6.3.3}），
+因此可以假设 $A$ 本身就是离散赋值环。
+又因 $M$ 是其有限型子模的归纳极限，且这些子模无挠，
+还可只考虑 $M$ 有限型的情形（\hyperlink{para:0:6.1.2}{6.1.2}）。
+在这种情形下，$M$ 是自由 $A$-模，命题遂得证。
+
+特别地，若 $A$ 为整环，环同态 $\varphi\colon A\to B$ 使 $B$ 成为非零的平坦 $A$-模，
+则 $\varphi$ 必为单射。
+反之，若 $B$ 为整环，$A$ 为 $B$ 的子环，且对 $A$ 的每个极大理想 $\mathfrak m$，
+$A_{\mathfrak m}$ 都是离散赋值环，则 $B$ 为 $A$-平坦的。
+
+\Needspace{8\baselineskip}
+\subsection{忠实平坦模}\hypertarget{heading:0:6.4}{}
+\src{57—58}
+
+\egapar{6.4.1}
+对于 $A$-模 $M$，以下四个性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $A$-模序列 $N'\to N\to N''$ 正合，当且仅当序列
+$M\otimes_A N'\to M\otimes_A N\to M\otimes_A N''$ 正合。
+\item $M$ 平坦，且对每个 $A$-模 $N$，关系 $M\otimes_A N=0$ 蕴含 $N=0$。
+\item $M$ 平坦，且对每个 $A$-模同态 $v\colon N\to N'$，
+关系 $1_M\otimes v=0$ 蕴含 $v=0$，其中 $1_M$ 为 $M$ 的恒等自同构。
+\item $M$ 平坦，且对 $A$ 的每个极大理想 $\mathfrak m$，有 $\mathfrak mM\ne M$。
+\end{enumerate}
+当 $M$ 满足这些条件时，称 $M$ 为\emph{忠实平坦 $A$-模}；此时 $M$ 必为忠实模。
+此外，若 $u\colon N\to N'$ 为 $A$-模同态，则 $u$ 是单射（分别地，满射、双射），
+当且仅当 $1\otimes u\colon M\otimes_A N\to M\otimes_A N'$ 是单射（分别地，满射、双射）。
+
+\egapar{6.4.2}
+非零自由模是忠实平坦的；一个平坦模与一个忠实平坦模的直和也是忠实平坦的。
+若 $S$ 为 $A$ 的乘法子集，则 $S^{-1}A$ 只有在 $S$ 全由可逆元组成时才是忠实平坦 $A$-模，
+因而此时 $S^{-1}A=A$。
+
+\egapar{6.4.3}
+设 $0\to M'\to M\to M''\to0$ 为 $A$-模的正合列。
+若 $M',M''$ 都平坦，且其中一个忠实平坦，则 $M$ 忠实平坦。
+
+\egapar{6.4.4}
+设 $A,B$ 为两个环，$M$ 为 $A$-模，$N$ 为 $(A,B)$-双模。
+若 $M$ 忠实平坦，且 $N$ 为忠实平坦 $B$-模，则 $M\otimes_A N$ 为忠实平坦 $B$-模。
+特别地，若 $M,N$ 都为忠实平坦 $A$-模，则 $M\otimes_A N$ 也为忠实平坦 $A$-模。
+若 $B$ 为 $A$-代数，$M$ 为忠实平坦 $A$-模，则 $B$-模 $M_{(B)}$ 忠实平坦。
+
+\egapar{6.4.5}
+若 $M$ 为忠实平坦 $A$-模，$S$ 为 $A$ 的乘法子集，
+则 $S^{-1}M$ 为忠实平坦 $S^{-1}A$-模，
+因为 $S^{-1}M=M\otimes_A S^{-1}A$（\hyperlink{para:0:6.4.4}{6.4.4}）。
+反之，若对 $A$ 的每个极大理想 $\mathfrak m$，
+$M_{\mathfrak m}$ 都为忠实平坦 $A_{\mathfrak m}$-模，则 $M$ 为忠实平坦 $A$-模。
+因为 $M$ 是 $A$-平坦的（\hyperlink{para:0:6.3.3}{6.3.3}），并且
+\[
+ \begin{aligned}
+ M_{\mathfrak m}/\mathfrak mM_{\mathfrak m}
+ &=(M\otimes_A A_{\mathfrak m})
+   \otimes_{A_{\mathfrak m}}(A_{\mathfrak m}/\mathfrak mA_{\mathfrak m})\\
+ &=M\otimes_A(A/\mathfrak m)=M/\mathfrak mM.
+ \end{aligned}
+\]
+所以假设蕴含对 $A$ 的每个极大理想 $\mathfrak m$，$M/\mathfrak mM\ne0$，
+由（\hyperlink{para:0:6.4.1}{6.4.1}）即得结论。
+
+\Needspace{8\baselineskip}
+\subsection{标量限制}\hypertarget{heading:0:6.5}{}
+\src{58}
+
+\egapar{6.5.1}
+设 $A$ 为环，$\varphi\colon A\to B$ 为把 $B$ 赋成 $A$-代数的环同态。
+假设存在一个 $B$-模 $N$，它作为 $A$-模是忠实平坦的。
+则对每个 $A$-模 $M$，从 $M$ 到 $B\otimes_A M=M_{(B)}$ 的同态 $x\mapsto1\otimes x$ 是\emph{单射}。
+特别地，$\varphi$ 为单射；
+对 $A$ 的每个理想 $\mathfrak a$，有 $\varphi^{-1}(\mathfrak aB)=\mathfrak a$；
+对 $A$ 的每个极大理想（分别地，素理想）$\mathfrak m$，
+存在 $B$ 的一个极大理想（分别地，素理想）$\mathfrak n$，
+使 $\varphi^{-1}(\mathfrak n)=\mathfrak m$。
+
+\egapar{6.5.2}
+当（\hyperlink{para:0:6.5.1}{6.5.1}）的条件成立时，通过 $\varphi$ 把 $A$ 与 $B$ 的子环等同；
+更一般地，对每个 $A$-模 $M$，把 $M$ 与 $M_{(B)}$ 的子 $A$-模等同。
+注意，若此时 $B$ 为诺特环，则 $A$ 也为诺特环。
+因为映射 $\mathfrak a\mapsto\mathfrak aB$ 是从 $A$ 的理想集到 $B$ 的理想集的保序单射；
+若 $A$ 中存在无限严格递增的理想序列，就会导致 $B$ 中也存在这样的序列。
+
+\Needspace{8\baselineskip}
+\subsection{忠实平坦环}\hypertarget{heading:0:6.6}{}
+\src{58—59}
+
+\egapar{6.6.1}
+设 $\varphi\colon A\to B$ 为把 $B$ 赋成 $A$-代数的环同态。以下五个性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $B$ 为忠实平坦 $A$-模；换言之，$M_{(B)}$ 是关于 $M$ 的正合且忠实的函子。
+\item $\varphi$ 为单射，且 $A$-模 $B/\varphi(A)$ 平坦。
+\item $A$-模 $B$ 平坦，即函子 $M_{(B)}$ 正合；并且对每个 $A$-模 $M$，
+从 $M$ 到 $M_{(B)}$ 的同态 $x\mapsto1\otimes x$ 为单射。
+\item $A$-模 $B$ 平坦，且对 $A$ 的每个理想 $\mathfrak a$，有
+$\varphi^{-1}(\mathfrak aB)=\mathfrak a$。
+\item $A$-模 $B$ 平坦，且对 $A$ 的每个极大理想 $\mathfrak m$，
+存在 $B$ 的极大理想 $\mathfrak n$，使 $\varphi^{-1}(\mathfrak n)=\mathfrak m$。
+\end{enumerate}
+当这些条件成立时，把 $A$ 与 $B$ 的子环等同。
+
+\egapar{6.6.2}
+设 $A$ 为局部环，$\mathfrak m$ 为其极大理想，$B$ 为满足 $\mathfrak mB\ne B$ 的 $A$-代数。
+例如，当 $B$ 为局部环且 $A\to B$ 是局部同态时，这一条件就成立。
+若 $B$ 为平坦 $A$-模，则 $B$ 为忠实平坦 $A$-模。
+事实上，因 $\mathfrak mB\ne B$，存在 $B$ 的极大理想 $\mathfrak n$ 包含 $\mathfrak mB$。
+由于 $\varphi^{-1}(\mathfrak n)\cap A$ 包含 $\mathfrak m$ 而不包含 $1$，
+有 $\varphi^{-1}(\mathfrak n)=\mathfrak m$，故可应用（\hyperlink{para:0:6.6.1}{6.6.1}）的判据 e)。\footnote{\textbf{作者后出勘误。}第二卷《勘误与增补》清单一（0，6.6.2）指定以如下文字替换第一卷原印第59页第10、11行：“事实上，这由（\hyperlink{para:0:6.4.1}{6.4.1}，d）得出。”}
+\transnote{初刊证明照录。这里 $\varphi$ 是给定的结构同态 $A\to B$，逆像本已包含于 $A$，故式中交上 $A$ 并不改变它。改证直接利用 $A$ 只有一个极大理想。}
+
+在以上条件下，若 $B$ 为诺特环，则 $A$ 也为诺特环（\hyperlink{para:0:6.5.2}{6.5.2}）。
+
+\egapar{6.6.3}
+设 $B$ 为一个 $A$-代数，作为 $A$-模它是忠实平坦的。
+对于任意 $A$-模 $M$ 及其子 $A$-模 $M'$，有
+\[
+ M'=M\cap M'_{(B)},
+\]
+这里把 $M$ 与 $M_{(B)}$ 的子 $A$-模等同。
+$M$ 为平坦 $A$-模（分别地，忠实平坦 $A$-模），
+当且仅当 $M_{(B)}$ 为平坦 $B$-模（分别地，忠实平坦 $B$-模）。
+
+\egapar{6.6.4}
+设 $B$ 为 $A$-代数，$N$ 为忠实平坦 $B$-模。
+$B$ 为平坦 $A$-模（分别地，忠实平坦 $A$-模），
+当且仅当 $N$ 为平坦 $A$-模（分别地，忠实平坦 $A$-模）。
+
+特别地，设 $C$ 为 $B$-代数。
+若环 $C$ 在 $B$ 上忠实平坦，且 $B$ 在 $A$ 上忠实平坦，则 $C$ 在 $A$ 上忠实平坦；
+若 $C$ 在 $B$ 上和在 $A$ 上都忠实平坦，则 $B$ 在 $A$ 上忠实平坦。
+
+\Needspace{8\baselineskip}
+\subsection{赋环空间的平坦态射}\hypertarget{heading:0:6.7}{}
+\src{59—60}
+
+\egapar{6.7.1}
+设 $f\colon X\to Y$ 为赋环空间态射，$\F$ 为 $\OO_X$-模层。
+若 $\F_x$ 是平坦 $\OO_{f(x)}$-模，称 $\F$ \emph{在点 $x\in X$ 是 $f$-平坦的}；
+当 $f$ 不致混淆时，也称为\emph{在 $x$ 是 $Y$-平坦的}。
+若 $\F$ 在每个 $x\in f^{-1}(y)$ 都是 $f$-平坦的，称 $\F$ \emph{在 $y\in Y$ 之上是 $f$-平坦的}。
+若 $\F$ 在 $X$ 的每一点都 $f$-平坦，称 $\F$ \emph{是 $f$-平坦的}。
+若 $\OO_X$ 在 $x$ 是 $f$-平坦的（分别地，在 $y$ 之上是 $f$-平坦的、是 $f$-平坦的），
+则称态射 $f$ \emph{在 $x$ 平坦}（分别地，\emph{在 $y$ 之上平坦}、\emph{平坦}）。\footnote{\textbf{作者后出增补。}第二卷《勘误与增补》清单一（0，6.7.1）指定在第一卷原印第59页倒数第10行之前加入：“若 $f$ 为平坦态射，也称 $X$ \emph{在 $Y$ 上平坦}，或称 $X$ 是 \emph{$Y$-平坦的}。”}
+
+\egapar{6.7.2}
+沿用（\hyperlink{para:0:6.7.1}{6.7.1}）的记号。
+若 $\F$ 在 $x$ 是 $f$-平坦的，则对 $y=f(x)$ 的每个开邻域 $U$，
+\[
+ (f^*(\G)\otimes_{\OO_X}\F)_x
+\]
+作为 $\G$ 的函子，在 $(\OO_Y|U)$-模层范畴中是正合的。\transnote{当 $\G$ 只定义在 $U$ 上时，这里及下文的 $f^*$ 对应于限制态射 $f^{-1}(U)\to U$，所取的茎在 $x\in f^{-1}(U)$ 处。}
+事实上，这个茎典范地等同于 $\G_y\otimes_{\OO_y}\F_x$，结论由定义得到。
+特别地，若 $f$ 是平坦态射，则 $f^*$ 在 $\OO_Y$-模层范畴中为正合函子。
+
+\egapar{6.7.3}
+反之，假设环层 $\OO_Y$ 凝聚，并假设对 $y$ 的每个开邻域 $U$，
+函子 $(f^*(\G)\otimes_{\OO_X}\F)_x$ 在凝聚 $(\OO_Y|U)$-模层范畴中关于 $\G$ 正合。
+则 $\F$ 在 $x$ 是 $f$-平坦的。
+事实上，只需证明对于 $\OO_y$ 的每个有限型理想 $\mathfrak I$，
+典范同态 $\mathfrak I\otimes_{\OO_y}\F_x\to\F_x$ 为单射（\hyperlink{para:0:6.1.1}{6.1.1}）。
+而由（\hyperlink{para:0:5.3.8}{5.3.8}），存在 $y$ 的开邻域 $U$，以及 $\OO_Y|U$ 的凝聚理想层 $\J$，
+使 $\J_y=\mathfrak I$；由此即得结论。
+
+\egapar{6.7.4}
+（\hyperlink{heading:0:6.1}{6.1}）中关于平坦模的结果，立即转写为关于在一点 $f$-平坦的层的命题。
+
+若 $0\to\F'\to\F\to\F''\to0$ 是 $\OO_X$-模层的正合列，
+且 $\F''$ 在点 $x\in X$ 是 $f$-平坦的，
+则对于 $y=f(x)$ 的每个开邻域 $U$ 及每个 $(\OO_Y|U)$-模层 $\G$，序列
+\[
+ \begin{aligned}
+ 0\longrightarrow(f^*(\G)\otimes_{\OO_X}\F')_x
+ &\longrightarrow(f^*(\G)\otimes_{\OO_X}\F)_x\\
+ &\longrightarrow(f^*(\G)\otimes_{\OO_X}\F'')_x
+ \longrightarrow0
+ \end{aligned}
+\]
+正合。此时，$\F$ 在 $x$ 是 $f$-平坦的，当且仅当 $\F'$ 在 $x$ 是 $f$-平坦的。
+对于在 $y\in Y$ 之上 $f$-平坦的 $\OO_X$-模层，以及 $f$-平坦的 $\OO_X$-模层，
+都有相应的类似命题。
+
+\egapar{6.7.5}
+设 $f\colon X\to Y,g\colon Y\to Z$ 为两个赋环空间态射，
+$x\in X,y=f(x)$，$\F$ 为 $\OO_X$-模层。
+若 $\F$ 在 $x$ 是 $f$-平坦的，且态射 $g$ 在 $y$ 平坦，
+则 $\F$ 在 $x$ 是 $(g\circ f)$-平坦的（\hyperlink{para:0:6.2.1}{6.2.1}）。
+特别地，若 $f,g$ 都是平坦态射，则 $g\circ f$ 平坦。
+
+\egapar{6.7.6}
+设 $X,Y$ 为赋环空间，$f\colon X\to Y$ 为平坦态射。
+则双函子的典范同态（\hyperlink{para:0:4.4.6}{4.4.6}）
+\begin{equation}
+ f^*(\shHom_{\OO_Y}(\F,\G))
+ \longrightarrow\shHom_{\OO_X}(f^*(\F),f^*(\G))
+ \tag{6.7.6.1}\label{eq:0:6.7.6.1}
+\end{equation}
+在 $\F$ 具有\emph{有限表示}时为同构（\hyperlink{para:0:5.2.5}{5.2.5}）。
+
+事实上，问题是局部的，可以假设存在正合列
+$\OO_Y^m\to\OO_Y^n\to\F\to0$。
+由关于 $f$ 的假设，（\hyperref[eq:0:6.7.6.1]{6.7.6.1}）的两边都是关于 $\F$ 的左正合函子。
+因此只需在 $\F=\OO_Y$ 时证明命题，而此时结论显然。
+
+\egapar{6.7.8}
+称赋环空间态射 $f\colon X\to Y$ \emph{忠实平坦}，
+是指 $f$ 为满射，且对每个 $x\in X$，$\OO_x$ 都是忠实平坦 $\OO_{f(x)}$-模。
+当 $X,Y$ 是茎为局部环的赋环空间时（\hyperlink{para:0:5.5.1}{5.5.1}），
+这等价于说态射 $f$ 为满射且平坦（\hyperlink{para:0:6.6.2}{6.6.2}）。
+\transnote{原版在（\hyperlink{para:0:6.7.6}{6.7.6}）之后直接编号为（\hyperlink{para:0:6.7.8}{6.7.8}），此处照录。
+本句引用（\hyperlink{para:0:6.6.2}{6.6.2}）从平坦推出忠实平坦时，还须保证每个茎同态
+$\OO_{Y,f(x)}\to\OO_{X,x}$ 是局部同态，或至少满足
+$\mathfrak m_{f(x)}\OO_{X,x}\ne\OO_{X,x}$。
+仅知道两边的茎环都是局部环，并不提供这个条件。
+例如，在两个单点赋环空间上，取结构环同态 $\mathbb Z_{(p)}\hookrightarrow\mathbb Q$。
+对应态射的底空间映射满射，并且它平坦（\hyperlink{para:0:6.3.1}{6.3.1}），但
+$\mathbb Q\otimes_{\mathbb Z_{(p)}}\mathbb F_p=0$，而 $\mathbb F_p\ne0$，所以它不忠实平坦。
+这里该茎同态不是局部同态。正文保留原版措辞；反例为译者补充。}
+当 $f$ 忠实平坦时，$f^*$ 是 $\OO_Y$-模层范畴中的正合且忠实的函子（\hyperlink{para:0:6.6.1}{6.6.1}，a)）。
+对于一个 $\OO_Y$-模层 $\G$，要使它是 $Y$-平坦的，充要条件是 $f^*(\G)$ 也平坦（\hyperlink{para:0:6.6.3}{6.6.3}）。\transnote{原句以 \emph{le soit} 承前。按所引（6.6.3），取 $y=f(x)$，$A=\OO_y$，$B=\OO_x$，$M=\G_y$，则 $(f^*\G)_x=B\otimes_A M$，这里检验的是它作为 $B$-模的平坦性，即 $X$-平坦性。满射性保证每个 $y$ 上方都有这样的 $x$。若承前读成 $Y$-平坦性，结论也成立。由 $B$ 的 $A$-平坦性可得正向，反向则对任一单射 $u$，由 $B\otimes_A(M\otimes_A u)$ 的单射性及 $B$ 的忠实平坦性推出 $M\otimes_A u$ 的单射性。}

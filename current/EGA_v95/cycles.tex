@@ -1,0 +1,1301 @@
+% !TeX program = xelatex
+% BEGIN preamble.tex
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+\hypersetup{pdftitle={余维1循环的逆像与直像},pdfsubject={第九十五版，第四章第四分册第21.10小节}}
+\begin{document}
+\mainmatter
+\renewcommand{\B}{\mathfrak B}
+\renewcommand{\newscope}{IV-21}
+\setcounter{chapter}{3}
+\chapter{概形与概形态射的局部研究}
+\setcounter{section}{21}
+\setcounter{subsection}{9}
+\src{第四分册，289—302}
+\subsection{余维1循环的逆像与直像}
+
+在以后讨论相交理论的一章中，将系统展开循环的逆像和直像概念。本目只在若干有用的特殊情形中定义这些概念；对于余维1循环，定义的选择使其与除子的相应定义（21.4和21.5）相容，这里要考虑（21.6）所定义的同态 \(\operatorname{cyc}\)。
+
+\egap{21.10.1}
+设 \(X,X'\) 为两个局部诺特预概形，\(f:X'\to X\) 为态射，\(T\) 为 \(X\) 的一个子集。假设 \(X'\) 的每个极大点经 \(f\) 的像都是 \(X\) 的极大点，并且对每个
+\[
+ x'\in X'^{(1)}
+ \quad\text{（即 }\dim(\OO_{X',x'})=1\text{）},
+\]
+令 \(x=f(x')\)，则下列三个条件之一成立：
+
+\noindent（i）\(x\notin T\)；
+
+\noindent（ii）\(x\in X^{(1)}\)，且 \(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模；
+
+\noindent（iii）环 \(\OO_{X,x}\) 是析因环，且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)。
+
+在这些条件下，对 \(X\) 上支集包含于 \(T\) 的任一余维1循环 \(Z\)，我们要定义余维1循环
+\[
+ Z'=f^*(Z),
+\]
+使 \(Z\mapsto f^*(Z)\) 成为有序群同态：其定义域是 \(\mathscr Z^1(X)\) 中由支集包含于 \(T\) 的循环所成的子群，值域是有序群 \(\mathscr Z^1(X')\)。为此，写成
+\begin{equation}
+ Z=\sum_{x\in T\cap X^{(1)}}n_x\,\overline{\{x\}},
+ \tag{21.10.1.1}
+\end{equation}
+其中满足 \(n_x\ne0\) 的 \(x\in T\cap X^{(1)}\) 所成的族局部有限。对每个 \(x'\in X'^{(1)}\)，令 \(x=f(x')\)，如下定义整数 \(n_{x'}\)：
+
+\noindent \(1^\circ\) 若 \(x\notin T\)，取 \(n_{x'}=0\)；
+
+\noindent \(2^\circ\) 若 \(x\in X^{(1)}\)，且 \(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模，则由（6.1.1）
+\[
+ \dim\bigl(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\bigr)=0.
+\]
+换言之，\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 是有限长度的 \(\OO_{X',x'}\)-模；记其长度为 \(\lambda_{x'}\)，并取
+\[
+ n_{x'}=\lambda_{x'}n_x;
+\]
+
+\noindent \(3^\circ\) 若 \(\OO_{X,x}\) 是析因环，且
+\(\mathfrak m_x\notin\operatorname{Ass}(\OO_{X',x'})\)，则由（21.6.9），典范同态
+\[
+ \operatorname{cyc}:\operatorname{Div}(\OO_{X,x})
+ \longrightarrow\mathscr Z^1(\operatorname{Spec}(\OO_{X,x}))
+\]
+是双射。另一方面，由于
+\(\dim(\OO_{X',x'})=1\) 且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)，
+\(\operatorname{Ass}(\OO_{X',x'})\) 只由
+\(\operatorname{Spec}(\OO_{X',x'})\) 的极大点组成；故关于 \(f\) 的假设给出
+\[
+ f\bigl(\operatorname{Ass}(\OO_{X',x'})\bigr)
+ \subset\operatorname{Ass}(\OO_{X,x}).
+\]
+由（21.4.5，ii），同态
+\[
+ f^*:\operatorname{Div}(\OO_{X,x})
+ \longrightarrow\operatorname{Div}(\OO_{X',x'})
+\]
+有定义。最后，\(x'\) 是 \(\operatorname{Spec}(\OO_{X',x'})\) 的唯一闭点，故
+\(\mathscr Z^1(\operatorname{Spec}(\OO_{X',x'}))\) 典范同构于 \(\mathbf Z\)。因此有典范复合同态
+\begin{equation}
+\begin{tikzcd}[column sep=0.70em]
+ \mathscr Z^1(\operatorname{Spec}(\OO_{X,x}))
+ \arrow[r,"\operatorname{cyc}^{-1}","\sim"']&
+ \operatorname{Div}(\OO_{X,x})
+ \arrow[r,"f^*"]&
+ \operatorname{Div}(\OO_{X',x'})
+ \arrow[r,"\operatorname{cyc}"]&
+ \mathscr Z^1(\operatorname{Spec}(\OO_{X',x'}))
+ \arrow[r,"\sim"]&\mathbf Z .
+\end{tikzcd}
+\tag{21.10.1.2}
+\end{equation}
+若 \(Z_x\) 是 \(\operatorname{Spec}(\OO_{X,x})\) 上的循环
+\[
+ Z_x=\sum_{y\in\operatorname{Spec}(\OO_{X,x})\cap X^{(1)}}
+ n_y\bigl(\overline{\{y\}}\cap\operatorname{Spec}(\OO_{X,x})\bigr),
+\]
+则取 \(n_{x'}\) 为 \(Z_x\) 经同态（21.10.1.2）的像。
+
+\egap{21.10.2}
+我们要证明：
+
+\noindent A）当（21.10.1）的 \(1^\circ,2^\circ,3^\circ\) 中有两个条件同时成立时，\(n_{x'}\) 的相应取值相同；
+
+\noindent B）满足 \(n_{x'}\ne0\) 的 \(x'\in X'^{(1)}\) 所成的集合在 \(X'\) 中局部有限。
+
+先证明 A）。假设 \(x\notin T\)，而 \(x\) 又满足（21.10.1）的条件 \(2^\circ\) 或 \(3^\circ\)。这时 \(n_x=0\)；在情形 \(2^\circ\) 中有 \(n_{x'}=0\)，在情形 \(3^\circ\) 中则因
+\(\operatorname{Supp}(Z)\subset T\) 而有 \(Z_x=0\)，故仍有 \(n_{x'}=0\)。只余同时处于情形 \(2^\circ\) 与 \(3^\circ\) 的情形。由于
+\(\dim(\OO_{X,x})=1\)，\(\OO_{X,x}\) 是离散赋值环。若 \(t\) 是该环的一个素元，则 \(Z_x\) 所对应的除子是
+\(\operatorname{div}(t^{n_x})\in\operatorname{Div}(\OO_{X,x})\)，其在
+\(\operatorname{Div}(\OO_{X',x'})\) 中的像是 \(t'^{\,n_x}\) 的除子，其中 \(t'\) 是 \(t\) 在 \(\OO_{X',x'}\) 中的像（它是正则元）。显然只须考虑 \(n_x=1\) 的情形；这时定义（21.6.5.1）表明，\(Z_x\) 经（21.10.1.2）的像为数 \(\lambda_{x'}\)，从而证明了 A）。\transnote{原印在本句及（21.10.4）证明的相应处均引作（21.10.1.1）；但那里所用的是从局部循环到整数的复合同态，故本译文依上下文改为（21.10.1.2）。}
+
+现证明 B）。置
+\[
+ T_0=\operatorname{Supp}(Z)\subset T,\qquad
+ T'_0=f^{-1}(T_0).
+\]
+只须证明 \(n_{x'}\ne0\) 蕴含 \(x'\) 属于 \(T'_0\) 的极大点集；后者在 \(X'\) 中局部有限。显然必有 \(x'\in T'_0\)。若 \(x'\) 不是闭集 \(T'_0\) 的极大点，则 \(T'_0\) 中存在 \(x'\) 的一个不同于 \(x'\) 的一般化 \(y'\)。由于 \(x'\in X'^{(1)}\)，\(y'\) 必为 \(X'\) 的极大点；于是由假设，\(y=f(y')\) 是 \(X\) 的极大点。但 \(y\in T_0\)，而 \(T_0\) 在 \(X\) 中纯为余维1，这是矛盾。
+
+\egap{21.10.3}
+现在可以置
+\[
+ f^*(Z)=\sum_{x'\in X'^{(1)}}n_{x'}\,\overline{\{x'\}},
+\]
+右端之和由（21.10.2）所证是有意义的。称余维1循环 \(f^*(Z)\) 为 \(Z\) 经 \(f\) 的逆像。按此定义的映射 \(f^*\) 显然是有序群同态。
+
+此外，若 \(U\) 是 \(X\) 的开集，\(V\) 是 \(X'\) 的开集，满足 \(f(V)\subset U\)，而
+\(f':V\to U\) 是 \(f\) 的限制，则由定义立即有
+\begin{equation}
+ f'^*(Z|U)=f^*(Z)|V.
+ \tag{21.10.3.1}
+\end{equation}
+以 \(\Gamma_T(\mathscr Z_X^1)\) 表示 \(\mathscr Z_X^1\) 中支集包含于 \(T\) 的最大交换群子层。由（21.10.3.1），刚才定义的映射
+\[
+ \Gamma\bigl(U,\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow\Gamma(V,\mathscr Z_{X'}^1)
+\]
+定义 \(X'\) 上有序交换群层的同态
+\[
+ \psi^*\bigl(\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow\mathscr Z_{X'}^1,
+\]
+其中 \(\psi\) 是态射 \(f\) 的底层连续映射。
+
+\egas{21.10.4}{命题}
+假设（21.10.1）的条件成立。则对 \(X\) 上每个满足
+\(\operatorname{Supp}(D)\subset T\) 且 \(f^*(D)\) 有定义（21.4.2）的除子 \(D\)，有
+\begin{equation}
+ \operatorname{cyc}(f^*(D))=f^*(\operatorname{cyc}(D)).
+ \tag{21.10.4.1}
+\end{equation}
+
+问题关于 \(X\) 是局部的，故可限于
+\(X=\operatorname{Spec}(A)\) 为仿射的情形；这时
+\[
+ D=\operatorname{div}(t),
+\]
+其中 \(t\) 是 \(A\) 中正则但不可逆的元素，并且子预概形 \(Y(D)\)（21.2.12）只有一个极大点 \(y\)，从而
+\[
+ \operatorname{cyc}(D)=n_y\,\overline{\{y\}},
+\]
+其中 \(n_y\) 是 \(\OO_{X,y}/t_y\OO_{X,y}\) 的长度（21.6.5.1）。在（21.10.2，B）的证明中已经看到，满足
+\[
+ \operatorname{mult}_{x'}\bigl(f^*(\operatorname{cyc}(D))\bigr)\ne0
+\]
+的 \(x'\in X'\) 是 \(f^{-1}(\overline{\{y\}})\) 的极大点。若 \(x'\) 处于（21.10.1）的情形 \(3^\circ\)，则等式（21.10.4.1）两端在 \(x'\) 的重数相等，直接来自用同态（21.10.1.2）对 \(n_{x'}\) 的定义。反之，假设 \(x'\) 处于（21.10.1）的情形 \(2^\circ\)，并置 \(x=f(x')\)。由于
+\[
+ x\in X^{(1)}\cap\overline{\{y\}},
+\]
+必有 \(x=y\)。
+
+现注意
+\[
+ f^*(D)=\operatorname{div}(t'),
+\]
+其中 \(t'\) 是 \(t\) 在 \(\Gamma(X',\OO_{X'})\) 中的像，并且
+\[
+ Y(f^*(D))=f^{-1}(Y(D)).
+\]
+因此，\(f^*(D)\) 在 \(x'\) 的重数是
+\[
+ n_{x'}=\operatorname{long}_{\OO_{X',x'}}
+ \bigl(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\bigr).
+\]
+又因
+\[
+ \OO_{X',x'}/t'_{x'}\OO_{X',x'}
+ =(\OO_{X,y}/t_y\OO_{X,y})\otimes_{\OO_{X,y}}\OO_{X',x'},
+\]
+由（4.7.1）得到 \(n_{x'}=\lambda_{x'}n_y\)。故等式（21.10.4.1）两端在 \(x'\) 的重数仍相等，证明完毕。
+
+\egap{21.10.5}
+现假设 \(f:X'\to X\) 是局部诺特预概形的态射，把 \(X'\) 的每个极大点变为 \(X\) 的极大点；并假设对 \(X\) 的每个稀疏闭子集 \(T\)，\(f\) 都满足（21.10.1）的条件。这又等价于：对每个 \(x'\in X'^{(1)}\)，令 \(x=f(x')\)，则或者 \(x\) 是 \(X\) 的极大点，或者 \(x'\) 满足（21.10.1）的条件（ii）或（iii）。
+
+考虑到每个余维1循环在 \(X\) 中都有稀疏支集，可知对 \(X\) 上每个余维1循环 \(Z\)，\(f^*(Z)\) 都有定义。由（21.10.3.1），由此定义了有序交换群层的同态
+\[
+ \psi^*(\mathscr Z_X^1)\longrightarrow\mathscr Z_{X'}^1.
+\]
+若再对 \(X\) 上每个除子 \(D\)，\(f^*(D)\) 都有定义（21.4.5），则 \(D\) 的支集在 \(X\) 中稀疏（21.6.6），所以（21.10.4）适用，并且等式（21.10.4.1）对 \(X\) 上每个除子 \(D\) 成立。特别地：
+
+\egas{21.10.6}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，\(f:X'\to X\) 为平坦态射。则对 \(X\) 上每个余维1循环 \(Z\)，\(f^*(Z)\) 都有定义；对 \(X\) 上每个除子 \(D\)，\(f^*(D)\) 都有定义；并且等式（21.10.4.1）成立。
+
+事实上，若 \(x'\in X'^{(1)}\)，且 \(x=f(x')\) 不是极大点，则由（6.1.1）必有 \(x\in X^{(1)}\)，因而处于（21.10.1）的情形（ii）。结合（21.4.5）和（2.3.4），可应用（21.10.5）。
+
+\egas{21.10.7}{附注}
+对 \(X\) 上每个余维1循环 \(Z\)，\(f^*(Z)\) 都存在这一结论，只须假设 \(f\) 在 \(X'\) 中余维 \(\leq1\) 的各点 \(x'\) 处平坦（即满足 \(\dim(\OO_{X',x'})\leq1\)）。事实上，对 \(X'\) 的任一极大点 \(x'\)，由（6.1.1），\(x=f(x')\) 是 \(X\) 的极大点，因为
+\[
+ \dim(\OO_{X,x})\leq\dim(\OO_{X',x'})=0.
+\]
+同样，若 \(x'\in X'^{(1)}\)，则由（6.1.1），\(x=f(x')\) 或为极大点，或属于 \(X^{(1)}\)；故仍可应用（21.10.5）。
+
+\egas{21.10.8}{命题}
+设 \(X,X',X''\) 为三个局部诺特预概形，
+\[
+ f:X'\to X,\qquad g:X''\to X'
+\]
+为两个态射。假设 \(f\)（相应地 \(g\)）在 \(X'\)（相应地 \(X''\)）中余维 \(\leq1\) 的每一点处平坦。则 \(f\circ g\) 在 \(X''\) 中余维 \(\leq1\) 的每一点处平坦；并且对 \(X\) 上任意余维1循环 \(Z\)，有
+\[
+ (f\circ g)^*(Z)=g^*(f^*(Z)).
+\]
+
+第一项断言由（6.1.1）和（2.1.6）得到。第二项来自如下事实：\(f\)（相应地 \(g\)、\(f\circ g\)）把 \(X'\)（相应地 \(X''\)、\(X''\)）的极大点变为 \(X\)（相应地 \(X'\)、\(X\)）的极大点；并且若
+\[
+ x''\in X''^{(1)},\qquad x'=g(x'')\in X'^{(1)},\qquad
+ x=f(x')\in X^{(1)},
+\]
+则
+\[
+\begin{aligned}
+ \operatorname{long}\bigl(\OO_{X'',x''}/\mathfrak m_x\OO_{X'',x''}\bigr)
+ &=
+ \operatorname{long}\bigl(\OO_{X'',x''}/\mathfrak m_{x'}\OO_{X'',x''}\bigr)\\
+ &\quad{}\cdot
+ \operatorname{long}\bigl(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\bigr).
+\end{aligned}
+\]
+事实上，置
+\[
+ A=\OO_{X,x},\quad A'=\OO_{X',x'},\quad A''=\OO_{X'',x''},
+ \qquad\mathfrak m=\mathfrak m_x,\quad\mathfrak m'=\mathfrak m_{x'},
+\]
+则
+\[
+ A''/\mathfrak mA''
+ =(A'/\mathfrak mA')\otimes_{A'}A'',
+\]
+而公式
+\[
+ \operatorname{long}_{A''}(A''/\mathfrak mA'')
+ =
+ \operatorname{long}_{A'}(A'/\mathfrak mA')\,
+ \operatorname{long}_{A''}(A''/\mathfrak m'A'')
+\]
+由（4.7.1）以及 \(A''\) 在 \(A'\) 上平坦的假设得到。
+
+\egap{21.10.9}
+设 \(X\) 为局部诺特预概形，\(A\) 为按加法记号书写的交换群，因而把它看成 \(\mathbf Z\)-模。仍以 \(\mathbf Z\) 和 \(A\) 表示 \(X\) 上分别与常值预层 \(\mathbf Z\) 和 \(A\) 相伴的单层（\(C_{\mathrm I}\)，3.6）。称交换群层
+\[
+ \mathscr Z_X^1\otimes_{\mathbf Z}A
+\]
+为以 \(A\) 为系数的余维1循环芽层。若 \(A=\mathbf Q\)，则称其在 \(X\) 上的截面为有理系数余维1循环。由于 \(\mathscr Z_X^1\) 的纤维是无挠 \(\mathbf Z\)-模（21.6.3），典范同态
+\[
+ \mathscr Z_X^1\longrightarrow
+ \mathscr Z_X^1\otimes_{\mathbf Z}\mathbf Q
+\]
+是单射，故余维1循环可等同于有理系数余维1循环。
+% END section21-10a-body.tex
+% BEGIN section21-10b-body.tex
+\renewcommand{\newscope}{IV-21}
+% EGA IV.4，原印293--296页／PDF物理292--295页。
+\egap{21.10.10}
+我们将看到，在某些条件下，可以扩张（21.10.3）中对 \(X\) 上余维1循环 \(Z\) 所给出的 \(f^*(Z)\) 的定义，不过要把 \(f^*(Z)\) 取为 \(X'\) 上具有有理系数的余维1循环。我们所处的最一般情形是：\(f\) 把 \(X'\) 的每个极大点变为 \(X\) 的极大点，并且对每个点 \(x'\in X'^{(1)}\)，（21.10.1）的条件（i）、（ii）、（iii）之一成立，或者下列第四个条件成立（置 \(x=f(x')\)）：
+
+\noindent（iv）\(x\in X^{(1)}\)，
+\(\mathfrak m_x\notin\operatorname{Ass}(\OO_{X,x})\)；此外，若置
+\[
+ A=\widehat{\OO}_{X,x},\qquad
+ A'=\widehat{\OO}_{X',x'},
+\]
+并以 \(K\) 表示 \(A\) 的全分式环，则 \(A'\) 是有限 \(A\)-代数，且
+\[
+ K'=A'\otimes_A K
+\]
+是自由 \(K\)-模。
+
+记 \(r_{x'}\) 为自由 \(K\)-模 \(K'\) 的秩，\(q_{x'}\) 为
+\(k(x')=k(A')\) 在 \(k(x)=k(A)\) 上的次数，并置
+\[
+ \mu_{x'}=r_{x'}/q_{x'}.
+\]
+设 \(Z\) 是一个支集包含于 \(T\)、由（21.10.1.1）给出的余维1循环。对每个 \(x'\in X'^{(1)}\)，若处于（21.10.1）的情形 \(1^\circ,2^\circ,3^\circ\) 之一，就把 \(c_{x'}\in\mathbf Q\) 定义为整数 \(n_{x'}\in\mathbf Z\)；这里还剩下第四种可能：
+
+\noindent \(4^\circ\) 若 \(x'\) 满足上面的条件（iv），则取
+\[
+ c_{x'}=\mu_{x'}n_x\in\mathbf Q.
+\]
+
+\egap{21.10.11}
+还须证明：若（21.10.10）的条件 \(4^\circ\) 与（21.10.1）的条件 \(1^\circ,2^\circ,3^\circ\) 之一同时成立，则
+\[
+ n_{x'}=c_{x'}.
+\]
+若 \(x\notin T\)，这是显然的，因为这时 \(n_x=0\)。为研究另外两种情形，注意
+\(\mathfrak m_x\OO_{X',x'}\) 对 \(\mathfrak m_{x'}\)-进拓扑是闭的；因而
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 关于后一拓扑的完备化是
+\(A'/\mathfrak m_xA'\)。若同时处于情形 \(2^\circ\) 与情形 \(4^\circ\)，则
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 对 \(\mathfrak m_{x'}\)-进拓扑是离散的，所以它同构于 \(A'/\mathfrak m_xA'\)。由于 \(A'\) 是有限平坦 \(A\)-代数（\(0_{\rm III}\)，10.2.3），它是自由 \(A\)-模（\(0_{\rm III}\)，10.1.3）；于是
+\(A'/\mathfrak m_xA'\) 在
+\(A/\mathfrak m_xA=k(x)\) 上的秩等于 \(A'\) 在 \(A\) 上的秩，也就等于 \(K'\) 在 \(K\) 上的秩。另一方面，这个秩也等于
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 作为
+\(\OO_{X',x'}\)-模（或作为 \(k(x')\)-模）的长度 \(\lambda_{x'}\)，乘以秩
+\[
+ [k(x'):k(x)]=q_{x'}.
+\]
+因此在此情形中
+\[
+ \mu_{x'}=r_{x'}/q_{x'}=\lambda_{x'}.
+\]
+
+最后假设同时处于情形 \(3^\circ\) 与情形 \(4^\circ\)。这时，由于
+\(\dim(\OO_{X,x})=1\)，\(\OO_{X,x}\) 是离散赋值环，因而是正则环。另一方面，
+\(\OO_{X',x'}\) 的维数为1，并且
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)，所以
+\(\OO_{X',x'}\) 是 Cohen--Macaulay 环（0，16.4.6）。最后，由于 \(A'\) 是有限 \(A\)-模，\(A'/\mathfrak m_xA'\) 是有限维 \(k(x)\)-向量空间；而
+\(\OO_{X',x'}/\mathfrak m_x\OO_{X',x'}\) 包含于 \(A'/\mathfrak m_xA'\)，故前者也是有限维 \(k(x)\)-向量空间，从而是阿廷环。应用（6.1.5）即知
+\(\OO_{X',x'}\) 是平坦 \(\OO_{X,x}\)-模；于是也处于情形 \(2^\circ\)，结论由上文得到。
+
+在所考虑的情形中，现在置
+\[
+ f^*(Z)=\sum_{x'\in X'^{(1)}}c_{x'}\,\overline{\{x'\}},
+\]
+它是 \(X'\) 上具有有理系数的余维1循环。这样仍定义了满足（21.10.3.1）的有序群同态 \(f^*\)，从而定义了交换群层的同态
+\[
+ \psi^*\bigl(\Gamma_T(\mathscr Z_X^1)\bigr)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q.
+\]
+
+若 \(f\) 对 \(X\) 中每个稀疏闭子集 \(T\) 都满足上述条件，也就是说，对每个 \(x'\in X'^{(1)}\)，或者 \(x=f(x')\) 是 \(X\) 的极大点，或者 \(x'\) 满足条件（ii）、（iii）、（iv）之一，则 \(f^*(Z)\) 对 \(X\) 上每个余维1循环 \(Z\) 都有定义，并且定义了有序交换群层的同态
+\[
+ \psi^*(\mathscr Z_X^1)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q,
+\]
+由此经张量化得到有序 \(\mathbf Q\)-向量空间层的同态
+\begin{equation}
+ \psi^*(\mathscr Z_X^1\otimes_{\mathbf Z}\mathbf Q)
+ \longrightarrow \mathscr Z_{X'}^1\otimes_{\mathbf Z}\mathbf Q.
+ \tag{21.10.11.1}
+\end{equation}
+
+\egas{21.10.12}{附注}
+在（21.10.10）的情形中，对 \(X\) 上的余维1循环 \(Z\)，\(f^*(Z)\) 确实可能是系数非整数的余维1循环；换言之，数 \(\mu_{x'}\) 可能不是整数。取（6.15.11，ii）中的完备整环 \(A\) 及其整闭包 \(A'\)，即得到一个例子：
+\(\operatorname{Spec}(A')\) 的闭点 \(x'\) 满足（21.10.10）的条件（iv），并且
+\[
+ \mu_{x'}=\frac12.
+\]
+
+\egas{21.10.13}{引理}
+设 \(A\) 为维数1的诺特局部环，\(t\) 为 \(A\) 的极大理想 \(\mathfrak m\) 中的一个正则元（这蕴含
+\(\mathfrak m\notin\operatorname{Ass}(A)\)）。
+
+\noindent（i）对每个有限型 \(A\)-模 \(M\)，乘以 \(t\) 的位似
+\[
+ t_M:M\longrightarrow M
+\]
+的核 \(N_t(M)\) 与余核 \(P_t(M)\) 都具有有限长度。置
+\[
+ d_t(M)=\operatorname{long}P_t(M)-\operatorname{long}N_t(M).
+\]
+
+\noindent（ii）若
+\[
+ 0\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow0
+\]
+是有限型 \(A\)-模的正合列，则
+\[
+ d_t(M)=d_t(M')+d_t(M'').
+\]
+
+\noindent（iii）对每个有限型 \(A\)-模 \(M\)，都有 \(d_t(M)\geq0\)；并且
+\(d_t(M)=0\) 当且仅当 \(M\) 具有有限长度。
+
+\noindent（iv）若 \(K\) 是 \(A\) 的全分式环，并且
+\(M\otimes_AK\) 是秩为 \(n\) 的自由 \(K\)-模，则
+\[
+ d_t(M)=n\,d_t(A)=n\,\operatorname{long}(A/tA).
+\]
+
+\noindent（v）若 \(M\) 满足（iv）的假设，并且 \(t\) 还是 \(M\)-正则的，则
+\[
+ \operatorname{long}(M/tM)=n\,\operatorname{long}(A/tA).
+\]
+
+\begin{proof}
+（i）\(\operatorname{Spec}(A)\) 由点 \(\mathfrak m\) 和各极小素理想 \(\mathfrak p_i\) 组成；依假设，对每个 \(i\) 都有
+\(t\notin\mathfrak p_i\)（Bourbaki，\emph{Alg. comm.}，第IV章，§1，第1号，命题2的推论3），所以 \(t\) 在每个 \(A_{\mathfrak p_i}\) 中的像可逆。因此，有限型 \(A\)-模
+\(N_t(M)\) 与 \(P_t(M)\) 的支集或者为空，或者约化为 \(\mathfrak m\)；由（0，16.1.10），这些模具有有限长度。
+
+（ii）由于 \(t\) 正则，有正合列
+\[
+ 0\longrightarrow A\xrightarrow{\,t_A\,}A
+ \longrightarrow A/tA\longrightarrow0;
+\]
+又因 \(i\geq1\) 时 \(\operatorname{Tor}_i^A(M,A)=0\)，Tor 正合列一方面给出正合列
+\[
+ 0\longrightarrow\operatorname{Tor}_1^A(M,A/tA)
+ \longrightarrow M\xrightarrow{\,t_M\,}M
+ \longrightarrow M/tM\longrightarrow0,
+\]
+另一方面，对 \(i\geq2\) 给出
+\[
+ 0=\operatorname{Tor}_i^A(M,A)
+ \longrightarrow\operatorname{Tor}_i^A(M,A/tA)
+ \longrightarrow\operatorname{Tor}_{i-1}^A(M,A)=0.
+\]
+故
+\[
+ N_t(M)=\operatorname{Tor}_1^A(M,A/tA),\qquad
+ \operatorname{Tor}_i^A(M,A/tA)=0\quad(i\geq2).
+\]
+Tor 正合列于是给出正合列
+\[
+\begin{aligned}
+0&\longrightarrow\operatorname{Tor}_1^A(M',A/tA)
+ \longrightarrow\operatorname{Tor}_1^A(M,A/tA)
+ \longrightarrow\operatorname{Tor}_1^A(M'',A/tA)\\
+ &\longrightarrow M'\otimes_A(A/tA)
+ \longrightarrow M\otimes_A(A/tA)
+ \longrightarrow M''\otimes_A(A/tA)\longrightarrow0,
+\end{aligned}
+\]
+依上文，这个正合列写成
+\[
+\begin{aligned}
+0&\longrightarrow N_t(M')\longrightarrow N_t(M)
+ \longrightarrow N_t(M'')\longrightarrow P_t(M')\\
+ &\longrightarrow P_t(M)\longrightarrow P_t(M'')\longrightarrow0,
+\end{aligned}
+\]
+这就证明了（ii）。
+
+为证明（iii），注意 \(M\) 有一个合成列 \((M_h)\)，其商
+\(M_h/M_{h+1}\) 同构于 \(A/\mathfrak m\) 或某个 \(A/\mathfrak p_i\)（Bourbaki，\emph{Alg. comm.}，第IV章，§1，第4号，定理1）；而 \(M\) 具有有限长度，当且仅当所有这些商都同构于 \(A/\mathfrak m\)。因此，由（ii），只须证明
+\[
+ d_t(A/\mathfrak m)=0,
+ \qquad d_t(A/\mathfrak p_i)>0.
+\]
+由于 \(t\) 在 \(A/\mathfrak m\) 中的像为0，有
+\[
+ N_t(A/\mathfrak m)=A/\mathfrak m,\qquad
+ P_t(A/\mathfrak m)=A/\mathfrak m,
+\]
+故第一项断言成立。另一方面，\(t\) 在 \(A/\mathfrak p_i\) 中的像是正则的，所以
+\[
+ N_t(A/\mathfrak p_i)=0,\qquad
+ P_t(A/\mathfrak p_i)=A/(tA+\mathfrak p_i),
+\]
+而后者不为0；第二项断言随即成立。
+
+（iv）\(M\otimes_AK\) 有一个形如
+\[
+ (x_i/s)_{1\leq i\leq n}
+\]
+的基，其中 \(s\) 是 \(A\) 的正则元，且 \(x_i\in M\)。考虑同态
+\[
+ u:A^n\longrightarrow M,
+\]
+它把 \(A^n\) 的典范基元素 \(e_i\)（\(1\leq i\leq n\)）变为 \(x_i\)。我们证明 \(\operatorname{Ker}(u)\) 与 \(\operatorname{Coker}(u)\) 具有有限长度。事实上，对每个 \(i\)，\(s\) 在 \(A_{\mathfrak p_i}\) 中的像可逆；又因
+\(K_{\mathfrak p_i}=A_{\mathfrak p_i}\)，\(x_i/s\) 的像在
+\(M_{\mathfrak p_i}\) 中构成这个 \(A_{\mathfrak p_i}\)-模的一个基，所以
+\[
+ u_{\mathfrak p_i}:A_{\mathfrak p_i}^{\,n}
+ \longrightarrow M_{\mathfrak p_i}
+\]
+是双射。与（i）中一样，由此得到 \(\operatorname{Ker}(u)\) 与
+\(\operatorname{Coker}(u)\) 的支集包含于 \(\{\mathfrak m\}\)，故这些模具有有限长度。由（ii）和（iii），于是
+\[
+ d_t(M)=d_t(A^n)=n\,d_t(A)
+ =n\,\operatorname{long}(A/tA),
+\]
+因为 \(t\) 正则。
+
+最后，（v）立即由（iv）得到，因为这时 \(N_t(M)=0\)。
+\end{proof}
+
+这个引理使我们能够推广（21.10.4）：
+
+\renewcommand{\newscope}{IV-21-prop}\egas{21.10.13}{命题}\renewcommand{\newscope}{IV-21}
+\transnote{原印先把上一个引理编号为（21.10.13），紧接着又把本命题编号为（21.10.13）；卷末《勘误与增补》未订正此处。为保持原书交叉引用，本译文保留这一重号。}
+假设 \(f\) 满足（21.10.10）的条件。则对 \(X\) 上每个满足
+\(\operatorname{Supp}(D)\subset T\) 且 \(f^*(D)\) 有定义的除子 \(D\)，都有
+\begin{equation}
+ \operatorname{cyc}(f^*(D))=f^*(\operatorname{cyc}(D)).
+ \tag{21.10.13.1}
+\end{equation}
+
+\begin{proof}
+如同在（21.10.4）中推理，问题归结为证明下述一点（沿用相同记号）：若 \(x'\) 处于（21.10.10）的情形 \(4^\circ\)，而 \(n_y\) 是
+\(\OO_{X,y}/t_y\OO_{X,y}\) 的长度，则
+\(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\) 的长度 \(n_{x'}\) 等于
+\[
+ \mu_{x'}n_y,
+\]
+其中 \(\mu_{x'}\) 是（21.10.10）中定义的有理数。由于
+\(\OO_{X',x'}/t'_{x'}\OO_{X',x'}\) 具有有限长度，它与自己的
+\(\mathfrak m_{x'}\)-进完备化 \(A'/t'_{x'}A'\) 具有相同长度；后者也可写成 \(A'/t_yA'\)。此外，由假设，\(t'_{x'}\) 在
+\(\OO_{X',x'}\) 中正则；由平坦性（\(0_{\rm I}\)，6.3.4），它在 \(A'\) 中也正则；把 \(A'\) 看作 \(A\)-模时，也可以说 \(t_y\) 是 \(A'\)-正则的。
+
+因为 \(A\) 的维数为1，而 \(A'\) 是有限型 \(A\)-模，且
+\(A'\otimes_AK\) 是秩为 \(r_{x'}\) 的自由 \(K\)-模，所以可以把（21.10.13，v）应用于 \(M=A'\) 和 \(t_y\)；于是 \(A'/t_yA'\) 作为 \(A\)-模的长度是 \(r_{x'}n_y\)。由于 \(k(x')\) 是秩为 \(q_{x'}\) 的 \(k(x)\)-向量空间，\(A'/t_yA'\) 作为 \(A'\)-模的长度因而是
+\[
+ r_{x'}n_y/q_{x'}=\mu_{x'}n_y,
+\]
+证明完毕。
+\end{proof}
+% END section21-10b-body.tex
+% BEGIN section21-10c-body.tex
+\renewcommand{\newscope}{IV-21}
+% EGA IV.4，原印296--297页／PDF物理295--296页。
+\egap{21.10.14}
+现设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为具有下列两个性质的态射：
+
+\noindent a）\(f\) 是有限的；
+
+\noindent b）\(X'\) 的每个极大点经 \(f\) 的像都是 \(X\) 的极大点。
+
+于是，对每个 \(x\in X^{(1)}\)，各点
+\(x'\in f^{-1}(x)\) 都属于 \(X'^{(1)}\)。事实上，纤维
+\(f^{-1}(x)\) 是离散的，而这一断言由假设 b）和不等式
+（0，16.3.9.1）得到。设
+\[
+ Z'=\sum_{x'\in X'^{(1)}}n_{x'}\,\overline{\{x'\}}
+\]
+为 \(X'\) 上的余维1循环。对每个 \(x\in X^{(1)}\)，用公式
+\[
+ n_x=\sum_{x'\in f^{-1}(x)}
+ n_{x'}[k(x'):k(x)]
+\]
+定义整数 \(n_x\)。这个公式是有意义的，因为
+\(f^{-1}(x)\) 的点数有限，并且 \(k(x')\) 是 \(k(x)\) 的有限次扩域
+（I，6.4.4）。此外，满足 \(n_x\ne0\) 的 \(x\in X^{(1)}\) 所成的集合
+在 \(X\) 中局部有限：它包含于满足 \(n_{x'}\ne0\) 的
+\(x'\in X'^{(1)}\) 所成集合经 \(f\) 的像中，而结论来自态射 \(f\)
+是拟紧的。因此可以定义 \(X\) 上的余维1循环
+\begin{equation}
+ f_*(Z')=\sum_{x\in X^{(1)}}n_x\,\overline{\{x\}}.
+ \tag{21.10.14.1}
+\end{equation}
+称 \(f_*(Z')\) 为 \(Z'\) 经 \(f\) 的直像。显然，按此定义的映射
+\[
+ f_*:\mathscr Z^1(X')\longrightarrow\mathscr Z^1(X)
+\]
+是有序群同态。
+
+此外，若 \(U\) 是 \(X\) 的开集，而
+\[
+ f_U:f^{-1}(U)\longrightarrow U
+\]
+是 \(f\) 的限制，则由定义立即有
+\begin{equation}
+ (f_U)_*\bigl(Z'|f^{-1}(U)\bigr)=f_*(Z')|U.
+ \tag{21.10.14.2}
+\end{equation}
+因此，以 \(\psi\) 表示态射 \(f\) 的底层连续映射，刚才定义的各映射
+\[
+ \Gamma\bigl(f^{-1}(U),\mathscr Z_{X'}^1\bigr)
+ \longrightarrow\Gamma(U,\mathscr Z_X^1)
+\]
+定义了 \(X\) 上有序交换群层的同态
+\[
+ \psi_*(\mathscr Z_{X'}^1)\longrightarrow\mathscr Z_X^1.
+\]
+
+\egas{21.10.15}{命题}
+设 \(X,X',X''\) 为三个局部诺特预概形，
+\[
+ f:X'\longrightarrow X,\qquad
+ g:X''\longrightarrow X'
+\]
+为两个满足（21.10.14）的条件 a）和 b）的态射。则
+\(f\circ g\) 满足同样的条件，并且对 \(X''\) 上每个余维1循环
+\(Z''\)，都有
+\[
+ (f\circ g)_*(Z'')=f_*\bigl(g_*(Z'')\bigr).
+\]
+
+这立即由定义得到。
+
+\egas{21.10.16}{命题}
+设 \(X,X',X_1\) 为三个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为满足（21.10.14）的条件 a）和 b）的态射，
+\[
+ g:X_1\longrightarrow X
+\]
+为平坦态射。置
+\[
+ X'_1=X'\times_X X_1
+\]
+（所以 \(X'_1\) 是局部诺特的），并以
+\[
+ f_1:X'_1\longrightarrow X_1,\qquad
+ g_1:X'_1\longrightarrow X'
+\]
+表示典范投影。则 \(f_1\) 满足（21.10.14）的条件 a）和 b）；并且对
+\(X'\) 上每个余维1循环 \(Z'\)，都有
+\begin{equation}
+ g^*\bigl(f_*(Z')\bigr)
+ =(f_1)_*\bigl(g_1^*(Z')\bigr).
+ \tag{21.10.16.1}
+\end{equation}
+
+\begin{proof}
+\(f_1\) 显然是有限的；由（2.3.7），它满足（21.10.14）的条件 b）。
+为证明（21.10.16.1），立即可归结到下述情形：
+\(X,X',X_1\) 分别是维数1的诺特局部环
+\(A,A',A_1\) 的谱，其中 \(A'\) 是有限 \(A\)-模，而 \(A_1\) 是平坦
+\(A\)-模。分别以 \(x,x',x_1\) 表示 \(X,X',X_1\) 的闭点；所须证明的是
+\begin{equation}
+ \sum_{x'_1}\lambda_{x'_1}[k(x'_1):k(x_1)]
+ =\lambda_{x_1}[k(x'):k(x)],
+ \tag{21.10.16.2}
+\end{equation}
+其中 \(x'_1\) 遍历 \(X'_1\) 的闭点（即同时在 \(x'\) 与 \(x_1\) 上方的点），并且
+\[
+ \lambda_{x'_1}
+ =\operatorname{long}\bigl(
+ \OO_{X'_1,x'_1}/\mathfrak m_{x'}\OO_{X'_1,x'_1}
+ \bigr),
+ \qquad
+ \lambda_{x_1}=\operatorname{long}(A_1/\mathfrak m_xA_1).
+\]
+由于
+\[
+ [k(x'_1):k(x')]\,[k(x'):k(x)]
+ =[k(x'_1):k(x_1)]\,[k(x_1):k(x)],
+\]
+（21.10.16.2）的左端也可写成
+\[
+ \frac{[k(x'):k(x)]}{[k(x_1):k(x)]}\,
+ \operatorname{long}_{A'}(A'_1/\mathfrak m_{x'}A'_1)
+ =\operatorname{long}_{A_1}(A'_1/\mathfrak m_{x'}A'_1),
+\]
+其中置
+\[
+ A'_1=A'\otimes_AA_1.
+\]
+又有
+\[
+ A'_1/\mathfrak m_{x'}A'_1
+ =(A'/\mathfrak m_{x'})\otimes_AA_1.
+\]
+由于 \(A_1\) 是平坦 \(A\)-模，由（4.7.1）得到
+\[
+\begin{aligned}
+ \operatorname{long}_{A_1}(A'_1/\mathfrak m_{x'}A'_1)
+ &=
+ \operatorname{long}_A(A'/\mathfrak m_{x'})\,
+ \operatorname{long}_{A_1}(A_1/\mathfrak m_xA_1)\\
+ &=[k(x'):k(x)]\,\lambda_{x_1},
+\end{aligned}
+\]
+这就完成了证明。
+\end{proof}
+% END section21-10c-body.tex
+% BEGIN section21-10d-body.tex
+\renewcommand{\newscope}{IV-21}
+% EGA IV.4，原印297--301页／PDF物理296--300页。
+\egas{21.10.17}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为有限局部自由态射。则 \(f\) 满足（21.10.14）的条件 b），并且对
+\(X'\) 上每个除子 \(D'\)，都有
+\begin{equation}
+ f_*\bigl(\operatorname{cyc}(D')\bigr)
+ =\operatorname{cyc}\bigl(f_*(D')\bigr).
+ \tag{21.10.17.1}
+\end{equation}
+
+\begin{proof}
+由于 \(f\) 平坦且有限，（21.10.14）的条件 b）以及关系
+\[
+ f\bigl(X'^{(1)}\bigr)\subset X^{(1)}
+\]
+均由（6.1.1）得到。定义（21.10.14.1）表明，可以归结到
+\[
+ X=\operatorname{Spec}(A)=\operatorname{Spec}(\OO_{X,x})
+\]
+的情形，其中 \(x\in X^{(1)}\)；这时
+\(X'=\operatorname{Spec}(A')\)，其中 \(A'\) 是作为有限秩自由
+\(A\)-模的 \(A\)-代数。此外，可以假设
+\[
+ D'=\operatorname{div}(t'),
+\]
+其中 \(t'\) 是 \(A'\) 的正则元；于是
+\[
+ f_*(D')=\operatorname{div}(t),
+ \qquad t=N_{A'/A}(t')
+\]
+是 \(A\) 的正则元（21.5.2）。只须考虑 \(t'\) 在 \(A'\) 中不可逆的
+情形；这等价于 \(t\) 在 \(A\) 中不可逆。于是环 \(A/tA\) 的长度有限且
+非零，而 \(A'/tA'\) 是局部阿廷环 \(A'_i\;(1\leq i\leq r)\) 的直积；
+\(A'_i\) 的剩余域为 \(k(x'_i)\)，其中
+\(x'_i\;(1\leq i\leq r)\) 是 \(X'\) 中位于 \(x\) 上方的点。
+若 \(t'_i\;(1\leq i\leq r)\) 是 \(t'\) 在 \(A'_i\) 中的像，则
+\(A'/t'A'\) 是各 \(A'_i/t'_iA'_i\) 的直积。由于
+\[
+ \operatorname{long}_{A'_i}(A'_i/t'_iA'_i)
+ [k(x'_i):k(x)]
+ =\operatorname{long}_{A}(A'_i/t'_iA'_i),
+\]
+可知（21.10.17.1）左端在点 \(x\) 处的重数为
+\(\operatorname{long}_A(A'/t'A')\)。因此，所须证明的公式归结为
+\begin{equation}
+ \operatorname{long}_A(A'/t'A')
+ =\operatorname{long}_A(A/tA).
+ \tag{21.10.17.2}
+\end{equation}
+
+这个关系由下面更一般的引理得到。
+
+\egas{21.10.17.3}{引理}
+设 \(A\) 为维数1的诺特局部环，\(M\) 为有限秩自由 \(A\)-模，
+\(u\) 为 \(M\) 的单射自同态。则
+\begin{equation}
+ \operatorname{long}_A(\operatorname{Coker}u)
+ =\operatorname{long}_A\bigl(A/(\det u)A\bigr).
+ \tag{21.10.17.4}
+\end{equation}
+
+\begin{proof}
+分若干种情形。
+
+\noindent I）\(A\) 是离散赋值环。设 \(\pi\) 是 \(A\) 的一个素元，并注意到
+\[
+ \operatorname{long}_A(A/\pi^kA)=k.
+\]
+若 \(n\) 是 \(M\) 的秩，而 \(\pi^{m_i}\;(1\leq i\leq n)\) 是 \(u\) 的
+不变因子，则 \(\operatorname{Coker}(u)\) 是各 \(A\)-模
+\(A/\pi^{m_i}A\) 的直和，故其长度为
+\[
+ m=\sum_{i=1}^{n}m_i.
+\]
+另一方面，\(\det(u)\) 是一个可逆元与 \(\pi^m\) 的乘积，故在这种情形下
+结论成立（Bourbaki，《代数学》第VII章§4第5目命题4之推论1）。
+
+\noindent II）\(A\) 是完备整环（维数为1）。这时已知（0，19.8.8，ii），
+\(A\) 有一个子环 \(B\)，它是离散赋值环，且 \(B\to A\) 是局部同态，
+并使 \(A\) 成为有限生成 \(B\)-模。这个 \(B\)-模显然无挠，因而是自由的
+（Bourbaki，《交换代数》第VI章§3第6目引理1）。以 \(M'\) 表示赋予
+\(B\)-模结构后的集合 \(M\)（它是自由的），以 \(u'\) 表示把 \(u\)
+看成 \(B\)-自同态所得的自同态。由 I）有
+\begin{equation}
+ \operatorname{long}_B(\operatorname{Coker}u')
+ =\operatorname{long}_B\bigl(B/(\det u')B\bigr).
+ \tag{21.10.17.5}
+\end{equation}
+而又有（Bourbaki，《代数学》第VIII章§12第2目命题7）
+\[
+ \det u'=N_{A/B}(\det u).
+\]
+因此，把（21.10.17.4）的情形 I）应用于自由 \(B\)-模 \(A\) 上的位似
+\[
+ x\longmapsto(\det u)x,
+\]
+得到
+\[
+ \operatorname{long}_B\bigl(B/(\det u')B\bigr)
+ =\operatorname{long}_B\bigl(A/(\det u)A\bigr).
+\]
+将它代入（21.10.17.5），再除以
+\([k(A):k(B)]\)，即 \(B\)-模 \(k(A)\) 的长度，就得到当前情形下的
+（21.10.17.4）。
+
+\noindent III）\(A\) 是完备环。还可以假设 \(\mathfrak m\notin
+\operatorname{Ass}(A)\)。事实上，\(\det(u)\) 是 \(A\) 的正则元；若
+\(\mathfrak m\in\operatorname{Ass}(A)\)，便有
+\(\det(u)\notin\mathfrak m\)，所以 \(\det(u)\) 可逆，\(u\) 是 \(M\) 的
+自同构，而（21.10.17.4）的两端均为零，公式显然成立。
+
+以下设 \(v\) 是环 \(R\) 上模 \(N\) 的一个自同态，且
+\(\operatorname{Ker}v\) 与 \(\operatorname{Coker}v\) 的长度均有限；置
+\[
+ \chi(N,v)=
+ \operatorname{long}_R(\operatorname{Ker}v)
+ -\operatorname{long}_R(\operatorname{Coker}v).
+\]
+应注意，对 \(v\) 的假设等价于复形
+\[
+ K^\bullet:0\longrightarrow N\xrightarrow{v}N\longrightarrow0
+\]
+的上同调模均有有限长度，而且
+\(\chi(N,v)=\chi(H^\bullet(K^\bullet))\)（0\textsubscript{III}，11.10）。
+由此可知，若 \(N',N,N''\) 是三个 \(R\)-模，并有行正合的交换图
+\[
+\begin{tikzcd}[column sep=3.2em,row sep=2.5em]
+0\arrow[r]&N'\arrow[r,"r"]\arrow[d,"v'"']&
+N\arrow[r,"s"]\arrow[d,"v"]&
+N''\arrow[r]\arrow[d,"v''"]&0\\
+0\arrow[r]&N'\arrow[r,"r"]&N\arrow[r,"s"]&N''\arrow[r]&0,
+\end{tikzcd}
+\]
+并且 \(\chi(N,v),\chi(N',v')\) 和 \(\chi(N'',v'')\) 三者中有两个有定义，
+则第三个也有定义，且
+\begin{equation}
+ \chi(N,v)=\chi(N',v')+\chi(N'',v'').
+ \tag{21.10.17.6}
+\end{equation}
+这立即由上同调正合列得到。最后，若 \(N\) 是有限长度 \(R\)-模，则
+\(\chi(N,v)=0\)。
+
+使用这些记号，有下列引理。
+
+\egas{21.10.17.7}{引理}
+设 \(A\) 为维数1的诺特局部环，其极大理想 \(\mathfrak m\) 满足
+\(\mathfrak m\notin\operatorname{Ass}(A)\)；设
+\(\mathfrak p_i\;(1\leq i\leq n)\) 为 \(A\) 的极小素理想。设 \(M\)
+为有限秩自由 \(A\)-模，\(u\) 为 \(M\) 的自同态，并且
+\(\chi(M,u)\) 有定义。对每个 \(i\)，置
+\[
+ M_i=M\otimes_A(A/\mathfrak p_i),
+ \qquad u_i=u\otimes 1_{A/\mathfrak p_i}.
+\]
+若每个 \(\chi(M_i,u_i)\) 都有定义，则
+\begin{equation}
+ \chi(M,u)=
+ \sum_{i=1}^{n}\operatorname{long}(A_{\mathfrak p_i})
+ \chi(M_i,u_i).
+ \tag{21.10.17.8}
+\end{equation}
+
+\begin{proof}
+由于 \(\mathfrak m\notin\operatorname{Ass}(A)\)，可以取一个既约准素分解
+\[
+ (0)=\bigcap_{1\leq i\leq n}\mathfrak q_i,
+\]
+其中 \(\mathfrak q_i\) 对 \(1\leq i\leq n\) 是
+\(\mathfrak p_i\)-准素理想。若置
+\[
+ M'_i=M\otimes_A(A/\mathfrak q_i),
+\]
+就有 \(A\)-模的正合列
+\[
+ 0\longrightarrow M\longrightarrow
+ \bigoplus_i M'_i\longrightarrow M''\longrightarrow0,
+\]
+其中 \(M''\) 的长度有限。事实上，把上面的正合列在每个
+\(\mathfrak p_i\) 处局部化，便得到 \(M''_{\mathfrak p_i}=0\)：这是因为
+\[
+ (\mathfrak q_i)_{\mathfrak p_i}=0,
+ \qquad
+ (\mathfrak q_j)_{\mathfrak p_i}=A_{\mathfrak p_i}\quad(j\ne i)
+\]
+（Bourbaki，《交换代数》第IV章§2第4目命题6）；因而
+\[
+ (M'_i)_{\mathfrak p_i}=M_{\mathfrak p_i},
+ \qquad
+ (M'_j)_{\mathfrak p_i}=0\quad(j\ne i).
+\]
+所以 \(M''\) 的支集约化为 \(\mathfrak m\)，从而 \(M''\) 的长度有限
+（0，16.1.10）。若置
+\[
+ u'_i=u\otimes 1_{A/\mathfrak q_i},
+\]
+并以 \(u''\) 表示由 \(\bigoplus_i u'_i\) 过渡到商模而在 \(M''\) 上诱导的
+自同态，则由（21.10.17.6）得到
+\[
+ \chi(M,u)+\chi(M'',u'')=
+ \sum_{i=1}^{n}\chi(M'_i,u'_i).
+\]
+由于 \(M''\) 的长度有限，\(\chi(M'',u'')=0\)。故为证明
+（21.10.17.8），可以归结到 \(n=1\) 的情形。
+
+此时以 \(\mathfrak p\) 表示唯一的极小素理想；它就是 \(A\) 的幂零根。
+若
+\[
+ A_0=A/\mathfrak p,\qquad
+ M_0=M\otimes_AA_0,\qquad
+ u_0=u\otimes1_{A_0},
+\]
+则只须证明：若 \(\chi(M_0,u_0)\) 有定义，就有
+\begin{equation}
+ \chi(M,u)=
+ \operatorname{long}(A_{\mathfrak p})\chi(M_0,u_0).
+ \tag{21.10.17.9}
+\end{equation}
+
+设 \(\mathfrak n_j\;(0\leq j\leq r)\) 是 \(\mathfrak p\) 的“第 \(j\) 个
+符号幂”：对 \(1\leq j\leq r\)，它是 \(A_{\mathfrak p}\) 的理想
+\((\mathfrak pA_{\mathfrak p})^j\) 在 \(A\) 中的原像，并且
+\(\mathfrak n_0=A\)、\(\mathfrak n_r=0\)。置
+\[
+ M_j=\mathfrak n_jM/\mathfrak n_{j+1}M
+ \qquad(0\leq j\leq r-1),
+\]
+并以 \(v_j\) 表示由 \(u\) 限制到 \(\mathfrak n_jM\)，再过渡到商模而在
+\(M_j\) 上诱导的自同态。先证明每个 \(\chi(M_j,v_j)\) 都有定义，并且
+\begin{equation}
+ \chi(M,u)=\sum_j\chi(M_j,v_j).
+ \tag{21.10.17.10}
+\end{equation}
+第一项断言一旦成立，把（21.10.17.6）应用于每个正合列
+\[
+ 0\longrightarrow
+ \mathfrak n_jM/\mathfrak n_{j+1}M
+ \longrightarrow M/\mathfrak n_{j+1}M
+ \longrightarrow M/\mathfrak n_jM
+ \longrightarrow0
+\]
+就得到第二项断言。
+
+为证明第一项断言，设 \(m\) 是自由 \(A\)-模 \(M\) 的秩。则
+\(M_j\) 同构于 \((\mathfrak n_j/\mathfrak n_{j+1})^m\)；换言之，由于
+\(\mathfrak p\) 零化每个商
+\(\mathfrak n_j/\mathfrak n_{j+1}\)，\(M_j\) 是同构于
+\[
+ M_0\otimes_{A_0}
+ (\mathfrak n_j/\mathfrak n_{j+1})
+\]
+的 \(A_0\)-模。以 \(l_j\) 表示 \(A_0\)-模
+\(\mathfrak n_j/\mathfrak n_{j+1}\) 的秩。由于 \(A_0\) 的分式域
+\(K_0\) 是 \(A_{\mathfrak p}\) 的剩余域，\(l_j\) 也等于
+\(A_{\mathfrak p}\)-模
+\[
+ (\mathfrak pA_{\mathfrak p})^j/
+ (\mathfrak pA_{\mathfrak p})^{j+1}
+\]
+的长度。\(A_0\)-模 \(M_j\) 有一组生成元，其中包含
+\(M_j\otimes_{A_0}K_0\) 的一组基；因此存在 \(A_0\)-同态
+\[
+ w_j:M_0^{,l_j}\longrightarrow M_j,
+\]
+它在 \(A_0\) 的理想 \((0)\) 处的局部化是同构。所以
+\(\operatorname{Ker}(w_j)\) 与 \(\operatorname{Coker}(w_j)\) 的支集均约化为
+\(A_0\) 的极大理想 \(\mathfrak m/\mathfrak p\)；从而二者都是有限长度
+\(A_0\)-模（0，16.1.10）。按假设，\(\chi(M_0,u_0)\) 有定义，故
+\[
+ \chi(M_0^{,l_j},u_0^{,l_j})
+ =l_j\chi(M_0,u_0)
+\]
+也有定义。由（21.10.17.6）以及
+\(\operatorname{Ker}(w_j)\)、\(\operatorname{Coker}(w_j)\) 的有限长度，
+可知 \(\chi(M_j,v_j)\) 有定义，并且等于
+\(l_j\chi(M_0,u_0)\)。于是（21.10.17.10）给出
+\[
+ \chi(M,u)=\left(\sum_jl_j\right)\chi(M_0,u_0).
+\]
+根据前面的说明，\(\sum_jl_j\) 正是 \(A_{\mathfrak p}\) 的长度，这就证明了
+引理（21.10.17.7）。
+\end{proof}
+
+现在设 \(A\) 是完备环且
+\(\mathfrak m\notin\operatorname{Ass}(A)\)，来应用这个引理。若 \(u\)
+是单射，则在该引理的记号下，各 \(u_i\) 也是单射。事实上，这时
+\(\det u\) 是 \(A\) 的正则元，因而不属于任何 \(\mathfrak p_i\)；所以它在
+整环 \(A/\mathfrak p_i\) 中的像 \(\det u_i\) 非零，这就证明了 \(u_i\)
+是单射。由于 \(\operatorname{Coker}(u_i)\) 是
+\(\operatorname{Coker}(u)\) 的像，它也有有限长度，故每个
+\(\chi(M_i,u_i)\) 都有定义；因而（21.10.17.8）成立。
+
+另一方面，由于 \(\det(u)\) 是 \(A\) 的正则元，它不属于任何
+\(\mathfrak p_i\) 中；所以理想 \((\det u)A\) 是
+\(\mathfrak m\)-准素的，而商 \(A/(\det u)A\) 的长度有限。把上述同样的
+论证应用于 \(A\) 上的单射位似
+\[
+ t:\xi\longmapsto(\det u)\xi
+\]
+及其在各 \(A/\mathfrak p_i\) 上的像 \(t_i=\det u_i\)，便有
+\[
+ \chi(A,t)=
+ \sum_i\operatorname{long}(A_{\mathfrak p_i})
+ \chi(A/\mathfrak p_i,t_i).
+\]
+然而各环 \(A/\mathfrak p_i\) 都是完备整环；把 II）的结果应用于每一个
+这样的环，便再次得到 \(M,u\) 的关系（21.10.17.4）。
+
+\noindent IV）一般情形。置
+\[
+ A'=\widehat A,\qquad
+ M'=M\otimes_AA',\qquad
+ u'=u\otimes1_{A'}.
+\]
+有 \(\det(u')=\det(u)\)，并且由平坦性，
+\[
+ \operatorname{Coker}(u')
+ =\operatorname{Coker}(u)\otimes_AA',
+ \qquad
+ A'/(\det u)A'
+ =\bigl(A/(\det u)A\bigr)\otimes_AA'.
+\]
+由 III），公式（21.10.17.4）对 \(A',u'\) 成立；再由（4.7.1），它也对
+\(A,u\) 成立。
+\end{proof}
+
+这就完成了（21.10.17）的证明。
+\end{proof}
+% END section21-10d-body.tex
+% BEGIN section21-10e-11-body.tex
+\renewcommand{\newscope}{IV-21}
+% EGA IV.4，原印301--304页／PDF物理300--303页。
+\egas{21.10.18}{命题}
+设 \(X,X'\) 为两个局部诺特预概形，
+\[
+ f:X'\longrightarrow X
+\]
+为有限态射，它把 \(X'\) 的每个极大点变为 \(X\) 的极大点，并且对每个
+\(x'\in X'\)，都满足（21.10.10）的条件（ii）、（iii）、（iv）之一。
+再假设存在一个整数 \(n\)，使得对 \(X\) 的每个极大点 \(x\)，
+\((f_*(\OO_{X'}))_x\) 都是秩为 \(n\) 的自由
+\(\OO_{X,x}\)-模。于是，对 \(X\) 上每个余维1循环 \(Z\)，都有
+\begin{equation}
+ f_*\bigl(f^*(Z)\bigr)=nZ
+ \tag{21.10.18.1}
+\end{equation}
+（“投影公式”）。
+
+\begin{proof}
+由定义，立即归结到下述情形：\(X\) 是一个维数为1、闭点为 \(x\) 的
+诺特局部环 \(A\) 的谱，并且 \(Z=\{x\}\)；置
+\(X'=\operatorname{Spec}(A')\)，其中 \(A'\) 是有限 \(A\)-代数，而且
+对 \(A\) 的每个极小素理想 \(\mathfrak p_i\)，
+\(A'_{\mathfrak p_i}\) 都是秩为 \(n\) 的自由
+\(A_{\mathfrak p_i}\)-模。我们先证明还可以只考虑 \(A\) 完备的情形。
+事实上，作基变换
+\[
+ h:Y\longrightarrow X,\qquad
+ Y=\operatorname{Spec}(B),\quad B=\widehat A,
+\]
+并置
+\[
+ Y'=X'\times_XY=\operatorname{Spec}(B\otimes_AA'),
+ \qquad g=f_Y:Y'\longrightarrow Y.
+\]
+这时 \(g\) 是有限态射；又因 \(h\) 平坦，\(Y\) 的极大点位于
+\(X\) 的极大点之上。在每个 \(\mathfrak p_i\) 上方只有有限多个
+\(B\) 的极小素理想 \(\mathfrak p_{ij}\)，并且
+\[
+ (B\otimes_AA')_{\mathfrak p_{ij}}
+\]
+是秩为 \(n\) 的自由 \(B_{\mathfrak p_{ij}}\)-模。最后，如果 \(f\) 在
+\(f^{-1}(x)\) 的每个点 \(x'\) 处满足（21.10.10）的条件（ii）、
+（iii）或（iv）之一，那么 \(g\) 在 \(g^{-1}(y)\) 中位于 \(x'\) 上方的
+唯一点 \(y'\) 处满足相应条件；这里 \(y\) 表示 \(Y\) 的闭点。对条件
+（ii）与（iv），这是立即的；对条件（iii），它蕴含 \(A\) 是离散赋值环，
+从而 \(B\) 也是离散赋值环，而
+\[
+ \mathfrak m_{y'}\notin\operatorname{Ass}(\OO_{Y',y'})
+\]
+由平坦性从条件
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)
+得到（3.3.1）。因此，若对 \(g\) 与 \(\{y\}\) 证明了
+（21.10.18.1），则由（21.10.16.1），同一公式也对 \(f\) 与
+\(\{x\}\) 成立。
+
+所以可以假设 \(A\) 完备；于是 \(A'\) 也完备，因而是完备局部环的直积。
+继而只须考虑 \(A'\) 为局部环的情形，并在 \(X'\) 的闭点 \(x'\) 处，
+分别验证（21.10.18.1）的条件（ii）、（iii）、（iv）三种情形。
+
+在情形（ii）中，\(A'\) 是有限型平坦 \(A\)-模，因而是自由
+\(A\)-模（\(0_{\rm III}\)，10.1.3）；由假设，其秩为 \(n\)。而由定义
+（21.10.1）与（21.10.3），
+\[
+ f^*(Z)=\lambda_{x'}\{x'\},
+\]
+其中 \(\lambda_{x'}\) 是 \(A'\)-模
+\(A'/\mathfrak m_xA'\) 的长度；于是
+\[
+ f_*\bigl(f^*(Z)\bigr)
+ =\lambda_{x'}[k(x'):k(x)]\{x\}.
+\]
+但 \(\lambda_{x'}[k(x'):k(x)]\) 是
+\(A'/\mathfrak m_xA'=A'\otimes_Ak(x)\) 作为 \(A\)-模的长度，
+也就是它作为 \(k(x)\)-向量空间的秩，故等于 \(n\)。
+
+在情形（iii）中，\(A\) 是离散赋值环，因而正则；假设
+\(\mathfrak m_{x'}\notin\operatorname{Ass}(\OO_{X',x'})\)
+蕴含 \(A'\) 是 Cohen--Macaulay 环（0，16.4.6）。由于
+\(\dim(A')=\dim(A)=1\)，且 \(A'/\mathfrak m_xA'\) 是阿廷环，
+由（6.1.5）可知 \(A'\) 是平坦 \(A\)-模，从而归结到情形（ii）。
+
+在情形（iv）中，若 \(K\) 是 \(A\) 的全分式环，则按假设
+\[
+ K'=A'\otimes_AK
+\]
+是秩为 \(n\) 的自由 \(K\)-模；由定义（21.10.10），
+\[
+ f^*(Z)=\frac{n}{[k(x'):k(x)]}\{x'\},
+\]
+所以
+\[
+ f_*\bigl(f^*(Z)\bigr)=n\{x\}.
+\]
+证毕。
+\end{proof}
+
+要注意，特别地，当 \(f\) 有限且平坦，并且对 \(X\) 的每个极大点
+\(x\)，\((f_*(\OO_{X'}))_x\) 都是秩为 \(n\) 的自由
+\(\OO_{X,x}\)-模时，公式（21.10.18.1）可以应用。
+
+\egas{21.10.19}{推论}
+在（21.10.18）的假设下，设 \(D\) 是 \(X\) 上的一个除子，并且
+\(f^*(D)\) 有定义（21.4.5）；则
+\begin{equation}
+ f_*\bigl(\operatorname{cyc}(f^*(D))\bigr)
+ =n\operatorname{cyc}(D).
+ \tag{21.10.19.1}
+\end{equation}
+
+这是（21.10.18）与（21.10.13）的结果。
+
+\end{document}

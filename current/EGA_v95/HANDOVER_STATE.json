@@ -1,0 +1,176 @@
+{
+  "edition": 95,
+  "formal_predecessor": 94,
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      53,
+      59
+    ],
+    "physical_pages_zero_based": [
+      52,
+      58
+    ],
+    "printed_pages": [
+      54,
+      60
+    ],
+    "end": "（6.7.8）末"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 59,
+    "physical_page_zero_based": 58,
+    "printed_page": 60,
+    "description": "第7节进制环、7.1可容许环、（7.1.1），定义（7.1.2）跨至次页"
+  },
+  "outputs": {
+    "flat": {
+      "pages": 10,
+      "tex_sha256": "bf56fb5acd426dd9659a993f81bb966b68465b3ecef3314700ae393944989898",
+      "pdf_sha256": "58210d212f3edaebeabe73521dce03e75cb5a5eed0d86a51c2bb2ee042de7170",
+      "section6": [
+        1,
+        8
+      ],
+      "verified_links_on_pages": 34,
+      "bib": [
+        9,
+        10
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          10,
+          10,
+          10
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 1,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "cycles": {
+      "pages": 20,
+      "tex_sha256": "532808fc2e2616207a8a027d592cfefb48f2d03e0663fe47786e15fec3b29985",
+      "pdf_sha256": "5bab8840fecd8867ec249cc45163f0b23b524e46897af23147dfee069b23f39f",
+      "cycles": [
+        1,
+        20
+      ],
+      "duplicate_13": [
+        8,
+        10
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          20,
+          20,
+          20
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 0,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "main": {
+      "pages": 2182,
+      "tex_sha256": "e77aa1f33bfe2c1b07680312251fc962529cdbca3fb6dfbdbec13d5360f44fd9",
+      "pdf_sha256": "c58ca7948a74148e74a13993485a1fcf6e5b675d747c2d3ce875e441bd8863d1",
+      "section6": [
+        96,
+        103
+      ],
+      "verified_links_on_pages": 40,
+      "bib": [
+        2083,
+        2084
+      ],
+      "index_links": 7,
+      "cycles": [
+        1814,
+        1833
+      ],
+      "duplicate_13": [
+        1821,
+        1823
+      ],
+      "xelatex": {
+        "pages_by_pass": [
+          2162,
+          2182,
+          2182
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 58,
+        "underfull_vbox": 28,
+        "font_warnings": 4,
+        "font_substitution_max_pt": [
+          "0.65625"
+        ]
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "parent_remote_main": "149f2648b4874e8a6855b7787f05927f4428e961",
+  "completed": {
+    "description": "第一卷第0章第6节至（6.7.8）末，另核第一卷书目和第四章21.10一般循环的适用范围。",
+    "existing_paragraphs_collated": 30,
+    "author_footnotes": 1,
+    "author_errata_entries": 2,
+    "translator_notes": 4,
+    "numbered_displays": 2,
+    "bibliography": 22,
+    "index": 7,
+    "contents_entries": 8,
+    "IV_21_10_corrections": 26
+  },
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "source_numbering": "NUMBERING.md",
+  "IV_21_10": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "pdf_reader_pages": [
+      288,
+      301
+    ],
+    "printed_pages": [
+      289,
+      302
+    ],
+    "scope": "题文循环正性、图式、重号，非全节逐行验收"
+  },
+  "previous_checks": {
+    "previous_manifest_passed": 35,
+    "refs": {
+      "translation/iv2-section2-v29": "df02e031c6f7695d32aea0f078e250300583ecf1",
+      "translation/iv2-section3-v30": "ddc53af130fb7aa6a9ac776fb96e411c03e38504",
+      "translation/iv2-section5-v34": "c77f258ad70c0f85d772cc35bd9ecf34c883c0bc",
+      "translation/iv3-working-recovery": "a244e48f42ba7b9babe36511097f1a46b50563da"
+    },
+    "open_pr": [],
+    "closed_pr": [
+      1,
+      2
+    ],
+    "saved": "第94版工作副本和远端一致，四条历史分支未变，未见更新实质稿。"
+  }
+}
