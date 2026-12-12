@@ -1,0 +1,161 @@
+\subsection{层的粘合}\hypertarget{heading:0:3.3}{}
+\src{28—29}
+
+\egapar{3.3.1}
+仍假定范畴 $\Kcat$ 具有（广义）射影极限。
+设 $X$ 为拓扑空间，$\mathfrak U=(U_\lambda)_{\lambda\in L}$ 为 $X$ 的开覆盖。
+对每个 $\lambda\in L$，设 $\F_\lambda$ 为 $U_\lambda$ 上取值于 $\Kcat$ 的层。
+假定对每对指标 $(\lambda,\mu)$，给定同构
+\[
+ \theta_{\lambda\mu}\colon
+ \F_\mu|(U_\lambda\cap U_\mu)
+ \xrightarrow{\sim}
+ \F_\lambda|(U_\lambda\cap U_\mu).
+\]
+再假定对每个三元组 $(\lambda,\mu,\nu)$，
+若分别以 $\theta'_{\lambda\mu}$、$\theta'_{\mu\nu}$、$\theta'_{\lambda\nu}$
+表示 $\theta_{\lambda\mu}$、$\theta_{\mu\nu}$、$\theta_{\lambda\nu}$
+在 $U_\lambda\cap U_\mu\cap U_\nu$ 上的限制，就有
+\[
+ \theta'_{\lambda\nu}=\theta'_{\lambda\mu}\circ\theta'_{\mu\nu}.
+\]
+这就是各 $\theta_{\lambda\mu}$ 的\emph{粘合条件}。
+
+于是存在 $X$ 上取值于 $\Kcat$ 的层 $\F$，并且对每个 $\lambda$ 存在同构
+$\eta_\lambda\colon\F|U_\lambda\xrightarrow{\sim}\F_\lambda$，
+使得对每对 $(\lambda,\mu)$，若以 $\eta'_\lambda,\eta'_\mu$ 表示它们在
+$U_\lambda\cap U_\mu$ 上的限制，则有
+\[
+ \theta_{\lambda\mu}=\eta'_\lambda\circ(\eta'_\mu)^{-1}.
+\]
+此外，在相差唯一同构的意义下，$\F$ 和各 $\eta_\lambda$ 由这些条件唯一确定。
+事实上，唯一性立即由（\hyperlink{para:0:3.2.5}{3.2.5}）得出。
+
+为证明 $\F$ 的存在，令 $\B$ 为如下的开集基，它由所有包含于至少一个 $U_\lambda$ 的开集组成。
+对每个 $U\in\B$，在满足 $U\subseteq U_\lambda$ 的各个 $\lambda$ 所对应的对象 $\F_\lambda(U)$ 中，
+用 Hilbert 的 $\tau$ 函数选定一个，记为 $\F(U)$。
+当 $U\subseteq V$、$U,V\in\B$ 时，借助各 $\theta_{\lambda\mu}$，限制态射 $\rho_U^V$ 的定义是显然的，
+而传递条件是粘合条件的推论。
+又可立即验证 ($\mathrm F_0$)，故在 $\B$ 上如此定义的预层确是一个层。
+由（\hyperlink{para:0:3.2.1}{3.2.1}）的一般方法，便从它得到一个满足要求的（通常意义下的）层，仍记为 $\F$。
+称 $\F$ 是\emph{通过同构 $\theta_{\lambda\mu}$ 将各层 $\F_\lambda$ 粘合所得的层}。
+通常借助 $\eta_\lambda$ 将 $\F_\lambda$ 与 $\F|U_\lambda$ 等同。
+
+显然，$X$ 上取值于 $\Kcat$ 的任一层 $\F$ 都可以看作将各
+$\F_\lambda=\F|U_\lambda$ 通过恒等同构 $\theta_{\lambda\mu}$ 粘合所得的层，
+其中 $(U_\lambda)$ 为 $X$ 的任意开覆盖。
+
+\egapar{3.3.2}
+沿用上述记号。
+对每个 $\lambda\in L$，设 $\G_\lambda$ 为 $U_\lambda$ 上取值于 $\Kcat$ 的另一个层。
+假定对每对 $(\lambda,\mu)$ 给定同构
+\[
+ \omega_{\lambda\mu}\colon
+ \G_\mu|(U_\lambda\cap U_\mu)
+ \xrightarrow{\sim}\G_\lambda|(U_\lambda\cap U_\mu),
+\]
+且这些同构满足粘合条件。
+最后假定对每个 $\lambda$ 给定态射 $u_\lambda\colon\F_\lambda\to\G_\lambda$，并假定对每一对 $(\lambda,\mu)$，下图都交换。
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+\F_\mu|(U_\lambda\cap U_\mu)
+ \arrow[r,"u_\mu"] \arrow[d]
+ &\G_\mu|(U_\lambda\cap U_\mu) \arrow[d]\\
+\F_\lambda|(U_\lambda\cap U_\mu)
+ \arrow[r,"u_\lambda"'] &\G_\lambda|(U_\lambda\cap U_\mu).
+\end{tikzcd}
+\tag{3.3.2.1}\label{eq:0:3.3.2.1}
+\end{equation}
+若 $\G$ 是通过各 $\omega_{\lambda\mu}$ 粘合 $\G_\lambda$ 所得的层，
+则存在唯一态射 $u\colon\F\to\G$，使得对每个 $\lambda$，下图都交换。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \F|U_\lambda \arrow[r,"u|U_\lambda"] \arrow[d]
+ & \G|U_\lambda \arrow[d]\\
+ \F_\lambda \arrow[r,"u_\lambda"'] & \G_\lambda.
+\end{tikzcd}
+\]
+这立即由（\hyperlink{para:0:3.2.3}{3.2.3}）得出。
+族 $(u_\lambda)$ 与 $u$ 之间的对应，是从
+$\prod_\lambda\Hom(\F_\lambda,\G_\lambda)$ 中满足条件（\hyperref[eq:0:3.3.2.1]{3.3.2.1}）的子集
+到 $\Hom(\F,\G)$ 的函子性双射。
+
+\egapar{3.3.3}
+采用（\hyperlink{para:0:3.3.1}{3.3.1}）的记号，设 $V$ 为 $X$ 的开集。
+立即可知，各 $\theta_{\lambda\mu}$ 在 $V\cap U_\lambda\cap U_\mu$ 上的限制，
+满足诱导层 $\F_\lambda|(V\cap U_\lambda)$ 的粘合条件。将这些诱导层粘合起来所得的 $V$ 上的层可与 $\F|V$ 典范地等同。
+
+\subsection{预层的直像}\hypertarget{heading:0:3.4}{}
+\src{29—30}
+
+\egapar{3.4.1}
+设 $X,Y$ 为两个拓扑空间，$\psi\colon X\to Y$ 为连续映射。
+设 $\F$ 为 $X$ 上取值于范畴 $\Kcat$ 的预层。
+对每个开集 $U\subseteq Y$，置 $\G(U)=\F(\psi^{-1}(U))$。
+若 $U,V$ 为 $Y$ 的开集且 $U\subseteq V$，
+则以 $\rho_U^V$ 表示限制态射 $\F(\psi^{-1}(V))\to\F(\psi^{-1}(U))$。
+立即可见，各 $\G(U)$ 及 $\rho_U^V$ 定义了 $Y$ 上取值于 $\Kcat$ 的预层，
+称为 $\F$ 在 $\psi$ 下的\emph{直像}，记为 $\psi_*(\F)$。
+若 $\F$ 是层，则立即可验证预层 $U\mapsto\G(U)$ 满足公理 (F)，故 $\psi_*(\F)$ 也是层。
+
+\egapar{3.4.2}
+设 $\F_1,\F_2$ 为 $X$ 上取值于 $\Kcat$ 的两个预层，$u\colon\F_1\to\F_2$ 为态射。
+当 $U$ 遍历 $Y$ 的开子集时，态射族
+\[
+ u_{\psi^{-1}(U)}\colon\F_1(\psi^{-1}(U))\longrightarrow\F_2(\psi^{-1}(U))
+\]
+满足与限制态射的相容条件，因而定义态射
+$\psi_*(u)\colon\psi_*(\F_1)\to\psi_*(\F_2)$。
+若 $v\colon\F_2\to\F_3$ 为从 $\F_2$ 到 $X$ 上第三个取值于 $\Kcat$ 的预层的态射，则
+$\psi_*(v\circ u)=\psi_*(v)\circ\psi_*(u)$。
+换言之，$\F\mapsto\psi_*(\F)$ 是从 $X$ 上取值于 $\Kcat$ 的预层（相应地，层）所成的范畴
+到 $Y$ 上取值于 $\Kcat$ 的预层（相应地，层）所成的范畴的\emph{协变函子}。
+
+\egapar{3.4.3}
+设 $Z$ 为第三个拓扑空间，$\psi'\colon Y\to Z$ 为连续映射，并令 $\psi''=\psi'\circ\psi$。
+显然，对 $X$ 上每个取值于 $\Kcat$ 的预层 $\F$，有
+$\psi''_*(\F)=\psi'_*(\psi_*(\F))$。
+此外，对这类预层之间的每个态射 $u\colon\F\to\G$，还有
+$\psi''_*(u)=\psi'_*(\psi_*(u))$。
+因此，$\psi''_*$ 是函子 $\psi'_*$ 与 $\psi_*$ 的\emph{复合}，即
+\[
+ (\psi'\circ\psi)_*=\psi'_*\circ\psi_*.
+\]
+此外，对 $Y$ 的任一开集 $U$，诱导预层 $\F|\psi^{-1}(U)$
+在限制映射 $\psi|\psi^{-1}(U)$ 下的直像，就是诱导预层 $\psi_*(\F)|U$。
+
+\egapar{3.4.4}
+假定范畴 $\Kcat$ 具有归纳极限，$\F$ 为 $X$ 上取值于 $\Kcat$ 的预层。
+对每个 $x\in X$，当 $U$ 遍历 $\psi(x)$ 在 $Y$ 中的开邻域时，
+各态射 $\Gamma(\psi^{-1}(U),\F)\to\F_x$ 构成一个归纳系。
+取归纳极限，便得到茎之间的态射
+\[
+ \psi_x\colon(\psi_*(\F))_{\psi(x)}\longrightarrow\F_x.
+\]
+一般说来，这个态射\emph{既非单射，也非满射}。
+它具有函子性。事实上，若 $u\colon\F_1\to\F_2$ 是 $X$ 上取值于 $\Kcat$ 的预层之间的态射，则下图交换。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ (\psi_*(\F_1))_{\psi(x)} \arrow[r,"\psi_x"] \arrow[d,"(\psi_*(u))_{\psi(x)}"']
+ & (\F_1)_x \arrow[d,"u_x"]\\
+ (\psi_*(\F_2))_{\psi(x)} \arrow[r,"\psi_x"'] & (\F_2)_x.
+\end{tikzcd}
+\]
+若 $Z$ 为第三个拓扑空间，$\psi'\colon Y\to Z$ 为连续映射，$\psi''=\psi'\circ\psi$，
+则对每个 $x\in X$，有 $\psi''_x=\psi_x\circ\psi'_{\psi(x)}$。
+
+\egapar{3.4.5}
+在（\hyperlink{para:0:3.4.4}{3.4.4}）的假设下，再假定 $\psi$ 将 $X$ \emph{同胚}地映到 $Y$ 的子空间 $\psi(X)$ 上。\footnote{\textbf{作者后出勘误。}原印第30页本条编号作“3.4.5）”，第三卷第二分册《勘误与增补》清单二A（连续印页217）指明应在编号前补左括号，正文已从订。}
+则对每个 $x\in X$，$\psi_x$ 都是\emph{同构}。
+这特别适用于 $Y$ 的子集 $X$ 到 $Y$ 的典范单射 $j$。
+
+\egapar{3.4.6}
+假定 $\Kcat$ 是群范畴、环范畴等等。
+若 $\F$ 为 $X$ 上取值于 $\Kcat$ 的层，支集为 $S$，且 $y\notin\overline{\psi(S)}$，
+则由 $\psi_*(\F)$ 的定义，$(\psi_*(\F))_y=\{0\}$。
+也就是说，$\psi_*(\F)$ 的支集包含在 $\overline{\psi(S)}$ 中，
+但未必包含在 $\psi(S)$ 中。
+在相同假设下，若 $j$ 是 $Y$ 的子集 $X$ 到 $Y$ 的典范单射，则层 $j_*(\F)$ 在 $X$ 上诱导 $\F$。
+若 $X$ 在 $Y$ 中还是\emph{闭}的，则 $j_*(\F)$ 就是 $Y$ 上在 $X$ 上诱导出 $\F$、
+在 $Y\setminus X$ 上诱导出零层的那个层（G，II，2.9.2）。
+但若 $X$ 局部闭而不闭，$j_*(\F)$ 通常与这个层不同。

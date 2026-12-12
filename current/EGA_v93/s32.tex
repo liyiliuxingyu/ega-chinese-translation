@@ -1,0 +1,132 @@
+\subsection{开集基上的预层}\hypertarget{heading:0:3.2}{}
+\src{25—28}
+
+\egapar{3.2.1}
+以下只考虑具有\emph{射影极限}的范畴 $\Kcat$（这里取广义，即相应的预序集未必滤过，参见（T，1.8））。
+设 $X$ 为拓扑空间，$\B$ 为 $X$ 的一个开集基。
+所谓\emph{$\B$ 上取值于 $\Kcat$ 的预层}，是指一族对象 $\F(U)\in\Kcat$（每个 $U\in\B$ 对应一个对象）
+和一族态射（对 $\B$ 中每一对满足 $U\subseteq V$ 的元素 $(U,V)$ 各给定一个）
+\[
+ \rho_U^V\colon\F(V)\longrightarrow\F(U),
+\]
+使得 $\rho_U^U$ 为恒等态射，且当 $U,V,W\in\B$、$U\subseteq V\subseteq W$ 时，有
+$\rho_U^W=\rho_U^V\circ\rho_V^W$。
+
+可以使一个通常意义下\emph{取值于 $\Kcat$ 的预层} $U\mapsto\F'(U)$ 与之对应。
+为此，对任一开集 $U$，令
+\[
+ \F'(U)=\plim_{\substack{V\in\B\\V\subseteq U}}\F(V).
+\]
+这里 $V$ 遍历所有包含在 $U$ 中的基元素所成的有序集（按 $\subseteq$ 排序，一般\emph{并不滤过}）。
+可以这样做，因为各 $\F(V)$ 对于态射 $\rho_V^W$（$V,W\in\B$，$V\subseteq W\subseteq U$）构成射影系。
+事实上，若 $U,U'$ 为 $X$ 的开集且 $U\subseteq U'$，
+就把 $\rho'{}^{U'}_U$ 定义为各典范态射 $\F'(U')\to\F(V)$（$V\subseteq U$）的射影极限；
+也就是说，它是唯一的态射 $\F'(U')\to\F'(U)$，与各典范态射 $\F'(U)\to\F(V)$ 复合后，
+得到相应的典范态射 $\F'(U')\to\F(V)$。
+立即可以验证各 $\rho'{}^{U'}_U$ 的传递性。
+此外，若 $U\in\B$，则典范态射 $\F'(U)\to\F(U)$ 是同构，从而可以将这两个对象等同。\origfootnote{
+若 $X$ 为诺特空间，即使只假定 $\Kcat$ 对有限射影系具有射影极限，也仍可定义 $\F'(U)$，
+并证明它是通常意义下的预层。
+事实上，若 $U$ 为 $X$ 的任意开集，则存在由 $\B$ 的元素组成的有限覆盖 $(V_i)$；
+对每对指标 $(i,j)$，取 $V_i\cap V_j$ 的一个由 $\B$ 的元素组成的有限覆盖 $(V_{ijk})$。
+令 $I$ 由指标 $i$ 与三元组 $(i,j,k)$ 组成，并只规定次序关系
+$i>(i,j,k)$、$j>(i,j,k)$。
+取 $\F'(U)$ 为各 $\F(V_i)$ 与 $\F(V_{ijk})$ 所成系统的射影极限；
+容易验证这与覆盖 $(V_i)$ 和 $(V_{ijk})$ 的选择无关，且 $U\mapsto\F'(U)$ 为预层。}\textsuperscript{,}\transnote{
+原注末句所说的覆盖无关性，一般预层未必具备。例如，令 $X$ 为两点离散空间，$\B$ 为全体开集，
+取集合值预层 $\F$，令 $\F(X)=\{0,1\}$，而在每个真开子集上取单点集，各限制映射取恒等映射或到单点集的唯一映射。
+用 $X$ 自身覆盖 $X$，交集也用自身覆盖，原注的有限射影极限有两个元素。
+改用两个单点开集覆盖 $X$，各交集仍用自身覆盖，则极限只有一个元素。此例为译者所加。}
+
+\Needspace{8\baselineskip}
+\egapar{3.2.2}
+如此定义的预层 $\F'$ 是层，当且仅当 $\B$ 上的预层 $\F$ 满足以下条件：
+\begin{quote}
+\textbf{($\mathrm F_0$)} 对任一 $U\in\B$，任一由包含在 $U$ 中的基元素 $U_\alpha\in\B$
+组成的覆盖 $(U_\alpha)$，以及 $\Kcat$ 的任一对象 $T$，映射
+\[
+ \Hom(T,\F(U))\longrightarrow\prod_\alpha\Hom(T,\F(U_\alpha)),
+ \qquad f\longmapsto(\rho_{U_\alpha}^U\circ f)_\alpha
+\]
+将 $\Hom(T,\F(U))$ 双射到由满足下列条件的族 $(f_\alpha)$ 组成的集合上。
+对每一对指标 $(\alpha,\beta)$ 和每一满足 $V\subseteq U_\alpha\cap U_\beta$ 的 $V\in\B$，都有
+$\rho_V^{U_\alpha}\circ f_\alpha=\rho_V^{U_\beta}\circ f_\beta$。\origfootnote{
+这也就是说，由 $\F(U)$ 及 $\rho_\alpha=\rho_{U_\alpha}^U$ 组成的二元组，是（\hyperlink{para:0:3.1.1}{3.1.1}）的泛问题的解。
+这里取 $A_\alpha=\F(U_\alpha)$、$A_{\alpha\beta}=\prod\F(V)$，
+其中 $V$ 遍历包含在 $U_\alpha\cap U_\beta$ 中的基元素；
+$\rho_{\alpha\beta}=(\rho''_V)\colon\F(U_\alpha)\to\prod\F(V)$，
+这个态射由下列条件定义。当 $V,V',W\in\B$、$V\cup V'\subseteq U_\alpha\cap U_\beta$、$W\subseteq V\cap V'$ 时，
+有 $\rho_W^V\circ\rho''_V=\rho_W^{V'}\circ\rho''_{V'}$。}\textsuperscript{,}\transnote{
+原注作“由下列条件定义”。该等式只表示相容性，单凭它一般不能唯一确定各分量。
+按公理 $(\mathrm F_0)$ 的公式，这里取 $\rho''_V=\rho_V^{U_\alpha}$。}
+\end{quote}
+
+条件 $(\mathrm F_0)$ 显然是必要的。
+为证明充分性，先考虑 $X$ 的拓扑的另一个基 $\B'\subseteq\B$。
+设 $\F''$ 为从子族 $(\F(V))_{V\in\B'}$ 导出的预层；我们证明 $\F''$ 与 $\F'$ 典范同构。
+首先，对任一开集 $U$，典范态射 $\F'(U)\to\F(V)$ 对 $V\in\B'$、$V\subseteq U$ 的射影极限，
+给出态射 $\F'(U)\to\F''(U)$。
+若 $U\in\B$，则此态射为同构：因为根据假设 $(\mathrm F_0)$，各典范态射 $\F''(U)\to\F(V)$，
+其中 $V\in\B'$、$V\subseteq U$，分解为
+$\F''(U)\to\F(U)\to\F(V)$；
+立即可以看出，如此定义的态射 $\F(U)\to\F''(U)$ 与 $\F''(U)\to\F(U)$ 的两个复合均为恒等态射。
+因此，对任一开集 $U$，各态射 $\F''(U)\to\F''(W)=\F(W)$，其中 $W\in\B$、$W\subseteq U$，
+满足刻画各 $\F(W)$ 的射影极限的条件。
+由射影极限在相差同构意义下的唯一性，就证明了我们的断言。
+
+现在，设 $U$ 为 $X$ 的任一开集，$(U_\alpha)$ 为 $U$ 的一个覆盖，其中各 $U_\alpha$ 都是包含在 $U$ 中的开集。
+以 $\B'$ 表示 $\B$ 中所有至少包含在一个 $U_\alpha$ 内的基元素所成的子族。
+显然，$\B'$ 仍是 $U$ 的一个开集基。\footnote{\textbf{作者后出勘误。}
+第一卷原印第27页第2行作 $X$，据第三卷第二分册《勘误与增补》清单二 A 改为 $U$。
+清单标作（$\OI$，3.2.1），所指页行实际在（3.2.2）的证明内。}
+故 $\F'(U)$ 是各 $\F(V)$ 对 $V\in\B'$、$V\subseteq U$ 的射影极限，
+而 $\F'(U_\alpha)$ 是对 $V\in\B'$、$V\subseteq U_\alpha$ 的射影极限。
+由射影极限的定义立即可验证公理 (F)。
+
+当 ($\mathrm F_0$) 成立时，我们也略不严格地将基 $\B$ 上的预层 $\F$ 称为一个\emph{层}。
+
+\egapar{3.2.3}
+设 $\F,\G$ 为基 $\B$ 上取值于 $\Kcat$ 的两个预层。
+所谓\emph{态射} $u\colon\F\to\G$，是指一族态射 $(u_V)_{V\in\B}$，
+其中 $u_V\colon\F(V)\to\G(V)$，且这一族态射与限制态射 $\rho_V^W$ 满足通常的相容条件。
+采用（\hyperlink{para:0:3.2.1}{3.2.1}）的记号，对每个开集 $U$，取 $u'_U$ 为各 $u_V$ 对 $V\in\B$、$V\subseteq U$ 的射影极限，
+就得到相应通常预层之间的态射 $u'\colon\F'\to\G'$。
+它与各限制态射 $\rho'{}^{U'}_U$ 的相容性由射影极限的函子性得出。
+
+\egapar{3.2.4}
+若范畴 $\Kcat$ 具有归纳极限，而 $\F$ 为基 $\B$ 上取值于 $\Kcat$ 的预层，
+则对每个 $x\in X$，在按 $\supseteq$ 排序的 $x$ 的全体邻域中，属于 $\B$ 的那些邻域构成共尾子集。
+因此，若 $\F'$ 为与 $\F$ 对应的通常预层，则茎 $\F'_x$ 等于
+$\ilim_{V\in\B,\,x\in V}\F(V)$。
+若 $u\colon\F\to\G$ 为 $\B$ 上取值于 $\Kcat$ 的预层态射，
+$u'\colon\F'\to\G'$ 为相应通常预层之间的态射，
+则 $u'_x$ 同样是各态射 $u_V\colon\F(V)\to\G(V)$ 对 $V\in\B$、$x\in V$ 的归纳极限。
+
+\egapar{3.2.5}
+回到（\hyperlink{para:0:3.2.1}{3.2.1}）的一般条件。
+设 $\F$ 为取值于 $\Kcat$ 的通常层，$\F_1$ 为将 $\F$ 限制到 $\B$ 所得的 $\B$ 上的层。
+由条件 (F) 及射影极限的唯一性，按照（\hyperlink{para:0:3.2.1}{3.2.1}）的方法从 $\F_1$ 得到的通常层 $\F'_1$
+与 $\F$ 典范同构。通常将 $\F$ 与 $\F'_1$ 等同。
+
+若 $\G$ 为 $X$ 上取值于 $\Kcat$ 的另一个通常层，$u\colon\F\to\G$ 为态射，
+则上述说明表明：只给出 $V\in\B$ 时的 $u_V\colon\F(V)\to\G(V)$，就完全决定了 $u$。
+反过来，若已给出每个 $V\in\B$ 对应的 $u_V$，
+则只须对每一对满足 $V\subseteq W$ 的 $V,W\in\B$ 验证由 $u_W,u_V$ 和限制态射 $\rho_V^W$ 构成的图交换，
+便存在唯一态射 $u'\colon\F\to\G$，使对每个 $V\in\B$ 有 $u'_V=u_V$（\hyperlink{para:0:3.2.3}{3.2.3}）。
+
+\egapar{3.2.6}
+仍假定 $\Kcat$ 具有射影极限。
+则 $X$ 上取值于 $\Kcat$ 的层范畴也具有射影极限。
+事实上，若 $(\F_\lambda)$ 为 $X$ 上取值于 $\Kcat$ 的层的一个射影系，则
+\[
+ \F(U)=\plim_\lambda\F_\lambda(U)
+\]
+定义了取值于 $\Kcat$ 的预层；
+由射影极限的传递性可验证公理 (F)，而 $\F$ 是各 $\F_\lambda$ 的射影极限这一事实也是显然的。
+
+当 $\Kcat$ 是集合范畴时，对任一射影系 $(\cH_\lambda)$，
+若对每个 $\lambda$，$\cH_\lambda$ 都是 $\F_\lambda$ 的\emph{子层}，
+则 $\plim\cH_\lambda$ 典范地等同于 $\plim\F_\lambda$ 的一个\emph{子层}。\footnote{\textbf{作者后出勘误。}
+第一卷原印第27页末行及第28页首行共三处作 $\mathfrak H_\lambda$，
+据第三卷第二分册《勘误与增补》清单二 A（$\OI$，3.2.6）均改为 $\cH_\lambda$。}
+若 $\Kcat$ 是交换群范畴，则协变函子 $\plim\F_\lambda$ 是\emph{可加的}，并且是\emph{左正合的}。

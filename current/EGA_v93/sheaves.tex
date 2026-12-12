@@ -1,0 +1,981 @@
+% !TeX program = xelatex
+% BEGIN preamble.tex
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+% END preamble.tex
+\hypersetup{pdftitle={代数几何基础：诺特空间与层的补充知识},pdfsubject={第九十三版，第一卷第0章，原印第23至35页}}
+\begin{document}
+\mainmatter
+\renewcommand{\B}{\mathfrak B}
+\setcounter{chapter}{-1}
+\chapter{预备知识}
+\setcounter{section}{1}
+\section{不可约空间与诺特空间（续）}\hypertarget{heading:0:2}{}
+\setcounter{subsection}{1}
+\subsection{诺特空间}\hypertarget{heading:0:2.2}{}
+\src{23}
+
+\egapar{2.2.1}
+若拓扑空间 $X$ 的全体开集满足\emph{极大条件}，或等价地，$X$ 的全体闭集满足\emph{极小条件}，
+则称 $X$ 是\emph{诺特的}。若每一点 $x\in X$ 都有一个邻域，作为子空间它是诺特的，
+则称 $X$ 是\emph{局部诺特的}。
+
+\egapar{2.2.2}
+设 $E$ 为满足极小条件的有序集，$P$ 为 $E$ 的元素的一种性质。
+假定对任一 $a\in E$，只要对所有 $x<a$ 都有 $P(x)$ 成立，就有 $P(a)$ 成立。
+在这个条件下，\emph{对每个 $x\in E$ 都有 $P(x)$ 成立}（“诺特归纳原理”）。
+事实上，设 $F$ 为使 $P(x)$ 不成立的一切 $x\in E$ 所成的集合。
+倘若 $F$ 非空，它就有一个极小元 $a$。于是对每个 $x<a$ 都有 $P(x)$ 成立，
+从而 $P(a)$ 也成立，矛盾。
+
+我们特别要在 $E$ 是\emph{一个诺特空间的闭子集所成的某个集合}时应用这一原理。
+
+\egapar{2.2.3}
+诺特空间的每个子空间都是诺特的。反过来，若一个拓扑空间是有限个诺特子空间的并，则它也是诺特的。
+
+\egapar{2.2.4}
+每个诺特空间都是拟紧的。反过来，若一个拓扑空间的每个开集都是拟紧的，则这个空间是诺特的。
+
+\egapar{2.2.5}
+诺特空间的不可约分支只有\emph{有限}个。这一点用诺特归纳法即可看出。
+
+% END chapters/ch0_s2.tex
+
+\par
+
+% BEGIN chapters/ch0_s3.tex
+\section{层的补充知识}\hypertarget{heading:0:3}{}
+\subsection{取值于一个范畴的层}\hypertarget{heading:0:3.1}{}
+\src{23—25}
+
+\egapar{3.1.1}
+设 $\Kcat$ 为范畴，$(A_\alpha)_{\alpha\in I}$、
+$(A_{\alpha\beta})_{(\alpha,\beta)\in I\times I}$ 为 $\Kcat$ 的两族对象，
+满足 $A_{\beta\alpha}=A_{\alpha\beta}$；
+$(\rho_{\alpha\beta})_{(\alpha,\beta)\in I\times I}$ 为一族态射
+$\rho_{\alpha\beta}\colon A_\alpha\to A_{\alpha\beta}$。
+设有 $\Kcat$ 的一个对象 $A$ 及一族态射 $\rho_\alpha\colon A\to A_\alpha$。
+若对 $\Kcat$ 的每个对象 $B$，映射
+\[
+ \Hom(B,A)\longrightarrow\prod_\alpha\Hom(B,A_\alpha),
+ \qquad f\longmapsto(\rho_\alpha\circ f)_\alpha
+\]
+把 $\Hom(B,A)$ 双射到由那些对每一对指标 $(\alpha,\beta)$ 都满足
+\[
+ \rho_{\alpha\beta}\circ f_\alpha
+ =\rho_{\beta\alpha}\circ f_\beta
+\]
+的族 $(f_\alpha)$ 所成的集合上，则称二元组 $(A,(\rho_\alpha))$ 是由
+$(A_\alpha)$、$(A_{\alpha\beta})$ 及 $(\rho_{\alpha\beta})$ 定义的\emph{泛问题的解}。
+立即可见，这样的解若存在，则在相差一个同构的意义下唯一。
+
+\egapar{3.1.2}
+我们不再重述拓扑空间 $X$ 上取值于范畴 $\Kcat$ 的预层 $U\mapsto\F(U)$ 的定义
+(G, I, 1.9)。若这样的预层满足下列公理，则称其为\emph{取值于 $\Kcat$ 的层}：
+\begin{quote}
+\textbf{(F)} 对 $X$ 的任一开集 $U$ 以及由包含在 $U$ 中的开集 $U_\alpha$ 所成的 $U$ 的任一覆盖 $(U_\alpha)$，
+以 $\rho_\alpha$、$\rho_{\alpha\beta}$ 分别表示限制态射
+\[
+ \F(U)\longrightarrow\F(U_\alpha),
+ \qquad
+ \F(U_\alpha)\longrightarrow\F(U_\alpha\cap U_\beta).
+\]
+则由 $\F(U)$ 及族 $(\rho_\alpha)$ 组成的二元组，是关于
+$(\F(U_\alpha))$、$(\F(U_\alpha\cap U_\beta))$ 及 $(\rho_{\alpha\beta})$
+的泛问题的解（\hyperlink{para:0:3.1.1}{3.1.1}）。\origfootnote{
+这是一般的（非滤过的）射影极限概念的一个特例；参阅 (T, I, 1.8)，
+以及导言中提到的正在编写的著作。}
+\end{quote}
+这等价于说，对 $\Kcat$ 的每个对象 $T$，$U\mapsto\Hom(T,\F(U))$ 是集合层。
+
+\egapar{3.1.3}
+设 $\Kcat$ 是由某种“附有态射的结构类型”$\Sigma$ 定义的范畴；
+也就是说，$\Kcat$ 的对象是带有 $\Sigma$ 型结构的集合，其态射就是 $\Sigma$ 的态射。
+再假定 $\Kcat$ 满足下列条件：
+\begin{quote}
+\textbf{(E)} 若 $(A,(\rho_\alpha))$ 是范畴 $\Kcat$ 中由族
+$(A_\alpha)$、$(A_{\alpha\beta})$、$(\rho_{\alpha\beta})$ 定义的泛映射问题的解，
+则它在集合范畴中也是这些族所定义的泛映射问题的解；
+也就是说，把 $A$、$A_\alpha$、$A_{\alpha\beta}$ 看作集合，
+把 $\rho_\alpha$、$\rho_{\alpha\beta}$ 看作映射时，这一结论仍成立。\origfootnote{
+可以证明，这也等价于说典范函子 $\Kcat\to(\mathrm{Ens})$ 与射影极限可交换，
+这里的射影系不一定滤过。}
+\end{quote}
+在这些条件下，由 (F) 可知，把 $U\mapsto\F(U)$ 看成集合预层时，它是一个层。
+此外，由 (F)，映射 $u\colon T\to\F(U)$ 是 $\Kcat$ 的态射，当且仅当每个复合映射
+$\rho_\alpha\circ u\colon T\to\F(U_\alpha)$ 都是态射。
+这就是说，$\F(U)$ 上的 $\Sigma$ 型结构是相对于各态射 $\rho_\alpha$ 的\emph{初始结构}。
+反过来，假定 $X$ 上取值于 $\Kcat$ 的预层 $U\mapsto\F(U)$ 是一个集合层，
+并满足刚才所说的初始结构条件，则它显然满足 (F)，故是取值于 $\Kcat$ 的层。
+
+\egapar{3.1.4}
+当 $\Sigma$ 为群结构或环结构时，取值于 $\Kcat$ 的预层 $U\mapsto\F(U)$
+一旦是集合层，就自动成为取值于 $\Kcat$ 的层，也就是 (G) 意义下的群层或环层。\origfootnote{
+这是因为，在范畴 $\Kcat$ 中，每个作为集合映射是双射的态射都是同构。
+例如，当 $\Kcat$ 是拓扑空间范畴时，这一点不再成立。}
+但是，例如当 $\Kcat$ 是拓扑环范畴，而其态射为连续同态时，就不再如此。
+这时，取值于 $\Kcat$ 的层就是满足下述条件的环层 $U\mapsto\F(U)$。
+对每个开集 $U$ 及其由开集 $U_\alpha\subseteq U$ 组成的任一覆盖，
+环 $\F(U)$ 的拓扑是使所有同态 $\F(U)\to\F(U_\alpha)$ 连续的\emph{最粗拓扑}。
+在此情形下，把不带拓扑的环层 $U\mapsto\F(U)$ 称为这一拓扑环层的\emph{底层环层}。
+
+因此，拓扑环层的态射 $u_V\colon\F(V)\to\G(V)$，其中 $V$ 遍历 $X$ 的所有开集，
+组成底层环层的同态，并且对每个开集 $V\subseteq X$，$u_V$ 都连续。
+为区别于底层环层的任意同态，称这些态射为\emph{拓扑环层的连续同态}。
+对拓扑空间层及拓扑群层，有类似的定义和约定。
+
+\egapar{3.1.5}
+显然，对任意范畴 $\Kcat$，若 $\F$ 为 $X$ 上取值于 $\Kcat$ 的预层（分别地，层），
+且 $U$ 为 $X$ 的开集，则开集 $V\subseteq U$ 对应的各 $\F(V)$ 构成 $U$ 上取值于 $\Kcat$ 的预层
+（分别地，层）。称其为 $\F$ 在 $U$ 上\emph{诱导的预层}（分别地，\emph{诱导的层}），记为 $\F|U$。
+
+对 $X$ 上取值于 $\Kcat$ 的任一预层态射 $u\colon\F\to\G$，
+以 $u|U$ 表示由所有 $V\subseteq U$ 对应的 $u_V$ 组成的态射 $\F|U\to\G|U$。
+
+\egapar{3.1.6}
+现在假定范畴 $\Kcat$ 具有归纳极限 (T, 1.8)。
+于是，对 $X$ 上取值于 $\Kcat$ 的每个预层，特别是每个层 $\F$，以及每个 $x\in X$，
+都可以把\emph{茎} $\F_x$ 定义为 $\Kcat$ 中的一个归纳极限。
+令 $U$ 遍历 $x$ 在 $X$ 中的所有开邻域，这些邻域按 $\supseteq$ 排序构成滤过集。对态射 $\rho_U^V\colon\F(V)\to\F(U)$，取各 $\F(U)$ 的归纳极限。
+若 $u\colon\F\to\G$ 为取值于 $\Kcat$ 的预层态射，则对每个 $x\in X$，
+将态射 $u_x\colon\F_x\to\G_x$ 定义为各 $u_U\colon\F(U)\to\G(U)$
+沿 $x$ 的开邻域集合的归纳极限。
+如此，对每个 $x\in X$，$\F_x$ 就成为关于 $\F$ 的、取值于 $\Kcat$ 的协变函子。
+
+当 $\Kcat$ 还由某种附有态射的结构类型 $\Sigma$ 定义时，
+仍将 $\F(U)$ 的元素称为取值于 $\Kcat$ 的层 $\F$ 在 $U$ 上的\emph{截面}，并把 $\F(U)$ 写作 $\Gamma(U,\F)$。
+对 $s\in\Gamma(U,\F)$ 及包含在 $U$ 中的开集 $V$，把 $\rho_V^U(s)$ 写作 $s|V$。
+对每个 $x\in U$，$s$ 在 $\F_x$ 中的典范像是 $s$ 在点 $x$ 的\emph{芽}，记为 $s_x$。
+\emph{我们绝不在这个意义下使用记号 $s(x)$}。这个记号留给另一个概念，它涉及本书中将要考察的某些特殊的层（5.5.1）。
+
+此时，若 $u\colon\F\to\G$ 为取值于 $\Kcat$ 的层态射，就对每个 $s\in\Gamma(V,\F)$
+把 $u_V(s)$ 写作 $u(s)$。\footnote{\textbf{作者后出勘误。}
+原印第25页倒数第17行作 $u_V(s)$、$s\in\Gamma(U,\F)$。据第二卷《勘误与增补》清单一
+（0，3.1.6），将这里的 $\Gamma(U,\F)$ 改为 $\Gamma(V,\F)$。上段定义截面和限制时的两处 $U$ 不变。}
+
+若 $\F$ 是交换群层、环层或模层，则将所有满足 $\F_x\ne\{0\}$ 的点 $x\in X$ 组成的集合
+称为 $\F$ 的\emph{支集}，记为 $\Supp(\F)$。这个集合在 $X$ 中未必是闭的。
+
+当 $\Kcat$ 由附有态射的结构类型定义时，对取值于 $\Kcat$ 的层，
+我们将一贯避免引入“展布空间”（\textit{espaces étalés}）的观点。
+换言之，我们绝不把层看成一个拓扑空间，甚至不把它看成其各茎的并所成的集合，
+也不把 $X$ 上这种层的态射 $u\colon\F\to\G$ 看成拓扑空间之间的连续映射。
+
+\subsection{开集基上的预层}\hypertarget{heading:0:3.2}{}
+\src{25—28}
+
+\egapar{3.2.1}
+以下只考虑具有\emph{射影极限}的范畴 $\Kcat$（这里取广义，即相应的预序集未必滤过，参见（T，1.8））。
+设 $X$ 为拓扑空间，$\B$ 为 $X$ 的一个开集基。
+所谓\emph{$\B$ 上取值于 $\Kcat$ 的预层}，是指一族对象 $\F(U)\in\Kcat$（每个 $U\in\B$ 对应一个对象）
+和一族态射（对 $\B$ 中每一对满足 $U\subseteq V$ 的元素 $(U,V)$ 各给定一个）
+\[
+ \rho_U^V\colon\F(V)\longrightarrow\F(U),
+\]
+使得 $\rho_U^U$ 为恒等态射，且当 $U,V,W\in\B$、$U\subseteq V\subseteq W$ 时，有
+$\rho_U^W=\rho_U^V\circ\rho_V^W$。
+
+可以使一个通常意义下\emph{取值于 $\Kcat$ 的预层} $U\mapsto\F'(U)$ 与之对应。
+为此，对任一开集 $U$，令
+\[
+ \F'(U)=\plim_{\substack{V\in\B\\V\subseteq U}}\F(V).
+\]
+这里 $V$ 遍历所有包含在 $U$ 中的基元素所成的有序集（按 $\subseteq$ 排序，一般\emph{并不滤过}）。
+可以这样做，因为各 $\F(V)$ 对于态射 $\rho_V^W$（$V,W\in\B$，$V\subseteq W\subseteq U$）构成射影系。
+事实上，若 $U,U'$ 为 $X$ 的开集且 $U\subseteq U'$，
+就把 $\rho'{}^{U'}_U$ 定义为各典范态射 $\F'(U')\to\F(V)$（$V\subseteq U$）的射影极限；
+也就是说，它是唯一的态射 $\F'(U')\to\F'(U)$，与各典范态射 $\F'(U)\to\F(V)$ 复合后，
+得到相应的典范态射 $\F'(U')\to\F(V)$。
+立即可以验证各 $\rho'{}^{U'}_U$ 的传递性。
+此外，若 $U\in\B$，则典范态射 $\F'(U)\to\F(U)$ 是同构，从而可以将这两个对象等同。\origfootnote{
+若 $X$ 为诺特空间，即使只假定 $\Kcat$ 对有限射影系具有射影极限，也仍可定义 $\F'(U)$，
+并证明它是通常意义下的预层。
+事实上，若 $U$ 为 $X$ 的任意开集，则存在由 $\B$ 的元素组成的有限覆盖 $(V_i)$；
+对每对指标 $(i,j)$，取 $V_i\cap V_j$ 的一个由 $\B$ 的元素组成的有限覆盖 $(V_{ijk})$。
+令 $I$ 由指标 $i$ 与三元组 $(i,j,k)$ 组成，并只规定次序关系
+$i>(i,j,k)$、$j>(i,j,k)$。
+取 $\F'(U)$ 为各 $\F(V_i)$ 与 $\F(V_{ijk})$ 所成系统的射影极限；
+容易验证这与覆盖 $(V_i)$ 和 $(V_{ijk})$ 的选择无关，且 $U\mapsto\F'(U)$ 为预层。}\textsuperscript{,}\transnote{
+原注末句所说的覆盖无关性，一般预层未必具备。例如，令 $X$ 为两点离散空间，$\B$ 为全体开集，
+取集合值预层 $\F$，令 $\F(X)=\{0,1\}$，而在每个真开子集上取单点集，各限制映射取恒等映射或到单点集的唯一映射。
+用 $X$ 自身覆盖 $X$，交集也用自身覆盖，原注的有限射影极限有两个元素。
+改用两个单点开集覆盖 $X$，各交集仍用自身覆盖，则极限只有一个元素。此例为译者所加。}
+
+\Needspace{8\baselineskip}
+\egapar{3.2.2}
+如此定义的预层 $\F'$ 是层，当且仅当 $\B$ 上的预层 $\F$ 满足以下条件：
+\begin{quote}
+\textbf{($\mathrm F_0$)} 对任一 $U\in\B$，任一由包含在 $U$ 中的基元素 $U_\alpha\in\B$
+组成的覆盖 $(U_\alpha)$，以及 $\Kcat$ 的任一对象 $T$，映射
+\[
+ \Hom(T,\F(U))\longrightarrow\prod_\alpha\Hom(T,\F(U_\alpha)),
+ \qquad f\longmapsto(\rho_{U_\alpha}^U\circ f)_\alpha
+\]
+将 $\Hom(T,\F(U))$ 双射到由满足下列条件的族 $(f_\alpha)$ 组成的集合上。
+对每一对指标 $(\alpha,\beta)$ 和每一满足 $V\subseteq U_\alpha\cap U_\beta$ 的 $V\in\B$，都有
+$\rho_V^{U_\alpha}\circ f_\alpha=\rho_V^{U_\beta}\circ f_\beta$。\origfootnote{
+这也就是说，由 $\F(U)$ 及 $\rho_\alpha=\rho_{U_\alpha}^U$ 组成的二元组，是（\hyperlink{para:0:3.1.1}{3.1.1}）的泛问题的解。
+这里取 $A_\alpha=\F(U_\alpha)$、$A_{\alpha\beta}=\prod\F(V)$，
+其中 $V$ 遍历包含在 $U_\alpha\cap U_\beta$ 中的基元素；
+$\rho_{\alpha\beta}=(\rho''_V)\colon\F(U_\alpha)\to\prod\F(V)$，
+这个态射由下列条件定义。当 $V,V',W\in\B$、$V\cup V'\subseteq U_\alpha\cap U_\beta$、$W\subseteq V\cap V'$ 时，
+有 $\rho_W^V\circ\rho''_V=\rho_W^{V'}\circ\rho''_{V'}$。}\textsuperscript{,}\transnote{
+原注作“由下列条件定义”。该等式只表示相容性，单凭它一般不能唯一确定各分量。
+按公理 $(\mathrm F_0)$ 的公式，这里取 $\rho''_V=\rho_V^{U_\alpha}$。}
+\end{quote}
+
+条件 $(\mathrm F_0)$ 显然是必要的。
+为证明充分性，先考虑 $X$ 的拓扑的另一个基 $\B'\subseteq\B$。
+设 $\F''$ 为从子族 $(\F(V))_{V\in\B'}$ 导出的预层；我们证明 $\F''$ 与 $\F'$ 典范同构。
+首先，对任一开集 $U$，典范态射 $\F'(U)\to\F(V)$ 对 $V\in\B'$、$V\subseteq U$ 的射影极限，
+给出态射 $\F'(U)\to\F''(U)$。
+若 $U\in\B$，则此态射为同构：因为根据假设 $(\mathrm F_0)$，各典范态射 $\F''(U)\to\F(V)$，
+其中 $V\in\B'$、$V\subseteq U$，分解为
+$\F''(U)\to\F(U)\to\F(V)$；
+立即可以看出，如此定义的态射 $\F(U)\to\F''(U)$ 与 $\F''(U)\to\F(U)$ 的两个复合均为恒等态射。
+因此，对任一开集 $U$，各态射 $\F''(U)\to\F''(W)=\F(W)$，其中 $W\in\B$、$W\subseteq U$，
+满足刻画各 $\F(W)$ 的射影极限的条件。
+由射影极限在相差同构意义下的唯一性，就证明了我们的断言。
+
+现在，设 $U$ 为 $X$ 的任一开集，$(U_\alpha)$ 为 $U$ 的一个覆盖，其中各 $U_\alpha$ 都是包含在 $U$ 中的开集。
+以 $\B'$ 表示 $\B$ 中所有至少包含在一个 $U_\alpha$ 内的基元素所成的子族。
+显然，$\B'$ 仍是 $U$ 的一个开集基。\footnote{\textbf{作者后出勘误。}
+第一卷原印第27页第2行作 $X$，据第三卷第二分册《勘误与增补》清单二 A 改为 $U$。
+清单标作（$\OI$，3.2.1），所指页行实际在（3.2.2）的证明内。}
+故 $\F'(U)$ 是各 $\F(V)$ 对 $V\in\B'$、$V\subseteq U$ 的射影极限，
+而 $\F'(U_\alpha)$ 是对 $V\in\B'$、$V\subseteq U_\alpha$ 的射影极限。
+由射影极限的定义立即可验证公理 (F)。
+
+当 ($\mathrm F_0$) 成立时，我们也略不严格地将基 $\B$ 上的预层 $\F$ 称为一个\emph{层}。
+
+\egapar{3.2.3}
+设 $\F,\G$ 为基 $\B$ 上取值于 $\Kcat$ 的两个预层。
+所谓\emph{态射} $u\colon\F\to\G$，是指一族态射 $(u_V)_{V\in\B}$，
+其中 $u_V\colon\F(V)\to\G(V)$，且这一族态射与限制态射 $\rho_V^W$ 满足通常的相容条件。
+采用（\hyperlink{para:0:3.2.1}{3.2.1}）的记号，对每个开集 $U$，取 $u'_U$ 为各 $u_V$ 对 $V\in\B$、$V\subseteq U$ 的射影极限，
+就得到相应通常预层之间的态射 $u'\colon\F'\to\G'$。
+它与各限制态射 $\rho'{}^{U'}_U$ 的相容性由射影极限的函子性得出。
+
+\egapar{3.2.4}
+若范畴 $\Kcat$ 具有归纳极限，而 $\F$ 为基 $\B$ 上取值于 $\Kcat$ 的预层，
+则对每个 $x\in X$，在按 $\supseteq$ 排序的 $x$ 的全体邻域中，属于 $\B$ 的那些邻域构成共尾子集。
+因此，若 $\F'$ 为与 $\F$ 对应的通常预层，则茎 $\F'_x$ 等于
+$\ilim_{V\in\B,\,x\in V}\F(V)$。
+若 $u\colon\F\to\G$ 为 $\B$ 上取值于 $\Kcat$ 的预层态射，
+$u'\colon\F'\to\G'$ 为相应通常预层之间的态射，
+则 $u'_x$ 同样是各态射 $u_V\colon\F(V)\to\G(V)$ 对 $V\in\B$、$x\in V$ 的归纳极限。
+
+\egapar{3.2.5}
+回到（\hyperlink{para:0:3.2.1}{3.2.1}）的一般条件。
+设 $\F$ 为取值于 $\Kcat$ 的通常层，$\F_1$ 为将 $\F$ 限制到 $\B$ 所得的 $\B$ 上的层。
+由条件 (F) 及射影极限的唯一性，按照（\hyperlink{para:0:3.2.1}{3.2.1}）的方法从 $\F_1$ 得到的通常层 $\F'_1$
+与 $\F$ 典范同构。通常将 $\F$ 与 $\F'_1$ 等同。
+
+若 $\G$ 为 $X$ 上取值于 $\Kcat$ 的另一个通常层，$u\colon\F\to\G$ 为态射，
+则上述说明表明：只给出 $V\in\B$ 时的 $u_V\colon\F(V)\to\G(V)$，就完全决定了 $u$。
+反过来，若已给出每个 $V\in\B$ 对应的 $u_V$，
+则只须对每一对满足 $V\subseteq W$ 的 $V,W\in\B$ 验证由 $u_W,u_V$ 和限制态射 $\rho_V^W$ 构成的图交换，
+便存在唯一态射 $u'\colon\F\to\G$，使对每个 $V\in\B$ 有 $u'_V=u_V$（\hyperlink{para:0:3.2.3}{3.2.3}）。
+
+\egapar{3.2.6}
+仍假定 $\Kcat$ 具有射影极限。
+则 $X$ 上取值于 $\Kcat$ 的层范畴也具有射影极限。
+事实上，若 $(\F_\lambda)$ 为 $X$ 上取值于 $\Kcat$ 的层的一个射影系，则
+\[
+ \F(U)=\plim_\lambda\F_\lambda(U)
+\]
+定义了取值于 $\Kcat$ 的预层；
+由射影极限的传递性可验证公理 (F)，而 $\F$ 是各 $\F_\lambda$ 的射影极限这一事实也是显然的。
+
+当 $\Kcat$ 是集合范畴时，对任一射影系 $(\cH_\lambda)$，
+若对每个 $\lambda$，$\cH_\lambda$ 都是 $\F_\lambda$ 的\emph{子层}，
+则 $\plim\cH_\lambda$ 典范地等同于 $\plim\F_\lambda$ 的一个\emph{子层}。\footnote{\textbf{作者后出勘误。}
+第一卷原印第27页末行及第28页首行共三处作 $\mathfrak H_\lambda$，
+据第三卷第二分册《勘误与增补》清单二 A（$\OI$，3.2.6）均改为 $\cH_\lambda$。}
+若 $\Kcat$ 是交换群范畴，则协变函子 $\plim\F_\lambda$ 是\emph{可加的}，并且是\emph{左正合的}。
+
+\subsection{层的粘合}\hypertarget{heading:0:3.3}{}
+\src{28—29}
+
+\egapar{3.3.1}
+仍假定范畴 $\Kcat$ 具有（广义）射影极限。
+设 $X$ 为拓扑空间，$\mathfrak U=(U_\lambda)_{\lambda\in L}$ 为 $X$ 的开覆盖。
+对每个 $\lambda\in L$，设 $\F_\lambda$ 为 $U_\lambda$ 上取值于 $\Kcat$ 的层。
+假定对每对指标 $(\lambda,\mu)$，给定同构
+\[
+ \theta_{\lambda\mu}\colon
+ \F_\mu|(U_\lambda\cap U_\mu)
+ \xrightarrow{\sim}
+ \F_\lambda|(U_\lambda\cap U_\mu).
+\]
+再假定对每个三元组 $(\lambda,\mu,\nu)$，
+若分别以 $\theta'_{\lambda\mu}$、$\theta'_{\mu\nu}$、$\theta'_{\lambda\nu}$
+表示 $\theta_{\lambda\mu}$、$\theta_{\mu\nu}$、$\theta_{\lambda\nu}$
+在 $U_\lambda\cap U_\mu\cap U_\nu$ 上的限制，就有
+\[
+ \theta'_{\lambda\nu}=\theta'_{\lambda\mu}\circ\theta'_{\mu\nu}.
+\]
+这就是各 $\theta_{\lambda\mu}$ 的\emph{粘合条件}。
+
+于是存在 $X$ 上取值于 $\Kcat$ 的层 $\F$，并且对每个 $\lambda$ 存在同构
+$\eta_\lambda\colon\F|U_\lambda\xrightarrow{\sim}\F_\lambda$，
+使得对每对 $(\lambda,\mu)$，若以 $\eta'_\lambda,\eta'_\mu$ 表示它们在
+$U_\lambda\cap U_\mu$ 上的限制，则有
+\[
+ \theta_{\lambda\mu}=\eta'_\lambda\circ(\eta'_\mu)^{-1}.
+\]
+此外，在相差唯一同构的意义下，$\F$ 和各 $\eta_\lambda$ 由这些条件唯一确定。
+事实上，唯一性立即由（\hyperlink{para:0:3.2.5}{3.2.5}）得出。
+
+为证明 $\F$ 的存在，令 $\B$ 为如下的开集基，它由所有包含于至少一个 $U_\lambda$ 的开集组成。
+对每个 $U\in\B$，在满足 $U\subseteq U_\lambda$ 的各个 $\lambda$ 所对应的对象 $\F_\lambda(U)$ 中，
+用 Hilbert 的 $\tau$ 函数选定一个，记为 $\F(U)$。
+当 $U\subseteq V$、$U,V\in\B$ 时，借助各 $\theta_{\lambda\mu}$，限制态射 $\rho_U^V$ 的定义是显然的，
+而传递条件是粘合条件的推论。
+又可立即验证 ($\mathrm F_0$)，故在 $\B$ 上如此定义的预层确是一个层。
+由（\hyperlink{para:0:3.2.1}{3.2.1}）的一般方法，便从它得到一个满足要求的（通常意义下的）层，仍记为 $\F$。
+称 $\F$ 是\emph{通过同构 $\theta_{\lambda\mu}$ 将各层 $\F_\lambda$ 粘合所得的层}。
+通常借助 $\eta_\lambda$ 将 $\F_\lambda$ 与 $\F|U_\lambda$ 等同。
+
+显然，$X$ 上取值于 $\Kcat$ 的任一层 $\F$ 都可以看作将各
+$\F_\lambda=\F|U_\lambda$ 通过恒等同构 $\theta_{\lambda\mu}$ 粘合所得的层，
+其中 $(U_\lambda)$ 为 $X$ 的任意开覆盖。
+
+\egapar{3.3.2}
+沿用上述记号。
+对每个 $\lambda\in L$，设 $\G_\lambda$ 为 $U_\lambda$ 上取值于 $\Kcat$ 的另一个层。
+假定对每对 $(\lambda,\mu)$ 给定同构
+\[
+ \omega_{\lambda\mu}\colon
+ \G_\mu|(U_\lambda\cap U_\mu)
+ \xrightarrow{\sim}\G_\lambda|(U_\lambda\cap U_\mu),
+\]
+且这些同构满足粘合条件。
+最后假定对每个 $\lambda$ 给定态射 $u_\lambda\colon\F_\lambda\to\G_\lambda$，并假定对每一对 $(\lambda,\mu)$，下图都交换。
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+\F_\mu|(U_\lambda\cap U_\mu)
+ \arrow[r,"u_\mu"] \arrow[d]
+ &\G_\mu|(U_\lambda\cap U_\mu) \arrow[d]\\
+\F_\lambda|(U_\lambda\cap U_\mu)
+ \arrow[r,"u_\lambda"'] &\G_\lambda|(U_\lambda\cap U_\mu).
+\end{tikzcd}
+\tag{3.3.2.1}\label{eq:0:3.3.2.1}
+\end{equation}
+若 $\G$ 是通过各 $\omega_{\lambda\mu}$ 粘合 $\G_\lambda$ 所得的层，
+则存在唯一态射 $u\colon\F\to\G$，使得对每个 $\lambda$，下图都交换。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \F|U_\lambda \arrow[r,"u|U_\lambda"] \arrow[d]
+ & \G|U_\lambda \arrow[d]\\
+ \F_\lambda \arrow[r,"u_\lambda"'] & \G_\lambda.
+\end{tikzcd}
+\]
+这立即由（\hyperlink{para:0:3.2.3}{3.2.3}）得出。
+族 $(u_\lambda)$ 与 $u$ 之间的对应，是从
+$\prod_\lambda\Hom(\F_\lambda,\G_\lambda)$ 中满足条件（\hyperref[eq:0:3.3.2.1]{3.3.2.1}）的子集
+到 $\Hom(\F,\G)$ 的函子性双射。
+
+\egapar{3.3.3}
+采用（\hyperlink{para:0:3.3.1}{3.3.1}）的记号，设 $V$ 为 $X$ 的开集。
+立即可知，各 $\theta_{\lambda\mu}$ 在 $V\cap U_\lambda\cap U_\mu$ 上的限制，
+满足诱导层 $\F_\lambda|(V\cap U_\lambda)$ 的粘合条件。将这些诱导层粘合起来所得的 $V$ 上的层可与 $\F|V$ 典范地等同。
+
+\subsection{预层的直像}\hypertarget{heading:0:3.4}{}
+\src{29—30}
+
+\egapar{3.4.1}
+设 $X,Y$ 为两个拓扑空间，$\psi\colon X\to Y$ 为连续映射。
+设 $\F$ 为 $X$ 上取值于范畴 $\Kcat$ 的预层。
+对每个开集 $U\subseteq Y$，置 $\G(U)=\F(\psi^{-1}(U))$。
+若 $U,V$ 为 $Y$ 的开集且 $U\subseteq V$，
+则以 $\rho_U^V$ 表示限制态射 $\F(\psi^{-1}(V))\to\F(\psi^{-1}(U))$。
+立即可见，各 $\G(U)$ 及 $\rho_U^V$ 定义了 $Y$ 上取值于 $\Kcat$ 的预层，
+称为 $\F$ 在 $\psi$ 下的\emph{直像}，记为 $\psi_*(\F)$。
+若 $\F$ 是层，则立即可验证预层 $U\mapsto\G(U)$ 满足公理 (F)，故 $\psi_*(\F)$ 也是层。
+
+\egapar{3.4.2}
+设 $\F_1,\F_2$ 为 $X$ 上取值于 $\Kcat$ 的两个预层，$u\colon\F_1\to\F_2$ 为态射。
+当 $U$ 遍历 $Y$ 的开子集时，态射族
+\[
+ u_{\psi^{-1}(U)}\colon\F_1(\psi^{-1}(U))\longrightarrow\F_2(\psi^{-1}(U))
+\]
+满足与限制态射的相容条件，因而定义态射
+$\psi_*(u)\colon\psi_*(\F_1)\to\psi_*(\F_2)$。
+若 $v\colon\F_2\to\F_3$ 为从 $\F_2$ 到 $X$ 上第三个取值于 $\Kcat$ 的预层的态射，则
+$\psi_*(v\circ u)=\psi_*(v)\circ\psi_*(u)$。
+换言之，$\F\mapsto\psi_*(\F)$ 是从 $X$ 上取值于 $\Kcat$ 的预层（相应地，层）所成的范畴
+到 $Y$ 上取值于 $\Kcat$ 的预层（相应地，层）所成的范畴的\emph{协变函子}。
+
+\egapar{3.4.3}
+设 $Z$ 为第三个拓扑空间，$\psi'\colon Y\to Z$ 为连续映射，并令 $\psi''=\psi'\circ\psi$。
+显然，对 $X$ 上每个取值于 $\Kcat$ 的预层 $\F$，有
+$\psi''_*(\F)=\psi'_*(\psi_*(\F))$。
+此外，对这类预层之间的每个态射 $u\colon\F\to\G$，还有
+$\psi''_*(u)=\psi'_*(\psi_*(u))$。
+因此，$\psi''_*$ 是函子 $\psi'_*$ 与 $\psi_*$ 的\emph{复合}，即
+\[
+ (\psi'\circ\psi)_*=\psi'_*\circ\psi_*.
+\]
+此外，对 $Y$ 的任一开集 $U$，诱导预层 $\F|\psi^{-1}(U)$
+在限制映射 $\psi|\psi^{-1}(U)$ 下的直像，就是诱导预层 $\psi_*(\F)|U$。
+
+\egapar{3.4.4}
+假定范畴 $\Kcat$ 具有归纳极限，$\F$ 为 $X$ 上取值于 $\Kcat$ 的预层。
+对每个 $x\in X$，当 $U$ 遍历 $\psi(x)$ 在 $Y$ 中的开邻域时，
+各态射 $\Gamma(\psi^{-1}(U),\F)\to\F_x$ 构成一个归纳系。
+取归纳极限，便得到茎之间的态射
+\[
+ \psi_x\colon(\psi_*(\F))_{\psi(x)}\longrightarrow\F_x.
+\]
+一般说来，这个态射\emph{既非单射，也非满射}。
+它具有函子性。事实上，若 $u\colon\F_1\to\F_2$ 是 $X$ 上取值于 $\Kcat$ 的预层之间的态射，则下图交换。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ (\psi_*(\F_1))_{\psi(x)} \arrow[r,"\psi_x"] \arrow[d,"(\psi_*(u))_{\psi(x)}"']
+ & (\F_1)_x \arrow[d,"u_x"]\\
+ (\psi_*(\F_2))_{\psi(x)} \arrow[r,"\psi_x"'] & (\F_2)_x.
+\end{tikzcd}
+\]
+若 $Z$ 为第三个拓扑空间，$\psi'\colon Y\to Z$ 为连续映射，$\psi''=\psi'\circ\psi$，
+则对每个 $x\in X$，有 $\psi''_x=\psi_x\circ\psi'_{\psi(x)}$。
+
+\egapar{3.4.5}
+在（\hyperlink{para:0:3.4.4}{3.4.4}）的假设下，再假定 $\psi$ 将 $X$ \emph{同胚}地映到 $Y$ 的子空间 $\psi(X)$ 上。\footnote{\textbf{作者后出勘误。}原印第30页本条编号作“3.4.5）”，第三卷第二分册《勘误与增补》清单二A（连续印页217）指明应在编号前补左括号，正文已从订。}
+则对每个 $x\in X$，$\psi_x$ 都是\emph{同构}。
+这特别适用于 $Y$ 的子集 $X$ 到 $Y$ 的典范单射 $j$。
+
+\egapar{3.4.6}
+假定 $\Kcat$ 是群范畴、环范畴等等。
+若 $\F$ 为 $X$ 上取值于 $\Kcat$ 的层，支集为 $S$，且 $y\notin\overline{\psi(S)}$，
+则由 $\psi_*(\F)$ 的定义，$(\psi_*(\F))_y=\{0\}$。
+也就是说，$\psi_*(\F)$ 的支集包含在 $\overline{\psi(S)}$ 中，
+但未必包含在 $\psi(S)$ 中。
+在相同假设下，若 $j$ 是 $Y$ 的子集 $X$ 到 $Y$ 的典范单射，则层 $j_*(\F)$ 在 $X$ 上诱导 $\F$。
+若 $X$ 在 $Y$ 中还是\emph{闭}的，则 $j_*(\F)$ 就是 $Y$ 上在 $X$ 上诱导出 $\F$、
+在 $Y\setminus X$ 上诱导出零层的那个层（G，II，2.9.2）。
+但若 $X$ 局部闭而不闭，$j_*(\F)$ 通常与这个层不同。
+
+\Needspace{10\baselineskip}
+\subsection{预层的逆像}\hypertarget{heading:0:3.5}{}
+\src{30—33}
+
+\egapar{3.5.1}
+在（\hyperlink{para:0:3.4.1}{3.4.1}）的假设下，设 $\F$ 和 $\G$ 分别为 $X$ 和 $Y$ 上取值于 $\Kcat$ 的预层。
+$Y$ 上的任一预层态射 $u\colon\G\to\psi_*(\F)$ 也称为从 $\G$ 到 $\F$ 的一个
+\emph{$\psi$-态射}，也记作 $\G\to\F$。
+从 $\G$ 到 $\F$ 的全体 $\psi$-态射所成的集合 $\Hom_Y(\G,\psi_*(\F))$ 也记作 $\Hom_\psi(\G,\F)$。
+
+对每一对 $(U,V)$，其中 $U$ 为 $X$ 的开集，$V$ 为 $Y$ 的开集，且 $\psi(U)\subseteq V$，
+先施以态射 $u_V\colon\G(V)\to\psi_*(\F)(V)=\F(\psi^{-1}(V))$，
+再施以限制态射 $\F(\psi^{-1}(V))\to\F(U)$，
+便得到态射 $u_{U,V}\colon\G(V)\to\F(U)$。
+立即可见，只要 $U'\subseteq U$、$V'\subseteq V$、$\psi(U')\subseteq V'$，下图就交换。
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+ \G(V) \arrow[r,"u_{U,V}"] \arrow[d] & \F(U) \arrow[d]\\
+ \G(V') \arrow[r,"u_{U',V'}"'] & \F(U').
+\end{tikzcd}
+\tag{3.5.1.1}\label{eq:0:3.5.1.1}
+\end{equation}
+反过来，给定一族使各图（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）交换的态射 $(u_{U,V})$，就定义了一个 $\psi$-态射 $u$，因为只须取 $u_V=u_{\psi^{-1}(V),V}$。
+
+若范畴 $\Kcat$ 具有（广义）射影极限，而 $\B$ 和 $\B'$ 分别为 $X$ 和 $Y$ 的拓扑基，
+则为了定义\emph{层}的 $\psi$-态射 $u$，
+只须对 $U\in\B$、$V\in\B'$、$\psi(U)\subseteq V$ 给出 $u_{U,V}$，
+并对 $U,U'\in\B$、$V,V'\in\B'$ 验证相容条件（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）。
+事实上，对 $Y$ 的任一开集 $W$，只须令 $u_W$ 为所有满足
+$V\in\B'$、$V\subseteq W$、$U\in\B$、$\psi(U)\subseteq V$ 的 $(U,V)$ 所对应的态射 $u_{U,V}$ 的射影极限。
+
+若范畴 $\Kcat$ 具有归纳极限，则对每个 $x\in X$，当 $V$ 遍历 $\psi(x)$ 在 $Y$ 中的开邻域时，所得的态射
+\[
+ \G(V)\longrightarrow\F(\psi^{-1}(V))\longrightarrow\F_x
+\]
+构成一个归纳系。取归纳极限便得到态射 $\G_{\psi(x)}\to\F_x$。
+
+\egapar{3.5.2}
+在（\hyperlink{para:0:3.4.3}{3.4.3}）的假设下，设 $\F,\G,\HH$ 分别为 $X,Y,Z$ 上取值于 $\Kcat$ 的预层，
+$u\colon\G\to\psi_*(\F)$、$v\colon\HH\to\psi'_*(\G)$
+分别为 $\psi$-态射和 $\psi'$-态射。
+由此得到一个 $\psi''$-态射
+\[
+ w\colon\HH\xrightarrow{v}\psi'_*(\G)
+ \xrightarrow{\psi'_*(u)}\psi'_*(\psi_*(\F))=\psi''_*(\F),
+\]
+按定义，称 $w$ 为 $u$ 与 $v$ 的\emph{复合}。
+因此，由拓扑空间 $X$ 及 $X$ 上一个取值于 $\Kcat$ 的预层 $\F$ 组成的各个二元组 $(X,\F)$ 可看作构成一个\emph{范畴}。
+其中的态射是二元组 $(\psi,\theta)\colon(X,\F)\to(Y,\G)$，由连续映射 $\psi\colon X\to Y$ 和 $\psi$-态射 $\theta\colon\G\to\F$ 组成。
+
+\egapar{3.5.3}
+设 $\psi\colon X\to Y$ 为连续映射，$\G$ 为 $Y$ 上取值于 $\Kcat$ 的\emph{预层}。
+给定二元组 $(\G',\rho)$，其中 $\G'$ 为 $X$ 上取值于 $\Kcat$ 的\emph{层}，
+$\rho\colon\G\to\G'$ 为 $\psi$-态射（换言之，为同态 $\G\to\psi_*(\G')$）。
+若对 $X$ 上取值于 $\Kcat$ 的每个\emph{层} $\F$，由 $v\mapsto\psi_*(v)\circ\rho$ 给出的映射
+\begin{equation}
+ \Hom_X(\G',\F)\longrightarrow\Hom_\psi(\G,\F)
+ =\Hom_Y(\G,\psi_*(\F)),
+ \tag{3.5.3.1}\label{eq:0:3.5.3.1}
+\end{equation}
+都是\emph{双射}，就称 $(\G',\rho)$ 为 $\G$ 在 $\psi$ 下的\emph{逆像}。
+由于此映射关于 $\F$ 具有函子性，它便给出关于 $\F$ 的函子同构。
+二元组 $(\G',\rho)$ 是一个泛问题的解，因而只要存在，就在\emph{唯一同构的意义下确定}。
+这时写作 $\G'=\psi^*(\G)$、$\rho=\rho_\G$。
+我们也略去一层区别，称 $\psi^*(\G)$ 为 $\G$ 在 $\psi$ 下的\emph{逆像层}。
+这里约定，$\psi^*(\G)$ 总是配备了\emph{典范 $\psi$-态射}
+$\rho_\G\colon\G\to\psi^*(\G)$，也就是 $Y$ 上预层的\emph{典范同态}
+\begin{equation}
+ \rho_\G\colon\G\longrightarrow\psi_*(\psi^*(\G)).
+ \tag{3.5.3.2}\label{eq:0:3.5.3.2}
+\end{equation}
+
+对任一同态 $v\colon\psi^*(\G)\to\F$，其中 $\F$ 是 $X$ 上取值于 $\Kcat$ 的层，置
+\[
+ v^\flat=\psi_*(v)\circ\rho_\G\colon\G\longrightarrow\psi_*(\F).
+\]
+由定义，对每个预层态射 $u\colon\G\to\psi_*(\F)$，都存在唯一的 $v$ 使得 $u=v^\flat$。
+把这个 $v$ 记作 $u^\sharp$。
+换言之，任一预层态射 $u\colon\G\to\psi_*(\F)$ 都唯一地分解为
+\begin{equation}
+ u\colon\G\xrightarrow{\rho_\G}\psi_*(\psi^*(\G))
+ \xrightarrow{\psi_*(u^\sharp)}\psi_*(\F).
+ \tag{3.5.3.3}\label{eq:0:3.5.3.3}
+\end{equation}
+
+\egapar{3.5.4}
+现在假定范畴 $\Kcat$ 满足如下条件\origfootnote{
+在导言所引的那部著作中，我们将给出关于范畴 $\Kcat$ 的一些很一般的条件，
+以保证取值于 $\Kcat$ 的预层的逆像存在。}，即 $Y$ 上取值于 $\Kcat$ 的\emph{任一}预层 $\G$ 都有在 $\psi$ 下的逆像，记作 $\psi^*(\G)$。
+
+我们将看到，可以把 $\G\mapsto\psi^*(\G)$ 定义为从 $Y$ 上取值于 $\Kcat$ 的预层范畴到 $X$ 上取值于 $\Kcat$ 的层范畴的\emph{协变函子}，
+使同构 $v\mapsto v^\flat$ 成为关于 $\G$ 和 $\F$ 的\emph{双函子同构}
+\begin{equation}
+ \Hom_X(\psi^*(\G),\F)\xrightarrow{\sim}\Hom_Y(\G,\psi_*(\F)).
+ \tag{3.5.4.1}\label{eq:0:3.5.4.1}
+\end{equation}
+
+事实上，对 $Y$ 上取值于 $\Kcat$ 的任一预层态射 $w\colon\G_1\to\G_2$，考虑复合态射
+\[
+ \G_1\xrightarrow{w}\G_2\xrightarrow{\rho_{\G_2}}\psi_*(\psi^*(\G_2)).
+\]
+与它对应的态射 $(\rho_{\G_2}\circ w)^\sharp\colon\psi^*(\G_1)\to\psi^*(\G_2)$，记为 $\psi^*(w)$。
+由（\hyperref[eq:0:3.5.3.3]{3.5.3.3}），有
+\begin{equation}
+ \psi_*(\psi^*(w))\circ\rho_{\G_1}=\rho_{\G_2}\circ w.
+ \tag{3.5.4.2}\label{eq:0:3.5.4.2}
+\end{equation}
+对每个态射 $u\colon\G_2\to\psi_*(\F)$，其中 $\F$ 为 $X$ 上取值于 $\Kcat$ 的层，
+由（\hyperref[eq:0:3.5.3.3]{3.5.3.3}）、（\hyperref[eq:0:3.5.4.2]{3.5.4.2}）及 $u^\flat$ 的定义\transnote{原印第32页此处作 $u^\flat$。按（\hyperlink{para:0:3.5.3}{3.5.3}）的记法，下式是对 $v=u^\sharp\circ\psi^*(w)$ 应用 $v^\flat$ 的定义，并非对本句给定的 $u\colon\G_2\to\psi_*(\F)$ 取 $\flat$。}，得到
+\[
+ \begin{aligned}
+ (u^\sharp\circ\psi^*(w))^\flat
+ &=\psi_*(u^\sharp)\circ\psi_*(\psi^*(w))\circ\rho_{\G_1}\\
+ &=\psi_*(u^\sharp)\circ\rho_{\G_2}\circ w
+ =u\circ w,
+ \end{aligned}
+\]
+即
+\begin{equation}
+ (u\circ w)^\sharp=u^\sharp\circ\psi^*(w).
+ \tag{3.5.4.3}\label{eq:0:3.5.4.3}
+\end{equation}
+特别地，若取 $u$ 为复合态射 $\G_2\xrightarrow{w'}\G_3\xrightarrow{\rho_{\G_3}}\psi_*(\psi^*(\G_3))$，则有
+\[
+ \begin{aligned}
+ \psi^*(w'\circ w)
+ &=(\rho_{\G_3}\circ w'\circ w)^\sharp\\
+ &=(\rho_{\G_3}\circ w')^\sharp\circ\psi^*(w)
+ =\psi^*(w')\circ\psi^*(w),
+ \end{aligned}
+\]
+由此得到我们的断言。
+
+最后，对 $X$ 上取值于 $\Kcat$ 的任一层 $\F$，令 $i_\F$ 为 $\psi_*(\F)$ 的恒等态射，并以
+\[
+ \sigma_\F\colon\psi^*(\psi_*(\F))\longrightarrow\F
+\]
+表示态射 $(i_\F)^\sharp$。
+特别地，对任一态射 $u\colon\G\to\psi_*(\F)$，由公式（\hyperref[eq:0:3.5.4.3]{3.5.4.3}）得到分解
+\begin{equation}
+ u^\sharp\colon\psi^*(\G)\xrightarrow{\psi^*(u)}\psi^*(\psi_*(\F))
+ \xrightarrow{\sigma_\F}\F.
+ \tag{3.5.4.4}\label{eq:0:3.5.4.4}
+\end{equation}
+称 $\sigma_\F$ 为\emph{典范态射}。
+
+\egapar{3.5.5}
+设 $\psi'\colon Y\to Z$ 为连续映射，并假定 $Z$ 上取值于 $\Kcat$ 的任一预层 $\HH$
+都有在 $\psi'$ 下的逆像 $\psi'^*(\HH)$。
+于是，在（\hyperlink{para:0:3.5.4}{3.5.4}）的假设下，$Z$ 上取值于 $\Kcat$ 的每个预层 $\HH$，
+都有在 $\psi''=\psi'\circ\psi$ 下的逆像，并且有如下具有函子性的典范同构
+\begin{equation}
+ \psi''{}^*(\HH)\xrightarrow{\sim}\psi^*(\psi'^*(\HH)).
+ \tag{3.5.5.1}\label{eq:0:3.5.5.1}
+\end{equation}
+事实上，由于 $\psi''_*=\psi'_*\circ\psi_*$，这立即由定义得出。
+此外，若 $u\colon\G\to\psi_*(\F)$ 为 $\psi$-态射，
+$v\colon\HH\to\psi'_*(\G)$ 为 $\psi'$-态射，
+$w=\psi'_*(u)\circ v$ 为其复合（\hyperlink{para:0:3.5.2}{3.5.2}），则立即可见 $w^\sharp$ 就是下列复合态射\transnote{依（\hyperlink{para:0:3.5.3}{3.5.3}），写 $u^\sharp$ 和 $v^\sharp$ 时，分别用到 $\F$ 和 $\G$ 是层。原印此处未重述这一点。下式已通过（\hyperref[eq:0:3.5.5.1]{3.5.5.1}）等同了两个源对象。}
+\[
+ w^\sharp\colon\psi^*(\psi'^*(\HH))
+ \xrightarrow{\psi^*(v^\sharp)}\psi^*(\G)\xrightarrow{u^\sharp}\F.
+\]
+
+\egapar{3.5.6}
+特别地，取 $\psi$ 为恒等映射 $1_X\colon X\to X$。
+若 $X$ 上取值于 $\Kcat$ 的预层 $\F$ 在 $\psi$ 下的逆像存在，
+则称这个逆像为\emph{与预层 $\F$ 相伴的层}。
+因此，从 $\F$ 到一个取值于 $\Kcat$ 的层 $\F'$ 的任一态射 $u\colon\F\to\F'$，
+都唯一地分解为
+\[
+ \F\xrightarrow{\rho_\F}1_X^*(\F)\xrightarrow{u^\sharp}\F'.
+\]
+
+\subsection{常值层与局部常值层}\hypertarget{heading:0:3.6}{}
+\src{33}
+
+\egapar{3.6.1}
+设 $\F$ 是 $X$ 上取值于 $\Kcat$ 的预层。若对 $X$ 的每个非空开集 $U$，
+典范态射 $\F(X)\to\F(U)$ 都是同构，就称 $\F$ 为\emph{常值预层}。
+注意，这样的 $\F$ 未必是层。
+若一个层是与某个常值预层相伴的层（\hyperlink{para:0:3.5.6}{3.5.6}），
+就称它为\emph{常值层}（\textit{faisceau simple}）。
+若对每一点 $x\in X$，都存在 $x$ 的一个开邻域 $U$，使 $\F|U$ 为常值层，
+就称层 $\F$ 为\emph{局部常值层}（\textit{faisceau localement simple}）。
+
+\egapar{3.6.2}
+假定 $X$ 不可约（2.1.1）。则以下性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $\F$ 是 $X$ 上的常值预层；
+\item $\F$ 是 $X$ 上的常值层；
+\item $\F$ 是 $X$ 上的局部常值层。
+\end{enumerate}
+事实上，设 $\F$ 是 $X$ 上的常值预层。
+若 $U,V$ 是 $X$ 的两个非空开集，则 $U\cap V$ 非空。
+因而复合态射 $\F(X)\to\F(U)\to\F(U\cap V)$ 和态射 $\F(X)\to\F(U)$ 都是同构，
+故 $\F(U)\to\F(U\cap V)$ 也是同构。同理，$\F(V)\to\F(U\cap V)$ 也是同构。
+由此立即可知（\hyperlink{para:0:3.1.2}{3.1.2}）的公理 (F) 成立，
+于是 $\F$ 同构于它的相伴层，从而 a) 蕴含 b)。
+
+现在设 $(U_\alpha)$ 是 $X$ 的一个由非空开集组成的覆盖，
+$\F$ 是 $X$ 上的一个层，且对每个 $\alpha$，$\F|U_\alpha$ 都是常值层。
+由于 $U_\alpha$ 不可约，据上文，$\F|U_\alpha$ 是常值预层。
+又因 $U_\alpha\cap U_\beta$ 非空，两个限制态射
+\[
+ \F(U_\alpha)\longrightarrow\F(U_\alpha\cap U_\beta),\qquad
+ \F(U_\beta)\longrightarrow\F(U_\alpha\cap U_\beta)
+\]
+都是同构，故对每一对指标 $(\alpha,\beta)$ 都得到一个典范同构
+$\theta_{\alpha\beta}\colon\F(U_\alpha)\to\F(U_\beta)$。
+取 $U=X$，应用条件 (F)，便可看出，对每个指标 $\alpha_0$，
+$\F(U_{\alpha_0})$ 连同各 $\theta_{\alpha_0\alpha}$ 构成这个泛问题的一个解。
+由解的唯一性，$\F(X)\to\F(U_{\alpha_0})$ 是同构。这就证明了 c) 蕴含 a)。
+
+\subsection{群预层或环预层的逆像}\hypertarget{heading:0:3.7}{}
+\src{34}
+
+\egapar{3.7.1}
+我们将证明，取 $\Kcat$ 为集合范畴时，每个取值于 $\Kcat$ 的预层 $\G$
+在 $\psi$ 下的逆像总是存在的。关于 $X,Y,\psi$ 的记号和假设沿用（\hyperlink{para:0:3.5.3}{3.5.3}）。
+事实上，对每个开集 $U\subseteq X$，我们这样定义 $\G'(U)$。
+它的一个元素 $s'$ 是一个族 $(s'_x)_{x\in U}$，其中对每个 $x\in U$ 都有
+$s'_x\in\G_{\psi(x)}$，而且对每个 $x\in U$ 都满足下述条件。
+存在 $\psi(x)$ 在 $Y$ 中的一个开邻域 $V$、$x$ 的一个邻域
+$W\subseteq\psi^{-1}(V)\cap U$ 和一个元素 $s\in\G(V)$，
+使得对一切 $z\in W$ 都有 $s'_z=s_{\psi(z)}$。
+立即可以验证，$U\mapsto\G'(U)$ 满足层的公理。
+
+现在设 $\F$ 是 $X$ 上的集合层，$u\colon\G\to\psi_*(\F)$ 和 $v\colon\G'\to\F$ 是两个态射。
+我们这样定义 $u^\sharp$ 和 $v^\flat$。
+设 $s'$ 是 $\G'$ 在点 $x\in X$ 的一个邻域 $U$ 上的截面，$V$ 是 $\psi(x)$ 的一个开邻域，
+$s\in\G(V)$。若 $x$ 有一个邻域包含于 $\psi^{-1}(V)\cap U$，
+使其中每个 $z$ 都满足 $s'_z=s_{\psi(z)}$，就置\transnote{
+原印为 $u_x^\sharp(s'_x)=u_{\psi(x)}(s_{\psi(x)})$。
+若 $u_{\psi(x)}$ 指 $Y$ 上预层态射 $u$ 在 $\psi(x)$ 处诱导的茎映射，
+它的值在 $(\psi_*(\F))_{\psi(x)}$ 中。
+译文显写（\hyperlink{para:0:3.4.4}{3.4.4}）的比较映射 $\psi_x$，
+使复合为（\hyperlink{para:0:3.5.1}{3.5.1}）末段的态射 $\G_{\psi(x)}\to\F_x$。}
+\[
+ u_x^\sharp(s'_x)=\psi_x\bigl(u_{\psi(x)}(s_{\psi(x)})\bigr).
+\]
+同样，设 $V$ 是 $Y$ 的开集，$s\in\G(V)$。
+在 $\psi^{-1}(V)$ 上取 $\G'$ 的截面 $s'$，使对每个 $x\in\psi^{-1}(V)$ 都有 $s'_x=s_{\psi(x)}$。
+它在 $v$ 下的像就是 $\F$ 在 $\psi^{-1}(V)$ 上的截面 $v^\flat(s)$。
+
+再定义典范同态（\hyperlink{para:0:3.5.3}{3.5.3}）$\rho\colon\G\to\psi_*(\psi^*(\G))$。
+对于每个开集 $V\subseteq Y$ 和每个截面 $s\in\Gamma(V,\G)$，
+取 $\rho(s)$ 为 $\psi^*(\G)$ 在 $\psi^{-1}(V)$ 上的截面
+$(s_{\psi(x)})_{x\in\psi^{-1}(V)}$。
+立即可以验证
+\[
+ (u^\sharp)^\flat=u,\qquad (v^\flat)^\sharp=v,
+ \qquad v^\flat=\psi_*(v)\circ\rho.
+\]
+这就证明了我们的断言。
+
+若 $w\colon\G_1\to\G_2$ 是 $Y$ 上的集合预层同态，
+则容易验证 $\psi^*(w)$ 可显式地写成如下形式。
+对 $X$ 的任一开集 $U$ 上 $\psi^*(\G_1)$ 的截面 $s'=(s'_x)_{x\in U}$，有
+\[
+ (\psi^*(w))(s')=\bigl(w_{\psi(x)}(s'_x)\bigr)_{x\in U}.
+\]
+最后，立即可见，对 $Y$ 的每个开集 $V$，
+$\G|V$ 在限制映射 $\psi|_{\psi^{-1}(V)}$ 下的逆像就是诱导层 $\psi^*(\G)|\psi^{-1}(V)$。
+
+当 $\psi$ 为恒等映射 $1_X$ 时，就重新得到与预层相伴的集合层的定义 (G, II, 1.2)。
+当 $\Kcat$ 为群范畴或环范畴（群或环未必交换）时，上述讨论无须改动仍然适用。
+
+若 $X$ 为拓扑空间 $Y$ 的任意子集，$j\colon X\to Y$ 为典范单射，
+则对 $Y$ 上取值于范畴 $\Kcat$ 的任一层 $\G$，
+称逆像 $j^*(\G)$（若存在）为\emph{$\G$ 在 $X$ 上诱导的层}。
+对集合层、群层或环层，这重新给出了通常的定义 (G, II, 1.5)。
+
+\egapar{3.7.2}
+保留（\hyperlink{para:0:3.5.3}{3.5.3}）的记号与假设，并假定 $\G$ 为 $Y$ 上的群层（分别地，环层）。
+由 $\psi^*(\G)$ 的截面定义（\hyperlink{para:0:3.7.1}{3.7.1}），结合（\hyperlink{para:0:3.4.4}{3.4.4}）可知，茎的同态
+\[
+ \psi_x\circ\rho_{\psi(x)}\colon
+ \G_{\psi(x)}\longrightarrow(\psi^*(\G))_x
+\]
+是同构，且此同构关于 $\G$ 具有函子性，因而可以把这两个茎等同起来。
+作此等同后，$u_x^\sharp$ 就是（\hyperlink{para:0:3.5.1}{3.5.1}）中定义的同态。
+特别地，有
+\[
+ \Supp(\psi^*(\G))=\psi^{-1}(\Supp(\G)).
+\]
+由这个结果立即可知，在交换群层的阿贝尔范畴中，\emph{函子 $\G\mapsto\psi^*(\G)$ 是正合的}。
+
+\subsection{伪离散空间层}\hypertarget{heading:0:3.8}{}
+\src{35；止于（\hyperlink{para:0:3.8.3}{3.8.3}）}
+
+\egapar{3.8.1}
+设 $X$ 为拓扑空间，其拓扑具有由拟紧开集组成的基 $\B$。
+设 $\F$ 为 $X$ 上的集合层。
+若给每个 $\F(U)$ 赋予离散拓扑，则 $U\mapsto\F(U)$ 为拓扑空间预层。
+我们将证明，存在与它相伴的拓扑空间层 $\F'$（\hyperlink{para:0:3.5.6}{3.5.6}），
+使得对每个拟紧开集 $U$，$\Gamma(U,\F')$ 就是离散空间 $\F(U)$。
+为此，只须证明 $\B$ 上由 $U\mapsto\F(U)$ 给出的离散拓扑空间预层
+满足（\hyperlink{para:0:3.2.2}{3.2.2}）的条件 ($\mathrm F_0$)。
+我们证明更一般的断言。若 $U$ 是拟紧开集，$(U_\alpha)$ 是由 $\B$ 的元素组成的 $U$ 的覆盖，
+则 $\Gamma(U,\F)$ 上使所有限制映射 $\Gamma(U,\F)\to\Gamma(U_\alpha,\F)$
+连续的最粗拓扑 $\mathscr T$ 是离散拓扑。
+
+事实上，存在有限个指标 $\alpha_i$，使得 $U=\bigcup_i U_{\alpha_i}$。
+设 $s\in\Gamma(U,\F)$，以 $s_i$ 表示 $s$ 在 $\Gamma(U_{\alpha_i},\F)$ 中的像。
+按定义，各单点集 $\{s_i\}$ 在相应限制映射下的逆像之交，是 $s$ 在拓扑 $\mathscr T$ 下的一个邻域。
+然而，$\F$ 是集合层，各 $U_{\alpha_i}$ 又覆盖 $U$，所以这个交恰为 $\{s\}$。断言得证。
+
+注意，若 $U$ 是 $X$ 的非拟紧开集，则拓扑空间 $\Gamma(U,\F')$ 的底层集合仍为 $\Gamma(U,\F)$，
+但其拓扑一般不离散。这个拓扑是使各映射
+\[
+ \Gamma(U,\F)\longrightarrow\Gamma(V,\F)
+ \qquad(V\in\B,\ V\subseteq U)
+\]
+连续的最粗拓扑，其中各 $\Gamma(V,\F)$ 带离散拓扑。
+
+上述讨论无须改动也适用于群层或环层（群或环未必交换），从而分别得到与之相伴的拓扑群层或拓扑环层。
+为简便起见，称层 $\F'$ 为与集合层（分别地，群层、环层）$\F$ 相伴的
+\emph{伪离散空间层}（分别地，\emph{伪离散群层}、\emph{伪离散环层}）。
+
+\egapar{3.8.2}
+设 $\F,\G$ 为 $X$ 上的两个集合层（分别地，群层、环层），$u\colon\F\to\G$ 为同态。
+若以 $\F',\G'$ 分别表示与 $\F,\G$ 相伴的伪离散层，则 $u$ 也是从 $\F'$ 到 $\G'$ 的\emph{连续}同态。
+这可由（\hyperlink{para:0:3.2.5}{3.2.5}）得出。
+
+\egapar{3.8.3}
+设 $\F$ 为集合层，$\HH$ 为 $\F$ 的子层，$\F',\HH'$ 分别为与 $\F,\HH$ 相伴的伪离散层。
+则对每个开集 $U\subseteq X$，$\Gamma(U,\HH')$ 都是 $\Gamma(U,\F')$ 的\emph{闭}子集。
+事实上，令 $V$ 遍历所有包含于 $U$ 的基开集 $V\in\B$，
+则 $\Gamma(U,\HH')$ 就是各 $\Gamma(V,\HH)$ 在相应的连续映射\transnote{
+原印此处的定义域为 $\Gamma(U,\F)$，未加撇。
+按（\hyperlink{para:0:3.8.1}{3.8.1}），这里在这个集合上取的是 $\Gamma(U,\F')$ 的拓扑。}
+\[
+ \Gamma(U,\F)\longrightarrow\Gamma(V,\F)
+\]
+下的逆像之交，而 $\Gamma(V,\HH)$ 在离散空间 $\Gamma(V,\F)$ 中是闭的。
+
+% END chapters/ch0_s3.tex
+\end{document}

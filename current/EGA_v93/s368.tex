@@ -1,0 +1,162 @@
+\subsection{常值层与局部常值层}\hypertarget{heading:0:3.6}{}
+\src{33}
+
+\egapar{3.6.1}
+设 $\F$ 是 $X$ 上取值于 $\Kcat$ 的预层。若对 $X$ 的每个非空开集 $U$，
+典范态射 $\F(X)\to\F(U)$ 都是同构，就称 $\F$ 为\emph{常值预层}。
+注意，这样的 $\F$ 未必是层。
+若一个层是与某个常值预层相伴的层（\hyperlink{para:0:3.5.6}{3.5.6}），
+就称它为\emph{常值层}（\textit{faisceau simple}）。
+若对每一点 $x\in X$，都存在 $x$ 的一个开邻域 $U$，使 $\F|U$ 为常值层，
+就称层 $\F$ 为\emph{局部常值层}（\textit{faisceau localement simple}）。
+
+\egapar{3.6.2}
+假定 $X$ 不可约（\hyperlink{para:0:2.1.1}{2.1.1}）。则以下性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $\F$ 是 $X$ 上的常值预层；
+\item $\F$ 是 $X$ 上的常值层；
+\item $\F$ 是 $X$ 上的局部常值层。
+\end{enumerate}
+事实上，设 $\F$ 是 $X$ 上的常值预层。
+若 $U,V$ 是 $X$ 的两个非空开集，则 $U\cap V$ 非空。
+因而复合态射 $\F(X)\to\F(U)\to\F(U\cap V)$ 和态射 $\F(X)\to\F(U)$ 都是同构，
+故 $\F(U)\to\F(U\cap V)$ 也是同构。同理，$\F(V)\to\F(U\cap V)$ 也是同构。
+由此立即可知（\hyperlink{para:0:3.1.2}{3.1.2}）的公理 (F) 成立，
+于是 $\F$ 同构于它的相伴层，从而 a) 蕴含 b)。
+
+现在设 $(U_\alpha)$ 是 $X$ 的一个由非空开集组成的覆盖，
+$\F$ 是 $X$ 上的一个层，且对每个 $\alpha$，$\F|U_\alpha$ 都是常值层。
+由于 $U_\alpha$ 不可约，据上文，$\F|U_\alpha$ 是常值预层。
+又因 $U_\alpha\cap U_\beta$ 非空，两个限制态射
+\[
+ \F(U_\alpha)\longrightarrow\F(U_\alpha\cap U_\beta),\qquad
+ \F(U_\beta)\longrightarrow\F(U_\alpha\cap U_\beta)
+\]
+都是同构，故对每一对指标 $(\alpha,\beta)$ 都得到一个典范同构
+$\theta_{\alpha\beta}\colon\F(U_\alpha)\to\F(U_\beta)$。
+取 $U=X$，应用条件 (F)，便可看出，对每个指标 $\alpha_0$，
+$\F(U_{\alpha_0})$ 连同各 $\theta_{\alpha_0\alpha}$ 构成这个泛问题的一个解。
+由解的唯一性，$\F(X)\to\F(U_{\alpha_0})$ 是同构。这就证明了 c) 蕴含 a)。
+
+\subsection{群预层或环预层的逆像}\hypertarget{heading:0:3.7}{}
+\src{34}
+
+\egapar{3.7.1}
+我们将证明，取 $\Kcat$ 为集合范畴时，每个取值于 $\Kcat$ 的预层 $\G$
+在 $\psi$ 下的逆像总是存在的。关于 $X,Y,\psi$ 的记号和假设沿用（\hyperlink{para:0:3.5.3}{3.5.3}）。
+事实上，对每个开集 $U\subseteq X$，我们这样定义 $\G'(U)$。
+它的一个元素 $s'$ 是一个族 $(s'_x)_{x\in U}$，其中对每个 $x\in U$ 都有
+$s'_x\in\G_{\psi(x)}$，而且对每个 $x\in U$ 都满足下述条件。
+存在 $\psi(x)$ 在 $Y$ 中的一个开邻域 $V$、$x$ 的一个邻域
+$W\subseteq\psi^{-1}(V)\cap U$ 和一个元素 $s\in\G(V)$，
+使得对一切 $z\in W$ 都有 $s'_z=s_{\psi(z)}$。
+立即可以验证，$U\mapsto\G'(U)$ 满足层的公理。
+
+现在设 $\F$ 是 $X$ 上的集合层，$u\colon\G\to\psi_*(\F)$ 和 $v\colon\G'\to\F$ 是两个态射。
+我们这样定义 $u^\sharp$ 和 $v^\flat$。
+设 $s'$ 是 $\G'$ 在点 $x\in X$ 的一个邻域 $U$ 上的截面，$V$ 是 $\psi(x)$ 的一个开邻域，
+$s\in\G(V)$。若 $x$ 有一个邻域包含于 $\psi^{-1}(V)\cap U$，
+使其中每个 $z$ 都满足 $s'_z=s_{\psi(z)}$，就置\transnote{
+原印为 $u_x^\sharp(s'_x)=u_{\psi(x)}(s_{\psi(x)})$。
+若 $u_{\psi(x)}$ 指 $Y$ 上预层态射 $u$ 在 $\psi(x)$ 处诱导的茎映射，
+它的值在 $(\psi_*(\F))_{\psi(x)}$ 中。
+译文显写（\hyperlink{para:0:3.4.4}{3.4.4}）的比较映射 $\psi_x$，
+使复合为（\hyperlink{para:0:3.5.1}{3.5.1}）末段的态射 $\G_{\psi(x)}\to\F_x$。}
+\[
+ u_x^\sharp(s'_x)=\psi_x\bigl(u_{\psi(x)}(s_{\psi(x)})\bigr).
+\]
+同样，设 $V$ 是 $Y$ 的开集，$s\in\G(V)$。
+在 $\psi^{-1}(V)$ 上取 $\G'$ 的截面 $s'$，使对每个 $x\in\psi^{-1}(V)$ 都有 $s'_x=s_{\psi(x)}$。
+它在 $v$ 下的像就是 $\F$ 在 $\psi^{-1}(V)$ 上的截面 $v^\flat(s)$。
+
+再定义典范同态（\hyperlink{para:0:3.5.3}{3.5.3}）$\rho\colon\G\to\psi_*(\psi^*(\G))$。
+对于每个开集 $V\subseteq Y$ 和每个截面 $s\in\Gamma(V,\G)$，
+取 $\rho(s)$ 为 $\psi^*(\G)$ 在 $\psi^{-1}(V)$ 上的截面
+$(s_{\psi(x)})_{x\in\psi^{-1}(V)}$。
+立即可以验证
+\[
+ (u^\sharp)^\flat=u,\qquad (v^\flat)^\sharp=v,
+ \qquad v^\flat=\psi_*(v)\circ\rho.
+\]
+这就证明了我们的断言。
+
+若 $w\colon\G_1\to\G_2$ 是 $Y$ 上的集合预层同态，
+则容易验证 $\psi^*(w)$ 可显式地写成如下形式。
+对 $X$ 的任一开集 $U$ 上 $\psi^*(\G_1)$ 的截面 $s'=(s'_x)_{x\in U}$，有
+\[
+ (\psi^*(w))(s')=\bigl(w_{\psi(x)}(s'_x)\bigr)_{x\in U}.
+\]
+最后，立即可见，对 $Y$ 的每个开集 $V$，
+$\G|V$ 在限制映射 $\psi|_{\psi^{-1}(V)}$ 下的逆像就是诱导层 $\psi^*(\G)|\psi^{-1}(V)$。
+
+当 $\psi$ 为恒等映射 $1_X$ 时，就重新得到与预层相伴的集合层的定义 (G, II, 1.2)。
+当 $\Kcat$ 为群范畴或环范畴（群或环未必交换）时，上述讨论无须改动仍然适用。
+
+若 $X$ 为拓扑空间 $Y$ 的任意子集，$j\colon X\to Y$ 为典范单射，
+则对 $Y$ 上取值于范畴 $\Kcat$ 的任一层 $\G$，
+称逆像 $j^*(\G)$（若存在）为\emph{$\G$ 在 $X$ 上诱导的层}。
+对集合层、群层或环层，这重新给出了通常的定义 (G, II, 1.5)。
+
+\egapar{3.7.2}
+保留（\hyperlink{para:0:3.5.3}{3.5.3}）的记号与假设，并假定 $\G$ 为 $Y$ 上的群层（分别地，环层）。
+由 $\psi^*(\G)$ 的截面定义（\hyperlink{para:0:3.7.1}{3.7.1}），结合（\hyperlink{para:0:3.4.4}{3.4.4}）可知，茎的同态
+\[
+ \psi_x\circ\rho_{\psi(x)}\colon
+ \G_{\psi(x)}\longrightarrow(\psi^*(\G))_x
+\]
+是同构，且此同构关于 $\G$ 具有函子性，因而可以把这两个茎等同起来。
+作此等同后，$u_x^\sharp$ 就是（\hyperlink{para:0:3.5.1}{3.5.1}）中定义的同态。
+特别地，有
+\[
+ \Supp(\psi^*(\G))=\psi^{-1}(\Supp(\G)).
+\]
+由这个结果立即可知，在交换群层的阿贝尔范畴中，\emph{函子 $\G\mapsto\psi^*(\G)$ 是正合的}。
+
+\subsection{伪离散空间层}\hypertarget{heading:0:3.8}{}
+\src{35；止于（\hyperlink{para:0:3.8.3}{3.8.3}）}
+
+\egapar{3.8.1}
+设 $X$ 为拓扑空间，其拓扑具有由拟紧开集组成的基 $\B$。
+设 $\F$ 为 $X$ 上的集合层。
+若给每个 $\F(U)$ 赋予离散拓扑，则 $U\mapsto\F(U)$ 为拓扑空间预层。
+我们将证明，存在与它相伴的拓扑空间层 $\F'$（\hyperlink{para:0:3.5.6}{3.5.6}），
+使得对每个拟紧开集 $U$，$\Gamma(U,\F')$ 就是离散空间 $\F(U)$。
+为此，只须证明 $\B$ 上由 $U\mapsto\F(U)$ 给出的离散拓扑空间预层
+满足（\hyperlink{para:0:3.2.2}{3.2.2}）的条件 ($\mathrm F_0$)。
+我们证明更一般的断言。若 $U$ 是拟紧开集，$(U_\alpha)$ 是由 $\B$ 的元素组成的 $U$ 的覆盖，
+则 $\Gamma(U,\F)$ 上使所有限制映射 $\Gamma(U,\F)\to\Gamma(U_\alpha,\F)$
+连续的最粗拓扑 $\mathscr T$ 是离散拓扑。
+
+事实上，存在有限个指标 $\alpha_i$，使得 $U=\bigcup_i U_{\alpha_i}$。
+设 $s\in\Gamma(U,\F)$，以 $s_i$ 表示 $s$ 在 $\Gamma(U_{\alpha_i},\F)$ 中的像。
+按定义，各单点集 $\{s_i\}$ 在相应限制映射下的逆像之交，是 $s$ 在拓扑 $\mathscr T$ 下的一个邻域。
+然而，$\F$ 是集合层，各 $U_{\alpha_i}$ 又覆盖 $U$，所以这个交恰为 $\{s\}$。断言得证。
+
+注意，若 $U$ 是 $X$ 的非拟紧开集，则拓扑空间 $\Gamma(U,\F')$ 的底层集合仍为 $\Gamma(U,\F)$，
+但其拓扑一般不离散。这个拓扑是使各映射
+\[
+ \Gamma(U,\F)\longrightarrow\Gamma(V,\F)
+ \qquad(V\in\B,\ V\subseteq U)
+\]
+连续的最粗拓扑，其中各 $\Gamma(V,\F)$ 带离散拓扑。
+
+上述讨论无须改动也适用于群层或环层（群或环未必交换），从而分别得到与之相伴的拓扑群层或拓扑环层。
+为简便起见，称层 $\F'$ 为与集合层（分别地，群层、环层）$\F$ 相伴的
+\emph{伪离散空间层}（分别地，\emph{伪离散群层}、\emph{伪离散环层}）。
+
+\egapar{3.8.2}
+设 $\F,\G$ 为 $X$ 上的两个集合层（分别地，群层、环层），$u\colon\F\to\G$ 为同态。
+若以 $\F',\G'$ 分别表示与 $\F,\G$ 相伴的伪离散层，则 $u$ 也是从 $\F'$ 到 $\G'$ 的\emph{连续}同态。
+这可由（\hyperlink{para:0:3.2.5}{3.2.5}）得出。
+
+\egapar{3.8.3}
+设 $\F$ 为集合层，$\HH$ 为 $\F$ 的子层，$\F',\HH'$ 分别为与 $\F,\HH$ 相伴的伪离散层。
+则对每个开集 $U\subseteq X$，$\Gamma(U,\HH')$ 都是 $\Gamma(U,\F')$ 的\emph{闭}子集。
+事实上，令 $V$ 遍历所有包含于 $U$ 的基开集 $V\in\B$，
+则 $\Gamma(U,\HH')$ 就是各 $\Gamma(V,\HH)$ 在相应的连续映射\transnote{
+原印此处的定义域为 $\Gamma(U,\F)$，未加撇。
+按（\hyperlink{para:0:3.8.1}{3.8.1}），这里在这个集合上取的是 $\Gamma(U,\F')$ 的拓扑。}
+\[
+ \Gamma(U,\F)\longrightarrow\Gamma(V,\F)
+\]
+下的逆像之交，而 $\Gamma(V,\HH)$ 在离散空间 $\Gamma(V,\F)$ 中是闭的。

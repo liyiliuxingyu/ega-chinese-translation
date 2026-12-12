@@ -1,0 +1,115 @@
+\subsection{取值于一个范畴的层}\hypertarget{heading:0:3.1}{}
+\src{23—25}
+
+\egapar{3.1.1}
+设 $\Kcat$ 为范畴，$(A_\alpha)_{\alpha\in I}$、
+$(A_{\alpha\beta})_{(\alpha,\beta)\in I\times I}$ 为 $\Kcat$ 的两族对象，
+满足 $A_{\beta\alpha}=A_{\alpha\beta}$；
+$(\rho_{\alpha\beta})_{(\alpha,\beta)\in I\times I}$ 为一族态射
+$\rho_{\alpha\beta}\colon A_\alpha\to A_{\alpha\beta}$。
+设有 $\Kcat$ 的一个对象 $A$ 及一族态射 $\rho_\alpha\colon A\to A_\alpha$。
+若对 $\Kcat$ 的每个对象 $B$，映射
+\[
+ \Hom(B,A)\longrightarrow\prod_\alpha\Hom(B,A_\alpha),
+ \qquad f\longmapsto(\rho_\alpha\circ f)_\alpha
+\]
+把 $\Hom(B,A)$ 双射到由那些对每一对指标 $(\alpha,\beta)$ 都满足
+\[
+ \rho_{\alpha\beta}\circ f_\alpha
+ =\rho_{\beta\alpha}\circ f_\beta
+\]
+的族 $(f_\alpha)$ 所成的集合上，则称二元组 $(A,(\rho_\alpha))$ 是由
+$(A_\alpha)$、$(A_{\alpha\beta})$ 及 $(\rho_{\alpha\beta})$ 定义的\emph{泛问题的解}。
+立即可见，这样的解若存在，则在相差一个同构的意义下唯一。
+
+\egapar{3.1.2}
+我们不再重述拓扑空间 $X$ 上取值于范畴 $\Kcat$ 的预层 $U\mapsto\F(U)$ 的定义
+(G, I, 1.9)。若这样的预层满足下列公理，则称其为\emph{取值于 $\Kcat$ 的层}：
+\begin{quote}
+\textbf{(F)} 对 $X$ 的任一开集 $U$ 以及由包含在 $U$ 中的开集 $U_\alpha$ 所成的 $U$ 的任一覆盖 $(U_\alpha)$，
+以 $\rho_\alpha$、$\rho_{\alpha\beta}$ 分别表示限制态射
+\[
+ \F(U)\longrightarrow\F(U_\alpha),
+ \qquad
+ \F(U_\alpha)\longrightarrow\F(U_\alpha\cap U_\beta).
+\]
+则由 $\F(U)$ 及族 $(\rho_\alpha)$ 组成的二元组，是关于
+$(\F(U_\alpha))$、$(\F(U_\alpha\cap U_\beta))$ 及 $(\rho_{\alpha\beta})$
+的泛问题的解（\hyperlink{para:0:3.1.1}{3.1.1}）。\origfootnote{
+这是一般的（非滤过的）射影极限概念的一个特例；参阅 (T, I, 1.8)，
+以及导言中提到的正在编写的著作。}
+\end{quote}
+这等价于说，对 $\Kcat$ 的每个对象 $T$，$U\mapsto\Hom(T,\F(U))$ 是集合层。
+
+\egapar{3.1.3}
+设 $\Kcat$ 是由某种“附有态射的结构类型”$\Sigma$ 定义的范畴；
+也就是说，$\Kcat$ 的对象是带有 $\Sigma$ 型结构的集合，其态射就是 $\Sigma$ 的态射。
+再假定 $\Kcat$ 满足下列条件：
+\begin{quote}
+\textbf{(E)} 若 $(A,(\rho_\alpha))$ 是范畴 $\Kcat$ 中由族
+$(A_\alpha)$、$(A_{\alpha\beta})$、$(\rho_{\alpha\beta})$ 定义的泛映射问题的解，
+则它在集合范畴中也是这些族所定义的泛映射问题的解；
+也就是说，把 $A$、$A_\alpha$、$A_{\alpha\beta}$ 看作集合，
+把 $\rho_\alpha$、$\rho_{\alpha\beta}$ 看作映射时，这一结论仍成立。\origfootnote{
+可以证明，这也等价于说典范函子 $\Kcat\to(\mathrm{Ens})$ 与射影极限可交换，
+这里的射影系不一定滤过。}
+\end{quote}
+在这些条件下，由 (F) 可知，把 $U\mapsto\F(U)$ 看成集合预层时，它是一个层。
+此外，由 (F)，映射 $u\colon T\to\F(U)$ 是 $\Kcat$ 的态射，当且仅当每个复合映射
+$\rho_\alpha\circ u\colon T\to\F(U_\alpha)$ 都是态射。
+这就是说，$\F(U)$ 上的 $\Sigma$ 型结构是相对于各态射 $\rho_\alpha$ 的\emph{初始结构}。
+反过来，假定 $X$ 上取值于 $\Kcat$ 的预层 $U\mapsto\F(U)$ 是一个集合层，
+并满足刚才所说的初始结构条件，则它显然满足 (F)，故是取值于 $\Kcat$ 的层。
+
+\egapar{3.1.4}
+当 $\Sigma$ 为群结构或环结构时，取值于 $\Kcat$ 的预层 $U\mapsto\F(U)$
+一旦是集合层，就自动成为取值于 $\Kcat$ 的层，也就是 (G) 意义下的群层或环层。\origfootnote{
+这是因为，在范畴 $\Kcat$ 中，每个作为集合映射是双射的态射都是同构。
+例如，当 $\Kcat$ 是拓扑空间范畴时，这一点不再成立。}
+但是，例如当 $\Kcat$ 是拓扑环范畴，而其态射为连续同态时，就不再如此。
+这时，取值于 $\Kcat$ 的层就是满足下述条件的环层 $U\mapsto\F(U)$。
+对每个开集 $U$ 及其由开集 $U_\alpha\subseteq U$ 组成的任一覆盖，
+环 $\F(U)$ 的拓扑是使所有同态 $\F(U)\to\F(U_\alpha)$ 连续的\emph{最粗拓扑}。
+在此情形下，把不带拓扑的环层 $U\mapsto\F(U)$ 称为这一拓扑环层的\emph{底层环层}。
+
+因此，拓扑环层的态射 $u_V\colon\F(V)\to\G(V)$，其中 $V$ 遍历 $X$ 的所有开集，
+组成底层环层的同态，并且对每个开集 $V\subseteq X$，$u_V$ 都连续。
+为区别于底层环层的任意同态，称这些态射为\emph{拓扑环层的连续同态}。
+对拓扑空间层及拓扑群层，有类似的定义和约定。
+
+\egapar{3.1.5}
+显然，对任意范畴 $\Kcat$，若 $\F$ 为 $X$ 上取值于 $\Kcat$ 的预层（分别地，层），
+且 $U$ 为 $X$ 的开集，则开集 $V\subseteq U$ 对应的各 $\F(V)$ 构成 $U$ 上取值于 $\Kcat$ 的预层
+（分别地，层）。称其为 $\F$ 在 $U$ 上\emph{诱导的预层}（分别地，\emph{诱导的层}），记为 $\F|U$。
+
+对 $X$ 上取值于 $\Kcat$ 的任一预层态射 $u\colon\F\to\G$，
+以 $u|U$ 表示由所有 $V\subseteq U$ 对应的 $u_V$ 组成的态射 $\F|U\to\G|U$。
+
+\egapar{3.1.6}
+现在假定范畴 $\Kcat$ 具有归纳极限 (T, 1.8)。
+于是，对 $X$ 上取值于 $\Kcat$ 的每个预层，特别是每个层 $\F$，以及每个 $x\in X$，
+都可以把\emph{茎} $\F_x$ 定义为 $\Kcat$ 中的一个归纳极限。
+令 $U$ 遍历 $x$ 在 $X$ 中的所有开邻域，这些邻域按 $\supseteq$ 排序构成滤过集。对态射 $\rho_U^V\colon\F(V)\to\F(U)$，取各 $\F(U)$ 的归纳极限。
+若 $u\colon\F\to\G$ 为取值于 $\Kcat$ 的预层态射，则对每个 $x\in X$，
+将态射 $u_x\colon\F_x\to\G_x$ 定义为各 $u_U\colon\F(U)\to\G(U)$
+沿 $x$ 的开邻域集合的归纳极限。
+如此，对每个 $x\in X$，$\F_x$ 就成为关于 $\F$ 的、取值于 $\Kcat$ 的协变函子。
+
+当 $\Kcat$ 还由某种附有态射的结构类型 $\Sigma$ 定义时，
+仍将 $\F(U)$ 的元素称为取值于 $\Kcat$ 的层 $\F$ 在 $U$ 上的\emph{截面}，并把 $\F(U)$ 写作 $\Gamma(U,\F)$。
+对 $s\in\Gamma(U,\F)$ 及包含在 $U$ 中的开集 $V$，把 $\rho_V^U(s)$ 写作 $s|V$。
+对每个 $x\in U$，$s$ 在 $\F_x$ 中的典范像是 $s$ 在点 $x$ 的\emph{芽}，记为 $s_x$。
+\emph{我们绝不在这个意义下使用记号 $s(x)$}。这个记号留给另一个概念，它涉及本书中将要考察的某些特殊的层（\hyperlink{para:0:5.5.1}{5.5.1}）。
+
+此时，若 $u\colon\F\to\G$ 为取值于 $\Kcat$ 的层态射，就对每个 $s\in\Gamma(V,\F)$
+把 $u_V(s)$ 写作 $u(s)$。\footnote{\textbf{作者后出勘误。}
+原印第25页倒数第17行作 $u_V(s)$、$s\in\Gamma(U,\F)$。据第二卷《勘误与增补》清单一
+（0，3.1.6），将这里的 $\Gamma(U,\F)$ 改为 $\Gamma(V,\F)$。上段定义截面和限制时的两处 $U$ 不变。}
+
+若 $\F$ 是交换群层、环层或模层，则将所有满足 $\F_x\ne\{0\}$ 的点 $x\in X$ 组成的集合
+称为 $\F$ 的\emph{支集}，记为 $\Supp(\F)$。这个集合在 $X$ 中未必是闭的。
+
+当 $\Kcat$ 由附有态射的结构类型定义时，对取值于 $\Kcat$ 的层，
+我们将一贯避免引入“展布空间”（\textit{espaces étalés}）的观点。
+换言之，我们绝不把层看成一个拓扑空间，甚至不把它看成其各茎的并所成的集合，
+也不把 $X$ 上这种层的态射 $u\colon\F\to\G$ 看成拓扑空间之间的连续映射。

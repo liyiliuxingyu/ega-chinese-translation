@@ -1,0 +1,83 @@
+{
+  "edition": 93,
+  "formal_predecessor": 92,
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      22,
+      34
+    ],
+    "physical_pages_zero_based": [
+      21,
+      33
+    ],
+    "printed_pages": [
+      23,
+      35
+    ],
+    "end": "（3.8.3）证明末，原印第35页第4节标题前。"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 34,
+    "physical_page_zero_based": 33,
+    "printed_page": 35,
+    "description": "同页下部第0章第4节“赋环空间”节题及4.1小节题，从（4.1.1）起。首段跨至原印第36页，核清单一（0，4.1.1）。"
+  },
+  "outputs": {
+    "sheaves": {
+      "pages": 16,
+      "section_reader_pages": [
+        1,
+        16
+      ],
+      "pdf_sha256": "302b8333539f9755a4380f760ea4a9ab69cff2bd1416b17338a85d7876f0f0f9",
+      "tex_sha256": "57460ec427a7d298eef521979699b5cf794f960962124560e4ae38aaa95185e9",
+      "resolved_section_links": 56,
+      "section_links_by_type": {
+        "para": 32,
+        "Hfootnote": 16,
+        "AMS": 8
+      }
+    },
+    "main": {
+      "pages": 2180,
+      "section_reader_pages": [
+        56,
+        71
+      ],
+      "pdf_sha256": "df1eb736d5b5a36183ebf55ad400f9c349efc094135dc397399c90e81c56dd78",
+      "tex_sha256": "8da0210e8bdaee3c4739e5a060cbcb334fe7bd76b9479024436b6743b5080c2d",
+      "resolved_section_links": 58,
+      "section_links_by_type": {
+        "para": 34,
+        "Hfootnote": 16,
+        "AMS": 8
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "parent_remote_main": "0ea63cdda31c2b866aad15d1b3d1408481727db0",
+  "completed": {
+    "description": "第一卷第0章2.2“诺特空间”和第3节“层的补充知识”全节回校。",
+    "subsections": 9,
+    "existing_paragraphs_collated": 39,
+    "cross_page_paragraphs": 8,
+    "diagrams": 4,
+    "diagram_arrows": 16,
+    "numbered_displays": 10,
+    "author_footnotes": 6,
+    "author_errata_notes": 4,
+    "translator_notes": 6,
+    "notation_index": 8,
+    "terminology_index": 24
+  },
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "source_numbering": "source-numbering.json"
+}

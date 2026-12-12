@@ -1,0 +1,98 @@
+{
+  "outputs": {
+    "sheaves": {
+      "pages": 16,
+      "section_reader_pages": [
+        1,
+        16
+      ],
+      "pdf_sha256": "302b8333539f9755a4380f760ea4a9ab69cff2bd1416b17338a85d7876f0f0f9",
+      "tex_sha256": "57460ec427a7d298eef521979699b5cf794f960962124560e4ae38aaa95185e9",
+      "resolved_section_links": 56,
+      "section_links_by_type": {
+        "para": 32,
+        "Hfootnote": 16,
+        "AMS": 8
+      }
+    },
+    "main": {
+      "pages": 2180,
+      "section_reader_pages": [
+        56,
+        71
+      ],
+      "pdf_sha256": "df1eb736d5b5a36183ebf55ad400f9c349efc094135dc397399c90e81c56dd78",
+      "tex_sha256": "8da0210e8bdaee3c4739e5a060cbcb334fe7bd76b9479024436b6743b5080c2d",
+      "resolved_section_links": 58,
+      "section_links_by_type": {
+        "para": 34,
+        "Hfootnote": 16,
+        "AMS": 8
+      }
+    }
+  },
+  "source_files": {
+    "EGAI.pdf": {
+      "file": "archive_20261121/03_sources/EGAI.pdf",
+      "reader_pages": 227,
+      "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d"
+    },
+    "EGAII.pdf": {
+      "file": "archive_20261121/03_sources/EGAII.pdf",
+      "reader_pages": 219,
+      "sha256": "14e6ae796a454d5d3de2b7b8ff2b263496f5f3d90a50a0d0860348b12226180e"
+    },
+    "EGAIII.2.pdf": {
+      "file": "archive_20261121/03_sources/EGAIII.2.pdf",
+      "reader_pages": 90,
+      "sha256": "46ebc187608dbf5579a527116ae258ff30e8c68b8de6eb63ec7ea9c158949a71"
+    },
+    "EGAIV.4.pdf": {
+      "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+      "reader_pages": 360,
+      "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f"
+    }
+  },
+  "source_inventory_git_objects": 13,
+  "book_rebuilt_outside_declared_changes_unchanged": true,
+  "numbered_paragraphs": 39,
+  "numbered_displays": 10,
+  "diagrams": 4,
+  "diagram_arrows": 16,
+  "index_links_to_body": 4,
+  "source_map": "source-numbering.json",
+  "xelatex": {
+    "sheaves": {
+      "pages_by_pass": [
+        16,
+        16,
+        16
+      ],
+      "overfull": 0,
+      "missing_glyph": 0,
+      "unresolved_reference": 0,
+      "underfull_hbox": 0,
+      "underfull_vbox": 1,
+      "font_warnings": 3,
+      "font_substitution_max_pt": [
+        "0.47188"
+      ]
+    },
+    "main": {
+      "pages_by_pass": [
+        2180,
+        2180,
+        2180
+      ],
+      "overfull": 0,
+      "missing_glyph": 0,
+      "unresolved_reference": 0,
+      "underfull_hbox": 58,
+      "underfull_vbox": 27,
+      "font_warnings": 4,
+      "font_substitution_max_pt": [
+        "0.65625"
+      ]
+    }
+  }
+}

@@ -1,0 +1,173 @@
+\Needspace{10\baselineskip}
+\subsection{预层的逆像}\hypertarget{heading:0:3.5}{}
+\src{30—33}
+
+\egapar{3.5.1}
+在（\hyperlink{para:0:3.4.1}{3.4.1}）的假设下，设 $\F$ 和 $\G$ 分别为 $X$ 和 $Y$ 上取值于 $\Kcat$ 的预层。
+$Y$ 上的任一预层态射 $u\colon\G\to\psi_*(\F)$ 也称为从 $\G$ 到 $\F$ 的一个
+\emph{$\psi$-态射}，也记作 $\G\to\F$。
+从 $\G$ 到 $\F$ 的全体 $\psi$-态射所成的集合 $\Hom_Y(\G,\psi_*(\F))$ 也记作 $\Hom_\psi(\G,\F)$。
+
+对每一对 $(U,V)$，其中 $U$ 为 $X$ 的开集，$V$ 为 $Y$ 的开集，且 $\psi(U)\subseteq V$，
+先施以态射 $u_V\colon\G(V)\to\psi_*(\F)(V)=\F(\psi^{-1}(V))$，
+再施以限制态射 $\F(\psi^{-1}(V))\to\F(U)$，
+便得到态射 $u_{U,V}\colon\G(V)\to\F(U)$。
+立即可见，只要 $U'\subseteq U$、$V'\subseteq V$、$\psi(U')\subseteq V'$，下图就交换。
+\begin{equation}
+\begin{tikzcd}[column sep=large,row sep=large]
+ \G(V) \arrow[r,"u_{U,V}"] \arrow[d] & \F(U) \arrow[d]\\
+ \G(V') \arrow[r,"u_{U',V'}"'] & \F(U').
+\end{tikzcd}
+\tag{3.5.1.1}\label{eq:0:3.5.1.1}
+\end{equation}
+反过来，给定一族使各图（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）交换的态射 $(u_{U,V})$，就定义了一个 $\psi$-态射 $u$，因为只须取 $u_V=u_{\psi^{-1}(V),V}$。
+
+若范畴 $\Kcat$ 具有（广义）射影极限，而 $\B$ 和 $\B'$ 分别为 $X$ 和 $Y$ 的拓扑基，
+则为了定义\emph{层}的 $\psi$-态射 $u$，
+只须对 $U\in\B$、$V\in\B'$、$\psi(U)\subseteq V$ 给出 $u_{U,V}$，
+并对 $U,U'\in\B$、$V,V'\in\B'$ 验证相容条件（\hyperref[eq:0:3.5.1.1]{3.5.1.1}）。
+事实上，对 $Y$ 的任一开集 $W$，只须令 $u_W$ 为所有满足
+$V\in\B'$、$V\subseteq W$、$U\in\B$、$\psi(U)\subseteq V$ 的 $(U,V)$ 所对应的态射 $u_{U,V}$ 的射影极限。
+
+若范畴 $\Kcat$ 具有归纳极限，则对每个 $x\in X$，当 $V$ 遍历 $\psi(x)$ 在 $Y$ 中的开邻域时，所得的态射
+\[
+ \G(V)\longrightarrow\F(\psi^{-1}(V))\longrightarrow\F_x
+\]
+构成一个归纳系。取归纳极限便得到态射 $\G_{\psi(x)}\to\F_x$。
+
+\egapar{3.5.2}
+在（\hyperlink{para:0:3.4.3}{3.4.3}）的假设下，设 $\F,\G,\HH$ 分别为 $X,Y,Z$ 上取值于 $\Kcat$ 的预层，
+$u\colon\G\to\psi_*(\F)$、$v\colon\HH\to\psi'_*(\G)$
+分别为 $\psi$-态射和 $\psi'$-态射。
+由此得到一个 $\psi''$-态射
+\[
+ w\colon\HH\xrightarrow{v}\psi'_*(\G)
+ \xrightarrow{\psi'_*(u)}\psi'_*(\psi_*(\F))=\psi''_*(\F),
+\]
+按定义，称 $w$ 为 $u$ 与 $v$ 的\emph{复合}。
+因此，由拓扑空间 $X$ 及 $X$ 上一个取值于 $\Kcat$ 的预层 $\F$ 组成的各个二元组 $(X,\F)$ 可看作构成一个\emph{范畴}。
+其中的态射是二元组 $(\psi,\theta)\colon(X,\F)\to(Y,\G)$，由连续映射 $\psi\colon X\to Y$ 和 $\psi$-态射 $\theta\colon\G\to\F$ 组成。
+
+\egapar{3.5.3}
+设 $\psi\colon X\to Y$ 为连续映射，$\G$ 为 $Y$ 上取值于 $\Kcat$ 的\emph{预层}。
+给定二元组 $(\G',\rho)$，其中 $\G'$ 为 $X$ 上取值于 $\Kcat$ 的\emph{层}，
+$\rho\colon\G\to\G'$ 为 $\psi$-态射（换言之，为同态 $\G\to\psi_*(\G')$）。
+若对 $X$ 上取值于 $\Kcat$ 的每个\emph{层} $\F$，由 $v\mapsto\psi_*(v)\circ\rho$ 给出的映射
+\begin{equation}
+ \Hom_X(\G',\F)\longrightarrow\Hom_\psi(\G,\F)
+ =\Hom_Y(\G,\psi_*(\F)),
+ \tag{3.5.3.1}\label{eq:0:3.5.3.1}
+\end{equation}
+都是\emph{双射}，就称 $(\G',\rho)$ 为 $\G$ 在 $\psi$ 下的\emph{逆像}。
+由于此映射关于 $\F$ 具有函子性，它便给出关于 $\F$ 的函子同构。
+二元组 $(\G',\rho)$ 是一个泛问题的解，因而只要存在，就在\emph{唯一同构的意义下确定}。
+这时写作 $\G'=\psi^*(\G)$、$\rho=\rho_\G$。
+我们也略去一层区别，称 $\psi^*(\G)$ 为 $\G$ 在 $\psi$ 下的\emph{逆像层}。
+这里约定，$\psi^*(\G)$ 总是配备了\emph{典范 $\psi$-态射}
+$\rho_\G\colon\G\to\psi^*(\G)$，也就是 $Y$ 上预层的\emph{典范同态}
+\begin{equation}
+ \rho_\G\colon\G\longrightarrow\psi_*(\psi^*(\G)).
+ \tag{3.5.3.2}\label{eq:0:3.5.3.2}
+\end{equation}
+
+对任一同态 $v\colon\psi^*(\G)\to\F$，其中 $\F$ 是 $X$ 上取值于 $\Kcat$ 的层，置
+\[
+ v^\flat=\psi_*(v)\circ\rho_\G\colon\G\longrightarrow\psi_*(\F).
+\]
+由定义，对每个预层态射 $u\colon\G\to\psi_*(\F)$，都存在唯一的 $v$ 使得 $u=v^\flat$。
+把这个 $v$ 记作 $u^\sharp$。
+换言之，任一预层态射 $u\colon\G\to\psi_*(\F)$ 都唯一地分解为
+\begin{equation}
+ u\colon\G\xrightarrow{\rho_\G}\psi_*(\psi^*(\G))
+ \xrightarrow{\psi_*(u^\sharp)}\psi_*(\F).
+ \tag{3.5.3.3}\label{eq:0:3.5.3.3}
+\end{equation}
+
+\egapar{3.5.4}
+现在假定范畴 $\Kcat$ 满足如下条件\origfootnote{
+在导言所引的那部著作中，我们将给出关于范畴 $\Kcat$ 的一些很一般的条件，
+以保证取值于 $\Kcat$ 的预层的逆像存在。}，即 $Y$ 上取值于 $\Kcat$ 的\emph{任一}预层 $\G$ 都有在 $\psi$ 下的逆像，记作 $\psi^*(\G)$。
+
+我们将看到，可以把 $\G\mapsto\psi^*(\G)$ 定义为从 $Y$ 上取值于 $\Kcat$ 的预层范畴到 $X$ 上取值于 $\Kcat$ 的层范畴的\emph{协变函子}，
+使同构 $v\mapsto v^\flat$ 成为关于 $\G$ 和 $\F$ 的\emph{双函子同构}
+\begin{equation}
+ \Hom_X(\psi^*(\G),\F)\xrightarrow{\sim}\Hom_Y(\G,\psi_*(\F)).
+ \tag{3.5.4.1}\label{eq:0:3.5.4.1}
+\end{equation}
+
+事实上，对 $Y$ 上取值于 $\Kcat$ 的任一预层态射 $w\colon\G_1\to\G_2$，考虑复合态射
+\[
+ \G_1\xrightarrow{w}\G_2\xrightarrow{\rho_{\G_2}}\psi_*(\psi^*(\G_2)).
+\]
+与它对应的态射 $(\rho_{\G_2}\circ w)^\sharp\colon\psi^*(\G_1)\to\psi^*(\G_2)$，记为 $\psi^*(w)$。
+由（\hyperref[eq:0:3.5.3.3]{3.5.3.3}），有
+\begin{equation}
+ \psi_*(\psi^*(w))\circ\rho_{\G_1}=\rho_{\G_2}\circ w.
+ \tag{3.5.4.2}\label{eq:0:3.5.4.2}
+\end{equation}
+对每个态射 $u\colon\G_2\to\psi_*(\F)$，其中 $\F$ 为 $X$ 上取值于 $\Kcat$ 的层，
+由（\hyperref[eq:0:3.5.3.3]{3.5.3.3}）、（\hyperref[eq:0:3.5.4.2]{3.5.4.2}）及 $u^\flat$ 的定义\transnote{原印第32页此处作 $u^\flat$。按（\hyperlink{para:0:3.5.3}{3.5.3}）的记法，下式是对 $v=u^\sharp\circ\psi^*(w)$ 应用 $v^\flat$ 的定义，并非对本句给定的 $u\colon\G_2\to\psi_*(\F)$ 取 $\flat$。}，得到
+\[
+ \begin{aligned}
+ (u^\sharp\circ\psi^*(w))^\flat
+ &=\psi_*(u^\sharp)\circ\psi_*(\psi^*(w))\circ\rho_{\G_1}\\
+ &=\psi_*(u^\sharp)\circ\rho_{\G_2}\circ w
+ =u\circ w,
+ \end{aligned}
+\]
+即
+\begin{equation}
+ (u\circ w)^\sharp=u^\sharp\circ\psi^*(w).
+ \tag{3.5.4.3}\label{eq:0:3.5.4.3}
+\end{equation}
+特别地，若取 $u$ 为复合态射 $\G_2\xrightarrow{w'}\G_3\xrightarrow{\rho_{\G_3}}\psi_*(\psi^*(\G_3))$，则有
+\[
+ \begin{aligned}
+ \psi^*(w'\circ w)
+ &=(\rho_{\G_3}\circ w'\circ w)^\sharp\\
+ &=(\rho_{\G_3}\circ w')^\sharp\circ\psi^*(w)
+ =\psi^*(w')\circ\psi^*(w),
+ \end{aligned}
+\]
+由此得到我们的断言。
+
+最后，对 $X$ 上取值于 $\Kcat$ 的任一层 $\F$，令 $i_\F$ 为 $\psi_*(\F)$ 的恒等态射，并以
+\[
+ \sigma_\F\colon\psi^*(\psi_*(\F))\longrightarrow\F
+\]
+表示态射 $(i_\F)^\sharp$。
+特别地，对任一态射 $u\colon\G\to\psi_*(\F)$，由公式（\hyperref[eq:0:3.5.4.3]{3.5.4.3}）得到分解
+\begin{equation}
+ u^\sharp\colon\psi^*(\G)\xrightarrow{\psi^*(u)}\psi^*(\psi_*(\F))
+ \xrightarrow{\sigma_\F}\F.
+ \tag{3.5.4.4}\label{eq:0:3.5.4.4}
+\end{equation}
+称 $\sigma_\F$ 为\emph{典范态射}。
+
+\egapar{3.5.5}
+设 $\psi'\colon Y\to Z$ 为连续映射，并假定 $Z$ 上取值于 $\Kcat$ 的任一预层 $\HH$
+都有在 $\psi'$ 下的逆像 $\psi'^*(\HH)$。
+于是，在（\hyperlink{para:0:3.5.4}{3.5.4}）的假设下，$Z$ 上取值于 $\Kcat$ 的每个预层 $\HH$，
+都有在 $\psi''=\psi'\circ\psi$ 下的逆像，并且有如下具有函子性的典范同构
+\begin{equation}
+ \psi''{}^*(\HH)\xrightarrow{\sim}\psi^*(\psi'^*(\HH)).
+ \tag{3.5.5.1}\label{eq:0:3.5.5.1}
+\end{equation}
+事实上，由于 $\psi''_*=\psi'_*\circ\psi_*$，这立即由定义得出。
+此外，若 $u\colon\G\to\psi_*(\F)$ 为 $\psi$-态射，
+$v\colon\HH\to\psi'_*(\G)$ 为 $\psi'$-态射，
+$w=\psi'_*(u)\circ v$ 为其复合（\hyperlink{para:0:3.5.2}{3.5.2}），则立即可见 $w^\sharp$ 就是下列复合态射\transnote{依（\hyperlink{para:0:3.5.3}{3.5.3}），写 $u^\sharp$ 和 $v^\sharp$ 时，分别用到 $\F$ 和 $\G$ 是层。原印此处未重述这一点。下式已通过（\hyperref[eq:0:3.5.5.1]{3.5.5.1}）等同了两个源对象。}
+\[
+ w^\sharp\colon\psi^*(\psi'^*(\HH))
+ \xrightarrow{\psi^*(v^\sharp)}\psi^*(\G)\xrightarrow{u^\sharp}\F.
+\]
+
+\egapar{3.5.6}
+特别地，取 $\psi$ 为恒等映射 $1_X\colon X\to X$。
+若 $X$ 上取值于 $\Kcat$ 的预层 $\F$ 在 $\psi$ 下的逆像存在，
+则称这个逆像为\emph{与预层 $\F$ 相伴的层}。
+因此，从 $\F$ 到一个取值于 $\Kcat$ 的层 $\F'$ 的任一态射 $u\colon\F\to\F'$，
+都唯一地分解为
+\[
+ \F\xrightarrow{\rho_\F}1_X^*(\F)\xrightarrow{u^\sharp}\F'.
+\]
