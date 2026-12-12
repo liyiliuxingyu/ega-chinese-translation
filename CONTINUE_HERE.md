@@ -7,3 +7,7 @@
 底本：`archive_20261121/03_sources/EGAIV.4.pdf`
 
 SHA-256：`f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f`
+
+## 第87版待并入成果（2026-12-12）
+
+已依同一SHA-256法文影印本完整译录原印334—335页记号索引96项（43+53）。独立校样三遍编译及4页渲染目检完成；正式合订本仍为第86版，未声称重编。先读取 [待并入说明](pending/EGA_v87/CONTINUE_HERE.md)，核验并合并 [正文](pending/EGA_v87/section21-backmatter-index-body.tex)、[独立TeX](pending/EGA_v87/EGA_v87_notation_index.tex)、[校样PDF](pending/EGA_v87/index.pdf)，再完整编译第87版并核验旧文继承。下一处原印336页术语索引（Algèbre étale : 17.3.2）。旧版未决事项全部保留。
