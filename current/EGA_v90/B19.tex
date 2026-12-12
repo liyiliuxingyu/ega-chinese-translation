@@ -1,0 +1,108 @@
+\Corr{19}{IV，4.2.1}在第55页倒数第17行之前插入下文。
+
+\noindent\textbf{附注（4.2.1.4）}\quad 在（4.2.1）的假设下，还有
+\begin{equation}
+ \dim(K\otimes_k L)=\inf\bigl(\operatorname{deg.tr}_k K,\operatorname{deg.tr}_k L\bigr).
+ \tag{4.2.1.5}
+\end{equation}
+这里应当约定，若两域 $K,L$ 的超越次数都是无限的（可以是任意无限基数），则左端取为 $+\infty$（这里所说的维数依（0，16.1.1）定义）。
+
+事实上，例如设 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$，并先设 $\operatorname{deg.tr}_k K=n<+\infty$。在（4.2.1）的证明中已看到，$K\otimes_k L$ 是 $K'\otimes_k L$ 的代数扩张，因而两者的维数相同（0，16.1.5）。所以只须考虑 $K=k[T_1,\ldots,T_n]$ 的情形。\transnote{原印第349页末作方括号。依（4.2.1）证明，$K'=k(\mathbf t)$ 是纯超越域，上述环扩张是整扩张。此处把 $K$ 换成 $K'$ 后应读作 $K=k(T_1,\ldots,T_n)$，随文译本已作此改读。}
+此时 $K\otimes_k L$ 是下列环的一个分式环
+\OrigPage{350}
+\[
+ k[T_1,\ldots,T_n]\otimes_k L=L[T_1,\ldots,T_n].
+\]
+上述多项式环的维数为 $n$（5.5.4），因而 $\dim(K\otimes_k L)\leq n$（0，16.1.3.1）。要证明 $\dim(K\otimes_k L)=n$，显然只须证明 $\operatorname{Spec}(L[T_1,\ldots,T_n])$ 中有一个属于 $\operatorname{Spec}(K\otimes_k L)$ 的 $L$-有理点（5.2.3），亦即（I，1.7.4）存在一个 $L$-同态 $u:K\otimes_k L\to L$。但由张量积的定义，这就归结为证明存在一个 $k$-同态 $v:K\to L$，而这由假设 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$ 即可看出。
+
+若 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$ 且这两个基数都是无限的，则同样可见 $\operatorname{Spec}(L[\mathbf t])$ 中有一个属于 $\operatorname{Spec}(K\otimes_k L)$ 的有理点。但每个从 $L[\mathbf t]$ 到 $L$ 的 $L$-同态的核都是一个极大理想，由形如 $(t_\alpha-a_\alpha)_{\alpha\in I}$ 的一族元素生成，其中 $a_\alpha\in L$。显然，这样的极大理想包含一条由互异素理想组成的无限降链，故 $L[\mathbf t]$ 的相应局部环非诺特且维数无限。由于它是 $K\otimes_k L$ 的一个局部环，可见后者非诺特且维数无限。\transnote{这里仍先作纯超越归约。任选可数多个不同指标，取相应差元的各个无穷尾族所生成的理想，局部化后仍得严格降链。另取前 $m$ 个差元所生成的理想，则得严格升链，可见该局部环非诺特。回到原来的 $K$，整扩张保持维数，诺特性可沿（4.2.1）证明中的忠实平坦同态下降。因此两超越次数同为无限时，（4.2.1）的诺特假设不能成立。}
+
+\Corr{20}{IV，4.5.19}在该条之后，即第67页倒数第12行之前插入下文。
+
+\noindent\textbf{推论（4.5.19.3）}\quad 设 $k$ 为域，$X$ 为 $k$ 上有限型的 $k$-预概形，且 $X$ 不可约而非几何不可约。则 $X$ 有一个在 $X$ 中无处稠密的闭子集 $Y$，包含一切使 $k(x)$ 在 $k$ 上纯不可分的点 $x\in X$（特别是包含 $X$ 的所有 $k$-有理点）。
+
+设 $k'$ 为 $k$ 的一个代数闭包，$X'=X\otimes_k k'$，$p:X'\to X$ 为典范投影。若 $x\in X$ 且 $k(x)$ 在 $k$ 上纯不可分，则 $x$ 上方只有一个点 $x'\in X'$（I，3.4.9）。这个点必属于 $X'$ 的至少两个不同的不可约分支，否则由（4.5.19）将推出 $X$ 几何不可约，与假设矛盾。于是，设 $X'_i$（$1\leq i\leq n$）为诺特预概形 $X'$ 的各不可约分支，对 $1\leq i<j\leq n$ 置 $X'_{ij}=X'_i\cap X'_j$。集合
+\[
+ Y=p\Bigl(\bigcup_{i<j}X'_{ij}\Bigr)
+\]
+即满足要求。事实上，由于 $p$ 为整态射，且各 $X'_{ij}$ 在 $X'$ 中闭，故 $Y$ 在 $X$ 中闭。另一方面，若 $\xi$ 为 $X$ 的泛点，则 $p^{-1}(\xi)$ 离散且由各 $X'_i$ 的泛点组成（4.5.11），故与任何 $X'_{ij}$ 均不相交。因此闭集 $Y$ 无处稠密。
+
+\Corr{21}{IV，5.6.11.1}在第102页倒数第7行的“整的”（\emph{intègre}）之后加上“维数为二”。
+
+\Corr{22}{IV，6.2.3}在该条之后，即第138页第18行之后插入下文。
+
+\noindent\textbf{命题（6.2.4）}\quad 在（6.2.3）的假设下，再设 $M$ 为有限型 $A$-模，并假定 $M\ne0$ 且 $N\ne0$。则
+\begin{equation}
+ \operatorname{dim.proj}_B(M\otimes_A N)
+ =\operatorname{dim.proj}_A(M)+\operatorname{dim.proj}_{B\otimes_A k}(N\otimes_A k).
+ \tag{6.2.4.1}
+\end{equation}
+考虑（6.2.3）中引入的 $N$ 的左解消 $L_\bullet$，以及 $M$ 的一个由有限型自由 $A$-模组成的左解消 $K_\bullet$
+\[
+ \cdots\longrightarrow K_i\longrightarrow K_{i-1}\longrightarrow\cdots
+ \longrightarrow K_0\longrightarrow M\longrightarrow0.
+\]
+已经看到，各 $L_i$、$N$ 及各 $Z_i(L_\bullet)$ 都是平坦 $A$-模。各 $B_i(L_\bullet)$ 亦然，因为除 $i=0$ 外，它们都等于 $Z_i(L_\bullet)$，而在 $i=0$ 时，$B_0(L_\bullet)$
+\OrigPage{351}
+由（$0_{\mathrm I}$，6.1.2）可知平坦。最后，按定义，除 $H_0(L_\bullet)=N$ 外，各 $H_i(L_\bullet)$ 均为零，而 $N$ 为平坦 $A$-模。已知在这些条件下，$H_n(K_\bullet\otimes_A L_\bullet)$ 典范同构于
+\[
+ \bigoplus_{p+q=n}\bigl(H_p(K_\bullet)\otimes_A H_q(L_\bullet)\bigr)
+\]
+（G，I，5.5）。因此 $K_\bullet\otimes_A L_\bullet$（按通常方式分次）是 $M\otimes_A N$ 的一个由自由 $B$-模组成的解消。置
+\[
+ r=\operatorname{dim.proj}_A M,\qquad
+ s=\operatorname{dim.proj}_B(N)=\operatorname{dim.proj}_{B\otimes_A k}(N\otimes_A k).
+\]
+于是存在长度为 $r$ 的自由解消 $K_\bullet$ 和长度为 $s$ 的自由解消 $L_\bullet$，此时 $K_\bullet\otimes_A L_\bullet$ 是长度为 $r+s$ 的自由解消。这已经证明
+$\operatorname{dim.proj}_B(M\otimes_A N)\leq r+s$。尚须证明（0，17.2.6）
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))\ne0.
+\]
+用上述解消 $K_\bullet\otimes_A L_\bullet$ 计算这个函子，得到
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))
+ =H_{r+s}\bigl((K_\bullet\otimes_A L_\bullet)\otimes_B k(B)\bigr).
+\]
+但可写成
+\[
+ (K_\bullet\otimes_A L_\bullet)\otimes_B k(B)
+ =(K_\bullet\otimes_A k)\otimes_k(L_\bullet\otimes_B k(B)),
+\]
+故这是两个 $k$-向量空间复形的张量积。一切 $k$-模都是平坦的，故 Künneth 公式给出
+\[
+ \begin{aligned}
+ &H_{r+s}\bigl((K_\bullet\otimes_A k)\otimes_k(L_\bullet\otimes_B k(B))\bigr)\\
+ &\qquad=H_r(K_\bullet\otimes_A k)\otimes_k H_s(L_\bullet\otimes_B k(B)),
+ \end{aligned}
+\]
+因为第一个复形在次数 $>r$、第二个复形在次数 $>s$ 时的同调均为零。因此在同构的意义下有
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))
+ \simeq\operatorname{Tor}^{A}_r(M,k)\otimes_k\operatorname{Tor}^{B}_s(N,k(B)).
+\]
+按假设，每个因子都不为零，故它们在 $k$ 上的张量积也不为零。\transnote{原文在次数 $r+s$ 处的论证直接处理 $r,s$ 有限的情形。若其中之一无穷，可在任一有限次数 $n$ 对同一复形用 Künneth 公式，取所有 $p+q=n$ 的相应张量积的直和。由（0，17.2.6），射影维数无穷的有限型模在诺特局部环上有任意高次的非零剩余域 Tor。另一因子的零次 Tor 由非零性和中山引理非零，故左端的射影维数也无穷。}
+
+\Corr{23}{IV，6.10.1}在第155页第8行“典范的”（\emph{canonique}）之后加上“$\mathscr F$ 为凝聚 $\mathscr O_X$-模”。
+
+\Corr{24}{IV，6.14.4}第175页倒数第12行给出的引文并不充分，应作如下论证。首先，若 $M$ 是 $K'$ 在 $A$ 上的一个超越基，则 $A(M)$ 在 $B(A(M))$ 中代数闭（布尔巴基《代数》第V章第6节习题8 的 c 项）。因此可限于 $K'$ 是 $A$ 的可分代数扩张的情形。\transnote{这一步可先限于有限型可分子扩张，再取分离超越基。给定元素的分式表达式和它所满足的代数方程的系数，只涉及 $K'$ 中有限多个元素。这里无须假定任意超越基都使余下的代数扩张可分。}
+令 $p$ 为 $A$ 的特征指数。由布尔巴基上引书第9节习题2知，$K'$ 在 $B(K')$ 中的代数闭包是 $K'$ 的纯不可分扩张。现在证明每个满足 $x^{p^r}\in K'$ 的元素 $x\in B(K')$ 都已属于 $K'$。为此，取 $K'$ 在 $A$ 上的一组基 $(e_\lambda)$。因 $K'$ 是 $A$ 的可分代数扩张，各 $e_\lambda^{p^r}$ 也构成 $K'$ 在 $A$ 上的一组基（布尔巴基上引书第8节第3目命题4的推论）。有 $x=\sum_\lambda e_\lambda b_\lambda$，其中 $b_\lambda\in B$。依假设，存在 $a_\lambda\in A$ 使
+\[
+ \sum_\lambda e_\lambda^{p^r}b_\lambda^{p^r}
+ =\sum_\lambda e_\lambda^{p^r}a_\lambda.
+\]
+这就给出对每个 $\lambda$ 均有 $b_\lambda^{p^r}=a_\lambda$。由于按假设 $A$ 在 $B$ 中代数闭，故对每个 $\lambda$ 均有 $b_\lambda\in A$，从而 $x\in K'$。
+
+\Corr{25}{IV，7.4.8，B}第203页的问题已由 R.~Kiehl 肯定地解答。见其文《非阿基米德解析几何中的卓越环》（Ausgezeichnete Ringe der nichtarchimedischen analytischen Geometrie），将刊于 \textit{Inventiones Mathematicae}。
+
+\Corr{26}{IV，7.8.4}在第217页倒数第9行，将“我们将在后文（第18节）看到，若 $k$ 为非离散的完备赋值域……”改为“R.~Kiehl 已经证明（见（$\mathrm{Err}_{\mathrm{IV}}$，25）所引文章），若 $k$ 为非离散的完备赋值域……”。
+
+\OrigPage{352}
+\Corr{27}{IV，7.8.4}在第217页倒数第6行之前增入下文。
+
+（vi）设 $A$ 为一维诺特局部整环。则它普遍悬链（7.2.9）。因此，由（7.3.19），它卓越的充要条件是它的形式纤维几何约化，也就是说，其完备化 $\widehat A$ 约化，且该完备化的全分式环的各分量域都是 $A$ 的分式域 $K$ 的可分扩张。由（7.6.4）和（7.7.2），这也等价于说 $A$ 是普遍日本环。当 $A$ 是离散赋值环时，$A$ 亦然。\transnote{原印第352页此处两个 $A$ 均无帽。依前后文，第二个应读为 $\widehat A$，即离散赋值环的完备化也是离散赋值环。随文译本已如此改读。}此时，说 $A$ 卓越，就是说 $\widehat A$ 的分式域为 $K$ 的可分扩张。若 $K$ 的特征为零，此条件恒成立。
+
+\Corr{28}{IV，8.10.3}在该条之后，即第37页第14行之后插入下文。
+
+\noindent\textbf{附注（8.10.3.1）}\quad 在（8.10.3）中不能删去各 $\overline{f_\alpha(X_\alpha)}$ 可构造的假设。例如，取 $S=\operatorname{Spec}(A)$，其中环 $A$ 使得 $S$ 紧、全不连通且无孤立点，$A$ 的每个素理想 $\mathfrak p$ 均为极大理想，且 $A_{\mathfrak p}$ 为域（布尔巴基《交换代数》第II章第4节习题16、17）。设 $s\in S$，并取 $s$ 在 $S$ 中的各仿射开邻域为 $Y_\alpha=S_\alpha$。对每个 $\alpha$ 均取 $X_\alpha=\operatorname{Spec}(k(s))$，$f_\alpha$ 和 $f$ 取为典范态射。显然，$f$ 是恒等态射，故为支配态射，但没有一个 $f_\alpha$ 是支配态射。
+
+\Corr{29}{IV，8.12.8}在第47页第7行，将“使得存在一个丰沛 $\mathscr O_Y$-模”改为“且拟分离”。在第47页第12行，将“该假设”改为“由（8.12.3）可知，陈述中所说的分解的存在性是 $Y$ 上的局部性质。因此可设 $Y$ 为仿射的，这就”。

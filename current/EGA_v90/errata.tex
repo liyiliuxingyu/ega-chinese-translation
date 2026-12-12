@@ -1,0 +1,695 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination and chapter opening. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础　第四卷勘误与增补（清单三）}}
+\begin{document}
+\mainmatter
+\setcounter{chapter}{4}
+% BEGIN A.tex
+% EGA IV.4, PDF 344–346, printed pp. 345–347.
+\clearpage
+\egasection{勘误与增补（清单三）}
+\markboth{勘误与增补（清单三）}{勘误与增补（清单三）}
+\begingroup
+\newcommand{\OrigPage}[1]{\unskip\hspace{.18em}{\normalfont\scriptsize〔原印\,#1〕}\hspace{.18em}\ignorespaces}
+\newcommand{\Typo}[1]{\par\addvspace{.18\baselineskip}\noindent\textbf{（#1）}\ignorespaces}
+\newcommand{\Corr}[2]{\par\addvspace{.58\baselineskip}\Needspace{3\baselineskip}\noindent
+  \textbf{（$\mathrm{Err}_{\mathrm{IV}}$，#1）}\if\relax\detokenize{#2}\relax\else（#2）\fi\ignorespaces}
+\noindent{\small\textbf{译者说明。}下列改动均按作者清单原序译出。小号方括注标出清单自身的原印页码，条内的页、行指被订正的原书，未注明“倒数”者自页首数起。A部按出处分列，不另添作者编号。B部沿用原号。字形、括号或法语词序本身就是改动对象时，旧字与新字并列。}\par
+\subsection*{A）排印错误}
+\noindent\OrigPage{345}
+\Typo{II，3.3.2}第58页第1行，将 $\mathscr S$ 改为 $\mathscr M$。第58页第6行，将 $\mathrm S(n)$ 改为 $\mathrm M(n)$。
+\Typo{II，4.1.1}第71页第8行，将“$\mathscr O$-$ {}_{\mathrm P}$\textit{Module}”改为“$\mathscr O_{\mathrm P}$-\textit{Module}”（$\mathscr O_{\mathrm P}$-模）。
+\Typo{II，5.4.5}第102页第6行，将 $u$ 改为 $f\circ u$。
+\Typo{II，5.4.8}第102页倒数第4行之前的图中，将 $f\times 1_{S'}$ 改为 $f_{(Y')}$。第102页倒数第4行，将 $f\times 1_{S'}$ 改为 $f_{(Y')}$。
+\Typo{II，6.4.4}第122页自上数第1行，将“正规”（\textit{normal}）改为“整闭”（\textit{intégralement clos}）。
+\Typo{II，6.4.7}第122页倒数第14行，将“维数”改为“秩”。
+\Typo{II，6.5.2}第127页第5行，将 $(\mathscr B\mid U_\lambda)$ 改为 $(\mathrm B\mid U_\lambda)$。第127页第15行，删去第一个 $(\mathrm N_{\mathscr B/\mathscr A}\omega_{\lambda\mu})$。
+\Typo{$0_{\mathrm{III}}$，8.1.11}第8页倒数第8行，将 $h_X(u)$ 改为 $h'_X(u)$。
+\Typo{$0_{\mathrm{III}}$，9.1.2}第12页倒数第10行，将 $\mathfrak F$ 改为 $X$。
+\Typo{$0_{\mathrm{III}}$，10.2.1}第18页倒数第6行，将“\textit{en outre si}”（此外，若）改为“\textit{si en outre}”（若又）。
+\Typo{III，4.4.12}第138页第10行，将“第V章”改为“第IV章（8.11.2）”。
+\Typo{III，5.2.5}第153页第12行，将（I，5.5.4）改为（II，5.5.4）。
+\Typo{III，7.4.7}第57页第15行，将“每个 $A$-模”改为“每个 $A$-模 $M$”。
+\Typo{III，7.8.5}第74页倒数第18行，将 $\mathrm F$ 改为 $\mathscr F$。
+\Typo{III，7.8.9}第75页倒数第9行，将 $\mathrm M$ 改为 $\mathscr M$。
+\Typo{III，7.9.11}第79页倒数第17行，将“第V章”改为“第VI章”。
+\Typo{$0_{\mathrm{IV}}$，16.2.2.2}第26页第13行，将 $M'\cap\mathfrak q^nM'$ 改为 $M'\cap\mathfrak q^nM$。
+\Typo{$0_{\mathrm{IV}}$，17.3.7}第50页倒数第16行，将（17.1.10）改为（17.3.3）。
+\Typo{$0_{\mathrm{IV}}$，18.1.3}图（18.1.3.1）中，$p_2$ 应标在箭头 $G\to F$ 旁。
+\Typo{$0_{\mathrm{IV}}$，19.8.7}第111页倒数第7、8、9行，将（21.5.5）改为（21.5.3）。
+\Typo{$0_{\mathrm{IV}}$，19.8.8}第112页倒数第2行，将“$A$-模”改为“$B$-模”。
+\Typo{$0_{\mathrm{IV}}$，20.5.4}第130页倒数第5行，将 $\Omega_{B'/A'}$ 改为 $\Omega^1_{B'/A'}$。
+\Typo{$0_{\mathrm{IV}}$，20.7.8}第149页倒数第9行，将（18.4.3）改为（18.5.4）。倒数第4行，将（18.4.1）改为（18.5.1）。
+\Typo{$0_{\mathrm{IV}}$，21.5.3}第166页倒数第1行，将 \textit{ramifiée} 改为 \textit{ramifié}（“分歧的”改用阳性形式）。
+\Typo{$0_{\mathrm{IV}}$，21.7.1}第170页第4行，将（20.6.15.1）改为（20.6.17.1）。
+\Typo{$0_{\mathrm{IV}}$，22.1.1}第183页第12行，将（20.6.20）改为（20.6.10）。
+
+\noindent\OrigPage{346}
+\Typo{$0_{\mathrm{IV}}$，22.3.3}第192页倒数第13行，将 $\widehat B_{\mathfrak p}$ 改为 $\widehat B_{\mathfrak q}$。
+\Typo{$0_{\mathrm{IV}}$，22.7.3}第212页倒数第21行，将 $\Ker(i)$ 改为 $\Ker(i_0)$。第212页倒数第12行，将 $(\mathfrak p/\mathfrak p^2)\otimes_L L$ 改为 $(\mathfrak p/\mathfrak p^2)\otimes_A L$。
+\Typo{$0_{\mathrm{IV}}$，23.1.3}第215页第4行，将 $ {x'}^{q}\in K'$ 改为 $x'\in K'$。第215页第9行，将 $ {x'}^{q}\in A'$ 改为 $ {x'}^{q}\in A$。
+\Typo{IV，2.1.1}第5页倒数第4行，将（III，1.4.15.1）改为（III，1.4.15.5）。
+\Typo{IV，2.4.3}第20页第12行，将 $(X_{\mathrm{red}}\times_{Y_{\mathrm{red}}}Y_{\mathrm{red}})_{\mathrm{red}}$ 改为 $(X_{\mathrm{red}}\times_{Y_{\mathrm{red}}}Y'_{\mathrm{red}})_{\mathrm{red}}$。
+\Typo{IV，2.6.1}第27页第10行，将 $X'\to X_{(S')}$ 改为 $X'=X_{(S')}$。
+\Typo{IV，4.2.1}第55页倒数第20行，将 $\deg.\operatorname{tr}_k E$ 改为 $\deg.\operatorname{tr}_L E$，将 $\deg.\operatorname{tr}_k L(t)$ 改为 $\deg.\operatorname{tr}_L L(t)$。倒数第19行，将“第一”与“第二”互换。
+\Typo{IV，4.4.2}第59页倒数第1行，将 $X$ 改为 $X'$。
+\Typo{IV，4.7.3}第75页倒数第10行，将“预概形”改为“$k$-预概形”。
+\Typo{IV，5.6.1}第98页第16行，将下标中的 $k(\mathfrak p($ 改为 $k(\mathfrak p)$。
+\Typo{IV，5.6.5}第99页第20行，删去 $k(\xi))$ 中第二个右括号。
+\Typo{IV，5.6.11.1}第102页第16行，将 $\mathrm K$ 改为 $\mathfrak K$。
+\Typo{IV，5.11.2}第123页脚注，将“5.11.2）”改为“（5.11.2）”。
+\Typo{IV，6.1.5}第136页倒数第2行，将（5.5.1.2）改为（0，16.3.9.2）。
+\Typo{IV，6.3.1}第139页第9行，将 $y\in\mathfrak m$ 改为 $y\in\mathfrak n$。
+\Typo{IV，6.7.2}第146页第18行，将 $\mathscr O'_{x'}$ 改为 $\mathscr O_{x'}$。
+\Typo{IV，6.10.1}第155页第13行，将 $\mathscr F\otimes_{\mathscr O_Y}\mathscr O_Y$ 改为 $\mathscr F\otimes_{\mathscr O_X}\mathscr O_Y$。
+\Typo{IV，6.14.1}第170页第21行，将“第3号，命题12”改为“第2号，命题8”。
+\Typo{IV，6.15.2}第177页第13行，将 $t(t-v)$ 改为 $t^2(t-v)^2$。
+\Typo{IV，6.15.7}第179页倒数第6行，将 $X\otimes_A k'$ 改为 $X\otimes_k k'$。
+\Typo{IV，7.5.4}第206页倒数第14行，将 $\Spec(\widehat B\otimes k)$ 改为 $\Spec(\widehat B\otimes_{\widehat A}k)$。
+\Typo{IV，7.8.4}第216页倒数第10行，将“‘满足’（7.8.2，（ii）及（iii））”改为“‘满足（7.8.2，（ii）及（iii））’”。
+\Typo{IV，第二分册，参考书目}第224页第6行，将 \textit{Amer. J. of Math.} 改为 \textit{Annals of Math.}
+\Typo{IV，8.5.8}第24页第6行，将行末的 $\Ker g_\mu$ 改为 $\Ker g_\lambda$。
+\Typo{IV，8.10.1}第36页倒数第13行，将（2.3.11）改为（8.2.11）。
+\Typo{IV，10.2.1}第98页倒数第14行，将 $y$ 改为 $Y$。
+\Typo{IV，10.4.11}第104页倒数第10行，将（17.9.7）改为（17.9.6）。
+\Typo{IV，11.2.9}第126页倒数第3行，将 $A_\lambda$ 改为 $A_\mu$。
+\Typo{IV，11.3.4}第134页第16行，将 $\mathrm F$ 改为 $\mathscr F$。
+\Typo{IV，11.3.10}第139页倒数第9行，将（11.3.7）改为（11.3.10）。
+\Typo{IV，11.7.5}第159页第11行，将（6.5.11）改为（6.15.11）。
+\Typo{IV，12.1.1}第174页第13行，末尾加上“对 $k\geqslant 1$”。
+\Typo{IV，14.2.1}第202页第11行，将（6.1.2）改为（6.1.1）。
+
+\noindent\OrigPage{347}
+\Typo{IV，14.3.8}第206页倒数第10行，将 $(f^{-1}y)$ 改为 $f^{-1}(y)$。
+\Typo{IV，14.5.7}第218页第16行，将（14.5.5）改为（14.5.6）。
+\Typo{IV，14.5.11}第223页上端图中的水平箭头一律应从右指向左。
+\Typo{IV，15.4.2}第230页第23行，将（6.1.4）改为（6.1.5）。
+\Typo{IV，15.5.2}第233页第16行，将 $f^{-1}(y)$ 改为 $f^{-1}(y')$。
+\Typo{IV，15.6.10}第242页第6行，将 $ {}^{-1}(y')$ 改为 $f^{-1}(y')$。第242页第11行，将“$\alpha$）且 $\beta$）”改为“$\alpha$）或 $\beta$）”。
+
+\subsection*{B）正文的修改}
+% END A.tex
+
+% BEGIN B01.tex
+\Corr{1}{$0_{\mathrm{III}}$，11.1.6}
+这里的陈述（复述了（G，I，4.4.1）中的一个陈述）在 $q(n)$ 为任意整数时是不正确的。只有在 $q(n)=0$ 或 $q(n)=n$ 时，它才是正确的。事实上，在第一种情形，$d_r^{p,0}$ 的核就是 $E_r^{p0}$，因为按假设，$d_r^{p0}$ 的像为 $E^{p+r,-r+1}=0$。同样，因 $E_r^{p-r,r-1}=0$，$d_r^{p-r,r-1}$ 的像也为零。故确有
+\[
+ E_{r+1}^{p,0}=E_r^{p,0}.
+\]
+当对一切 $n$ 都有 $q(n)=n$ 时，论证相同。\transnote{清单在 $E^{p+r,-r+1}$ 处未印下标 $r$，按微分的靶应读为 $E_r^{p+r,-r+1}$。上文“只有”照原印译出。就稳定性而言，作者给出的两种情形是充分条件，不能据此断言必要性。例如各项只可能在固定的一行 $q=1$ 非零时，$r\ge2$ 的出入微分也都为零。原条末尾的分次指标是另一问题，见（$0_{\mathrm{III}}$，11.1.6）译注。}
+
+\Corr{2}{III，3.4}
+删去第119页第2、3行。
+
+\Corr{3}{III，4.4.9}
+第137页倒数第15行，将“有限”（\emph{finies}）改为“作为集合是有限的”（\emph{finies en tant qu’ensembles}）。
+
+\Corr{4}{III，7.8.10}
+第76页第9行，将“简单”（\emph{simple}）改为“光滑”（\emph{lisse}）。
+
+\Corr{5}{$0_{\mathrm{IV}}$，16.1.4}
+第23页倒数第8行，将“说 $A$ 是悬链的”改为“说一个\emph{整环} $A$ 是悬链的”。
+
+\Corr{6}{$0_{\mathrm{IV}}$，16.1.9}
+可以删去 $A$ 为诺特环的假设。事实上，对任意元素 $u\in B_M$，$A[u]$ 是 $C$ 的子 $A$-代数，故 $u$ 整于 $A$（Bourbaki，《交换代数》，第五章，§1，第1目，命题1的推论），从而也整于 $A_M$。仍由（16.1.5）得出结论。
+
+\Corr{7}{$0_{\mathrm{IV}}$，16.5.12}
+应当注意，关系（16.5.11.1）等价于把 $A$ 换成各商环 $A/\mathfrak r$ 后所得的同一关系，其中 $\mathfrak r$ 遍历 $A$ 的所有极小素理想。因此，在（16.5.12）的证明中，可以只考虑 $A$ 为整环的情形，并应用（16.1.4.2）。
+
+\Corr{8}{$0_{\mathrm{IV}}$，19.3.12}
+删去本条。其证明是错误的（集合 $W_\lambda$、$U_\lambda$ 和 $V_\lambda$ 并非线性流形）。
+
+\Corr{9}{$0_{\mathrm{IV}}$，19.8.3}
+第110页倒数第6、8行，将“同态”改为“局部同态”。在（$0_{\mathrm{IV}}$，19.8.4）第111页第1行也作同样修改。
+
+\Corr{10}{$0_{\mathrm{IV}}$，20.1.2}
+第117页倒数第2行，将 $a\in A$ 改为 $b\in B$，将 $aD$ 改为 $bD$。第117页倒数第1行，将“$A$-模”改为“$B$-模”。
+
+\Corr{11}{$0_{\mathrm{IV}}$，20.2.1}
+第119页第8行，将“$A$-模”改为“$B$-模”。第119页第21、22行，将“模的双同态（关于 $u$）”改为“$B$-模同态”。
+
+\Corr{12}{$0_{\mathrm{IV}}$，20.4.6.1}
+将 $p_2-p_1$ 改为 $p_1-p_2$。第125页倒数第10行，将 $x\otimes1-1\otimes x$ 改为 $1\otimes x-x\otimes1$。\transnote{此处照录清单的两个改向。第一分册原印第125页（20.4.6.1）已作 $p_1-p_2$。依（20.4.1）、（20.4.6）中的映射，订正后的张量差给出 $p_2(x)-p_1(x)$，也与下一项相符。故合订本正文取 $d_{B/A}=p_2-p_1$，属译者订读。}
+
+\OrigPage{348}
+\Corr{13}{$0_{\mathrm{IV}}$，20.4.8}
+第126页第14行，将 $p_2=p_1-d_{B/A}$ 改为 $p_1=p_2-d_{B/A}$。
+
+\Corr{14}{$0_{\mathrm{IV}}$，20.4.13}
+将第127页倒数第6至11行换成下文。
+
+（iv）设 $A,B$ 是两个整环，$A\subset B$，$B$ 整于 $A$，而且 $B$ 的分式域是 $A$ 的分式域的\emph{可分}扩张。则 $B$-模 $\Omega^1_{B/A}$ 为\emph{挠模}。事实上，对每个 $x\in B$，设 $f$ 是 $x$ 对 $A$ 的分式域 $K$ 的最小多项式。存在非零的 $a\in A$，使得 $af[T]\in A[T]$。由于 $x$ 对 $K$ 可分，有 $f'(x)\ne0$。另一方面，从关系 $af(x)=0$ 推得 $af'(x)d_{B/A}x=0$，故由（20.4.7）即得所述结论。\transnote{清单原印 $af[T]$，即清去分母后的多项式 $af(T)$。}
+
+\Corr{15}{$0_{\mathrm{IV}}$，22.2.7}
+第189页第5行，“形式光滑”应作“对预进制拓扑形式光滑”。
+
+\Corr{16}{}
+在第四章的提要中，第222页倒数第4行，补上“与严格局部环”。将倒数第1至3行换成下列三行。
+\par\noindent\hspace*{2em}§19．正则浸入与法向平坦性。
+\par\noindent\hspace*{2em}§20．亚纯函数与伪态射。
+\par\noindent\hspace*{2em}§21．除子。\par
+第223页第16行，将“有限表示”（\emph{de présentation finie}）改为“局部有限表示”（\emph{localement de présentation finie}）。第223页第19行，将 \emph{comme} 改为 \emph{comme étant}。\transnote{末处所订短语连同上下文译为“可以看作预备材料”。}
+
+\Corr{17}{IV，3.1.10}
+在第39页第16行之后补入下文。
+
+\noindent\textbf{附注（3.1.10.2）}\quad
+设 $f:X\to Y$ 为拟紧且拟分离的态射，$\mathscr F$ 为拟凝聚 $\mathcal O_X$-模，因而 $f_*(\mathscr F)$ 是拟凝聚 $\mathcal O_Y$-模（1.7.4）。则有
+\[
+ \operatorname{Ass}(f_*(\mathscr F))\subset f(X)
+ \tag{3.1.10.3}
+\]
+而且，若 $X$ 局部诺特，则有
+\[
+ \operatorname{Ass}(f_*(\mathscr F))\subset f(\operatorname{Ass}(\mathscr F)).
+ \tag{3.1.10.4}
+\]
+
+事实上，设 $y\in\operatorname{Ass}(f_*(\mathscr F))$。由（2.3.1）及态射 $\operatorname{Spec}(\mathcal O_{Y,y})\to Y$ 的平坦性，$(f_*(\mathscr F))_y$ 等于 $(f'_*(\mathscr F'))_y$，其中
+\[
+ f':X\times_Y\operatorname{Spec}(\mathcal O_{Y,y})
+ \longrightarrow\operatorname{Spec}(\mathcal O_{Y,y})
+\]
+由 $f$ 经基变换而得，且 $\mathscr F'=\mathscr F\otimes_{\mathcal O_Y}\mathcal O_{Y,y}$。因此，考虑到（I，3.6.5）及 $\operatorname{Ass}(\mathscr F)$ 的定义，只须把 $Y$ 换成 $\operatorname{Spec}(\mathcal O_{Y,y})$、把 $f$ 换成 $f'$、把 $\mathscr F$ 换成 $\mathscr F'$，再证明（3.1.10.3）与（3.1.10.4）。按定义，存在非零元素 $t_y\in(f_*(\mathscr F))_y$，其零化理想为 $\mathfrak m_y$。由于 $Y$ 是局部概形，$(f_*(\mathscr F))_y$ 可等同于 $\Gamma(Y,f_*(\mathscr F))$，因而 $t_y$ 也可等同于一个截面 $s\in\Gamma(X,\mathscr F)$。于是 $s$ 在 $\mathcal O_X$ 中的零化理想包含 $\mathfrak m_y\mathcal O_X$，从而由（$0_{\mathrm I}$，1.7.4），$s$ 的支集（即满足 $s_x\ne0$ 的点 $x\in X$ 所成的集合）包含于 $f^{-1}(y)$。倘若后者为空，就有 $s=0$，矛盾。若再设 $X$ 局部诺特，则 $\mathscr F$ 的凝聚 $\mathcal O_X$-子模 $\mathcal O_Xs$ 非零，故 $\operatorname{Ass}(\mathcal O_Xs)\ne\varnothing$（3.1.5）。但
+\[
+ \operatorname{Ass}(\mathcal O_Xs)\subset\operatorname{Supp}(\mathcal O_Xs)\subset f^{-1}(y),
+\]
+另一方面又有 $\operatorname{Ass}(\mathcal O_Xs)\subset\operatorname{Ass}(\mathscr F)$（3.1.7），所以 $y\in f(\operatorname{Ass}(\mathscr F))$。
+
+\OrigPage{349}
+\noindent\textbf{（3.1.10.5）}\quad
+应注意，即使 $f$ 是固有态射，也未必有
+\[
+ f(\operatorname{Ass}(\mathscr F))\subset\operatorname{Ass}(f_*(\mathscr F)).
+\]
+取 $Y$ 为一个域 $k$ 的谱，$X$ 为 $k$ 上的射影空间，例如 $\mathbf P^1_k$，即可看出这一点。此时 $\mathscr F=\mathcal O_X(-1)$ 是非零的凝聚 $\mathcal O_X$-模，满足 $\Gamma(X,\mathscr F)=0$（III，2.1.13），故 $\operatorname{Ass}(f_*(\mathscr F))=\varnothing$ 而 $\operatorname{Ass}(\mathscr F)\ne\varnothing$。\transnote{原印在等式 $\mathscr F=\mathcal O_X(-1)$ 的左端用正体 $\mathrm F$，其余各处作 $\mathscr F$。此处依上下文统一字体。}
+
+\Corr{18}{IV，3.2.8}
+在本条之后，即第43页第17行之后，插入下文。
+
+\noindent\textbf{附注（3.2.9）}\quad
+对预概形 $X$ 的任意一点 $s$，以 $i_s:\operatorname{Spec}(k(s))\to X$ 记典范态射，它是拟紧单态射。对任意 $k(s)$-模 $G(s)$，将它看成 $\operatorname{Spec}(k(s))$ 上的模，因而 $(i_s)_*(G(s))$ 是拟凝聚 $\mathcal O_X$-模（1.7.4）。立刻可以验证，$(i_s)_*(G(s))$ 在每个点 $x\notin\overline{\{s\}}$ 处的茎为零，在其余各点处的茎同构于 $G(s)$。若 $X$ 局部诺特，且 $G(s)$ 长度有限，则显然 $\operatorname{Ass}((i_s)_*(G(s)))$ 只由点 $s$ 组成，换言之，$(i_s)_*(G(s))$ 是\emph{无冗余的}。\transnote{这里译作“茎”的原词是 \emph{fibre}，在 $x\in\overline{\{s\}}$ 时由 $\mathcal O_{X,x}\to k(s)$ 给出模结构。原印只说长度有限。若 $G(s)=0$，则相伴点集为空，故上述单点断言还需要 $G(s)\ne0$。}
+
+现在设 $X$ 局部诺特，$\mathscr F$ 是凝聚 $\mathcal O_X$-模。另设 $S$ 为 $X$ 的一个\emph{离散}子集。对每个 $s\in S$，置 $\mathscr F(s)=i_s^*(\mathscr F)$，这是一个 $k(s)$-模。对每个 $s\in S$，考虑 $\mathscr F(s)$ 的一个\emph{有限}长度商模 $G(s)$。于是有典范同态
+\[
+ u:\mathscr F\longrightarrow\bigoplus_{s\in S}(i_s)_*(\mathscr F(s))
+ \longrightarrow\bigoplus_{s\in S}(i_s)_*(G(s)),
+\]
+这是\emph{凝聚} $\mathcal O_X$-模之间的同态（因为 $S$ 离散，所以它在 $X$ 中局部有限）。\transnote{“凝聚”照录作者增补。直和各项一般只能保证拟凝聚。例如取 $X=\operatorname{Spec}(k[t])$ 及其泛点 $s$，则 $(i_s)_*k(s)$ 对应于 $k[t]$-模 $k(t)$，并非有限型。但 $u$ 的像作为凝聚模的拟凝聚商模，在局部诺特假设下确实凝聚。}
+若 $\mathscr H=\ker u$，则 $\mathscr G=\mathscr F/\mathscr H$ 是凝聚 $\mathcal O_X$-模，并由 $u$ 诱导出\emph{单}同态
+\[
+ v:\mathscr G\longrightarrow\bigoplus_{s\in S}(i_s)_*(G(s)).
+\]
+若 $\mathscr G^{(s)}$ 是 $\mathscr G$ 在 $(i_s)_*(G(s))$ 中的像，则 $(\mathscr G^{(s)})_{s\in S}$ 是一个\emph{无冗余}分解。当各 $G(s)$ 均非零时，此分解是\emph{约化}的，并且 $\operatorname{Ass}(\mathscr G)=S$（因而 $\mathscr G$ 没有嵌入相伴素循环）。这样就得到了一个\emph{双射}
+\[
+ (G(s))_{s\in S}\longmapsto\mathscr G,
+\]
+其中 $S$ 遍历 $X$ 的一切满足对每个 $s\in S$ 都有 $\mathscr F(s)\ne0$ 的离散子集；对每个这样的 $S$，$(G(s))_{s\in S}$ 遍历各 $\mathscr F(s)$ 的所有非零有限长度商模族。另一方面，$\mathscr G$ 遍历 $\mathscr F$ 的一切没有嵌入素循环的凝聚 $\mathcal O_X$-商模。逆双射把每个 $\mathscr G$ 对应到它的约化无冗余分解。\transnote{双射为作者原断言。依本文所取的剩余域纤维，它一般不满射。取 $A=k[\epsilon]/(\epsilon^2)$、$X=\operatorname{Spec}(A)$、$\mathscr F=\mathcal O_X$。唯一一点 $s$ 满足 $\mathscr F(s)=k$，而恒等商 $\mathcal O_X$ 长度为二且没有嵌入素循环，不能由 $k$ 的商得到。合订本（3.2.9）译注另述用茎的有限长度商所作的订读。}
+% END B01.tex
+
+% BEGIN B19.tex
+\Corr{19}{IV，4.2.1}在第55页倒数第17行之前插入下文。
+
+\noindent\textbf{附注（4.2.1.4）}\quad 在（4.2.1）的假设下，还有
+\begin{equation}
+ \dim(K\otimes_k L)=\inf\bigl(\operatorname{deg.tr}_k K,\operatorname{deg.tr}_k L\bigr).
+ \tag{4.2.1.5}
+\end{equation}
+这里应当约定，若两域 $K,L$ 的超越次数都是无限的（可以是任意无限基数），则左端取为 $+\infty$（这里所说的维数依（0，16.1.1）定义）。
+
+事实上，例如设 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$，并先设 $\operatorname{deg.tr}_k K=n<+\infty$。在（4.2.1）的证明中已看到，$K\otimes_k L$ 是 $K'\otimes_k L$ 的代数扩张，因而两者的维数相同（0，16.1.5）。所以只须考虑 $K=k[T_1,\ldots,T_n]$ 的情形。\transnote{原印第349页末作方括号。依（4.2.1）证明，$K'=k(\mathbf t)$ 是纯超越域，上述环扩张是整扩张。此处把 $K$ 换成 $K'$ 后应读作 $K=k(T_1,\ldots,T_n)$，随文译本已作此改读。}
+此时 $K\otimes_k L$ 是下列环的一个分式环
+\OrigPage{350}
+\[
+ k[T_1,\ldots,T_n]\otimes_k L=L[T_1,\ldots,T_n].
+\]
+上述多项式环的维数为 $n$（5.5.4），因而 $\dim(K\otimes_k L)\leq n$（0，16.1.3.1）。要证明 $\dim(K\otimes_k L)=n$，显然只须证明 $\operatorname{Spec}(L[T_1,\ldots,T_n])$ 中有一个属于 $\operatorname{Spec}(K\otimes_k L)$ 的 $L$-有理点（5.2.3），亦即（I，1.7.4）存在一个 $L$-同态 $u:K\otimes_k L\to L$。但由张量积的定义，这就归结为证明存在一个 $k$-同态 $v:K\to L$，而这由假设 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$ 即可看出。
+
+若 $\operatorname{deg.tr}_k K\leq\operatorname{deg.tr}_k L$ 且这两个基数都是无限的，则同样可见 $\operatorname{Spec}(L[\mathbf t])$ 中有一个属于 $\operatorname{Spec}(K\otimes_k L)$ 的有理点。但每个从 $L[\mathbf t]$ 到 $L$ 的 $L$-同态的核都是一个极大理想，由形如 $(t_\alpha-a_\alpha)_{\alpha\in I}$ 的一族元素生成，其中 $a_\alpha\in L$。显然，这样的极大理想包含一条由互异素理想组成的无限降链，故 $L[\mathbf t]$ 的相应局部环非诺特且维数无限。由于它是 $K\otimes_k L$ 的一个局部环，可见后者非诺特且维数无限。\transnote{这里仍先作纯超越归约。任选可数多个不同指标，取相应差元的各个无穷尾族所生成的理想，局部化后仍得严格降链。另取前 $m$ 个差元所生成的理想，则得严格升链，可见该局部环非诺特。回到原来的 $K$，整扩张保持维数，诺特性可沿（4.2.1）证明中的忠实平坦同态下降。因此两超越次数同为无限时，（4.2.1）的诺特假设不能成立。}
+
+\Corr{20}{IV，4.5.19}在该条之后，即第67页倒数第12行之前插入下文。
+
+\noindent\textbf{推论（4.5.19.3）}\quad 设 $k$ 为域，$X$ 为 $k$ 上有限型的 $k$-预概形，且 $X$ 不可约而非几何不可约。则 $X$ 有一个在 $X$ 中无处稠密的闭子集 $Y$，包含一切使 $k(x)$ 在 $k$ 上纯不可分的点 $x\in X$（特别是包含 $X$ 的所有 $k$-有理点）。
+
+设 $k'$ 为 $k$ 的一个代数闭包，$X'=X\otimes_k k'$，$p:X'\to X$ 为典范投影。若 $x\in X$ 且 $k(x)$ 在 $k$ 上纯不可分，则 $x$ 上方只有一个点 $x'\in X'$（I，3.4.9）。这个点必属于 $X'$ 的至少两个不同的不可约分支，否则由（4.5.19）将推出 $X$ 几何不可约，与假设矛盾。于是，设 $X'_i$（$1\leq i\leq n$）为诺特预概形 $X'$ 的各不可约分支，对 $1\leq i<j\leq n$ 置 $X'_{ij}=X'_i\cap X'_j$。集合
+\[
+ Y=p\Bigl(\bigcup_{i<j}X'_{ij}\Bigr)
+\]
+即满足要求。事实上，由于 $p$ 为整态射，且各 $X'_{ij}$ 在 $X'$ 中闭，故 $Y$ 在 $X$ 中闭。另一方面，若 $\xi$ 为 $X$ 的泛点，则 $p^{-1}(\xi)$ 离散且由各 $X'_i$ 的泛点组成（4.5.11），故与任何 $X'_{ij}$ 均不相交。因此闭集 $Y$ 无处稠密。
+
+\Corr{21}{IV，5.6.11.1}在第102页倒数第7行的“整的”（\emph{intègre}）之后加上“维数为二”。
+
+\Corr{22}{IV，6.2.3}在该条之后，即第138页第18行之后插入下文。
+
+\noindent\textbf{命题（6.2.4）}\quad 在（6.2.3）的假设下，再设 $M$ 为有限型 $A$-模，并假定 $M\ne0$ 且 $N\ne0$。则
+\begin{equation}
+ \operatorname{dim.proj}_B(M\otimes_A N)
+ =\operatorname{dim.proj}_A(M)+\operatorname{dim.proj}_{B\otimes_A k}(N\otimes_A k).
+ \tag{6.2.4.1}
+\end{equation}
+考虑（6.2.3）中引入的 $N$ 的左解消 $L_\bullet$，以及 $M$ 的一个由有限型自由 $A$-模组成的左解消 $K_\bullet$
+\[
+ \cdots\longrightarrow K_i\longrightarrow K_{i-1}\longrightarrow\cdots
+ \longrightarrow K_0\longrightarrow M\longrightarrow0.
+\]
+已经看到，各 $L_i$、$N$ 及各 $Z_i(L_\bullet)$ 都是平坦 $A$-模。各 $B_i(L_\bullet)$ 亦然，因为除 $i=0$ 外，它们都等于 $Z_i(L_\bullet)$，而在 $i=0$ 时，$B_0(L_\bullet)$
+\OrigPage{351}
+由（$0_{\mathrm I}$，6.1.2）可知平坦。最后，按定义，除 $H_0(L_\bullet)=N$ 外，各 $H_i(L_\bullet)$ 均为零，而 $N$ 为平坦 $A$-模。已知在这些条件下，$H_n(K_\bullet\otimes_A L_\bullet)$ 典范同构于
+\[
+ \bigoplus_{p+q=n}\bigl(H_p(K_\bullet)\otimes_A H_q(L_\bullet)\bigr)
+\]
+（G，I，5.5）。因此 $K_\bullet\otimes_A L_\bullet$（按通常方式分次）是 $M\otimes_A N$ 的一个由自由 $B$-模组成的解消。置
+\[
+ r=\operatorname{dim.proj}_A M,\qquad
+ s=\operatorname{dim.proj}_B(N)=\operatorname{dim.proj}_{B\otimes_A k}(N\otimes_A k).
+\]
+于是存在长度为 $r$ 的自由解消 $K_\bullet$ 和长度为 $s$ 的自由解消 $L_\bullet$，此时 $K_\bullet\otimes_A L_\bullet$ 是长度为 $r+s$ 的自由解消。这已经证明
+$\operatorname{dim.proj}_B(M\otimes_A N)\leq r+s$。尚须证明（0，17.2.6）
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))\ne0.
+\]
+用上述解消 $K_\bullet\otimes_A L_\bullet$ 计算这个函子，得到
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))
+ =H_{r+s}\bigl((K_\bullet\otimes_A L_\bullet)\otimes_B k(B)\bigr).
+\]
+但可写成
+\[
+ (K_\bullet\otimes_A L_\bullet)\otimes_B k(B)
+ =(K_\bullet\otimes_A k)\otimes_k(L_\bullet\otimes_B k(B)),
+\]
+故这是两个 $k$-向量空间复形的张量积。一切 $k$-模都是平坦的，故 Künneth 公式给出
+\[
+ \begin{aligned}
+ &H_{r+s}\bigl((K_\bullet\otimes_A k)\otimes_k(L_\bullet\otimes_B k(B))\bigr)\\
+ &\qquad=H_r(K_\bullet\otimes_A k)\otimes_k H_s(L_\bullet\otimes_B k(B)),
+ \end{aligned}
+\]
+因为第一个复形在次数 $>r$、第二个复形在次数 $>s$ 时的同调均为零。因此在同构的意义下有
+\[
+ \operatorname{Tor}^{B}_{r+s}(M\otimes_A N,k(B))
+ \simeq\operatorname{Tor}^{A}_r(M,k)\otimes_k\operatorname{Tor}^{B}_s(N,k(B)).
+\]
+按假设，每个因子都不为零，故它们在 $k$ 上的张量积也不为零。\transnote{原文在次数 $r+s$ 处的论证直接处理 $r,s$ 有限的情形。若其中之一无穷，可在任一有限次数 $n$ 对同一复形用 Künneth 公式，取所有 $p+q=n$ 的相应张量积的直和。由（0，17.2.6），射影维数无穷的有限型模在诺特局部环上有任意高次的非零剩余域 Tor。另一因子的零次 Tor 由非零性和中山引理非零，故左端的射影维数也无穷。}
+
+\Corr{23}{IV，6.10.1}在第155页第8行“典范的”（\emph{canonique}）之后加上“$\mathscr F$ 为凝聚 $\mathscr O_X$-模”。
+
+\Corr{24}{IV，6.14.4}第175页倒数第12行给出的引文并不充分，应作如下论证。首先，若 $M$ 是 $K'$ 在 $A$ 上的一个超越基，则 $A(M)$ 在 $B(A(M))$ 中代数闭（布尔巴基《代数》第V章第6节习题8 的 c 项）。因此可限于 $K'$ 是 $A$ 的可分代数扩张的情形。\transnote{这一步可先限于有限型可分子扩张，再取分离超越基。给定元素的分式表达式和它所满足的代数方程的系数，只涉及 $K'$ 中有限多个元素。这里无须假定任意超越基都使余下的代数扩张可分。}
+令 $p$ 为 $A$ 的特征指数。由布尔巴基上引书第9节习题2知，$K'$ 在 $B(K')$ 中的代数闭包是 $K'$ 的纯不可分扩张。现在证明每个满足 $x^{p^r}\in K'$ 的元素 $x\in B(K')$ 都已属于 $K'$。为此，取 $K'$ 在 $A$ 上的一组基 $(e_\lambda)$。因 $K'$ 是 $A$ 的可分代数扩张，各 $e_\lambda^{p^r}$ 也构成 $K'$ 在 $A$ 上的一组基（布尔巴基上引书第8节第3目命题4的推论）。有 $x=\sum_\lambda e_\lambda b_\lambda$，其中 $b_\lambda\in B$。依假设，存在 $a_\lambda\in A$ 使
+\[
+ \sum_\lambda e_\lambda^{p^r}b_\lambda^{p^r}
+ =\sum_\lambda e_\lambda^{p^r}a_\lambda.
+\]
+这就给出对每个 $\lambda$ 均有 $b_\lambda^{p^r}=a_\lambda$。由于按假设 $A$ 在 $B$ 中代数闭，故对每个 $\lambda$ 均有 $b_\lambda\in A$，从而 $x\in K'$。
+
+\Corr{25}{IV，7.4.8，B}第203页的问题已由 R.~Kiehl 肯定地解答。见其文《非阿基米德解析几何中的卓越环》（Ausgezeichnete Ringe der nichtarchimedischen analytischen Geometrie），将刊于 \textit{Inventiones Mathematicae}。
+
+\Corr{26}{IV，7.8.4}在第217页倒数第9行，将“我们将在后文（第18节）看到，若 $k$ 为非离散的完备赋值域……”改为“R.~Kiehl 已经证明（见（$\mathrm{Err}_{\mathrm{IV}}$，25）所引文章），若 $k$ 为非离散的完备赋值域……”。
+
+\OrigPage{352}
+\Corr{27}{IV，7.8.4}在第217页倒数第6行之前增入下文。
+
+（vi）设 $A$ 为一维诺特局部整环。则它普遍悬链（7.2.9）。因此，由（7.3.19），它卓越的充要条件是它的形式纤维几何约化，也就是说，其完备化 $\widehat A$ 约化，且该完备化的全分式环的各分量域都是 $A$ 的分式域 $K$ 的可分扩张。由（7.6.4）和（7.7.2），这也等价于说 $A$ 是普遍日本环。当 $A$ 是离散赋值环时，$A$ 亦然。\transnote{原印第352页此处两个 $A$ 均无帽。依前后文，第二个应读为 $\widehat A$，即离散赋值环的完备化也是离散赋值环。随文译本已如此改读。}此时，说 $A$ 卓越，就是说 $\widehat A$ 的分式域为 $K$ 的可分扩张。若 $K$ 的特征为零，此条件恒成立。
+
+\Corr{28}{IV，8.10.3}在该条之后，即第37页第14行之后插入下文。
+
+\noindent\textbf{附注（8.10.3.1）}\quad 在（8.10.3）中不能删去各 $\overline{f_\alpha(X_\alpha)}$ 可构造的假设。例如，取 $S=\operatorname{Spec}(A)$，其中环 $A$ 使得 $S$ 紧、全不连通且无孤立点，$A$ 的每个素理想 $\mathfrak p$ 均为极大理想，且 $A_{\mathfrak p}$ 为域（布尔巴基《交换代数》第II章第4节习题16、17）。设 $s\in S$，并取 $s$ 在 $S$ 中的各仿射开邻域为 $Y_\alpha=S_\alpha$。对每个 $\alpha$ 均取 $X_\alpha=\operatorname{Spec}(k(s))$，$f_\alpha$ 和 $f$ 取为典范态射。显然，$f$ 是恒等态射，故为支配态射，但没有一个 $f_\alpha$ 是支配态射。
+
+\Corr{29}{IV，8.12.8}在第47页第7行，将“使得存在一个丰沛 $\mathscr O_Y$-模”改为“且拟分离”。在第47页第12行，将“该假设”改为“由（8.12.3）可知，陈述中所说的分解的存在性是 $Y$ 上的局部性质。因此可设 $Y$ 为仿射的，这就”。
+% END B19.tex
+
+% BEGIN B30.tex
+\Corr{30}{IV，8.12.11}在此条之后，于第48页末增入下文。
+
+\noindent\textbf{推论（8.12.12）}\quad 设 $X,Y$ 为两个整预概形，$f:X\to Y$ 为分离、双有理且局部有限型的态射。设 $y\in Y$ 为 $Y$ 的一个正规点，且有一点 $x\in f^{-1}(y)$ 在 $f^{-1}(y)$ 中孤立。则 $y$ 在 $Y$ 中有开邻域 $U$，使 $f$ 的限制 $f^{-1}(U)\to U$ 为同构。
+
+只须证明 $y$ 在 $Y$ 中有开邻域 $U$，且 $f^{-1}(U)$ 有一个 $U$-截面 $g:U\to f^{-1}(U)$ 使 $g(y)=x$。事实上，$U$ 包含 $Y$ 的泛点 $\eta$，而 $f^{-1}(U)$ 包含 $X$ 的泛点 $\xi$。由于 $f$ 双有理，必有 $g(\eta)=\xi$（6.15.4）。由于 $g$ 为浸入，$g(U)$ 在 $f^{-1}(U)$ 中局部闭，故在它相对于 $f^{-1}(U)$ 的闭包中为开集。由上文可知，此闭包等于 $f^{-1}(U)$，故 $g(U)$ 在 $f^{-1}(U)$ 中开。与 $g$ 对应的 $f^{-1}(U)$ 的子预概形同构于 $U$，从而约化，而 $f^{-1}(U)$ 也约化，故由（I，5.2.1），$g$ 是开浸入。另一方面，由于 $f$ 分离，$g$ 是闭浸入（I，5.4.6）。所以 $g(U)$ 在 $f^{-1}(U)$ 中既开又闭。因 $f^{-1}(U)$ 为整的，可得 $g(U)=f^{-1}(U)$，结论随之成立。
+
+现分两种情形。
+
+I）先设 $Y$ 正规，以 $V$ 记 $X$ 中 $f$ 在其处拟有限的那些点的集合。这是 $X$ 中的开集（13.1.4）。\nobreak\footnote{\textbf{原注（1）。}读者可验证，（13.1.4）的证明既未使用（8.12.12），也未使用它的任何推论。}由（8.12.10）可知，\OrigPage{353}限制 $f|V:V\to Y$ 是开浸入。因此 $y\in Y$ 有开邻域 $U$，使 $f|V$ 成为 $V$ 到 $Y$ 在 $U$ 上诱导的子预概形的同构。其逆同构 $g$ 是 $f^{-1}(U)$ 的一个 $U$-截面，且 $g(y)=x$。
+
+II）求取满足 $g(y)=x$ 的 $U$-截面 $g$，是 $X$ 和 $Y$ 上的局部问题。因此可设 $X$ 和 $Y$ 仿射，$f$ 为有限型，从而 $X$ 为某个在 $Y$ 上有限表示的 $Y$-预概形 $Z$ 的闭子预概形，例如可取形如 $Y[T_1,\ldots,T_r]$ 的 $Z$。置 $Y'=\operatorname{Spec}(\mathcal O_{Y,y})$、$X'=X_{(Y')}$、$Z'=Z_{(Y')}$，则 $X'$ 是 $Z'$ 的闭子预概形。此外，置 $f'=f_{(Y')}$，则 $f'^{-1}(y)=f^{-1}(y)$（I，3.6.5），故 $x$ 在 $f'^{-1}(y)$ 中孤立。由于 $Y'$ 正规，可对 $f'$ 应用 I）的结果。又因在 $Y'$ 中 $y$ 的唯一邻域就是 $Y'$，故 $X'$ 有一个 $Y'$-截面 $g'$ 使 $g'(y)=x$，当然也可将它视为 $Z'$ 的一个 $Y'$-截面。由于结构态射 $h:Z\to Y$ 有限表示，可按（8.1.2，a）的方法应用（8.8.2，i、ii），从而 $y$ 在 $Y$ 中有开邻域 $U$，且 $h^{-1}(U)$ 有 $U$-截面 $g$ 使 $g(y)=x$。尚须说明 $g$ 实为 $f^{-1}(U)$ 的 $U$-截面。因 $f^{-1}(U)$ 为 $h^{-1}(U)$ 的闭子预概形，且 $U$ 约化，为此只须证明 $g(U)\subset f^{-1}(U)$（I，5.2.2）。由于 $U$ 为整的，且 $f^{-1}(U)$ 在 $h^{-1}(U)$ 中闭，只须证明对于 $Y$ 的泛点 $\eta$（亦即 $U$ 的泛点）有 $g(\eta)\in f^{-1}(U)$。这由以下事实得出，即 $g$ 在 $Y'$ 上的限制是 $X'\subset f^{-1}(U)$ 的一个 $Y'$-截面，且 $\eta\in Y'$。
+
+\Corr{31}{IV，10.4}在命题（10.4.11）之后，增入下文。
+
+\noindent\textbf{推论（10.4.12）}\quad 设 $S$ 为预概形，$X$ 为有限表示 $S$-预概形，$f$ 为 $X$ 的根式 $S$-自态射。
+
+\noindent（i）自态射 $f$ 是双射且有限，因而为普遍同胚（2.4.5）。
+
+\noindent（ii）若还假设 $X$ 约化，$S$ 的各局部环都诺特且普遍日本，且 $f$ 双有理（若 $X$ 的每个极大点 $x$ 的剩余域 $k(x)$ 均完美，这一条件自动成立），则 $f$ 为 $S$-自同构。
+
+（i）问题在 $S$ 上是局部的，可设 $S=\operatorname{Spec}(A)$ 仿射。于是 $A$ 含有有限型 $\mathbb Z$-子代数 $A_0$，使得置 $S_0=\operatorname{Spec}(A_0)$ 后，有 $X=X_0\times_{S_0} S$，其中 $X_0$ 为 $S_0$ 上的有限型预概形，而 $f$ 由 $X_0$ 的一个 $S_0$-自态射 $f_0$ 经基变换 $S\to S_0$ 得到（8.9.1）。还可设 $f_0$ 为根式态射（8.10.5，vii）。由于只须证明 $f_0$ 为双射且有限，今后可设 $A$ 为有限型 $\mathbb Z$-代数。这蕴含 $S$ 和 $X$ 都是卓越预概形（7.8.3、7.8.6），特别地，$X$ 为普遍日本预概形（5.11.4 及 7.8.3，vi）。还可设 $X$ 约化。事实上，$f_{\mathrm{red}}:X_{\mathrm{red}}\to X_{\mathrm{red}}$ 是根式 $S_{\mathrm{red}}$-自态射（I，5.1.6）。若已证 $f_{\mathrm{red}}$ 有限，则 $f$ 也有限。确实，$f$ 为根式态射，故分离（1.8.7.1），而且 $f_{\mathrm{red}}$ 固有，故 $f$ 也固有（II，5.4.6）。又因 $f$ 显然拟有限，它就是有限态射（III，4.4.2）。
+
+\OrigPage{354}令 $X'$ 为 $X$ 的正规化（II，6.3.8）。令 $X_i$（$1\le i\le n$）为 $X$ 的各不可约分支赋以约化结构所得的子预概形，则 $X'$ 是各整预概形 $X_i$ 的正规化 $X'_i$ 的和。以 $x_i$ 和 $x'_i$ 分别表示 $X_i$ 和 $X'_i$ 的泛点。由于 $X$ 普遍日本，典范态射 $p:X'\to X$ 有限，且 $p^{-1}(x_i)=\{x'_i\}$，同态 $k(x_i)\to k(x'_i)$ 为双射。
+
+设 $f=(\psi,\theta)$。由（10.4.11）已知 $\psi$ 是空间 $X$ 到自身的连续双射。置 $y_i=\psi(x_i)$，则 $y_i$ 也为 $X$ 的极大点。因为若 $y'_i$ 是 $y_i$ 的一个不同于 $y_i$ 的泛化，则 $x_i$ 将是 $\psi^{-1}(y'_i)$ 的一个异于 $x_i$ 的泛化。\nobreak\footnote{\textbf{译注。}第四分册原印第354页此句照译。“异于 $x_i$”与主语 $x_i$ 相抵触，且此泛化关系不能由连续双射直接推出。可如下验证所需结论。对任意极大点 $x_j$，其逆像点属于某个 $X_i$。由连续性，$x_j\in\overline{\{\psi(x_i)\}}$。因 $x_j$ 极大，必有 $x_j=\psi(x_i)$。极大点只有有限多个，故 $\psi$ 置换它们。}由于 $X$ 的极大点所成的集合 $M$ 有限，限制 $\psi|_M$ 是 $M$ 到自身的双射。可写 $\psi(x_i)=x_{\sigma(i)}$，其中 $\sigma$ 为 $\{1,\ldots,n\}$ 的一个置换。于是对每个 $i$，$f$ 在 $X_i$ 上的限制分解为
+\[
+ X_i\xrightarrow{f_i}X_{\sigma(i)}\longrightarrow X
+\]
+（I，5.2.2），其中第二个箭头为典范嵌入。因各 $X_i$ 均整，由（II，6.3.9）存在唯一的态射 $f'_i:X'_i\to X'_{\sigma(i)}$，使下图交换。
+\[
+\begin{tikzcd}
+ X'_i \arrow[r,"f'_i"] \arrow[d,"p_i"'] &
+ X'_{\sigma(i)} \arrow[d,"p_{\sigma(i)}"] \\
+ X_i \arrow[r,"f_i"'] & X_{\sigma(i)}
+\end{tikzcd}
+\]
+若 $f'$ 在每个 $X'_i$ 上都与 $f'_i$ 一致，便得到交换图
+\begin{equation}
+\begin{tikzcd}
+ X' \arrow[r,"f'"] \arrow[d,"p"'] & X' \arrow[d,"p"] \\
+ X \arrow[r,"f"'] & X
+\end{tikzcd}
+\tag{10.4.12.1}
+\end{equation}
+
+另一方面，由于 $f$ 分离，$f\circ p=p\circ f'$ 也分离，从而 $f'$ 分离（I，5.5.1）。又因 $p$ 有限且 $f$ 为双射，由（10.4.12.1）可知 $f'$ 拟有限。由于各 $X'_i$ 均整且正规，由（8.12.11），$f'_i$ 分解为
+\[
+ X'_i\xrightarrow{f''_i}X''_{\sigma(i)}
+       \xrightarrow{u_{\sigma(i)}}X'_{\sigma(i)} ,
+\]
+其中 $X''_{\sigma(i)}$ 为 $X'_{\sigma(i)}$ 关于域扩张 $k(x'_i)/k(x'_{\sigma(i)})$ 的整闭包，而 $f''_i$ 为开浸入。\nobreak\footnote{\textbf{译者订正。}第四分册原印第354页第一图后的句子将 $f'|_{X'_i}$ 记作 $f_i$。上、下两条水平箭头表明这里应为 $f'_i$。同页分解式的第一箭头原标 $f_i$，按紧接的正文应为 $f''_i$。}因 $k(x'_i)$ 为 $k(x'_{\sigma(i)})$ 的纯不可分扩域，$u_{\sigma(i)}$ 为根式态射（布尔巴基《交换代数》第V章第2节第3目引理4）。因而 $f'$ 为根式态射，由（10.4.11）知 $f'$ 为满射。因各 $u_{\sigma(i)}$ 为单射，可知 $f''_i$ 为双射，故为同构。最后可知态射 $f'$ 有限，因为 $X'$ 普遍日本（7.8.3），故各 $u_{\sigma(i)}$ 均有限。于是 $p\circ f'=f\circ p$ 有限，而 $p$ 为满射、$f$ 分离，故 $f$ 固有（II，5.4.3）且拟有限，从而有限（8.11.1）。
+
+\OrigPage{355}（ii）依（8.1.2，a）的方法应用（8.10.5，i），可限于 $S$ 为局部概形的情形。因而此处用不到（i）证明开头的各项归约。沿用相同记号，得到交换图（10.4.12.1），其中 $X$ 为有限型 $S$-预概形，$p$ 有限，$f'$ 为同构，而典范同态 $\mathcal O_X\to p_*(\mathcal O_{X'})$ 为单射。我们将在第六章关于预概形按等价关系取商的理论中证明，在这些条件下 $f$ 自身也是同构（读者可验证，第六章的等价关系理论不会用到（10.4.12））。\nobreak\footnote{\textbf{译注。}这是作者对计划中第六章的前引。库中所收正式出版的 EGA 分册不含该章，故保留原论证止处。}
+
+\noindent\textbf{推论（10.4.13）}\quad 设 $k$ 为域，$X$ 为 $k$ 上的代数预概形。则 $X$ 的每个根式 $k$-自态射 $f$ 均有限且为双射，因而为普遍同胚。若还假设 $X$ 约化且 $f$ 双有理（例如 $k$ 的特征为零时，双有理条件自动成立），则 $f$ 是 $k$-自同构。
+
+\noindent\textbf{注（10.4.14）}\quad （i）在（10.4.12）和（10.4.13）的第二个结论中不能删去 $X$ 约化的假设。可取对应于（0，18.2.3）所定义的环 $D_B(L)=A$ 的增广 $D_B(L)\to B$ 的 $B$-自态射作为例子，此处将 $B$ 与 $A$ 的一个子环等同。
+
+（ii）设 $X$ 为诺特预概形。我们不知道 $X$ 的每个根式自态射 $f$ 是否必然是满射且有限。若假设 $f$ 为满射，并且 $X$ 是日本预概形，则（10.4.12）的论证表明 $f$ 有限。若还假设 $X$ 约化且 $f$ 双有理，例如 $X$ 的每个极大点 $x$ 的剩余域 $k(x)$ 都完美，则同一论证表明 $f$ 是自同构。
+
+（iii）可以举出非诺特整仿射概形上并非满射的根式自态射的例子。设 $k$ 为环，$A=k[(T_\lambda)_{\lambda\in L}]$ 为多项式环，其中 $L$ 为可数无穷集。令 $\mathfrak I$ 为 $A$ 中由子族 $(T_\lambda)_{\lambda\in H}$ 生成的理想，其中 $L-H$ 为无穷集且 $H\ne\varnothing$。注意 $A/\mathfrak I$ 同构于 $k[(T_\lambda)_{\lambda\in L-H}]$，所以同构于 $A$。考虑复合环自同态
+\[
+ A\xrightarrow{p}A/\mathfrak I\xrightarrow{u}A
+\]
+其中 $p$ 为典范投影，$u$ 为同构。与这个复合环自同态对应的 $\operatorname{Spec}(A)$ 的自态射就是所求的例子，它的像是 $\mathfrak I$ 所定义的 $\operatorname{Spec}(A)$ 的闭子预概形。\nobreak\footnote{\textbf{译注。}作者的代数构造容许任意环 $k$。要得到本段开头所说的整仿射概形，取 $k$ 为整环，例如一个域即可。}
+
+\Corr{32}{IV，11.3.14}第141页第7行，在“设”（\textit{Soient}）之前插入“（i）”。在第141页第9行之后增入下文。
+
+（ii）反之，设 $f:X\to Y$ 为平坦态射。若 $X$ 在点 $x$ 处单支（相应地，几何单支），则 $Y$ 在 $y=f(x)$ 处单支（相应地，几何单支）。
+
+在第141页第10行行首插入“（i）”。在第141页第20行之后增入下文。
+
+（ii）注意，若 $Y_1=Y_{\mathrm{red}}$，则 $X_1=X\times_Y Y_1$ 的底空间即 $X$ 的底空间，而由 $f$ 基变换得到的 $f_1:X_1\to Y_1$ 平坦。故可设 $Y=\operatorname{Spec}(A)$，其中 $A$ 为约化局部环，$y$ 为闭点。置 $B=\mathcal O_{X,x}$。依假设 $B_{\mathrm{red}}$ 单支，故 $\operatorname{Spec}(B)$ 只有一个极大点，由平坦性（2.3.4）可推出\OrigPage{356}$\operatorname{Spec}(A)$ 亦然。由于 $A$ 约化，可知 $A$ 为整环。以 $K$ 为 $A$ 的分式域，$A'$ 为 $A$ 的整闭包。由平坦性，$B\otimes_A A'$ 可视为 $B\otimes_A K$ 中包含 $B$ 的子环，又因 $A$ 的非零元素依平坦性均为 $B$-正则元，$B\otimes_A K$ 可视为 $B$ 的全分式环 $R$ 的子环。为证 $A$ 单支，只须证 $A'$ 不可能有两个不同的极大理想（它们必位于 $y$ 之上，见布尔巴基《交换代数》第V章第2节第1目命题1）。否则，$B'=B\otimes_A A'$ 将有两个位于 $x$ 之上的不同素理想（I，3.4.7），故只须证这不可能。
+
+令 $\mathfrak N$ 为 $B$ 的幂零根，$S$ 为 $B$ 的正则元集，则 $R=S^{-1}B$，且 $S^{-1}\mathfrak N=R\mathfrak N$ 为 $R$ 的幂零根。因此
+\[
+ R/R\mathfrak N=S^{-1}B/S^{-1}\mathfrak N=S^{-1}(B/\mathfrak N)
+\]
+包含于局部整环 $B/\mathfrak N=B_{\mathrm{red}}$ 的分式域 $L$。故 $B'_{\mathrm{red}}=B'/(B'\cap R\mathfrak N)$ 亦包含于 $L$，且整于 $B_{\mathrm{red}}$。依假设，包含于 $B_{\mathrm{red}}$ 的整闭包中的 $B'_{\mathrm{red}}$ 是局部环，故 $B'$ 也是局部环，断言得证。再设 $B$ 几何单支。$B'_{\mathrm{red}}$ 的剩余域包含于 $B_{\mathrm{red}}$ 的整闭包的剩余域，故是 $B$ 的剩余域 $k(x)$ 的纯不可分扩张。现在注意，$B'_{\mathrm{red}}$ 的剩余域也是 $B'=B\otimes_A A'$ 的剩余域，故等于 $k(x)\otimes_{k(y)}k'$，其中 $k'$ 是 $A'$ 的剩余域。由（2.6.1），$k'$ 是 $k(y)$ 的纯不可分扩张，故 $A$ 也几何单支。\nobreak\footnote{\textbf{译者校记。}增补原印第356页把剩余域直接等同于张量积。通常要取该张量积的约化。具体地，$k(x)\otimes_{k(y)}k'$ 是 $B'/\mathfrak m_x B'$ 的商，二者间的核是幂零元组成的理想，因为 $A'$ 整于 $A$ 且在 $y$ 上只有一个点。该张量积只有一个素理想，剩余域纯不可分于 $k(x)$。因此到 $k(x)$ 的代数闭包的 $k(x)$-代数同态只有一个，亦即 $k'$ 到该代数闭包的 $k(y)$-嵌入只有一个，仍得所断结论。}
+
+\Corr{33}{IV，12.1.2}（i）所举的例子不正确，所考虑的态射是开的。下面构造一个平坦态射 $f:X\to Y$，其在 $X$ 的一个不可约分支上的限制不是开态射。令 $Z=\operatorname{Spec}(\mathbf C[U,V])$ 为复数域上的仿射平面，把 $Z$ 的两个不同闭点 $a,b$ 粘为一点，得到概形 $Y$。有 $Y=\operatorname{Spec}(B)$，其中 $B$ 是 $\mathbf C[U,V]$ 的子环，由在 $a,b$ 两点取值相同的多项式组成（$Z$ 的闭点集认作 $\mathbf C$）。\nobreak\footnote{\textbf{译注。}此处照原印第356页。由 $Z=\operatorname{Spec}(\mathbf C[U,V])$，应读作 $\mathbf C^2$，第三分册相应译文已据此改读。}显然 $B$ 是 $\mathbf C[U,V]$ 的一个余维为 $1$ 的 $\mathbf C$-向量子空间，故 $\mathbf C[U,V]$ 是有限型 $B$-模，从而态射 $Z\to Y$ 有限。若 $c$ 是将 $a,b$ 粘合所得的 $Y$ 的点，则 $c$ 的原像为 $\{a,b\}$。现取 $Z$ 的两个副本 $Z_1,Z_2$，令 $a_i,b_i$ 分别为 $Z_i$ 中与 $a,b$ 对应的点（$i=1,2$）。把 $a_1$ 与 $b_2$ 粘合、$b_1$ 与 $a_2$ 粘合，得到概形 $X$（参见（6.5.5，ii））。容易看出（同处），所得态射 $X\to Y$ 平坦且有限（甚至是平展的），且 $Z_1,Z_2$ 可等同于 $X$ 的两个不可约分支。然而若 $D$ 是 $Z_1$ 中经过 $a_1$ 而不经过 $b_1$ 的直线，则 $Z_1$ 的开集 $Z_1-D$ 在 $Y$ 中的像 $V$ 含 $b_1$ 的像，即点 $c$，却不含 $D$ 的泛点的像。因此 $V$ 不是 $c$ 的邻域。
+
+\Corr{34}{IV，13.2}第190页倒数第5行，在标题中将“等维”改为“局部等维”。同样，在（IV，13.2.2）第191页第4行，将两处“等维”均改为“局部等维”。
+
+\OrigPage{357}第191页第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\mathrm{IV}}$，14.1.3），则称 $f$ 等维。”第194页倒数第6行，将“等维”改为“局部等维”。
+
+\Corr{35}{IV，13.3}第94页倒数第4行，在标题中将“等维”改为“局部等维”。\nobreak\footnote{\textbf{译者校记。}清单原印作第94页，实为第三分册第194页，见该页末（13.3.1）前的小节题。}在（IV，13.3.2）第196页倒数第6行，将两处“等维”均改为“局部等维”。第196页倒数第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\mathrm{IV}}$，14.1.3），则称 $f$ 等维。”在（IV，13.3.7）第198页第14行，将“等维”改为“局部等维”。在（IV，13.3.9）第198页倒数第3行，将“等维性”改为“局部等维性”。第199页第10、12、20和24行，将“等维”改为“局部等维”。
+
+\Corr{36}{第14节导言}第199页倒数第6行，将“等维”改为“局部等维”。
+
+\Corr{37}{IV，14.4.1}第209页倒数第5行，将“局部有限型”改为“局部有限表示”。（IV，14.4.1）原来的陈述即使在 $f:X\to Y$ 为闭浸入、$X$ 只含 $Y$ 的一个（闭）点 $y$、且 $\mathcal O_{Y,y}$ 为域时也不正确。确有环 $A$ 使 $Y=\operatorname{Spec}(A)$ 紧、无孤立点且全不连通，$A$ 的每一素理想 $\mathfrak p$ 都极大，且 $A_{\mathfrak p}$ 为域（布尔巴基《交换代数》第II章第4节习题16、17）。显然闭浸入 $\{y\}\to Y$ 不是开态射，但满足（IV，14.4.1）的条件 b）和 $\mathrm b'$）。
+
+\Corr{38}{IV，14.4.1.3}第211页第14行，将“局部拟有限且支配”改为“局部拟有限、局部有限表示且支配”。
+
+\Corr{39}{IV，14.4.2}第211页倒数第10行，将“局部有限型”改为“局部有限表示”。
+
+\Corr{40}{IV，14.4.3}第212页第18行，将“局部有限型”改为“局部有限表示”。
+
+\Corr{41}{IV，14.4.4}第212页倒数第15、16行，将“局部有限型”改为“局部有限表示”。倒数第10、11行，将“等维”改为“局部等维”。
+
+\Corr{42}{IV，14.4.8}在第214页第1行之后增入下文。
+
+若 $Y$ 的不可约分支族还局部有限，则这两个条件与下列各条件等价。
+
+\Corr{43}{IV，14.4.10}第215页第15行，将“任意的”改为“其不可约分支族局部有限的”。第215页第16行，将“有限型”改为“有限表示”。\nobreak\footnote{\textbf{译注。}第三分册原印第215页第16行的“局部”不在替换范围内，故改后全句所说的是局部有限表示态射。}
+
+\Corr{44}{IV，15.5.6.1}在第234页倒数第15行第一句之后增入下文。
+
+可以只考虑 $X$ 中每个不可约闭子集都恰有一个泛点的情形。事实上，在相反情形下考虑空间 $Y=X/R$，\OrigPage{358}它是 $X$ 关于等价关系 $\overline{\{x\}}=\overline{\{x'\}}$ 的商空间。由定义，$X$ 的每个开集关于 $R$ 都是饱和的，故 $X$ 的拓扑乃是 $Y$ 的拓扑在典范映射 $\pi:X\to X/R$ 下的原像。$X$ 的稠密开集形如 $\pi^{-1}(U)$，其中 $U$ 为 $Y$ 的稠密开集。因而 $X$ 的无处稠密闭集 $Z$ 形如 $\pi^{-1}(S)$，其中 $S=\pi(Z)$ 为 $Y$ 中的无处稠密闭集。$X\setminus Z$ 连通等价于 $Y\setminus S$ 连通。同样，$\pi(T_x)$ 是 $\pi(x)$ 的泛化集，而 $T_x\setminus\{x\}$ 连通等价于 $\pi(T_x)\setminus\{\pi(x)\}$ 连通。最后，按构造 $Y$ 为局部诺特的柯尔莫哥洛夫空间，因而它的每个闭子集都只有一个泛点。由此可见，对 $X$ 或对 $Y$ 证明引理是等价的，因此可设 $X$ 的每个不可约闭子集有唯一泛点。\par
+\noindent\textit{译者校记。}增补末段的“每个闭子集”应限于非空不可约闭子集。更实质的问题是，删去 $x$ 未必删去它的整个等价类。取四点空间 $X=\{a,b,u,v\}$，开集恰为 $\varnothing,\{a\},\{b\},\{a,b\},X$。这是连通诺特空间，非空不可约闭集 $\{u,v\}$、$\{a,u,v\}$、$\{b,u,v\}$ 各有泛点。令 $Z=\{u,v\}$，它是无处稠密闭集。$T_u=T_v=X$，删去 $u$ 或 $v$ 后仍连通，但 $X\setminus Z=\{a,b\}$ 离散不连通。因此上述等价性及不加分离条件的原引理均有反例。第三分册在该增补之后的原证适用于每个不可约闭集有唯一泛点的情形。预概形的底空间具此性质，所以对（15.5.6）的应用成立。\par
+% END B30.tex
+
+% BEGIN B45.tex
+\Corr{45}{IV，15.6.1}第236页倒数第18行，删去“局部诺特”（证明中没有用到这一假设）。
+
+\Corr{46}{IV，15.6.3}第237页第11行，将“设对每个 $y\in Y$”改读为“设 $f$ 局部有限表示，且对每个 $y\in Y$”。将证明（第237页第14至24行）换成下面的证明。
+
+由（1.10.3），只须证明对每个 $x\in X_y^0$ 和 $y$ 的每个泛化 $y'$，存在 $x$ 的一个泛化 $x'$，使得 $f(x')=y'$。而由（15.6.2），取 $X_{y'}^0$ 的泛点为 $x'$ 即可。
+
+\Corr{47}{IV，15.6.7}第241页第2行，在“诺特”之后加上“或（15.6.6，iii）的条件 $\beta$）成立”。在第241页第9行之后增入下文。
+
+当（15.6.6，iii）的条件 $\beta$）成立时，由（15.6.6，ii）得 a）推出 b$'$），由（15.6.6，iii）得 b$'$）推出 a）。
+
+\Corr{48}{IV，20.1.5、20.1.6、20.1.7}依次在第228页第13行、第17行和倒数第13行，删去“严格”（\emph{strictement}）。
+
+\Corr{49}{IV，20.2.13}在第236页第6行之后增入下文。
+
+特别地，若 $X$ 约化且只有有限个不可约分支，则（IV，20.1.5）所定义的无挠 $\mathcal O_X$-模的概念与（I，7.4.1）中的概念一致。
+
+\Corr{50}{IV，20.2.14}第236页第18行和第25行，删去“严格”（\emph{strictement}）。
+
+\Corr{51}{IV，20.6.2}第252页倒数第13行，删去“严格”（\emph{strictement}）。
+
+\Corr{52}{IV，20.6.4}第253页第23行和第22行，删去“严格”（\emph{strictement}）。\footnote{\textbf{译者校记。}清单原印作“第23行和第22行”。核第253页，从命题首行数起，两处“严格”实在第2行（陈述）和第22行（证明），第23行不含此词。}
+
+\Corr{53}{IV，21.4}在第267页第23行之后加入下文。
+
+下面的命题和它的推论是 M. Raynaud 向我们指出的。
+
+\medskip\noindent\textbf{命题（21.4.9）}\quad
+设 $X,Y$ 为两个局部诺特预概形，$f:X\to Y$ 为忠实平坦态射。另设 $f$ 拟紧，或 $f$ 为开态射。要使 $X$ 上的除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D$ 是 $Y$ 上的除子，充要条件是对每个满足 $\operatorname{prof}(\mathcal O_{Y,y})\le 1$ 的 $y\in Y$，令
+\[
+ Y_1=\operatorname{Spec}(\mathcal O_{Y,y}),\qquad
+ X_1=X\times_Y Y_1,\qquad
+ f_1=f_{(Y_1)}:X_1\to Y_1,
+\]
+则 $D'$ 在 $X_1$ 上的逆像 $D'_1$ 具有 $f_1^*(D_1)$ 的形式，其中 $D_1\in\operatorname{Div}(Y_1)$。
+
+\OrigPage{359}由于所考虑的态射全都平坦，条件的必要性由除子逆像的传递性（21.4.4）显然可见。对 $Y$ 的每个开集 $U$，以 $f_U$ 表示 $f$ 的限制 $f^{-1}(U)\to U$。由（21.4.8），映射
+\[
+ \operatorname{Div}(U)\longrightarrow\operatorname{Div}(f^{-1}(U)),\qquad
+ D_U\longmapsto f_U^*(D_U)
+\]
+是单射。因而，若 $U_1,U_2$ 是 $Y$ 的两个开集，且
+\[
+ D'|_{f^{-1}(U_1)}=f_{U_1}^*(D_1),\qquad
+ D'|_{f^{-1}(U_2)}=f_{U_2}^*(D_2),
+\]
+则必有 $D_1|_{U_1\cap U_2}=D_2|_{U_1\cap U_2}$。这立即表明，存在一个最大的开集 $U\subset Y$，使得 $D'|_{f^{-1}(U)}=f_U^*(D_U)$，其中 $D_U\in\operatorname{Div}(U)$。要证 $U=Y$。反设不然，取 $Y-U$ 的一个极大点 $y$。我们将证明，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\in\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$，这就与 $U$ 的极大性矛盾。
+
+\noindent\emph{I）$f$ 拟紧的情形。}
+依照（8.1.2，a）的方法，利用 $f$ 的拟紧性和（20.3.8），问题就归结为在命题的记号下（但暂不对 $\operatorname{prof}(\mathcal O_{Y,y})$ 作任何限制）证明 $D'_1$ 具有 $f_1^*(D_1)$ 的形式。若 $\operatorname{prof}(\mathcal O_{Y,y})\le 1$，这正是题设。故设 $\operatorname{prof}(\mathcal O_{Y,y})\ge 2$。由于 $y$ 是 $Y-U$ 的极大点，$Y_1$ 的开集 $W=Y_1\cap U$ 等于 $Y_1-\{y\}$，于是只须考虑 $Y=Y_1$、$U=Y-\{y\}$ 的情形。由假设，存在除子 $D_U\in\operatorname{Div}(U)$，使得 $f_U^*(D_U)=D'|_{f^{-1}(U)}$。这个 $D_U$ 是偶对 $(\mathcal L_U,s)$ 的等价类，其中 $\mathcal L_U$ 是可逆 $\mathcal O_U$-模，$s$ 是 $\mathcal L_U$ 在 $U$ 上的正则亚纯截面（21.2.11）。因而由（21.4.1），$D'|_{f^{-1}(U)}$ 是偶对 $(\mathcal L'_U,s')$ 的等价类，其中
+\[
+ \mathcal L'_U=f_U^*(\mathcal L_U),\qquad s'=s\circ f_U.
+\]
+以 $i:U\to Y$、$j:f^{-1}(U)\to X$ 表示典范单射，置 $\mathcal L=i_*(\mathcal L_U)$、$\mathcal L'=j_*(\mathcal L'_U)$。由于 $f$ 平坦，$f^*(\mathcal L)$ 典范同构于 $\mathcal L'$（2.3.1）。另一方面，仍由 $f$ 平坦，关系 $\operatorname{prof}(\mathcal O_{Y,y})\ge 2$ 蕴含对每个 $x\in f^{-1}(y)$ 均有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$（6.3.1）。
+
+现在 $D'$ 是偶对 $(\mathcal L'',s'')$ 的等价类，其中 $\mathcal L''$ 是可逆 $\mathcal O_X$-模，$s''$ 是 $\mathcal L''$ 在 $X$ 上的正则亚纯截面。因此 $\mathcal L'_U$ 同构于 $\mathcal L''|_{f^{-1}(U)}$。由以上所说以及（5.9.8）和（5.10.5），可知 $\mathcal L'$ 是同构于 $\mathcal L''$ 的可逆 $\mathcal O_X$-模。\footnote{\textbf{译者订正。}原印第359页本段依次作 $\mathcal O_{X'}$、$X'$、$\mathcal O_{X'}$。此处未另设 $X'$，且 $D'$ 是 $X$ 上的除子，$j$ 的目标为 $X$，故这三处均按 $X$ 读。}
+由于 $f$ 忠实平坦且拟紧，遂知 $\mathcal L$ 是可逆 $\mathcal O_Y$-模（2.5.2）。又因 $Y$ 是局部概形，$\mathcal L$ 便同构于 $\mathcal O_Y$。此外，因 $\operatorname{prof}(\mathcal O_{Y,y})\ge 1$，$U=Y-\{y\}$ 在 $Y$ 中概形稠密（20.2.13，iv），从而 $\mathcal L_U$ 在 $U$ 上的正则亚纯截面 $s$ 延拓为 $\mathcal L$ 在 $Y$ 上的正则亚纯截面 $s_0$（20.2.11）。于是 $(\mathcal L,s_0)$ 的等价类就是 $Y$ 上的一个除子 $D$。显然 $f^*(D)$ 和 $D'$ 在 $f^{-1}(U)=X-f^{-1}(y)$ 上诱导同一除子。但因对每个 $x\in f^{-1}(y)$ 都有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$，由（21.1.8）得 $D'=f^*(D)$。这就证明了这一情形的断言。
+
+\noindent\emph{II）$f$ 为开态射的情形。}
+所要证明的是，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\in\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$。因此一开始就可以假设 $Y$ 仿射。由于 $f$ 为开态射，当 $W$ 遍历 $X$ 的仿射开集时，各像 $f(W)$ 构成 $Y$ 的一个开覆盖。于是由 $Y$ 拟紧，存在拟紧开集 $T\subset X$，使得 $f(T)=Y$，且态射 $f|_T$ 拟紧（1.1.1）。自然，对 $X$ 的每个拟紧开集 $T_\alpha\supset T$，\OrigPage{360}都有 $f(T_\alpha)=Y$ 且 $f|_{T_\alpha}$ 拟紧。因而可以对 $f|_{T_\alpha}$ 应用 I）的结果，得到 $Y$ 上的除子 $D_\alpha$，使得
+\[
+ (f|_{T_\alpha})^*(D_\alpha)=D'|_{T_\alpha}.
+\]
+由平坦态射下除子逆像的传递性（21.4.4），还有 $(f|_T)^*(D_\alpha)=D'|_T$。由此可知，对两个不同的指标 $\alpha,\beta$，有 $(f|_T)^*(D_\alpha)=(f|_T)^*(D_\beta)$，故由（21.4.8）得 $D_\alpha=D_\beta$。若 $D$ 是各 $D_\alpha$ 的共同值，则对每个 $\alpha$ 都有 $f^*(D)|_{T_\alpha}=D'|_{T_\alpha}$，从而 $f^*(D)=D'$。证毕。
+
+\medskip\noindent\textbf{推论（21.4.10）}\quad
+设（21.4.9）的一般假设成立，另设 $Y$ 正规，且对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，纤维 $X_y=f^{-1}(y)$ 没有嵌入相伴素循环。要使 $X$ 上的除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D\in\operatorname{Div}(Y)$，充要条件是以下两条成立。
+
+\noindent $1^\circ$ 对 $Y$ 的每个极大点 $y$，$D'$ 在 $\operatorname{Div}(X_y)$ 中的逆像为零。
+
+\noindent $2^\circ$ 对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，存在一个整数 $n_y$，使得对 $X_y$ 的每个极大点 $x$，$D'$ 在 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像等于 $\operatorname{div}(t_y^{n_y})$，其中 $t_y$ 是离散赋值环 $\mathcal O_{Y,y}$ 的一个素元在同态 $\mathcal O_{Y,y}\to\mathcal O_{X,x}$ 下的像。
+
+应用判据（21.4.9）。在 $Y$ 的极大点 $y$ 处，由于 $\mathcal O_{Y,y}$ 是阿廷环，有 $\operatorname{Div}(Y_1)=0$，因而（21.4.10）的条件 $1^\circ$ 等价于（21.4.9）在这样的点处的判据。还要证明，条件 $1^\circ$ 和 $2^\circ$ 在满足 $\operatorname{prof}(\mathcal O_{Y,y})=1$ 的点 $y\in Y$ 处也蕴含（21.4.9）的条件。由于 $Y$ 正规，这些点也正是满足 $\dim(\mathcal O_{Y,y})=1$ 的点，亦即 $\mathcal O_{Y,y}$ 为离散赋值环的点（5.8.6）。故只须考虑 $Y=\operatorname{Spec}(\mathcal O_{Y,y})$ 的情形。若 $t$ 是 $\mathcal O_{Y,y}$ 的一个素元，则映射 $n\mapsto\operatorname{div}(t^n)$ 是 $\mathbf Z$ 到 $\operatorname{Div}(Y)$ 的同构。（21.4.9）的条件意谓对某个 $n\in\mathbf Z$ 有 $D'=\operatorname{div}(t^n\circ f)$。这立即表明该条件蕴含题述条件 $2^\circ$。
+
+反过来，设条件 $2^\circ$ 和条件 $1^\circ$ 成立。为简化记号，置 $n=n_y$，只须证明此时 $D'=\operatorname{div}(t^n\circ f)$。若 $\eta$ 是 $Y$ 的泛点，则由 $1^\circ$，$D'$ 和 $\operatorname{div}(t^n\circ f)$ 在 $X_\eta$ 的任一点处的芽都为零。同样，由条件 $2^\circ$，两者在 $X_y$ 的任一极大点处的芽相等。但若 $x\in X_y$ 不是极大点，由于 $X_y$ 没有嵌入相伴素循环，便有 $\operatorname{prof}(\mathcal O_{X_y,x})\ge 1$，因而由（6.3.1）又有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$。故由（21.1.8）得 $D'=\operatorname{div}(t^n\circ f)$。
+
+\medskip\noindent\textbf{推论（21.4.11）}\quad
+设（21.4.9）的一般假设成立，另设 $Y$ 正规，且对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，纤维 $X_y$ 都是整的。于是，要使除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D\in\operatorname{Div}(Y)$，充要条件是对 $Y$ 的每个极大点 $y$，$D'$ 在 $\operatorname{Div}(X_y)$ 中的逆像为零。
+
+只须验证（21.4.10）的条件 $2^\circ$ 此时自动成立。若 $\dim(\mathcal O_{Y,y})=1$ 且 $X_y$ 整，则在 $X_y$ 的唯一极大点 $x$ 处，由（6.1.3）有 $\dim(\mathcal O_{X,x})=1$。又因 $\mathcal O_{Y,y}$ 为正则环而 $\mathcal O_{X_y,x}$ 为域，$\mathcal O_{X,x}$ 是正则环（6.5.1），因而是离散赋值环。若 $t$ 是 $\mathcal O_{Y,y}$ 的一个素元，则它在 $\mathcal O_{X,x}$ 中的像 $t_y$ 是 $\mathcal O_{X,x}$ 的素元（0，17.3.3）。故 $D'$ 在 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像确实具有形式\OrigPage{361}$\operatorname{div}(t_y^n)$。因 $X_y$ 只有一个极大点，这正是（21.4.10）的条件 $2^\circ$。
+
+\medskip\noindent\textbf{注（21.4.12）}\quad
+若在（21.4.11）中只假设诸 $X_y$ 既约，则须在题述条件中再加上以下要求。当 $x$ 遍历 $X_y$ 的极大点全体时，$D'$ 在每一个 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像都具有 $\operatorname{div}((t'_x)^n)$ 的形式，其中 $t'_x$ 是 $\mathcal O_{X,x}$ 的一个素元，整数 $n$ 对所有这些点都相同。
+
+\medskip\Needspace{3\baselineskip}\noindent\textbf{推论（21.4.13）}\quad
+设（21.4.11）的条件成立。对每个可逆 $\mathcal O_X$-模 $\mathcal L$，若对 $Y$ 的每个极大点 $\eta$，逆像 $\mathcal L_\eta=\mathcal L\otimes_{\mathcal O_X}\mathcal O_{X_\eta}$ 都同构于 $\mathcal O_{X_\eta}$，则存在可逆 $\mathcal O_Y$-模 $\mathcal M$ 及从 $f^*(\mathcal M)$ 到 $\mathcal L$ 的同构。
+
+只须证明存在 $\mathcal L$ 在 $X$ 上的正则亚纯截面 $s$，使得与 $(\mathcal L,s)$ 对应的除子 $D'$ 满足以下条件。对 $Y$ 的每个极大点 $\eta$ 及其纤维 $X_\eta$ 的每一点 $x$，均有 $D'_x=0$。于是将（21.4.11）应用于 $D'$，结论就由（21.4.2）得出。
+
+注意，$\operatorname{Ass}(\mathcal O_X)$ 的点都位于 $Y$ 的极大点之上（3.3.1）。由于 $Y$ 既约且局部诺特，$Y$ 有一个稠密开集 $V$，它是一族两两不交的仿射开集之并，每个仿射开集恰含 $Y$ 的一个极大点，并且 $f^{-1}(V)$ 在 $X$ 中概形稠密（5.10.2）。故只须考虑 $Y$ 仿射且整的情形。对 $Y$ 的唯一极大点 $\eta$，由于此时 $X_\eta$ 整，$\operatorname{Ass}(\mathcal O_X)$ 只含一个点 $z$，即 $X$ 的泛点。\footnote{\textbf{译者存疑。}原印直接断言 $X_\eta$ 整。（21.4.11）只假设余维一处的纤维整。若 $Y=\operatorname{Spec} k$，$X$ 为 $Y$ 的两个副本之不交并，$f$ 为各分支上的恒等态射，则所有假设均满足而 $X_\eta$ 不整。此疑点涉及证明中的一步。下附译者补证。}
+设 $s_\eta$ 是 $\mathcal L_\eta$ 在 $X_\eta$ 上的截面，它在同构下对应于 $\mathcal O_{X_\eta}$ 的单位截面。取点 $x\in X_\eta$ 在 $X$ 中的一个仿射开邻域 $U$，并取 $\mathcal L$ 在 $U$ 上的截面 $s$，使它在 $x$ 处与 $s_\eta$ 有相同的芽。由于 $U$ 在 $X$ 中概形稠密（20.2.13，iv），$s$ 可等同于 $\mathcal L$ 在 $X$ 上唯一确定的正则亚纯截面。由（20.2.11）和（20.3.5）显然可知，$s$ 在 $X_\eta$ 上诱导一个 $\mathcal L_\eta$ 的正则亚纯截面，它等于 $s_\eta$，因而 $s$ 满足要求。\footnote{\textbf{译者订正。}原印第361页在给出 $s_\eta$ 和最后说明 $s$ 所诱导的截面时，两处都作“在 $X$ 上”（\emph{au-dessus de X}、\emph{sur X}）。因所说的模均为 $\mathcal L_\eta$，这两处按 $X_\eta$ 读。}
+
+\medskip
+\noindent\textbf{译者补证（21.4.13）}\quad
+为每个极大点 $\eta$ 固定上述平凡化给出的截面 $s_\eta$。局部诺特正规预概形 $Y$ 的不可约分支两两不交且局部有限，故可用整仿射开集 $V=\operatorname{Spec}A$ 覆盖 $Y$。记 $K$ 为 $A$ 的分式域，$\eta$ 为 $V$ 的泛点。在 $f^{-1}(V)$ 中取使 $\mathcal L$ 平凡的非空仿射开集 $W=\operatorname{Spec}B$。由平坦性，$A$ 的非零元在 $B$ 中均为非零因子。在所选的基下，$s_\eta$ 在 $W_\eta$ 上由 $(B\otimes_A K)^\times$ 的一个元 $b/a$ 表示，其中 $b\in B$，$0\ne a\in A$。因 $B\to B\otimes_A K$ 单射且 $b$ 的像可逆，$b$ 也是 $B$ 的非零因子，故此分式给出 $W$ 上的正则亚纯截面。两个这样的开集相交时，相应的整仿射底开集有同一泛点。在交集的任一仿射开子集上，换到同一基并清去分母后，两个截面之差在泛纤维上为零，由平坦性所给的单射可知差为零。因此这些截面粘合成 $X$ 上的正则亚纯截面 $s$。在每个 $x\in X_\eta$ 处，$\mathcal O_{X,x}=\mathcal O_{X_\eta,x}$，故 $s$ 在该点是局部生成元，所定除子满足 $D'_x=0$。余下即如原证。
+
+\par\smallskip
+\begingroup\centering\small
+\noindent
+\rule{.88\linewidth}{.4pt}\\[3pt]
+1967年\quad 法国大学出版社印刷厂\quad 旺多姆（法国）\\
+出版编号 $29\,470$\qquad 法国印制\qquad 印刷编号 $20\,298$\par
+\endgroup\nobreak\noindent\hfill{\small 46}\par
+% END B45.tex
+\endgroup
+\end{document}

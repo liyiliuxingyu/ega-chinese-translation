@@ -1,0 +1,102 @@
+\Corr{45}{IV，15.6.1}第236页倒数第18行，删去“局部诺特”（证明中没有用到这一假设）。
+
+\Corr{46}{IV，15.6.3}第237页第11行，将“设对每个 $y\in Y$”改读为“设 $f$ 局部有限表示，且对每个 $y\in Y$”。将证明（第237页第14至24行）换成下面的证明。
+
+由（1.10.3），只须证明对每个 $x\in X_y^0$ 和 $y$ 的每个泛化 $y'$，存在 $x$ 的一个泛化 $x'$，使得 $f(x')=y'$。而由（15.6.2），取 $X_{y'}^0$ 的泛点为 $x'$ 即可。
+
+\Corr{47}{IV，15.6.7}第241页第2行，在“诺特”之后加上“或（15.6.6，iii）的条件 $\beta$）成立”。在第241页第9行之后增入下文。
+
+当（15.6.6，iii）的条件 $\beta$）成立时，由（15.6.6，ii）得 a）推出 b$'$），由（15.6.6，iii）得 b$'$）推出 a）。
+
+\Corr{48}{IV，20.1.5、20.1.6、20.1.7}依次在第228页第13行、第17行和倒数第13行，删去“严格”（\emph{strictement}）。
+
+\Corr{49}{IV，20.2.13}在第236页第6行之后增入下文。
+
+特别地，若 $X$ 约化且只有有限个不可约分支，则（IV，20.1.5）所定义的无挠 $\mathcal O_X$-模的概念与（I，7.4.1）中的概念一致。
+
+\Corr{50}{IV，20.2.14}第236页第18行和第25行，删去“严格”（\emph{strictement}）。
+
+\Corr{51}{IV，20.6.2}第252页倒数第13行，删去“严格”（\emph{strictement}）。
+
+\Corr{52}{IV，20.6.4}第253页第23行和第22行，删去“严格”（\emph{strictement}）。\footnote{\textbf{译者校记。}清单原印作“第23行和第22行”。核第253页，从命题首行数起，两处“严格”实在第2行（陈述）和第22行（证明），第23行不含此词。}
+
+\Corr{53}{IV，21.4}在第267页第23行之后加入下文。
+
+下面的命题和它的推论是 M. Raynaud 向我们指出的。
+
+\medskip\noindent\textbf{命题（21.4.9）}\quad
+设 $X,Y$ 为两个局部诺特预概形，$f:X\to Y$ 为忠实平坦态射。另设 $f$ 拟紧，或 $f$ 为开态射。要使 $X$ 上的除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D$ 是 $Y$ 上的除子，充要条件是对每个满足 $\operatorname{prof}(\mathcal O_{Y,y})\le 1$ 的 $y\in Y$，令
+\[
+ Y_1=\operatorname{Spec}(\mathcal O_{Y,y}),\qquad
+ X_1=X\times_Y Y_1,\qquad
+ f_1=f_{(Y_1)}:X_1\to Y_1,
+\]
+则 $D'$ 在 $X_1$ 上的逆像 $D'_1$ 具有 $f_1^*(D_1)$ 的形式，其中 $D_1\in\operatorname{Div}(Y_1)$。
+
+\OrigPage{359}由于所考虑的态射全都平坦，条件的必要性由除子逆像的传递性（21.4.4）显然可见。对 $Y$ 的每个开集 $U$，以 $f_U$ 表示 $f$ 的限制 $f^{-1}(U)\to U$。由（21.4.8），映射
+\[
+ \operatorname{Div}(U)\longrightarrow\operatorname{Div}(f^{-1}(U)),\qquad
+ D_U\longmapsto f_U^*(D_U)
+\]
+是单射。因而，若 $U_1,U_2$ 是 $Y$ 的两个开集，且
+\[
+ D'|_{f^{-1}(U_1)}=f_{U_1}^*(D_1),\qquad
+ D'|_{f^{-1}(U_2)}=f_{U_2}^*(D_2),
+\]
+则必有 $D_1|_{U_1\cap U_2}=D_2|_{U_1\cap U_2}$。这立即表明，存在一个最大的开集 $U\subset Y$，使得 $D'|_{f^{-1}(U)}=f_U^*(D_U)$，其中 $D_U\in\operatorname{Div}(U)$。要证 $U=Y$。反设不然，取 $Y-U$ 的一个极大点 $y$。我们将证明，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\in\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$，这就与 $U$ 的极大性矛盾。
+
+\noindent\emph{I）$f$ 拟紧的情形。}
+依照（8.1.2，a）的方法，利用 $f$ 的拟紧性和（20.3.8），问题就归结为在命题的记号下（但暂不对 $\operatorname{prof}(\mathcal O_{Y,y})$ 作任何限制）证明 $D'_1$ 具有 $f_1^*(D_1)$ 的形式。若 $\operatorname{prof}(\mathcal O_{Y,y})\le 1$，这正是题设。故设 $\operatorname{prof}(\mathcal O_{Y,y})\ge 2$。由于 $y$ 是 $Y-U$ 的极大点，$Y_1$ 的开集 $W=Y_1\cap U$ 等于 $Y_1-\{y\}$，于是只须考虑 $Y=Y_1$、$U=Y-\{y\}$ 的情形。由假设，存在除子 $D_U\in\operatorname{Div}(U)$，使得 $f_U^*(D_U)=D'|_{f^{-1}(U)}$。这个 $D_U$ 是偶对 $(\mathcal L_U,s)$ 的等价类，其中 $\mathcal L_U$ 是可逆 $\mathcal O_U$-模，$s$ 是 $\mathcal L_U$ 在 $U$ 上的正则亚纯截面（21.2.11）。因而由（21.4.1），$D'|_{f^{-1}(U)}$ 是偶对 $(\mathcal L'_U,s')$ 的等价类，其中
+\[
+ \mathcal L'_U=f_U^*(\mathcal L_U),\qquad s'=s\circ f_U.
+\]
+以 $i:U\to Y$、$j:f^{-1}(U)\to X$ 表示典范单射，置 $\mathcal L=i_*(\mathcal L_U)$、$\mathcal L'=j_*(\mathcal L'_U)$。由于 $f$ 平坦，$f^*(\mathcal L)$ 典范同构于 $\mathcal L'$（2.3.1）。另一方面，仍由 $f$ 平坦，关系 $\operatorname{prof}(\mathcal O_{Y,y})\ge 2$ 蕴含对每个 $x\in f^{-1}(y)$ 均有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$（6.3.1）。
+
+现在 $D'$ 是偶对 $(\mathcal L'',s'')$ 的等价类，其中 $\mathcal L''$ 是可逆 $\mathcal O_X$-模，$s''$ 是 $\mathcal L''$ 在 $X$ 上的正则亚纯截面。因此 $\mathcal L'_U$ 同构于 $\mathcal L''|_{f^{-1}(U)}$。由以上所说以及（5.9.8）和（5.10.5），可知 $\mathcal L'$ 是同构于 $\mathcal L''$ 的可逆 $\mathcal O_X$-模。\footnote{\textbf{译者订正。}原印第359页本段依次作 $\mathcal O_{X'}$、$X'$、$\mathcal O_{X'}$。此处未另设 $X'$，且 $D'$ 是 $X$ 上的除子，$j$ 的目标为 $X$，故这三处均按 $X$ 读。}
+由于 $f$ 忠实平坦且拟紧，遂知 $\mathcal L$ 是可逆 $\mathcal O_Y$-模（2.5.2）。又因 $Y$ 是局部概形，$\mathcal L$ 便同构于 $\mathcal O_Y$。此外，因 $\operatorname{prof}(\mathcal O_{Y,y})\ge 1$，$U=Y-\{y\}$ 在 $Y$ 中概形稠密（20.2.13，iv），从而 $\mathcal L_U$ 在 $U$ 上的正则亚纯截面 $s$ 延拓为 $\mathcal L$ 在 $Y$ 上的正则亚纯截面 $s_0$（20.2.11）。于是 $(\mathcal L,s_0)$ 的等价类就是 $Y$ 上的一个除子 $D$。显然 $f^*(D)$ 和 $D'$ 在 $f^{-1}(U)=X-f^{-1}(y)$ 上诱导同一除子。但因对每个 $x\in f^{-1}(y)$ 都有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$，由（21.1.8）得 $D'=f^*(D)$。这就证明了这一情形的断言。
+
+\noindent\emph{II）$f$ 为开态射的情形。}
+所要证明的是，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\in\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$。因此一开始就可以假设 $Y$ 仿射。由于 $f$ 为开态射，当 $W$ 遍历 $X$ 的仿射开集时，各像 $f(W)$ 构成 $Y$ 的一个开覆盖。于是由 $Y$ 拟紧，存在拟紧开集 $T\subset X$，使得 $f(T)=Y$，且态射 $f|_T$ 拟紧（1.1.1）。自然，对 $X$ 的每个拟紧开集 $T_\alpha\supset T$，\OrigPage{360}都有 $f(T_\alpha)=Y$ 且 $f|_{T_\alpha}$ 拟紧。因而可以对 $f|_{T_\alpha}$ 应用 I）的结果，得到 $Y$ 上的除子 $D_\alpha$，使得
+\[
+ (f|_{T_\alpha})^*(D_\alpha)=D'|_{T_\alpha}.
+\]
+由平坦态射下除子逆像的传递性（21.4.4），还有 $(f|_T)^*(D_\alpha)=D'|_T$。由此可知，对两个不同的指标 $\alpha,\beta$，有 $(f|_T)^*(D_\alpha)=(f|_T)^*(D_\beta)$，故由（21.4.8）得 $D_\alpha=D_\beta$。若 $D$ 是各 $D_\alpha$ 的共同值，则对每个 $\alpha$ 都有 $f^*(D)|_{T_\alpha}=D'|_{T_\alpha}$，从而 $f^*(D)=D'$。证毕。
+
+\medskip\noindent\textbf{推论（21.4.10）}\quad
+设（21.4.9）的一般假设成立，另设 $Y$ 正规，且对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，纤维 $X_y=f^{-1}(y)$ 没有嵌入相伴素循环。要使 $X$ 上的除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D\in\operatorname{Div}(Y)$，充要条件是以下两条成立。
+
+\noindent $1^\circ$ 对 $Y$ 的每个极大点 $y$，$D'$ 在 $\operatorname{Div}(X_y)$ 中的逆像为零。
+
+\noindent $2^\circ$ 对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，存在一个整数 $n_y$，使得对 $X_y$ 的每个极大点 $x$，$D'$ 在 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像等于 $\operatorname{div}(t_y^{n_y})$，其中 $t_y$ 是离散赋值环 $\mathcal O_{Y,y}$ 的一个素元在同态 $\mathcal O_{Y,y}\to\mathcal O_{X,x}$ 下的像。
+
+应用判据（21.4.9）。在 $Y$ 的极大点 $y$ 处，由于 $\mathcal O_{Y,y}$ 是阿廷环，有 $\operatorname{Div}(Y_1)=0$，因而（21.4.10）的条件 $1^\circ$ 等价于（21.4.9）在这样的点处的判据。还要证明，条件 $1^\circ$ 和 $2^\circ$ 在满足 $\operatorname{prof}(\mathcal O_{Y,y})=1$ 的点 $y\in Y$ 处也蕴含（21.4.9）的条件。由于 $Y$ 正规，这些点也正是满足 $\dim(\mathcal O_{Y,y})=1$ 的点，亦即 $\mathcal O_{Y,y}$ 为离散赋值环的点（5.8.6）。故只须考虑 $Y=\operatorname{Spec}(\mathcal O_{Y,y})$ 的情形。若 $t$ 是 $\mathcal O_{Y,y}$ 的一个素元，则映射 $n\mapsto\operatorname{div}(t^n)$ 是 $\mathbf Z$ 到 $\operatorname{Div}(Y)$ 的同构。（21.4.9）的条件意谓对某个 $n\in\mathbf Z$ 有 $D'=\operatorname{div}(t^n\circ f)$。这立即表明该条件蕴含题述条件 $2^\circ$。
+
+反过来，设条件 $2^\circ$ 和条件 $1^\circ$ 成立。为简化记号，置 $n=n_y$，只须证明此时 $D'=\operatorname{div}(t^n\circ f)$。若 $\eta$ 是 $Y$ 的泛点，则由 $1^\circ$，$D'$ 和 $\operatorname{div}(t^n\circ f)$ 在 $X_\eta$ 的任一点处的芽都为零。同样，由条件 $2^\circ$，两者在 $X_y$ 的任一极大点处的芽相等。但若 $x\in X_y$ 不是极大点，由于 $X_y$ 没有嵌入相伴素循环，便有 $\operatorname{prof}(\mathcal O_{X_y,x})\ge 1$，因而由（6.3.1）又有 $\operatorname{prof}(\mathcal O_{X,x})\ge 2$。故由（21.1.8）得 $D'=\operatorname{div}(t^n\circ f)$。
+
+\medskip\noindent\textbf{推论（21.4.11）}\quad
+设（21.4.9）的一般假设成立，另设 $Y$ 正规，且对每个满足 $\dim(\mathcal O_{Y,y})=1$ 的 $y\in Y$，纤维 $X_y$ 都是整的。于是，要使除子 $D'$ 具有 $f^*(D)$ 的形式，其中 $D\in\operatorname{Div}(Y)$，充要条件是对 $Y$ 的每个极大点 $y$，$D'$ 在 $\operatorname{Div}(X_y)$ 中的逆像为零。
+
+只须验证（21.4.10）的条件 $2^\circ$ 此时自动成立。若 $\dim(\mathcal O_{Y,y})=1$ 且 $X_y$ 整，则在 $X_y$ 的唯一极大点 $x$ 处，由（6.1.3）有 $\dim(\mathcal O_{X,x})=1$。又因 $\mathcal O_{Y,y}$ 为正则环而 $\mathcal O_{X_y,x}$ 为域，$\mathcal O_{X,x}$ 是正则环（6.5.1），因而是离散赋值环。若 $t$ 是 $\mathcal O_{Y,y}$ 的一个素元，则它在 $\mathcal O_{X,x}$ 中的像 $t_y$ 是 $\mathcal O_{X,x}$ 的素元（0，17.3.3）。故 $D'$ 在 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像确实具有形式\OrigPage{361}$\operatorname{div}(t_y^n)$。因 $X_y$ 只有一个极大点，这正是（21.4.10）的条件 $2^\circ$。
+
+\medskip\noindent\textbf{注（21.4.12）}\quad
+若在（21.4.11）中只假设诸 $X_y$ 既约，则须在题述条件中再加上以下要求。当 $x$ 遍历 $X_y$ 的极大点全体时，$D'$ 在每一个 $\operatorname{Div}(\operatorname{Spec}(\mathcal O_{X,x}))$ 中的逆像都具有 $\operatorname{div}((t'_x)^n)$ 的形式，其中 $t'_x$ 是 $\mathcal O_{X,x}$ 的一个素元，整数 $n$ 对所有这些点都相同。
+
+\medskip\Needspace{3\baselineskip}\noindent\textbf{推论（21.4.13）}\quad
+设（21.4.11）的条件成立。对每个可逆 $\mathcal O_X$-模 $\mathcal L$，若对 $Y$ 的每个极大点 $\eta$，逆像 $\mathcal L_\eta=\mathcal L\otimes_{\mathcal O_X}\mathcal O_{X_\eta}$ 都同构于 $\mathcal O_{X_\eta}$，则存在可逆 $\mathcal O_Y$-模 $\mathcal M$ 及从 $f^*(\mathcal M)$ 到 $\mathcal L$ 的同构。
+
+只须证明存在 $\mathcal L$ 在 $X$ 上的正则亚纯截面 $s$，使得与 $(\mathcal L,s)$ 对应的除子 $D'$ 满足以下条件。对 $Y$ 的每个极大点 $\eta$ 及其纤维 $X_\eta$ 的每一点 $x$，均有 $D'_x=0$。于是将（21.4.11）应用于 $D'$，结论就由（21.4.2）得出。
+
+注意，$\operatorname{Ass}(\mathcal O_X)$ 的点都位于 $Y$ 的极大点之上（3.3.1）。由于 $Y$ 既约且局部诺特，$Y$ 有一个稠密开集 $V$，它是一族两两不交的仿射开集之并，每个仿射开集恰含 $Y$ 的一个极大点，并且 $f^{-1}(V)$ 在 $X$ 中概形稠密（5.10.2）。故只须考虑 $Y$ 仿射且整的情形。对 $Y$ 的唯一极大点 $\eta$，由于此时 $X_\eta$ 整，$\operatorname{Ass}(\mathcal O_X)$ 只含一个点 $z$，即 $X$ 的泛点。\footnote{\textbf{译者存疑。}原印直接断言 $X_\eta$ 整。（21.4.11）只假设余维一处的纤维整。若 $Y=\operatorname{Spec} k$，$X$ 为 $Y$ 的两个副本之不交并，$f$ 为各分支上的恒等态射，则所有假设均满足而 $X_\eta$ 不整。此疑点涉及证明中的一步。下附译者补证。}
+设 $s_\eta$ 是 $\mathcal L_\eta$ 在 $X_\eta$ 上的截面，它在同构下对应于 $\mathcal O_{X_\eta}$ 的单位截面。取点 $x\in X_\eta$ 在 $X$ 中的一个仿射开邻域 $U$，并取 $\mathcal L$ 在 $U$ 上的截面 $s$，使它在 $x$ 处与 $s_\eta$ 有相同的芽。由于 $U$ 在 $X$ 中概形稠密（20.2.13，iv），$s$ 可等同于 $\mathcal L$ 在 $X$ 上唯一确定的正则亚纯截面。由（20.2.11）和（20.3.5）显然可知，$s$ 在 $X_\eta$ 上诱导一个 $\mathcal L_\eta$ 的正则亚纯截面，它等于 $s_\eta$，因而 $s$ 满足要求。\footnote{\textbf{译者订正。}原印第361页在给出 $s_\eta$ 和最后说明 $s$ 所诱导的截面时，两处都作“在 $X$ 上”（\emph{au-dessus de X}、\emph{sur X}）。因所说的模均为 $\mathcal L_\eta$，这两处按 $X_\eta$ 读。}
+
+\medskip
+\noindent\textbf{译者补证（21.4.13）}\quad
+为每个极大点 $\eta$ 固定上述平凡化给出的截面 $s_\eta$。局部诺特正规预概形 $Y$ 的不可约分支两两不交且局部有限，故可用整仿射开集 $V=\operatorname{Spec}A$ 覆盖 $Y$。记 $K$ 为 $A$ 的分式域，$\eta$ 为 $V$ 的泛点。在 $f^{-1}(V)$ 中取使 $\mathcal L$ 平凡的非空仿射开集 $W=\operatorname{Spec}B$。由平坦性，$A$ 的非零元在 $B$ 中均为非零因子。在所选的基下，$s_\eta$ 在 $W_\eta$ 上由 $(B\otimes_A K)^\times$ 的一个元 $b/a$ 表示，其中 $b\in B$，$0\ne a\in A$。因 $B\to B\otimes_A K$ 单射且 $b$ 的像可逆，$b$ 也是 $B$ 的非零因子，故此分式给出 $W$ 上的正则亚纯截面。两个这样的开集相交时，相应的整仿射底开集有同一泛点。在交集的任一仿射开子集上，换到同一基并清去分母后，两个截面之差在泛纤维上为零，由平坦性所给的单射可知差为零。因此这些截面粘合成 $X$ 上的正则亚纯截面 $s$。在每个 $x\in X_\eta$ 处，$\mathcal O_{X,x}=\mathcal O_{X_\eta,x}$，故 $s$ 在该点是局部生成元，所定除子满足 $D'_x=0$。余下即如原证。
+
+\par\smallskip
+\begingroup\centering\small
+\noindent
+\rule{.88\linewidth}{.4pt}\\[3pt]
+1967年\quad 法国大学出版社印刷厂\quad 旺多姆（法国）\\
+出版编号 $29\,470$\qquad 法国印制\qquad 印刷编号 $20\,298$\par
+\endgroup\nobreak\noindent\hfill{\small 46}\par

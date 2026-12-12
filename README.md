@@ -1,11 +1,15 @@
-# 第80版中文译校稿
+# 《代数几何基础》中文译校稿
 
-最新正式连续译文开始第四章第四分册第21.15小节“相对除子”，完整收入节题及（21.15.1）至（21.15.3.3），定义相对除子层、相对正除子的有序群结构，并给出其与余维1横截正则闭浸入的典范等同。本版新增覆盖物理327–328页／原印329–330页。
+[第90版](current/EGA_v90/README.md) 收入第四卷第四分册原印第345至361页《勘误与增补（清单三）》及卷末印记。A 部共65组排印错误，B 部共53项正文修改，含证明、两幅交换图和原注。以前已随正文译出的增补仍保留在原处。本版另回校第一卷至导言末，补全第三卷第一分册（5.2.5）射影情形的证明。
 
-[合订本（2140页）](current/EGA_v80/main.pdf) · [可编辑合订本TeX](current/EGA_v80/single.tex) · [第21节导言至（21.15.3.3）累计单行本（105页）](current/EGA_v80/section21.pdf) · [单行本TeX](current/EGA_v80/section21.tex)
+| 读本 | PDF | 可编辑 TeX |
+|---|---|---|
+| 中文工作合订稿 | [2176 页](current/EGA_v90/main.pdf) | [single.tex](current/EGA_v90/single.tex) |
+| 第21节和第四卷第四分册书末资料 | [142 页](current/EGA_v90/section21.pdf) | [section21.tex](current/EGA_v90/section21.tex) |
+| 勘误与增补（清单三） | [21 页](current/EGA_v90/errata.pdf) | [errata.tex](current/EGA_v90/errata.tex) |
 
-[底本页表](current/EGA_v80/SOURCE_MAP.md) · [编号核对](current/EGA_v80/NUMBERING.md) · [逐页校勘](current/EGA_v80/COLLATION.md) · [未决表](current/EGA_v80/PENDING_ISSUES.md)
+[底本原件](archive_20261121/03_sources/) · [全库清点](current/EGA_v90/CORPUS.md) · [底本页表](current/EGA_v90/SOURCE_MAP.md) · [校勘记录](current/EGA_v90/COLLATION.md) · [编号核对](current/EGA_v90/NUMBERING.md) · [编译和检查](current/EGA_v90/README.md#编译和复核)
 
-卷末清单三未列出针对本单元的后出勘误；本单元没有译者改读或原稿缺文。下一处是物理328页／原印330页的命题（21.15.4）。
+**全套仍在译校。** 第四卷第四分册已至末页。下一处为第一卷文件第10页、原印第11页，第0章第1节“分式环”的（1.0.1）。全库13件底本中有重合见证，旧卷各项和第五卷手稿仍须逐页核对。
 
-在 `current/EGA_v80` 执行 `bash build.sh`，可从第79版合订源码、既有第21节正文与本版新增正文重建两套TeX并各编译三遍。
+[接续说明](CONTINUE_HERE.md) · [交接状态](current/EGA_v90/HANDOVER_STATE.json) · [未决事项](current/EGA_v90/PENDING_ISSUES.md) · [历版目录](current/) · [第89版](current/EGA_v89/) · [第80版](current/EGA_v80/)

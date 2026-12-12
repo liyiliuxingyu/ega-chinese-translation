@@ -1,0 +1,138 @@
+{
+  "edition": 90,
+  "formal_predecessor": 89,
+  "parent_remote_main": "9dc70232fa68c241c4468cc7447bdb74b67eba8d",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "pdf_reader_pages": [
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360
+    ],
+    "physical_pages_zero_based": [
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359
+    ],
+    "printed_pages": [
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361
+    ],
+    "end": "原印第361页印记和小字46，已到文件末页"
+  },
+  "completed": {
+    "description": "第四卷第四分册《勘误与增补（清单三）》全表及卷末印记。前版随文已收者不另计增量。另回校第一卷档案页至导言末，补译第三卷（5.2.5）射影情形证明。",
+    "A_groups": 65,
+    "B_items": 53,
+    "original_footnotes": 1,
+    "commutative_diagrams": 2,
+    "numbered_formulas": 4,
+    "numbered_diagrams": 1,
+    "prior_groups_corrected_in_text": 14
+  },
+  "other_sources": [
+    {
+      "file": "archive_20261121/03_sources/EGAI.pdf",
+      "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+      "reader_range": [
+        1,
+        8
+      ],
+      "blank_after": 9
+    },
+    {
+      "file": "archive_20261121/03_sources/EGAIII.1.pdf",
+      "sha256": "50aa0f675c08217fe7c97b00f0610fea719acff4c828a25401e5c72d9ce793d4",
+      "reader_page": 150,
+      "printed_page": 153
+    }
+  ],
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 10,
+    "physical_page_zero_based": 9,
+    "printed_page": 11,
+    "description": "第0章《预备知识》§1 分式环，1.0 环与代数，自（1.0.1）回校补译。文件第9页为空白。"
+  },
+  "outputs": {
+    "main": {
+      "pages": 2176,
+      "errata_reader_pages": [
+        1878,
+        1898
+      ],
+      "tex_sha256": "e151b10b9402458b265d3392216ab3ce5235a0f2f2cec0fbfeb26520ecb0de30",
+      "pdf_sha256": "872c0a53f2de19e5c790dea3bf710f3a3e55b4be090f102f47c1ac740d0bcd63"
+    },
+    "section21": {
+      "pages": 142,
+      "errata_reader_pages": [
+        122,
+        142
+      ],
+      "tex_sha256": "7a0870688e35cdf7286490bbd767ff541f820068c7869c5f210f9b23f10166d9",
+      "pdf_sha256": "e9f52138bff0f87190d2af2194acafcdcc31be2c559e721832dee20614642f72"
+    },
+    "errata": {
+      "pages": 21,
+      "errata_reader_pages": [
+        1,
+        21
+      ],
+      "tex_sha256": "6432d50a19eecf27ce4c51ed089162cadbf23435aa78a2b9e07a55f500ef338c",
+      "pdf_sha256": "7150fb66ee442f7edd50a78c26e212f603b5741e9b9a4a04da851b3e6654ef2c"
+    }
+  },
+  "unpublished_later_draft": null,
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "corpus": "CORPUS.json",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "source_numbering": "source-numbering.json"
+}

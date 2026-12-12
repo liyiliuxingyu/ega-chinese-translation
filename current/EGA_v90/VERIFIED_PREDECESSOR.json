@@ -1,0 +1,21 @@
+{
+  "parent_remote_main": "9dc70232fa68c241c4468cc7447bdb74b67eba8d",
+  "parent_tree": "a20553d9a50a80b23d01f0de938cd6fdc6de68cb",
+  "edition": 89,
+  "verified_predecessor_sha256_manifest_entries": 57,
+  "single_tex_sha256": "f81efa78f4114454aef9dc4b85472a98e96c3df0d269a7da7629752075174cd2",
+  "section21_tex_sha256": "8c101cd43a64c3a787cdc11bc9d736c780ca414885bf0ed508c7278231634c8c",
+  "checked_refs": {
+    "translation/iv2-section2-v29": "df02e031c6f7695d32aea0f078e250300583ecf1",
+    "translation/iv2-section3-v30": "ddc53af130fb7aa6a9ac776fb96e411c03e38504",
+    "translation/iv2-section5-v34": "c77f258ad70c0f85d772cc35bd9ecf34c883c0bc",
+    "translation/iv3-working-recovery": "a244e48f42ba7b9babe36511097f1a46b50563da"
+  },
+  "pull_requests": {
+    "1": "merged",
+    "2": "merged",
+    "open": []
+  },
+  "recovery_check": "IV.2 的三个分支已在 main 历史内。IV.3 的恢复分支独有两个保全提交，work-in-progress 下八个 11、12 节现稿所有长度超过30字符的非注释行均见于第89版，旧 IV-12.3.tex 与 12c.tex 同一组条号，逐行差异保留在原分支。没有本轮卷末之后的新单元。",
+  "saved_work": "pending/EGA_v87/section21-backmatter-index-body.tex 与第89版同名文件逐字节相同。已保存的 v87 记号索引、v32–33 续作包及更早稿不推进断点。第89版后续稿目录只有早期说明。已保存的第89版本地提交和实际远端 main 的树均为 a20553d9a50a80b23d01f0de938cd6fdc6de68cb。"
+}
