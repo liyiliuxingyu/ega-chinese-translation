@@ -1,0 +1,1585 @@
+% !TeX program = xelatex
+% BEGIN preamble.tex
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,openany]{ctexbook}
+% The class determines paper geometry, type size, Chinese fonts, heading layout,
+% double-sided pagination with bibliography on the next available page. No geometry, fancyhdr or font override.
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz-cd}
+\usepackage{enumitem,longtable,booktabs,array,needspace}
+\usepackage[perpage,bottom]{footmisc}
+\usepackage{graphicx,adjustbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+% Retain EGA's historical chapter and paragraph numbering.
+\ctexset{part={name={第,卷},number=\Roman{part}},chapter={number={\ifnum\value{chapter}=0 0\else\Roman{chapter}\fi}},section={name={\texorpdfstring{\S\,}{§},}}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Four-digit TOC page numbers: extend only their reserved width.
+% Fonts, body geometry, heading styles and page numbering remain class defaults.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.4em}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\egapar}[1]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egastatement}[2]{\par\addvspace{0.55\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{para:\arabic{chapter}:#1}{}\hypertarget{entry:\arabic{chapter}:#1}{}\label{entry:\arabic{chapter}:#1}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\eref}[1]{\hyperlink{entry:\arabic{chapter}:#1}{（#1）}}
+\newcommand{\erritem}[2]{\par\addvspace{0.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{errata:I:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\src}[1]{\par\nobreak\noindent{\small 原文印刷页码：#1。}\par\nobreak\vspace{0.25\baselineskip}}
+\newcommand{\origfootnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{原注：}#1}}
+\newcommand{\transnote}[1]{\ifhmode\unskip\nobreak\fi\footnote{\textbf{译注：}#1}}
+\newcommand{\separation}{\par\medskip\centerline{$*\qquad *\qquad *$}\medskip}
+\newcommand{\F}{\mathscr F}
+\newcommand{\G}{\mathscr G}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\OO}{\mathscr O}
+\newcommand{\Kcat}{\boldsymbol K}
+\newcommand{\restrict}[2]{#1\vert_{#2}}
+\newcommand{\restmod}[2]{#1_{[#2]}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\ilim}{\varinjlim}
+\newcommand{\plim}{\varprojlim}
+\newcommand{\A}{\mathscr A}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\C}{\mathscr C}
+\newcommand{\E}{\mathscr E}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\M}{\mathscr M}
+\newcommand{\N}{\mathscr N}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\J}{\mathscr J}
+\newcommand{\shHom}{\mathscr{H}\!om}
+\newcommand{\dual}[1]{\check{#1}}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\frJ}{\mathfrak J}
+\newcommand{\frK}{\mathfrak K}
+\newcommand{\frQ}{\mathfrak Q}
+\newcommand{\frT}{\mathfrak T}
+\newcommand{\frR}{\mathfrak R}
+\newcommand{\frS}{\mathfrak S}
+\newcommand{\comp}[1]{\widehat{#1}}
+\newcommand{\ctensor}{\mathbin{\widehat{\otimes}}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nrad}{\mathfrak N}
+\newcommand{\aphi}{{}^{a}\varphi}
+\DeclareMathOperator{\Spf}{Spf}
+\newcommand{\frX}{\mathfrak X}
+\newcommand{\frY}{\mathfrak Y}
+\newcommand{\frZ}{\mathfrak Z}
+\newcommand{\frU}{\mathfrak U}
+\newcommand{\frV}{\mathfrak V}
+\newcommand{\frW}{\mathfrak W}
+\newcommand{\frD}{\mathfrak D}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\frj}{\mathfrak j}
+\newcommand{\frk}{\mathfrak k}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{S}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Gstar}{\Gamma_*}
+\newcommand{\Tstar}{\Gamma_*}
+\newcommand{\R}{\mathscr R}
+\newcommand{\TT}{\mathscr T}
+\newcommand{\I}{\mathscr I}
+\newcommand{\K}{\mathscr K}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Pb}{\mathbf P}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rk}{rg}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\sProj}{\mathscr{P}\!roj}
+\newcommand{\catHom}{\mathscr{H}\!om}
+\newcommand{\Ens}{\mathbf{Ens}}
+\newcommand{\OI}{0_{\mathrm I}}
+\newcommand{\OIII}{0_{\mathrm{III}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\shExt}{\mathscr{E}\!xt}
+\newcommand{\shTor}{\mathscr{T}\!or}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\len}{\operatorname{long}}
+\newcommand{\cplx}[1]{#1^{\bullet}}
+\newcommand{\Cat}{\mathbf C}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\la}{\longleftarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\eproof}{\par\noindent\textbf{证明。}\ignorespaces}
+\newcommand{\finishproof}{\hfill$\square$\par}
+\newcommand{\srcpage}[1]{\par\noindent{\small\itshape〔底本第#1页〕}\par\nobreak}
+\newcommand{\cocomp}[1]{\complement #1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+% Macros for the reviewed continuation. Existing mathematical macros are unchanged.
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cH}{\mathscr H}
+\newcommand{\hTor}{\mathbb{T}\!or}
+\newcommand{\lTor}{\mathscr{T}\!or}
+\newcommand{\spE}{\mathscr E}
+\DeclareMathOperator{\coprof}{coprof}
+\newcommand{\source}[1]{\par\smallskip\noindent\textit{底本位置：#1。}\par\smallskip}
+\newcommand{\newscope}{new}
+\newcommand{\egap}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{（#1）}\quad\ignorespaces}
+\newcommand{\egas}[2]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\hypertarget{new:\newscope:#1}{}\textbf{#2（#1）}\quad\ignorespaces}
+\newcommand{\cmt}[2]{\footnote{\textbf{译校注〔#1〕：}#2}}
+\newcommand{\ednote}[1]{\footnote{\textbf{英译编者注：}#1}}
+\newcommand{\orig}[1]{\footnote{\textbf{原注：}#1}}
+\newcommand{\head}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\egasection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subsec}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\audit}[3]{\Needspace{5\baselineskip}\hypertarget{audit:#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}\noindent\textbf{判定：#3。}\par\smallskip}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\S{§}}
+
+\newcommand{\bTor}{\operatorname{\mathbf{Tor}}}
+\newcommand{\termTor}{\mathop{\mathscr{T}\!or^{\mathrm{term}}}\nolimits}
+\newcommand{\NewNote}[1]{\par\smallskip\noindent\textbf{编排说明。}#1\par\smallskip}
+\hypersetup{pdftitle={代数几何基础：按内容顺序编排的中文译校合订本（第二十版·第一篇第12节法英回校）},pdfauthor={原著 A. Grothendieck；与 J. Dieudonné 合作；预备笔记英译编者见各篇},pdfsubject={第0章归并；正文连续；已译范围和未译范围分开列明}}
+\title{代数几何基础\\中文译校合订本\\[1em]\large 按内容顺序编排·第二十版（第一篇第12节续校）}
+\author{A. Grothendieck\\与 J. Dieudonné 合作撰写\\[.6em]\normalsize 预备笔记英译及编辑：Piotr Blass、Joseph Blass}
+\date{}
+
+% Additions for the fourth continuation; no font or page-geometry overrides.
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\prof}{prof}
+\DeclareMathOperator{\htp}{ht}
+\newcommand{\pd}{\operatorname{dim.proj}}
+\newcommand{\injdim}{\operatorname{dim.inj}}
+\newcommand{\gldim}{\operatorname{dim.coh}}
+\newcommand{\Salg}{\mathrm S}
+
+\DeclareMathOperator{\End}{End}
+
+% Additions for chapter 0, section 18. Keep class defaults.
+\DeclareMathOperator{\Exan}{Exan}
+\DeclareMathOperator{\Exal}{Exal}
+\DeclareMathOperator{\Exalcom}{Exalcom}
+\DeclareMathOperator{\Exantop}{Exantop}
+\DeclareMathOperator{\Exaltop}{Exaltop}
+\DeclareMathOperator{\Exalcotop}{Exalcotop}
+\newcommand{\HomCont}{\operatorname{Hom.cont}}
+
+% Section 20 additions, no layout/font changes.
+\DeclareMathOperator{\Der}{\text{Dér}}
+\newcommand{\DerCont}{\operatorname{\text{Dér.cont}}}
+\hypersetup{pdftitle={代数几何基础：进制环与第一章导言},pdfsubject={第九十七版，第一卷第0章第7节、第一章提要和导言、参考文献}}
+\begin{document}
+\mainmatter
+\renewcommand{\B}{\mathfrak B}
+\setcounter{chapter}{-1}
+\chapter{预备知识}
+\setcounter{section}{6}
+
+\Needspace{11\baselineskip}
+\section{进制环}\hypertarget{heading:0:7}{}
+\subsection{可容许环}\hypertarget{heading:0:7.1}{}
+\src{60—62}
+
+\egapar{7.1.1}
+回顾一下：在拓扑环 $A$（不必是分离的）中，若 $0$ 是序列 $(x^n)_{n\geq 0}$ 的一个极限，
+则称元素 $x$ 是\emph{拓扑幂零的}。若 $A$ 中存在一个由理想（它们必然是开的）组成的
+$0$ 的基本邻域系，则称拓扑环 $A$ 是\emph{线性拓扑化的}。
+
+\egastatement{7.1.2}{定义}
+在线性拓扑化环 $A$ 中，若理想 $\frJ$ 是开的，并且对于 $0$ 的每个邻域 $V$，
+都存在整数 $n>0$ 使得 $\frJ^n\subset V$，则称 $\frJ$ 是一个\emph{定义理想}
+（通常也略称序列 $(\frJ^n)$ 趋于 $0$）。若线性拓扑化环 $A$ 中存在定义理想，
+则称 $A$ 是\emph{预可容许的}；若 $A$ 是预可容许的，并且还是分离且完备的，
+则称 $A$ 是\emph{可容许的}。
+
+显然，若 $\frJ$ 是定义理想，$\frQ$ 是 $A$ 的开理想，则 $\frJ\cap\frQ$ 仍是定义理想；
+因而，预可容许环 $A$ 的定义理想组成 $0$ 的一个基本邻域系。
+
+\egastatement{7.1.3}{引理}
+设 $A$ 是线性拓扑化环。
+\begin{enumerate}[label=(\roman*)]
+\item 元素 $x\in A$ 为拓扑幂零元，当且仅当对于 $A$ 的每个开理想 $\frJ$，
+$x$ 在 $A/\frJ$ 中的典范像是幂零元。$A$ 中拓扑幂零元的集合 $\frT$ 是一个理想。
+\item 再设 $A$ 是预可容许的，且 $\frJ$ 是 $A$ 的一个定义理想。
+元素 $x\in A$ 为拓扑幂零元，当且仅当它在 $A/\frJ$ 中的典范像是幂零元；
+理想 $\frT$ 是 $A/\frJ$ 的幂零根的逆像，因而是开的。
+\end{enumerate}
+
+(i) 直接由定义得到。为证明 (ii)，只需注意，对于 $A$ 中 $0$ 的每个邻域 $V$，
+存在 $n>0$ 使得 $\frJ^n\subset V$；若 $x\in A$ 满足 $x^m\in\frJ$，
+则对 $q\geq n$ 有 $x^{mq}\in V$，故 $x$ 是拓扑幂零元。\transnote{对任意 $k\ge mn$，有 $x^k=x^{k-mn}(x^m)^n\in\frJ^n\subset V$，故这里得到的是整个序列的收敛。}
+
+\egastatement{7.1.4}{命题}
+设 $A$ 是预可容许环，$\frJ$ 是 $A$ 的一个定义理想。
+\begin{enumerate}[label=(\roman*)]
+\item $A$ 的理想 $\frJ'$ 包含于某个定义理想，当且仅当存在整数 $n>0$ 使得
+$\frJ'{}^n\subset\frJ$。
+\item 元素 $x\in A$ 属于某个定义理想，当且仅当它是拓扑幂零元。
+\end{enumerate}
+
+(i) 若 $\frJ'{}^n\subset\frJ$，则对于 $A$ 中 $0$ 的每个开邻域 $V$，
+存在 $m$ 使得 $\frJ^m\subset V$，从而 $\frJ'{}^{mn}\subset V$。\transnote{补明两向。若 $\frJ'\subset K$，其中 $K$ 是定义理想，则因 $\frJ$ 开，有某个 $n>0$ 使 $K^n\subset\frJ$。反之，取 $K=\frJ+\frJ'$，它是开理想。展开得 $K^n\subset\frJ$，于是 $K^{mn}\subset\frJ^m\subset V$。故 $K$ 是包含 $\frJ'$ 的定义理想。}
+
+(ii) 必要性显然。反之，若条件成立，则存在 $n$ 使得 $x^n\in\frJ$；
+因此 $\frJ'=\frJ+Ax$ 是定义理想，因为它是开的，而且 $\frJ'{}^n\subset\frJ$。
+
+\egastatement{7.1.5}{推论}
+在预可容许环 $A$ 中，每个开素理想都包含所有定义理想。
+
+\egastatement{7.1.6}{推论}
+沿用（\hyperlink{para:0:7.1.4}{7.1.4}）的记号和假设。对于 $A$ 的理想 $\frJ_0$，以下性质等价：
+\begin{enumerate}[label=\alph*)]
+\item $\frJ_0$ 是 $A$ 的最大定义理想；
+\item $\frJ_0$ 是一个极大定义理想；
+\item $\frJ_0$ 是定义理想，而且环 $A/\frJ_0$ 是约化的。
+\end{enumerate}
+具有这些性质的理想 $\frJ_0$ 存在，当且仅当 $A/\frJ$ 的幂零根是幂零理想；
+此时 $\frJ_0$ 就等于 $A$ 中拓扑幂零元所成的理想 $\frT$。
+
+显然 a) 蕴含 b)；由（\hyperlink{para:0:7.1.4}{7.1.4}，(ii)）和（\hyperlink{para:0:7.1.3}{7.1.3}，(ii)），b) 蕴含 c)；
+出于同样的理由，c) 蕴含 a)。最后的断言由（\hyperlink{para:0:7.1.4}{7.1.4}，(i)）和（\hyperlink{para:0:7.1.3}{7.1.3}，(ii)）得到。
+
+当 $A/\frJ$ 的幂零根 $\frT/\frJ$ 是幂零理想时，以 $A_{\mathrm{red}}$ 记商环
+$A/\frT$；这是一个约化环。
+
+\egastatement{7.1.7}{推论}
+预可容许的诺特环具有最大定义理想。
+
+\egastatement{7.1.8}{推论}
+设预可容许环 $A$ 的某个定义理想 $\frJ$ 的各次幂 $\frJ^n$（$n>0$）
+组成 $0$ 的一个基本邻域系。则 $A$ 的任意定义理想 $\frJ'$ 的各次幂
+$\frJ'{}^n$ 也具有这一性质。
+
+\egastatement{7.1.9}{定义}
+若预可容许环 $A$ 具有一个定义理想 $\frJ$，使得 $\frJ^n$ 组成 $A$ 中 $0$ 的
+一个基本邻域系（等价地，各 $\frJ^n$ 都是开的），则称 $A$ 是\emph{预进制环}。
+分离且完备的预进制环称为\emph{进制环}。
+
+若 $\frJ$ 是预进制环（分别地，进制环）$A$ 的一个定义理想，也称 $A$ 为
+\emph{$\frJ$-预进制环}（分别地，\emph{$\frJ$-进制环}），并称其拓扑为
+\emph{$\frJ$-预进拓扑}（分别地，\emph{$\frJ$-进拓扑}）。更一般地，若 $M$ 是
+$A$-模，则以子模 $\frJ^nM$ 为 $0$ 的基本邻域系的拓扑称为
+$\frJ$-预进拓扑（分别地，$\frJ$-进拓扑）。由（\hyperlink{para:0:7.1.8}{7.1.8}），这些拓扑与定义理想
+$\frJ$ 的选择无关。\transnote{参看原印第224页术语索引原注，作者只对分离且完备的环或模用“进制”一词。这里即使环是进制环，任意模也未必分离。例如，取域 $k$、进制环 $A=k[[t]]$、$\frJ=(t)$ 及 $M=A[t^{-1}]$，则对所有 $n>0$ 都有 $\frJ^nM=M$。}
+
+\egastatement{7.1.10}{命题}
+设 $A$ 是可容许环，$\frJ$ 是 $A$ 的一个定义理想。则 $\frJ$ 包含于 $A$ 的根基中。
+\transnote{这里的“根基”是（1.1.2）中的 Jacobson 根基，而不是幂零根。}
+
+这一命题与下列任意一个推论等价。
+
+\egastatement{7.1.11}{推论}
+对每个 $x\in\frJ$，元素 $1+x$ 在 $A$ 中可逆。
+
+\egastatement{7.1.12}{推论}
+元素 $f\in A$ 在 $A$ 中可逆，当且仅当它在 $A/\frJ$ 中的典范像可逆。
+
+\egastatement{7.1.13}{推论}
+对于每个有限型 $A$-模 $M$，关系 $M=\frJ M$
+（等价于 $M\otimes_A(A/\frJ)=0$）蕴含 $M=0$。
+
+\egastatement{7.1.14}{推论}
+设 $u:M\to N$ 是 $A$-模同态，且 $N$ 是有限型的。则 $u$ 为满射，当且仅当
+\[
+ u\otimes 1:M\otimes_A(A/\frJ)\longrightarrow N\otimes_A(A/\frJ)
+\]
+为满射。
+
+事实上，（\hyperlink{para:0:7.1.10}{7.1.10}）与（\hyperlink{para:0:7.1.11}{7.1.11}）的等价性由 Bourbaki，\textit{Alg.}，第 VIII 章，
+§6，第 3 节，定理 1 得到；（\hyperlink{para:0:7.1.10}{7.1.10}）与（\hyperlink{para:0:7.1.13}{7.1.13}）的等价性由同处定理 2 得到。
+（\hyperlink{para:0:7.1.10}{7.1.10}）蕴含（\hyperlink{para:0:7.1.14}{7.1.14}），由同处命题 6 的推论 4 得到；另一方面，
+将（\hyperlink{para:0:7.1.14}{7.1.14}）用于零同态，便得到（\hyperlink{para:0:7.1.13}{7.1.13}）。最后，由（\hyperlink{para:0:7.1.10}{7.1.10}），若 $f$ 在
+$A/\frJ$ 中的像可逆，则 $f$ 不属于 $A$ 的任何极大理想，所以 $f$ 在 $A$ 中可逆；
+也就是说，（\hyperlink{para:0:7.1.10}{7.1.10}）蕴含（\hyperlink{para:0:7.1.12}{7.1.12}）。反之，（\hyperlink{para:0:7.1.12}{7.1.12}）蕴含（\hyperlink{para:0:7.1.11}{7.1.11}）。
+
+因而只须证明（\hyperlink{para:0:7.1.11}{7.1.11}）。由于 $A$ 分离且完备，又由于序列 $(\frJ^n)$ 趋于 $0$，
+级数
+\[
+ \sum_{n=0}^{\infty}(-1)^n x^n
+\]
+显然在 $A$ 中收敛；若以 $y$ 记其和，则有 $y(1+x)=1$。
+
+% END chapters/ch0_s7_1.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_2.tex
+\Needspace{8\baselineskip}
+\subsection{进制环与射影极限}\hypertarget{heading:0:7.2}{}
+\src{62—66}
+
+\egapar{7.2.1}
+离散环的任意射影极限显然都是线性拓扑化、分离且完备的环。
+反之，设 $A$ 是线性拓扑化环，$(\frJ_\lambda)$ 是 $A$ 中由理想组成的
+$0$ 的一个开基本邻域系。典范映射 $\varphi_\lambda:A\to A/\frJ_\lambda$
+组成连续同态的射影系，因而定义连续同态
+\[
+ \varphi:A\longrightarrow\plim_\lambda A/\frJ_\lambda.
+\]
+若 $A$ 是分离的，则 $\varphi$ 是 $A$ 到 $\plim A/\frJ_\lambda$ 的一个稠密子环的
+拓扑同构；若 $A$ 还完备，则 $\varphi$ 是 $A$ 到 $\plim A/\frJ_\lambda$ 的拓扑同构。
+
+\egastatement{7.2.2}{引理}
+线性拓扑化环为可容许环，当且仅当它同构于某个射影极限 $A=\plim A_\lambda$，
+其中 $(A_\lambda,u_{\lambda\mu})$ 是离散环的射影系，其指标集是一个关于 $\leq$
+滤过的有序集 $L$，具有记为 $0$ 的最小元，而且满足下列条件：
+\begin{enumerate}[label=\arabic*°]
+\item 各典范同态 $u_\lambda:A\to A_\lambda$ 都是满射；
+\item 同态 $u_{0\lambda}:A_\lambda\to A_0$ 的核 $\frJ_\lambda$ 是幂零理想。
+\end{enumerate}
+此时，$u_0:A\to A_0$ 的核 $\frJ$ 等于 $\plim\frJ_\lambda$。
+
+必要性由（\hyperlink{para:0:7.2.1}{7.2.1}）得到：取一个由定义理想组成的 $0$ 的基本邻域系
+$(\frJ_\lambda)$，使这些理想都包含于其中某个 $\frJ_0$，再应用（\hyperlink{para:0:7.1.4}{7.1.4}，(i)）。\transnote{原文在此重用 $\frJ_\lambda$。若把证明中 $A$ 的定义理想记为 $K_\lambda$，则 $A_\lambda=A/K_\lambda$，引理陈述中的 $\frJ_\lambda$ 是商环里的理想 $K_0/K_\lambda$。}
+充分性由射影极限的定义和（\hyperlink{para:0:7.1.2}{7.1.2}）得到；最后的断言是直接的。
+
+\egapar{7.2.3}
+设 $A$ 是可容许拓扑环，$\frJ$ 是 $A$ 的一个包含于某个定义理想的理想
+（依（\hyperlink{para:0:7.1.4}{7.1.4}），这等价于 $(\frJ^n)$ 趋于 $0$）。可以在 $A$ 上考虑以各次幂
+$\frJ^n$（$n>0$）为 $0$ 的基本邻域系的环拓扑；仍称之为 $\frJ$-预进拓扑。
+$A$ 可容许的假设蕴含 $\bigcap_n\frJ^n=0$，所以 $A$ 上的 $\frJ$-预进拓扑是分离的。
+设
+\[
+ \comp A=\plim_n A/\frJ^n
+\]
+是 $A$ 关于这一拓扑的完备化，其中各 $A/\frJ^n$ 均赋以离散拓扑；以 $u$ 记环同态
+$A\to\comp A$（它不一定连续），即同态序列 $u_n:A\to A/\frJ^n$ 的射影极限。
+另一方面，$A$ 上的 $\frJ$-预进拓扑比给定的拓扑 $\mathscr T$ 更细；
+由于 $A$ 关于 $\mathscr T$ 是分离且完备的，可以将从赋有 $\frJ$-预进拓扑的 $A$
+到赋有 $\mathscr T$ 的 $A$ 的恒等映射作连续延拓，得到连续同态
+$v:\comp A\to A$。
+
+\egastatement{7.2.4}{命题}
+\textbf{原印陈述。}若 $A$ 是可容许环，且 $\frJ$ 包含于 $A$ 的某个定义理想，则 $A$ 关于
+$\frJ$-预进拓扑是分离且完备的。
+
+\textbf{原印证明（作者后已指出有误）。}事实上，沿用（\hyperlink{para:0:7.2.3}{7.2.3}）的记号，显然 $v\circ u$ 是 $A$ 的恒等映射。
+另一方面，$u_n\circ v:\comp A\to A/\frJ^n$ 是典范映射 $u_n$ 的连续延拓
+（这里 $A$ 赋以 $\frJ$-预进拓扑，$A/\frJ^n$ 赋以离散拓扑）；
+也就是说，它是从 $\comp A=\plim_k A/\frJ^k$ 到 $A/\frJ^n$ 的典范映射。
+因此，$u\circ v$ 是这一映射序列的射影极限，按定义就是 $\comp A$ 的恒等映射；命题得证。
+\par\smallskip\noindent\textbf{作者后出勘误。}据《勘误与增补》清单二第3条，要使（7.2.4）成立，必须加上条件：各幂 $\frJ^n$ 在可容许环 $A$ 中都是闭理想。原证明不正确。改正后的命题由 Bourbaki，\textit{Top. gén.}，第 III 章，第 3 版，§3，第 5 目，命题 9 的推论 1 得出。在（7.2.5）和（7.2.6）的陈述中，同样须假设各 $\frJ^n$ 在 $A$ 中闭。
+
+\par\smallskip\noindent\textbf{译者补证（按修正后的假设）。}
+$v$ 对 $A$ 的原拓扑连续，这本身还不能保证 $u_n\circ v$ 到离散商环连续。
+任取 $\xi=(\xi_n)_{n\ge1}\in\comp A$，为每个 $\xi_n$ 取代表元 $a_n\in A$。
+相容性给出
+\[
+ a_m-a_n\in\frJ^n\qquad(m\ge n).
+\]
+由于 $(\frJ^n)$ 在原拓扑下趋于 $0$，$(a_n)$ 是这一拓扑下的柯西列，故在 $A$ 中有极限 $a$。
+固定 $n$，则闭集 $a_n+\frJ^n$ 包含该序列的整个尾部，因而包含 $a$。
+这对每个 $n$ 都成立，所以 $u(a)=\xi$。再由 $\bigcap_n\frJ^n=0$ 得 $u$ 为单射。
+故 $A$ 关于 $\frJ$-预进拓扑分离且完备。
+
+\egastatement{7.2.5}{推论}\footnote{\textbf{作者后出勘误。}在以下原印陈述中须增设：各 $\frJ^n$ 均在 $A$ 的原拓扑中闭。见清单二第 3 条。}
+在（\hyperlink{para:0:7.2.3}{7.2.3}）的假设下，下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item 同态 $u$ 连续；
+\item 同态 $v$ 双连续；
+\item $A$ 是 $\frJ$-进制环。
+\end{enumerate}
+
+\egastatement{7.2.6}{推论}\footnote{\textbf{作者后出勘误。}在以下原印陈述中须增设：各 $\frJ^n$ 均在 $A$ 的原拓扑中闭。见清单二第 3 条。}
+设 $A$ 是可容许环，$\frJ$ 是 $A$ 的定义理想。则 $A$ 为诺特环，当且仅当
+$A/\frJ$ 是诺特环，而且 $\frJ/\frJ^2$ 是有限型 $(A/\frJ)$-模。
+
+这些条件显然必要。反之，设它们成立。由（\hyperlink{para:0:7.2.4}{7.2.4}），$A$ 关于 $\frJ$-预进拓扑完备，
+所以 $A$ 为诺特环，当且仅当关于滤过 $(\frJ^n)$ 的相伴分次环 $\grad(A)$ 是诺特环
+（[1]，18-07 页，定理 4）。设 $a_1,\ldots,a_n$ 是 $\frJ$ 的元素，
+其模 $\frJ^2$ 的类生成 $(A/\frJ)$-模 $\frJ/\frJ^2$。
+用归纳法立即可见：关于 $a_i$（$1\leq i\leq n$）的总次数为 $m$ 的单项式，
+其模 $\frJ^{m+1}$ 的类生成 $(A/\frJ)$-模 $\frJ^m/\frJ^{m+1}$。
+于是 $\grad(A)$ 同构于 $(A/\frJ)[T_1,\ldots,T_n]$ 的一个商环，其中 $T_i$ 是不定元。
+证明完成。
+
+\egastatement{7.2.7}{命题}
+设 $(A_i,u_{ij})$ 是离散环的射影系，$i\in\mathbb N$；对每个整数 $i$，
+以 $\frJ_i$ 记同态 $u_{0i}:A_i\to A_0$ 在 $A_i$ 中的核。假设：
+\begin{enumerate}[label=\alph*)]
+\item 当 $i\leq j$ 时，$u_{ij}$ 是满射，且其核为 $\frJ_j^{i+1}$
+（所以 $A_i$ 同构于 $A_j/\frJ_j^{i+1}$）；
+\item $\frJ_1/\frJ_1^2\;(=\frJ_1)$ 是环 $A_0=A_1/\frJ_1$ 上的有限型模。
+\end{enumerate}
+令 $A=\plim_i A_i$；对每个整数 $n\geq0$，以 $u_n$ 记典范同态
+$A\to A_n$，并以 $\frJ^{(n+1)}\subset A$ 记其核。则：
+\begin{enumerate}[label=(\roman*)]
+\item $A$ 是进制环，且 $\frJ=\frJ^{(1)}$ 是它的定义理想；
+\item 对每个 $n\geq1$，有 $\frJ^{(n)}=\frJ^n$；
+\item $\frJ/\frJ^2$ 同构于 $\frJ_1=\frJ_1/\frJ_1^2$，因而是环
+$A_0=A/\frJ$ 上的有限型模。
+\end{enumerate}
+
+各 $u_{ij}$ 的满射性蕴含 $u_n$ 是满射；此外，假设 a) 蕴含 $\frJ_j^{j+1}=0$，
+所以 $A$ 是可容许环（\hyperlink{para:0:7.2.2}{7.2.2}）。依定义，各 $\frJ^{(n)}$ 组成 $A$ 中 $0$ 的一个
+基本邻域系，故 (ii) 蕴含 (i)。又有 $\frJ=\plim_i\frJ_i$，且映射
+$\frJ\to\frJ_i$ 都是满射，因此 (ii) 还蕴含 (iii)。只须证明 (ii)。
+
+依定义，$\frJ^{(n)}$ 由 $A$ 中满足 $x_k=0$（$k<n$）的元素
+$(x_k)_{k\geq0}$ 组成，所以
+\[
+ \frJ^{(n)}\frJ^{(m)}\subset\frJ^{(n+m)};
+\]
+也就是说，各 $\frJ^{(n)}$ 构成 $A$ 的一个滤过。另一方面，
+$\frJ^{(n)}/\frJ^{(n+1)}$ 同构于 $\frJ^{(n)}$ 在 $A_n$ 中的投影；
+由 $\frJ^{(n)}=\plim_{i>n}\frJ_i^n$，这一投影就是 $\frJ_n^n$，
+它是 $A_0=A_n/\frJ_n$ 上的模。
+
+取 $\frJ=\frJ^{(1)}$ 的 $r$ 个元素 $a_i=(a_{ik})_{k\geq0}$，使
+$a_{11},\ldots,a_{r1}$ 生成 $A_0$-模 $\frJ_1$。
+我们将证明：关于 $a_i$ 的总次数为 $n$ 的单项式所成的集合 $S_n$，
+生成 $A$ 的理想 $\frJ^{(n)}$。
+由于 $\frJ_i^{i+1}=0$，首先显然有 $S_n\subset\frJ^{(n)}$；
+又因 $A$ 关于滤过 $(\frJ^{(m)})$ 完备，只需证明 $S_n$ 中元素模
+$\frJ^{(n+1)}$ 的类所成的集合 $\overline S_n$，在上述滤过下，
+生成 $\grad(A)$ 上的分次模 $\grad(\frJ^{(n)})$
+（[1]，18-06 页，引理）。
+根据 $\grad(A)$ 的乘法定义，只须证明：对每个 $m$，$\overline S_m$
+生成 $A_0$-模 $\frJ^{(m)}/\frJ^{(m+1)}$；等价地，$\frJ_m^m$
+由关于 $a_{jm}$（$1\leq j\leq r$）的次数为 $m$ 的单项式生成。
+
+为此，只须证明 $\frJ_m$ 作为 $A_m$-模，由关于 $a_{jm}$ 的次数不超过 $m$
+的单项式生成。\transnote{这里的单项式取正次数，即 $1\le d\le m$，因为要生成的是 $\frJ_m$ 的子模。下文归纳步中 $m\ge 2$，展开 $m$ 次幂时，凡有一个因子取自 $\frJ_m^m$ 的项均属于 $\frJ_m^{2m-1}\subset\frJ_m^{m+1}=0$。}$m=1$ 时，命题依定义显然；现对 $m$ 作归纳，并令
+$\frJ'_m$ 为这些单项式生成的 $\frJ_m$ 的 $A_m$-子模。
+关系 $\frJ_{m-1}=\frJ_m/\frJ_m^m$ 和归纳假设给出
+\[
+ \frJ_m=\frJ'_m+\frJ_m^m.
+\]
+由于 $\frJ_m^{m+1}=0$，由此得到 $\frJ_m^m=\frJ_m'{}^m$，最终得到
+$\frJ_m=\frJ'_m$。
+
+\egastatement{7.2.8}{推论}
+在（\hyperlink{para:0:7.2.7}{7.2.7}）的条件下，$A$ 是诺特环，当且仅当 $A_0$ 是诺特环。
+
+这直接由（\hyperlink{para:0:7.2.6}{7.2.6}）得到。
+
+\egastatement{7.2.9}{命题}
+假设（\hyperlink{para:0:7.2.7}{7.2.7}）的条件成立。对每个整数 $i$，设 $M_i$ 是 $A_i$-模；
+当 $i\leq j$ 时，设 $v_{ij}:M_j\to M_i$ 是 $u_{ij}$-同态，
+使得 $(M_i,v_{ij})$ 构成射影系。再假设 $M_0$ 是有限型 $A_0$-模，
+各 $v_{ij}$ 都是满射，而且其核为 $\frJ_j^{i+1}M_j$。
+则 $M=\plim_i M_i$ 是有限型 $A$-模，且满射 $u_n$-同态
+$v_n:M\to M_n$ 的核为 $\frJ^{n+1}M$
+（因而 $M_n$ 可等同于 $M/\frJ^{n+1}M=M\otimes_A(A/\frJ^{n+1})$）。
+
+取 $M$ 的 $s$ 个元素 $z_h=(z_{hk})_{k\geq0}$，使得 $z_{h0}$（$1\leq h\leq s$）
+生成 $M_0$；我们将证明这些 $z_h$ 生成 $A$-模 $M$。
+$A$-模 $M$ 关于由 $M^{(n)}$ 组成的滤过分离且完备，其中 $M^{(n)}$ 是
+$M$ 中满足 $y_k=0$（$k<n$）的元素 $y=(y_k)_{k\geq0}$ 所成的集合。
+显然有
+\[
+ \frJ^{(n)}M\subset M^{(n)},\qquad
+ M^{(n)}/M^{(n+1)}=\frJ_n^nM_n.
+\]
+因此，只须证明 $z_h$ 模 $M^{(1)}$ 的类，
+\transnote{底本印刷第 65 页此处作 $M^{(0)}$。按本段刚给出的定义，$M^{(0)}=M$；
+相伴分次模的零次部分是 $M^{(0)}/M^{(1)}$。本译文据此将此处模数写为 $M^{(1)}$。}
+在环 $\grad(A)$ 上生成关于上述滤过的分次模 $\grad(M)$
+（[1]，18-06 页，引理）。为此，容易看出，只须再证明各 $z_{hn}$
+（$1\leq h\leq s$）生成 $A_n$-模 $M_n$。
+
+仍对 $n$ 作归纳；$n=0$ 时，命题依定义显然。关系
+$M_{n-1}=M_n/\frJ_n^nM_n$ 和归纳假设表明：若 $M'_n$ 是 $z_{hn}$
+生成的 $M_n$ 的子模，则
+\[
+ M_n=M'_n+\frJ_n^nM_n.
+\]
+由于 $\frJ_n$ 是幂零理想，这蕴含 $M_n=M'_n$。
+同样转到相伴分次模的论证表明，$\frJ^{(n)}M$ 到 $M^{(n)}$ 的典范映射为满射
+（因而为双射）；也就是说，$\frJ^{(n)}M=\frJ^nM$ 是
+$M\to M_{n-1}$ 的核（$n\geq1$）。
+\footnote{\textbf{作者后出勘误。}清单一（第0章，7.2.9）将原印第65页倒数第11行的 $M_n$ 改为 $M_{n-1}$。这里已照改。命题陈述中的 $M\to M_n$ 的核仍为 $\frJ^{n+1}M$。}
+
+\egastatement{7.2.10}{推论}
+设 $(N_i,w_{ij})$ 是满足（\hyperlink{para:0:7.2.9}{7.2.9}）条件的另一个 $A_i$-模射影系，并令
+$N=\plim N_i$。则 $A_i$-同态 $h_i:M_i\to N_i$ 的射影系 $(h_i)$
+与 $A$-模同态 $h:M\to N$ 之间存在一一对应；后者对 $\frJ$-进拓扑必然连续。
+
+显然，若 $h:M\to N$ 是 $A$-同态，则 $h(\frJ^nM)\subset\frJ^nN$，
+由此得到 $h$ 的连续性。因而，通过取商，$h$ 给出一个 $A_i$-同态
+$h_i:M_i\to N_i$ 的射影系，且 $h$ 正是其射影极限。推论得证。
+
+\egastatement{7.2.11}{注记}
+设 $A$ 是进制环，且有定义理想 $\frJ$，使得 $\frJ/\frJ^2$ 是有限型
+$(A/\frJ)$-模。显然，环 $A_i=A/\frJ^{i+1}$ 满足（\hyperlink{para:0:7.2.7}{7.2.7}）的条件；
+由于 $A$ 是各 $A_i$ 的射影极限，命题（\hyperlink{para:0:7.2.7}{7.2.7}）描述了所考虑类型的所有进制环
+（特别是所有诺特进制环）。
+
+\egastatement{7.2.12}{例}
+设 $B$ 是环，$\frJ$ 是 $B$ 的一个理想，使得 $\frJ/\frJ^2$ 是有限型
+$(B/\frJ)$-模（等价地，是有限型 $B$-模）；令
+\[
+ A=\plim_n B/\frJ^{n+1}.
+\]
+则 $A$ 是赋有 $\frJ$-预进拓扑的 $B$ 的分离完备化。
+若 $A_n=B/\frJ^{n+1}$，则各 $A_n$ 显然满足（\hyperlink{para:0:7.2.7}{7.2.7}）的条件；
+所以 $A$ 是进制环。以 $\overline{\frJ}$ 记 $\frJ$ 的典范像在 $A$ 中的闭包，
+则 $\overline{\frJ}$ 是 $A$ 的定义理想，$\overline{\frJ}{}^n$ 是
+$\frJ^n$ 的典范像的闭包，$A/\overline{\frJ}{}^n$ 可等同于 $B/\frJ^n$，
+而 $\overline{\frJ}/\overline{\frJ}{}^2$ 与 $\frJ/\frJ^2$
+作为 $(A/\overline{\frJ})$-模同构。
+
+同样，若 $B$-模 $N$ 满足 $N/\frJ N$ 是有限型 $B$-模，并令
+$M_i=N/\frJ^{i+1}N$，则 $M=\plim M_i$ 是有限型 $A$-模，
+同构于 $N$ 关于 $\frJ$-预进拓扑的分离完备化；
+$\overline{\frJ}{}^nM$ 可等同于 $\frJ^nN$ 的典范像的闭包，
+而 $M/\overline{\frJ}{}^nM$ 可等同于 $N/\frJ^nN$。
+
+% END chapters/ch0_s7_2.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_3.tex
+\Needspace{8\baselineskip}
+\subsection{诺特预进制环}\hypertarget{heading:0:7.3}{}
+\src{66—68}
+
+\egapar{7.3.1}
+设 $A$ 是环，$\frJ$ 是 $A$ 的理想，$M$ 是 $A$-模。以
+\[
+ \comp A=\plim_n A/\frJ^n,\qquad
+ \comp M=\plim_n M/\frJ^nM
+\]
+分别记 $A$ 和 $M$ 关于 $\frJ$-预进拓扑的分离完备化。
+设 $M'\xrightarrow{u}M\xrightarrow{v}M''\to0$ 是 $A$-模正合列；
+由 $M/\frJ^nM=M\otimes_A(A/\frJ^n)$，对每个 $n$，序列
+\[
+ M'/\frJ^nM'\xrightarrow{u_n}M/\frJ^nM
+ \xrightarrow{v_n}M''/\frJ^nM''\longrightarrow0
+\]
+都是正合的。又由于
+$v(\frJ^nM)=\frJ^nv(M)=\frJ^nM''$，
+$\comp v=\plim v_n$ 为满射（Bourbaki，\textit{Top. gén.}，第 IX 章，
+第 2 版，60 页，推论 2）。
+另一方面，若 $z=(z_k)$ 属于 $\comp v$ 的核，则对每个整数 $k$，
+存在 $z'_k\in M'/\frJ^kM'$ 使得 $u_k(z'_k)=z_k$。
+于是，对每个给定的 $k$，都存在 $z'=(z'_n)\in\comp{M'}$，使得 $\comp u(z')$ 的前 $k$ 个分量
+与 $z$ 的相应分量相同；换言之，$\comp{M'}$ 在 $\comp u$ 下的像在
+$\Ker\comp v$ 中稠密。
+
+若再设 $A$ 是诺特环，则由（\hyperlink{para:0:7.2.12}{7.2.12}），$\comp A$ 也是诺特环，
+因为此时 $\frJ/\frJ^2$ 是有限型 $A$-模。此外还有下述定理。
+
+\egastatement{7.3.2}{Krull 定理}
+设 $A$ 是诺特环，$\frJ$ 是 $A$ 的理想，$M$ 是有限型 $A$-模，
+$M'$ 是 $M$ 的子模。则 $M$ 的 $\frJ$-预进拓扑在 $M'$ 上诱导的拓扑，
+就是 $M'$ 的 $\frJ$-预进拓扑。
+
+这直接由下述引理得到。
+
+\egastatement{7.3.2.1}{Artin--Rees 引理}
+在（\hyperlink{para:0:7.3.2}{7.3.2}）的假设下，存在整数 $p$，使得当 $n\geq p$ 时，有
+\[
+ M'\cap\frJ^nM=\frJ^{n-p}(M'\cap\frJ^pM).
+\]
+证明见 [1]，2-04 页。
+
+\egastatement{7.3.3}{推论}
+在（\hyperlink{para:0:7.3.2}{7.3.2}）的假设下，典范映射 $M\otimes_A\comp A\to\comp M$ 是双射，
+且在有限型 $A$-模范畴中，$M\otimes_A\comp A$ 作为 $M$ 的函子是正合的；
+因而，$\frJ$-进分离完备化 $\comp A$ 是平坦 $A$-模（6.1.1）。
+
+首先注意，在有限型 $A$-模范畴中，$\comp M$ 是关于 $M$ 的正合函子。
+事实上，设
+$0\to M'\xrightarrow{u}M\xrightarrow{v}M''\to0$ 是正合列。
+已知 $\comp v:\comp M\to\comp{M''}$ 为满射（\hyperlink{para:0:7.3.1}{7.3.1}）；
+另一方面，若 $i:M\to\comp M$ 是典范同态，则由 Krull 定理，
+$i(u(M'))$ 在 $\comp M$ 中的闭包可等同于 $M'$ 关于 $\frJ$-预进拓扑的
+分离完备化。因此 $\comp u$ 为单射；再由（\hyperlink{para:0:7.3.1}{7.3.1}），$\comp u$ 的像就是
+$\comp v$ 的核。
+
+典范映射 $M\otimes_A\comp A\to\comp M$ 可由映射
+\[
+ M\otimes_A\comp A\longrightarrow
+ M\otimes_A(A/\frJ^n)=M/\frJ^nM
+\]
+取射影极限而得到。当 $M$ 具有 $A^p$ 的形式时，这个映射显然是双射。
+若 $M$ 是有限型 $A$-模，则存在正合列 $A^p\to A^q\to M\to0$。
+利用有限型 $A$-模范畴中函子 $M\otimes_A\comp A$ 和 $\comp M$ 关于 $M$
+的右正合性，得到交换图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ A^p\otimes_A\comp A \arrow[r] \arrow[d] &
+ A^q\otimes_A\comp A \arrow[r] \arrow[d] &
+ M\otimes_A\comp A \arrow[r] \arrow[d] &0\\
+ \comp A^p \arrow[r] &\comp A^q \arrow[r] &\comp M\arrow[r]&0.
+\end{tikzcd}
+\]
+两行均正合，且前两个竖直箭头均为同构，立即得到结论。
+
+\egastatement{7.3.4}{推论}
+设 $A$ 是诺特环，$\frJ$ 是 $A$ 的理想，$M,N$ 是两个有限型 $A$-模。
+存在典范的、函子性的同构
+\[
+ \comp{M\otimes_A N}\xrightarrow{\sim}
+ \comp M\otimes_{\comp A}\comp N,
+ \qquad
+ \comp{\Hom_A(M,N)}\xrightarrow{\sim}
+ \Hom_{\comp A}(\comp M,\comp N).
+\]
+这由（\hyperlink{para:0:7.3.3}{7.3.3}）、（6.2.1）和（6.2.2）得到。
+
+\egastatement{7.3.5}{推论}
+设 $A$ 是诺特环，$\frJ$ 是 $A$ 的理想。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item $\frJ$ 包含于 $A$ 的根基中；
+\item $\comp A$ 是忠实平坦 $A$-模（6.4.1）；
+\item 每个有限型 $A$-模关于 $\frJ$-预进拓扑都是分离的；
+\item 每个有限型 $A$-模的每个子模关于 $\frJ$-预进拓扑都是闭的。
+\end{enumerate}
+
+由于 $\comp A$ 是平坦 $A$-模，条件 b) 与 c) 等价：b) 等价于，对于每个有限型
+$A$-模 $M$，典范映射 $M\to\comp M=M\otimes_A\comp A$ 是单射（6.6.1，c)）。
+c) 显然蕴含 d)，因为若 $N$ 是有限型 $A$-模 $M$ 的子模，则 $M/N$ 关于
+$\frJ$-预进拓扑分离，故 $N$ 在 $M$ 中闭。
+
+下面证明 d) 蕴含 a)。若 $\mathfrak m$ 是 $A$ 的极大理想，则
+$\mathfrak m$ 关于 $\frJ$-预进拓扑在 $A$ 中闭，因此
+\[
+ \mathfrak m=\bigcap_{p\geq0}(\mathfrak m+\frJ^p).
+\]
+由于 $\mathfrak m+\frJ^p$ 必等于 $A$ 或 $\mathfrak m$，对充分大的 $p$，
+有 $\mathfrak m+\frJ^p=\mathfrak m$，因而 $\frJ^p\subset\mathfrak m$；
+由 $\mathfrak m$ 为素理想，得 $\frJ\subset\mathfrak m$。
+
+最后，a) 蕴含 b)。事实上，设 $P$ 是有限型 $A$-模 $M$ 中的 $\{0\}$ 关于
+$\frJ$-预进拓扑的闭包。由 Krull 定理（\hyperlink{para:0:7.3.2}{7.3.2}），$M$ 的 $\frJ$-预进拓扑在
+$P$ 上诱导的拓扑就是 $P$ 的 $\frJ$-预进拓扑，所以 $\frJ P=P$。
+$P$ 是有限型的，且 $\frJ$ 包含于 $A$ 的根基中；由 Nakayama 引理，得 $P=0$。\transnote{这先给出 c)，再由已经证明的 c) 与 b) 等价即得 b)。}
+
+注意，当 $A$ 是诺特局部环、$\frJ\ne A$ 是 $A$ 的任意理想时，
+（\hyperlink{para:0:7.3.5}{7.3.5}）的各个条件均成立。
+
+\egastatement{7.3.6}{推论}
+若 $A$ 是诺特 $\frJ$-进制环，则每个有限型 $A$-模关于 $\frJ$-预进拓扑
+都分离且完备。
+
+由于此时 $\comp A=A$，结论立即由（\hyperlink{para:0:7.3.3}{7.3.3}）得到。
+因此，命题（\hyperlink{para:0:7.2.9}{7.2.9}）描述了诺特进制环上的所有有限型模。
+
+\egastatement{7.3.7}{推论}
+在（\hyperlink{para:0:7.3.2}{7.3.2}）的假设下，典范映射 $M\to\comp M=M\otimes_A\comp A$ 的核，
+是被 $1+\frJ$ 中某个元素零化的所有 $x\in M$ 所成的集合。
+
+事实上，$x\in M$ 属于这个核，当且仅当子模 $Ax$ 的分离完备化为零
+（由（\hyperlink{para:0:7.3.2}{7.3.2}））；换言之，当且仅当 $x\in\frJ x$。
+
+% END chapters/ch0_s7_3.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_4.tex
+\Needspace{8\baselineskip}
+\subsection{局部环上的拟有限模}\hypertarget{heading:0:7.4}{}
+\src{68—69}
+
+\egastatement{7.4.1}{定义}
+给定局部环 $A$，其极大理想为 $\mathfrak m$。若 $M/\mathfrak mM$ 在剩余域
+$k=A/\mathfrak m$ 上具有有限秩，则称 $A$-模 $M$ 是（在 $A$ 上）\emph{拟有限的}。
+
+若 $A$ 是诺特环，则 $M$ 关于 $\mathfrak m$-预进拓扑的分离完备化
+$\comp M$ 是有限型 $\comp A$-模。事实上，此时 $\mathfrak m/\mathfrak m^2$
+是有限型 $A$-模，故结论由（\hyperlink{para:0:7.2.12}{7.2.12}）以及关于 $M/\mathfrak mM$ 的假设得到。
+
+特别地，若还假设 $A$ 完备，且 $M$ 关于 $\mathfrak m$-预进拓扑分离
+（也就是说，$\bigcap_n\mathfrak m^nM=0$），则 $M$ 本身就是有限型 $A$-模。
+事实上，此时 $\comp M$ 是有限型 $A$-模，而 $M$ 可等同于 $\comp M$ 的一个子模，
+故 $M$ 也是有限型的（而且由（\hyperlink{para:0:7.3.6}{7.3.6}），它与其完备化相同）。
+
+\egastatement{7.4.2}{命题}
+设 $A,B$ 是两个局部环，$\mathfrak m,\mathfrak n$ 分别为其极大理想，
+并假设 $B$ 是诺特环。设 $\varphi:A\to B$ 是局部同态，$M$ 是有限型 $B$-模。
+若 $M$ 是拟有限 $A$-模，则 $M$ 上的 $\mathfrak m$-预进拓扑与
+$\mathfrak n$-预进拓扑相同，因而都是分离的。
+
+注意，依假设，$M/\mathfrak mM$ 作为 $A$-模具有有限长度，
+所以作为 $B$-模也具有有限长度。由此可知，$\mathfrak n$ 是 $B$ 中唯一包含
+$M/\mathfrak mM$ 的零化理想的素理想：事实上，由（1.7.4）和（1.7.2），
+立即归结到 $M/\mathfrak mM$ 为单模的情形；此时它必同构于 $B/\mathfrak n$，
+断言显然成立。\transnote{这一证明段落按非零情形叙述；若 $M/\mathfrak mM=0$，则由 $\mathfrak mB\subset\mathfrak n$ 及 Nakayama 引理得 $M=0$，两种拓扑自然相同，
+但“唯一包含零化理想的素理想”这一中间说法不适用于零模。}
+另一方面，由于 $M$ 是有限型 $B$-模，包含 $M/\mathfrak mM$ 的零化理想的素理想，
+恰是包含 $\mathfrak mB+\mathfrak b$ 的素理想，其中 $\mathfrak b$ 是
+$B$-模 $M$ 的零化理想（1.7.5）。
+$B$ 为诺特环，故由 [11]，127 页，推论 4，可知 $\mathfrak mB+\mathfrak b$
+是 $B$ 的定义理想；也就是说，存在 $k>0$ 使得
+\[
+ \mathfrak n^k\subset\mathfrak mB+\mathfrak b\subset\mathfrak n.
+\]
+从而，对每个 $h>0$，有
+\[
+ \mathfrak n^{kh}M\subset(\mathfrak mB+\mathfrak b)^hM
+ =\mathfrak m^hM\subset\mathfrak n^hM.
+\]
+这证明了 $M$ 上的 $\mathfrak m$-预进拓扑与 $\mathfrak n$-预进拓扑相同；
+又由（\hyperlink{para:0:7.3.5}{7.3.5}），后者是分离的。
+
+\egastatement{7.4.3}{推论}
+在（\hyperlink{para:0:7.4.2}{7.4.2}）的假设下，若 $A$ 还是诺特环，并且关于 $\mathfrak m$-预进拓扑完备，
+则 $M$ 是有限型 $A$-模。
+
+事实上，此时 $M$ 关于 $\mathfrak m$-预进拓扑分离，结论由（\hyperlink{para:0:7.4.1}{7.4.1}）中的说明得到。
+
+\egapar{7.4.4}
+（\hyperlink{para:0:7.4.2}{7.4.2}）最重要的应用情形是 $B$ 本身为拟有限 $A$-模。
+这等价于说，$B/\mathfrak mB$ 是域 $k=A/\mathfrak m$ 上的有限秩代数；
+根据上文，这个条件又可以分解为以下两个条件的合取：
+\begin{enumerate}[label=(\roman*)]
+\item $\mathfrak mB$ 是 $B$ 的定义理想；
+\item $B/\mathfrak n$ 是域 $A/\mathfrak m$ 的有限秩扩张。
+\end{enumerate}
+在这种情形下，每个有限型 $B$-模显然都是拟有限 $A$-模。
+
+\egastatement{7.4.5}{推论}
+在（\hyperlink{para:0:7.4.2}{7.4.2}）的假设下，若 $\mathfrak b$ 是 $B$-模 $M$ 的零化理想，
+则 $B/\mathfrak b$ 是拟有限 $A$-模。
+
+设 $M\ne0$（否则推论显然）。可以将 $M$ 看成诺特局部环 $B/\mathfrak b$
+上的模；它的零化理想此时为零，所以（\hyperlink{para:0:7.4.2}{7.4.2}）的证明表明
+$\mathfrak m(B/\mathfrak b)$ 是 $B/\mathfrak b$ 的定义理想。
+此外，$M/\mathfrak nM$ 是域 $A/\mathfrak m$ 上的有限秩向量空间，因为它是
+$M/\mathfrak mM$ 的商，而后者依假设在 $A/\mathfrak m$ 上具有有限秩。
+由 $M\ne0$ 及 Nakayama 引理，有 $M\ne\mathfrak nM$。
+由于 $M/\mathfrak nM$ 是 $B/\mathfrak n$ 上的非零向量空间，
+它在 $A/\mathfrak m$ 上具有有限秩，便蕴含 $B/\mathfrak n$ 在
+$A/\mathfrak m$ 上也具有有限秩。对环 $B/\mathfrak b$ 应用（\hyperlink{para:0:7.4.4}{7.4.4}），即得结论。
+
+% END chapters/ch0_s7_4.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_5.tex
+\Needspace{9\baselineskip}
+\subsection{限制形式幂级数环}\hypertarget{heading:0:7.5}{}
+\src{69—72}
+
+\egapar{7.5.1}
+设 $A$ 是线性拓扑化、分离且完备的拓扑环；设 $(\frJ_\lambda)$ 是 $A$ 中由
+（开）理想组成的 $0$ 的一个基本邻域系，从而 $A$ 可典范地等同于
+$\plim A/\frJ_\lambda$（\hyperlink{para:0:7.2.1}{7.2.1}）。对每个 $\lambda$，令
+$B_\lambda=(A/\frJ_\lambda)[T_1,\ldots,T_r]$，其中 $T_j$ 是不定元；
+各 $B_\lambda$ 显然组成离散环的射影系。记
+\[
+ \plim_\lambda B_\lambda=A\{T_1,\ldots,T_r\}.
+\]
+我们将证明，这个拓扑环与所选的理想基本系 $(\frJ_\lambda)$ 无关。
+更确切地说，设 $A'$ 是形式幂级数环 $A[[T_1,\ldots,T_r]]$ 中由下列级数组成的子环：
+\[
+ \sum_{\alpha}c_\alpha T^\alpha,
+ \qquad \alpha=(\alpha_1,\ldots,\alpha_r)\in\mathbb N^r,
+ \qquad \lim c_\alpha=0,
+\]
+这里沿 $\mathbb N^r$ 上的余有限滤子取极限，亦即对 $A$ 中 $0$ 的每个邻域 $V$，只有有限多个 $\alpha$ 使 $c_\alpha\notin V$。
+这样的级数称为以 $T_j$ 为变量、以 $A$ 中元素为系数的\emph{限制形式幂级数}。
+
+对 $A$ 中 $0$ 的每个邻域 $V$，令 $V'$ 为所有满足每个 $c_\alpha\in V$ 的
+$x=\sum_\alpha c_\alpha T^\alpha\in A'$ 所成的集合。
+立即可验证，各 $V'$ 组成 $0$ 的一个基本邻域系，在 $A'$ 上定义一个分离的环拓扑。
+下面典范地定义一个从环 $A\{T_1,\ldots,T_r\}$ 到 $A'$ 的拓扑同构。
+
+对每个 $\alpha\in\mathbb N^r$ 及每个 $\lambda$，设 $\varphi_{\lambda,\alpha}$ 是从
+$(A/\frJ_\lambda)[T_1,\ldots,T_r]$ 到 $A/\frJ_\lambda$ 的取系数映射，
+即将多项式映为其中 $T^\alpha$ 的系数。显然，各 $\varphi_{\lambda,\alpha}$
+组成 $(A/\frJ_\lambda)$-模同态的射影系，其射影极限为连续同态
+\[
+ \varphi_\alpha:A\{T_1,\ldots,T_r\}\longrightarrow A.
+\]
+我们将证明，对于每个 $y\in A\{T_1,\ldots,T_r\}$，形式幂级数
+$\sum_\alpha\varphi_\alpha(y)T^\alpha$ 是限制的。
+事实上，设 $y_\lambda$ 是 $y$ 在 $B_\lambda$ 中的分量，$H_\lambda$ 是
+多项式 $y_\lambda$ 的非零系数所对应的 $\alpha\in\mathbb N^r$ 的有限集合。
+若 $\frJ_\mu\subset\frJ_\lambda$ 且 $\alpha\notin H_\lambda$，则
+$y_\mu$ 的 $T^\alpha$ 系数在 $A/\frJ_\lambda$ 中的像为零；\transnote{原印第70页作 $\varphi_{\lambda,\alpha}(y_\mu)\in\frJ_\lambda$。但 $y_\mu$ 属于 $B_\mu$，而 $\varphi_{\lambda,\alpha}$ 的定义域是 $B_\lambda$。此处按相容性读作 $\varphi_{\mu,\alpha}(y_\mu)\in\frJ_\lambda/\frJ_\mu$，即取系数后再投影。}
+取极限，得到 $\varphi_\alpha(y)\in\frJ_\lambda$（$\alpha\notin H_\lambda$）。
+因此，可以令
+\[
+ \varphi(y)=\sum_\alpha\varphi_\alpha(y)T^\alpha
+\]
+来定义环同态 $\varphi:A\{T_1,\ldots,T_r\}\to A'$，且 $\varphi$ 显然连续。
+
+反之，设 $\theta_\lambda:A\to A/\frJ_\lambda$ 是典范同态。
+对每个 $z=\sum_\alpha c_\alpha T^\alpha\in A'$ 和每个 $\lambda$，
+只有有限多个指标 $\alpha$ 满足 $\theta_\lambda(c_\alpha)\ne0$，因此
+\[
+ \psi_\lambda(z)=\sum_\alpha\theta_\lambda(c_\alpha)T^\alpha
+\]
+属于 $B_\lambda$。各 $\psi_\lambda$ 连续，并组成同态的射影系；其射影极限为连续同态
+$\psi:A'\to A\{T_1,\ldots,T_r\}$。最后，直接验证
+$\varphi\circ\psi$ 和 $\psi\circ\varphi$ 均为恒等自同构，即告完成。
+
+\egapar{7.5.2}
+通过（\hyperlink{para:0:7.5.1}{7.5.1}）中定义的同构，将 $A\{T_1,\ldots,T_r\}$ 与限制形式幂级数环
+$A'$ 等同。典范同构
+\[
+ \bigl((A/\frJ_\lambda)[T_1,\ldots,T_r]\bigr)[T_{r+1},\ldots,T_s]
+ \xrightarrow{\sim}(A/\frJ_\lambda)[T_1,\ldots,T_s]
+\]
+通过取射影极限，定义典范同构
+\[
+ \bigl(A\{T_1,\ldots,T_r\}\bigr)\{T_{r+1},\ldots,T_s\}
+ \xrightarrow{\sim} A\{T_1,\ldots,T_s\}.
+\]
+
+\egapar{7.5.3}
+对每个从 $A$ 到线性拓扑化、分离且完备的环 $B$ 的连续同态 $u:A\to B$，
+以及 $B$ 的任意 $r$ 个元素组成的系 $(b_1,\ldots,b_r)$，
+存在唯一连续同态
+\[
+ \overline u:A\{T_1,\ldots,T_r\}\longrightarrow B,
+\]
+使得对每个 $a\in A$ 有 $\overline u(a)=u(a)$，且对 $1\leq j\leq r$
+有 $\overline u(T_j)=b_j$。事实上，只须令
+\[
+ \overline u\left(\sum_\alpha c_\alpha T^\alpha\right)
+ =\sum_\alpha u(c_\alpha)b_1^{\alpha_1}\cdots b_r^{\alpha_r}.
+\]
+族 $(u(c_\alpha)b_1^{\alpha_1}\cdots b_r^{\alpha_r})$ 在 $B$ 中可求和，
+以及 $\overline u$ 的连续性，都可直接验证，留给读者。
+注意，这一性质（对于任意 $B$ 及任意 $b_j$）在唯一同构的意义下刻画了
+拓扑环 $A\{T_1,\ldots,T_r\}$。
+
+\egastatement{7.5.4}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 若 $A$ 是可容许环，则 $A'=A\{T_1,\ldots,T_r\}$ 也是可容许环。
+\item 设 $A$ 是进制环，$\frJ$ 是 $A$ 的定义理想，且 $\frJ/\frJ^2$ 是有限型
+$(A/\frJ)$-模。令 $\frJ'=\frJ A'$，则 $A'$ 是 $\frJ'$-进制环，
+而且 $\frJ'/\frJ'{}^2$ 是有限型 $(A'/\frJ')$-模。
+若 $A$ 还是诺特环，则 $A'$ 也是诺特环。
+\end{enumerate}
+
+(i) 若 $\frJ$ 是 $A$ 的理想，而 $\frJ'$ 是 $A'$ 中所有满足
+$c_\alpha\in\frJ$ 的 $\sum_\alpha c_\alpha T^\alpha$ 所成的理想，
+则 $(\frJ')^n\subset(\frJ^n)'$。因此，若 $\frJ$ 是 $A$ 的定义理想，
+则 $\frJ'$ 是 $A'$ 的定义理想。
+
+(ii) 令 $A_i=A/\frJ^{i+1}$；当 $i\leq j$ 时，以 $u_{ij}$ 记典范同态
+$A/\frJ^{j+1}\to A/\frJ^{i+1}$。
+令 $A'_i=A_i[T_1,\ldots,T_r]$，并以 $u'_{ij}:A'_j\to A'_i$ 记将
+$u_{ij}$ 作用于 $A'_j$ 的多项式系数所得到的同态。
+我们证明射影系 $(A'_i,u'_{ij})$ 满足（\hyperlink{para:0:7.2.7}{7.2.7}）的条件；由于 $\frJ'$ 是
+$A'\to A'_0$ 的核，这将证明 (ii) 的第一个断言。\transnote{此处需认清系数全在 $\frJ$ 中的理想与扩张理想 $\frJ A'$ 的关系。原证明下文验证（7.2.7）的假设后，按该命题证明中一次单项式的生成性，可取 $\frJ/\frJ^2$ 的一组有限生成元在 $\frJ$ 中的提升作为常数多项式，生成上述核。因此核确为 $\frJ A'$。}
+
+显然，各 $u'_{ij}$ 都是满射。$u'_{0i}$ 的核 $\frJ'_i$ 由
+$A_i[T_1,\ldots,T_r]$ 中所有系数属于 $\frJ/\frJ^{i+1}$ 的多项式组成；
+特别地，$\frJ'_1$ 由 $A_1[T_1,\ldots,T_r]$ 中所有系数属于
+$\frJ/\frJ^2$ 的多项式组成。由于 $\frJ/\frJ^2$ 是有限型
+$A_1=A/\frJ^2$-模，可见 $\frJ'_1/\frJ_1'{}^2$ 是有限型 $A'_1$-模
+（等价地，是有限型 $A'_0=A'_1/\frJ'_1$-模）。
+
+下面证明 $u'_{ij}$ 的核为 $\frJ_j'{}^{i+1}$。\transnote{第71页在说明这两个核时原印分别作 $u_{0i}$ 和 $u_{ij}$。因这里处理的是多项式环间的映射，译文依前面的定义均加撇号。下文生成 $\frJ/\frJ^{j+1}$ 的单项式须取正次数。}
+显然 $\frJ_j'{}^{i+1}$ 包含于该核。另一方面，取 $\frJ$ 的元素
+$a_1,\ldots,a_m$，使其模 $\frJ^2$ 的类生成 $\frJ/\frJ^2$。
+立即可验证：关于 $a_k$（$1\leq k\leq m$）的次数不超过 $j$ 的单项式，
+其模 $\frJ^{j+1}$ 的类生成 $\frJ/\frJ^{j+1}$；
+次数大于 $i$ 且不超过 $j$ 的单项式的类，因而生成
+$\frJ^{i+1}/\frJ^{j+1}$。
+以这样的元素为系数的、关于 $T_k$ 的单项式，是
+$\frJ'_j$ 中 $i+1$ 个元素的乘积，由此得到断言。
+最后，若 $A$ 是诺特环，则
+$A'/\frJ'=(A/\frJ)[T_1,\ldots,T_r]$ 是诺特环；
+所以 $A'$ 是诺特环（\hyperlink{para:0:7.2.8}{7.2.8}）。
+
+\egastatement{7.5.5}{命题}
+设 $A$ 是诺特 $\frJ$-进制环，$B$ 是可容许拓扑环，
+$\varphi:A\to B$ 是连续同态，赋予 $B$ 一个 $A$-代数结构。下列条件等价：
+\begin{enumerate}[label=\alph*)]
+\item $B$ 是诺特 $\frJ B$-进制环，而且 $B/\frJ B$ 是有限型 $(A/\frJ)$-代数。
+\item $B$ 在拓扑 $A$-代数意义下同构于 $\plim B_n$，其中当 $m\geq n$ 时，
+有 $B_n=B_m/\frJ^{n+1}B_m$，而 $B_1$ 是有限型 $A_1=A/\frJ^2$-代数。
+\item $B$ 在拓扑 $A$-代数意义下同构于某个形如 $A\{T_1,\ldots,T_r\}$ 的代数
+关于一个理想的商（由（\hyperlink{para:0:7.3.6}{7.3.6}）及（\hyperlink{para:0:7.5.4}{7.5.4}，(ii)），这个理想必然闭）。
+\end{enumerate}
+
+由于 $A$ 是诺特环，$A'=A\{T_1,\ldots,T_r\}$ 也是诺特环（\hyperlink{para:0:7.5.4}{7.5.4}），
+所以 c) 蕴含 $B$ 为诺特环。由于 $\frJ'=\frJ A'$ 是 $A'$ 中 $0$ 的开邻域，
+且各 $\frJ'{}^n$ 组成 $0$ 的一个基本邻域系，它们的像 $\frJ^nB$
+组成 $B$ 中 $0$ 的一个基本邻域系。已知 $B$ 分离且完备，所以 $B$ 是
+$\frJ B$-进制环。最后，$B/\frJ B$ 作为 $(A/\frJ)$-代数，是
+$A'/\frJ A'=(A/\frJ)[T_1,\ldots,T_r]$ 的商，因而是有限型的。
+这就证明了 c) 蕴含 a)。
+
+若 $B$ 是诺特 $\frJ B$-进制环，则 $B$ 同构于 $\plim B_n$，其中
+$B_n=B/\frJ^{n+1}B$（\hyperlink{para:0:7.2.11}{7.2.11}），而 $\frJ B/\frJ^2B$ 是有限型
+$(B/\frJ B)$-模。设 $(a_j)_{1\leq j\leq s}$ 是这个模的一个生成系，
+$(c_i)_{1\leq i\leq r}$ 是 $B/\frJ^2B$ 的一组元素，
+其模 $\frJ B/\frJ^2B$ 的类生成 $(A/\frJ)$-代数 $B/\frJ B$。
+立即可见，各 $c_i a_j$ 构成 $(A/\frJ^2)$-代数 $B/\frJ^2B$ 的一个生成系，\transnote{第72页原印确作 $c_i a_j$。但这些乘积全在平方零理想 $I=\frJ B/\frJ^2B$ 中，模 $I$ 后一般不能生成整个剩余代数。例如 $\frJ=0$、$A=k$ 为域、$B=k[T]$ 时即不成立。为证所需的有限型结论，可改用两族元素 $c_i$ 与 $a_j$。任一元素先减去 $c_i$ 的一个多项式而落入 $I$，余项写成 $a_j$ 的线性组合。因 $I^2=0$，组合的系数可从模 $I$ 的多项式表示提升，故两族合起来生成。}
+所以 a) 蕴含 b)。
+
+只须再证明 b) 蕴含 c)。由假设，$B_1$ 是诺特环；
+又因 $B_1=B_2/\frJ^2B_2$，有 $\frJ^2B_1=0$，故
+$\frJ B_1=\frJ B_1/\frJ^2B_1$ 是有限型 $B_0$-模。
+因此，射影系 $(B_n)$ 满足（\hyperlink{para:0:7.2.7}{7.2.7}）的条件，且 $B$ 是 $\frJ B$-进制环。\transnote{这里 $B_0=B_1/\frJ B_1$。取 $\frJ$ 的一组有限生成元，它们的像生成 $B_0$-模 $\frJ B_1$。由（7.2.7）证明中的生成性，它们在 $B$ 中的像生成 $B\to B_0$ 的核，故此核为 $\frJ B$。}
+
+取 $B$ 的有限个元素 $(c_i)_{1\leq i\leq r}$，使其模 $\frJ B$ 的类生成
+$(A/\frJ)$-代数 $B/\frJ B$；并且，使这些元素以 $\frJ$ 中元素为系数的
+线性组合，其模 $\frJ^2B$ 的类生成 $B_0$-模 $\frJ B/\frJ^2B$。
+存在连续 $A$-同态 $u:A'=A\{T_1,\ldots,T_r\}\to B$，
+它在 $A$ 上限制为 $\varphi$，且对 $1\leq i\leq r$ 有 $u(T_i)=c_i$（\hyperlink{para:0:7.5.3}{7.5.3}）。
+若证明 $u$ 为满射，即得到 c)：因为由 $u(A')=B$ 得到
+$u(\frJ^nA')=\frJ^nB$，也就是说，$u$ 是拓扑环的严格态射，
+所以 $B$ 同构于 $A'$ 关于某个闭理想的商。
+
+由于 $B$ 关于 $\frJ B$-进拓扑完备，只须证明（[1]，18-07 页）：
+由 $u$ 关于 $A'$ 与 $B$ 上的 $\frJ$-进滤过典范诱导的同态
+$\grad(A')\to\grad(B)$ 是满射。
+依定义，由 $u$ 诱导的同态
+\[
+ A'/\frJ A'\longrightarrow B/\frJ B,
+ \qquad
+ \frJ A'/\frJ^2A'\longrightarrow\frJ B/\frJ^2B
+\]
+都是满射。对 $n$ 作归纳，立即得到
+\[
+ \frJ A'/\frJ^nA'\longrightarrow\frJ B/\frJ^nB
+\]
+也是满射，进而
+\[
+ \frJ^nA'/\frJ^{n+1}A'\longrightarrow
+ \frJ^nB/\frJ^{n+1}B
+\]
+也是满射。证明完成。
+
+
+% END chapters/ch0_s7_5.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_6.tex
+\Needspace{9\baselineskip}
+\subsection{完备分式环}\hypertarget{heading:0:7.6}{}
+\src{72—75}
+
+\egapar{7.6.1}
+设 $A$ 是线性拓扑化环，$(\frJ_\lambda)$ 是 $A$ 中由理想组成的 $0$ 的一个基本邻域系，
+$S$ 是 $A$ 的乘法子集。设 $u_\lambda:A\to A_\lambda=A/\frJ_\lambda$ 是典范同态；
+当 $\frJ_\mu\subset\frJ_\lambda$ 时，设 $u_{\lambda\mu}:A_\mu\to A_\lambda$
+是典范同态。令 $S_\lambda=u_\lambda(S)$，从而
+$u_{\lambda\mu}(S_\mu)=S_\lambda$。
+各 $u_{\lambda\mu}$ 典范地给出满同态
+$S_\mu^{-1}A_\mu\to S_\lambda^{-1}A_\lambda$，这些环关于上述同态构成射影系；
+以 $A\{S^{-1}\}$ 记该系的射影极限。
+这个定义与所选的基本邻域系 $(\frJ_\lambda)$ 无关；事实上，有下述命题。
+
+\egastatement{7.6.2}{命题}
+环 $A\{S^{-1}\}$ 在拓扑意义下同构于环 $S^{-1}A$ 的分离完备化，
+这里 $S^{-1}A$ 所赋的拓扑以各 $S^{-1}\frJ_\lambda$ 为 $0$ 的一个基本邻域系。
+
+事实上，若 $v_\lambda:S^{-1}A\to S_\lambda^{-1}A_\lambda$ 是由
+$u_\lambda$ 诱导的典范同态，则 $v_\lambda$ 的核为 $S^{-1}\frJ_\lambda$，
+且 $v_\lambda$ 是满射。由（\hyperlink{para:0:7.2.1}{7.2.1}）即得命题。
+
+\egastatement{7.6.3}{推论}
+若 $S'$ 是 $S$ 在 $A$ 的分离完备化 $\comp A$ 中的典范像，
+则 $A\{S^{-1}\}$ 可典范地等同于 $\comp A\{S'{}^{-1}\}$。
+
+注意，即使 $A$ 分离且完备，$S^{-1}A$ 关于各 $S^{-1}\frJ_\lambda$ 所定义的拓扑
+也不一定分离且完备。例如，取 $S$ 为各 $f^n$（$n\geq0$）组成的集合，
+其中 $f$ 是拓扑幂零元，但不是幂零元。此时 $S^{-1}A$ 非零；
+另一方面，对每个 $\lambda$，存在 $n$ 使得 $f^n\in\frJ_\lambda$，
+从而 $1=f^n/f^n\in S^{-1}\frJ_\lambda$，故
+$S^{-1}\frJ_\lambda=S^{-1}A$。
+
+\egastatement{7.6.4}{推论}
+若在 $A$ 中有 $0\notin\overline S$，则环 $A\{S^{-1}\}$ 非零。
+
+事实上，在环 $S^{-1}A$ 中，$0$ 不属于 $\{1\}$ 的闭包；
+否则，对 $A$ 的每个开理想 $\frJ_\lambda$，都有 $1\in S^{-1}\frJ_\lambda$，
+从而对每个 $\lambda$ 都有 $\frJ_\lambda\cap S\ne\varnothing$，与假设矛盾。
+
+\egapar{7.6.5}
+称 $A\{S^{-1}\}$ 为 $A$ 的\emph{以 $S$ 中元素为分母的完备分式环}。
+沿用上述记号，显然 $S^{-1}\frJ_\lambda$ 在 $A$ 中的逆像包含
+$\frJ_\lambda$，所以典范映射 $A\to S^{-1}A$ 连续。
+将它与典范映射 $S^{-1}A\to A\{S^{-1}\}$ 复合，得到典范连续同态
+\[
+ A\longrightarrow A\{S^{-1}\},
+\]
+它是各同态 $A\to S_\lambda^{-1}A_\lambda$ 的射影极限。
+
+\egapar{7.6.6}
+由 $A\{S^{-1}\}$ 与典范映射 $A\to A\{S^{-1}\}$ 组成的对，
+由下列泛性质刻画：对于每个从 $A$ 到线性拓扑化、分离且完备的环 $B$ 的连续同态
+$u$，若 $u(S)$ 由 $B$ 中的可逆元组成，则 $u$ 唯一分解为
+\[
+ A\longrightarrow A\{S^{-1}\}\xrightarrow{u'}B,
+\]
+其中 $u'$ 连续。
+
+事实上，$u$ 唯一分解为 $A\to S^{-1}A\xrightarrow{v'}B$；
+对于 $B$ 的每个开理想 $\frK$，$u^{-1}(\frK)$ 包含某个 $\frJ_\lambda$，
+所以 $v'{}^{-1}(\frK)$ 必包含 $S^{-1}\frJ_\lambda$，从而 $v'$ 连续。
+由于 $B$ 分离且完备，$v'$ 唯一分解为
+$S^{-1}A\to A\{S^{-1}\}\xrightarrow{u'}B$，其中 $u'$ 连续；断言得证。
+
+\egapar{7.6.7}
+设 $B$ 是另一个线性拓扑化环，$T$ 是 $B$ 的乘法子集，
+$\varphi:A\to B$ 是连续同态，且 $\varphi(S)\subset T$。
+由上文，连续同态 $A\xrightarrow{\varphi}B\to B\{T^{-1}\}$ 唯一分解为
+\[
+ A\longrightarrow A\{S^{-1}\}\xrightarrow{\varphi'}B\{T^{-1}\},
+\]
+其中 $\varphi'$ 连续。特别地，若 $B=A$ 且 $\varphi$ 是恒等映射，
+则当 $S\subset T$ 时，存在连续同态
+\[
+ \rho^{T,S}:A\{S^{-1}\}\longrightarrow A\{T^{-1}\},
+\]
+它由 $S^{-1}A\to T^{-1}A$ 通过取分离完备化而得到。
+若 $U$ 是 $A$ 的第三个乘法子集，且 $S\subset T\subset U$，则
+\[
+ \rho^{U,S}=\rho^{U,T}\circ\rho^{T,S}.
+\]
+
+\egapar{7.6.8}
+设 $S_1,S_2$ 是 $A$ 的两个乘法子集，$S'_2$ 是 $S_2$ 在
+$A\{S_1^{-1}\}$ 中的典范像。存在典范拓扑同构
+\[
+ A\{(S_1S_2)^{-1}\}
+ \xrightarrow{\sim}A\{S_1^{-1}\}\{S_2'{}^{-1}\}.
+\]
+这可以从典范同构
+$(S_1S_2)^{-1}A\xrightarrow{\sim} S_2''{}^{-1}(S_1^{-1}A)$ 得到，
+其中 $S''_2$ 是 $S_2$ 在 $S_1^{-1}A$ 中的典范像；这一同构是双连续的。
+
+\egapar{7.6.9}
+设 $\mathfrak a$ 是 $A$ 的开理想。可以假设对每个 $\lambda$ 都有
+$\frJ_\lambda\subset\mathfrak a$，于是环 $S^{-1}A$ 中有
+$S^{-1}\frJ_\lambda\subset S^{-1}\mathfrak a$；
+也就是说，$S^{-1}\mathfrak a$ 是 $S^{-1}A$ 的开理想。
+以 $\mathfrak a\{S^{-1}\}$ 记它的分离完备化，等于
+\[
+ \plim_\lambda
+ \bigl(S^{-1}\mathfrak a/S^{-1}\frJ_\lambda\bigr).
+\]
+这是 $A\{S^{-1}\}$ 的一个开理想，同构于 $S^{-1}\mathfrak a$ 的典范像的闭包。
+此外，存在离散环的典范同构
+\[
+ A\{S^{-1}\}/\mathfrak a\{S^{-1}\}
+ \simeq S^{-1}A/S^{-1}\mathfrak a=S^{-1}(A/\mathfrak a).
+\]
+反之，若 $\mathfrak a'$ 是 $A\{S^{-1}\}$ 的开理想，
+则 $\mathfrak a'$ 包含某个形如 $\frJ_\lambda\{S^{-1}\}$ 的理想，
+因而是 $S^{-1}A/S^{-1}\frJ_\lambda$ 的某个理想的逆像；
+由（1.2.6），该理想必来自某个 $S^{-1}\mathfrak a$，其中
+$\mathfrak a\supset\frJ_\lambda$。\footnote{\textbf{作者后出勘误。}《勘误与增补》清单二 A（$0_{\mathrm I}$，7.6.9）将原印第73页倒数第3行的 $J_\lambda$ 改为 $\frJ_\lambda$，此处已照改。}于是有
+$\mathfrak a'=\mathfrak a\{S^{-1}\}$。特别地，由（1.2.6），得到下述命题。
+
+\egastatement{7.6.10}{命题}
+映射 $\mathfrak p\mapsto\mathfrak p\{S^{-1}\}$ 是从 $A$ 中满足
+$\mathfrak p\cap S=\varnothing$ 的开素理想所成的集合，
+到 $A\{S^{-1}\}$ 的开素理想所成的集合的保序双射。
+此外，$A\{S^{-1}\}/\mathfrak p\{S^{-1}\}$ 的分式域
+与 $A/\mathfrak p$ 的分式域典范同构。
+
+\egastatement{7.6.11}{命题}
+\begin{enumerate}[label=(\roman*)]
+\item 若 $A$ 是可容许环，则 $A'=A\{S^{-1}\}$ 也是可容许环；
+而且对 $A$ 的每个定义理想 $\frJ$，$\frJ'=\frJ\{S^{-1}\}$ 是 $A'$ 的定义理想。
+\item 设 $A$ 是进制环，$\frJ$ 是 $A$ 的定义理想，且
+$\frJ/\frJ^2$ 是有限型 $(A/\frJ)$-模。则 $A'$ 是 $\frJ'$-进制环，
+$\frJ'/\frJ'{}^2$ 是有限型 $(A'/\frJ')$-模。
+若 $A$ 还是诺特环，则 $A'$ 也是诺特环。
+\end{enumerate}
+
+(i) 若 $\frJ$ 是 $A$ 的定义理想，则 $S^{-1}\frJ$ 显然是拓扑环
+$S^{-1}A$ 的定义理想，因为 $(S^{-1}\frJ)^n=S^{-1}\frJ^n$。
+设 $A''$ 是与 $S^{-1}A$ 相伴的分离环，$\frJ''$ 是 $S^{-1}\frJ$ 在 $A''$
+中的像。$S^{-1}\frJ^n$ 的像为 $\frJ''{}^n$，所以 $\frJ''{}^n$ 在 $A''$ 中趋于 $0$。
+由于 $\frJ'$ 是 $\frJ''$ 在 $A'$ 中的闭包，$\frJ'{}^n$ 包含于
+$\frJ''{}^n$ 的闭包，因而在 $A'$ 中趋于 $0$。
+
+(ii) 令 $A_i=A/\frJ^{i+1}$；当 $i\leq j$ 时，以 $u_{ij}$ 记典范同态
+$A/\frJ^{j+1}\to A/\frJ^{i+1}$。设 $S_i$ 是 $S$ 在 $A_i$ 中的典范像，
+并令 $A'_i=S_i^{-1}A_i$；再以 $u'_{ij}:A'_j\to A'_i$ 记由
+$u_{ij}$ 典范诱导的同态。
+我们证明射影系 $(A'_i,u'_{ij})$ 满足命题（\hyperlink{para:0:7.2.7}{7.2.7}）的条件。
+显然，各 $u'_{ij}$ 都是满射；另一方面，由（1.3.2），$u'_{ij}$ 的核为
+\[
+ S_j^{-1}(\frJ^{i+1}/\frJ^{j+1})=\frJ_j'{}^{i+1},
+ \qquad
+ \frJ'_j=S_j^{-1}(\frJ/\frJ^{j+1}).
+\]
+最后，$\frJ'_1/\frJ_1'{}^2=S_1^{-1}(\frJ/\frJ^2)$；
+由于 $\frJ/\frJ^2$ 是有限型 $(A/\frJ^2)$-模，
+$\frJ'_1/\frJ_1'{}^2$ 是有限型 $A'_1$-模。
+若 $A$ 是诺特环，则 $A'_0=S_0^{-1}(A/\frJ)$ 也是诺特环。
+由（\hyperlink{para:0:7.2.8}{7.2.8}），命题的证明完成。
+
+\egastatement{7.6.12}{推论}
+在（\hyperlink{para:0:7.6.11}{7.6.11}，(ii)）的假设下，有
+\[
+ \bigl(\frJ\{S^{-1}\}\bigr)^n=\frJ^n\{S^{-1}\}.
+\]
+这由（\hyperlink{para:0:7.2.7}{7.2.7}）和（\hyperlink{para:0:7.6.11}{7.6.11}）的证明得到。
+
+\egastatement{7.6.13}{命题}
+设 $A$ 是诺特进制环，$S$ 是 $A$ 的乘法子集。则 $A\{S^{-1}\}$ 是平坦 $A$-模。
+
+事实上，若 $\frJ$ 是 $A$ 的定义理想，则 $A\{S^{-1}\}$ 是诺特环
+$S^{-1}A$ 关于 $S^{-1}\frJ$-预进拓扑的分离完备化；
+因而由（\hyperlink{para:0:7.3.3}{7.3.3}），$A\{S^{-1}\}$ 是平坦 $S^{-1}A$-模。
+又由于 $S^{-1}A$ 是平坦 $A$-模（6.3.1），
+由平坦性的传递性（6.2.1）即得命题。
+
+\egastatement{7.6.14}{推论}
+在（\hyperlink{para:0:7.6.13}{7.6.13}）的假设下，设 $S'\subset S$ 是 $A$ 的另一个乘法子集。
+则 $A\{S^{-1}\}$ 是平坦 $A\{S'{}^{-1}\}$-模。
+
+事实上，由（\hyperlink{para:0:7.6.8}{7.6.8}），$A\{S^{-1}\}$ 可典范地等同于
+$A\{S'{}^{-1}\}\{S_0^{-1}\}$，其中 $S_0$ 是 $S$ 在
+$A\{S'{}^{-1}\}$ 中的典范像；而 $A\{S'{}^{-1}\}$ 是诺特环（\hyperlink{para:0:7.6.11}{7.6.11}）。
+
+\egapar{7.6.15}
+对线性拓扑化环 $A$ 的每个元素 $f$，以 $A_{\{f\}}$ 记完备分式环
+$A\{S_f^{-1}\}$，其中 $S_f$ 是各 $f^n$（$n\geq0$）所成的乘法集合；
+对 $A$ 的每个开理想 $\mathfrak a$，将 $\mathfrak a\{S_f^{-1}\}$ 记为
+$\mathfrak a_{\{f\}}$。若 $g$ 是 $A$ 的另一个元素，
+则存在典范连续同态 $A_{\{f\}}\to A_{\{fg\}}$（\hyperlink{para:0:7.6.7}{7.6.7}）。
+因而，当 $f$ 遍历 $A$ 的乘法子集 $S$ 时，各 $A_{\{f\}}$ 关于上述同态
+构成滤过的环归纳系；令
+\[
+ A_{\{S\}}=\ilim_{f\in S}A_{\{f\}}.
+\]
+对每个 $f\in S$，存在同态 $A_{\{f\}}\to A\{S^{-1}\}$（\hyperlink{para:0:7.6.7}{7.6.7}），
+且这些同态组成归纳系；取归纳极限，便定义典范同态
+$A_{\{S\}}\to A\{S^{-1}\}$。
+
+\egastatement{7.6.16}{命题}
+若 $A$ 是诺特环，则 $A\{S^{-1}\}$ 是平坦 $A_{\{S\}}$-模。
+\transnote{底本此处只写“诺特环”。紧接的证明引用（\hyperlink{para:0:7.6.14}{7.6.14}），而该推论承接
+（\hyperlink{para:0:7.6.13}{7.6.13}）的诺特进制环假设。本译文保留底本陈述，不将缺少的假设静默补入；
+在后文（\hyperlink{para:0:7.6.18}{7.6.18}）的应用中，$A$ 明确被假设为诺特进制环。}
+
+事实上，由（\hyperlink{para:0:7.6.14}{7.6.14}），对每个 $f\in S$，$A\{S^{-1}\}$ 都在环
+$A_{\{f\}}$ 上平坦；由（6.2.3）即得结论。
+
+\egastatement{7.6.17}{命题}
+设 $\mathfrak p$ 是可容许环 $A$ 的开素理想，令 $S=A-\mathfrak p$。
+则 $A\{S^{-1}\}$ 与 $A_{\{S\}}$ 都是局部环，
+典范同态 $A_{\{S\}}\to A\{S^{-1}\}$ 是局部同态；
+而且这两个环的剩余域都与 $A/\mathfrak p$ 的分式域典范同构。
+
+事实上，取 $A$ 的定义理想 $\frJ\subset\mathfrak p$；有
+$S^{-1}\frJ\subset S^{-1}\mathfrak p=\mathfrak pA_{\mathfrak p}$，
+故 $A_{\mathfrak p}/S^{-1}\frJ$ 是局部环。
+由（\hyperlink{para:0:7.1.12}{7.1.12}）、（\hyperlink{para:0:7.6.9}{7.6.9}）和（\hyperlink{para:0:7.6.11}{7.6.11}，(i)）可知，$A\{S^{-1}\}$ 是局部环。
+令 $\mathfrak m=\ilim_{f\in S}\mathfrak p_{\{f\}}$，这是 $A_{\{S\}}$ 的一个理想；
+我们将证明 $A_{\{S\}}$ 中每个不属于 $\mathfrak m$ 的元素都可逆。
+
+这样的元素是某个 $z\in A_{\{f\}}$ 在 $A_{\{S\}}$ 中的像，
+其中 $f\in S$ 且 $z\notin\mathfrak p_{\{f\}}$。
+其在
+$A_{\{f\}}/\frJ_{\{f\}}=S_f^{-1}(A/\frJ)$ 中的典范像 $z_0$
+因而不属于 $S_f^{-1}(\mathfrak p/\frJ)$（\hyperlink{para:0:7.6.9}{7.6.9}）；
+也就是说，$z_0=\overline x/\overline f^{\,k}$，其中 $x\notin\mathfrak p$，
+而 $\overline x,\overline f$ 分别是 $x,f$ 模 $\frJ$ 的类。
+由 $x\in S$，有 $g=xf\in S$；在 $S_g^{-1}A$ 中，
+$x/f^k\in S_f^{-1}A$ 的典范像
+\[
+ y_0=\frac{x^{k+1}}{g^k}
+\]
+具有逆元 $x^{k-1}f^{2k}/g^k$。\transnote{此式取 $k\ge1$。若原分母的指数为零，可将分子分母同乘 $f$，仍有 $xf\notin\mathfrak p$。两分式相乘即得 $x^{2k}f^{2k}/g^{2k}=1$。}
+因而，$y_0$ 在 $S_g^{-1}A/S_g^{-1}\frJ$ 中的像可逆；
+由（\hyperlink{para:0:7.6.9}{7.6.9}）和（\hyperlink{para:0:7.1.12}{7.1.12}），$z$ 在 $A_{\{g\}}$ 中的典范像 $y$ 可逆。
+所以 $z$ 在 $A_{\{S\}}$ 中的像（等于 $y$ 的像）可逆。
+
+因此，$A_{\{S\}}$ 是局部环，其极大理想为 $\mathfrak m$。
+此外，$\mathfrak p_{\{f\}}$ 在 $A\{S^{-1}\}$ 中的像包含于该环的极大理想
+$\mathfrak p\{S^{-1}\}$；所以 $\mathfrak m$ 的像也包含于
+$\mathfrak p\{S^{-1}\}$，从而典范同态
+$A_{\{S\}}\to A\{S^{-1}\}$ 是局部同态。
+最后，$A\{S^{-1}\}/\mathfrak p\{S^{-1}\}$ 的每个元素，都是某个适当
+$f\in S$ 所对应的环 $S_f^{-1}A$ 中某个元素的像，
+故同态 $A_{\{S\}}\to A\{S^{-1}\}/\mathfrak p\{S^{-1}\}$ 为满射；
+取商后，即得到两个剩余域之间的同构。
+
+\egastatement{7.6.18}{推论}
+在（\hyperlink{para:0:7.6.17}{7.6.17}）的假设下，若 $A$ 还是诺特进制环，则局部环 $A\{S^{-1}\}$
+和 $A_{\{S\}}$ 都是诺特环，而且 $A\{S^{-1}\}$ 是忠实平坦 $A_{\{S\}}$-模。
+
+已知 $A\{S^{-1}\}$ 是诺特环（\hyperlink{para:0:7.6.11}{7.6.11}，(ii)），
+且在 $A_{\{S\}}$ 上平坦（\hyperlink{para:0:7.6.16}{7.6.16}）。
+由于同态 $A_{\{S\}}\to A\{S^{-1}\}$ 是局部同态，
+由（6.6.2），$A\{S^{-1}\}$ 是忠实平坦 $A_{\{S\}}$-模；
+进而由（6.5.2），$A_{\{S\}}$ 是诺特环。
+
+
+% END chapters/ch0_s7_6.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_7.tex
+\Needspace{9\baselineskip}
+\subsection{完备张量积}\hypertarget{heading:0:7.7}{}
+\src{75—77}
+
+\egapar{7.7.1}
+设 $A$ 是线性拓扑化环，$M,N$ 是两个线性拓扑化 $A$-模。
+设 $\frJ,V,W$ 分别是 $A,M,N$ 中 $0$ 的开邻域，它们都是 $A$-模，
+且满足 $\frJ M\subset V$、$\frJ N\subset W$，从而 $M/V$ 与 $N/W$
+都可看成 $(A/\frJ)$-模。
+当 $\frJ,V,W$ 遍历满足上述条件的开邻域系时，模
+$(M/V)\otimes_{A/\frJ}(N/W)$ 显然构成一个定义在环射影系 $A/\frJ$
+上的模射影系。因此，取射影极限，便得到 $A$ 的分离完备化 $\comp A$ 上的一个模，
+称为 $M$ 与 $N$ 的\emph{完备张量积}，记为 $(M\otimes_A N)^\wedge$。
+
+注意，$M/V$ 与 $\comp M/\overline V$ 典范同构，其中 $\comp M$ 是 $M$ 的
+分离完备化，$\overline V$ 是 $V$ 的像在 $\comp M$ 中的闭包。
+由此可见，完备张量积 $(M\otimes_A N)^\wedge$ 可典范地等同于
+$(\comp M\otimes_{\comp A}\comp N)^\wedge$；后者也记为
+$\comp M\ctensor_{\comp A}\comp N$。
+
+\egapar{7.7.2}
+沿用上述记号，张量积 $(M/V)\otimes_A(N/W)$ 与
+$(M/V)\otimes_{A/\frJ}(N/W)$ 可典范地等同；
+因而也可等同于
+\[
+ (M\otimes_A N)\big/
+ \bigl(\Im(V\otimes_A N)+\Im(M\otimes_A W)\bigr).
+\]
+所以，$(M\otimes_A N)^\wedge$ 是 $A$-模 $M\otimes_A N$ 的分离完备化，
+其中所赋的拓扑以各子模
+\[
+ \Im(V\otimes_A N)+\Im(M\otimes_A W)
+\]
+为 $0$ 的一个基本邻域系，$V,W$ 分别遍历 $M,N$ 的开子模。
+为简便起见，称这一拓扑为 $M,N$ 上给定拓扑的\emph{张量积拓扑}。\transnote{从（7.7.1）的三元组转到任意开子模 $V,W$ 时，须能同时找到开理想 $\frJ$ 使 $\frJ M\subset V$、$\frJ N\subset W$。若“线性拓扑化”只要求开子模构成零邻域基且数乘连续，这一点并不自动成立。例如取 $A=k[[t]]$ 赋以 $t$-进拓扑，取离散模 $M=\bigoplus_{n\ge1}A/(t^n)$。每个元素都被某个 $t$ 的幂零化，但没有开理想零化整个 $M$，故 $V=0$ 时即有困难。对（7.7.5）的开理想则可取两个结构映射下逆像的交。此处保留原文，提示所需的相容条件。}
+
+\egapar{7.7.3}
+设 $M',N'$ 是两个线性拓扑化 $A$-模，$u:M\to M'$、$v:N\to N'$ 是连续同态。
+显然，$u\otimes v$ 关于 $M\otimes N$ 和 $M'\otimes N'$ 上的张量积拓扑连续；
+取分离完备化，得到连续同态
+\[
+ (M\otimes N)^\wedge\longrightarrow(M'\otimes N')^\wedge,
+\]
+记为 $u\ctensor v$。
+因此，在以线性拓扑化 $A$-模为对象的范畴中，
+$(M\otimes_A N)^\wedge$ 是关于 $M,N$ 的双函子。
+
+\egapar{7.7.4}
+同样可以定义任意有限个线性拓扑化 $A$-模的完备张量积；
+显然，这个积具有通常的结合性与交换性。
+
+\egapar{7.7.5}
+若 $B,C$ 是两个线性拓扑化的拓扑 $A$-代数，则 $B\otimes_A C$ 上的张量积拓扑，
+以该代数中的理想
+\[
+ \Im(\frK\otimes_A C)+\Im(B\otimes_A\mathfrak L)
+\]
+为 $0$ 的一个基本邻域系，其中 $\frK$、$\mathfrak L$ 分别遍历 $B,C$ 的开理想。
+因此，$(B\otimes_A C)^\wedge$ 具有拓扑 $\comp A$-代数结构，
+它是 $(A/\frJ)$-代数射影系
+\[
+ (B/\frK)\otimes_{A/\frJ}(C/\mathfrak L)
+\]
+的射影极限，其中 $\frJ$ 是满足
+$\frJ B\subset\frK$、$\frJ C\subset\mathfrak L$ 的 $A$ 的开理想
+（这样的理想总存在）。称这一代数为代数 $B,C$ 的\emph{完备张量积}。
+
+\egapar{7.7.6}
+当 $B\otimes_A C$ 赋以张量积拓扑时，$A$-代数同态
+$b\mapsto b\otimes1$、$c\mapsto1\otimes c$，分别从 $B,C$ 到 $B\otimes_A C$，
+都是连续的。将它们与 $B\otimes_A C$ 到其分离完备化的典范同态复合，
+便得到典范同态
+\[
+ \rho:B\longrightarrow(B\otimes_A C)^\wedge,
+ \qquad
+ \sigma:C\longrightarrow(B\otimes_A C)^\wedge.
+\]
+代数 $(B\otimes_A C)^\wedge$ 及同态 $\rho,\sigma$ 还具有下列泛性质：
+对于每个线性拓扑化、分离且完备的 $A$-代数 $D$，以及任意一对连续
+$A$-同态 $u:B\to D$、$v:C\to D$，存在唯一连续 $A$-同态
+\[
+ w:(B\otimes_A C)^\wedge\longrightarrow D,
+\]
+使得 $u=w\circ\rho$、$v=w\circ\sigma$。
+
+事实上，已经存在唯一 $A$-同态 $w_0:B\otimes_A C\to D$，
+使得 $u(b)=w_0(b\otimes1)$、$v(c)=w_0(1\otimes c)$。
+只须证明 $w_0$ 连续，因为此后取分离完备化便得到连续同态 $w$。
+设 $\mathfrak M$ 是 $D$ 的开理想；由假设，存在开理想
+$\frK\subset B$、$\mathfrak L\subset C$，满足
+$u(\frK)\subset\mathfrak M$、$v(\mathfrak L)\subset\mathfrak M$。
+于是 $\Im(\frK\otimes C)+\Im(B\otimes\mathfrak L)$ 在 $w_0$ 下的像
+仍包含于 $\mathfrak M$，断言得证。
+
+\egastatement{7.7.7}{命题}
+若 $B,C$ 是两个预可容许的 $A$-代数，则 $(B\otimes_A C)^\wedge$ 是可容许的。
+若 $\frK$、$\mathfrak L$ 分别是 $B,C$ 的定义理想，则
+\[
+ \mathfrak H=\Im(\frK\otimes C)+\Im(B\otimes\mathfrak L)
+\]
+的典范像在 $(B\otimes_A C)^\wedge$ 中的闭包是一个定义理想。
+
+只须证明 $\mathfrak H^n$ 关于张量积拓扑趋于 $0$；
+这直接由下列包含关系得到：
+\[
+ \mathfrak H^{2n}\subset
+ \Im(\frK^n\otimes C)+\Im(B\otimes\mathfrak L^n).
+\]
+
+\egastatement{7.7.8}{命题}
+设 $A$ 是预进制环，$\frJ$ 是 $A$ 的定义理想，$M$ 是赋有 $\frJ$-预进拓扑的
+有限型 $A$-模。对于每个诺特进制的拓扑 $A$-代数 $B$，
+$B\otimes_A M$ 可等同于完备张量积 $(B\otimes_A M)^\wedge$。
+
+若 $\frK$ 是 $B$ 的定义理想，则由假设，存在整数 $m$ 使得
+$\frJ^mB\subset\frK$，所以
+\begin{align*}
+ \Im(B\otimes_A\frJ^{nm}M)
+ &=\Im(\frJ^{nm}B\otimes_A M)\\
+ &\subset\Im(\frK^nB\otimes_A M)
+ =\frK^n(B\otimes_A M).
+\end{align*}
+由此可知，$B\otimes_A M$ 上由 $B$ 和 $M$ 的拓扑构成的张量积拓扑，
+就是 $\frK$-预进拓扑。
+由于 $B\otimes_A M$ 是有限型 $B$-模，命题立即由（\hyperlink{para:0:7.3.6}{7.3.6}）得到。
+
+
+% END chapters/ch0_s7_7.tex
+
+\par
+
+% BEGIN chapters/ch0_s7_8.tex
+\Needspace{9\baselineskip}
+\subsection{同态模上的拓扑}\hypertarget{heading:0:7.8}{}
+\src{77—78}
+
+\egapar{7.8.1}
+设 $A$ 是诺特 $\frJ$-进制环，$M,N$ 是两个赋有 $\frJ$-预进拓扑的有限型
+$A$-模。已知它们分离且完备（\hyperlink{para:0:7.3.6}{7.3.6}）；此外，每个 $A$-同态 $M\to N$
+都自动连续，且 $A$-模 $\Hom_A(M,N)$ 是有限型的。
+对每个整数 $i\geq0$，令
+\[
+ A_i=A/\frJ^{i+1},\qquad
+ M_i=M/\frJ^{i+1}M,\qquad
+ N_i=N/\frJ^{i+1}N.
+\]
+当 $i\leq j$ 时，每个同态 $u_j:M_j\to N_j$ 都将 $\frJ^{i+1}M_j$
+映入 $\frJ^{i+1}N_j$，所以通过取商，得到同态 $u_i:M_i\to N_i$。
+由此定义典范同态
+\[
+ \Hom_{A_j}(M_j,N_j)\longrightarrow\Hom_{A_i}(M_i,N_i).
+\]
+各 $\Hom_{A_i}(M_i,N_i)$ 关于这些同态组成射影系；
+由（\hyperlink{para:0:7.2.10}{7.2.10}），有典范同构
+\[
+ \varphi:\Hom_A(M,N)\longrightarrow
+ \plim_i\Hom_{A_i}(M_i,N_i).
+\]
+此外，还有下述命题。
+
+\egastatement{7.8.2}{命题}
+若 $M,N$ 是诺特 $\frJ$-进制环 $A$ 上的有限型模，则子模
+$\Hom_A(M,\frJ^{i+1}N)$ 组成 $\Hom_A(M,N)$ 中关于 $\frJ$-进拓扑的
+$0$ 的一个基本邻域系；而且典范同态
+\[
+ \varphi:\Hom_A(M,N)\longrightarrow
+ \plim_i\Hom_{A_i}(M_i,N_i)
+\]
+是拓扑同构。
+
+事实上，可以将 $M$ 看成有限型自由 $A$-模 $L$ 的商，
+从而将 $\Hom_A(M,N)$ 等同于 $\Hom_A(L,N)$ 的子模。
+在这个等同下，$\Hom_A(M,\frJ^{i+1}N)$ 是
+$\Hom_A(M,N)$ 与 $\Hom_A(L,\frJ^{i+1}N)$ 的交。
+由（\hyperlink{para:0:7.3.2}{7.3.2}），$\Hom_A(L,N)$ 的 $\frJ$-进拓扑在
+$\Hom_A(M,N)$ 上诱导的拓扑就是 $\frJ$-进拓扑。
+因而，第一个断言归结到 $M=L=A^m$ 的情形；此时
+\[
+ \Hom_A(L,N)=N^m,\qquad
+ \Hom_A(L,\frJ^{i+1}N)=(\frJ^{i+1}N)^m=\frJ^{i+1}N^m,
+\]
+结论显然。
+
+\begin{sloppypar}
+为证明第二个断言，注意当 $j\leq i$ 时，$\Hom_A(M,\frJ^{i+1}N)$ 在
+$\Hom_{A_j}(M_j,N_j)$ 中的像为零，故 $\varphi$ 连续。
+反之，$\Hom_{A_i}(M_i,N_i)$ 中的 $0$ 在 $\Hom_A(M,N)$ 中的逆像为
+$\Hom_A(M,\frJ^{i+1}N)$，所以 $\varphi$ 双连续。
+\end{sloppypar}
+
+
+若只假设 $A$ 是诺特 $\frJ$-预进制环，$M,N$ 是两个关于
+$\frJ$-预进拓扑分离的有限型 $A$-模，则上述证明表明，
+（\hyperlink{para:0:7.8.2}{7.8.2}）的第一个断言仍成立，而且 $\varphi$ 是
+$\Hom_A(M,N)$ 到 $\plim_i\Hom_{A_i}(M_i,N_i)$ 的一个子模的拓扑同构。
+
+\egastatement{7.8.3}{命题}
+在（\hyperlink{para:0:7.8.2}{7.8.2}）的假设下，从 $M$ 到 $N$ 的单射同态
+（分别地，满射同态、双射同态）所成的集合，是 $\Hom_A(M,N)$ 的开子集。
+
+事实上，由（\hyperlink{para:0:7.3.5}{7.3.5}）和（\hyperlink{para:0:7.1.14}{7.1.14}），$u$ 为满射，当且仅当相应同态
+$u_0:M/\frJ M\to N/\frJ N$ 为满射。因此，从 $M$ 到 $N$ 的满射同态所成的集合，
+是某个离散空间的子集在连续映射
+$\Hom_A(M,N)\to\Hom_{A_0}(M_0,N_0)$ 下的逆像。
+
+现证明单射同态所成的集合是开的。设 $v$ 是这样的同态，令 $M'=v(M)$。
+由 Artin--Rees 引理（\hyperlink{para:0:7.3.2.1}{7.3.2.1}），存在整数 $k\geq0$，使得对每个 $m>0$，有
+\[
+ M'\cap\frJ^{m+k}N\subset\frJ^mM'.
+\]
+我们将证明，对于 $w\in\frJ^{k+1}\Hom_A(M,N)$，$u=v+w$ 为单射；
+这便完成证明。
+
+设 $x\in M$ 满足 $u(x)=0$。对每个 $i\geq0$，我们证明
+$x\in\frJ^iM$ 蕴含 $x\in\frJ^{i+1}M$；由此得到
+$x\in\bigcap_{i\geq0}\frJ^iM=(0)$。
+事实上，此时 $w(x)\in\frJ^{i+k+1}N$；另一方面，$w(x)=-v(x)\in M'$，所以
+\[
+ v(x)\in M'\cap\frJ^{i+k+1}N\subset\frJ^{i+1}M'.
+\]
+由于 $v$ 是 $M$ 到 $M'$ 的同构，得 $x\in\frJ^{i+1}M$。证毕。\transnote{双射同态所成的集合是已证为开的两个集合之交。}
+
+\begin{flushright}
+（待续。）
+\end{flushright}
+
+
+\renewcommand{\B}{\mathfrak B}
+\setcounter{chapter}{0}
+\chapter{概形的语言}
+\src{79}
+\begin{center}\textbf{本章提要}\end{center}
+\begin{enumerate}[label=\S\,\arabic*.,nosep]
+\item 仿射概形。
+\item 预概形与预概形态射。
+\item 预概形的积。
+\item 子预概形与浸入态射。
+\item 约化预概形；分离条件。
+\item 有限性条件。
+\item 有理映射。
+\item Chevalley 概形。
+\item 拟凝聚层的补充知识。
+\item 形式概形。
+\end{enumerate}
+
+第 1 至 8 节所做的，几乎只是阐述一套贯穿下文的语言。不过应当指出，依照本书的总体精神，
+第 7、8 节用得较少，在论证中也不如其余各节重要；事实上，讨论 Chevalley 概形，
+只是为了与 Chevalley\cite{b1} 和 Nagata\cite{b9} 的语言建立联系。
+第 9 节给出关于拟凝聚层的一些定义和结果。其中有些已超出用“几何”语言转述交换代数已知概念的范围，
+本身就具有整体性质。从接下来的各章起，态射的整体研究便离不开这些定义和结果。
+最后，第 10 节引入概形概念的一种推广；在第 III 章中，我们将借助它来方便地表述并证明
+固有态射的上同调研究中的基本结果。另外还应指出，形式概形的概念似乎是表述
+“模空间理论”（代数簇的分类问题）中某些事实所不可缺少的。\transnote{
+此处原文为 \textit{théorie des modules}，作者紧接着用“代数簇的分类问题”作解释。
+这里的 \textit{modules} 指分类参数意义上的模问题，而不是环上模的代数理论。}
+第 10 节的结果在第 III 章 §3 之前不会使用，建议读者在读到那里以前暂且跳过这一节。
+\par
+\clearpage
+
+\renewcommand{\bibname}{第一卷原著参考文献}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{第一卷原著参考文献}
+\markboth{第一卷原著参考文献}{第一卷原著参考文献}
+\small
+\bibitem[1]{b1}
+H. Cartan 与 C. Chevalley：巴黎高等师范学校讨论班，第 8 年（1955—1956），代数几何。
+\textit{Séminaire de l'École Normale Supérieure}, 8\textsuperscript{e} année (1955–56),
+\textit{Géométrie algébrique}.
+
+\bibitem[2]{b2}
+H. Cartan 与 S. Eilenberg：\textit{Homological Algebra}（《同调代数》），
+Princeton Math. Series，Princeton University Press，1956。
+
+\bibitem[3]{b3}
+W. L. Chow 与 J. Igusa：Cohomology theory of varieties over rings（环上簇的上同调理论），
+\textit{Proc. Nat. Acad. Sci. U.S.A.}，第 XLIV 卷（1958），1244–1248 页。
+
+\bibitem[4]{b4}
+R. Godement：\textit{Théorie des faisceaux}（《层论》），
+Actual. Scient. et Ind.，第 1252 号，Paris：Hermann，1958。
+
+\bibitem[5]{b5}
+H. Grauert：Ein Theorem der analytischen Garbentheorie und die Modulräume komplexer Strukturen
+（解析层论的一个定理与复结构的模空间），
+\textit{Publ. Math. Inst. Hautes Études Scient.}，第 5 号，1960。
+
+\bibitem[6]{b6}
+A. Grothendieck：Sur quelques points d'algèbre homologique（同调代数的若干问题），
+\textit{Tôhoku Math. Journ.}，第 IX 卷（1957），119–221 页。
+
+\bibitem[7]{b7}
+A. Grothendieck：Cohomology theory of abstract algebraic varieties（抽象代数簇的上同调理论），
+\textit{Proc. Intern. Congress of Math.}，103–118 页，Edinburgh（1958）。
+
+\bibitem[8]{b8}
+A. Grothendieck：Géométrie formelle et géométrie algébrique（形式几何与代数几何），
+\textit{Séminaire Bourbaki}，第 11 年（1958—1959），第 182 讲。
+
+\bibitem[9]{b9}
+M. Nagata：A general theory of algebraic geometry over Dedekind domains
+（Dedekind 整环上代数几何的一般理论），\textit{Amer. Math. Journ.}：
+I，第 LXXVIII 卷，78–116 页（1956）；II，第 LXXX 卷，382–420 页（1958）。
+
+\bibitem[10]{b10}
+D. G. Northcott：\textit{Ideal theory}（《理想论》），Cambridge University Press，1953。
+
+\bibitem[11]{b11}
+P. Samuel：\textit{Commutative algebra}（《交换代数》；D. Herzig 记录），Cornell University，1953。
+
+\bibitem[12]{b12}
+P. Samuel：\textit{Algèbre locale}（《局部代数》），Mém. Sci. Math.，第 123 号，Paris，1953。
+
+\bibitem[13]{b13}
+P. Samuel 与 O. Zariski：\textit{Commutative algebra}（《交换代数》），两卷，
+New York：Van Nostrand，1958–60。
+
+\bibitem[14]{b14}
+J.-P. Serre：Faisceaux algébriques cohérents（凝聚代数层），
+\textit{Ann. of Math.}，第 LXI 卷（1955），197–278 页。
+
+\bibitem[15]{b15}
+J.-P. Serre：Sur la cohomologie des variétés algébriques（论代数簇的上同调），
+\textit{Journ. de Math.} (9)，第 XXXVI 卷（1957），1–16 页。
+
+\bibitem[16]{b16}
+J.-P. Serre：Géométrie algébrique et géométrie analytique（代数几何与解析几何），
+\textit{Ann. Inst. Fourier}，第 VI 卷（1955–56），1–42 页。
+
+\bibitem[17]{b17}
+J.-P. Serre：Sur la dimension homologique des anneaux et des modules noethériens
+（论诺特环与诺特模的同调维数），
+\textit{Proc. Intern. Symp. on Alg. Number Theory}，176–189 页，Tokyo—Nikko，1955。
+
+\bibitem[18]{b18}
+A. Weil：\textit{Foundations of algebraic geometry}（《代数几何基础》），
+Amer. Math. Soc. Coll. Publ.，第 29 号，1946。
+
+\bibitem[19]{b19}
+A. Weil：Numbers of solutions of equations in finite fields（有限域中方程的解的数目），
+\textit{Bull. Amer. Math. Soc.}，第 LV 卷（1949），497–508 页。
+
+\bibitem[20]{b20}
+O. Zariski：\textit{Theory and applications of holomorphic functions on algebraic varieties over arbitrary ground fields}
+（任意基域上的代数簇的全纯函数理论及应用），Mem. Amer. Math. Soc.，第 5 号（1951）。
+
+\bibitem[21]{b21}
+O. Zariski：A new proof of Hilbert's Nullstellensatz（Hilbert 零点定理的一个新证明），
+\textit{Bull. Amer. Math. Soc.}，第 LIII 卷（1947），362–368 页。
+
+\bibitem[22]{b22}
+E. Kähler：Geometria Arithmetica（算术几何），\textit{Ann. di Mat.} (4)，第 XLV 卷（1958），1–368 页。
+\end{thebibliography}
+
+
+\end{document}
