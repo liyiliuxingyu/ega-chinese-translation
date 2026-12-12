@@ -1,0 +1,114 @@
+% EGA IV.4，原印315--316页／PDF物理314--315页。
+\begingroup
+
+\egas{21.13.4}{引理}
+设 $X$ 为局部诺特预概形，$Y$ 为 $X$ 的闭子集，$U=X-Y$，$j:U\to X$ 为典范单射。典范同态
+\[
+ \OO_X\longrightarrow j_*(\OO_U)
+\]
+为单射（分别地，双射）的充要条件是
+\[
+ \prof_Y(\OO_X)\geq1
+ \qquad\text{（分别地，$\prof_Y(\OO_X)\geq2$），}
+\]
+换言之，对每个 $x\in Y$，都有
+\[
+ \prof(\OO_{X,x})\geq1
+ \qquad\text{（分别地，$\prof(\OO_{X,x})\geq2$）。}
+\]
+
+事实上，这些断言分别是（5.10.2）和（5.10.5）的特例。
+
+\egas{21.13.5}{命题}
+设 $X$ 为加环空间，$Y$ 为 $X$ 的闭子集，$U=X-Y$，$j:U\to X$ 为典范单射。偶 $(X,Y)$ 是旁析因的充要条件是：典范同态
+\[
+ \OO_X\longrightarrow j_*(\OO_U)
+\]
+为双射，并且对 $X$ 的每个开集 $V$ 及每个可逆 $\OO_{U\cap V}$-模 $\mathcal L$，$(j_V)_*(\mathcal L)$ 都是可逆 $\OO_V$-模（采用（21.13.3）的记号）。
+
+这是定义（21.13.1）和（21.13.3）的直接推论。
+
+\egas{21.13.6}{推论}
+设 $X$ 为加环空间，$Y$ 为 $X$ 的闭子集。
+
+（i）若偶 $(X,Y)$ 是旁析因的，则对 $X$ 的每个开集 $W$，偶 $(W,Y\cap W)$ 也是旁析因的。反过来，若 $(W_\alpha)$ 是 $X$ 的一个开覆盖，且每个偶 $(W_\alpha,Y\cap W_\alpha)$ 都旁析因，则偶 $(X,Y)$ 旁析因。
+
+（ii）若偶 $(X,Y)$ 旁析因，则对 $Y$ 的每个闭子集 $Y'$，偶 $(X,Y')$ 也旁析因。
+
+（iii）假设 $X$ 是预概形，$X'$ 是预概形，$f:X'\to X$ 是忠实平坦且拟紧的态射；置 $Y'=f^{-1}(Y)$。假设偶 $(X',Y')$ 旁析因，并且开集 $U=X-Y$ 在 $X$ 中逆紧（$0_{\rm III}$，9.1.1）。则偶 $(X,Y)$ 旁析因。
+
+（i）典范同态 $\OO_X\to j_*(\OO_U)$ 为双射是一项关于 $X$ 的局部性质；故依（21.13.5），以
+\[
+ j_\alpha:U\cap W_\alpha\longrightarrow W_\alpha
+\]
+表示典范单射，只须验证下述性质：若对每个 $\alpha$ 及每个可逆 $\OO_U$-模 $\mathcal L$，
+\[
+ (j_\alpha)_*\bigl(\mathcal L|_{U\cap W_\alpha}\bigr)
+\]
+都是可逆 $\OO_{W_\alpha}$-模，则 $j_*(\mathcal L)$ 是可逆 $\OO_X$-模。但是，成为可逆 $\OO_X$-模是一项关于 $X$ 的局部性质，而 $(W_\alpha)$ 是 $X$ 的开覆盖；又有
+\[
+ j_*(\mathcal L)|W_\alpha
+ =(j_\alpha)_*\bigl(\mathcal L|_{U\cap W_\alpha}\bigr),
+\]
+故断言得证。
+
+（ii）置 $U'=X-Y'$，并以 $j':U'\to X$ 表示典范单射。说同态 $\OO_X\to j'_*(\OO_{U'})$ 为双射，等价于说对 $X$ 的每个开集 $V$，同态
+\[
+ \Gamma(V,\OO_X)\longrightarrow\Gamma(V\cap U',\OO_X)
+\]
+为双射；但复合同态
+\[
+ \Gamma(V,\OO_X)\longrightarrow
+ \Gamma(V\cap U',\OO_X)\longrightarrow
+ \Gamma(V\cap U,\OO_X)
+\]
+由假设（21.13.5）为双射；把 $V$ 换成 $V\cap U'$，又知
+\[
+ \Gamma(V\cap U',\OO_X)\longrightarrow
+ \Gamma(V\cap U,\OO_X)
+\]
+为双射，故 $\Gamma(V,\OO_X)\to\Gamma(V\cap U',\OO_X)$ 为双射。
+
+再注意，若 $j'':U\to U'$ 为典范单射，$\mathcal L'$ 为可逆 $\OO_{U'}$-模，则 $\mathcal L'|U$ 是可逆 $\OO_U$-模；因而按假设，
+\[
+ j_*(\mathcal L'|U)
+ =j'_*\bigl(j''_*(\mathcal L'|U)\bigr)
+\]
+是可逆 $\OO_X$-模。由（i），偶 $(U',U'\cap Y)$ 旁析因，故
+\[
+ j''_*(\mathcal L'|U)\simeq\mathcal L',
+\]
+从而 $j'_*(\mathcal L')$ 是可逆 $\OO_X$-模。为得出结论，只须在以上论证中分别以 $V,V\cap U,V\cap U'$ 代替 $X,U,U'$，其中 $V$ 为 $X$ 的任意开集。
+
+（iii）置
+\[
+ U'=X'-Y'=f^{-1}(U)=U\times_X X',
+\]
+并以 $f_U:f^{-1}(U)\to U$ 表示 $f$ 的限制；令 $j':U'\to X'$ 为典范单射，它也写作 $j_{(X')}$。先证明典范同态
+\[
+ \rho:\OO_X\longrightarrow j_*(\OO_U)
+\]
+为双射。由假设，典范同态 $\OO_{X'}\to j'_*(\OO_{U'})$ 为双射；另一方面，$j$ 按假设拟紧且分离，$f$ 平坦，故依（2.3.1），
+\[
+ j'_*\bigl(\OO_{U'}\bigr)
+ =j'_*\bigl(f_U^*(\OO_U)\bigr)
+ \simeq f^*\bigl(j_*(\OO_U)\bigr).
+\]
+又因 $\OO_{X'}=f^*(\OO_X)$，可见同态
+\[
+ f^*(\rho):f^*(\OO_X)\longrightarrow
+ f^*\bigl(j_*(\OO_U)\bigr)
+\]
+为双射；由于 $f$ 忠实平坦（2.2.7），遂知 $\rho$ 为双射。
+
+现取一个可逆 $\OO_U$-模 $\mathcal L$，并令
+\[
+ \mathcal L'=f_U^*(\mathcal L),
+\]
+它是可逆 $\OO_{U'}$-模。由假设，$j'_*\bigl(f_U^*(\mathcal L)\bigr)$ 是可逆 $\OO_{X'}$-模；如上依（2.3.1），它同构于
+\[
+ f^*\bigl(j_*(\mathcal L)\bigr).
+\]
+但因为 $f$ 忠实平坦且拟紧，这蕴含 $j_*(\mathcal L)$ 是局部自由 $\OO_X$-模（2.5.2）。为完成证明，只须在以上论证中以开集 $V$ 代替 $X$，并以 $f^{-1}(V)$ 代替 $X'$。
+
+\endgroup
