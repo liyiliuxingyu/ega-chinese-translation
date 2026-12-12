@@ -1,0 +1,25 @@
+% EGA IV.4，原印323--325页／PDF物理321--323页。
+\begingroup
+
+\subsection{Ramanujam--Samuel定理}
+
+\egas{21.14.1}{定理（Ramanujam--Samuel）}
+设 $A$ 为极大理想是 $\mathfrak m$ 的诺特局部环，并假设其完备化 $\widehat A$ 整且整闭。设 $B$ 为满足 $\dim(B)>\dim(A)$ 的诺特局部环，$\rho:A\to B$ 为局部同态，使 $B$ 成为形式光滑的 $A$-代数（对预进拓扑而言（0，19.3.1）），并使 $B$ 的剩余域为 $A$ 的剩余域的有限扩张。则 $\Spec(B)$ 上每个在点 $\mathfrak p=\mathfrak mB$ 处为主循环的余维 $1$ 循环，都是主循环。
+
+若 $k=A/\mathfrak m$ 是 $A$ 的剩余域，则 $B/\mathfrak mB$ 是形式光滑的 $k$-代数（对其预进拓扑而言）（0，19.3.5），因而正则，特别地是整环；换言之，$\mathfrak p=\mathfrak mB$ 的确是 $B$ 的素理想，这说明定理的陈述有意义。显然，只须证明：每个不包含于 $\mathfrak p$ 的高为 $1$ 的素理想 $\mathfrak q$，都是主理想。
+
+分别以 $\widehat A$、$\widehat B$ 表示 $A$、$B$ 的完备化；于是 $\widehat A$ 的极大理想为 $\mathfrak m\widehat A$。已知 $\widehat B$ 对进拓扑而言是形式光滑的 $\widehat A$-代数（0，19.3.6）。设 $k'$ 为 $\widehat B$ 的剩余域，它是 $k$ 的有限扩张；存在局部同态 $\widehat A\to C$，其中 $C$ 是诺特局部环、作为 $\widehat A$-模有限且平坦（因而自由），并且 $C/\mathfrak mC$ 同构于 $k'$（$0_{\mathrm{III}}$，10.3.1）。由此可知 $C$ 完备；再由（7.5.1）、（7.5.3）和（6.5.4，（ii）），$C$ 整且整闭。
+
+此外，$D=\widehat B\otimes_{\widehat A}C$ 是完备半局部环，并分解为完备局部环的直积；其中一个直因子 $D_0$ 的剩余域是 $k'$（因为 $k'\otimes_k k'$ 是若干局部环的直积，其中一个同构于 $k'$）。由于 $D$ 在 $C$ 上形式光滑，$D_0$ 也如此；因而 $D_0/\mathfrak mD_0$ 是剩余域为 $k'$ 的形式光滑 $k'$-代数，这蕴含它与形式幂级数代数 $k'[[T_1,\ldots,T_n]]$ 在 $k'$ 上同构（0，19.6.4）。由（0，19.7.1.5），$D_0$ 遂与 $C[[T_1,\ldots,T_n]]$ 在 $C$ 上同构，从而整且整闭（Bourbaki《交换代数》第V章§1第4目命题14）。态射 $\Spec(D_0)\to\Spec(\widehat B)$ 与 $\Spec(D_0)\to\Spec(B)$ 都忠实平坦，故 $\widehat B$ 与 $B$ 也整且整闭（2.1.13）。
+
+这说明理想 $\mathfrak qD_0$ 是除子理想（Bourbaki《交换代数》第VII章§1第10目命题15），并且不包含于 $\mathfrak mD_0$；否则由忠实平坦性（$0_{\mathrm I}$，6.5.1），将有 $\mathfrak q=(\mathfrak qD_0)\cap B\subset(\mathfrak mD_0)\cap B=\mathfrak mB=\mathfrak p$。因此，$D_0$ 中所有包含 $\mathfrak qD_0$ 的高为 $1$ 的素理想 $\mathfrak r_h$，都不可能包含于 $\mathfrak mD_0$。若能证明这些理想都是主理想，则 $\mathfrak qD_0$ 也为主理想：事实上，$\mathfrak qD_0$ 的除子（Bourbaki意义）与某个 $\mathfrak r_h$ 的幂之乘积的除子相同（Bourbaki《交换代数》第VII章§1第4目命题5）。又因 $\mathfrak qD_0\cap B=\mathfrak q$，由忠实平坦性和 $B$ 为局部环可知，$\mathfrak q$ 是主理想（2.5.2）。
+
+这样便归结到下述特殊情形：$A$ 完备，且 $B=A[[T_1,\ldots,T_n]]$。先说明可以进一步归结到 $n=1$。事实上，对 $n$ 作归纳，并取 $f\in\mathfrak q$ 且 $f\notin\mathfrak p=\mathfrak mB$；只须证明存在 $B$ 的一个 $A$-自同构 $\sigma$，使 $\sigma(f)$ 不属于理想 $\mathfrak p'=\mathfrak p+BT_1+\cdots+BT_{n-1}$。的确，若 $B'=A[[T_1,\ldots,T_{n-1}]]$，则 $B'$ 完备，其极大理想为 $\mathfrak mB'+B'T_1+\cdots+B'T_{n-1}=\mathfrak m'$。由于 $B=B'[[T_n]]$ 且 $\mathfrak p'=\mathfrak m'B$，归纳假设（并注意 $B'$ 整且整闭）说明理想 $\sigma(\mathfrak q)$ 在 $B$ 中为主理想，故 $\mathfrak q$ 亦然。现设 $\overline f\in k[[T_1,\ldots,T_n]]$ 是 $f$ 的像（即 $f$ 的“约化级数”）。已知存在 $B$ 的一个 $A$-自同构 $\sigma$，使 $(\overline{\sigma(f)})(0,\ldots,0,T_n)\ne0$（Bourbaki《交换代数》第VII章§3第7目引理3），这显然蕴含 $\sigma(f)\notin\mathfrak p'$。
+
+于是设 $n=1$，并把 $T_1$ 写成 $T$，从而 $B=A[[T]]$。只须证明多项式环 $A[T]$ 中的理想 $\mathfrak q\cap A[T]$ 为主理想。事实上，取 $f_0\in\mathfrak q$ 且 $f_0\notin\mathfrak mB$；它是约化级数 $\overline f_0$ 非零的形式幂级数。由 Weierstrass 预备定理（Bourbaki《交换代数》第VII章§3第8目命题5），对每个 $f\in\mathfrak q$，存在 $g\in B$ 与 $r\in A[T]$，使 $f=gf_0+r$，因而 $r\in\mathfrak q\cap A[T]$。另一方面，由同处命题6，存在非常数的首一 Weierstrass 多项式 $F_0\in A[T]$ 及可逆元 $u\in B$，使 $f_0=uF_0$；故 $F_0\in\mathfrak q\cap A[T]$。这证明若记 $\mathfrak q_1=\mathfrak q\cap A[T]$，则 $\mathfrak q=\mathfrak q_1B$。
+
+由于 $B$ 在 $A[T]$ 上平坦（$0_{\mathrm I}$，7.3.3），由 Bourbaki《交换代数》第VII章§1第10目命题15，$\mathfrak q_1$ 是 $A[T]$ 中高为 $1$ 的素理想。此外，必有 $\mathfrak q_1\cap A=0$；否则 $\mathfrak q_1\cap A$ 的高必至少为 $1$，由（5.5.3）将有 $\mathfrak q_1=(\mathfrak q_1\cap A)A[T]$。但因 $\mathfrak q_1\cap A\subset\mathfrak m$，这将给出 $\mathfrak q_1\subset\mathfrak mA[T]$，与对 $\mathfrak q$ 的假设矛盾。
+
+设 $K$ 为 $A$ 的分式域；于是 $\mathfrak q_1K[T]$ 是 $K[T]$ 中既不同于 $0$ 也不同于 $K[T]$ 的素理想，故形如 $hK[T]$，其中 $h(T)=T^m+a_1T^{m-1}+\cdots+a_m$、$m\geq1$、$a_i\in K$，并且 $h$ 在 $K[T]$ 中不可约。上文已见 $\mathfrak q_1$ 中存在非常数的首一 Weierstrass 多项式 $F_0\in A[T]$。若 $t$ 是 $T$ 在 $K[T]/\mathfrak q_1K[T]$ 中的类，则 $t$ 在 $K$ 的某个扩张中是 $F_0$ 的根，因而 $h$ 在 $K[T]$ 中整除 $F_0$。又因 $h$ 与 $F_0$ 都首一，$h$ 的各系数 $a_i$ 在 $A$ 上整（Bourbaki《交换代数》第V章§1第3目命题11），故因 $A$ 整闭而有 $a_i\in A$。换言之，$h\in A[T]\cap\mathfrak q_1K[T]=\mathfrak q_1$（Bourbaki《交换代数》第II章§1第5目命题11）。另一方面，每个 $g\in\mathfrak q_1$ 在 $K[T]$ 中都被 $h$ 整除；由于 $h$ 首一，$g/h$ 的系数属于 $A$。因此 $\mathfrak q_1=hA[T]$。证毕。
+
+\endgroup

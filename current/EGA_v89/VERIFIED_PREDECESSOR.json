@@ -1,0 +1,14 @@
+{
+  "remote_main_before_v89": "6c98716c4d376e20416ebadfb28cce97e7335792",
+  "remote_main_tree_before_v89": "fdc53d7408792a6100d8eac54357b3a3cffee023",
+  "formal_predecessor_commit": "6c98716c4d376e20416ebadfb28cce97e7335792",
+  "formal_predecessor_single_tex": {
+    "path": "current/EGA_v88/single.tex",
+    "sha256": "4a3556d80a348d9f8a6327b8836bf7108691428ab2c83bf0e511eb666bf38908"
+  },
+  "formal_predecessor_section21_tex": {
+    "path": "current/EGA_v88/section21.tex",
+    "sha256": "300e2200bc63bf65a3dc881998b68deeec404badc78a539cb21d01d5d8282f44"
+  },
+  "verification": "v89 regenerates both self-contained TeX files from v88 and inserts only the original-contents block after the two indexes, apart from version front matter and the exact continuation marker."
+}
