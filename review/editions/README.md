@@ -199,3 +199,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R42 第 0 章第 2 节及清单一（2.1.6）
 
 单排用 `python review/editions/build.py r42`。[对照记录和数学复核](R42.md)。
+
+## R43 清单三 B 第 53 项及除子的逆像
+
+单排用 `python review/editions/build.py r43`。[对照记录和数学复核](R43.md)。
