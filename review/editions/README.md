@@ -384,3 +384,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R87 第三卷 5.1 和 5.2 的形式完备化与代数化
 
 单排用 `python review/editions/build.py r87`。[对照记录和数学复核](R87.md)。
+
+## R88 第二卷 3.1 拟凝聚分次代数的齐次谱
+
+单排用 `python review/editions/build.py r88`。[对照记录和数学复核](R88.md)。
