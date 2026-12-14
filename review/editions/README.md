@@ -312,3 +312,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R69 第一卷理想及理想层的字形
 
 单排用 `python review/editions/build.py r69`。[对照记录和数学复核](R69.md)。
+
+## R70 第二卷 2.5 分次模的相伴层
+
+单排用 `python review/editions/build.py r70`。[对照记录和数学复核](R70.md)。
