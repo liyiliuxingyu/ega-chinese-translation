@@ -13,3 +13,5 @@
 ## 复核
 
 在仓库根目录运行 `python review/ledger.py` 校验清单与页表。增补直接对照的证据时，在 [events.json](events.json) 中每页写一条记录，字段同表头，文件页使用整数。运行 `python review/ledger.py --write` 重建后再校验。保留历史提交。单独的表格检查不判断翻译正确性。
+
+在仓库根目录运行 `python review/check_sources.py`，逐件比较清单规定的字节数、SHA-256 和 Git 对象号，并检查文件名与页序号在逐页表中恰好出现一次。分开存放的原件可传入所在目录，例如 `python review/check_sources.py originals`。此工具只读文件，不联网，不解析或执行 PostScript。摘要匹配表示文件与清单相符，无法据此判断原始手稿是否缺文。

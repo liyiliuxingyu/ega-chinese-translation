@@ -106,8 +106,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A02+A03+A05+A08+A09",
-    "note": "记号索引 3.1、3.2、3.6 相关项 及 4.1.10 及 5.1.1、5.1.3、5.1.5。6.4.5 与 6.4.8。记号索引第 7 节对应项"
+    "evidence": "A01+A02+A03+A05+A08+A09+A10",
+    "note": "记号索引 3.1、3.2、3.6 相关项 及 4.1.10 及 5.1.1、5.1.3、5.1.5。6.4.5 与 6.4.8。记号索引第 7 节对应项。记号索引第 8 节指定项"
   },
   {
     "source": "EGAI.pdf",
@@ -476,8 +476,8 @@
     "translation": "已译",
     "review": "已复核原图",
     "math": "部分已核，原页待回查",
-    "evidence": "A04",
-    "note": "A 33 组"
+    "evidence": "A04+A10",
+    "note": "A 33 组。清单三 A45 原式及作者改式互校"
   },
   {
     "source": "EGAIV.4.pdf",
@@ -666,8 +666,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A05+A06+A07+A08+A09",
-    "note": "目录 5.1 至 5.3 及 目录 5.4–5.5 与第 6 节起页。目录 6.1–6.3。目录 6.4–6.6 及第 7 节题。目录第 7 节对应项"
+    "evidence": "A05+A06+A07+A08+A09+A10",
+    "note": "目录 5.1 至 5.3 及 目录 5.4–5.5 与第 6 节起页。目录 6.1–6.3。目录 6.4–6.6 及第 7 节题。目录第 7 节对应项。目录第 8 节指定项"
   },
   {
     "source": "EGAII.pdf",
@@ -2313,11 +2313,11 @@
     "source": "EGAI.pdf",
     "reader_page": 163,
     "printed_page": 164,
-    "translation": "已译指定段",
-    "review": "已复核指定段",
+    "translation": "已译",
+    "review": "已复核原图",
     "math": "人工复核",
-    "evidence": "A09",
-    "note": "7.4.5 证明至 7.4.7 末，止于第 8 节前"
+    "evidence": "A09+A10",
+    "note": "7.4.5 证明至 7.4.7 末，止于第 8 节前。第 8 节题至 8.1.3 末，放大核对倒数第 2 行"
   },
   {
     "source": "EGAI.pdf",
@@ -2326,8 +2326,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A09",
-    "note": "术语索引第 7 节对应项"
+    "evidence": "A09+A10",
+    "note": "术语索引第 7 节对应项。术语索引第 8 节指定项"
   },
   {
     "source": "EGAII.pdf",
@@ -2338,5 +2338,85 @@
     "math": "仅核相关项",
     "evidence": "A09",
     "note": "清单一 I 7.3.8 替换文本续至末"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 164,
+    "printed_page": 165,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A10",
+    "note": "8.1.4、8.1.5 至 8.2.1，含 8.2.1.1，核双撇与中间等式"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 165,
+    "printed_page": 166,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A10",
+    "note": "8.2.2 至 8.2.4 陈述，核闭集的迹"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 166,
+    "printed_page": 167,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A10",
+    "note": "8.2.4 证明至 8.2.8 中段"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 167,
+    "printed_page": 168,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A10",
+    "note": "8.2.8 续至 8.3.2 中段，含三条公理"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 168,
+    "printed_page": 169,
+    "translation": "已译指定段",
+    "review": "已复核指定段",
+    "math": "人工复核",
+    "evidence": "A10",
+    "note": "8.3.2 续至末，作者留给读者的验证附译者补证，止于第 9 节前"
+  },
+  {
+    "source": "EGAIV.2.pdf",
+    "reader_page": 174,
+    "printed_page": 177,
+    "translation": "本轮仅核所引原文",
+    "review": "已核指定位置",
+    "math": "仅核相关项",
+    "evidence": "A10",
+    "note": "清单三 A45 及 6.15.2 第 10、13 行，已复算并核旧译注，改式仍有疑误"
+  },
+  {
+    "source": "EGAIV.3.pdf",
+    "reader_page": 93,
+    "printed_page": 94,
+    "translation": "本轮仅核所引原文",
+    "review": "已核指定位置",
+    "math": "仅核相关项",
+    "evidence": "A10",
+    "note": "清单三 B35 原引对照页，所引标题不在此处"
+  },
+  {
+    "source": "EGAIV.3.pdf",
+    "reader_page": 193,
+    "printed_page": 194,
+    "translation": "本轮仅核所引原文",
+    "review": "已核指定位置",
+    "math": "仅核相关项",
+    "evidence": "A10",
+    "note": "清单三 B35 所订标题的实际位置，倒数第 4 行"
   }
 ]
