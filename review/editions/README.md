@@ -416,3 +416,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R95 第三卷第一分册书目、记号索引、术语索引和目录
 
 单排用 `python review/editions/build.py r95`。[对照记录和数学复核](R95.md)。
+
+## R96 第二卷 3.3 扭转直像和截面模
+
+单排用 `python review/editions/build.py r96`。[对照记录和数学复核](R96.md)。
