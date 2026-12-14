@@ -121,3 +121,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 [校记和复核范围](R23.md) · [重建与合并](r23.py) · [对应单行校样](../pdf/r23.pdf)
 
 在仓库根目录执行 `python review/editions/build.py r23` 可单排第二章例（2.4.3）、第四章 21.11 至 21.15 及续书目。执行 `python review/editions/volumes.py r23 --local-format` 重排合订本、分卷和残稿。各阶段校样及 SHA-256 在 [pdf 目录](../pdf/)。
+
+## R24 第一卷第 7 节有理映射
+
+单排用 `python review/editions/build.py r24`。[对照记录和数学复核](R24.md)。
