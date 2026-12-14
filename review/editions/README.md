@@ -544,3 +544,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R127 第三卷 3.1 分解引理及 3.2 有限性定理
 
 单排用 `python review/editions/build.py r127`。[对照记录和数学复核](R127.md)。
+
+## R128 第二卷 4.3 Segre 态射
+
+单排用 `python review/editions/build.py r128`。[对照记录和数学复核](R128.md)。
