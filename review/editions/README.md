@@ -348,3 +348,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R78 第四章 21.10 的有理系数、直像与平坦换基
 
 单排用 `python review/editions/build.py r78`。[对照记录和数学复核](R78.md)。
+
+## R79 第三卷第一分册 4.6 的完备化与换基
+
+单排用 `python review/editions/build.py r79`。[对照记录和数学复核](R79.md)。
