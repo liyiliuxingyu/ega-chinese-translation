@@ -280,3 +280,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R61 第二卷 2.2 的齐次分式
 
 单排用 `python review/editions/build.py r61`。[对照记录和数学复核](R61.md)。
+
+## R62 第二卷 2.3 的齐次素谱
+
+单排用 `python review/editions/build.py r62`。[对照记录和数学复核](R62.md)。
