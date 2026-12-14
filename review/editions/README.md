@@ -652,3 +652,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R154 第三卷 6.3 两个模复形的超 Tor
 
 单排用 `python review/editions/build.py r154`。[对照记录和数学复核](R154.md)。
+
+## R155 第四章预备知识 16.1 环的维数
+
+单排用 `python review/editions/build.py r155`。[对照记录和数学复核](R155.md)。
