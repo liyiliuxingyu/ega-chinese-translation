@@ -1309,3 +1309,28 @@ adhérence,闭包,IV 21.12.5,仿射性缺陷的闭包为仿射性成立的最大
 anneau local noethérien factoriel,诺特局部析因环,IV 21.12.9,这里的析因环是唯一分解整环
 point générique isolé dans Z,在 Z 中孤立的泛点,IV 21.12.10,孤立性相对于该不可约分支
 ensemble de ramification,分歧集,IV 21.12,节题所指为双有理态射的分歧集
+suite spectrale,谱序列,0 11.1.1,这里从第 2 页列起，另有无穷页及滤过终项等数据
+filtration décroissante,递降滤过,0 11.1.1,指标增大时子对象递减
+objet gradué associé,相伴分次对象,0 11.1.1,以相邻两层的商为分次项
+aboutissement d'une suite spectrale,谱序列的终项,0 11.1.1,指略去滤过后的对象族
+morphisme de suites spectrales,谱序列态射,0 11.1.2,包括各页和终项上的相容态射
+filtration séparée,分离滤过,0 11.1.3,各层的下确界为零
+filtration discrète,离散滤过,0 11.1.3,某一层为零
+filtration exhaustive,穷尽滤过,0 11.1.3,各层的上确界为全对象
+filtration co-séparée,余分离滤过,0 11.1.3,即穷尽滤过
+filtration co-discrète,余离散滤过,0 11.1.3,某一层为全对象
+filtration finie,有限滤过,0 11.1.3,同时离散且余离散
+suite spectrale faiblement convergente,弱收敛谱序列,0 11.1.3,无穷页的上边界和上闭链子对象分别为有限阶段的上确界和下确界
+suite spectrale régulière,正则谱序列,0 11.1.3,弱收敛且各处上闭链稳定，终项滤过离散而穷尽
+suite spectrale corégulière,余正则谱序列,0 11.1.3,弱收敛且各处上边界稳定，终项滤过余离散
+suite spectrale birégulière,双正则谱序列,0 11.1.3,同时正则且余正则
+suite spectrale dégénérée,退化谱序列,0 11.1.6,原著的定义与稳定性断言参看清单三 B 第 1 项
+complexe double,双复形,0 11.2.1,上下指标两套记法通过改变指标的符号相互转换
+objet des cocycles,上闭链对象,0 11.2.1,上标复形中从该项出发的微分的核
+objet des cobords,上边界对象,0 11.2.1,上标复形中进入该项的微分的像
+objet des cycles,闭链对象,0 11.2.1,下标复形中从该项出发的微分的核
+objet des bords,边界对象,0 11.2.1,下标复形中进入该项的微分的像
+objet gradué limité inférieurement,有下界的分次对象,0 11.2.1,一切充分小的次数项均为零
+objet gradué limité supérieurement,有上界的分次对象,0 11.2.1,一切充分大的次数项均为零
+complexe filtré,滤过复形,0 11.2.2,每层都在微分下稳定
+filtration régulière,正则滤过,0 11.2.4,对每个上同调次数，充分深的滤过层的该次上同调为零
