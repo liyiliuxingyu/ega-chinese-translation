@@ -376,3 +376,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R85 第四章 21.11 正则局部环的析因性
 
 单排用 `python review/editions/build.py r85`。[对照记录和数学复核](R85.md)。
+
+## R86 第三卷预备知识第 10 节平坦性
+
+单排用 `python review/editions/build.py r86`。[对照记录和数学复核](R86.md)。
