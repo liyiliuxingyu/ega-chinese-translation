@@ -548,3 +548,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R128 第二卷 4.3 Segre 态射
 
 单排用 `python review/editions/build.py r128`。[对照记录和数学复核](R128.md)。
+
+## R129 第四章第 20 节导言及 20.1.1 至 20.1.10
+
+单排用 `python review/editions/build.py r129`。[对照记录和数学复核](R129.md)。
