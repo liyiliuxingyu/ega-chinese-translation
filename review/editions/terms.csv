@@ -1417,7 +1417,7 @@ Constructible (fonction),可构造函数,0 9.3.1,第三卷第一分册第 163 �
 Cup-produit,杯积,0 12.1.2,第三卷第一分册第 163 页
 Dihomomorphisme pour les structures algébriques sur les catégories,范畴中代数结构的双同态,0 8.2.1,第三卷第一分册第 163 页
 Exact (sous-ensemble) dans une catégorie abélienne,阿贝尔范畴中的正合子集,III 3.1.1,第三卷第一分册第 163 页
-Essentiellement constant (système projectif),最终常值的射影系统,0 13.4.2,第三卷第一分册第 163 页
+Essentiellement constant (système projectif),最终常值的射影系,0 13.4.2,第三卷第一分册第 163 页
 Factorisation de Stein,Stein 分解,III 4.3.3,第三卷第一分册第 163 页
 "Filtration co-discrète, co-séparée, discrète, exhaustive, finie, séparée",余离散、余分离、离散、穷尽、有限、分离滤过,0 11.1.3,第三卷第一分册第 163 页
 Final (objet) d'une catégorie,范畴的终对象,0 8.1.10,第三卷第一分册第 163 页
@@ -1440,7 +1440,7 @@ Nombre géométrique de composantes connexes d'une fibre,纤维的几何连通�
 "$C$-objet en groupes, $C$-groupe, $C$-anneau, $C$-module",$C$-群对象、$C$-群、$C$-环、$C$-模,0 8.2.3,第三卷第一分册第 164 页
 "Objet des bords, objet des cobords, objet des cocycles, objet des cycles",边界、上边界、上闭链、闭链对象,0 11.2.1,第三卷第一分册第 164 页
 Objet des images universelles,普遍像对象,0 13.1.1,第三卷第一分册第 164 页
-Objet gradué associé à un système projectif satisfaisant à (ML),满足（ML）的射影系统的相伴分次对象,0 13.4.2,第三卷第一分册第 164 页
+Objet gradué associé à un système projectif satisfaisant à (ML),满足（ML）的射影系的相伴分次对象,0 13.4.2,第三卷第一分册第 164 页
 Objet gradué limité inférieurement (supérieurement),有下界、有上界的分次对象,0 11.2.1,第三卷第一分册第 164 页
 Partie propre (sur $\mathfrak Y$) d'un préschéma formel,形式预概形中在 $\mathfrak Y$ 上固有的子集,III 3.4.1,第三卷第一分册第 164 页
 Pleine (sous-catégorie),满子范畴,0 8.1.5,第三卷第一分册第 164 页
@@ -1452,7 +1452,7 @@ Représentable (foncteur),可表函子,0 8.1.8,第三卷第一分册第 164 页
 "Résolution de Cartan--Eilenberg droite, injective",右、内射 Cartan--Eilenberg 解消,0 11.4.2,第三卷第一分册第 164 页
 "Résolution de Cartan--Eilenberg gauche, projective",左、投射 Cartan--Eilenberg 解消,0 11.6.1,第三卷第一分册第 164 页
 Rétrocompact (ensemble),逆紧子集,0 9.1.1,第三卷第一分册第 164 页
-Strict (système projectif),严格射影系统,0 13.4.2,第三卷第一分册第 164 页
+Strict (système projectif),严格射影系,0 13.4.2,第三卷第一分册第 164 页
 Suite spectrale dans une catégorie abélienne,阿贝尔范畴中的谱序列,0 11.1.1,第三卷第一分册第 164 页
 "Suite spectrale faiblement convergente, régulière, corégulière, birégulière",弱收敛、正则、余正则、双正则谱序列,0 11.1.3,第三卷第一分册第 164 页
 Suite spectrale dégénérée,退化谱序列,0 11.1.6,第三卷第一分册第 164 页
@@ -1818,3 +1818,17 @@ faisceau des parties principales,主部层,IV 16.7.1,取第二投影的拉回再
 module sans torsion,无挠模,IV 20.1.5,原印正文依清单三 B 第 48 项删严格
 module sans torsion relativement à S,相对于 S 无挠的模,IV 20.6.2,相对分母在模上正则
 suite de sections transversalement régulière relativement à S,相对于 S 横截正则的截面序列,IV 19.2.1,原印索引第 339 页作 19.1.2
+limite projective de faisceaux,层的射影极限,0 13.3,可对每个开集取截面群的射影极限
+base de la topologie,拓扑的基,0 13.3.1,每个开集都是其中开集的并
+voisinage,邻域,0 13.3.1,此处限于拓扑基中含该点的开集
+système projectif de faisceaux de groupes abéliens,阿贝尔群层的射影系,0 13.3.1,以自然数为指标
+cohomologie de Čech,Čech 上同调,0 13.3.1,由开覆盖的上链复形上同调得到
+résolution canonique par des faisceaux flasques,典范松弛解消,0 13.3.1,逐项为正合函子且与开集限制相容
+système projectif limité inférieurement,有下界的射影系,0 13.4.1,低于某指标时各项为零
+filtration finie,有限滤过,0 13.4.1,分离且穷尽并且两端都达到
+objet gradué associé,相伴分次对象,0 13.4.1,相邻滤过项的商组成的分次对象
+essentiellement constant,最终常值,0 13.4.2,指标充分大后相邻过渡映射为同构
+système projectif strict,严格射影系,0 13.4.2,全部过渡映射均为满态射
+filtration induite,诱导滤过,0 13.4.3,子对象与各滤过项的交
+filtration quotient,商滤过,0 13.4.3,各滤过项在商对象中的像
+injection canonique,典范嵌入,0 13.4.3,过渡映射像之间的包含
