@@ -129,3 +129,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R25 第一卷 10.11 和 10.12
 
 单排用 `python review/editions/build.py r25`。[对照记录和数学复核](R25.md)。
+
+## R26 第一卷第 8 节和 Chevalley 概形
+
+单排用 `python review/editions/build.py r26`。[对照记录和数学复核](R26.md)。
