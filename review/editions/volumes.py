@@ -25,7 +25,7 @@ ENTRIES = [
 # Start marker inclusive, end exclusive. Each numbered piece is used exactly once.
 PIECES = {'I': (0,3,9), 'II': (4,10), 'III': (1,5,11), 'IV': (2,6,12), 'V': (7,)}
 
-def local_links(body, vol, keep_prelim=True):
+def local_links(body, vol, keep_prelim=True, keep_iii2=True):
     """Leave the printed text of inter-volume references, including nested TeX."""
     labels=set(re.findall(r'\\label\{([^{}]+)\}',body))
     explicit=set(re.findall(r'\\hypertarget\{([^{}]+)\}',body))
@@ -35,7 +35,7 @@ def local_links(body, vol, keep_prelim=True):
         if vol=='III':
             explicit.update('para:0:'+n for n in re.findall(
                 r'\\ega(?:par|statement)\{((?:8|9|1[0-3])\.[\d.]+)\}',body))
-        if vol in ('IV','V'):
+        if vol in ('IV','V') or (vol=='III' and keep_iii2):
             scopes=re.split(r'(?:\\renewcommand\{\\newscope\}|\\def\\newscope)\{([^}]+)\}',body)
             for scope,part in zip(scopes[1::2],scopes[2::2]):
                 explicit.update('new:'+scope+':'+n for n in re.findall(
@@ -88,7 +88,8 @@ def split(book,stage):
 """ + (r'\par 本册仅收现有预备笔记中已译的部分，不代表正式刊行的第五卷。' if vol=='V' else '')+r"""
 \tableofcontents
 \mainmatter
-"""+local_links(body,vol,'r93' in STAGES[:STAGES.index(stage)+1])+'\n\\end{document}\n')
+"""+local_links(body,vol,'r93' in STAGES[:STAGES.index(stage)+1],
+               'r106' in STAGES[:STAGES.index(stage)+1])+'\n\\end{document}\n')
 
 def run(cmd,folder,log,env):
     with log.open('wb') as f:
