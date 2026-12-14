@@ -30,3 +30,7 @@ python review/check_sources.py
 ## R03 第二卷清单一第 217 至 221 页节选
 
 运行 `python review/editions/build.py r03` 重建 1.8 与 3.2.9 的增补。[校记](R03.md)附三处独立论证。合订稿中 3.2.9 只存一份，第一章和清单一之间可相互跳转。
+
+## R04 第四章记号索引
+
+使用 `python review/editions/build.py r04` 重建单行本。合订稿保留跨节链接，单行本只保留印字。[校记](R04.md) · [原引与正文核对](iv4-references.csv)
