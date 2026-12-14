@@ -103,3 +103,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R19 第一卷 10.7 至 10.8
 
 单排用 `python review/editions/build.py r19`。[对照记录和数学复核](R19.md)。
+
+## R20 第一卷第 2 节与第 99 版异文
+
+单排用 `python review/editions/build.py r20`。[对照记录和数学复核](R20.md)。
