@@ -165,3 +165,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R34 第四章清单三 B 第 17 至 23 项
 
 单排用 `python review/editions/build.py r34`。[对照记录和数学复核](R34.md)。
+
+## R35 第四章清单三 B 第 24 至 29 项
+
+单排用 `python review/editions/build.py r35`。[对照记录和数学复核](R35.md)。
