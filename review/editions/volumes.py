@@ -120,6 +120,15 @@ def typeset(tex,env):
     shutil.copyfile(pdf,tex.with_suffix('.pdf'))
     return dict(passes=counts,warnings=checks,tex_sha256=digest(tex.read_bytes()),pdf_sha256=digest(pdf.read_bytes()))
 
+def paginate(book,stage):
+    # Extra proof in R32 moves the two displays in III (4.5.1) to the
+    # foot of a page. Let the space before the proposition shrink if needed.
+    if 'r32' in STAGES[:STAGES.index(stage)+1]:
+        pos=r'\egastatement{4.5.1}{命题}'
+        if book.count(pos)!=1:raise ValueError(pos)
+        book=book.replace(pos,r'\vspace{0pt minus 2pt}'+pos)
+    return book
+
 def main():
     cli=argparse.ArgumentParser()
     cli.add_argument('stage',nargs='?',choices=STAGES,default=STAGES[-1])
@@ -138,13 +147,7 @@ def main():
             run(['xetex','-ini','-jobname=xelatex','-progname=xelatex','-interaction=nonstopmode',
                 '-halt-on-error','*xelatex.ini'],temp,Path(temp)/'format.txt',env)
             env['TEXFORMATS']=Path(temp).as_posix()+os.pathsep
-        book=adjust(assemble(args.stage)[0])
-        # Extra proof in R32 moves the two displays in III (4.5.1) to the
-        # foot of a page. Let the space before the proposition shrink if needed.
-        if 'r32' in STAGES[:STAGES.index(args.stage)+1]:
-            pos=r'\egastatement{4.5.1}{命题}'
-            if book.count(pos)!=1:raise ValueError(pos)
-            book=book.replace(pos,r'\vspace{0pt minus 2pt}'+pos)
+        book=paginate(adjust(assemble(args.stage)[0]),args.stage)
         files=[]
         for key,src in [('single',collection(book,args.stage)),*split(book,args.stage)]:
             if args.only and key.split('-')[-1] not in args.only:continue

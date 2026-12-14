@@ -175,3 +175,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 单排用 `python review/editions/build.py r36`。[对照记录和数学复核](R36.md)。
 
 在仓库根目录运行 `python review/editions/verify_i.py --stage r36` 可复查第一卷编号、术语和目录。正文第 1 节与第 2 节在原印 97 页相接，第 2 节与第 3 节在原印 104 页相接，这两页分别根据 R18 与 R20、R20 与 R01 的合并记录更新。总表按原件与文件页唯一计数。
+
+## R37 第四章清单三 B 第 30 至 36 项
+
+单排用 `python review/editions/build.py r37`。[对照记录和数学复核](R37.md)。
