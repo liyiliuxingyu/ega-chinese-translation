@@ -349,6 +349,10 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 
 单排用 `python review/editions/build.py r78`。[对照记录和数学复核](R78.md)。
 
-## R79 第三卷第一分册 4.6 的完备化与换基
+## R79 第三卷第一分册 4.6 形式态射与通常态射之间的关系
 
 单排用 `python review/editions/build.py r79`。[对照记录和数学复核](R79.md)。
+
+## R80 第二卷 2.8 的函子性
+
+单排用 `python review/editions/build.py r80`。[对照记录和数学复核](R80.md)。
