@@ -268,3 +268,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R58 第四章 21.6 与除子相伴的余维一循环
 
 单排用 `python review/editions/build.py r58`。[对照记录和数学复核](R58.md)。
+
+## R59 第三卷第一分册第 4 节开篇和 4.1
+
+单排用 `python review/editions/build.py r59`。[对照记录和数学复核](R59.md)。
