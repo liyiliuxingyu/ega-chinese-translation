@@ -288,3 +288,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R63 第四章 21.7 的正循环与闭子预概形
 
 单排用 `python review/editions/build.py r63`。[对照记录和数学复核](R63.md)。
+
+## R64 第三卷第一分册 4.3 的 Zariski 连通性定理
+
+单排用 `python review/editions/build.py r64`。[对照记录和数学复核](R64.md)。
