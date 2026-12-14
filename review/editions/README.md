@@ -696,3 +696,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R165 第四章 20.4.6 至 20.4.10 有理映射的赋值判据
 
 单排用 `python review/editions/build.py r165`。[对照记录和数学复核](R165.md)。
+
+## R166 第三卷 6.6 整体超 Tor 与 Künneth 谱序列（仿射底）
+
+单排用 `python review/editions/build.py r166`。[对照记录和数学复核](R166.md)。
