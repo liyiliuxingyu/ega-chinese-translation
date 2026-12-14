@@ -1142,3 +1142,23 @@ S-module monogène,单生成 S-模,II 2.7.4,在此由元素 1 生成
 limite inductive,归纳极限,II 2.7.8,取齐次生成系的所有有限子集
 base canonique,标准基,II 2.7.9.1,把第 i 个基元送到相应的生成元
 image réciproque,逆像,II 2.7.11,在 α 下取分次子模的逆像
+catégorie des ensembles,集合范畴,0 8.1.1,记作 Ens
+catégorie duale,对偶范畴,0 8.1.1,箭头方向颠倒
+foncteur contravariant,反变函子,0 8.1.1,由固定靶的态射集构造
+morphisme fonctoriel,函子态射,0 8.1.2,分量满足自然性的变换
+foncteur covariant canonique,典范协变函子,0 8.1.2,将对象送到它所表示的反变函子
+sous-catégorie pleine,满子范畴,0 8.1.5,对象间的态射集与原范畴相同
+foncteur pleinement fidèle,全忠实函子,0 8.1.5,每对对象间的态射集映射为双射
+équivalence de catégories,范畴等价,0 8.1.5,全忠实函子给出与其像的等价
+foncteur représentable,可表函子,0 8.1.8,表示同构由对应的泛元素确定
+système projectif,射影系,0 8.1.9,由预序集给出指标
+limite projective,射影极限,0 8.1.9,表示相容态射族所成的反变函子
+objet final,终对象,0 8.1.10,从任一对象到它恰有一个态射
+algèbre augmentée,增广代数,0 8.1.10,态射须与增广相容
+solution d’un problème universel,泛问题的解,0 8.1.11,用协变函子的可表性表述
+loi de composition interne,内合成律,0 8.2.1,由表示函子的两重积到该函子的自然变换
+loi de composition externe,外合成律,0 8.2.1,由算子与被作用对象的表示函子之积给出
+domaine d’opérateurs,算子域,0 8.2.1,外合成律中的算子对象
+dihomomorphisme,双同态,0 8.2.1,与外合成律相容的一对映射
+objet en groupes,群对象,0 8.2.3,对每一测试对象得到群律
+élément neutre,单位元,0 8.2.7,随测试对象反变且自然
