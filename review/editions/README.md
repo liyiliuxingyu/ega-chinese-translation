@@ -46,3 +46,7 @@ python review/check_sources.py
 ## R07 第一卷第 9 节
 
 运行 `python review/editions/build.py r07` 重建 9.1 至 9.6 的合排本。新增 [9.4 至 9.6 及清单二 B4 的校记](R07.md)。此前各节的逐页对照仍见 R02、R05。
+
+## R08 第四章术语索引
+
+运行 `python review/editions/build.py r08`。见[校记](R08.md)及[法中术语与正文条号](iv4-terms.csv)。
