@@ -86,8 +86,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01",
-    "note": "清单一 I 3.2.9"
+    "evidence": "A01+A04",
+    "note": "清单一 I 3.2.9 及 4.4.5"
   },
   {
     "source": "EGAIII.2.pdf",
@@ -96,8 +96,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A02",
-    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2"
+    "evidence": "A01+A02+A04",
+    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2 及 4.2.2、4.4.3、4.5.5"
   },
   {
     "source": "EGAI.pdf",
@@ -116,8 +116,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A03",
-    "note": "术语索引相关项 及 4.1.2、4.1.3、4.1.7"
+    "evidence": "A01+A03+A04",
+    "note": "术语索引相关项 及 4.1.2、4.1.3、4.1.7 及 4.2.1"
   },
   {
     "source": "EGAI.pdf",
@@ -126,8 +126,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A03",
-    "note": "目录第 3 节 及 4.1、4.2"
+    "evidence": "A01+A03+A04",
+    "note": "目录第 3 节 及 4.1、4.2 及 4.3"
   },
   {
     "source": "EGAIV.4.pdf",
@@ -283,11 +283,11 @@
     "source": "EGAI.pdf",
     "reader_page": 121,
     "printed_page": 122,
-    "translation": "已译指定段",
-    "review": "已复核指定段",
+    "translation": "已译",
+    "review": "已复核原图",
     "math": "人工复核",
-    "evidence": "A03",
-    "note": "仅首六行至 4.1.10 后的约定"
+    "evidence": "A03+A04",
+    "note": "4.1.9 末至 4.2.2 b 证明中途"
   },
   {
     "source": "EGAI.pdf",
@@ -296,8 +296,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A03",
-    "note": "术语索引 4.1.7、4.1.8"
+    "evidence": "A03+A04",
+    "note": "术语索引 4.1.7、4.1.8 及 4.2.1"
   },
   {
     "source": "EGAIV.4.pdf",
@@ -338,5 +338,295 @@
     "math": "部分定义已核",
     "evidence": "A03",
     "note": "32 组，32 处原引"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 122,
+    "printed_page": 123,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A04",
+    "note": "4.2.2 续至 4.2.4 a 及 1 图"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 123,
+    "printed_page": 124,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A04",
+    "note": "4.2.4 续至 4.3.1 证明中途"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 124,
+    "printed_page": 125,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A04",
+    "note": "4.3.1 续至 4.4.1 后的命名"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 125,
+    "printed_page": 126,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A04",
+    "note": "4.4.1 后的命名续至 4.5.2 起"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 126,
+    "printed_page": 127,
+    "translation": "已译指定段",
+    "review": "已复核指定段",
+    "math": "人工复核",
+    "evidence": "A04",
+    "note": "4.5.2 续至 4.5.5 末"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 29,
+    "printed_page": 30,
+    "translation": "旧版有译稿",
+    "review": "旧版有回校记录，本轮仅核指定项",
+    "math": "仅核相关项",
+    "evidence": "v93/SOURCE_MAP.md A04",
+    "note": "0 章 3.4.4–6"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 33,
+    "printed_page": 34,
+    "translation": "旧版有译稿",
+    "review": "旧版有回校记录，本轮仅核指定项",
+    "math": "仅核相关项",
+    "evidence": "v93/SOURCE_MAP.md A04",
+    "note": "0 章 3.7.1–2"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 339,
+    "printed_page": "无印码（推定 340）",
+    "translation": "无文字",
+    "review": "已核空白",
+    "math": "不适用",
+    "evidence": "A04",
+    "note": "空白扫描面"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 340,
+    "printed_page": 341,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "篇目待回查",
+    "evidence": "A04",
+    "note": "原目录 27 项"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 341,
+    "printed_page": 342,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "篇目待回查",
+    "evidence": "A04",
+    "note": "原目录 31 项"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 342,
+    "printed_page": 343,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "篇目待回查",
+    "evidence": "A04",
+    "note": "原目录 23 项"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 343,
+    "printed_page": "无印码（推定 344）",
+    "translation": "无文字",
+    "review": "已核空白",
+    "math": "不适用",
+    "evidence": "A04",
+    "note": "空白扫描面"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 344,
+    "printed_page": 345,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "清单三 A 26 组"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 345,
+    "printed_page": 346,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "A 33 组"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 346,
+    "printed_page": 347,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "A 6 组及 B1–12"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 347,
+    "printed_page": 348,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B13–17"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 348,
+    "printed_page": 349,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B17 续及 B18–19"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 349,
+    "printed_page": 350,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B19 续及 B20–22"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 350,
+    "printed_page": 351,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B22 续及 B23–26"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 351,
+    "printed_page": 352,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B27–30 及原注"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 352,
+    "printed_page": 353,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B30 续及 B31"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 353,
+    "printed_page": 354,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B31 续及 2 图"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 354,
+    "printed_page": 355,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B31 续及 B32"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 355,
+    "printed_page": 356,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B32 续及 B33–34"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 356,
+    "printed_page": 357,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B34 续及 B35–44"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 357,
+    "printed_page": 358,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B44 续及 B45–53"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 358,
+    "printed_page": 359,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B53 续"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 359,
+    "printed_page": 360,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B53 续"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 360,
+    "printed_page": 361,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "部分已核，原页待回查",
+    "evidence": "A04",
+    "note": "B53 末及刊记"
   }
 ]
