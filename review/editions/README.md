@@ -38,3 +38,7 @@ python review/check_sources.py
 ## R05 第一卷第 171 至 173 页
 
 运行 `python review/editions/build.py r05` 重建 [9.2–9.3](R05.md)。合订本编译时将与本机内核不兼容的 description 下一行标签样式改回标准样式。原第 97 版不改动。正常编译三遍，页数或标签变化时最多再排两遍。逐页结论仍以登记范围为限。
+
+## R06 第一卷第 111 至 119 页
+
+运行 `python review/editions/build.py r06` 重建 [3.4–3.7](R06.md) 及清单二相关条目。术语表从[本段](terms.csv)起陆续汇入，表内保留原书所用的时代术语。

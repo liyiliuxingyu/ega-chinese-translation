@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
 ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
-STAGES = ('r01', 'r02', 'r03', 'r04', 'r05')
+STAGES = ('r01', 'r02', 'r03', 'r04', 'r05', 'r06')
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
