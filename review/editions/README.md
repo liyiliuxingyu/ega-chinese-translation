@@ -496,3 +496,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R115 第三卷 2.3.2 至 2.3.8 及四处互引
 
 单排用 `python review/editions/build.py r115`。[对照记录和数学复核](R115.md)。
+
+## R116 第二卷 `4 及 4.1 射影丛
+
+单排用 `python review/editions/build.py r116`。[对照记录和数学复核](R116.md)。
