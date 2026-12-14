@@ -720,3 +720,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R171 第四章预备知识 16.5 Cohen–Macaulay 模
 
 单排用 `python review/editions/build.py r171`。[对照记录和数学复核](R171.md)。
+
+## R172 第二卷 5.1.7 至 5.1.12 与第四章的推广
+
+单排用 `python review/editions/build.py r172`。[对照记录和数学复核](R172.md)。
