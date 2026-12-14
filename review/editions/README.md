@@ -71,3 +71,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R11 第四章第四分册原目录
 
 单排用 `python review/editions/build.py r11`。[校记](R11.md)及[81 处定位](iv4-contents.csv)区分原列页码与实际题头。
+
+## R12 第一卷第 5 节
+
+单排用 `python review/editions/build.py r12`。[对照记录和数学复核](R12.md)。
