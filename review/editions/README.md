@@ -239,3 +239,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R52 第 0 章第 6 节平坦性
 
 单排用 `python review/editions/build.py r52`。[对照记录和数学复核](R52.md)。
+
+## R53 第二卷 1.7 的对称代数与向量丛
+
+单排用 `python review/editions/build.py r53`。[对照记录和数学复核](R53.md)。
