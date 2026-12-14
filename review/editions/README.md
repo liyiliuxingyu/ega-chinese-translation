@@ -668,3 +668,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R158 第三卷 6.4 复形的超 Tor 层
 
 单排用 `python review/editions/build.py r158`。[对照记录和数学复核](R158.md)。
+
+## R159 第四章预备知识 16.2 诺特半局部环的维数
+
+单排用 `python review/editions/build.py r159`。[对照记录和数学复核](R159.md)。
