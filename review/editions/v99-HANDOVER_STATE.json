@@ -1,0 +1,283 @@
+{
+  "edition": 99,
+  "formal_predecessor": 98,
+  "parent_remote_main": "b7691ad76163a4b5bcc743066d699e45a6ae7459",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      96,
+      103
+    ],
+    "physical_pages_zero_based": [
+      95,
+      102
+    ],
+    "printed_pages": [
+      97,
+      104
+    ],
+    "end": "第一卷第一章第2节（2.5.5）末"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 103,
+    "physical_page_zero_based": 102,
+    "printed_page": 104,
+    "description": "同页第3节“预概形的积”、3.1“预概形的和”及其未编号段落，再接3.2与（3.2.1）"
+  },
+  "supplement": {
+    "file": "archive_20261121/03_sources/EGAII.pdf",
+    "sha256": "14e6ae796a454d5d3de2b7b8ff2b263496f5f3d90a50a0d0860348b12226180e",
+    "pdf_reader_pages": [
+      26,
+      26
+    ],
+    "physical_pages_zero_based": [
+      25,
+      25
+    ],
+    "printed_pages": [
+      29,
+      29
+    ],
+    "end": "第二卷第二章例（2.4.3）末"
+  },
+  "IV_next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "pdf_reader_page": 333,
+    "physical_page_zero_based": 332,
+    "printed_page": 334,
+    "description": "记号索引首行，Y_f^(n) 等，见（16.1.2）。核查尚未逐项校定的记号、术语及目录。"
+  },
+  "completed": {
+    "description": "第一章第2节、第二章（2.4.3）、第四章21.13–21.15、续书目 [41]–[44]",
+    "counts": {
+      "EGAI.pdf": {
+        "paragraphs": 33,
+        "numbered_equations": 1,
+        "diagrams": 2,
+        "arrows": 6,
+        "original_notes": 0,
+        "translation_notes": 12,
+        "errata_notes": 3,
+        "addenda": 2,
+        "translator_proofs": 0,
+        "translator_comments": 0,
+        "translator_appendices": 0
+      },
+      "EGAII.pdf": {
+        "paragraphs": 1,
+        "numbered_equations": 0,
+        "diagrams": 0,
+        "arrows": 0,
+        "original_notes": 0,
+        "translation_notes": 1,
+        "errata_notes": 0,
+        "addenda": 0,
+        "translator_proofs": 0,
+        "translator_comments": 0,
+        "translator_appendices": 0
+      },
+      "EGAIV.4.pdf": {
+        "paragraphs": 31,
+        "numbered_equations": 5,
+        "diagrams": 0,
+        "arrows": 0,
+        "original_notes": 1,
+        "translation_notes": 54,
+        "errata_notes": 0,
+        "addenda": 0,
+        "translator_proofs": 1,
+        "translator_comments": 1,
+        "translator_appendices": 1
+      }
+    },
+    "equations": {
+      "EGAI.pdf": [
+        "2.2.4.1"
+      ],
+      "EGAII.pdf": [],
+      "EGAIV.4.pdf": [
+        "21.13.2.1",
+        "21.13.9.1",
+        "21.15.3.1",
+        "21.15.3.2",
+        "21.15.9.1"
+      ]
+    },
+    "index_and_contents_rows": [
+      36,
+      12
+    ],
+    "index_and_contents_links": [
+      38,
+      12
+    ],
+    "corrections": "第二卷清单一增补，第三卷第二分册清单二 A 三条正文及术语索引四行、B 第4项"
+  },
+  "outputs": {
+    "preschemes": {
+      "pages": 10,
+      "tex_sha256": "d7b2907206df70f02d92d8c6bf117d8b6062ec9db16fb2c4f78debdf00e4515b",
+      "pdf_sha256": "83c65826c997b5c32b2caa86b2d9a17eadb079caacbc5ec3bfd1420a7e1b9e5a",
+      "ranges": {
+        "EGAI.pdf": [
+          1,
+          9
+        ],
+        "EGAII.pdf": [
+          10,
+          10
+        ]
+      },
+      "verified_links_on_pages": 40,
+      "all_internal_links_verified": 40,
+      "xelatex": {
+        "pages_by_pass": [
+          10,
+          10,
+          10
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 0,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "divisors": {
+      "pages": 31,
+      "tex_sha256": "ec0e2a57edb08ab8200ea48fc9e3d9a34a7bdae33fc7059842cf1aad380871b7",
+      "pdf_sha256": "d76b14f20288948b90ea8f0b0a521d7eadfbfa8a4afb073739279c04050322f4",
+      "ranges": {
+        "EGAIV.4.pdf": [
+          1,
+          31
+        ]
+      },
+      "iv_body": [
+        1,
+        30
+      ],
+      "bibliography": [
+        31,
+        31
+      ],
+      "verified_links_on_pages": 104,
+      "all_internal_links_verified": 104,
+      "xelatex": {
+        "pages_by_pass": [
+          31,
+          31,
+          31
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 1,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "main": {
+      "pages": 2192,
+      "tex_sha256": "356c259b40ffebd6b5ffd6b30571120f4263cdf811e2e07f7b5d7e5a8c2b920b",
+      "pdf_sha256": "62be0ba03855c634909653f82f6b5c69b0f48e5d7747aca0e4d4cb3d46b79503",
+      "ranges": {
+        "EGAI.pdf": [
+          480,
+          488
+        ],
+        "EGAII.pdf": [
+          636,
+          636
+        ],
+        "EGAIV.4.pdf": [
+          1851,
+          1881
+        ]
+      },
+      "iv_body": [
+        1851,
+        1880
+      ],
+      "bibliography": [
+        1881,
+        1881
+      ],
+      "verified_links_on_pages": 190,
+      "all_internal_links_verified": 4707,
+      "first_volume_index_and_contents_links": 38,
+      "fourth_chapter_index_and_contents_links": 12,
+      "xelatex": {
+        "pages_by_pass": [
+          2172,
+          2192,
+          2192
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 58,
+        "underfull_vbox": 28,
+        "font_warnings": 4,
+        "font_substitution_max_pt": [
+          "0.65625"
+        ]
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "source_numbering": "NUMBERING.md",
+  "source_map": "SOURCE_MAP.md",
+  "collation": "COLLATION.md",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "previous_checks": {
+    "previous_manifest_passed": 33,
+    "refs": {
+      "translation/iv2-section2-v29": "df02e031c6f7695d32aea0f078e250300583ecf1",
+      "translation/iv2-section3-v30": "ddc53af130fb7aa6a9ac776fb96e411c03e38504",
+      "translation/iv2-section5-v34": "c77f258ad70c0f85d772cc35bd9ecf34c883c0bc",
+      "translation/iv3-working-recovery": "a244e48f42ba7b9babe36511097f1a46b50563da"
+    },
+    "open_pr": [],
+    "closed_pr": [
+      1,
+      2
+    ],
+    "saved": "第98版从 EGA_v98.zip 恢复，提交摘要与原记录相同。制作本版时远端主分支仍为第97版。",
+    "archive_sha256": "0795378080b06deadaf72939693f023eadd7d911ef1d84837c641e60b984827b"
+  },
+  "local_parent_commit": "0da898b3937cf11e17c1931a9d856f5631b65a7c",
+  "IV_21_13_15": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "pdf_reader_pages": [
+      312,
+      332
+    ],
+    "physical_pages_zero_based": [
+      311,
+      331
+    ],
+    "printed_pages": [
+      313,
+      333
+    ],
+    "end": "（21.15.9）末及续书目 [41]–[44]"
+  }
+}

@@ -29,9 +29,11 @@ def render(manifest, events):
             row = rows[FIRST, p - 1]
             row[2:5] = [p, "旧版有译稿", "旧版有回校记录"]
             row[6] = (row[6] + " " + f"v{edition}/SOURCE_MAP.md").strip()
-    for p in range(80, 104):
-        rows[FIRST, p - 1][2:] = [p, "旧版有译稿", "待核实接续包", "未验证",
-                                    "v97/single.tex", "第98、99版据交接，未据此验收"]
+    for edition,start,end in [(98,80,97),(99,97,104)]:
+        for p in range(start,end+1):
+            row=rows[FIRST,p-1]
+            row[2:5]=[p, "旧版有译稿", "旧版有回校记录"]
+            row[6]=(row[6]+" "+f"v{edition}-SOURCE_MAP.md").strip()
     for p in (301,302):
         rows[LAST, p - 1][2:] = [p, "旧版有译稿", "旧版部分回校", "未验证",
                                  "v97/SOURCE_MAP.md", "21.10.18–19"]

@@ -158,6 +158,16 @@ def main():
 
 def collection(book,stage):
     title='代数几何基础·中文译校工作稿 '+stage.upper()
+    if '第九十九版中文译校合订本' in book:
+        a=book.index('% END preamble.tex\n')+len('% END preamble.tex\n')
+        b=book.index(r'\begin{document}',a)
+        front=(r'\hypersetup{pdftitle={'+title+r'},pdfsubject={按原印逐页回校中的中文工作稿}}'+'\n'+
+            r'\title{代数几何基础\\中文译校合订本\\[1em]\large 第九十九版合校工作稿 '+stage.upper()+'}\n')
+        info=(r'\head{接续校订说明}\noindent 本稿由第九十七版底稿、第九十八和第九十九版校订及后续校记合并重建。'+
+            r'接续进度截至 '+stage.upper()+r'，各页的译校状态见随附进度表。部分内容尚未逐页复核，第五卷预备笔记仍有缺文。'+
+            r'\par\medskip\noindent\textbf{第九十九版及以前的编排与收录说明}\par '+
+            r'以下保留各旧版的工作记录。所说的本版、下一处和页码均以当时版本为准。\par')
+        return (book[:a]+front+book[b:]).replace(r'\head{本版编排与收录说明}',info,1)
     return book.replace(r'\begin{document}',r'\hypersetup{pdftitle={'+title+
         r'},pdfsubject={按原印逐页回校中的中文工作稿}}'+'\n'+
         r'\title{代数几何基础\\中文译校工作稿\\[1em]\large 第九十七版接续校本 '+stage.upper()+

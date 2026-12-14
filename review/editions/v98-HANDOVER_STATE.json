@@ -1,0 +1,239 @@
+{
+  "edition": 98,
+  "formal_predecessor": 97,
+  "parent_remote_main": "b7691ad76163a4b5bcc743066d699e45a6ae7459",
+  "source": {
+    "file": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_pages": [
+      79,
+      96
+    ],
+    "physical_pages_zero_based": [
+      78,
+      95
+    ],
+    "printed_pages": [
+      80,
+      97
+    ],
+    "end": "第一卷第一章第1节（1.7.5）末"
+  },
+  "next": {
+    "source": "archive_20261121/03_sources/EGAI.pdf",
+    "sha256": "78d209f1d58e53f679944f336eaca5ac73f68bd811b1fbe6e655e1d4270bbb2d",
+    "pdf_reader_page": 96,
+    "physical_page_zero_based": 95,
+    "printed_page": 97,
+    "description": "第2节 预概形与预概形态射，2.1 预概形的定义，（2.1.1）仿射开集"
+  },
+  "supplement": {
+    "file": "archive_20261121/03_sources/EGAII.pdf",
+    "sha256": "14e6ae796a454d5d3de2b7b8ff2b263496f5f3d90a50a0d0860348b12226180e",
+    "pdf_reader_pages": [
+      214,
+      218
+    ],
+    "physical_pages_zero_based": [
+      213,
+      217
+    ],
+    "printed_pages": [
+      217,
+      221
+    ],
+    "end": "清单一（1.8.11）末，止于（3.2.9）的插入提示前"
+  },
+  "IV_21_11_12": {
+    "file": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "pdf_reader_pages": [
+      301,
+      312
+    ],
+    "physical_pages_zero_based": [
+      300,
+      311
+    ],
+    "printed_pages": [
+      302,
+      313
+    ],
+    "end": "（21.12.17，iii）末"
+  },
+  "IV_next": {
+    "source": "archive_20261121/03_sources/EGAIV.4.pdf",
+    "sha256": "f79e211fcf94d19e200e3dbc96faeeb5a423342137a9ad0bbe4626c555c3f84f",
+    "pdf_reader_page": 312,
+    "physical_page_zero_based": 311,
+    "printed_page": 313,
+    "description": "21.13 旁析因偶与旁析因局部环，定义（21.13.1）"
+  },
+  "completed": {
+    "description": "第一卷第一章1.1–1.7及增补1.8、第四章21.11–21.12、清单二 B 第4项",
+    "counts": {
+      "EGAI.pdf": {
+        "paragraphs": 59,
+        "numbered_equations": 15,
+        "diagrams": 7,
+        "arrows": 27,
+        "original_notes": 1,
+        "translation_notes": 18,
+        "errata_notes": 4,
+        "addendum_notes": 1,
+        "translator_proofs": 0
+      },
+      "EGAII.pdf": {
+        "paragraphs": 11,
+        "numbered_equations": 9,
+        "diagrams": 1,
+        "arrows": 4,
+        "original_notes": 0,
+        "translation_notes": 5,
+        "errata_notes": 0,
+        "addendum_notes": 0,
+        "translator_proofs": 1
+      },
+      "EGAIV.4.pdf": {
+        "paragraphs": 18,
+        "numbered_equations": 7,
+        "diagrams": 5,
+        "arrows": 20,
+        "original_notes": 0,
+        "translation_notes": 23,
+        "errata_notes": 0,
+        "addendum_notes": 0,
+        "translator_proofs": 0
+      }
+    },
+    "index_and_contents": [
+      24,
+      7
+    ],
+    "other_correction": "EGAIII.2.pdf 文件第86页清单二 B 第4项，第一章（2.2.5）正文待回校"
+  },
+  "outputs": {
+    "affine": {
+      "pages": 27,
+      "tex_sha256": "772e20852cfca8213ac223a74a5e4310ca497f557584a6b646c333b3b87c0ae2",
+      "pdf_sha256": "e8aa4d712bcc8741735294b3cd8ee2de87b750e379cba4d39cadb2aa1040d666",
+      "ranges": {
+        "EGAI.pdf": [
+          1,
+          22
+        ],
+        "EGAII.pdf": [
+          23,
+          27
+        ]
+      },
+      "verified_links_on_pages": 188,
+      "xelatex": {
+        "pages_by_pass": [
+          27,
+          27,
+          27
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 3,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "purity": {
+      "pages": 15,
+      "tex_sha256": "52b8fa7a806b532152bda942c90fffd75276e939aa18266ee52165a9323995e5",
+      "pdf_sha256": "491fc917b044f8aec6728249e376dec6a6e0beec4b6cb827cc4ea4cdf7361366",
+      "ranges": {
+        "EGAIV.4.pdf": [
+          1,
+          15
+        ]
+      },
+      "verified_links_on_pages": 38,
+      "xelatex": {
+        "pages_by_pass": [
+          15,
+          15,
+          15
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 1,
+        "underfull_vbox": 0,
+        "font_warnings": 3,
+        "font_substitution_max_pt": [
+          "0.47188"
+        ]
+      }
+    },
+    "main": {
+      "pages": 2186,
+      "tex_sha256": "798e6b58cd6f0d5a0b5423c412a90adda257745dcc0cb7f3f21ba850a9607da1",
+      "pdf_sha256": "02b9d5f4cd8866197afa477238003ce20e26ca74931822fb7de19a944a3dc5df",
+      "ranges": {
+        "EGAI.pdf": [
+          458,
+          479
+        ],
+        "EGAII.pdf": [
+          2124,
+          2129
+        ],
+        "EGAIV.4.pdf": [
+          1835,
+          1849
+        ]
+      },
+      "verified_links_on_pages": 300,
+      "first_volume_index_and_contents_links": 24,
+      "fourth_chapter_index_and_contents_links": 7,
+      "xelatex": {
+        "pages_by_pass": [
+          2166,
+          2186,
+          2186
+        ],
+        "overfull": 0,
+        "missing_glyph": 0,
+        "unresolved_reference": 0,
+        "underfull_hbox": 58,
+        "underfull_vbox": 31,
+        "font_warnings": 4,
+        "font_substitution_max_pt": [
+          "0.65625"
+        ]
+      }
+    }
+  },
+  "full_translation_complete": false,
+  "all_corpus_verified_complete": false,
+  "unpublished_later_draft": null,
+  "corpus": "../EGA_v90/CORPUS.json",
+  "source_numbering": "NUMBERING.md",
+  "source_map": "SOURCE_MAP.md",
+  "collation": "COLLATION.md",
+  "pending_issues": "PENDING_ISSUES.md",
+  "verification": "CHECKS.json",
+  "previous_checks": {
+    "previous_manifest_passed": 24,
+    "refs": {
+      "translation/iv2-section2-v29": "df02e031c6f7695d32aea0f078e250300583ecf1",
+      "translation/iv2-section3-v30": "ddc53af130fb7aa6a9ac776fb96e411c03e38504",
+      "translation/iv2-section5-v34": "c77f258ad70c0f85d772cc35bd9ecf34c883c0bc",
+      "translation/iv3-working-recovery": "a244e48f42ba7b9babe36511097f1a46b50563da"
+    },
+    "open_pr": [],
+    "closed_pr": [
+      1,
+      2
+    ],
+    "saved": "第97版与远端一致，四个旧分支未变，未发现更新待发稿。"
+  }
+}
