@@ -111,3 +111,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R21 第 98 版第一卷第 1 节和 1.8 合校
 
 单排用 `python review/editions/build.py r21`。[对照记录和数学复核](R21.md)。
+
+## R22 第一卷 10.9 和 10.10
+
+单排用 `python review/editions/build.py r22`。[对照记录和数学复核](R22.md)。
