@@ -664,3 +664,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R157 第四章 20.3.11 至 20.3.13 平坦换底后的定义域
 
 单排用 `python review/editions/build.py r157`。[对照记录和数学复核](R157.md)。
+
+## R158 第三卷 6.4 复形的超 Tor 层
+
+单排用 `python review/editions/build.py r158`。[对照记录和数学复核](R158.md)。
