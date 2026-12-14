@@ -861,3 +861,21 @@ s’annuler en un point,在一点为零,0 5.5.1,指值为零
 section unité,单位截面,0 5.5.2,用逆层的局部截面作张量积后得到
 linéairement indépendants,线性无关,0 5.5.4,在剩余域上的向量空间中检验
 sections canoniques,典范截面,0 5.5.5,在每一茎上给出典范基
+platitude,平坦性,0 6.0,本节只考虑交换环
+module plat,平坦模,0 6.1.1,与之作张量积的函子正合
+idéal de type fini,有限型理想,0 6.1.1,足以在这些理想上检验张量后的单射性
+module projectif,射影模,0 6.1.2,自由模的直和因子
+changement d’anneaux,底环的变更,0 6.2,区分同一加法群的不同模结构
+système inductif filtrant,滤过归纳系,0 6.2.3,底环也可随指标改变
+localisation de la platitude,平坦性的局部化,0 6.3,可在各极大理想处检验
+sans torsion,无挠,0 6.3.4,整环上的平坦模必无挠
+anneau de valuation discrète,离散赋值环,0 6.3.4,有限型无挠模自由
+module fidèlement plat,忠实平坦模,0 6.4.1,张量函子保持并反映正合性
+module fidèle,忠实模,0 6.4.1,零化理想为零
+restriction des scalaires,标量限制,0 6.5,沿给定的环同态看作底环上的模
+anneau fidèlement plat,忠实平坦环,0 6.6,相对于给定底环而言
+homomorphisme local,局部同态,0 6.6.2,局部环之间须保持极大理想的条件
+f-plat en un point,在一点 f 平坦,0 6.7.1,用该点的茎对像点的茎环检验
+plat au-dessus de y,在 y 之上平坦,0 6.7.1,要求 y 上方的所有点
+morphisme plat,平坦态射,0 6.7.1,对源空间结构层检验
+morphisme fidèlement plat,忠实平坦态射,0 6.7.8,此处要求底映射满且各点的茎忠实平坦
