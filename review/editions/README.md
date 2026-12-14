@@ -231,3 +231,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R50 第四章 21.1 至 21.3.5
 
 单排用 `python review/editions/build.py r50`。[对照记录和数学复核](R50.md)。
+
+## R51 第 0 章 5.4 至 5.5
+
+单排用 `python review/editions/build.py r51`。[对照记录和数学复核](R51.md)。
