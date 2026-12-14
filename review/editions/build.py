@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
 ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
-STAGES = ('r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09')
+STAGES = ('r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09', 'r10')
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -92,9 +92,8 @@ def main():
     if args.book:
         from layout import adjust
         book=adjust(book)
-        title='代数几何基础·中文译校工作稿 '+args.stage.upper()
-        src=book.replace(r'\begin{document}',r'\hypersetup{pdftitle={'+title+r'}}'+'\n'+
-            r'\title{代数几何基础\\中文译校工作稿\\[1em]\large 第九十七版接续校本 '+args.stage.upper()+'}\n'+r'\begin{document}',1)
+        from volumes import collection
+        src=collection(book,args.stage)
         path=folder/'single.tex'
     else:
         src=standalone(book,module,args.stage)

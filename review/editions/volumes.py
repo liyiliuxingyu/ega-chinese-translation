@@ -1,0 +1,170 @@
+"""Rebuild a collection, individual volumes and the fragment without editing the base."""
+import argparse
+import concurrent.futures
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+from build import assemble, digest, STAGES
+from layout import adjust
+
+NAMES = {'I':'第一卷', 'II':'第二卷', 'III':'第三卷', 'IV':'第四卷', 'V':'第五卷预备笔记（残稿）'}
+ENTRIES = [
+    '% BEGIN text/introduction.tex', '% BEGIN text/ch0_08_13.tex',
+    r'\renewcommand{\newscope}{0-IV}'+'\n% BEGIN continuations/v28_ch0_14_15a.tex',
+    '% BEGIN text/ch1.tex', '% BEGIN text/ch2.tex', '% BEGIN text/ch3_01_05.tex',
+    '% BEGIN continuations/v28_iv1_intro_1_2.tex',
+    r'\setcounter{secnumdepth}{-2}'+'\n'+r'\part{预备笔记：已译部分}',
+    r'\backmatter', '% BEGIN backmatter/volume_I.tex', '% BEGIN backmatter/volume_II.tex',
+    '% BEGIN backmatter/volume_III_1.tex', '% BEGIN backmatter/v28_iv1_front.tex',
+    r'\setcounter{secnumdepth}{-2}'+'\n'+r'\part{译稿来源与版本记录}']
+# Start marker inclusive, end exclusive. Each numbered piece is used exactly once.
+PIECES = {'I': (0,3,9), 'II': (4,10), 'III': (1,5,11), 'IV': (2,6,12), 'V': (7,)}
+
+def local_links(body, vol):
+    """Leave the printed text of inter-volume references, including nested TeX."""
+    labels=set(re.findall(r'\\label\{([^{}]+)\}',body))
+    explicit=set(re.findall(r'\\hypertarget\{([^{}]+)\}',body))
+    def replace(m):
+        key=m[1] or m[2]
+        if '#' in key:
+            return m[0]
+        if m[2]:
+            keep=key in labels
+        else:
+            keep=key in explicit or (
+                (vol=='I' and key.startswith(('para:0:','para:1:'))) or
+                (vol=='II' and key.startswith('errata:I:')) or
+                (vol=='III' and key.startswith('errIII:')) or
+                (vol=='IV' and key.startswith('new:IV-')))
+        return m[0] if keep else ''
+    return re.sub(r'\\(?:hyperlink\{([^{}]+)\}|hyperref\[([^\]]+)\])(?=\{)',replace,body)
+
+def split(book,stage):
+    offsets=[]
+    for key in ENTRIES:
+        if book.count(key)!=1:
+            raise ValueError(key)
+        offsets.append(book.index(key))
+    assert offsets==sorted(offsets)
+    assert sorted(n for seq in PIECES.values() for n in seq)==[i for i in range(13) if i!=8]
+    blocks=[book[a:b] for a,b in zip(offsets,offsets[1:])]
+    pre=book.partition('% END preamble.tex')[0]
+    for vol,indices in PIECES.items():
+        title=NAMES[vol]
+        body=''
+        for n in indices:
+            if n in (1,2):
+                body+=r'\setcounter{chapter}{-1}\chapter{预备知识（续）}'+'\n'
+                if n==2:
+                    body+=r'\setcounter{section}{13}'+'\n'
+            if n>=9:
+                body+='\\backmatter\n'
+            body+=blocks[n]
+        short=stage.upper()
+        yield 'EGA-'+vol, (pre+r"""
+\hypersetup{pdftitle={代数几何基础·"""+title+' '+short+r"""},pdfsubject={中文译校工作稿}}
+\title{代数几何基础\\[.5em]"""+title+r"""\\[1em]\large 中文译校工作稿\quad """+short+r"""}
+\begin{document}
+\frontmatter
+\maketitle
+\head{分卷说明}
+这是按原卷次从合订工作稿分排的译文，尚有未译、未核及待考处。原印页码与本册页码分列。各原分册所载的第0章各节随相应卷排入。跨卷引文保留印字，请在合订稿中查找跳转链接。书末的译稿来源、署名及版本记录汇见合订稿。各项校订的范围及依据见随附的逐页表和校记。
+""" + (r'\par 本册仅收现有预备笔记中已译的部分，不代表正式刊行的第五卷。' if vol=='V' else '')+r"""
+\tableofcontents
+\mainmatter
+"""+local_links(body,vol)+'\n\\end{document}\n')
+
+def run(cmd,folder,log,env):
+    with log.open('wb') as f:
+        result=subprocess.run(cmd,cwd=folder,stdout=f,stderr=subprocess.STDOUT,env=env)
+    if result.returncode:
+        raise RuntimeError(str(log)+'\n'+log.read_bytes()[-1800:].decode('utf8','replace'))
+
+def typeset(tex,env):
+    base=tex.stem
+    folder=tex.parent/('temp-'+base)
+    folder.mkdir(exist_ok=False)
+    shutil.copyfile(tex,folder/tex.name)
+    counts=[]
+    for i in range(1,6):
+        last=folder/f'pass{i}.txt'
+        run(['xelatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode',
+            '-file-line-error','-no-pdf',tex.name],folder,last,env)
+        transcript=last.read_text('utf8',errors='replace')
+        m=re.search(r'Output written on .*?\((\d+) pages?',transcript)
+        if not m: raise ValueError(str(last))
+        counts.append(int(m[1]))
+        log=(folder/(base+'.log')).read_text('utf8',errors='replace')
+        if i>=3 and counts[-2]==counts[-1] and not re.search(
+                r'Rerun to get|Label\(s\) may have changed|Rerun LaTeX',log,re.I):
+            break
+    convert=folder/'convert.txt'
+    run(['xdvipdfmx','-o',base+'.pdf',base+'.xdv'],folder,convert,env)
+    checks={key:len(re.findall(pat,log,re.I)) for key,pat in {
+        'overflow':r'Overfull \\[hv]box','missing':r'Missing character:',
+        'undefined':r'undefined references|Reference .+ undefined|undefined citations',
+        'duplicate':r'multiply defined|same identifier|duplicate destination',
+        'unstable':r'Rerun to get|Label\(s\) may have changed|Rerun LaTeX',
+        'underfull':r'Underfull \\[hv]box','font':r'LaTeX Font Warning'}.items()}
+    checks['conversion']=len(re.findall(r'warning|error|undefined|nonexistent',convert.read_text(
+        'utf8',errors='replace'),re.I))
+    print(base,counts,checks,flush=True)
+    pdf=folder/(base+'.pdf')
+    if counts[-2]!=counts[-1] or any(n for k,n in checks.items() if k not in ('underfull','font')):
+        raise ValueError(f'请检查 {folder}')
+    shutil.copyfile(pdf,tex.with_suffix('.pdf'))
+    return dict(passes=counts,warnings=checks,tex_sha256=digest(tex.read_bytes()),pdf_sha256=digest(pdf.read_bytes()))
+
+def main():
+    cli=argparse.ArgumentParser()
+    cli.add_argument('stage',nargs='?',choices=STAGES,default=STAGES[-1])
+    cli.add_argument('--only',nargs='+',choices=['single',*NAMES])
+    cli.add_argument('--out',type=Path,default=Path('dist'))
+    cli.add_argument('--jobs',type=int,default=2)
+    cli.add_argument('--tex-only',action='store_true')
+    cli.add_argument('--local-format',action='store_true')
+    cli.add_argument('--keep-logs',action='store_true')
+    args=cli.parse_args()
+    folder=(args.out/args.stage).resolve()
+    folder.mkdir(parents=True,exist_ok=False)
+    env=os.environ.copy()
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        if args.local_format and not args.tex_only:
+            run(['xetex','-ini','-jobname=xelatex','-progname=xelatex','-interaction=nonstopmode',
+                '-halt-on-error','*xelatex.ini'],temp,Path(temp)/'format.txt',env)
+            env['TEXFORMATS']=Path(temp).as_posix()+os.pathsep
+        book=adjust(assemble(args.stage)[0])
+        files=[]
+        for key,src in [('single',collection(book,args.stage)),*split(book,args.stage)]:
+            if args.only and key.split('-')[-1] not in args.only:continue
+            path=folder/(key+'.tex')
+            path.write_bytes(src.encode('utf8'))
+            files.append(path)
+        if args.tex_only:return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            jobs={p:pool.submit(typeset,p,env) for p in files}
+            reports={p.stem:job.result() for p,job in jobs.items()}
+        (folder/'audit.json').write_text(json.dumps(reports,indent=2)+'\n',encoding='utf8')
+        photos=sorted([*folder.glob('*.tex'),*folder.glob('*.pdf'),folder/'audit.json'])
+        (folder/'SHA256SUMS').write_bytes(''.join(
+            digest(p.read_bytes())+'  '+p.name+'\n' for p in photos).encode())
+        if not args.keep_logs:
+            for p in files:shutil.rmtree(folder/('temp-'+p.stem))
+
+def collection(book,stage):
+    title='代数几何基础·中文译校工作稿 '+stage.upper()
+    return book.replace(r'\begin{document}',r'\hypersetup{pdftitle={'+title+
+        r'},pdfsubject={按原印逐页回校中的中文工作稿}}'+'\n'+
+        r'\title{代数几何基础\\中文译校工作稿\\[1em]\large 第九十七版接续校本 '+stage.upper()+
+        '}\n'+r'\begin{document}',1).replace(r'\head{本版编排与收录说明}',
+        r'\head{接续校订说明}\noindent 本稿按第九十七版底稿和主分支接续校记重建，进度截至 '+
+        stage.upper()+r'。各底本的逐页记录见随附的进度表，已译范围内也有尚待核实的内容。'+
+        r'\par\medskip\noindent\textbf{第九十七版及以前的编排与收录说明}\par',1)
+
+if __name__=='__main__':
+    main()

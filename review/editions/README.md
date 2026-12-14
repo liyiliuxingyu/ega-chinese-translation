@@ -54,3 +54,16 @@ python review/check_sources.py
 ## R09 第一卷第 4 节
 
 运行 `python review/editions/build.py r09` 重建[第 4 节及四处作者勘误](R09.md)。
+
+## R10 形式概形与分卷重建
+
+单排 [10.1 至 10.3](R10.md) 用 python review/editions/build.py r10。合订和分卷可在仓库根目录执行下面的命令，或在 Windows 双击 review/editions/rebuild.cmd。脚本默认取最新校次，复建旧校次时在 volumes.py 后加相应的小写编号。
+
+    python review/editions/volumes.py --local-format
+    python review/editions/verify.py dist/r10
+
+第二行验证时将 r10 换成实际的校次目录。Python 3.10 以上、完整 TeX Live 2026（XeTeX、ctex、中文字体、amsmath、mathrsfs、TikZ、tikz-cd、enumitem、footmisc、bookmark、adjustbox 等）即可排印，独立复查 PDF 还需安装 pypdf。临时生成 XeLaTeX 格式，无须改动系统。已有输出目录将拒绝覆盖，可用 --out 指定新目录。--only I III 只生成第一、三卷，--tex-only 只生成可编辑源码。默认并行两份，--jobs 可调整。--keep-logs 保留中间记录。三至五遍后核日志、页数稳定性和转换警告，输出 audit.json 与 SHA256SUMS。PDF 生成时间可变，校验清单对应本次构建。
+
+以内容标记划分第 0 章，§§1–7 归第一卷，§§8–13 归第三卷，§§14–23 归第四卷。各卷书末材料按所载分册安排，译稿来源和历史说明仍在合订本。跨卷链接保留印字。第五卷残稿只包括原工程已录部分。未新增或推定任何缺页。可用 verify.py 复核页数、散列、内部链接和 IV 两表条号的目标出现次数，不能据此推断中文内容或目标语义均已核实。
+
+R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或重号警告。合订本内部链接 4866 个，分排本依次为 2075、190、217、1576、734 个，未见悬空目标。合订本有 76 条行页疏松、4 条花体字号提示。分卷亦有此类提示，详见审计文件。
