@@ -728,3 +728,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R173 第四章 20.5.5 至 20.5.8 相对伪态射的复合与换底
 
 单排用 `python review/editions/build.py r173`。[对照记录和数学复核](R173.md)。
+
+## R174 第三卷 6.7.7 至 6.7.13 Künneth 公式和整体超 Tor 的函子性
+
+单排用 `python review/editions/build.py r174`。[对照记录和数学复核](R174.md)。
