@@ -83,3 +83,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R14 第一卷 1.1 至 1.3
 
 单排用 `python review/editions/build.py r14`。[对照记录和数学复核](R14.md)。
+
+## R15 第一卷 1.4 至 1.5
+
+单排用 `python review/editions/build.py r15`。[对照记录和数学复核](R15.md)。

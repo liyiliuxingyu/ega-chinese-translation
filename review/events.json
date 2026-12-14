@@ -96,8 +96,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A02+A04+A05+A08+R01+R02+R06+R07+R09+R12+R14",
-    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2 及 4.2.2、4.4.3、4.5.5 及 5.1.4、5.3.13。清单二 A I 6.4.2。确认 2.5.5、3.3.7 的作者改字。I 9.1.13 改字，两处 p 均无撇。I 3.4.5、3.4.8、3.5.1、3.7.2。清单二 A 9.5.11 正数第7行、9.6.5 倒数第17行。复查 4.2.2、4.4.3、4.5.5 并入文。清单二 A 5.1.4 和 5.3.13 两处引文。清单二A对I 1.1.15的作者改文及行号"
+    "evidence": "A01+A02+A04+A05+A08+R01+R02+R06+R07+R09+R12+R14+R15",
+    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2 及 4.2.2、4.4.3、4.5.5 及 5.1.4、5.3.13。清单二 A I 6.4.2。确认 2.5.5、3.3.7 的作者改字。I 9.1.13 改字，两处 p 均无撇。I 3.4.5、3.4.8、3.5.1、3.7.2。清单二 A 9.5.11 正数第7行、9.6.5 倒数第17行。复查 4.2.2、4.4.3、4.5.5 并入文。清单二 A 5.1.4 和 5.3.13 两处引文。清单二A对I 1.1.15的作者改文及行号。清单二A对I 1.4.1去波浪号"
   },
   {
     "source": "EGAI.pdf",
@@ -3973,21 +3973,21 @@
     "source": "EGAI.pdf",
     "reader_page": 89,
     "printed_page": 90,
-    "translation": "已译指定段",
-    "review": "已复核指定段",
+    "translation": "已译",
+    "review": "已复核原图",
     "math": "人工复核",
-    "evidence": "v97/single.tex+R07+R14",
-    "note": "9.6.1、9.6.6 的引文。1.3.13两个B模段至1.3.14末，1.4另计"
+    "evidence": "v97/single.tex+R07+R14+R15",
+    "note": "9.6.1、9.6.6 的引文。1.3.13两个B模段至1.3.14末，1.4另计。接 R14 完成1.4标题至1.4.1中c推b末，核局部模下标及清单二A改字"
   },
   {
     "source": "EGAI.pdf",
     "reader_page": 91,
     "printed_page": 92,
-    "translation": "旧版有译稿",
-    "review": "仅核指定项",
-    "math": "仅核相关项",
-    "evidence": "v97/single.tex+R07",
-    "note": "9.6.1 的引文"
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "v97/single.tex+R07+R15",
+    "note": "9.6.1 的引文。1.4.1证明续至1.5.1陈述末，核限制同态和原式"
   },
   {
     "source": "EGAI.pdf",
@@ -4548,5 +4548,45 @@
     "math": "仅核相关项",
     "evidence": "v91/SOURCE_MAP.md+R14",
     "note": "0章1.0.6和1.1.1–2整环与两种根"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 90,
+    "printed_page": 91,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "R15",
+    "note": "1.4.1中b推d及1.4.1.1全证，至d推a开头"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 92,
+    "printed_page": 93,
+    "translation": "已译指定段",
+    "review": "已复核指定段",
+    "math": "人工复核",
+    "evidence": "R15",
+    "note": "1.5.1证明至1.5.4末，1.6另计"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 22,
+    "printed_page": 23,
+    "translation": "旧版有译稿",
+    "review": "旧版有回校记录，本轮仅核指定项",
+    "math": "仅核相关项",
+    "evidence": "v93/SOURCE_MAP.md+R15",
+    "note": "0章2.2.3–4子空间诺特及拟紧"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 45,
+    "printed_page": 46,
+    "translation": "旧版有译稿",
+    "review": "旧版有回校记录，本轮仅核指定项",
+    "math": "仅核相关项",
+    "evidence": "v94/SOURCE_MAP.md+R15",
+    "note": "0章5.2.3有限型目标和归纳系"
   }
 ]
