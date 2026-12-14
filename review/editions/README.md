@@ -304,3 +304,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R67 第四章 21.8 除子与正规化
 
 单排用 `python review/editions/build.py r67`。[对照记录和数学复核](R67.md)。
+
+## R68 第三卷第一分册 4.4 的 Zariski 主定理
+
+单排用 `python review/editions/build.py r68`。[对照记录和数学复核](R68.md)。
