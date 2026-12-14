@@ -106,8 +106,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A02",
-    "note": "记号索引 3.1、3.2、3.6 相关项"
+    "evidence": "A01+A02+A03",
+    "note": "记号索引 3.1、3.2、3.6 相关项 及 4.1.10"
   },
   {
     "source": "EGAI.pdf",
@@ -116,8 +116,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01",
-    "note": "术语索引相关项"
+    "evidence": "A01+A03",
+    "note": "术语索引相关项 及 4.1.2、4.1.3、4.1.7"
   },
   {
     "source": "EGAI.pdf",
@@ -126,8 +126,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01",
-    "note": "目录第 3 节"
+    "evidence": "A01+A03",
+    "note": "目录第 3 节 及 4.1、4.2"
   },
   {
     "source": "EGAIV.4.pdf",
@@ -223,11 +223,11 @@
     "source": "EGAI.pdf",
     "reader_page": 118,
     "printed_page": 119,
-    "translation": "已译指定段",
-    "review": "已复核指定段",
+    "translation": "已译",
+    "review": "已复核原图",
     "math": "人工复核",
-    "evidence": "A02",
-    "note": "接 3.7.2 至 3.7.3 末"
+    "evidence": "A02+A03",
+    "note": "3.7.2 续至 4.1.2 题文"
   },
   {
     "source": "EGAI.pdf",
@@ -258,5 +258,85 @@
     "math": "仅核相关项",
     "evidence": "A02",
     "note": "清单二 B 第 5、6 项"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 119,
+    "printed_page": 120,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A03",
+    "note": "4.1.2 证明至 4.1.6 首行"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 120,
+    "printed_page": 121,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A03",
+    "note": "4.1.6 续至 4.1.9 证明中途"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 121,
+    "printed_page": 122,
+    "translation": "已译指定段",
+    "review": "已复核指定段",
+    "math": "人工复核",
+    "evidence": "A03",
+    "note": "仅首六行至 4.1.10 后的约定"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 220,
+    "printed_page": 221,
+    "translation": "已对读指定项",
+    "review": "仅核指定项",
+    "math": "仅核相关项",
+    "evidence": "A03",
+    "note": "术语索引 4.1.7、4.1.8"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 335,
+    "printed_page": 336,
+    "translation": "已译",
+    "review": "已逐组核图",
+    "math": "部分定义已核",
+    "evidence": "A03",
+    "note": "44 组，44 处原引"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 336,
+    "printed_page": 337,
+    "translation": "已译",
+    "review": "已逐组核图",
+    "math": "部分定义已核",
+    "evidence": "A03",
+    "note": "53 组，53 处原引"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 337,
+    "printed_page": 338,
+    "translation": "已译",
+    "review": "已逐组核图",
+    "math": "部分定义已核",
+    "evidence": "A03",
+    "note": "51 组，52 处原引"
+  },
+  {
+    "source": "EGAIV.4.pdf",
+    "reader_page": 338,
+    "printed_page": 339,
+    "translation": "已译",
+    "review": "已逐组核图",
+    "math": "部分定义已核",
+    "evidence": "A03",
+    "note": "32 组，32 处原引"
   }
 ]
