@@ -219,3 +219,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R47 第 0 章第 4 节
 
 单排用 `python review/editions/build.py r47`。[对照记录和数学复核](R47.md)。
+
+## R48 第 0 章 5.1 至 5.3
+
+单排用 `python review/editions/build.py r48`。[对照记录和数学复核](R48.md)。
