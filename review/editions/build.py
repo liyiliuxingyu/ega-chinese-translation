@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
 ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
-STAGES = ('r01', 'r02', 'r03', 'r04')
+STAGES = ('r01', 'r02', 'r03', 'r04', 'r05')
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -51,7 +51,7 @@ def compile_tex(target, passes=3):
         scratch=Path(root)
         shutil.copyfile(target,scratch/target.name)
         counts=[]
-        for i in range(passes):
+        for i in range(passes+2):
             run=subprocess.run(['xelatex','-no-shell-escape','-halt-on-error',
                 '-interaction=nonstopmode','-file-line-error',target.name],
                 cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -60,6 +60,9 @@ def compile_tex(target, passes=3):
             if run.returncode or not info:
                 raise RuntimeError(log[-2400:])
             counts.append(int(info[1]))
+            if i+1 >= passes and counts[-2]==counts[-1] and not re.search(
+                    r'Rerun to get|Label\(s\) may have changed|Rerun LaTeX',log,re.I):
+                break
         log=(scratch/(target.stem+'.log')).read_text('utf-8',errors='replace')
         counts_by_warning={name:len(re.findall(pat,log,re.I)) for name,pat in {
             'overfull':r'Overfull \\[hv]box','missing':r'Missing character:',
@@ -87,6 +90,8 @@ def main():
     folder.mkdir(parents=True,exist_ok=True)
     book,module=assemble(args.stage,args.base)
     if args.book:
+        from layout import adjust
+        book=adjust(book)
         title='代数几何基础·中文译校工作稿 '+args.stage.upper()
         src=book.replace(r'\begin{document}',r'\hypersetup{pdftitle={'+title+r'}}'+'\n'+
             r'\title{代数几何基础\\中文译校工作稿\\[1em]\large 第九十七版接续校本 '+args.stage.upper()+'}\n'+r'\begin{document}',1)

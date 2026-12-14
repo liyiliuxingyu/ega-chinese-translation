@@ -34,3 +34,7 @@ python review/check_sources.py
 ## R04 第四章记号索引
 
 使用 `python review/editions/build.py r04` 重建单行本。合订稿保留跨节链接，单行本只保留印字。[校记](R04.md) · [原引与正文核对](iv4-references.csv)
+
+## R05 第一卷第 171 至 173 页
+
+运行 `python review/editions/build.py r05` 重建 [9.2–9.3](R05.md)。合订本编译时将与本机内核不兼容的 description 下一行标签样式改回标准样式。原第 97 版不改动。正常编译三遍，页数或标签变化时最多再排两遍。逐页结论仍以登记范围为限。
