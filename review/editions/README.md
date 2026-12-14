@@ -149,3 +149,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R30 第一卷卷首和导言
 
 单排用 `python review/editions/build.py r30`。[对照记录和数学复核](R30.md)。
+
+## R31 第一卷 10.15 和书目
+
+单排用 `python review/editions/build.py r31`。[对照记录和数学复核](R31.md)。
