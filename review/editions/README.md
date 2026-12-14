@@ -247,3 +247,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R54 第四章 21.5 的直像与范数
 
 单排用 `python review/editions/build.py r54`。[对照记录和数学复核](R54.md)。
+
+## R55 第三卷第一分册 4.2 与直像茎的完备化
+
+单排用 `python review/editions/build.py r55`。[对照记录和数学复核](R55.md)。
