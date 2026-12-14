@@ -26,3 +26,7 @@ python review/check_sources.py
 ## R02 第一卷第 169 至 171 页
 
 用 `python review/editions/build.py r02` 重建 9.1 单行本。`--book` 合并 R01、R02 两阶段的校订。每次从原稿重新构建，逐段验证修改前后摘要。[逐页校记与论证](R02.md)包括 9.1.13 删除有限型假设时的反例。
+
+## R03 第二卷清单一第 217 至 221 页节选
+
+运行 `python review/editions/build.py r03` 重建 1.8 与 3.2.9 的增补。[校记](R03.md)附三处独立论证。合订稿中 3.2.9 只存一份，第一章和清单一之间可相互跳转。

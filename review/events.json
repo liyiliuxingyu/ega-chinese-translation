@@ -86,8 +86,8 @@
     "translation": "已译指定段",
     "review": "已复核指定段",
     "math": "仅核相关项",
-    "evidence": "A01+A04+A05+A07+A09+A11+R01",
-    "note": "清单一 I 3.2.9 及 4.4.5 及 5.3.5。清单一 I 6.3.2.1。清单一 I 7.3.8 替换文本起，续下页。再核 3.2.9 入文位置及数学依据"
+    "evidence": "A01+A04+A05+A07+A09+A11+R01+R03",
+    "note": "清单一 I 3.2.9 及 4.4.5 及 5.3.5。清单一 I 6.3.2.1。清单一 I 7.3.8 替换文本起，续下页。再核 3.2.9 入文位置及数学依据。1.8.9 续至 1.8.11，3.2.9 与 R01 共用"
   },
   {
     "source": "EGAIII.2.pdf",
@@ -673,21 +673,21 @@
     "source": "EGAII.pdf",
     "reader_page": 214,
     "printed_page": 217,
-    "translation": "已对读指定项",
-    "review": "仅核指定项",
+    "translation": "已译指定段",
+    "review": "已复核指定段",
     "math": "仅核相关项",
-    "evidence": "A05",
-    "note": "清单一 1.8.1"
+    "evidence": "A05+R03",
+    "note": "清单一 1.8.1。I 1.8 引言至 1.8.1 句中"
   },
   {
     "source": "EGAII.pdf",
     "reader_page": 215,
     "printed_page": 218,
-    "translation": "已对读指定项",
-    "review": "仅核指定项",
-    "math": "仅核相关项",
-    "evidence": "A05",
-    "note": "清单一 1.8.1"
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "A05+R03",
+    "note": "清单一 1.8.1。1.8.1 续至 1.8.2 开头，1 图"
   },
   {
     "source": "EGAIII.2.pdf",
@@ -3698,5 +3698,25 @@
     "math": "人工复核",
     "evidence": "R02",
     "note": "9.1.10 图至 9.1.13 后推广说明，9.2 起另计"
+  },
+  {
+    "source": "EGAII.pdf",
+    "reader_page": 216,
+    "printed_page": 219,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "R03",
+    "note": "1.8.2 续至 1.8.6 起"
+  },
+  {
+    "source": "EGAII.pdf",
+    "reader_page": 217,
+    "printed_page": 220,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "R03",
+    "note": "1.8.6 续至 1.8.9 起"
   }
 ]

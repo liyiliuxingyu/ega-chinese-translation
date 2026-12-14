@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
 ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
-STAGES = ('r01', 'r02')
+STAGES = ('r01', 'r02', 'r03')
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -32,6 +32,7 @@ def standalone(book, module, stage):
     def link(m):
         key, label = m.groups()
         return m[0] if ('\\hypertarget{'+key+'}' in body or
+                        (key.startswith('errata:I:') and '\\erritem{'+key[9:]+'}' in body) or
                         (key.startswith('para:1:') and re.search(
                         r'\\ega(?:par|statement)\{'+re.escape(key[7:])+r'\}',body))) else label
     body = re.sub(r'\\hyperlink\{([^{}]+)\}\{([^{}]*)\}', link, body)
