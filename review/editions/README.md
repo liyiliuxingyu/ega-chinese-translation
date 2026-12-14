@@ -42,3 +42,7 @@ python review/check_sources.py
 ## R06 第一卷第 111 至 119 页
 
 运行 `python review/editions/build.py r06` 重建 [3.4–3.7](R06.md) 及清单二相关条目。术语表从[本段](terms.csv)起陆续汇入，表内保留原书所用的时代术语。
+
+## R07 第一卷第 9 节
+
+运行 `python review/editions/build.py r07` 重建 9.1 至 9.6 的合排本。新增 [9.4 至 9.6 及清单二 B4 的校记](R07.md)。此前各节的逐页对照仍见 R02、R05。
