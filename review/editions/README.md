@@ -272,3 +272,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R59 第三卷第一分册第 4 节开篇和 4.1
 
 单排用 `python review/editions/build.py r59`。[对照记录和数学复核](R59.md)。
+
+## R60 第 0 章 7.3 至 7.5 的完备化和分次提升
+
+单排用 `python review/editions/build.py r60`。[对照记录和数学复核](R60.md)。
