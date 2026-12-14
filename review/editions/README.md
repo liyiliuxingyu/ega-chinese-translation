@@ -50,3 +50,7 @@ python review/check_sources.py
 ## R08 第四章术语索引
 
 运行 `python review/editions/build.py r08`。见[校记](R08.md)及[法中术语与正文条号](iv4-terms.csv)。
+
+## R09 第一卷第 4 节
+
+运行 `python review/editions/build.py r09` 重建[第 4 节及四处作者勘误](R09.md)。
