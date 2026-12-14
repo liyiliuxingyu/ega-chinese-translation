@@ -7,12 +7,32 @@ import json
 import pypdf
 
 HERE=Path(__file__).resolve().parent
+def ordered_index(doc, dest, named_at, rows, kind):
+    """Match the original page spans only, without counting editorial cross-links."""
+    def pos(key):
+        target=dest[key]
+        return doc.get_destination_page_number(target),-float(target.top)
+
+    pages=sorted({int(row['index_printed_page']) for row in rows})
+    bounds=[pos('orig:IV4:'+str(page)) for page in pages]+[pos('iv4:end:'+kind)]
+    counts={}
+    for page,lo,hi in zip(pages,bounds,bounds[1:]):
+        expected=[k for row in rows if int(row['index_printed_page'])==page
+                  for k in row['original_ref_anchor'].split(' / ')]
+        actual=[key for location,key in named_at if lo<location<hi and key.startswith('new:IV-')]
+        if actual!=expected:
+            raise ValueError((kind,page,'original reference order',actual,expected))
+        counts[page]=len(actual)
+    return counts
+
+
 def inspect(path):
     doc=pypdf.PdfReader(path)
     dest=doc.named_destinations
     links=0
     direct=0
     named=[]
+    named_at=[]
     errors=[]
     for i,page in enumerate(doc.pages,1):
         for entry in page.get('/Annots',[]):
@@ -24,6 +44,11 @@ def inspect(path):
             goal=action.get('/D',obj.get('/Dest'))
             if isinstance(goal,str):
                 named.append(goal)
+                if goal.startswith('new:IV-'):
+                    # TeX destinations lie on the baseline. Use the lower edge
+                    # to exclude links on the same line as the notes heading.
+                    rect=obj['/Rect']
+                    named_at.append(((i-1,-float(rect[1])),goal))
                 if goal not in dest or not 0<=doc.get_destination_page_number(dest[goal])<len(doc.pages):
                     errors.append((i,goal))
             elif isinstance(goal,list):
@@ -35,13 +60,18 @@ def inspect(path):
     result={'pages':len(doc.pages),'links':links,'direct':direct,'invalid':len(errors)}
     for filename,marker in [('iv4-references.csv','IVIndexStandalone'),('iv4-terms.csv','IVTermsStandalone')]:
         if path.stem not in ('single','EGA-IV'):continue
-        if marker not in path.with_suffix('.tex').read_text('utf8'):continue
+        source=path.with_suffix('.tex').read_text('utf8')
+        if marker not in source:continue
         with (HERE/filename).open(encoding='utf8') as f:
-            keys=[key for r in csv.DictReader(f) for key in r['original_ref_anchor'].split(' / ')]
+            rows=list(csv.DictReader(f))
+            keys=[key for r in rows for key in r['original_ref_anchor'].split(' / ')]
         for key in set(keys):
             if key not in dest or named.count(key)<keys.count(key):
                 raise ValueError((path,key,named.count(key),keys.count(key)))
         result[filename]=dict(occurrences=len(keys),distinct=len(set(keys)))
+        kind='index' if marker=='IVIndexStandalone' else 'terminology'
+        if r'\hypertarget{iv4:end:'+kind+'}' in source:
+            result[filename]['ordered_by_print_page']=ordered_index(doc,dest,named_at,rows,kind)
     return result
 
 def check(folder):
