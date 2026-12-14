@@ -360,3 +360,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R81 第四章 21.10 末的范数、长度与投影公式
 
 单排用 `python review/editions/build.py r81`。[对照记录和数学复核](R81.md)。
+
+## R82 第三卷预备知识第 9 节的可构造集和函数
+
+单排用 `python review/editions/build.py r82`。[对照记录和数学复核](R82.md)。
