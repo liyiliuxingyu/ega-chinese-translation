@@ -380,3 +380,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R86 第三卷预备知识第 10 节平坦性
 
 单排用 `python review/editions/build.py r86`。[对照记录和数学复核](R86.md)。
+
+## R87 第三卷 5.1 和 5.2 的形式完备化与代数化
+
+单排用 `python review/editions/build.py r87`。[对照记录和数学复核](R87.md)。
