@@ -332,3 +332,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R74 第一卷扉页与第一章提要
 
 单排用 `python review/editions/build.py r74`。[对照记录和数学复核](R74.md)。
+
+## R75 第四章 21.10 的循环逆像与有理系数
+
+单排用 `python review/editions/build.py r75`。[对照记录和数学复核](R75.md)。
