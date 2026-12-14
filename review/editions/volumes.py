@@ -38,7 +38,7 @@ def local_links(body, vol):
         else:
             keep=key in explicit or (
                 (vol=='I' and key.startswith(('para:0:','para:1:'))) or
-                (vol=='II' and key.startswith('errata:I:')) or
+                (vol=='II' and key.startswith(('errata:I:', 'para:2:'))) or
                 (vol=='III' and key.startswith('errIII:')) or
                 (vol=='IV' and key.startswith('new:IV-')))
         return m[0] if keep else ''
