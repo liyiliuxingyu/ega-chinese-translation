@@ -213,7 +213,7 @@ morphisme graphe,图态射,I 10.9.8,对给定态射和恒等态射取积中的�
 somme,和,I 10.9.10,这里是两个预概形的不交并
 faisceau de modules topologiques,拓扑模层,I 10.10.1,系数是拓扑环层
 foncteur exact,正合函子,I 10.10.2,在本处作用于有限型模
-isomorphisme canonique fonctoriel,典范函子同构,I 10.10.2,对模变元自然
+isomorphisme canonique fonctoriel,典范函子性同构,I 10.10.2,对模变元自然
 faisceau cohérent d’anneaux,凝聚环层,I 10.10.3,环层作为自身的模层凝聚
 di-homomorphisme canonique,典范双同态,I 10.10.5,关于截断环之间的典范同态
 injection canonique,典范嵌入,I 10.10.9,对理想与所在环的包含映射使用
@@ -231,7 +231,7 @@ morphisme non prolongeable,不能继续延拓的态射,I 7.2.2,不允许扩至�
 application rationnelle induite,诱导的有理映射,I 7.2.8,限制到点的局部概形
 faisceau des fonctions rationnelles,有理函数层,I 7.3.2,由有理函数预层作层化
 composé direct,直积,I 7.3.3,此处是有限多个环的直积
-faisceau simple,常层,I 7.3.5,此处指由固定模给出的层
+faisceau simple,常值层,I 7.3.5,此处指由固定模给出的层
 faisceau de torsion,挠层,I 7.4.1,也指到与有理函数层的张量积之映射的核
 sans torsion,无挠,I 7.4.1,典范映射单射
 rang,秩,I 7.4.2,泛点处向量空间的维数
@@ -606,3 +606,14 @@ universellement japonais,普遍日本的,IV 7.8.4 vi,一维诺特局部整环
 totalement discontinu,全不连通,IV 8.10.3.1,与无孤立点分别列出
 morphisme pseudo-fini,伪有限态射,IV 8.12.3,分解判据
 propriété locale sur Y,Y 上的局部性质,IV 8.12.8,用浸入判据验证
+espace de Kolmogoroff,Kolmogoroff 空间,0 2.1.3,满足 T₀ 分离公理。术语索引的柯尔莫哥洛夫空间与此同义
+préfaisceau constant,常值预层,0 3.6.1,非空开集上的截面均经限制映射与全局截面等同
+faisceau simple,常值层,0 3.6.1,与常值预层相伴的层。I 7.3.5 至 7.4.5 及译注统一从此
+faisceau localement simple,局部常值层,0 3.6.1,各点有开邻域使层限制为常值层
+espace annelé en anneaux locaux,茎为局部环的赋环空间,0 5.5.1,清单一 I 1.8.1 简称局部赋环空间。对应的态射另要求茎上同态为局部同态
+point à valeurs dans un anneau B,在环 B 中取值的点,I 3.4.4,即从 Spec B 到预概形的态射
+point rationnel sur K,K-有理点,I 6.4.3,即 I 3.4.5 所称在 K 上有理的点
+faisceau simple de fibre (R(X))^(I),茎为 (R(X))^(I) 的常值层,I 7.4.5,此处 fibre 指层的茎。I 3.6.2 的态射纤维另译
+isomorphisme canonique fonctoriel,典范函子性同构,I 10.8.10,关于两模层变元自然。亦见 I 10.9.5 和 10.10.8
+isomorphisme fonctoriel,函子性同构,I 10.10.2 第三项,原印此项无 canonique
+isomorphisme canonique fonctoriel,典范函子性同构,I 10.11.4,凝聚模层的 Hom 群与各阶 Hom 群的射影极限。亦见 I 10.11.7
