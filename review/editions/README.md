@@ -207,3 +207,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R44 第 0 章 3.1 至 3.4 的预层和层
 
 单排用 `python review/editions/build.py r44`。[对照记录和数学复核](R44.md)。
+
+## R45 第 0 章 3.5 至 3.8
+
+单排用 `python review/editions/build.py r45`。[对照记录和数学复核](R45.md)。
