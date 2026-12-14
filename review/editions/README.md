@@ -700,3 +700,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R166 第三卷 6.6 整体超 Tor 与 Künneth 谱序列（仿射底）
 
 单排用 `python review/editions/build.py r166`。[对照记录和数学复核](R166.md)。
+
+## R167 第四章预备知识 16.4 深度与余深度
+
+单排用 `python review/editions/build.py r167`。[对照记录和数学复核](R167.md)。
