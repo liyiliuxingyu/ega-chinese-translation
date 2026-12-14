@@ -191,3 +191,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R40 第 0 章 1.4 至 1.7
 
 单排用 `python review/editions/build.py r40`。[对照记录和数学复核](R40.md)。
+
+## R41 第四章清单三 B 第 44 至 52 项
+
+单排用 `python review/editions/build.py r41`。[对照记录和数学复核](R41.md)。
