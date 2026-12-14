@@ -300,3 +300,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R66 第二卷 2.4 的射影谱构造
 
 单排用 `python review/editions/build.py r66`。[对照记录和数学复核](R66.md)。
+
+## R67 第四章 21.8 除子与正规化
+
+单排用 `python review/editions/build.py r67`。[对照记录和数学复核](R67.md)。
