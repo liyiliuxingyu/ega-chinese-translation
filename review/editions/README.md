@@ -125,3 +125,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R24 第一卷第 7 节有理映射
 
 单排用 `python review/editions/build.py r24`。[对照记录和数学复核](R24.md)。
+
+## R25 第一卷 10.11 和 10.12
+
+单排用 `python review/editions/build.py r25`。[对照记录和数学复核](R25.md)。
