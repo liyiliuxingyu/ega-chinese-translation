@@ -860,3 +860,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R206 第三卷 7.6 正合性的下降、半连续性定理与 Grauert 判据
 
 单排用 `python review/editions/build.py r206`。[对照记录和数学复核](R206.md)。
+
+## R207 第四章预备知识第 19 节题及 19.0 形式光滑性引言
+
+单排用 `python review/editions/build.py r207`。[对照记录和数学复核](R207.md)。
