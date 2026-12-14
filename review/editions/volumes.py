@@ -139,6 +139,12 @@ def main():
                 '-halt-on-error','*xelatex.ini'],temp,Path(temp)/'format.txt',env)
             env['TEXFORMATS']=Path(temp).as_posix()+os.pathsep
         book=adjust(assemble(args.stage)[0])
+        # Extra proof in R32 moves the two displays in III (4.5.1) to the
+        # foot of a page. Let the space before the proposition shrink if needed.
+        if 'r32' in STAGES[:STAGES.index(args.stage)+1]:
+            pos=r'\egastatement{4.5.1}{命题}'
+            if book.count(pos)!=1:raise ValueError(pos)
+            book=book.replace(pos,r'\vspace{0pt minus 2pt}'+pos)
         files=[]
         for key,src in [('single',collection(book,args.stage)),*split(book,args.stage)]:
             if args.only and key.split('-')[-1] not in args.only:continue
