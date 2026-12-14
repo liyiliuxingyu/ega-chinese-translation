@@ -1325,7 +1325,7 @@ suite spectrale régulière,正则谱序列,0 11.1.3,弱收敛且各处上闭链
 suite spectrale corégulière,余正则谱序列,0 11.1.3,弱收敛且各处上边界稳定，终项滤过余离散
 suite spectrale birégulière,双正则谱序列,0 11.1.3,同时正则且余正则
 suite spectrale dégénérée,退化谱序列,0 11.1.6,原著的定义与稳定性断言参看清单三 B 第 1 项
-complexe double,双复形,0 11.2.1,上下指标两套记法通过改变指标的符号相互转换
+complexe double,双复形,0 11.2.1,同义词。本册第 27 页原印用 bicomplexes。上下指标两套记法通过改变指标的符号相互转换
 objet des cocycles,上闭链对象,0 11.2.1,上标复形中从该项出发的微分的核
 objet des cobords,上边界对象,0 11.2.1,上标复形中进入该项的微分的像
 objet des cycles,闭链对象,0 11.2.1,下标复形中从该项出发的微分的核
@@ -1373,3 +1373,30 @@ géométriquement irréductible,几何不可约,IV 21.12.15,域扩张后仍不�
 stable par spécialisation,对特殊化稳定,IV 21.12.16,闭包方向
 stable par générisation,对一般化稳定,IV 21.12.16,在局部谱中检验
 faire éclater le point z,爆破点 z,IV 21.12.17,参看第二章第 8 节
+bicomplexe,双复形,0 11.3.1,两个微分可交换，亦见 0 11.2.1
+complexe simple défini par un bicomplexe,由双复形定义的单复形,0 11.3.1,各项按总次数取直和，第二微分带第一指标决定的符号
+multicomplexe,多重复形,0 11.3.1,用同类约定取单复形
+filtration canonique,典范滤过,0 11.3.2,此处分别按第一或第二指标截取
+suites spectrales d'un bicomplexe,双复形的谱序列,0 11.3.2,两个典范滤过给出的谱序列
+edge-homomorphisme,边缘同态,0 11.3.4,本条由零次上闭链复形嵌入总复形给出
+résolution droite,右解消,0 11.4.1,以对象到零次项的单态射为增广
+résolution cohomologique,上同调解消,0 11.4.1,右解消
+résolution gauche,左解消,0 11.4.1,以零次项到对象的满态射为增广
+résolution homologique,同调解消,0 11.4.1,左解消
+augmentation d'une résolution,解消的增广,0 11.4.1,被解消的对象与解消零次项之间的指定态射
+résolution finie,有限解消,0 11.4.1,充分大的指标所对应的项都为零
+résolution projective,投射解消,0 11.4.1,解消各项均投射
+résolution injective,内射解消,0 11.4.1,解消各项均内射
+résolution plate,平坦解消,0 11.4.1,解消各项均为平坦模
+résolution libre,自由解消,0 11.4.1,解消各项均为自由模
+complexe scindé,分裂复形,0 11.4.2,上闭链和上边界给出的两族短正合列皆分裂
+résolution de Cartan-Eilenberg droite,右 Cartan–Eilenberg 解消,0 11.4.2,各次项、上边界、上闭链和上同调同时得到右解消
+résolution de Cartan-Eilenberg injective,内射 Cartan–Eilenberg 解消,0 11.4.2,构成双复形的各项皆为内射对象
+foncteur covariant additif,协变加性函子,0 11.4.3,各态射群间的诱导映射可加
+foncteur dérivé,导出函子,0 11.4.3,本小节用内射解消定义右导出函子
+hypercohomologie,超上同调,0 11.4.3,函子作用于内射 Cartan–Eilenberg 解消后所得总复形的上同调
+suites spectrales d'hypercohomologie,超上同调谱序列,0 11.4.3,两个谱序列有共同终项
+bifoncteur covariant,协变双函子,0 11.4.6,本条另要求每个变元分别加性
+quadricomplexe,四重复形,0 11.4.6,两个解消的四个指标可按不同方式分组
+tricomplexe,三重复形,0 11.4.7,一个解消与另一个原复形给出三重指标
+multifoncteur covariant,协变多函子,0 11.4.7,固定内射对象后要求对余下变元正合
