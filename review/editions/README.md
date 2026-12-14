@@ -260,3 +260,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R56 第 0 章 7.1 至 7.2 的进制环
 
 单排用 `python review/editions/build.py r56`。[对照记录和数学复核](R56.md)。
+
+## R57 第二卷第 2 节开篇及 2.1 的分次环与分次模
+
+单排用 `python review/editions/build.py r57`。[对照记录和数学复核](R57.md)。
