@@ -292,3 +292,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R64 第三卷第一分册 4.3 的 Zariski 连通性定理
 
 单排用 `python review/editions/build.py r64`。[对照记录和数学复核](R64.md)。
+
+## R65 第一卷第 0 章 7.6 至 7.8
+
+单排用 `python review/editions/build.py r65`。[对照记录和数学复核](R65.md)。
