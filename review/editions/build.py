@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
 ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
-STAGES = ('r01',)
+STAGES = ('r01', 'r02')
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -35,6 +35,9 @@ def standalone(book, module, stage):
                         (key.startswith('para:1:') and re.search(
                         r'\\ega(?:par|statement)\{'+re.escape(key[7:])+r'\}',body))) else label
     body = re.sub(r'\\hyperlink\{([^{}]+)\}\{([^{}]*)\}', link, body)
+    def ref(m):
+        return m[0] if r'\label{'+m[1]+'}' in body else m[2]
+    body = re.sub(r'\\hyperref\[([^\]]+)\]\{([^{}]*)\}', ref, body)
     pre=book.split('% END preamble.tex')[0]
     return pre + r"""
 \hypersetup{pdftitle={代数几何基础·译校稿 """+stage.upper()+r"""}}

@@ -96,8 +96,8 @@
     "translation": "已对读指定项",
     "review": "仅核指定项",
     "math": "仅核相关项",
-    "evidence": "A01+A02+A04+A05+A08+R01",
-    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2 及 4.2.2、4.4.3、4.5.5 及 5.1.4、5.3.13。清单二 A I 6.4.2。确认 2.5.5、3.3.7 的作者改字"
+    "evidence": "A01+A02+A04+A05+A08+R01+R02",
+    "note": "清单二 A I 2.5.5、3.3.7、3.4.5、3.4.8、3.5.1、3.7.2 及 4.2.2、4.4.3、4.5.5 及 5.1.4、5.3.13。清单二 A I 6.4.2。确认 2.5.5、3.3.7 的作者改字。I 9.1.13 改字，两处 p 均无撇"
   },
   {
     "source": "EGAI.pdf",
@@ -2383,11 +2383,11 @@
     "source": "EGAI.pdf",
     "reader_page": 168,
     "printed_page": 169,
-    "translation": "已译指定段",
-    "review": "已复核指定段",
+    "translation": "已译",
+    "review": "已复核原图",
     "math": "人工复核",
-    "evidence": "A10",
-    "note": "8.3.2 续至末，作者留给读者的验证附译者补证，止于第 9 节前"
+    "evidence": "A10+R02",
+    "note": "8.3.2 续至末，作者留给读者的验证附译者补证，止于第 9 节前。第 9 节题至 9.1.3 陈述末，接 A10"
   },
   {
     "source": "EGAIV.2.pdf",
@@ -3668,5 +3668,35 @@
     "math": "仅核相关项",
     "evidence": "A11",
     "note": "9.4、9.5 相关段落与接缝核对"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 94,
+    "printed_page": 95,
+    "translation": "旧版有译稿",
+    "review": "仅核指定公式",
+    "math": "仅核相关项",
+    "evidence": "v97/single.tex+R02",
+    "note": "第 95 页仅核式 1.6.5.1 的印号与内容，余文待对读"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 169,
+    "printed_page": 170,
+    "translation": "已译",
+    "review": "已复核原图",
+    "math": "人工复核",
+    "evidence": "R02",
+    "note": "9.1.3 证明至 9.1.10 图前，含 9.1.9.1"
+  },
+  {
+    "source": "EGAI.pdf",
+    "reader_page": 170,
+    "printed_page": 171,
+    "translation": "已译指定段",
+    "review": "已复核指定段",
+    "math": "人工复核",
+    "evidence": "R02",
+    "note": "9.1.10 图至 9.1.13 后推广说明，9.2 起另计"
   }
 ]
