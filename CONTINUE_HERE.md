@@ -1,3 +1,7 @@
+# 主线接续
+
+先读 [R 系列接续说明](review/editions/README.md)、[最新检查点](review/CHECKPOINT.md)和[逐页表](review/pages.csv)。合订底稿仍保留第 97 版原件。下文记录当时的位置，后续进度以检查点为准。
+
 # 第97版接续说明
 
 当前目录为 `current/EGA_v97/`。下轮先读取最新 main、根接续说明和当前版 SOURCE_MAP.md、HANDOVER_STATE.json、PENDING_ISSUES.md，核对分支、PR、未发布实稿和 SHA256SUMS.txt。若有更新实稿，先恢复并比对。

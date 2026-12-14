@@ -1,0 +1,102 @@
+"""Regenerate a checked edition from main without touching archived editions."""
+import argparse
+import hashlib
+import importlib
+import json
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parents[1] / 'current/EGA_v97/single.tex'
+ORIGINAL = 'a04133e9a28328648e6af376bda158a4848adf94d15b1373a8bd3763bf7ff0e6'
+STAGES = ('r01',)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def assemble(stage, base=BASE):
+    data = base.read_bytes()
+    if digest(data) != ORIGINAL:
+        raise ValueError('底稿校验失败，请核实第97版，不覆盖任何旧稿')
+    book = data.decode('utf-8')
+    for name in STAGES[:STAGES.index(stage)+1]:
+        module = importlib.import_module(name)
+        book = module.revise(book)
+    return book, module
+
+def standalone(book, module, stage):
+    body = module.reader(book)
+    def link(m):
+        key, label = m.groups()
+        return m[0] if ('\\hypertarget{'+key+'}' in body or
+                        (key.startswith('para:1:') and re.search(
+                        r'\\ega(?:par|statement)\{'+re.escape(key[7:])+r'\}',body))) else label
+    body = re.sub(r'\\hyperlink\{([^{}]+)\}\{([^{}]*)\}', link, body)
+    pre=book.split('% END preamble.tex')[0]
+    return pre + r"""
+\hypersetup{pdftitle={代数几何基础·译校稿 """+stage.upper()+r"""}}
+\begin{document}
+""" + body + '\n\\end{document}\n'
+
+def compile_tex(target, passes=3):
+    target=target.resolve()
+    with tempfile.TemporaryDirectory(dir=target.parent) as root:
+        scratch=Path(root)
+        shutil.copyfile(target,scratch/target.name)
+        counts=[]
+        for i in range(passes):
+            run=subprocess.run(['xelatex','-no-shell-escape','-halt-on-error',
+                '-interaction=nonstopmode','-file-line-error',target.name],
+                cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            log=run.stdout.decode('utf-8','replace')
+            info=re.search(r'Output written on .*?\((\d+) pages?',log)
+            if run.returncode or not info:
+                raise RuntimeError(log[-2400:])
+            counts.append(int(info[1]))
+        log=(scratch/(target.stem+'.log')).read_text('utf-8',errors='replace')
+        counts_by_warning={name:len(re.findall(pat,log,re.I)) for name,pat in {
+            'overfull':r'Overfull \\[hv]box','missing':r'Missing character:',
+            'unresolved':r'undefined references|Reference .+ undefined|has been referenced but does not exist|undefined citations',
+            'duplicate':r'multiply defined|same identifier|duplicate destination',
+            'rerun':r'Rerun to get|Label\(s\) may have changed',
+            'underfull':r'Underfull \\[hv]box','font':r'LaTeX Font Warning'}.items()}
+        out=target.with_suffix('.pdf')
+        if any(counts_by_warning[k] for k in ('overfull','missing','unresolved','duplicate','rerun')) or len(set(counts[-2:]))>1:
+            out.with_suffix('.diagnostic.txt').write_text(log,encoding='utf-8')
+            raise ValueError((counts,counts_by_warning))
+        shutil.copyfile(scratch/out.name,out)
+    return dict(pages=counts, warnings=counts_by_warning,tex_sha256=digest(target.read_bytes()),
+                pdf_sha256=digest(out.read_bytes()))
+
+def main():
+    cli=argparse.ArgumentParser()
+    cli.add_argument('stage', choices=STAGES, default=STAGES[-1],nargs='?')
+    cli.add_argument('--out',type=Path, default=Path('build'))
+    cli.add_argument('--base',type=Path,default=BASE)
+    cli.add_argument('--tex-only',action='store_true')
+    cli.add_argument('--book',action='store_true')
+    args=cli.parse_args()
+    folder=args.out/args.stage
+    folder.mkdir(parents=True,exist_ok=True)
+    book,module=assemble(args.stage,args.base)
+    if args.book:
+        title='代数几何基础·中文译校工作稿 '+args.stage.upper()
+        src=book.replace(r'\begin{document}',r'\hypersetup{pdftitle={'+title+r'}}'+'\n'+
+            r'\title{代数几何基础\\中文译校工作稿\\[1em]\large 第九十七版接续校本 '+args.stage.upper()+'}\n'+r'\begin{document}',1)
+        path=folder/'single.tex'
+    else:
+        src=standalone(book,module,args.stage)
+        path=folder/(args.stage+'.tex')
+    if path.resolve()==args.base.resolve():
+        raise ValueError('不能覆盖底稿')
+    path.write_bytes(src.encode('utf-8'))
+    if not args.tex_only:
+        audit=compile_tex(path)
+        path.with_suffix('.json').write_text(json.dumps(audit,indent=2)+'\n',encoding='utf-8')
+        print(audit)
+
+if __name__=='__main__':
+    main()

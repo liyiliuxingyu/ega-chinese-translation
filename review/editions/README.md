@@ -1,0 +1,24 @@
+# 从主分支恢复的译校稿
+
+按首次接续时的主线 [8637af2](https://github.com/liyiliuxingyu/ega-chinese-translation/commit/8637af2f71627db77588113e35f418c324b66855) 建立独立系列 R。第 97 版合订源码是可重建底稿。A01–A11 保存了逐页核查范围，未随附相应单行本的源码。R 系列保留这些记录，只计实际新核的范围。没有把第 98、99 版当作已恢复的实稿。
+
+从 5 个远端分支、13 个标签、两个拉取请求引用检查了 119 个可达提交的变更路径。未并入主线的 a244e48 保存第四章第 11 和 12 节的旧稿。13 个公开发行版截至 v28。88 个历史 ZIP 共 4,137 个成员，通过 CRC 检查，目录未见第 98、99 版。未递归解包嵌套压缩文件。第 97 版校验表 24 项相符。13 件底本共 230,989,742 字节，均与原件清单相符。
+
+## 重建方法
+
+在仓库根目录用 Python 3.10 以上版本和 XeLaTeX 运行下列命令。默认按 ctexbook 排版，需安装中文字体、amsmath、mathtools、mathrsfs、tikz-cd、footmisc、bookmark、adjustbox 等包。完整 TeX Live 可提供这些依赖。脚本不改归档稿。正文以第 97 版 SHA-256 为准，遇到底稿变更会报错退出。
+
+```sh
+python review/editions/build.py r01
+python review/editions/build.py r01 --book --tex-only
+python review/ledger.py
+python review/check_sources.py
+```
+
+首条生成单行本、可编辑源码与检查数据。第二条生成合订工作稿源码，去掉 `--tex-only` 可编译全稿。产物在 `build/r01`，可加 `--out` 改目录。默认三遍编译，检查缺字、越界、未定义引用和页数稳定性。脚本会报告排版警告，不能代替逐页对读。若 TeX 更新后旧格式与内核不匹配，可在空白临时目录执行 `xetex -ini -jobname=xelatex -progname=xelatex -halt-on-error "*xelatex.ini"`，把该目录置于当前会话的 TEXFORMATS 搜索路径最前并保留默认路径。
+
+## R01 第一卷第 104 至 111 页
+
+[逐页校记与补证](R01.md) · [校订程序](r01.py) · [全书逐页表](../pages.csv)
+
+单行本从（2.5.3）至（3.3.15），第 111 页余文另计。合订稿从（3.2.8）后跳至卷末增补，单行本在该处排入增补。该增补不重复计数。三遍各 10 页，46 个内部链接目标有效。末遍无缺字、越界或未定义引用，有 1 次盒子松散和 3 条字体提示。人工检查图、正文与脚注后将一处落单的增补标题与其条文同排。
