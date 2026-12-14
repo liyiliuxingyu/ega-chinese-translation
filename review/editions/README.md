@@ -316,3 +316,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R70 第二卷 2.5 分次模的相伴层
 
 单排用 `python review/editions/build.py r70`。[对照记录和数学复核](R70.md)。
+
+## R71 第四章 21.9 一维预概形上的除子
+
+单排用 `python review/editions/build.py r71`。[对照记录和数学复核](R71.md)。
