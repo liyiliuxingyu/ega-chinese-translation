@@ -139,6 +139,12 @@ def paginate(book,stage):
         pos=r'\egastatement{4.5.1}{命题}'
         if book.count(pos)!=1:raise ValueError(pos)
         book=book.replace(pos,r'\vspace{0pt minus 2pt}'+pos)
+    # The last display of IV (16.6.1) exceeded the page by 1.0208 pt
+    # in both the combined and the fourth volume. Keep the natural gap.
+    if 'r221' in STAGES[:STAGES.index(stage)+1]:
+        pos=r'\subsection{\texorpdfstring{$p$}{p} 次微分层与外微分}'
+        if book.count(pos)!=1:raise ValueError(pos)
+        book=book.replace(pos,r'\vspace{0pt minus 2pt}'+'\n'+pos)
     return book
 
 def main():
