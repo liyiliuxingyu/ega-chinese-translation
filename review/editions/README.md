@@ -1298,3 +1298,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R315 第四章第一分册第零章 20.1 导子
 
 单排用 `python review/editions/build.py r315`。[对照记录和数学复核](R315.md)。
+
+## R316 第二章 8.1 爆破的构造
+
+单排用 `python review/editions/build.py r316`。[对照记录和数学复核](R316.md)。
