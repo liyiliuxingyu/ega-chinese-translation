@@ -2350,3 +2350,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R578 第五章预备笔记函数的奇异与超奇异零点
 
 单排用 `python review/editions/build.py r578`。[对照记录和数学复核](R578.md)。
+
+## R579 第四章第一分册正文（1.8.1）至（1.8.5.1）Chevalley 定理
+
+单排用 `python review/editions/build.py r579`。[对照记录和数学复核](R579.md)。
