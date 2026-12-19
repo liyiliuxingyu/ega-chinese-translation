@@ -14,4 +14,37 @@ def adjust(src):
         if src.count(old)!=1:
             raise ValueError(old)
         src=src.replace(old,new)
+    return _line_breaks(src)
+
+
+def _line_breaks(src):
+    # Keep earlier stages reproducible. These changes act after all text edits.
+    if r'\hypertarget{orig:IV4:101}{}' not in src:
+        return src
+    def single(old, new):
+        nonlocal src
+        if src.count(old) > 1:
+            raise ValueError(old)
+        src=src.replace(old,new)
+    single(r'\footnote{译者补证。在（\hyperlink{new:0-IV:18.4.1}{18.4.1}）所说明的左右',
+           r'\footnote{\raggedright 译者补证。在（\hyperlink{new:0-IV:18.4.1}{18.4.1}）所说明的左右')
+    single(r"$(X_{(S')})_{(S'')}=X_{(S'')}$，或",
+           r"$(X_{(S')})_{(S'')}\allowbreak =X_{(S'')}$，或")
+    single(r'$X(Z)_T,Y(Z)_T,S(Z)_T$，即归结',
+           r'$X(Z)_T,\allowbreak Y(Z)_T,\allowbreak S(Z)_T$，即归结')
+    single(r'在一点处为 Cohen--Macaulay 的 $\OO_X$-模、Cohen--Macaulay $\OO_X$-模 &',
+           r'\raggedright 在一点处为 \mbox{Cohen--Macaulay} 的 $\OO_X$-模、\mbox{Cohen--Macaulay} $\OO_X$-模 &')
+    title='光滑态射、非分歧态射与平展态射的局部刻画及无穷小刻画'
+    single(r'\subsection{'+title+r'}\label{toc:iv4:29}',
+           r'\subsection['+title+r']{'+title.replace('的局部',r'的\\局部')+r'}\label{toc:iv4:29}')
+    for prefix in (r'\notationitem{$K^{i,\bullet},\allowbreak\ K^{\bullet,j},',
+                   r"\textit{Alexandre Grothendieck's EGA V. Translation and Editing"):
+        lines=[line for line in src.splitlines() if line.startswith(prefix)]
+        if len(lines)==1:
+            line=lines[0]
+            printed=line
+            if prefix.startswith(r'\notationitem'):
+                printed=printed.replace(r',\allowbreak\ Z_{\mathrm I}^p(K^{\bullet,j})',
+                                        r',$\newline $Z_{\mathrm I}^p(K^{\bullet,j})')
+            single(line,r'{\raggedright '+printed+r'\par}')
     return src
