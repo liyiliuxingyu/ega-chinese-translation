@@ -151,6 +151,33 @@ def paginate(book,stage):
         pos=r'\egap{18.8.8.1}'
         if book.count(pos)!=1:raise ValueError(pos)
         book=book.replace(pos,r'\Needspace{8\baselineskip}'+'\n'+pos)
+    if 'r576' in STAGES[:STAGES.index(stage)+1]:
+        # Let short pages leave white space at the foot rather than stretch
+        # the spaces around formulas. Keep the class's fonts and text block.
+        book=book.replace('% END preamble.tex',
+                          r'\AtBeginDocument{\raggedbottom}'+'\n% END preamble.tex',1)
+        heading='对固有态射的应用　III．Euler--Poincaré 特征数与 Hilbert 多项式的不变性'
+        book=book.replace(r'\subsection{'+heading+'}',
+                          r'\subsection['+heading+']{'+heading.replace('　III',r'\\III')+'}')
+        table='下列页码均为第三分册原印页码。\n'+r'\begin{longtable}{@{}p{.105\linewidth}p{.69\linewidth}r@{}}'
+        book=book.replace(table,table.replace('.105','.12').replace('.69','.675'))
+        # Local right-margin stretch accommodates long indivisible math text.
+        for prefix in [r'也交换。由 $g_1=g_2$',r'这时各 $A(U)$-模 $\bTor_n',
+                       r'然而，\(\Spec(\OO_{X,x})\) 的开集只有',
+                       r'特别地，当 $(U_\lambda)$ 是点 $z\in X$ 的各开邻域所成的族时',
+                       r'其中 $1/(uv)$ 给出非零类。若不然，通分即得']:
+            if prefix not in book:
+                continue
+            if book.count(prefix)!=1:raise ValueError(prefix)
+            i=book.index(prefix)
+            j=book.index('\n\n',i)
+            book=(book[:i]+r'\begingroup\rightskip=0pt plus 1.6em\relax '+
+                  book[i:j]+r'\par\endgroup'+book[j:])
+        for marker in [r'\footnote{\textbf{作者后出勘误。}（《勘误与增补》清单三B\hyperlink{err3b:48}',
+                       r'\transnote{此处照录清单的两个改向',
+                       r'\cmt{V20-EXT004}{本段及下文沿用原稿的像维数简记']:
+            i=marker.rindex('{')+1 if marker.startswith(r'\cmt') else marker.index('{')+1
+            book=book.replace(marker,marker[:i]+r'\raggedright '+marker[i:])
     return book
 
 def main():
