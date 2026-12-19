@@ -178,6 +178,11 @@ def paginate(book,stage):
                        r'\cmt{V20-EXT004}{本段及下文沿用原稿的像维数简记']:
             i=marker.rindex('{')+1 if marker.startswith(r'\cmt') else marker.index('{')+1
             book=book.replace(marker,marker[:i]+r'\raggedright '+marker[i:])
+    if 'r608' in STAGES[:STAGES.index(stage)+1]:
+        # Match the other archive notices. Long URLs otherwise leave loose lines.
+        entry=r"\begin{quote}\small"+"\n© Publications mathématiques de l'I.H.É.S., 1961,"
+        if book.count(entry)!=1:raise ValueError(entry)
+        book=book.replace(entry,entry.replace(r'\small',r'\small\raggedright'))
     return book
 
 def main():
