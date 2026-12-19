@@ -145,6 +145,12 @@ def paginate(book,stage):
         pos=r'\subsection{\texorpdfstring{$p$}{p} 次微分层与外微分}'
         if book.count(pos)!=1:raise ValueError(pos)
         book=book.replace(pos,r'\vspace{0pt minus 2pt}'+'\n'+pos)
+    # Keep IV (18.8.8.1) and its translator's note together. In R448
+    # the first line of the note exceeded the page by 0.7727 pt.
+    if 'r448' in STAGES[:STAGES.index(stage)+1]:
+        pos=r'\egap{18.8.8.1}'
+        if book.count(pos)!=1:raise ValueError(pos)
+        book=book.replace(pos,r'\Needspace{8\baselineskip}'+'\n'+pos)
     return book
 
 def main():
