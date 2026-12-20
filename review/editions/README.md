@@ -2698,3 +2698,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R665 第五章预备笔记　参数射影丛的唯一性与下降
 
 单排用 `python review/editions/build.py r665`。[对照记录和数学复核](R665.md)。
+
+## R666 第四章第三分册（15.4.1）至（15.4.3）Cohen–Macaulay 态射的补充
+
+单排用 `python review/editions/build.py r666`。[对照记录和数学复核](R666.md)。
