@@ -3122,3 +3122,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R771 V-H 任意余维的截面与塞尔条件
 
 单排用 `python review/editions/build.py r771`。[对照记录和数学复核](R771.md)。
+
+## R772 第四章第三分册第 14 节导言 普遍开态射及其纤维
+
+单排用 `python review/editions/build.py r772`。[对照记录和数学复核](R772.md)。
