@@ -43,6 +43,13 @@ def _line_breaks(src):
         single(anchor,anchor+r'\markboth{第四章第三分册}{第四章第三分册}')
         line=r'具体地，仍用上文多项式基变换后的记号'
         single(line,r'\enlargethispage{1.5pt}'+line)
+        if '% begin r832' in src:
+            # The new paragraph now says 换底. Keep the footnote rule inside the page.
+            line='具体地，仍用上文多项式换底后的记号'
+            single(line,r'\enlargethispage{1pt}'+line)
+            # A break at the link start left a PDF annotation open across a footnote.
+            ref=r'引理 \hyperlink{new:V-S:8.1}{8.1}'
+            single('依'+ref+' 末尾的任意次数版本',r'依\mbox{'+ref+'} 末尾的任意次数版本')
     title='光滑态射、非分歧态射与平展态射的局部刻画及无穷小刻画'
     single(r'\subsection{'+title+r'}\label{toc:iv4:29}',
            r'\subsection['+title+r']{'+title.replace('的局部',r'的\\局部')+r'}\label{toc:iv4:29}')
