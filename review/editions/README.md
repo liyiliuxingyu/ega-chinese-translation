@@ -3534,3 +3534,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R874 第二卷书末、清单一的带号式和目录定位
 
 单排用 `python review/editions/build.py r874`。[对照记录和数学复核](R874.md)。
+
+## R875 V-H 锥投影的微分性质及三幅交换图
+
+单排用 `python review/editions/build.py r875`。[对照记录和数学复核](R875.md)。
