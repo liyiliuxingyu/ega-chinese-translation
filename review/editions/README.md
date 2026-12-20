@@ -3246,3 +3246,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R802 第五章奇异零点篇　两种英本及判别式的扭曲
 
 单排用 `python review/editions/build.py r802`。[对照记录和数学复核](R802.md)。
+
+## R803 V-H 锥投影的构造与关联族
+
+单排用 `python review/editions/build.py r803`。[对照记录和数学复核](R803.md)。
