@@ -3530,3 +3530,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R873 第四章第一分册　Cohen–Macaulay 模与参数系的各前段
 
 单排用 `python review/editions/build.py r873`。[对照记录和数学复核](R873.md)。
+
+## R874 第二卷书末、清单一的带号式和目录定位
+
+单排用 `python review/editions/build.py r874`。[对照记录和数学复核](R874.md)。
