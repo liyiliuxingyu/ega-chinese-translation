@@ -1,5 +1,11 @@
 # 逐页译校登记
 
+[仓库首页与各卷下载](https://github.com/liyiliuxingyu/ega-chinese-translation) · [最新检查点](CHECKPOINT.md) · [校记索引](editions/INDEX.md) · [未决问题](editions/QUESTIONS.md)
+
+[主表](pages.csv)覆盖 13 件底本的 2,174 个文件页。译文、原图对照、数学复核和证据分别记录。同一底本的续查可能只涉及一处，详细范围见对应的校记。馆藏补页和重扫页另计入[馆稿对照表](editions/montpellier.csv)。合订稿排印页数不用于换算进度。
+
+## 首轮清点记录
+
 [逐页表](pages.csv) 每行以底本文件名和从 1 起算的文件页定位。页数取自[第 90 版清单](../current/EGA_v90/CORPUS.json)，13 件共 2,174 个文件页，含异本与重叠材料。原印页只在有定位依据时填写。表中 vNN 指 current/EGA_vNN。
 
 译文、对照与数学复核分栏。待核表示尚未在本表建立页级证据，可能已有译稿。旧版回校只表示有旧版记录，接缝页须联读所列版本。第一卷第 98、99 版的交接信息暂作定位参考。本表不据合订本页数推算译校覆盖率。
