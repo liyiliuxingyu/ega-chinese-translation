@@ -1,0 +1,80 @@
+[
+  {
+    "anchor": "第 72 注。\\textit{sauf erreur}。",
+    "length": 28,
+    "source": "567d3845b09c1c8bee90ba5f1047ffad51c3f8f7799c9d43c1988a1d636c4515",
+    "target": "f25f89b63a241e0f5250cb18dc1d4504f7d9752d745c9edb67dfd5adeb6a2c36",
+    "edits": [
+      [
+        0,
+        28,
+        "合订英稿第 78 页第 72 注。\\textit{sauf erreur}（如果我没记错的话）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 73 注。原注印作 \\textit{taut desuite}，所指为 \\textit{tout de suite}。",
+    "length": 61,
+    "source": "a1f34b481ad3d107250d935e1100c5fdce163a4c84c5f5a62f5ab70dc2b146d1",
+    "target": "04c44cd8591bec5e650bbcb5e417d118c8b907b01015f7b2b9182eebca2a3a33",
+    "edits": [
+      [
+        0,
+        61,
+        "合订英稿第 78 页第 73 注。原注印作 \\textit{taut desuite}，所指为 \\textit{tout de suite}（随即）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "此处术语同前一目，前版另译“校正判别式”。",
+    "length": 21,
+    "source": "9ca8e0adef9d618ba6cfece9272d1eb733ea3ef0bc62722a09dd495b6560fe79",
+    "target": "14a0639296938c6e5ea0e9f08af272ccfcb4222be3a14d4a9ae00017b67f6a19",
+    "edits": [
+      [
+        0,
+        21,
+        "合订英稿第 80 页先后采用 \\emph{adjusted}、\\emph{corrected}、\\emph{modified}，并在（16.7）并列前两词。三者都译为“修正”，同前一目。前版另译“校正判别式”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "现在可以陈述本目的主要结果了。",
+    "length": 15,
+    "source": "db0a5edc22b20d1d25567e2b1ed58fb022529ec5fe9ab8a02e942831066757ce",
+    "target": "7d385145c57f986a3b3a531d6e077cf69de0c429cdcc781c1dcafd878d98b8fc",
+    "edits": [
+      [
+        0,
+        15,
+        "\\noindent\\textbf{原文续。}现在可以陈述本目的主要结果了。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 25 号稿第 178 页这两处均可辨为 $\\oplus$，a）的外圈有重笔。",
+    "length": 40,
+    "source": "a832fba6c0ba66c3fe2e9119b49dddaed33109a38b94b687885963e98e153a46",
+    "target": "79d098081bf4c266b1b13943356626df80cb6b9a18f76a614392e50d5e590505",
+    "edits": [
+      [
+        0,
+        40,
+        "第 25 号稿第 178 页这两处均可辨为 $\\oplus$，a）的外圈有重笔。原稿把（16.7）定义中的判别式称为 \\emph{corrigé}，在同页定理（16.9）（ii）又作 \\emph{modifié}。"
+      ]
+    ]
+  },
+  {
+    "anchor": "若 $S$ 为局部概形，闭点的开邻域就是全体。于是对闭点作这些构造，所得覆盖的复合为有限、忠实平坦且有限表示的态射，故得（iii bis）的加强形式。",
+    "length": 75,
+    "source": "957d15ad4f3bb3f663a8bfbdb34bfa28361c15bf9e17d2da9549c41323ca0949",
+    "target": "4fb55d869f90683c421c8681bd436726026a0cd366d49f1c54ffb531998c6798",
+    "edits": [
+      [
+        0,
+        75,
+        "若 $S$ 为局部概形，闭点的开邻域就是全体。于是对闭点作这些构造，所得覆盖的复合为有限、忠实平坦且有限表示的态射，故得（iii bis）的加强形式。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{译者补例（三元型与非约化底）。}\n取 $Q=aX^2+bY^2+cZ^2+pYZ+qZX+rXY$。在整系数多项式环中展开，得到\n\\[\n \\widetilde d(Q)=\\frac12\n \\begin{vmatrix}\n  2a&r&q\\\\ r&2b&p\\\\ q&p&2c\n \\end{vmatrix}\n =4abc+pqr-ap^2-bq^2-cr^2.\n\\]\n故在特征 $2$ 的任意环上，$\\widetilde d(Q)=Q(p,q,r)$。这一步先在整数上约去因子，\n保留了仅凭极化矩阵的行列式所不能恢复的资料。\n\n取特征 $2$ 的域 $k$，置 $A=k[\\varepsilon]/(\\varepsilon^2)$。考虑\n\\[\n Q_0=XY+Z^2,\\qquad Q_1=XY+(1+\\varepsilon)Z^2.\n\\]\n这两个型的极化相同，在唯一的剩余域上也相同。由上式，修正判别式分别为 $1$ 和 $1+\\varepsilon$，\n故两个型都光滑。它们在 $A$ 上却不同构。否则，由（\\hyperlink{new:V-Q:16.6}{16.6}）的变换律，\n$1+\\varepsilon$ 是一个单位的平方，然而 $(s+t\\varepsilon)^2=s^2$。\n甚至在任何非空平展覆盖上它们也不能同构。事实上，在这样的一个非空仿射开集 $\\Spec B$ 上，\n$B/\\varepsilon B$ 平展于 $k$，因而约化。若 $u^2=1+\\varepsilon$，则 $u$ 模 $\\varepsilon$ 等于 $1$，\n于是 $u^2=1$，这与 $A\\to B$ 忠实平坦相矛盾。\n反之，有限自由二次代数 $A[T]/(T^2-1-\\varepsilon)$ 中，$T$ 是单位，\n代入 $Z\\mapsto TZ$ 即把 $Q_0$ 变成 $Q_1$。这给出（\\hyperlink{new:V-Q:16.14}{16.14}）中所需的平坦覆盖。"
+      ]
+    ]
+  }
+]
