@@ -3266,3 +3266,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R807 V-H 泛锥投影的纤维与相对 Cohen–Macaulay 性
 
 单排用 `python review/editions/build.py r807`。[对照记录和数学复核](R807.md)。
+
+## R808 第四章第三分册14.3.5–7 局部有限闭覆盖与离散赋值环判据
+
+单排用 `python review/editions/build.py r808`。[对照记录和数学复核](R808.md)。
