@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
-from build import assemble, digest, STAGES
+from build import assemble, digest, STAGES, check_tex_end
 from layout import adjust
 
 NAMES = {'I':'第一卷', 'II':'第二卷', 'III':'第三卷', 'IV':'第四卷', 'V':'第五卷预备笔记（残稿）'}
@@ -115,6 +115,7 @@ def typeset(tex,env):
         if i>=3 and counts[-2]==counts[-1] and not re.search(
                 r'Rerun to get|Label\(s\) may have changed|Rerun LaTeX',log,re.I):
             break
+    check_tex_end(log)
     convert=folder/'convert.txt'
     run(['xdvipdfmx','-o',base+'.pdf',base+'.xdv'],folder,convert,env)
     checks={key:len(re.findall(pat,log,re.I)) for key,pat in {

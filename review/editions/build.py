@@ -45,6 +45,13 @@ def standalone(book, module, stage):
 \begin{document}
 """ + body + '\n\\end{document}\n'
 
+def check_tex_end(log):
+    # XeTeX can return zero and write a PDF with an open group or conditional.
+    bad=re.search(r'end occurred (?:inside a group|when\b)[^\n]*',log,re.I)
+    if bad:
+        raise ValueError('TeX 分组或条件未闭合。'+bad[0])
+
+
 def compile_tex(target, passes=3):
     target=target.resolve()
     with tempfile.TemporaryDirectory(dir=target.parent) as root:
@@ -64,6 +71,7 @@ def compile_tex(target, passes=3):
                     r'Rerun to get|Label\(s\) may have changed|Rerun LaTeX',log,re.I):
                 break
         log=(scratch/(target.stem+'.log')).read_text('utf-8',errors='replace')
+        check_tex_end(log)
         counts_by_warning={name:len(re.findall(pat,log,re.I)) for name,pat in {
             'overfull':r'Overfull \\[hv]box','missing':r'Missing character:',
             'unresolved':r'undefined references|Reference .+ undefined|has been referenced but does not exist|undefined citations',
