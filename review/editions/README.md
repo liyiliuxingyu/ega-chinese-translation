@@ -3046,3 +3046,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R752 第四章第三分册13.3.1 条件 b）和底的两个条件
 
 单排用 `python review/editions/build.py r752`。[对照记录和数学复核](R752.md)。
+
+## R753 第五章预备笔记　第 5 目的旧表与 Seidenberg 定理
+
+单排用 `python review/editions/build.py r753`。[对照记录和数学复核](R753.md)。
