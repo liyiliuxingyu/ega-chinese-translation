@@ -1,0 +1,7 @@
+[{"anchor":"\\subsection{正则环的上同调理论}\\hypertarget{heading:0:17.3}{}\n\\src{\\hyperlink{orig:IV.1:46}{46}、\\hyperlink{or","length":16318,"source":"545521a6418f1f0868ef86d26b8246bb57d995ea58563368e4925503cd106430","target":"9537aa28b5011620faa274e8b1d0fe4551680dfb08a9620cd57b61c299d9c92e","edits":[[9698,9698,"par\\medskip\\noindent\\textbf{译者补证（把三个不等式中的差分别算出）。}\n沿用（\\hyperlink{new:0-IV:17.3.3}{17.3.3}）的记号，置 $C=B/\\mm B$。对诺特局部环 $(R,\\mathfrak r,\\kappa)$，记\n\\[\n e(R)=\\dim_{\\kappa}(\\mathfrak r/\\mathfrak r^2),\\qquad\n c(R)=e(R)-\\dim R .\n\\]\n不要求 $A,B$ 正则，也不要求同态平坦，就有\n\\[\n c(B)+\\dim_{k'}\\ker\\psi\n =c(A)+c(C)+\\bigl(\\dim A+\\dim C-\\dim B\\bigr).\n\\]\n事实上，$\\operatorname{Coker}\\psi$ 是 $C$ 的余切空间，故\n$e(C)=e(B)-e(A)+\\dim_{k'}\\ker\\psi$。移项即得所写的等式。右端三项由（\\hyperref[eq:0-IV:17.3.3.4]{17.3.3.4}）、（\\hyperref[eq:0-IV:17.3.3.5]{17.3.3.5}）、（\\hyperref[eq:0-IV:17.3.3.3]{17.3.3.3}）均非负。故当 $B$ 正则时，$\\psi$ 为单射恰好使这三项同时为零。以下各例中 $B$ 都正则，$\\ker\\psi$ 都是一维的，右端非零的那一项却各不相同。\n\n\\noindent（1）取 $A=K[[t,u]]/(u^2)$，$B=A/(u)=K[[t]]$（$K$ 为域）。这里 $u$ 的类在 $\\mm/\\mm^2$ 中非零且生成核。$A$ 模去幂零理想 $(u)$ 后维数不变，故 $c(A)=1$，而 $C=K$，维数等式成立。\n\n\\noindent（2）取 $K[[x]]\\to K[[t]]$，$x\\mapsto t^2$。把级数按奇偶次幂分开可见 $B$ 在 $A$ 上自由，基为 $1,t$。此时 $C=K[[t]]/(t^2)$，$c(C)=1$，维数等式仍成立。\n\n\\noindent（3）取 $K[[t,u]]\\to K[[t]]$，令 $u\\mapsto0$、$t\\mapsto t$。此时 $A$ 和 $C=K$ 都正则，然而 $\\dim A+\\dim C-\\dim B=1$。\n\n\\"],
+[13859,13860,""],
+[13996,13997,""],
+[14448,14449,""],
+[14483,14484,""],
+[14542,14543,""],
+[14691,14701,"雅各布森"]]}]
