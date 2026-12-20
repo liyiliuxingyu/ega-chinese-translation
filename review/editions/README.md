@@ -3426,3 +3426,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R847 V-H Grassmann 概形的包含判据与英译打字稿末页
 
 单排用 `python review/editions/build.py r847`。[对照记录和数学复核](R847.md)。
+
+## R848 第四章第三分册14.4.8–9 有限换底、正规化与普遍开性的下降
+
+单排用 `python review/editions/build.py r848`。[对照记录和数学复核](R848.md)。
