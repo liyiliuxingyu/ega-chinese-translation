@@ -3570,3 +3570,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R883 超平面截面与锥投影的异本页标及合篇校样
 
 单排用 `python review/editions/build.py r883`。[对照记录和数学复核](R883.md)。
+
+## R884 第二章（8.10.7）Grauert 判别准则与正次幂的分裂
+
+单排用 `python review/editions/build.py r884`。[对照记录和数学复核](R884.md)。
