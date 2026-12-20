@@ -3134,3 +3134,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R774 第五章射影丛篇　提要、手改标题与次数
 
 单排用 `python review/editions/build.py r774`。[对照记录和数学复核](R774.md)。
+
+## R775 V-H 奇异零点与交维数过滤
+
+单排用 `python review/editions/build.py r775`。[对照记录和数学复核](R775.md)。
