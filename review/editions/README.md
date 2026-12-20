@@ -2702,3 +2702,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R666 第四章第三分册（15.4.1）至（15.4.3）Cohen–Macaulay 态射的补充
 
 单排用 `python review/editions/build.py r666`。[对照记录和数学复核](R666.md)。
+
+## R667 V-H 有限平展多截面与射影性
+
+单排用 `python review/editions/build.py r667`。[对照记录和数学复核](R667.md)。
