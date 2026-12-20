@@ -3050,3 +3050,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R753 第五章预备笔记　第 5 目的旧表与 Seidenberg 定理
 
 单排用 `python review/editions/build.py r753`。[对照记录和数学复核](R753.md)。
+
+## R754 第五章二次型附录　齐性空间态射的边批与卷末校字
+
+单排用 `python review/editions/build.py r754`。[对照记录和数学复核](R754.md)。
