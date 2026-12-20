@@ -3090,3 +3090,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R763 V-H 向量丛截面的正则性与 Seidenberg 型结论
 
 单排用 `python review/editions/build.py r763`。[对照记录和数学复核](R763.md)。
+
+## R764 第四章第三分册13.3.7–8 纤维余维数及平坦换底
+
+单排用 `python review/editions/build.py r764`。[对照记录和数学复核](R764.md)。
