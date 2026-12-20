@@ -3598,3 +3598,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R890 第四章第四分册微分不变量的函子性及正合列
 
 单排用 `python review/editions/build.py r890`。[对照记录和数学复核](R890.md)。
+
+## R891 从曲线束的二次分歧到 Grassmann 函子
+
+单排用 `python review/editions/build.py r891`。[对照记录和数学复核](R891.md)。
