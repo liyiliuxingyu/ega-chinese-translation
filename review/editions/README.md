@@ -2606,3 +2606,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R642 第五章预备笔记射影丛上的有效相对除子
 
 单排用 `python review/editions/build.py r642`。[对照记录和数学复核](R642.md)。
+
+## R643 V-H 连通性判据、（4.4）的作者订正与 Seidenberg 型定理开头
+
+单排用 `python review/editions/build.py r643`。[对照记录和数学复核](R643.md)。
