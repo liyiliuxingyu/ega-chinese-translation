@@ -3670,3 +3670,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R908 第一卷原印第 104 至 155 页与第 3 至 7 节目录定位
 
 单排用 `python review/editions/build.py r908`。[对照记录和数学复核](R908.md)。
+
+## R909 第四章第一分册　形式光滑代数与 Cohen 环的引言
+
+单排用 `python review/editions/build.py r909`。[对照记录和数学复核](R909.md)。
