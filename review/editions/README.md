@@ -3262,3 +3262,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R806 第五章奇异零点篇　增广与初等奇点的几个判据
 
 单排用 `python review/editions/build.py r806`。[对照记录和数学复核](R806.md)。
+
+## R807 V-H 泛锥投影的纤维与相对 Cohen–Macaulay 性
+
+单排用 `python review/editions/build.py r807`。[对照记录和数学复核](R807.md)。
