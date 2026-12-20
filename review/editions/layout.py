@@ -10,6 +10,9 @@ def adjust(src):
         (r'据此订正。}左侧竖直箭头来自典范同态',r'据此订正。}左侧竖直箭头来自\allowbreak 典范同态'),
         (r'\subsection{预概形的射影极限上的有限表示预概形}',r'\subsection{预概形的射影极限上的有限表示预概形}\enlargethispage{1pt}')
     ]
+    # Since R832 the image of the local spectrum is a displayed formula.
+    if '% begin r832' in src:
+        del changes[1]
     for old,new in changes:
         if src.count(old)!=1:
             raise ValueError(old)
