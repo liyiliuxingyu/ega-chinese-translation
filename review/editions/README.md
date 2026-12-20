@@ -3010,3 +3010,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R743 V-H Grassmann 概形、Plücker 闭浸入与标准开集
 
 单排用 `python review/editions/build.py r743`。[对照记录和数学复核](R743.md)。
+
+## R744 第四章第三分册13.3.1 局部等维态射的前三个条件
+
+单排用 `python review/editions/build.py r744`。[对照记录和数学复核](R744.md)。
