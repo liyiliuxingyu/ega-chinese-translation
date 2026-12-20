@@ -34,6 +34,12 @@ def _line_breaks(src):
            r'$X(Z)_T,\allowbreak Y(Z)_T,\allowbreak S(Z)_T$，即归结')
     single(r'在一点处为 Cohen--Macaulay 的 $\OO_X$-模、Cohen--Macaulay $\OO_X$-模 &',
            r'\raggedright 在一点处为 \mbox{Cohen--Macaulay} 的 $\OO_X$-模、\mbox{Cohen--Macaulay} $\OO_X$-模 &')
+    if r'\hypertarget{orig:IV.3:242}{}' in src:
+        # Start the running head afresh after the contents of fascicle 2.
+        anchor=r'\hypertarget{leaf:IV.3:1}{}'
+        single(anchor,anchor+r'\markboth{第四章第三分册}{第四章第三分册}')
+        line=r'具体地，仍用上文多项式基变换后的记号'
+        single(line,r'\enlargethispage{1.5pt}'+line)
     title='光滑态射、非分歧态射与平展态射的局部刻画及无穷小刻画'
     single(r'\subsection{'+title+r'}\label{toc:iv4:29}',
            r'\subsection['+title+r']{'+title.replace('的局部',r'的\\局部')+r'}\label{toc:iv4:29}')
