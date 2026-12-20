@@ -3550,3 +3550,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R878 第二卷原页、带号式、图和索引联检
 
 单排用 `python review/editions/build.py r878`。[对照记录和数学复核](R878.md)。
+
+## R879 V-H 第 15 目退文及可构造而不闭的参数集
+
+单排用 `python review/editions/build.py r879`。[对照记录和数学复核](R879.md)。
