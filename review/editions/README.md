@@ -3674,3 +3674,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R909 第四章第一分册　形式光滑代数与 Cohen 环的引言
 
 单排用 `python review/editions/build.py r909`。[对照记录和数学复核](R909.md)。
+
+## R910 第四章第四分册横截态射、无穷小判据与拟截面
+
+单排用 `python review/editions/build.py r910`。[对照记录和数学复核](R910.md)。
