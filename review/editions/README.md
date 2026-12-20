@@ -2642,3 +2642,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R651 V-H Seidenberg 型定理、截面模的支集与几何逐点整
 
 单排用 `python review/editions/build.py r651`。[对照记录和数学复核](R651.md)。
+
+## R652 第四章第三分册12.1.1.1 至 12.1.1.3 一般化与纤维的局部性质
+
+单排用 `python review/editions/build.py r652`。[对照记录和数学复核](R652.md)。
