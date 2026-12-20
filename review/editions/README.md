@@ -2638,3 +2638,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R650 第五章预备笔记固定可逆模所对应的有效相对除子函子
 
 单排用 `python review/editions/build.py r650`。[对照记录和数学复核](R650.md)。
+
+## R651 V-H Seidenberg 型定理、截面模的支集与几何逐点整
+
+单排用 `python review/editions/build.py r651`。[对照记录和数学复核](R651.md)。
