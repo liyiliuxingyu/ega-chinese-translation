@@ -3118,3 +3118,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R770 第五章奇异零点篇　增广、秩条件与补稿勘误
 
 单排用 `python review/editions/build.py r770`。[对照记录和数学复核](R770.md)。
+
+## R771 V-H 任意余维的截面与塞尔条件
+
+单排用 `python review/editions/build.py r771`。[对照记录和数学复核](R771.md)。
