@@ -3634,3 +3634,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R899 线性截面的切像与点的恢复
 
 单排用 `python review/editions/build.py r899`。[对照记录和数学复核](R899.md)。
+
+## R900 形式光滑与相伴分次环中有限表示的译名
+
+单排用 `python review/editions/build.py r900`。[对照记录和数学复核](R900.md)。
