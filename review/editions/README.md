@@ -3438,3 +3438,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R850 第二卷第 6 节的带号式、交换图与原目录
 
 单排用 `python review/editions/build.py r850`。[对照记录和数学复核](R850.md)。
+
+## R851 V-H 线性截面记号与至 5.7 的推广说明
+
+单排用 `python review/editions/build.py r851`。[对照记录和数学复核](R851.md)。
