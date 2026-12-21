@@ -3902,3 +3902,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R966 第四章第四分册分歧集的纯性及旁析因性
 
 单排用 `python review/editions/build.py r966`。[对照记录和数学复核](R966.md)。
+
+## R967 第 12 节的维数改笔与 Grassmann 概形的非光滑点
+
+单排用 `python review/editions/build.py r967`。[对照记录和数学复核](R967.md)。
