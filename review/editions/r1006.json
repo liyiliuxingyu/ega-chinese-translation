@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r468",
+    "length": 10,
+    "source": "64a3ab77616be60f0dbdff7f6e7348c117d453d94dcd91d967f75ccc0aa65977",
+    "target": "1ed1f0149305d0edfa85937d1e7661215737b12a7ea65fab82fa5dfe61fdc3e7",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r468\n\n% begin r1006\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（比较映射的单射性与满射性，待外审）。}\n对（\\hyperlink{new:IV-8:8.14.2}{8.14.2}）中 b）、c）、c$'$）的射影系任选一类，在所选的一类中遍取所有射影系。则有以下两个判据。\n\n\\smallskip\\noindent\n（甲）映射（\\hyperref[eq:IV:8.14.2.1]{8.14.2.1}）总是单射，当且仅当对角态射 $\\Delta_f\\colon X\\to X\\times_S X$ 局部有限表示。\n\n\\smallskip\\noindent\n（乙）同一映射总是满射，当且仅当 $f$ 局部有限表示。\n\n\\par\\medskip\\noindent\\emph{单射性。}\n置 $T=X\\times_S X$。对于任一 $T$-预概形 $Z$，它的结构态射给出两个 $S$-态射 $a,b\\colon Z\\to X$。因 $\\Delta_f$ 是单态射，$\\Hom_T(Z,X)$ 至多含一个元素，而它非空恰好是说 $a=b$。\n\n先设 $\\Delta_f$ 局部有限表示。在 b）的一系中，取两个元素在极限上相等，在共同一级 $Z_\\lambda$ 取代表 $a_\\lambda,b_\\lambda$。用这一对态射使 $Z_\\lambda$ 及其后各级成为 $T$-预概形。尾系仍是本质仿射的，各级仍拟紧且拟分离。其极限 $Z$ 有一个 $T$-态射到 $X$。将（\\hyperlink{new:IV-8:8.14.2}{8.14.2}）的 b）用于 $\\Delta_f$，由满射性知某级 $Z_\\mu$ 已有一个 $T$-态射到 $X$，即两个代表在该级相等。\n\n反过来，只假设 c$'$）中的映射总是单射。固定 $S$ 的仿射开集 $U$，写 $X_U=f^{-1}(U)$，$T_U=X_U\\times_U X_U$。取仿射 $T_U$-预概形的任意滤过射影系。若极限有一个 $T_U$-态射到 $X_U$，则两投影所给的态射在极限上相等。把它们看成到 $X$ 的态射，用假设便知它们在某一后级已经相等。因 $X_U\\to X$ 为单态射，该级已有一个 $T_U$-态射到 $X_U$。这给出了对角态射的比较映射的满射性，而其单射性因各级态射集至多有一个元素而自动成立。由（\\hyperlink{new:IV-8:8.14.2}{8.14.2}）的 c），$\\Delta_f$ 在 $T_U$ 上局部有限表示。这些 $T_U$ 覆盖 $T$，故得（甲）。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\n\\noindent\\emph{仿射情形的具体形式。}\n若 $S=\\Spec A$，$X=\\Spec B$，置\n\\[\n D=B\\otimes_A B,\\qquad I=\\Ker(D\\xrightarrow{\\mathrm{mult}} B).\n\\]\n则（甲）的条件就是 $I$ 有限生成。也可直接看出这一点。令 $J$ 遍历 $I$ 中的有限生成理想。两个典范映射 $B\\rightrightarrows D/J$ 到了归纳极限 $D/I$ 上相等。若（\\hyperref[eq:IV:8.14.2.3]{8.14.2.3}）总是单射，它们在某个 $D/J$ 中就已相等。由于全部 $b\\otimes1-1\\otimes b$ 生成 $I$，便有 $J=I$。反之，若 $I$ 有限生成，便可只取有限个这样的差作为生成元。到同一级代数的两个同态只须在所取的有限个 $b$ 上相等就相等，因为这两个同态所给出的从 $D$ 出发的同态消去 $I$。这些等式若在归纳极限上成立，必在某个共同后级成立。\n\n若以 $B_0$ 记这些 $b$ 生成的 $A$-子代数，这还等价于能取有限型 $A$-子代数 $B_0\\subseteq B$，使 $B\\otimes_{B_0}B\\to B$ 为同构。事实上，改在 $B_0$ 上张量恰好是模去所取的那些差所生成的理想。因此所需的分解是先作单态射 $\\Spec B\\to\\Spec B_0$，再作有限型态射 $\\Spec B_0\\to\\Spec A$。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\n\\noindent\\emph{满射性。}\n只须由 c$'$）中的满射性推出 $f$ 局部有限表示。仍取 $U$ 如上，并取 $X_U$ 的任意仿射开集 $V$。给定极限 $Z$ 到 $V$ 的态射，把它与 $V\\to X$ 复合后，由假设可在某一级取代表。照原证明末段用（\\hyperlink{new:IV-8:8.3.4}{8.3.4}），此代表在某一后级即通过 $V$ 分解，故（\\hyperref[eq:IV:8.14.2.4]{8.14.2.4}）总是满射。而（\\hyperlink{new:IV-8:8.14.2.2}{8.14.2.2}）的必要性证明只用了满射性，故 $V$ 在 $U$ 上有限表示。这就证明了（乙）。\n% end r1006"
+      ]
+    ]
+  }
+]
