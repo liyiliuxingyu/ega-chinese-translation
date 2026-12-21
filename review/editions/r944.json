@@ -1,0 +1,145 @@
+[
+  {
+    "anchor": "设 $Y$ 为预概形，$f\\colon X\\to Y$ 为仿射态射。对每个拟凝聚 $\\OO_X$-模 $\\F$，典范同态 $\\mathrm H^p(Y,f_*(\\F))\\to\\mathrm H^p(X,\\F)$（0，\\hyperlink{para:0:12.1.3}{12.1.3.1}）对",
+    "length": 157,
+    "source": "2ad4df1a4b6b5be74575aa3d565ee5129f18ccd4a8398cd76b430d55837dbcbd",
+    "target": "28ee6d9d07744d856749a0c25c82b74ff7d7c3e6099bdb3aac2e39ab1ac25bc8",
+    "edits": [
+      [
+        119,
+        132,
+        "coh:0:12.1.3.1"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $f\\colon X\\to Y$ 为仿射态射，$g\\colon Y\\to Z$ 为态射。\\hypertarget{orig:III.1:89}{}对每个拟凝聚 $\\OO_X$-模 $\\F$，典范同态 $\\mathrm R^p g_*(f_*(\\F))\\to\\mathrm R^p(g\\circ f)_*(\\F)$（0，\\hyperlink{para:0:12.2.5}{12.2.5.1}）对",
+    "length": 210,
+    "source": "17fc5e571b2d55eff478d55b8e287ea58fc00620cb0cb358238c9f805667872a",
+    "target": "4f9a8a96b7507ccf9b95bd2d7266fd678d931e0fb3f72bc892d3290470957eb2",
+    "edits": [
+      [
+        172,
+        185,
+        "coh:0:12.2.5.1"
+      ]
+    ]
+  },
+  {
+    "anchor": "注意，（\\hyperlink{para:3:1.4.7}{1.4.7}，i）给出了关系式",
+    "length": 359,
+    "source": "914c5283c606c09f885eb3034e0a64844238d6288558efe935be9a146ee0b916",
+    "target": "f597ce2fbcfa07932c777bb901aec6f9a038332b58502781064601a52d21a948",
+    "edits": [
+      [
+        54,
+        73,
+        "ref[eq:2:4.5.13.2]"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $f:X\\to Y$ 为分离拟紧态射，$g:Y\\to Z$ 为仿射态射。对每个拟凝聚 $\\OO_X$-模 $\\F$，典范同态 $\\mathrm R^p(g\\circ f)_*(\\F)\\to g_*(\\mathrm R^pf_*(\\F))$（0，\\hyperlink{para:0:12.2.5}{12.2.5.2}）对",
+    "length": 173,
+    "source": "46e3c674c79b3155bd1a911f414971a6662de7dae6af6c3108fd0088b98506e3",
+    "target": "5938a7051771687df6fbd2cffe8d7b3de926ce4eba57644b8af45bea51fed7f7",
+    "edits": [
+      [
+        135,
+        148,
+        "coh:0:12.2.5.2"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\eproof 典范同态 $\\rho:\\F\\to v'_*(v'^*(\\F))$（$\\OI$，\\hyperlink{para:0:4.4.3}{4.4.3.2}）由函子",
+    "length": 91,
+    "source": "ea396faeaf170e0f55e340dc98cfd84c47b2dfc0afc6d9e0196e0ab8918752b3",
+    "target": "810668e7b25ead7507fbe394adf4a95e5f41b06eb04b29c98d0fe31c78df3e66",
+    "edits": [
+      [
+        53,
+        71,
+        "ref[eq:0:4.4.3.2]"
+      ]
+    ]
+  },
+  {
+    "anchor": "另一方面，置 $w=u\\circ v'=v\\circ u'$，有典范同态（0，\\hyperlink{para:0:12.2.5}{12.2.5.1} 及",
+    "length": 113,
+    "source": "051c41b8016181f952d64ce35b4544d101deea7c2632f53bb601f0abad8546fa",
+    "target": "543ec41c2b94e53ccbeb5bcfa2df3228e8e119f031bf035dbc106637a95c30c0",
+    "edits": [
+      [
+        50,
+        101,
+        "coh:0:12.2.5.1}{12.2.5.1} 及 \\hyperlink{coh:0:12.2.5.2"
+      ]
+    ]
+  },
+  {
+    "anchor": "这里 $\\rho_q$ 和 $\\sigma_q$ 是上同调中对应于典范态射 $\\rho$ 和 $\\sigma:v'^*(v'_*(\\F'))\\to\\F'$ 的同态，$\\theta_q$ 是关于 $\\OO_X$-模 $v'_*(v'^*(\\F))$ 的 $\\varphi$-态射（0，\\hyperlink{para:0:12.1.3}{12.1.3.1}）。",
+    "length": 201,
+    "source": "dbc9595373953849cf272cce225a16917d2f2b5380acbedd4126b24329c59ce8",
+    "target": "c4e1ccb82d11be881ccdb2f3a9f605aae23d1f6ec796c7b935fa2ce43c24e60c",
+    "edits": [
+      [
+        152,
+        165,
+        "coh:0:12.1.3.1"
+      ]
+    ]
+  },
+  {
+    "anchor": "由于 $u$ 是有限型的\\footnote{译注。这是第 94 页的原文。按作者对命题的勘误，此处只需 $u$ 拟紧，因为 $Y$ 已设为仿射。}，$X$ 是有限个仿射开集 $U_i$（$1\\leq i\\leq r$）的并。令 $\\mathfrak U$ 为覆盖 $(U_i)$。另一方面，$v$ 是仿射态射，所以 $v'$ 也是仿射态射（II，\\hyperlink{para:2:1.6.2}{1.6.2}，iii），",
+    "length": 309,
+    "source": "eeb761f907a2d5e22deee303cad602dcaeeacef0223b3847236c116b85a5a6fc",
+    "target": "66e6f9dc57a2e11ce737396aca3437c0b7eef4c9123293fb0788f67c0ad4eb92",
+    "edits": [
+      [
+        282,
+        295,
+        "coh:0:12.1.4.2"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $Y$ 为诺特预概形，$\\SSS$ 为非负分次、拟凝聚且有限型的 $\\OO_Y$-代数，$X=\\Proj(\\SSS)$，$q:X\\to Y$ 为结构态射，$\\M$ 为满足条件（TF）的拟凝聚分次 $\\SSS$-模。则存在整数 $N$，使得当 $n\\geq N$ 时，典范同态（II，\\hyperlink{para:2:8.14.5}{8.14.5.1}）",
+    "length": 179,
+    "source": "ac94b557ad20d040a083821bf7390790898b138422a3e6e240287a994123f458",
+    "target": "dac33ba1d7eb957c74168d4acba013ccfdeff3b5c62ef116cb7263e310ff01e1",
+    "edits": [
+      [
+        149,
+        168,
+        "ref[eq:2:8.14.5.1]"
+      ]
+    ]
+  },
+  {
+    "anchor": "都是（TN）-同构。考虑到（II，\\hyperlink{para:2:8.14.13}{8.14.13}），",
+    "length": 273,
+    "source": "1340ec2ddbcf75d7050ceabe4dba12e371fb4efe154465ddab3dde6476240086",
+    "target": "becf7ce1f5000cf8fba14db5e7f14d1d9c364b19a3967a8f1304b3eeac621be4",
+    "edits": [
+      [
+        65,
+        200,
+        "ref[eq:2:8.14.13.4]{8.14.13.4}），\\footnote{译者校记。原印引（\\hyperref[eq:2:8.14.13.4]{8.14.13.4}），它是图的底边，交换图的编号是（II，\\hyperref[eq:2:8.14.13.5]"
+      ]
+    ]
+  },
+  {
+    "anchor": "只须再注意，在典范同构的意义下（II，\\hyperlink{para:2:8.14.13}{8.14.13.1}",
+    "length": 59,
+    "source": "07eb28201b9ccb6cca57cf4541a21fdb1b6c5a5c7aa8a0671721c8d1a5aa1c9a",
+    "target": "ed2a198e78bde4fcaafdb76223bd47d9434df67e93a48b2a95520f3f34a37be1",
+    "edits": [
+      [
+        25,
+        45,
+        "ref[eq:2:8.14.13.1]"
+      ]
+    ]
+  }
+]
