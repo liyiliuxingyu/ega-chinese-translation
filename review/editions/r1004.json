@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "此处应用的是第一种假设。\\par\\smallskip\n% end r198",
+    "length": 37,
+    "source": "411df3405fa291c3f3faffda8cd12536a90c405e96bab481155a8886ce86b6c1",
+    "target": "6eb481dea70b57f0da0c462be02016e90b09e8d177b0d806c33994dab9ceaf59",
+    "edits": [
+      [
+        37,
+        37,
+        "\n\n% begin r1004\n\\par\\smallskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（两种完备化比较的共同推广，待外审）。}\n现回答（\\hyperlink{cov:3:7.4.8}{7.4.8}）开头所提的问题。设 $A$ 为诺特环，$I$ 为其理想，$X$ 为固有 $A$-概形，$P^\\bullet$ 为逐项凝聚的 $\\OO_X$-模上同调复形。对有限型 $A$-模 $M$ 置 $K^\\bullet=P^\\bullet\\otimes_A M$，这里逐项取通常张量积。则各 $\\mathbb H^a(X,K^\\bullet)$ 都是有限型 $A$-模，并有典范同构\n\\[\n \\mathbb H^a(X,K^\\bullet)^\\wedge\n \\xrightarrow{\\ \\sim\\ }\\varprojlim_{s\\geq1}\n \\mathbb H^a\\bigl(X,P^\\bullet\\otimes_A(M/I^sM)\\bigr),\n\\]\n左边按 $I$ 完备化。复形可向两端无限延伸，各项也无须平坦。\n\n取 $X$ 的有限仿射开覆盖。以下用交错 Čech 双复形的总上同调表示 $\\mathbb H^a$。因 $X$ 分离，各有限交仿射，故每一项的 Čech 上同调就是层上同调。Čech 次数只在一个有限区间内。先取 Čech 上同调的谱序列在每个总次数只有有限滤过，因而收敛。对两个覆盖取共同的有限仿射加细，逐项比较即知计算结果与覆盖无关。\n\n记 $C$ 为 $K^\\bullet$ 的上述总复形。由仿射交上对拟凝聚模取截面的正合性，$I^sC$ 及 $C/I^sC$ 分别计算 $I^sK^\\bullet$ 及 $K^\\bullet/I^sK^\\bullet$ 的上同调。后一个层复形由张量积的右正合性等于 $P^\\bullet\\otimes_A(M/I^sM)$。\n\n置 $S=\\bigoplus_{s\\geq0}I^s$，乘法按次数相加。因 $I$ 有限生成，$S$ 是诺特环。对 $K^\\bullet$ 的每一项应用（\\hyperlink{para:3:3.3.2}{3.3.2}）。把各 $I^sK^\\bullet$ 的 Čech 双复形按 $s$ 作直和，先取 Čech 上同调，所得各项\n\\[\n \\bigoplus_{s\\geq0}\\mathrm H^q(X,I^sK^p)\n\\]\n都是有限型 $S$-模。各次微分均与 $S$ 的作用相容。由诺特性及上述有限滤过知 $\\bigoplus_{s\\geq0}\\mathrm H^a(I^sC)$ 是有限型分次 $S$-模。特别，零次分量 $H=\\mathrm H^a(C)$ 在 $A$ 上有限生成。\n\n沿用（\\hyperlink{para:3:4.1.7}{4.1.7}）证明的办法，按幂次 $s$ 编号，令\n\\[\n \\begin{aligned}\n R_s&=\\Im\\bigl(\\mathrm H^a(I^sC)\\to H\\bigr),\\\\\n Q_s&=\\Ker\\bigl(\\mathrm H^{a+1}(I^sC)\\to\\mathrm H^{a+1}(C)\\bigr).\n \\end{aligned}\n\\]\n把同一靶模在各次数各放一份，$x\\in I^j$ 按乘 $x$ 升高 $j$ 次，以上两同态按次直和后便是 $S$-线性的。因此 $\\bigoplus R_s$ 和 $\\bigoplus Q_s$ 也都在 $S$ 上有限生成。取正整数 $d$，使两者都有次数不超过 $d$ 的齐次生成元。因 $R_0=H$，当 $s\\geq d$ 时\n\\[\n I^sH\\subset R_s\\subset I^{s-d}H.\n\\]\n又对每个 $s\\geq1$，过渡映射 $Q_{s+d}\\to Q_s$ 都为零。事实上，$Q_{s+d}$ 的元是各 $x u$ 之和，其中 $u\\in Q_j$，$j\\leq d$，$x\\in I^{s+d-j}\\subset I^s$。从 $I^jC$ 先乘 $x$ 再包含到 $I^sC$ 的映射经 $I^jC\\to C$ 分解，而 $u$ 在 $\\mathrm H^{a+1}(C)$ 中的像为零。\n\n\\par\\Needspace{5\\baselineskip}\n由正合列\n\\[\n 0\\longrightarrow H/R_s\\longrightarrow\\mathrm H^a(C/I^sC)\n \\longrightarrow Q_s\\longrightarrow0\n\\]\n知中项的每个相容族都来自左端唯一的相容族。由上述两重包含，左端的射影极限就是 $\\widehat H$。各同态均由典范映射诱导，故得所求比较。\n\n取 $M=A$ 且 $P^\\bullet$ 只有零次一项，便得（\\hyperlink{cmp:3:4.1.7.1}{4.1.7.1}）。取 $X=\\Spec A$，以 $P^{-i}$ 表示与有限型模 $P_i$ 相伴的层，并取 $a=-i$，便得（\\hyperlink{cov:3:7.4.7}{7.4.7}）的第一种情形。在第二种情形下，若平坦复形本身有同调次数的下界，则先用（0，\\hyperlink{ss:0:11.9.2}{11.9.2}）取有下界的逐项有限秩自由复形。比较态射的锥是有下界的平坦正合复形，从最低次起依次可知各循环模都平坦，故与任意模张量后仍然正合。于是也归到前一种情形。若只假定同调有下界，则前述（\\hyperlink{cov:3:7.4.7.2}{7.4.7.2}）后的反例仍然适用。\\nobreak\\hfill$\\square$\n\\par\\smallskip\n% end r1004"
+      ]
+    ]
+  }
+]
