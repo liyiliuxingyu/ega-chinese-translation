@@ -1,0 +1,41 @@
+[
+  {
+    "anchor": "这些映射给出集合的射影系 $(\\Hom(X,A_\\alpha),\\overline u_{\\alpha\\beta})$。按定义，$(v_\\alpha)$ 是集合 $\\plim_\\alpha\\Hom(X,A_\\alpha)$ 的一个元素。显然 $X\\mapsto\\plim_\\alpha\\Hom(X,A_\\alpha)$ 是从 $C$ 到 $\\Ens$ 的反变函子。射影极限 $B$ 的存在，等价于 $(v_\\alpha)\\mapsto\\plim v_\\alpha$ 是关于 $X$ 的函子同构\n\\hypertarget{rep:0:8.1.9.1}{}%\n\\begin{equation}\\tag{8.1.9.1}\n\\plim_\\alpha\\Hom(X,A_\\alpha)\\iso\\Hom(X,B),\n\\end{equation}\n即函子 $X\\mapsto\\plim_\\alpha\\Hom(X,A_\\alpha)$ 可表。\n\n",
+    "length": 414,
+    "source": "cbc60ca33fbdf349d4cdc71e7b857d721316272cb0173fc4a73a3ddb71211dd1",
+    "target": "e62701cdc0a84e689c71301f144e302bde2cc965f942b54b716cd5b758075b31",
+    "edits": [
+      [
+        124,
+        391,
+        "rightsquigarrow\\plim\\Hom(X,A_\\alpha)$ 是从 $C$ 到 $\\Ens$ 的反变函子。射影极限 $B$ 的存在，等价于 $(v_\\alpha)\\rightsquigarrow\\plim v_\\alpha$ 是关于 $X$ 的函子同构\n\\hypertarget{rep:0:8.1.9.1}{}%\n\\begin{equation}\\tag{8.1.9.1}\n\\plim\\Hom(X,A_\\alpha)\\iso\\Hom(X,B),\n\\end{equation}\n即函子 $X\\rightsquigarrow\\plim"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\begin{equation}\\tag{11.4.6.2}\\hypertarget{ss:0:11.4.6.2}{}\n''E_2^{pq}=\\bigoplus_{q'+q''=q}\\mathrm R^pT(\\mathrm H^{q'}(K^\\bullet),\\mathrm H^{q''}(K'^\\bullet)).\n\\end{equation}\n这里 $\\mathrm R^qT(K^\\bullet,K'^\\bullet)$ 是双复形 $(\\mathrm R^qT(K^i,K'^j))_{(i,j)\\in\\mathbf Z\\times\\mathbf Z}$，（\\hyperlink{ss:0:11.4.6.1}{11.4.6.1}）右端表示将其视为单复形时的上同调。\n\n",
+    "length": 338,
+    "source": "75ae088b495f7a4ca381349510269145fa83b0c32123f003410db1073c46c386",
+    "target": "c430989706841bbeac8f620082138abfb19f0965e0dedd53181513e68ea38a7a",
+    "edits": [
+      [
+        72,
+        336,
+        "sum_{q'+q''=q}\\mathrm R^pT(\\mathrm H^{q'}(K^\\bullet),\\mathrm H^{q''}(K'^\\bullet)).\n\\end{equation}\n这里 $\\mathrm R^qT(K^\\bullet,K'^\\bullet)$ 是双复形 $(\\mathrm R^qT(K^i,K'^j))_{(i,j)\\in\\mathbf Z\\times\\mathbf Z}$，（\\hyperlink{ss:0:11.4.6.1}{11.4.6.1}）右端表示将其视为单复形时的上同调。\\transnote{（\\hyperlink{ss:0:11.4.6.2}{11.4.6.2}）中的求和号表示直和，与（\\hyperlink{ss:0:11.6.4.2}{11.6.4.2}）相同。这里固定 $q$，对所有满足 $q'+q''=q$ 的整数对取和。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "原式（\\hyperlink{ss:0:11.6.4.2}{11.6.4.2}）的求和号表示直和。",
+    "length": 48,
+    "source": "98966e1b90e967807ce04b619bf58e40ea4e2fd6847e1db662969b9f20cc5561",
+    "target": "908ce1c7b8aca5174b6c3bb06926d0f00f525a8a30b0a5548a0528467823c006",
+    "edits": [
+      [
+        47,
+        47,
+        "，参见（\\hyperlink{ss:0:11.4.6.2}{11.4.6.2}）"
+      ]
+    ]
+  }
+]
