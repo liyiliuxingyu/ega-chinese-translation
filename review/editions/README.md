@@ -3698,3 +3698,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R915 Grassmann 概形的引文、拟紧性及锥投影
 
 单排用 `python review/editions/build.py r915`。[对照记录和数学复核](R915.md)。
+
+## R916 第一卷开集基上的预层、有限覆盖判据及图式和原注核验表
+
+单排用 `python review/editions/build.py r916`。[对照记录和数学复核](R916.md)。
