@@ -3906,3 +3906,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R967 第 12 节的维数改笔与 Grassmann 概形的非光滑点
 
 单排用 `python review/editions/build.py r967`。[对照记录和数学复核](R967.md)。
+
+## R968 第四章第二分册第 4 节的式号、基域变换图与原注
+
+单排用 `python review/editions/build.py r968`。[对照记录和数学复核](R968.md)。
