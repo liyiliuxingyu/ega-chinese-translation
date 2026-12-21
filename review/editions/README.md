@@ -3882,3 +3882,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R961 第四章第一分册　Cohen 代数与完备局部环的结构
 
 单排用 `python review/editions/build.py r961`。[对照记录和数学复核](R961.md)。
+
+## R962 第四章第四分册循环的像和正则局部环的析因性
+
+单排用 `python review/editions/build.py r962`。[对照记录和数学复核](R962.md)。
