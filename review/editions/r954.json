@@ -1,0 +1,119 @@
+[
+  {
+    "anchor": "\\egatocrow{§21}{除子}{\\hyperref[toc:iv4:63]{255}}",
+    "length": 47,
+    "source": "c14a39efae4299379d4cb7af85ac6ca37436f0f21f34abc8d994fd91476494f5",
+    "target": "1e71ce8bef7ef624702829163350125be50b0c5eb62fa5c02d3c2ec1d10953a0",
+    "edits": [
+      [
+        0,
+        47,
+        "\\egatocrow{§21}{\\hyperref[toc:iv4:63]{除子}}{\\hyperlink{orig:IV4:255}{255}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{21.1}{赋环空间上的除子}{\\hyperref[toc:iv4:64]{255}}",
+    "length": 54,
+    "source": "dcde40ce506e2b02af549d961fc4b3dac617615b65d52a278618a5b37a5c98a8",
+    "target": "b84190ff1859db81b8101f59bc2d7cde28b1f4dfb2166209695e068d777f1320",
+    "edits": [
+      [
+        0,
+        54,
+        "\\egatocrow{21.1}{\\hyperref[toc:iv4:64]{赋环空间上的除子}}{\\hyperlink{orig:IV4:255}{255}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{21.2}{除子与可逆分式理想}{\\hyperref[toc:iv4:65]{258}}",
+    "length": 55,
+    "source": "5fe4b534cd6e8978275f10ca02c899a733b298b1a631fc925505acfc5d3f4d95",
+    "target": "413a4941f08aa0809531ab5f7faf37b74d8a440620fe6ffa74d693e400c40c00",
+    "edits": [
+      [
+        0,
+        55,
+        "\\egatocrow{21.2}{\\hyperref[toc:iv4:65]{除子与可逆分式理想}}{\\hyperlink{orig:IV4:258}{258}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{21.3}{除子的线性等价}{\\hyperref[toc:iv4:66]{263}}",
+    "length": 53,
+    "source": "45e32dc48cc400fe4bff86495b6a1c403b6e5933943ea2f0651f9ea0b1a007eb",
+    "target": "7e94b9dec9ac26fc90bd1acb41a1b628f1a07a0f1f526f64afe82b02656d731b",
+    "edits": [
+      [
+        0,
+        53,
+        "\\egatocrow{21.3}{\\hyperref[toc:iv4:66]{除子的线性等价}}{\\hyperlink{orig:IV4:263}{263}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{21.4}{除子的逆像}{\\hyperref[toc:iv4:67]{265}}",
+    "length": 51,
+    "source": "1ae6034de591a5de5d6ed45d6066963342308faacd117575624ea0bd6731f6d7",
+    "target": "e182c80c5fbc89beea47fb2b2735392b89330440f6d95830f6015e4b9afb53da",
+    "edits": [
+      [
+        0,
+        51,
+        "\\egatocrow{21.4}{\\hyperref[toc:iv4:67]{除子的逆像}}{\\hyperlink{orig:IV4:265}{265}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{21.5}{除子的直像}{\\hyperref[toc:iv4:68]{267}}",
+    "length": 51,
+    "source": "12126eb6ab87341ac48fbe09959b793da5733f50a88ee4c37774f5107a14549c",
+    "target": "f8d9d4d71a806712a421d203f4c84694d435f684332974d77da43ca4c679c7d3",
+    "edits": [
+      [
+        0,
+        51,
+        "\\egatocrow{21.5}{\\hyperref[toc:iv4:68]{除子的直像}}{\\hyperlink{orig:IV4:267}{267}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egap{21.3.1}\n\\hypertarget{orig:IV4:263}{}",
+    "length": 42,
+    "source": "b78bed0b6919a06377a3125647d61274023b3777763d7fec880ecff7af500afd",
+    "target": "08136601c10b300ae05397d7c6eefa750e38ba7d48b8d441fe7900fc09e26103",
+    "edits": [
+      [
+        0,
+        42,
+        "\\egap{21.3.1}\\hypertarget{orig:IV4:263}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egas{21.4.5}{命题}",
+    "length": 17,
+    "source": "28628acb4233b16b8bdfb53249dca2f55b25eff0cc468c7b562f52c0130e5686",
+    "target": "06e1907b62b5f7d1a1a3a446c394b5ee03ae06fe773474f3ba1ea63fd647d212",
+    "edits": [
+      [
+        0,
+        17,
+        "\\par\\smallskip\\Needspace{8\\baselineskip}\\noindent\\textit{译者反例（复合时分母的消去）。}\n取域 $k$，令 $X=\\Spec k[x,y]$，$X'=\\Spec k[t]$，$X''=\\Spec k$。\n令 $f$ 由 $x,y\\mapsto t$ 给出，$f'$ 为直线的原点。取 $D=\\operatorname{div}(x/y)$。\n沿 $f$ 拉回时，分子、分母都变为非零因子 $t$，所以 $f^*(D)=\\operatorname{div}(t/t)=0$，再沿 $f'$ 拉回也为零。\n但按（\\hyperlink{new:IV-20:20.1.11}{20.1.11}），沿复合拉回时，分母须在平面原点取非零值。\n在该点换用同一除子的任何局部方程，只是将 $x/y$ 乘以局部环 $A=k[x,y]_{(x,y)}$ 的一个单位。\n若其中一个方程有这样的分母，它就属于 $A$，再除以该单位便有 $x/y\\in A$，从而在此环中 $x\\in(y)$，模去 $y$ 即得矛盾。\n故由（\\hyperlink{new:IV-21:21.4.3}{21.4.3}），$(f\\circ f')^*(D)$ 不存在。\n\n若 $f'$ 平坦，则由（\\hyperlink{new:IV-20:20.1.12}{20.1.12}），沿 $f$ 拉回后仍正则的分母再经 $f'$ 拉回仍正则。\n对 $s_D,s_{-D}$ 的局部分式分别作两次代入，即同沿复合一次代入。\n此时原断言成立。下文增补的（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）两次用到的正是这一情形。\n原印第359页证明必要性时，$f$ 与局部化态射 $Y_1\\to Y$ 均平坦，换底所得的两个态射也平坦。\n第360页将 $f|T_\\alpha$ 限制到 $T$ 时，用到的是平坦的开浸入 $T\\to T_\\alpha$。\n\n\\egas{21.4.5}{命题}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egas{21.4.6}{推论}\n设预概形 \\(X\\) 具有以下性质之一",
+    "length": 37,
+    "source": "efaf6ba0dda4e74f2c584d6eb9ce85bcb8dc4698cb09b8986b42df3455f39cc8",
+    "target": "0fa16894f7e3467b736d756aab22e2f471292abac62e6ae22dc1b26393bcf20a",
+    "edits": [
+      [
+        0,
+        37,
+        "\\par\\smallskip\\Needspace{6\\baselineskip}\\noindent\\textit{译者补证（正则分母的逆像）。}\n（ii）所引（\\hyperlink{new:IV-20:20.3.12}{20.3.12}）假设态射平坦且局部有限表示，此处可直接论证。\n在 $X$ 的仿射开集上，正则元的非零开集含该仿射开集的全部相伴点。\n由假设，其逆像也含相应逆像开集的全部相伴点。故在后者的任一仿射开集上，拉回的元素避开全部相伴素理想，因而为非零因子。\n\n（iii）未假设 $X$ 约化。正则元仍不属于任何极小素理想，因为在该素理想处局部化后，它仍为非零因子，而极小素理想中的元素都变为幂零元。\n再由分支支配的假设和 $X'$ 的约化性即可得出结论。\n\n\\egas{21.4.6}{推论}\n设预概形 \\(X\\) 具有以下性质之一"
+      ]
+    ]
+  }
+]
