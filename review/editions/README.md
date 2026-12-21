@@ -3918,3 +3918,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R970 第四章第四分册 Ramanujam 与 Samuel 定理和相对除子
 
 单排用 `python review/editions/build.py r970`。[对照记录和数学复核](R970.md)。
+
+## R971 经指定子空间截取的条件与（13.4）的移排
+
+单排用 `python review/editions/build.py r971`。[对照记录和数学复核](R971.md)。
