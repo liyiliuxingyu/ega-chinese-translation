@@ -4086,3 +4086,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1012 第二卷 Grauert 判别准则中形式分裂条件的省略
 
 单排用 `python review/editions/build.py r1012`。[对照记录和数学复核](R1012.md)。
+
+## R1013 第四章第一分册　拓扑特征同态的严格性判据与完备化
+
+单排用 `python review/editions/build.py r1013`。[对照记录和数学复核](R1013.md)。
