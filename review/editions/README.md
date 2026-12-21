@@ -3694,3 +3694,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R914 第四章第四分册平展覆盖、迹、有限平展代数和局部结构
 
 单排用 `python review/editions/build.py r914`。[对照记录和数学复核](R914.md)。
+
+## R915 Grassmann 概形的引文、拟紧性及锥投影
+
+单排用 `python review/editions/build.py r915`。[对照记录和数学复核](R915.md)。
