@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "设 $\\frX$ 为局部诺特形式预概形，$\\mathscr T$ 为其最大定义理想。对于 $\\frX$ 的每个开集 $V$，$\\mathscr T|V$ 是 $\\frX$ 在 $V$ 上诱导的形式预概形的最大定义理想。",
+    "length": 109,
+    "source": "3d247b8d6279ed4a4392016f6b031f2e0dd33ed4bf36baa0879dcf5c84eb5e3a",
+    "target": "32d75f2e291c7ad0f5f47ebecd763f904db44e55ba3b61bedfebdb9967318ab6",
+    "edits": [
+      [
+        109,
+        109,
+        "\n\n% begin r1000\n\\par\\smallskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者反例（回答（\\hyperlink{para:1:10.5.3}{10.5.3}）后的问题，待外审）。}\n一般的形式预概形可以没有定义理想。取域 $k$，置\n\\[\n R_n=k[t]/(t^n),\\qquad R=\\prod_{n\\geq1}R_n,\\qquad\n T=(t\\bmod t^n)_{n\\geq1}.\n\\]\n给 $R$ 分别赋予 $(T)$-进制拓扑和离散拓扑，记两形式谱为 $U,V$。由\n\\[\n R/T^m R=\\prod_{n\\geq1}R_n/t^mR_n,\n\\]\n逐分量取射影极限就得到 $R$，故前一拓扑分离且完备。后一拓扑由零理想定义，$V=\\Spec R$。\n\n令 $e_n\\in R$ 为第 $n$ 个分量等于 $1$、其余分量等于 $0$ 的幂等元。在两片中，关于 $e_n$ 局部化都得到 $R_n$，且所得拓扑均离散，因为 $t^n=0$。由（\\hyperlink{para:1:10.1.4}{10.1.4}），两片上相应的基本开集都等同于 $\\Spec R_n$。对不同的 $n$，这些开集两两不交。沿其并\n$W=\\coprod_{n\\geq1}\\Spec R_n$\n逐片以恒等映射粘合 $U,V$ 及其拓扑环层，按（\\hyperlink{para:1:10.4.2}{10.4.2}）便得到一个进制形式预概形。\n\n若它有定义理想，则由（\\hyperlink{para:1:10.5.1}{10.5.1}）和（\\hyperlink{para:1:10.3.5}{10.3.5}），在 $U,V$ 上分别由 $R$ 在相应拓扑下的定义理想 $I,J$ 给出。由（0，\\hyperlink{para:0:7.1.2}{7.1.2}），$I$ 开，故有 $m\\geq1$ 使 $T^m\\in I$。又因零是离散拓扑下的开理想，有 $r\\geq1$ 使 $J^r=0$。由（\\hyperlink{para:1:10.3.1}{10.3.1}），两理想层在 $\\Spec R_n$ 上的截面分别是 $I,J$ 在 $R_n$ 中的像。这两个像必须相同，故 $t^{mr}=0$ 在每个 $R_n$ 中都成立。取 $n=mr+1$ 即得矛盾。\n\n$U,V$ 都拟紧，但 $W$ 的上述开覆盖没有有限子覆盖。（\\hyperlink{para:1:10.4.2}{10.4.2}）并未要求两片之交拟紧。局部诺特的情形见（\\hyperlink{para:1:10.5.4}{10.5.4}）。\\nobreak\\hfill$\\square$\n\\par\\smallskip\n% end r1000"
+      ]
+    ]
+  }
+]
