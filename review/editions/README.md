@@ -3778,3 +3778,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R935 V-H 拟目、说明与各稿目题对照
 
 单排用 `python review/editions/build.py r935`。[对照记录和数学复核](R935.md)。
+
+## R936 第三卷第二分册 Euler–Poincaré 特征数的求和指标与奇次秩公式
+
+单排用 `python review/editions/build.py r936`。[对照记录和数学复核](R936.md)。
