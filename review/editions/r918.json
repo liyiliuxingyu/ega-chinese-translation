@@ -1,0 +1,171 @@
+[
+  {
+    "anchor": "\\egatocrow{18.5}{亨泽尔局部环}{\\hyperref[toc:iv4:37]{125}}",
+    "length": 52,
+    "source": "c2f85190c65ec6b551586bd950ec223f56747fde1fcb1bbc63e255029e420ace",
+    "target": "486fe249e04769ed645257d3d799100ce5361746f2393f592e2ac33fcb6dbbac",
+    "edits": [
+      [
+        0,
+        52,
+        "\\egatocrow{18.5}{\\hyperref[toc:iv4:37]{亨泽尔局部环}}{\\hyperlink{orig:IV4:125}{125}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egatocrow{18.6}{亨泽尔化}{\\hyperref[toc:iv4:38]{135}}",
+    "length": 50,
+    "source": "a35a1b7298784c608a958d972aa31de4a9be50c92c0cd7bbff56ecbfb0a6c1f1",
+    "target": "d72af7b73ba235b1390a0238b753c8822da399a2c1c5b44f54e5abc48ca2af34",
+    "edits": [
+      [
+        0,
+        50,
+        "\\egatocrow{18.6}{\\hyperref[toc:iv4:38]{亨泽尔化}}{\\hyperlink{orig:IV4:135}{135}}"
+      ]
+    ]
+  },
+  {
+    "anchor": " \\Gamma(P/S)\\arrow[r]\\arrow[d,\"\\sim\"']&\\Gamma(P_0/S_0)\\arrow[d,\"\\sim\"]\\\\",
+    "length": 72,
+    "source": "fd87f16cd8a638bab90e467bbf66bb4c4b4e0a82dcd207e533c7495ecfe9aeed",
+    "target": "eb38b28970ed7153950a7cc0c8f7366a85387eda0658ce97a25ef03e225b79bb",
+    "edits": [
+      [
+        0,
+        72,
+        " \\Gamma(P/S)\\arrow[r]\\arrow[d,\"\\wr\"']&\\Gamma(P_0/S_0)\\arrow[d,\"\\wr\"]\\\\"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $S=\\Spec(A)$ 是仿射概形，$S_0$ 是由 $A$ 的理想 $\\frJ$ 定义的闭子概形。若 $(S,S_0)$ 为亨泽尔对，则 $\\frJ$ 必包含在 $A$ 的 雅可比根中。事实上，由（\\hyperlink{new:IV-18:18.5.4.3}{18.5.4.3}），$A$ 的每个极大理想 $\\mathfrak m$ 都属于 $V(\\frJ)=S_0$，即 $\\frJ\\subset\\mathfrak m$，结论得证。特别地，设 $S_0$ 为一个点，即 $\\frJ$ 为极大理想。\\transnote{原印第 130 页这里的「点」应取其剩余域给出的闭子概形结构。若仅要求底空间为一点，只可断定 $\\sqrt{\\frJ}$ 是极大理想。}此时 $\\frJ$ 必为 $A$ 的 雅可比根，即 $A$ 是局部环，$S_0$ 是 $\\Spec(A)$ 的唯一闭点。",
+    "length": 392,
+    "source": "a62fd42c98b6956d7598f3ef6365885c2705b5ed48db37fc954488e6459cda43",
+    "target": "1e6f8c2df872d028c1db41e9305436657820ab19747af5a834cd3786c6ea0105",
+    "edits": [
+      [
+        0,
+        392,
+        "设 $S=\\Spec(A)$ 是仿射概形，$S_0$ 是由 $A$ 的理想 $\\frJ$ 定义的闭子概形。若 $(S,S_0)$ 为亨泽尔对，则 $\\frJ$ 必包含在 $A$ 的雅可比根中。事实上，由（\\hyperlink{new:IV-18:18.5.4.3}{18.5.4.3}），$A$ 的每个极大理想 $\\mathfrak m$ 都属于 $V(\\frJ)=S_0$，即 $\\frJ\\subset\\mathfrak m$，结论得证。特别地，设 $S_0$ 为一个点，即 $\\frJ$ 为极大理想。\\transnote{原印第 130 页这里的「点」应取其剩余域给出的闭子概形结构。若仅要求底空间为一点，只可断定 $\\sqrt{\\frJ}$ 是极大理想。}此时 $\\frJ$ 必为 $A$ 的雅可比根，即 $A$ 是局部环，$S_0$ 是 $\\Spec(A)$ 的唯一闭点。"
+      ]
+    ]
+  },
+  {
+    "anchor": "称环 $A$ 为\\emph{亨泽尔环}，若它是半局部环，且以 $\\mathfrak r$ 记其 雅可比根时，$(\\Spec(A),\\Spec(A/\\mathfrak r))$ 为亨泽尔对。称与亨泽尔局部环的谱同构的概形为\\emph{亨泽尔局部概形}。",
+    "length": 125,
+    "source": "83bed0812da7249b912dcafa93af20faf6574867d1e11985c56701978f8df5c2",
+    "target": "68810861da5111d08914d64b8c585aa3b41eb13c25457a019d296f611df28362",
+    "edits": [
+      [
+        0,
+        125,
+        "称环 $A$ 为\\emph{亨泽尔环}，若它是半局部环，且以 $\\mathfrak r$ 记其雅可比根时，$(\\Spec(A),\\Spec(A/\\mathfrak r))$ 为亨泽尔对。称与亨泽尔局部环的谱同构的概形为\\emph{亨泽尔局部概形}。"
+      ]
+    ]
+  },
+  {
+    "anchor": "（ii）每个有限态射 $S'\\to\\Spec(A)$ 都形如 $\\Spec(B)\\to\\Spec(A)$，其中 $B$ 为有限 $A$-代数。设 $k$ 为 $A$ 的剩余域，则 $\\Spec(B\\otimes_A k)$ 是 阿廷环的谱，故有限且离散。因此 $(\\Spec(A),\\Spec(k))$ 为亨泽尔对，即谓 $B$ 是若干环 $A_i$ 的直积，每个 $\\Spec(A_i\\otimes_Ak)$ 都只有一个点，亦即每个 $A_i$（它是有限 $A$-代数）都只有一个极大理想（布尔巴基，《交换代数》，第五章，§2，第 1 款，命题 1）。",
+    "length": 277,
+    "source": "a88b147d4f85b89639a6ec606d0c3b362406dbe5d381f9b1aebc5d6bf6fe6ccf",
+    "target": "7a45e0a59590627acca23417a0a378c27a8f693e2af829bf66a16b459a6fc409",
+    "edits": [
+      [
+        0,
+        277,
+        "（ii）每个有限态射 $S'\\to\\Spec(A)$ 都形如 $\\Spec(B)\\to\\Spec(A)$，其中 $B$ 为有限 $A$-代数。设 $k$ 为 $A$ 的剩余域，则 $\\Spec(B\\otimes_A k)$ 是阿廷环的谱，故有限且离散。因此 $(\\Spec(A),\\Spec(k))$ 为亨泽尔对，即谓 $B$ 是若干环 $A_i$ 的直积，每个 $\\Spec(A_i\\otimes_Ak)$ 都只有一个点，亦即每个 $A_i$（它是有限 $A$-代数）都只有一个极大理想（布尔巴基，《交换代数》，第五章，§2，第 1 款，命题 1）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "事实上，设 $\\mathfrak r'$ 为 $B$ 的 雅可比根，$\\mathfrak r$ 为 $A$ 的 雅可比根。$B$ 的极大理想收缩为 $A$ 的极大理想，且 $A$ 的极大理想之上的每个素理想都是 $B$ 的极大理想。因此 $\\Spec(B)$ 中的集合 $V(\\mathfrak r')$ 正是 $\\Spec(A)$ 中的集合 $V(\\mathfrak r)$ 的逆像。\\transnote{原印第 130 页还称 $\\mathfrak r'$ 在 $A$ 中的逆像等于 $\\mathfrak r$，并将后一断言写作「每个理想」。在一般半局部情形，$B$ 的谱可漏掉 $A$ 的某些闭点，例如 $k\\times k\\to k$。而关于闭点只需这里的素理想断言。}命题遂由（\\hyperlink{new:IV-18:18.5.6}{18.5.6}，i）得到。",
+    "length": 386,
+    "source": "2b6aa8c363727692f721afbee3f0d2fa15054754d28cfde9b931562666db69df",
+    "target": "c09ef84e765d2c5d762bfdb82119de20c9772d389a3b9758fd5e5f5c591e7610",
+    "edits": [
+      [
+        0,
+        386,
+        "事实上，设 $\\mathfrak r'$ 为 $B$ 的雅可比根，$\\mathfrak r$ 为 $A$ 的雅可比根。$B$ 的极大理想收缩为 $A$ 的极大理想，且 $A$ 的极大理想之上的每个素理想都是 $B$ 的极大理想。因此 $\\Spec(B)$ 中的集合 $V(\\mathfrak r')$ 正是 $\\Spec(A)$ 中的集合 $V(\\mathfrak r)$ 的逆像。\\transnote{原印第 130 页还称 $\\mathfrak r'$ 在 $A$ 中的逆像等于 $\\mathfrak r$，并将后一断言写作「每个理想」。在一般半局部情形，$B$ 的谱可漏掉 $A$ 的某些闭点，例如 $k\\times k\\to k$。而关于闭点只需这里的素理想断言。}命题遂由（\\hyperlink{new:IV-18:18.5.6}{18.5.6}，i）得到。"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $A$ 为半局部环，$\\mathfrak r$ 为其 雅可比根，置 $S=\\Spec(A)$、$S_0=\\Spec(A/\\mathfrak r)$。则 $A$ 为亨泽尔环，当且仅当对每个有限态射 $f:X\\to S$ 及每个平展分离态射 $g:Y\\to S$，置 $X_0=X\\times_S S_0$、$Y_0=Y\\times_S S_0$ 后，典范映射",
+    "length": 180,
+    "source": "042d42b2401e72d800a48a1b3269498446bfe0986d41188bbd1ffea015e5a9b7",
+    "target": "15f7d1288196607fef150a22d62a9250e54d4558d5068c86de4cca2c42b03a48",
+    "edits": [
+      [
+        0,
+        180,
+        "设 $A$ 为半局部环，$\\mathfrak r$ 为其雅可比根，置 $S=\\Spec(A)$、$S_0=\\Spec(A/\\mathfrak r)$。则 $A$ 为亨泽尔环，当且仅当对每个有限态射 $f:X\\to S$ 及每个平展分离态射 $g:Y\\to S$，置 $X_0=X\\times_S S_0$、$Y_0=Y\\times_S S_0$ 后，典范映射"
+      ]
+    ]
+  },
+  {
+    "anchor": "半局部环 $A$ 若对 $\\mathfrak r$-预进拓扑分离且完备（$\\mathfrak r$ 为其 雅可比根），则为亨泽尔环。",
+    "length": 66,
+    "source": "d0e302ed3a2edaf2d9e87f8cdc6fc71a3d1e4f8a0e52a1412e5663e9684d55c1",
+    "target": "74d0c469611783f4decf3cf86de20e15f5993249fd4bac0d1587143a4945aa4e",
+    "edits": [
+      [
+        0,
+        66,
+        "半局部环 $A$ 若对 $\\mathfrak r$-预进拓扑分离且完备（$\\mathfrak r$ 为其雅可比根），则为亨泽尔环。"
+      ]
+    ]
+  },
+  {
+    "anchor": "事实上，$A$ 是若干分离完备局部环的直积（布尔巴基，《交换代数》，第三章，§2，第 13 款，命题 19 推论），故归结到 $A$ 为局部环的情形。验证（\\hyperlink{new:IV-18:18.5.11}{18.5.11}）的判据 a$'$）。因 $B$ 是有限型自由 $A$-模，它显然对 $\\mathfrak r$-预进拓扑分离且完备。\\hypertarget{orig:IV4:134}{}此拓扑亦为 $\\mathfrak s$-预进拓扑，其中 $\\mathfrak s$ 为半局部环 $B$ 的 雅可比根，因为 $B/\\mathfrak r B$ 是根为 $\\mathfrak s/\\mathfrak r B$ 的 阿廷环。于是由布尔巴基同处知 $B$ 为若干局部环的直积。",
+    "length": 346,
+    "source": "eba412b09c85c004b67a707a046fa6fcbc18de8c7a239e98989467d4827ddf02",
+    "target": "0230d9c060a224d5436563f0917d84f0ecd720ec9d14847228e46fb528954594",
+    "edits": [
+      [
+        0,
+        346,
+        "事实上，$A$ 是若干分离完备局部环的直积（布尔巴基，《交换代数》，第三章，§2，第 13 款，命题 19 推论），故归结到 $A$ 为局部环的情形。验证（\\hyperlink{new:IV-18:18.5.11}{18.5.11}）的判据 a$'$）。因 $B$ 是有限型自由 $A$-模，它显然对 $\\mathfrak r$-预进拓扑分离且完备。\\hypertarget{orig:IV4:134}{}此拓扑亦为 $\\mathfrak s$-预进拓扑，其中 $\\mathfrak s$ 为半局部环 $B$ 的雅可比根，因为 $B/\\mathfrak r B$ 是根为 $\\mathfrak s/\\mathfrak r B$ 的阿廷环。于是由布尔巴基同处知 $B$ 为若干局部环的直积。"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $A$ 为亨泽尔环，$\\mathfrak r$ 为其 雅可比根。则函子 $B\\mapsto B/\\mathfrak r B$ 给出有限平展 $A$-代数范畴与有限平展 $(A/\\mathfrak r)$-代数范畴的等价。",
+    "length": 112,
+    "source": "2ee81b3433a4878f577bd23f2f53b68143b5226899ff64153cdc6a6ebeb1d1c6",
+    "target": "7c4f79bd8e4b6d13b631c07bdb870db667d35addae1be2986f89454a61c4ff1e",
+    "edits": [
+      [
+        0,
+        112,
+        "设 $A$ 为亨泽尔环，$\\mathfrak r$ 为其雅可比根。则函子 $B\\mapsto B/\\mathfrak r B$ 给出有限平展 $A$-代数范畴与有限平展 $(A/\\mathfrak r)$-代数范畴的等价。"
+      ]
+    ]
+  },
+  {
+    "anchor": "因 $A/\\mathfrak m\\to A_\\lambda/\\mathfrak m A_\\lambda=A_\\lambda/\\mathfrak m_\\lambda$ 双射，同态 $\\mathfrak m^n/\\mathfrak m^{n+1}\\to\\mathfrak m_\\lambda^n/\\mathfrak m_\\lambda^{n+1}$ 亦双射。结论由 布尔巴基《交换代数》第三章 §2 第 8 款定理 1 的推论 3 得到。",
+    "length": 217,
+    "source": "3a2ce96599aca0d963c97e9be60604d5b69b80ef73b3f3c7a011bc1981f32826",
+    "target": "dd209f1daa45952d3f21f35dde46317c3b5fffb13e478d0caa4e4dd0332f21c9",
+    "edits": [
+      [
+        0,
+        217,
+        "因 $A/\\mathfrak m\\to A_\\lambda/\\mathfrak m A_\\lambda=A_\\lambda/\\mathfrak m_\\lambda$ 双射，同态 $\\mathfrak m^n/\\mathfrak m^{n+1}\\to\\mathfrak m_\\lambda^n/\\mathfrak m_\\lambda^{n+1}$ 亦双射。结论由布尔巴基《交换代数》第三章 §2 第 8 款定理 1 的推论 3 得到。"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $(B_\\alpha)$ 为 阿廷环的归纳系，$B=\\varinjlim_\\alpha B_\\alpha$ 为其归纳极限。若 $B$ 诺特，则 $B$ 为阿廷环。若又对 $\\alpha\\leq\\beta$ 同态 $\\varphi_{\\beta\\alpha}:B_\\alpha\\to B_\\beta$ 均单射，则存在 $\\lambda$，使得对 $\\alpha\\geq\\lambda$，$B_\\alpha$ 的局部因子 $B_\\alpha^{(i)}$ 的个数恒定，对每个 $i$ 有 $\\varphi_{\\beta\\alpha}(B_\\alpha^{(i)})\\subset B_\\beta^{(i)}$，并且 $B^{(i)}=\\varinjlim_\\alpha B_\\alpha^{(i)}$ 是 $B$ 的局部因子。",
+    "length": 363,
+    "source": "9711703c1ddfe7af43d32b5b6a020c168d50e98291ee565239e8e5e6313e8163",
+    "target": "aa21f608a1e3663e33de375d45175c4da8350b2cd2a7f309fd38efb1049ce6fb",
+    "edits": [
+      [
+        0,
+        363,
+        "设 $(B_\\alpha)$ 为阿廷环的归纳系，$B=\\varinjlim_\\alpha B_\\alpha$ 为其归纳极限。若 $B$ 诺特，则 $B$ 为阿廷环。若又对 $\\alpha\\leq\\beta$ 同态 $\\varphi_{\\beta\\alpha}:B_\\alpha\\to B_\\beta$ 均单射，则存在 $\\lambda$，使得对 $\\alpha\\geq\\lambda$，$B_\\alpha$ 的局部因子 $B_\\alpha^{(i)}$ 的个数恒定，对每个 $i$ 有 $\\varphi_{\\beta\\alpha}(B_\\alpha^{(i)})\\subset B_\\beta^{(i)}$，并且 $B^{(i)}=\\varinjlim_\\alpha B_\\alpha^{(i)}$ 是 $B$ 的局部因子。"
+      ]
+    ]
+  }
+]
