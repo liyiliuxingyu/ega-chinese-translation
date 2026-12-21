@@ -92,6 +92,12 @@ def audit(book):
     v = clean(book[book.index(first):book.index(last)])
     require(not re.search(r'\\(?:includegraphics|pdfximage|input|include|includepdf)\b', v),
             '出现外置图像或文件，请复核可编辑性')
+    # layout.adjust 为防断行把三个箭头合排为一个公式。只还原本条的整段固定字样。
+    original = r'蕴含关系 d) $\Rightarrow$ a) $\Rightarrow$ b) $\Rightarrow$ c) 都是直接的。对最后一步，须用（4.6.10）'
+    printed = r'蕴含关系 $\,\mathrm{d)}\Rightarrow\mathrm{a)}\Rightarrow\mathrm{b)}\Rightarrow\mathrm{c)}$ 都是直接的。对最后一步，须用（4.6.10）'
+    if printed in v:
+        require(v.count(printed)==1 and original not in v,'（4.6.10）引句重出')
+        v = v.replace(printed,original)
     bound = '% BEGIN text/ch2.tex' in book
     keys, labels = targets(book, bound)
     data = {key: [] for key in TABLES}

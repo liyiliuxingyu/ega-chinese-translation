@@ -350,6 +350,17 @@ def audit(book):
     require(book.count('% BEGIN section8-body.tex')==book.count('% END section13-15-body.tex')==1,
             '缺分册起止标记')
     v = clean(prior.fascicle(book))
+    # 与 layout.adjust 对应。指纹仍以合排前的源码为准，不放宽标题、引文和式图的校验。
+    for old,new in (
+        (r'\hypertarget{leaf:IV.3:1}{}',
+         r'\hypertarget{leaf:IV.3:1}{}\markboth{第四章第三分册}{第四章第三分册}'),
+        (r'\subsection{预概形的射影极限上的有限表示预概形}\hypertarget{heading:IV:8.8}{}',
+         r'\subsection{预概形的射影极限上的有限表示预概形}\enlargethispage{1pt}\hypertarget{heading:IV:8.8}{}'),
+        ('具体地，仍用上文多项式换底后的记号',
+         r'\enlargethispage{1pt}具体地，仍用上文多项式换底后的记号'),
+    ):
+        require(v.count(new)<=1,'排版调整重出 '+new)
+        v = v.replace(new,old)
     require(not re.search(r'\\(?:includegraphics|pdfximage|input|include|includepdf)\b',v),
             '出现外置图像或文件，请复核可编辑性')
     before = bool(re.search(r'\\src\{\\hyperlink\{orig:IV\.3:(\d+)\}\{\1\} 至 (\d+)\}',v))
