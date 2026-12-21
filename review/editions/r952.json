@@ -1,0 +1,41 @@
+[
+  {
+    "anchor": "比较同构下 $\\widehat{\\rho_{\\G}}$ 的伴随同态是 $f^*\\G$ 的恒等同态的完备化，即 $\\widehat f^*\\F$ 的恒等同态，这也直接验证了它等于 $\\rho_{\\F}$。",
+    "length": 101,
+    "source": "cbae1fd167282e1e8e9291c2034823d30f4753cb8ae7335f69dfbe86e258d064",
+    "target": "7c8c78aa34970bf7417485b00731b7109904db690e94ea734c59cf06bf6cb892",
+    "edits": [
+      [
+        101,
+        101,
+        "\n\n\\par\\smallskip\\noindent\\textit{译者辨析。}这里先在通常概形 $\\Spec(B)$ 上对 $\\PP$、$\\R$ 应用（I，\\hyperlink{para:1:9.3.4}{9.3.4}，又见\\hyperlink{errIII:29}{清单二 B 第 29 项}），然后才作完备化。若只考察形式概形的底空间，支集的包含关系一般不足以推出这样的零化。譬如取域 $k$，在带 $(t)$-进制拓扑的 $k[[t]]$ 的形式谱上，结构层和它模去 $(t)$ 所得的商层都以唯一的点为支集，但对每个 $n>0$，$t^n$ 乘以结构层的整体截面 $1$ 都不为零。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\transnote{原印此处引（\\hyperlink{para:3:5.2.4}{5.2.4}），但所用的零化结论见紧前的引理（\\hyperlink{para:3:5.3.4}{5.3.4}）。}",
+    "length": 99,
+    "source": "7fdbc392db350287e306ce053f0abf2b034d8ebc0ae51075a44c2c792d663861",
+    "target": "ed7de72d77301d7cbe02394d67018ff4b6e2a086c2d52a76c52b8cbfaf195e87",
+    "edits": [
+      [
+        50,
+        52,
+        "该推论论述充分高次扭转后的整体生成性。此处对固有态射 $g$ 及开集 $U$ 应"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\textit{译者补证。}应用归纳假设时，核的支集包含于 $E$，余核的支集包含于 $\\widehat g_*(\\widehat g^*\\F)$ 的支集。两者均为在 $\\widehat Y$ 上固有的闭集，作为 $\\widehat T$ 中的闭集仍有此性质。",
+    "length": 139,
+    "source": "c1cae93d4f80e78bc966e2b51d9968891251d4d9b7c406543ed4778ab435fd49",
+    "target": "0bd4adc1cc3f37ae4b20b5708204f917980279cc4cccb52d0d351a9f38046d34",
+    "edits": [
+      [
+        23,
+        23,
+        "先说明上面两个等式。由（I，\\hyperlink{para:1:10.14.7}{10.14.7}）对 $\\OO_T$ 的结论及完备化的正合性（I，\\hyperlink{para:1:10.8.8}{10.8.8}），$\\widehat j$ 的定义理想为 $(\\M^n)^\\wedge$。将（I，\\hyperref[eq:1:10.8.10.1]{10.8.10.1}）用于乘法同态的源，再取像，可知此理想等于 $\\widehat\\M^{\\,n}$。对 $\\N=\\PP$ 或 $\\R$，典范同态\n\\[\n \\N\\longrightarrow\\widehat j_*(\\widehat j^*(\\N))\n\\]\n在 $\\widehat T$ 的点处就是模去 $\\widehat\\M^{\\,n}\\N$ 的商映射，故为同构。在其余点处，$\\widehat\\M^{\\,n}$ 的茎是单位理想，故两端的茎均为零。\n\n"
+      ]
+    ]
+  }
+]
