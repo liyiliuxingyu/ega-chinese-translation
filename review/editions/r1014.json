@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\Needspace{9\\baselineskip}\n\\noindent\\textbf{原文续。}不过仍有下列结果。",
+    "length": 58,
+    "source": "cb28f23e4e60f1ec68ccd98d51cd1dc4d8a6003a54b2dfab0e0bbcc85f762203",
+    "target": "a5aa04c66a0d9dcf94e23e6358562c0d3d9e3194ebb1fbf4532040cacf85b2df",
+    "edits": [
+      [
+        0,
+        58,
+        "% begin r1014\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者另例（分离族在两个整环之间的自由换底，待外审）。}\n上面的反例用到平方零理想。即使把底环取成 $\\Z$，换底代数取成整环，结论仍可失效。这里还可把全部同态都取成凝聚模之间的商同态。\n\n设 $X=\\Spec\\Z$。对每个素数 $p$ 取 $Z_p=X$、$f_p=1_X$，并取商同态\n\\[\n u_p\\colon\\OO_X\\longrightarrow\\OO_X/p\\OO_X .\n\\]\n这是分离族。事实上，由（\\hyperlink{new:IV-11:11.9.4}{11.9.4}），只须在每个非空主开集 $D(a)$ 上检验。若 $\\Z[1/a]$ 中的元素 $b/a^r$ 在所有商中均为零，则每个不整除 $a$ 的素数都整除 $b$，故 $b=0$。\n\n在 $\\mathbb Q[T]$ 中置\n\\[\n e_n=T^n/n!\\quad(n\\ge0),\\qquad B=\\bigoplus_{n\\ge0}\\Z e_n .\n\\]\n因 $e_0=1$ 且 $e_m e_n=\\binom{m+n}{m}e_{m+n}$，这是一个子环。于是 $B$ 是整环，且为非零自由 $\\Z$-模，故 $\\Spec B\\to X$ 忠实平坦。依（\\hyperlink{new:IV-11:11.9.5}{11.9.5}），换底后的同态由 $B\\to B/pB$ 给出。在整体截面上，核的交仍为零，因为任一属于该交的元素在基 $(e_n)$ 下的各整数坐标都被每个素数整除。这也可由（\\hyperlink{new:IV-11:11.9.7}{11.9.7}）推出。\n\n然而在主开集 $D(T)$ 上，因 $T^p=p!\\,e_p\\in pB$，每个靶层都为零，而源层的截面 $1$ 非零。更明确地说，\n\\[\n B_T=\\mathbb Q[T,T^{-1}],\n\\]\n因为 $e_n/T^n=1/n!$。因此这个非空开集的像只含 $X$ 的泛点，换底后的族不能在该开集上分离截面。\n\n这里 $B$ 不是有限型 $\\Z$-代数。任意有限多个元素都属于某个 $\\Z[1/d][T]$，但取不整除 $d$ 的素数 $p$，便有 $e_p\\notin\\Z[1/d][T]$。所以和前例一样，本例也不在（\\hyperlink{new:IV-11:11.9.10}{11.9.10}，ii）的两种情形之内。\n% end r1014\n\n\\Needspace{9\\baselineskip}\n\\noindent\\textbf{原文续。}不过仍有下列结果。"
+      ]
+    ]
+  }
+]
