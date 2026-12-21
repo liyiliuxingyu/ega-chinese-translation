@@ -4988,7 +4988,7 @@ composante fixe,固定分支,V 第三篇 3.1 后,固定点集在环境中余维�
 sans composante fixe,无固定分支,V 第三篇 3.1 后,任意底上逐纤维定义
 groupe orthogonal absolu,绝对正交群,IV.17.16.12,整系数标准型的稳定子。
 schéma en groupes orthogonal relatif à la forme,相对于该型的正交群概形,IV.17.16.12,一般型也有此闭稳定子。
-fibré principal homogène,主齐性纤维丛,IV.17.16.12,这里为 fppf 拓扑的右挠子。
+fibré principal homogène,主齐性纤维丛,IV.17.16.12,这里为 fppf 拓扑的右扭子。
 groupe structural,结构群,IV.17.16.12,取在相应底上的群概形。
 catégorie fibrée,纤维范畴,IV.17.16.12,以预概形为底。
 théorie de la descente plate,平坦下降理论,IV.17.16.12,此处使用忠实平坦覆盖。
@@ -5026,7 +5026,7 @@ fibré multiprojectif,多重射影丛,IV.21 提要,后文由有限个射影丛�
 système linéaire de diviseurs,除子的线性系,IV.21 提要,与到射影丛的态射及可逆模相联系。
 schéma de paramètres,参数概形,IV.21 提要,指除子线性系的参数概形。
 schéma de Brauer-Séveri,布劳尔--塞维里概形,IV.21 提要,经满射平展基扩张后成为射影丛。
-torseur de groupe le groupe projectif,以射影群为结构群的挠子,IV.21 提要,保留法稿换用挠子的改笔。
+torseur de groupe le groupe projectif,以射影群为结构群的扭子,IV.21 提要,保留法稿换用扭子的改笔。
 groupe de Picard,Picard 群,IV.21.1.1,由可逆模同构类组成的群。
 à isomorphisme unique près,在唯一同构意义下,IV.21.1.1,必须同时固定分解同构。
 multiplicité radicielle,纯不可分重数,V-H 2.16,极大相伴素循环对应泛点的几何长度。参见（IV，4.7.5、4.7.8）。
@@ -5560,7 +5560,7 @@ composante neutre,单位分支,IV 第14节导言,群概形纤维中含单位元�
 pinceau linéaire,线性束,V 8.1,参数空间为对偶射影空间内的直线
 hyperplan exceptionnel,例外超平面,V 8.2,余维不必恰为二
 fibrés principaux homogènes,齐性主丛,射影丛篇提要,打叉旧称。
-torseurs,挠子,射影丛篇提要,本稿替换后的用语。
+torseurs,扭子,射影丛篇提要,本稿替换后的用语。
 restriction à,在……上的限制,推论 1.4 的变式,原稿把值改成限制。
 couper excédentairement,超额相交,V-H 12,交维数大于正常值
 cran de la filtration,过滤的一阶,V-H 12,按交维数下界取闭层
@@ -6485,3 +6485,9 @@ homomorphisme canonique,典范同态,II 2.8.8.2,照原印保留同构号，另�
 inverse à gauche,左逆,0.20.5.12,余法同态的左逆
 inverse à droite,右逆,0.20.5.12,商代数同态的截面
 extension triviale,平凡扩张,0.20.5.14,本处取交换扩张
+pseudo-torseur,伪扭子,第四章（16.5.15）,只在非空截面集上要求单传递作用。
+torseur,扭子,第四章（16.5.15）及第五章射影丛篇提要,要求局部有截面。正文及法稿改笔说明同用此译。
+fibré principal homogène,主齐性纤维丛,第五章二次型篇（16.12）,法稿保留此词。译者补证中说明这是 fppf 拓扑下的右扭子。
+torseur à droite,右扭子,第五章二次型篇（16.12）译者补证,术语对照。标架与正交群元素作右复合。
+torseur sous un fibré vectoriel,向量丛下的扭子,第五章超平面截面篇第 11 目译者补证,术语对照。两左逆之差经商模分解。
+torseurs de groupe le groupe projectif,以射影群为结构群的扭子,第五章射影丛篇提要,第 25 号稿第 138 页末替换齐性主丛的改笔。
