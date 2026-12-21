@@ -1,0 +1,41 @@
+[
+  {
+    "anchor": "这是译者订读，清单三 B 第 1 项未明改此下标。}",
+    "length": 26,
+    "source": "e025ef0a0d9f20f983fd4b935cc862829018dc6d6f6e5edc8029e45b500ccc62",
+    "target": "479544d2ce3609e30e204dd01ed826aca0af8ae026a15b77a3d1315e96455e45",
+    "edits": [
+      [
+        7,
+        26,
+        "\\hyperlink{err3b:1}{清单三 B 第 1 项}未明改此下标。}\n\n\\par\\smallskip\\noindent\\textbf{译者补证。}\n固定 $r\\geq2$ 和函数 $q\\colon\\mathbf Z\\to\\mathbf Z$。假定第 $r$ 页在总次数 $n$ 上至多只有位置 $(n-q(n),q(n))$ 可以非零。单凭这些位置就能保证从第 $r$ 页起的所有微分为零，当且仅当\n\\[\n q(n+1)\\geq q(n)+2-r\\qquad(n\\in\\mathbf Z).\n\\]\n这里要求结论对一切满足位置限制的谱序列都成立。若不等式成立，由于 $d_s$ 的双次数为 $(s,1-s)$，当 $s\\geq r$ 时，从上述位置出发的微分的靶的第二指标为 $q(n)+1-s<q(n+1)$，故靶为零。\n\n反之，若不等式对某个 $n$ 失效，置 $p=n-q(n)$，$s=1+q(n)-q(n+1)$，则 $s\\geq r$。取域 $k$ 上仅有两项的复形\n\\[\n K^n=kx\\xrightarrow{\\ d\\ }K^{n+1}=ky,\\qquad d(x)=y.\n\\]\n给定有限递降滤过，使 $x,y$ 所在的最高滤过次数依次为 $p,p+s$。依（\\hyperlink{ss:0:11.2.2}{11.2.2}），当 $2\\leq j\\leq s$ 时，第 $j$ 页恰在\n\\[\n (p,q(n)),\\qquad (p+s,q(n+1))\n\\]\n各有一维。事实上，模 $F^{p+j}$ 后 $x$ 是上闭链，而在求第二个位置的上边界时，$F^{p+s-j+1}$ 尚不含 $x$。到 $j=s+1$ 时，模 $F^{p+s+1}$ 后 $x$ 已非上闭链，且 $y$ 成为来自 $x$ 的上边界。故第 $s+1$ 页为零，$d_s^{p,q(n)}$ 必为同构。若 $s>r$，第 $r$ 页与第 $r+1$ 页虽相同，其后各页仍有变化。"
+      ]
+    ]
+  },
+  {
+    "anchor": "故 $q(n)=n$，正合于第四章第四分册清单三 B 第 1 项的订正。}",
+    "length": 37,
+    "source": "cd28e645f24fbdb07056319cebf933ec1f71443199d0be68d97a1546c450fa15",
+    "target": "3550804a8823c09d8ce7401e49fff6860c3c73e8600e25590bb97a61429aefb4",
+    "edits": [
+      [
+        21,
+        32,
+        "\\hyperlink{err3b:1}{清单三 B 第 1 项}"
+      ]
+    ]
+  },
+  {
+    "anchor": "在每个共同仿射片上，两个退化情形都符合作者在清单三 B 第 1 项中对",
+    "length": 35,
+    "source": "6bc9a702c258b316237b2a84ae1f5aca9ee1807501a46619ae487b5d67c9f077",
+    "target": "b41e042ee62c7ea56f583d164591f8b52b19f7e32cd2b928b973179a10980fff",
+    "edits": [
+      [
+        0,
+        33,
+        "逐个共同仿射片看，两种退化均符合作者在\\hyperlink{err3b:1}{清单三 B 第 1 项}"
+      ]
+    ]
+  }
+]
