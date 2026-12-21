@@ -1,0 +1,4 @@
+[{"anchor":"\\subsection{形式光滑代数}\\hypertarget{heading:0:19.3}{}\n\\src{\\hyperlink{orig:IV.1:79}{79}、\\hyperlink{orig:","length":9850,"source":"48f68d3c07ae35c7aa58cec24377e26f8377cd7c95cfa848f59b62029c4ce59f","target":"306b3215141fed5250fb27a68e464d40f857fa27b1b27759bfc721f52556c672","edits":[[7668,7669,"陪集"],
+[7689,7689,"代表"],
+[7690,7691,""],
+[9850,9850,"\n\n\\par\\medskip\\noindent\\textbf{译者补证（乘积拓扑下的任意乘积）。}\n（\\hyperlink{new:0-IV:19.3.5}{19.3.5}，v）在给乘积赋予乘积拓扑时也适用于任意非空指标集 $I$。为证充分性，设 $B=\\prod_{i\\in I}B_i$。若 $u:B\\to C/\\frJ$ 连续且右端离散，则存在有限非空子集 $H\\subset I$，使\n\\[\n \\Ker\\!\\left(B\\longrightarrow\\prod_{i\\in H}B_i\\right)\\subset\\Ker u.\n\\]\n事实上，$\\Ker u$ 包含一个只限制有限多个坐标的基本邻域。投影是开满射，故因子同态连续。对这有限个因子应用上面的证明，再与投影复合，就得到连续提升。反过来，对每个 $i$，把 $B$ 写成第 $i$ 个因子和其余因子乘积的二元乘积即可（单因子时无须证明）。\n\n这里用到的是核的开放性。不能只凭代数同态这个条件就断言可经有限个坐标分解。例如取域 $k$，在 $B=\\prod_{i\\ge1}k$ 中选取一个包含有限支撑理想的极大理想 $\\mathfrak m$。商同态 $B\\to B/\\mathfrak m$ 消去所有单坐标幂等元。若它能经有限个坐标分解，就会将相应有限个幂等元的和映到 $1$，矛盾。"]]}]
