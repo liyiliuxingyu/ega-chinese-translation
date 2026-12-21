@@ -3878,3 +3878,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R960 第三卷谱序列的退化条件与两项滤过复形
 
 单排用 `python review/editions/build.py r960`。[对照记录和数学复核](R960.md)。
+
+## R961 第四章第一分册　Cohen 代数与完备局部环的结构
+
+单排用 `python review/editions/build.py r961`。[对照记录和数学复核](R961.md)。
