@@ -3826,3 +3826,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R947 法稿第 29 页的叠字与 Stein 分解的有限因子
 
 单排用 `python review/editions/build.py r947`。[对照记录和数学复核](R947.md)。
+
+## R948 第三卷第二分册的外幂公式与半连续性原注所引书目
+
+单排用 `python review/editions/build.py r948`。[对照记录和数学复核](R948.md)。
