@@ -223,6 +223,13 @@ def main():
             for p in files:shutil.rmtree(folder/('temp-'+p.stem))
 
 def collection(book,stage):
+    # A page break inside this reference left an annotation open over a footnote.
+    if 'r928' in STAGES[:STAGES.index(stage)+1]:
+        ref=r'\hyperlink{err3b:46}{清单三 B 第 46 项}'
+        line='第四分册第 358 页'+ref+'补入局部有限表示'
+        if line in book:
+            if book.count(line)!=1:raise ValueError(line)
+            book=book.replace(line,line.replace(ref,r'\mbox{'+ref+'}'))
     title='代数几何基础·中文译校工作稿 '+stage.upper()
     if '第九十九版中文译校合订本' in book:
         a=book.index('% END preamble.tex\n')+len('% END preamble.tex\n')
