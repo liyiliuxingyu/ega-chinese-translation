@@ -1,0 +1,28 @@
+[
+  {
+    "anchor": "下文保留原证明，另举例说明这一步的困难，并按原假设补证。",
+    "length": 28,
+    "source": "508316f590bc264d7db3b5d8a0eeaeb91612c6d8d343eed8b469fef60d45ee5a",
+    "target": "2760e406a3691c6ff5b56c55726e884633da0eb5dc9bd9e69b10d43f03a4833d",
+    "edits": [
+      [
+        28,
+        28,
+        "无下界情形的关键比较另有\\hyperlink{proof:III.2:6.2.5:stalk}{逐茎的证法}。"
+      ]
+    ]
+  },
+  {
+    "anchor": "此证未对无下界的原复形假定第二谱序列双正则。\\hfill$\\square$",
+    "length": 37,
+    "source": "3f324e6247d7cdb4a034179e32aaf89995dd040cdb8e7a94607af03d330a7fbe",
+    "target": "c6b7e1990ff04afb8498d0781777b38083ffc38ffdaac6b4ac5bc6437283e0ae",
+    "edits": [
+      [
+        37,
+        37,
+        "\n\n\\par\\smallskip\\Needspace{8\\baselineskip}\n\\noindent\\hypertarget{proof:III.2:6.2.5:stalk}{}\\textbf{译者补证（P02，截断比较的另一证法）。}\n沿用前两步的界及第三步中有下界复形的结论。固定 $y$，取\n\\[\n s<\\min\\{t,n-1-d_y\\}.\n\\]\n把投影 $\\K^\\bullet\\to T_s$ 提升为两个内射 Cartan--Eilenberg 解消之间的态射（0，\\hyperlink{ss:0:11.4.2}{11.4.2}）。逐项施 $f_*$，再取 $y$ 处的茎，得双复形态射 $C\\to C_s$。取茎正合且与直和交换，故总上同调正是相应超上同调层的茎。在两个双复形中，横指标 $i$ 为复形次数，纵指标 $j$ 为解消次数。每一列的上同调在 $j>d_y$ 时为零。将第 $d_y$ 行换成纵向上闭链，删去更高各行，便得到子双复形。两处嵌入逐列诱导上同调同构。因 $j<0$ 时各项为零，第一谱序列正则，故两处嵌入也诱导总上同调同构（0，\\hyperlink{ss:0:11.3.3}{11.3.3}（iii）及\\hyperlink{ss:0:11.1.5}{11.1.5}）。\n\n现在总次数 $n-1,n,n+1$ 中各项的横指标都满足 $i\\geq n-1-d_y>s$，所以只保留 $i>s$ 的列所成的子双复形，第 $n$ 次总上同调不变。在这些列上，$\\K^i\\to T_s^i$ 是恒等映射，故比较态射逐列诱导上同调同构。再用第一谱序列的比较定理，便得\n\\[\n \\mathcal H^n(f,\\K^\\bullet)_y\\iso\\mathcal H^n(f,T_s)_y.\n\\]\n再复合由 $T_s\\to T_t$ 诱导的同构即得所需结论。这里随点而变的只是辅助截断 $s$，最后的投影 $\\K^\\bullet\\to T_t$ 对各点相同。\\hfill$\\square$"
+      ]
+    ]
+  }
+]
