@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r464",
+    "length": 10,
+    "source": "a007ca165ba68da78acdbf423c5ed800fd22b931511a19a25b46d757d791d90d",
+    "target": "aa060dcce0d86cae481b922807d970f474b0607cf28537a125fa32dff3955180",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r464\n\n% begin r1002\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补注（拟紧群概形的两项猜想，待外审）。}\n这两项猜想后来都得到肯定的回答。这里先引所需的逼近定理，再说明如何从中得到原文所说的范畴等价。\n\n\\par\\smallskip\\noindent\\emph{逼近定理。}\n设 $G$ 为域 $k$ 上的拟紧群预概形。它自动分离。事实上，单位元是闭点，因为它的任一特殊化都有一个仿射开邻域，这个邻域必含单位元，而有理点在仿射开集中是闭点。故单位截面是闭浸入。沿 $(x,y)\\mapsto x^{-1}y$ 拉回此截面，便得到对角态射。\n\n据 D.~Perrin，\\href{https://doi.org/10.24033/bsmf.1830}{\\textit{Approximation des schémas en groupes, quasi compacts sur un corps}}，\\textit{Bull. Soc. math. France} \\textbf{104}（1976），第 325 页基本定理 0.0 及第 334 页的结论，有滤过射影系 $(G_i)$，各项均为 $k$ 上的有限型群概形，并且\n\\[\n G\\simeq\\varprojlim_i G_i .\n\\]\n各投影 $q_i\\colon G\\to G_i$ 都给出 fpqc 层的商。对一切充分大的 $i$，$q_i$ 和所有转移同态 $G_j\\to G_i$（$j\\ge i$）都是仿射的。这里不要求 $G$ 约化或连通。\n\n因 $G_i$ 在域上有限型且分离，它在 $k$ 上有限表示。取上述任一充分大的 $i$，就得到（\\hyperlink{new:IV-8:8.13.4}{8.13.4}）所要求的分解，故 $G$ 本质仿射。反之，在 $k$ 上本质仿射的预概形显然拟紧。这样就得到了第一个猜想。又 $N_i=\\Ker(q_i)$ 是仿射态射 $q_i$ 在单位元上的纤维，故是仿射群概形。因此在 fpqc 层的意义下有正合列\n\\[\n 1\\longrightarrow N_i\\longrightarrow G\n \\xrightarrow{q_i}G_i\\longrightarrow1 .\n\\]\n这也说明了原文末尾所说的扩张。此处的满性指局部能提升截面，未断言每个 $k$-有理点均能提升为 $k$-有理点。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\emph{群同态的下降。}\n现在从任意两个本质仿射的 pro-代数群 $(G_i)$、$(H_j)$ 出发，记其极限为 $G,H$。各极限都带有逐分量给出的群结构，且因到充分后级的投影仿射而拟紧。用 $\\Hom_{\\rm gr}$ 表示 $k$ 上的群概形同态集。我们有典范双射\n\\[\n \\varprojlim_j\\varinjlim_i\\Hom_{\\rm gr}(G_i,H_j)\n \\xrightarrow{\\sim}\\Hom_{\\rm gr}(G,H).\n\\]\n只须检验固定 $j$ 时到 $H_j$ 的同态。由（\\hyperlink{new:IV-8:8.13.1}{8.13.1}），任给同态 $G\\to H_j$，其底态射有代表 $a_i\\colon G_i\\to H_j$。写 $m_i,m'_j$ 为相应的乘法。两个态射\n\\[\n a_i m_i,\\quad m'_j(a_i\\times a_i)\\colon G_i\\times_k G_i\\longrightarrow H_j\n\\]\n在 $G\\times_k G$ 上相等。由滤过性，对角指标在指标对中共尾，故 $G\\times_k G$ 是各 $G_i\\times_k G_i$ 的射影极限。对此积系再用（\\hyperlink{new:IV-8:8.13.1}{8.13.1}）的单射性，知上面两个态射在某一共同后级已相等。该级的代表便保持乘法，因而在每个试验预概形的点集上也保持单位元和逆元，故为群同态。两个这样的代表若在极限上相等，同样在某一后级已经相等。这就给出固定 $j$ 时的双射。它与 $H_j$ 的转移同态相容，取射影极限即得所示公式。\n\n由（\\hyperlink{new:IV-8:8.13.3}{8.13.3}），左端正是这两个 pro-代数群之间的态射集。于是取极限的函子全忠实。逼近定理又给出本质满性。再由（\\hyperlink{new:IV-8:8.13.5}{8.13.5}）的等价保有限积，便得到第二个猜想。这里允许将一个 pro-对象换成同构的对象，并未给任意选定的每个近似预概形都赋以群结构。\n% end r1002"
+      ]
+    ]
+  }
+]
