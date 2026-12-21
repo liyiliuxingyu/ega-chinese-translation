@@ -1,0 +1,808 @@
+[
+  {
+    "anchor": "第二式的常数 $K$ 取自第二个因子。把系数映到 $K$ 的乘法同态给出 $B\\twoheadrightarrow K[[t]]$，核为幂零理想，故 $B$ 为局部环且 $B_{\\mathrm{red}}$ 正规，从而几何单支。此时 $k(x)=k'=K$ 而 $k(y)=k$。张量积有非零幂零元，不能等于 $B'$ 的剩余域。其约化正是这个剩余域。",
+    "length": 176,
+    "source": "ea78912194ecb8b13311180d5e48f161e1b77c92365f72ff4696c982351f0940",
+    "target": "bab276f4f97f50a2140d52a63174cec97a7f3415b1c10a063100dbaa3d57e43f",
+    "edits": [
+      [
+        0,
+        176,
+        "第一式取 $\\epsilon=u^{1/p}\\otimes 1-1\\otimes u^{1/p}$。它的 $p$ 次幂是零，而由 $1,u^{1/p},\\ldots,u^{(p-1)/p}$ 是 $K$ 的一组 $k$-基可知它非零。第二式的常数 $K$ 取自第二个因子。把系数映到 $K$ 的乘法同态给出 $B\\twoheadrightarrow K[[t]]$，核为幂零理想，故 $B$ 为局部环且 $B_{\\mathrm{red}}$ 正规，从而几何单支。此时 $k(x)=k'=K$ 而 $k(y)=k$。张量积有非零幂零元，不能等于 $B'$ 的剩余域。其约化正是这个剩余域。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{33}{IV，12.1.2}\\hypertarget{err3b:33}{}",
+    "length": 44,
+    "source": "dc3f1b5d9c3e62385e11ed8795dd4e45cd550034478b15b33d72aaa125230ba4",
+    "target": "1a81ce2a82d0e4e2c324c1db3b7afdcc1f95e10812a2a06308053b2030140451",
+    "edits": [
+      [
+        0,
+        44,
+        "\\Corr{33}{IV，\\hyperlink{new:IV-12:12.1.2}{12.1.2}}\\hypertarget{err3b:33}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "（i）中所举的例子不正确，所考虑的态射是开的。下面构造一个平坦态射 $f\\colon X\\to Y$，其在 $X$ 的一个不可约分支上的限制不是开态射。令 $Z=\\Spec(\\mathbf C[U,V])$ 为复数域上的仿射平面，把 $Z$ 的两个不同闭点 $a,b$ 粘为一点，得到概形 $Y$。有 $Y=\\Spec(B)$，其中 $B$ 是 $\\mathbf C[U,V]$ 的子环，由在 $a,b$ 两点取值相同的多项式组成（$Z$ 的闭点集认作 $\\mathbf C$）。\\nobreak\\footnote{\\textbf{译注。}此处照原印第356页。由 $Z=\\Spec(\\mathbf C[U,V])$，应读作 $\\mathbf C^2$，第三分册相应译文已据此改读。}显然 $B$ 是 $\\mathbf C[U,V]$ 的一个余维为 $1$ 的 $\\mathbf C$-向量子空间，故 $\\mathbf C[U,V]$ 是有限型 $B$-模，从而态射 $Z\\to Y$ 有限。若 $c$ 是将 $a,b$ 粘合所得的 $Y$ 的点，则 $c$ 的原像为 $\\{a,b\\}$。现取 $Z$ 的两个副本 $Z_1,Z_2$，令 $a_i,b_i$ 分别为 $Z_i$ 中与 $a,b$ 对应的点（$i=1,2$）。把 $a_1$ 与 $b_2$ 粘合、$b_1$ 与 $a_2$ 粘合，得到概形 $X$（参见（6.5.5，ii））。容易看出（同处），所得态射 $X\\to Y$ 平坦且有限（甚至是平展的），且 $Z_1,Z_2$ 可等同于 $X$ 的两个不可约分支。然而若 $D$ 是 $Z_1$ 中经过 $a_1$ 而不经过 $b_1$ 的直线，则 $Z_1$ 的开集 $Z_1-D$ 在 $Y$ 中的像 $V$ 含 $b_1$ 的像，即点 $c$，却不含 $D$ 的泛点的像。因此 $V$ 不是 $c$ 的邻域。",
+    "length": 814,
+    "source": "65bfe7ef0b36d10482244db649441dde9b03b3362bbc6ad03bae58f0f0a87ae3",
+    "target": "7fe5200160641f645cce7c04d26ab8b77396c280c183d5ff85cd6720ba308701",
+    "edits": [
+      [
+        0,
+        814,
+        "（i）中所举的例子不正确，所考虑的态射是开的。下面构造一个平坦态射 $f\\colon X\\to Y$，其在 $X$ 的一个不可约分支上的限制不是开态射。令 $Z=\\Spec(\\mathbf C[U,V])$ 为复数域上的仿射平面，把 $Z$ 的两个不同闭点 $a,b$ 粘为一点，得到概形 $Y$。有 $Y=\\Spec(B)$，其中 $B$ 是 $\\mathbf C[U,V]$ 的子环，由在 $a,b$ 两点取值相同的多项式组成（$Z$ 的闭点集认作 $\\mathbf C$）。\\nobreak\\footnote{\\textbf{译注。}此处照原印第356页。由 $Z=\\Spec(\\mathbf C[U,V])$，应读作 $\\mathbf C^2$，第三分册相应译文已据此改读。}显然 $B$ 是 $\\mathbf C[U,V]$ 的一个余维为 $1$ 的 $\\mathbf C$-向量子空间，故 $\\mathbf C[U,V]$ 是有限型 $B$-模，从而态射 $Z\\to Y$ 有限。若 $c$ 是将 $a,b$ 粘合所得的 $Y$ 的点，则 $c$ 的原像为 $\\{a,b\\}$。现取 $Z$ 的两个副本 $Z_1,Z_2$，令 $a_i,b_i$ 分别为 $Z_i$ 中与 $a,b$ 对应的点（$i=1,2$）。把 $a_1$ 与 $b_2$ 粘合、$b_1$ 与 $a_2$ 粘合，得到概形 $X$（参见（\\hyperlink{new:IV-6:6.5.5}{6.5.5}，ii））。容易看出（同处），所得态射 $X\\to Y$ 平坦且有限（甚至是平展的），且 $Z_1,Z_2$ 可等同于 $X$ 的两个不可约分支。然而若 $D$ 是 $Z_1$ 中经过 $a_1$ 而不经过 $b_1$ 的直线，则 $Z_1$ 的开集 $Z_1-D$ 在 $Y$ 中的像 $V$ 含 $b_1$ 的像，即点 $c$，却不含 $D$ 的泛点的像。因此 $V$ 不是 $c$ 的邻域。"
+      ]
+    ]
+  },
+  {
+    "anchor": "初印的（6.5.5，ii）中，每个分支到三次曲线的映射都是由正规化给出的有限满射。仿射直线的非空开集的补集由有限多个闭点组成，该开集在曲线上之像的补集包含在这有限多个点的像中，因而也是有限闭点集。所以该限制确为开态射。",
+    "length": 109,
+    "source": "7f43b9421f0a54b0f59758c49f5b44cbb5c502dd06e4d95498ff7a906af207d2",
+    "target": "bcfb43629f42925fa46377d6607d2fc0a10eb9bb967bc573c113f7fcfd8e74c5",
+    "edits": [
+      [
+        0,
+        109,
+        "初印的（\\hyperlink{new:IV-6:6.5.5}{6.5.5}，ii）中，每个分支到三次曲线的映射都是由正规化给出的有限满射。仿射直线的非空开集的补集由有限多个闭点组成，该开集在曲线上之像的补集包含在这有限多个点的像中，因而也是有限闭点集。所以该限制确为开态射。"
+      ]
+    ]
+  },
+  {
+    "anchor": " D=\\{(r,s)\\in R\\times R\\mid r(a)=s(b),\\ r(b)=s(a)\\}.",
+    "length": 52,
+    "source": "0bddcc0de1222b937782e072470d63c38526c946ffa705704ab8183a4be5ccc3",
+    "target": "65f81ee4225ae1b18898b8095cb4f8f79fbbcf0c75341b1218cd5fee548bff63",
+    "edits": [
+      [
+        0,
+        52,
+        " R'=\\{(r,s)\\in R\\times R\\mid r(a)=s(b),\\ r(b)=s(a)\\}."
+      ]
+    ]
+  },
+  {
+    "anchor": "对角映射 $B\\to D$ 给出 $X=\\Spec D\\to Y$。两投影 $D\\to R$ 都满射，因为可在两点指定任意一对取值。两核的积为零且互不包含，所以两份平面正是两个不可约分支。令 $I$ 为在 $a,b$ 都消失的多项式的理想。在 $c$ 以外可逐点选取不在相应素理想中的 $d\\in I$，此时 $B_d=R_d$ 且 $D_d=R_d\\times R_d$，故该处是两份恒等映射。",
+    "length": 198,
+    "source": "2eb60c36d37c316c93c370157f82c5e3e079b27ab3d36a1df53ebb0a1815b66a",
+    "target": "dda589cf43b003ce8e297bd01c7d87721c3dba8425478e51c5afeb9223140270",
+    "edits": [
+      [
+        0,
+        198,
+        "对角映射 $B\\to R'$ 给出 $X=\\Spec R'\\to Y$。两投影 $R'\\to R$ 都满射，因为可在两点指定任意一对取值。两核的积为零且互不包含，所以两份平面正是两个不可约分支。令 $I$ 为在 $a,b$ 都消失的多项式的理想。在 $c$ 以外可逐点选取不在相应素理想中的 $d\\in I$，此时 $B_d=R_d$ 且 $R'_d=R_d\\times R_d$，故该处是两份恒等映射。"
+      ]
+    ]
+  },
+  {
+    "anchor": " B_q[T]/(T^2-q)\\xrightarrow{\\sim}D_q,\\qquad T\\longmapsto(h,-h).",
+    "length": 63,
+    "source": "587eea3fb8f46c506358cdbfea305e661e9d29666c70296981bf6d5b0169e808",
+    "target": "95c90626f6996eb3e9ea7133832bb4178d7c940cc90490a06f4f0015c779d1a1",
+    "edits": [
+      [
+        0,
+        63,
+        " B_q[T]/(T^2-q)\\xrightarrow{\\sim}R'_q,\\qquad T\\longmapsto(h,-h)."
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{34}{IV，13.2}\\hypertarget{err3b:34}{}",
+    "length": 42,
+    "source": "bb83c8f0b29a7b9f72bd1bd54ebe19d9d32671267e164941eb8cd1cdf62f3a47",
+    "target": "42be1395071cf5bd661510379a117751b4f422fd64d858871c86ab863ba68b59",
+    "edits": [
+      [
+        0,
+        42,
+        "\\Corr{34}{IV，\\hyperlink{heading:IV:13.2}{13.2}}\\hypertarget{err3b:34}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第190页倒数第5行，在标题中将“等维”改为“局部等维”。同样，在（IV，13.2.2）第191页第4行，将两处“等维”均改为“局部等维”。",
+    "length": 70,
+    "source": "eadfc3a9b2343674276998fdcd073a9c7e848ec329d3daac26bcafdcfe881304",
+    "target": "6b36032eba106324cc921b752078a3ee385c41af5d607d4b5fd6551aa5697166",
+    "edits": [
+      [
+        0,
+        70,
+        "第 \\hyperlink{orig:IV.3:190}{190} 页倒数第5行，在标题中将“等维”改为“局部等维”。同样，在（IV，\\hyperlink{new:IV-13-15:13.2.2}{13.2.2}）第 \\hyperlink{orig:IV.3:191}{191} 页第4行，将两处“等维”均改为“局部等维”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\hypertarget{orig:IV4:357}{}\\OrigPage{357}第191页第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\\mathrm{IV}}$，14.1.3），则称 $f$ 等维。”第194页倒数第6行，将“等维”改为“局部等维”。",
+    "length": 147,
+    "source": "0694265dd12683bdd91b90433469a3156ca5d587034a19dc10fcf54593ad174f",
+    "target": "21271f3645830427984ccebcc5011301af589c82145fbad35cf65024ea9de9e9",
+    "edits": [
+      [
+        0,
+        147,
+        "\\hypertarget{orig:IV4:357}{}\\OrigPage{357}第 \\hyperlink{orig:IV.3:191}{191} 页第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\\mathrm{IV}}$，\\hyperlink{new:0-IV:14.1.3}{14.1.3}），则称 $f$ 等维。”第 \\hyperlink{orig:IV.3:194}{194} 页倒数第6行，将“等维”改为“局部等维”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{35}{IV，13.3}\\hypertarget{err3b:35}{}",
+    "length": 42,
+    "source": "6a053a605a780fc38e6d0cd0b7377f574f826e2bf9b80892ec1bd96414de7f6b",
+    "target": "7fbc19d6a2cdbfc1ca259790e752302d76b8b3f773746cd8622642f9cf7899c4",
+    "edits": [
+      [
+        0,
+        42,
+        "\\Corr{35}{IV，\\hyperlink{heading:IV:13.3}{13.3}}\\hypertarget{err3b:35}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第94页倒数第4行，在标题中将“等维”改为“局部等维”。\\nobreak\\footnote{\\textbf{译者校记。}清单原印作第94页，实为第三分册第194页，见该页末（13.3.1）前的小节题。}在（IV，13.3.2）第196页倒数第6行，将两处“等维”均改为“局部等维”。第196页倒数第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\\mathrm{IV}}$，14.1.3），则称 $f$ 等维。”在（IV，13.3.7）第198页第14行，将“等维”改为“局部等维”。在（IV，13.3.9）第198页倒数第3行，将“等维性”改为“局部等维性”。第199页第10、12、20和24行，将“等维”改为“局部等维”。\\transnote{例如从 $\\Spec k$ 与 $\\mathbf A^1_k$ 的不交并到 $\\Spec k$ 的结构态射，在每一点都等维，因而局部等维。唯一纤维的两个不可约分支维数分别为零和一，故它不等维。这里用（13.3.1，a）在各自的开闭分支上检验。}",
+    "length": 464,
+    "source": "4fa68d267c7867949d743d5eaf824a18754f2fcd20434654fa2b2e65d1e997e6",
+    "target": "1c97f85d653263f95a2d0907de7aed0b84b5b96d2554b436ea731086f6cfc0d2",
+    "edits": [
+      [
+        0,
+        464,
+        "第 \\hyperlink{orig:IV.3:94}{94} 页倒数第4行，在标题中将“等维”改为“局部等维”。\\nobreak\\footnote{\\textbf{译者校记。}清单原印作第 \\hyperlink{orig:IV.3:94}{94} 页，实为第三分册第 \\hyperlink{orig:IV.3:194}{194} 页，见该页末（\\hyperlink{new:IV-13-15:13.3.1}{13.3.1}）前的小节题。}在（IV，\\hyperlink{new:IV-13-15:13.3.2}{13.3.2}）第 \\hyperlink{orig:IV.3:196}{196} 页倒数第6行，将两处“等维”均改为“局部等维”。第 \\hyperlink{orig:IV.3:196}{196} 页倒数第5行，增入“若 $f$ 的各纤维 $f^{-1}(f(x))$ 还都等维（$0_{\\mathrm{IV}}$，\\hyperlink{new:0-IV:14.1.3}{14.1.3}），则称 $f$ 等维。”在（IV，\\hyperlink{new:IV-13-15:13.3.7}{13.3.7}）第 \\hyperlink{orig:IV.3:198}{198} 页第14行，将“等维”改为“局部等维”。在（IV，\\hyperlink{new:IV-13-15:13.3.9}{13.3.9}）第 \\hyperlink{orig:IV.3:198}{198} 页倒数第3行，将“等维性”改为“局部等维性”。第 \\hyperlink{orig:IV.3:199}{199} 页第10、12、20和24行，将“等维”改为“局部等维”。\\transnote{例如从 $\\Spec k$ 与 $\\mathbf A^1_k$ 的不交并到 $\\Spec k$ 的结构态射，在每一点都等维，因而局部等维。唯一纤维的两个不可约分支维数分别为零和一，故它不等维。这里用（\\hyperlink{new:IV-13-15:13.3.1}{13.3.1}，a）在各自的开闭分支上检验。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{36}{第14节导言}\\hypertarget{err3b:36}{}",
+    "length": 41,
+    "source": "aed2768dcf4d728fe314194500388517a730332de478925d1c238592be3880c1",
+    "target": "f9459b5bdb262a9fdf4df9dd82a3e59b107cdf10c348c162c6adc130520384fa",
+    "edits": [
+      [
+        0,
+        41,
+        "\\Corr{36}{第 \\hyperlink{heading:IV:14}{14} 节导言}\\hypertarget{err3b:36}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第199页倒数第6行，将“等维”改为“局部等维”。",
+    "length": 25,
+    "source": "32651e75eb9392c3a73ae1ae57486dbb423cc748f92dbf8876c57cb6bb46a3be",
+    "target": "56c9a9762d45314991d8ad5f84858f5987f2fbc8b71d79a99df1ad498d8819a9",
+    "edits": [
+      [
+        0,
+        25,
+        "第 \\hyperlink{orig:IV.3:199}{199} 页倒数第6行，将“等维”改为“局部等维”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{37}{IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}}\\hypertarget{err3b:37}{}第 209 页倒数第 5 行，将“局部有限型”改为“局部有限表示”。（IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}）原来的陈述即使在 $f\\colon X\\to Y$ 为闭浸入、$X$ 仅由 $Y$ 的一个（闭）点 $y$ 组成且 $\\OO_{Y,y}$ 为域时也不正确。确有环 $A$ 使 $Y=\\Spec(A)$ 紧、无孤立点且全不连通，$A$ 的每一素理想 $\\mathfrak p$ 都极大，且 $A_{\\mathfrak p}$ 为域（布尔巴基《交换代数》第 II 章第 4 节习题 16、17）。显然闭浸入 $\\{y\\}\\to Y$ 不是开态射，但满足（IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}）的条件 b）和 $\\mathrm b'$）。",
+    "length": 445,
+    "source": "61071f56757a27aab9e87146d6619633b83177af000a16a7e30b83e6498c06da",
+    "target": "00aec3e3c9d4f6040e393c304ef4a9d6c3e9f36fb16fde5dbbabb436c00f7a63",
+    "edits": [
+      [
+        0,
+        445,
+        "\\Corr{37}{IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}}\\hypertarget{err3b:37}{}第 \\hyperlink{orig:IV.3:209}{209} 页倒数第 5 行，将“局部有限型”改为“局部有限表示”。（IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}）原来的陈述即使在 $f\\colon X\\to Y$ 为闭浸入、$X$ 仅由 $Y$ 的一个（闭）点 $y$ 组成且 $\\OO_{Y,y}$ 为域时也不正确。确有环 $A$ 使 $Y=\\Spec(A)$ 紧、无孤立点且全不连通，$A$ 的每一素理想 $\\mathfrak p$ 都极大，且 $A_{\\mathfrak p}$ 为域（布尔巴基《交换代数》第 II 章第 4 节习题 16、17）。显然闭浸入 $\\{y\\}\\to Y$ 不是开态射，但满足（IV，\\hyperlink{new:IV-13-15:14.4.1}{14.4.1}）的条件 b）和 $\\mathrm b'$）。\n\n\\par\\smallskip\\Needspace{5\\baselineskip}\\noindent\\textbf{译者补证（第 37 项）。}\n可取\\hyperlink{err3b:28}{第 28 项}译者补证中的布尔环。\n点 $y$ 的唯一一般化是它本身，经过 $y$ 的唯一不可约分支也是单点，故 b）和 $\\mathrm b'$）中的维数都为零。\n此闭浸入为有限型，却不在该点局部有限表示。\n否则，在 $y$ 的某个仿射主开邻域上，定义这点的理想有限生成。\n布尔环中的有限生成理想由一个幂等元生成，因为两个幂等元 $e,d$ 生成的理想也由 $e+d-ed$ 生成。\n于是这个点在该邻域中开，与它不孤立矛盾。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{38}{IV，\\hyperlink{new:IV-13-15:14.4.1.3}{14.4.1.3}}\\hypertarget{err3b:38}{}第 211 页第 14 行，将“局部拟有限且支配”改为“局部拟有限、局部有限表示且支配”。",
+    "length": 126,
+    "source": "0921a5933ccdae6eb707492bea5fd13d19452e3fe6dc212f8f8852715579ca51",
+    "target": "44405b9ba0c7ff9a35853184a6443e0a32464b658bc1949f67cb2a97e500ff09",
+    "edits": [
+      [
+        0,
+        126,
+        "\\Corr{38}{IV，\\hyperlink{new:IV-13-15:14.4.1.3}{14.4.1.3}}\\hypertarget{err3b:38}{}第 \\hyperlink{orig:IV.3:211}{211} 页第 14 行，将“局部拟有限且支配”改为“局部拟有限、局部有限表示且支配”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{39}{IV，\\hyperlink{new:IV-13-15:14.4.2}{14.4.2}}\\hypertarget{err3b:39}{}第 211 页倒数第 10 行，将“局部有限型”改为“局部有限表示”。",
+    "length": 112,
+    "source": "d7ddc4b273f20732426eb5ddbae41c0127718041dd20c7eb28caab3b95f98638",
+    "target": "4efc9e3824b3a046aad69bffe224d97531fab916f088380fd5e00ba43a3beef7",
+    "edits": [
+      [
+        0,
+        112,
+        "\\Corr{39}{IV，\\hyperlink{new:IV-13-15:14.4.2}{14.4.2}}\\hypertarget{err3b:39}{}第 \\hyperlink{orig:IV.3:211}{211} 页倒数第 10 行，将“局部有限型”改为“局部有限表示”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{40}{IV，\\hyperlink{new:IV-13-15:14.4.3}{14.4.3}}\\hypertarget{err3b:40}{}第 212 页第 18 行，将“局部有限型”改为“局部有限表示”。",
+    "length": 110,
+    "source": "e1e0c16a0526720322079a6a60a10d79d2a63f3ca816c4149cbe39f3d8b46fd5",
+    "target": "82eb20c3339533edf6f369edbbb59c00637ac770c13a79702aa790eb45cde63b",
+    "edits": [
+      [
+        0,
+        110,
+        "\\Corr{40}{IV，\\hyperlink{new:IV-13-15:14.4.3}{14.4.3}}\\hypertarget{err3b:40}{}第 \\hyperlink{orig:IV.3:212}{212} 页第 18 行，将“局部有限型”改为“局部有限表示”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{41}{IV，\\hyperlink{new:IV-13-15:14.4.4}{14.4.4}}\\hypertarget{err3b:41}{}第 212 页倒数第 15、16 行，将“局部有限型”改为“局部有限表示”。倒数第 10、11 行，将“等维”改为“局部等维”。",
+    "length": 141,
+    "source": "aafe524d5545ba1c28b89382bd0a9dbb2b048130a98a3f0173cf9124f7454fc5",
+    "target": "161c33f0d8df4002f27e07f7285e295b9efc2dc7b689e92384dc4716ef58ce28",
+    "edits": [
+      [
+        0,
+        141,
+        "\\Corr{41}{IV，\\hyperlink{new:IV-13-15:14.4.4}{14.4.4}}\\hypertarget{err3b:41}{}第 \\hyperlink{orig:IV.3:212}{212} 页倒数第 15、16 行，将“局部有限型”改为“局部有限表示”。倒数第 10、11 行，将“等维”改为“局部等维”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{42}{IV，\\hyperlink{new:IV-13-15:14.4.8}{14.4.8}}\\hypertarget{err3b:42}{}在第 214 页第 1 行之后增入下文。",
+    "length": 97,
+    "source": "15fd85d5c47e155004ff8492714e5bc94ba0f632225f77f238ee28190d8e4c95",
+    "target": "d095f805cb7e3891592c6dc01c3f870109ae41093f4743cfe362f0b7867b5f33",
+    "edits": [
+      [
+        0,
+        97,
+        "\\Corr{42}{IV，\\hyperlink{new:IV-13-15:14.4.8}{14.4.8}}\\hypertarget{err3b:42}{}在第 \\hyperlink{orig:IV.3:214}{214} 页第 1 行之后增入下文。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{43}{IV，\\hyperlink{new:IV-13-15:14.4.10}{14.4.10}}\\hypertarget{err3b:43}{}第 215 页第 15 行，将“任意的”改为“其不可约分支族局部有限的”。第 215 页第 16 行，将“有限型”改为“有限表示”。\\nobreak\\footnote{\\textbf{译注。}第三分册原印第 215 页第 16 行的“局部”不在替换范围内，故改后全句所说的是局部有限表示态射。}",
+    "length": 226,
+    "source": "504824d5d3475bcdb4563fbe1198461e1b0dc8325b6a245d7ac16d7000e19051",
+    "target": "bb000713391c3b3bf8bf86d3a3f1ff3310db3bd1fc0d37b71bc9d652054fd142",
+    "edits": [
+      [
+        0,
+        226,
+        "\\Corr{43}{IV，\\hyperlink{new:IV-13-15:14.4.10}{14.4.10}}\\hypertarget{err3b:43}{}第 \\hyperlink{orig:IV.3:215}{215} 页第 15 行，将“任意的”改为“其不可约分支族局部有限的”。第 \\hyperlink{orig:IV.3:215}{215} 页第 16 行，将“有限型”改为“有限表示”。\\nobreak\\footnote{\\textbf{译注。}第三分册原印第 \\hyperlink{orig:IV.3:215}{215} 页第 16 行的“局部”不在替换范围内，故改后全句所说的是局部有限表示态射。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "在第234页倒数第15行第一句之后增入下文。",
+    "length": 22,
+    "source": "c027c1afd93c1cabb655f9f5d9b048cab2bd4364b6f4fa6a2253584cc0470d0d",
+    "target": "3858d03c6237e412339fd5bc0066742ebfbd93a04b65f8c17cc6102d0b4b14eb",
+    "edits": [
+      [
+        0,
+        22,
+        "在第 \\hyperlink{orig:IV.3:234}{234} 页倒数第15行第一句之后增入下文。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\textit{译者校记。}增补末段的“每个闭子集”应限于非空不可约闭子集。更实质的问题是，删去 $x$ 未必删去它的整个等价类。取四点空间 $X=\\{a,b,u,v\\}$，开集恰为 $\\varnothing,\\{a\\},\\{b\\},\\{a,b\\},X$。这是连通诺特空间，非空不可约闭集 $\\{u,v\\}$、$\\{a,u,v\\}$、$\\{b,u,v\\}$ 各有泛点。令 $Z=\\{u,v\\}$，它是无处稠密闭集。$T_u=T_v=X$，删去 $u$ 或 $v$ 后仍连通，但 $X\\setminus Z=\\{a,b\\}$ 离散不连通。因此上述等价性及不加分离条件的原引理均有反例。第三分册在该增补之后的原证适用于每个不可约闭集有唯一泛点的情形。预概形的底空间具此性质，所以对（15.5.6）的应用成立。\\par",
+    "length": 365,
+    "source": "3133e26435782a40aecf8386fd90bda3002348172a5fbea95854990d8cd30879",
+    "target": "33fc6ea1815b471ab2ce78479b467c7f30f3389585cf08683e6cb5166dfa9607",
+    "edits": [
+      [
+        0,
+        365,
+        "\\noindent\\textit{译者校记。}增补末段的“每个闭子集”应限于非空不可约闭子集。更实质的问题是，删去 $x$ 未必删去它的整个等价类。取四点空间 $X=\\{a,b,u,v\\}$，开集恰为 $\\varnothing,\\{a\\},\\{b\\},\\{a,b\\},X$。这是连通诺特空间，非空不可约闭集 $\\{u,v\\}$、$\\{a,u,v\\}$、$\\{b,u,v\\}$ 各有泛点。令 $Z=\\{u,v\\}$，它是无处稠密闭集。$T_u=T_v=X$，删去 $u$ 或 $v$ 后仍连通，但 $X\\setminus Z=\\{a,b\\}$ 离散不连通。因此上述等价性及不加分离条件的原引理均有反例。第三分册在该增补之后的原证适用于每个不可约闭集有唯一泛点的情形。预概形的底空间具此性质，所以对（\\hyperlink{new:IV-13-15:15.5.6}{15.5.6}）的应用成立。\\par"
+      ]
+    ]
+  },
+  {
+    "anchor": "第236页倒数第18行，删去“局部诺特”（证明中没有用到这一假设）。",
+    "length": 34,
+    "source": "24d9d579ea7248a580d9d56efed5d77e7c7eced58f0fb5031d738cc79aea4244",
+    "target": "0907fd54730c17986f00ccacf21ef9a0b579aa71f46cfa161a99a093efc77067",
+    "edits": [
+      [
+        0,
+        34,
+        "第 \\hyperlink{orig:IV.3:236}{236} 页倒数第18行，删去“局部诺特”（证明中没有用到这一假设）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\hypertarget{r41:closure}{}\\textbf{译者反例（15.6.1，ii 证明中的等式）。}",
+    "length": 68,
+    "source": "b21c595c7f3b57ec94bbc1dcd4513e77c716960f2ffc938c5f1ba18a7cef775a",
+    "target": "cfd01aabfe5278764644be8004934562edfff8f309a704b0e2e44f9c5d7cb31b",
+    "edits": [
+      [
+        0,
+        68,
+        "\\noindent\\hypertarget{r41:closure}{}\\textbf{译者反例（\\hyperlink{new:IV-13-15:15.6.1}{15.6.1}，ii 证明中的等式）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "取 $Y=\\Spec k[t]$，$X=\\mathbf A_k^2\\setminus\\{(0,0)\\}$，令 $f$ 由 $t=uv$ 给出，取截面 $g(t)=(1,t)$。设 $y'$ 为泛点，$y$ 为原点。泛纤维是不可约的一维双曲线，取它为 $Z$，则 $\\overline Z=X$。特殊纤维是两条去掉原点的坐标轴的不交并，$X_y^0$ 只是其中含 $(1,0)$ 的一条。因此（15.6.1.1）两边都为一，原证中 $\\overline Z\\cap f^{-1}(y)=X_y^0$ 却不成立。由 $g(y)$ 处的维数相等可知 $\\overline Z\\cap X_y^0=X_y^0$，因为在不可约的 $X_y^0$ 中，真闭子集在该点附近的维数严格较小。这已证明所需的包含关系。",
+    "length": 349,
+    "source": "3fdb8f507a7b7f2fafbf9adccc5aad9d6a34f40f4172f34a642d379b6b606e6a",
+    "target": "1221c7e52e4d7ee9e735972fcaafc2a297bd85991c358595268819ba6e3aec7d",
+    "edits": [
+      [
+        0,
+        349,
+        "取 $Y=\\Spec k[t]$，$X=\\mathbf A_k^2\\setminus\\{(0,0)\\}$，令 $f$ 由 $t=uv$ 给出，取截面 $g(t)=(1,t)$。设 $y'$ 为泛点，$y$ 为原点。泛纤维是不可约的一维双曲线，取它为 $Z$，则 $\\overline Z=X$。特殊纤维是两条去掉原点的坐标轴的不交并，$X_y^0$ 只是其中含 $(1,0)$ 的一条。因此（\\hyperref[eq:IV:15.6.1.1]{15.6.1.1}）两边都为一，原证中 $\\overline Z\\cap f^{-1}(y)=X_y^0$ 却不成立。由 $g(y)$ 处的维数相等可知 $\\overline Z\\cap X_y^0=X_y^0$，因为在不可约的 $X_y^0$ 中，真闭子集在该点附近的维数严格较小。这已证明所需的包含关系。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\hypertarget{r41:semicont}{}\\textbf{译者补证（15.6.2）。}",
+    "length": 59,
+    "source": "b2e19097387a8901a4c1395b34c2dec40695ef712147710c1f893ea5da1f30ef",
+    "target": "0c6b8eb19d51318c861cde29fe6ae17318fa584374c179c1c47949de88ec46fd",
+    "edits": [
+      [
+        0,
+        59,
+        "\\noindent\\hypertarget{r41:semicont}{}\\textbf{译者补证（\\hyperlink{new:IV-13-15:15.6.2}{15.6.2}）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "纤维在域上局部有限型，故其连通分支为开闭子集。在（15.6.2）的不可约假设下，有",
+    "length": 41,
+    "source": "67f2e7ddffdb2485aceaa4fbedd76d5f267a25782aaf9a24225f39a717b36160",
+    "target": "3579f8c546db701b28ea7f348b84bc71f184db3ccdd8765db90a81ac8fb35dc6",
+    "edits": [
+      [
+        0,
+        41,
+        "纤维在域上局部有限型，故其连通分支为开闭子集。在（\\hyperlink{new:IV-13-15:15.6.2}{15.6.2}）的不可约假设下，有"
+      ]
+    ]
+  },
+  {
+    "anchor": "第一式可在含 $g(z)$ 的非空仿射开集上计算。由（13.1.3），$x\\mapsto\\dim_x f^{-1}(f(x))$ 上半连续，故与连续截面 $g$ 复合后仍上半连续。若维数在 $y$ 的某邻域上常定，该邻域包含 $y$ 的每个泛化 $y'$，故由（15.6.1，ii）得第二个断言。这一证明不要求底预概形局部诺特。",
+    "length": 164,
+    "source": "5d4049e68b9b2373bda3159409c3ae9d45e02adf2f7adfc1f87a7c83513b103c",
+    "target": "2de83b85d60da9af439a7ed2f42f6be14d8999471c446301588bb4701c91f49f",
+    "edits": [
+      [
+        0,
+        164,
+        "第一式可在含 $g(z)$ 的非空仿射开集上计算。由（\\hyperlink{new:IV-13-15:13.1.3}{13.1.3}），$x\\mapsto\\dim_x f^{-1}(f(x))$ 上半连续，故与连续截面 $g$ 复合后仍上半连续。若维数在 $y$ 的某邻域上常定，该邻域包含 $y$ 的每个泛化 $y'$，故由（\\hyperlink{new:IV-13-15:15.6.1}{15.6.1}，ii）得第二个断言。这一证明不要求底预概形局部诺特。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第237页第11行，将“设对每个 $y\\in Y$”改读为“设 $f$ 局部有限表示，且对每个 $y\\in Y$”。将证明（第237页第14至24行）换成下面的证明。",
+    "length": 83,
+    "source": "ff84db3a5dbc4840fef1e9e68656024a40c6cd82645b48027c3025d212347074",
+    "target": "e9e2a5c23b1202f6c90389c59bf51b3d80ca9e00881d657abac6395ea1e0badb",
+    "edits": [
+      [
+        0,
+        83,
+        "第 \\hyperlink{orig:IV.3:237}{237} 页第11行，将“设对每个 $y\\in Y$”改读为“设 $f$ 局部有限表示，且对每个 $y\\in Y$”。将证明（第 \\hyperlink{orig:IV.3:237}{237} 页第14至24行）换成下面的证明。"
+      ]
+    ]
+  },
+  {
+    "anchor": "由（1.10.3），只须证明对每个 $x\\in X_y^0$ 和 $y$ 的每个泛化 $y'$，存在 $x$ 的一个泛化 $x'$，使得 $f(x')=y'$。而由（15.6.2），取 $X_{y'}^0$ 的泛点为 $x'$ 即可。",
+    "length": 117,
+    "source": "a10f1cd787d3aa91f79bab24a1ece85b8bd882c8ebfbb86ead6bfd9f1e8fdf2b",
+    "target": "58b1ed84f85c779d67028824c915ca5e10e765f1bad8a84d8b6dffc71ae8fc43",
+    "edits": [
+      [
+        0,
+        117,
+        "由（\\hyperlink{new:IV-1:1.10.3}{1.10.3}），只须证明对每个 $x\\in X_y^0$ 和 $y$ 的每个泛化 $y'$，存在 $x$ 的一个泛化 $x'$，使得 $f(x')=y'$。而由（\\hyperlink{new:IV-13-15:15.6.2}{15.6.2}），取 $X_{y'}^0$ 的泛点为 $x'$ 即可。"
+      ]
+    ]
+  },
+  {
+    "anchor": "局部有限表示在基变换下保持。设 $h(t)=y$，则维数函数在 $t$ 附近仍为常数。对任一位于 $x\\in X_y^0$ 上方的 $x'\\in X'_t$ 及 $t$ 的任一泛化 $t'$，由（15.6.2），$(X'_{t'})^0$ 的泛点是 $x'$ 的泛化。因此（1.10.3）给出 $f'$ 在 $x'$ 处开，所需的普遍开性得证。",
+    "length": 172,
+    "source": "7b5bf53052eed5bfb737a4cc102a0cbd23d35f695424dff5929f5268a8e7fe40",
+    "target": "c50e24c80ed8e1fd396b436e3cad4529f302c084b051e8711f55160c3c76fb4f",
+    "edits": [
+      [
+        0,
+        172,
+        "局部有限表示在基变换下保持。设 $h(t)=y$，则维数函数在 $t$ 附近仍为常数。对任一位于 $x\\in X_y^0$ 上方的 $x'\\in X'_t$ 及 $t$ 的任一泛化 $t'$，由（\\hyperlink{new:IV-13-15:15.6.2}{15.6.2}），$(X'_{t'})^0$ 的泛点是 $x'$ 的泛化。因此（\\hyperlink{new:IV-1:1.10.3}{1.10.3}）给出 $f'$ 在 $x'$ 处开，所需的普遍开性得证。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第241页第2行，在“诺特”之后加上“或（15.6.6，iii）的条件 $\\beta$）成立”。在第241页第9行之后增入下文。",
+    "length": 64,
+    "source": "36d442cb9d7a6cb11fc8a074ad8750d117dae1dabf462b0832db66bd013b2da1",
+    "target": "775ce42bf3e31f38b3c7fbc314b7d0df83a6814b78e2c3dac0bdc50115329584",
+    "edits": [
+      [
+        0,
+        64,
+        "第 \\hyperlink{orig:IV.3:241}{241} 页第2行，在“诺特”之后加上“或（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，iii）的条件 $\\beta$）成立”。在第 \\hyperlink{orig:IV.3:241}{241} 页第9行之后增入下文。"
+      ]
+    ]
+  },
+  {
+    "anchor": "当（15.6.6，iii）的条件 $\\beta$）成立时，由（15.6.6，ii）得 a）推出 b$'$），由（15.6.6，iii）得 b$'$）推出 a）。\\transnote{此处条件 $\\beta$）须对所考察的每个 $y_0$ 成立。从 b$'$）出发，在 $X_{y_0}^0$ 的泛点处尤其普遍开，故可逐点使用（15.6.6，iii）。反向只需（15.6.6，ii）。}",
+    "length": 192,
+    "source": "4d94eb7f52f04c0f2acd255624b39bc447b34e73eb34af4cac1d94ff5e4f91d5",
+    "target": "e4e235490f678adaa8fc73d136dd54147e6c884ac8331b7c49ac725a1c7e4cc9",
+    "edits": [
+      [
+        0,
+        192,
+        "当（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，iii）的条件 $\\beta$）成立时，由（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，ii）得 a）推出 b$'$），由（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，iii）得 b$'$）推出 a）。\\transnote{此处条件 $\\beta$）须对所考察的每个 $y_0$ 成立。从 b$'$）出发，在 $X_{y_0}^0$ 的泛点处尤其普遍开，故可逐点使用（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，iii）。反向只需（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}，ii）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{48}{IV，20.1.5、20.1.6、20.1.7}\\hypertarget{err3b:48}{}",
+    "length": 58,
+    "source": "02367e3837839636dfaf1b77fe326ba7d0ad422c3ccb74cf09522371695b96d7",
+    "target": "e3d3fe16662c09ec95777ff72d38a1a6d345d1957be365cea3c094702cb66c53",
+    "edits": [
+      [
+        0,
+        58,
+        "\\Corr{48}{IV，\\hyperlink{new:IV-20:20.1.5}{20.1.5}、\\hyperlink{new:IV-20:20.1.6}{20.1.6}、\\hyperlink{new:IV-20:20.1.7}{20.1.7}}\\hypertarget{err3b:48}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "依次在第228页第13行、第17行和倒数第13行，删去“严格”（\\emph{strictement}）。",
+    "length": 52,
+    "source": "c3c2090b7cc98cf5d5ed0308bf7d22f7f9f6a9be72385ea3b0f1db3d2a0af91e",
+    "target": "4211e5fbb3fc6dcbdae5fbb5be0fb223c086532d2c55fd5560b5d3b064c1e226",
+    "edits": [
+      [
+        0,
+        52,
+        "依次在第 \\hyperlink{orig:IV4:228}{228} 页第13行、第17行和倒数第13行，删去“严格”（\\emph{strictement}）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\hypertarget{r41:regular}{}\\textbf{译者反例（20.1.5 的截面判据）。}",
+    "length": 64,
+    "source": "b78faca7c14dd81a958bbb60b35a2268ef736d1c7e3207187b25cbed175f1a92",
+    "target": "9df02ac5a9d40da4ba96c9c6731db33f2cc7dc00389b9efbd1361f5373671bf7",
+    "edits": [
+      [
+        0,
+        64,
+        "\\noindent\\hypertarget{r41:regular}{}\\textbf{译者反例（\\hyperlink{new:IV-20:20.1.5}{20.1.5} 的截面判据）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "在同一底空间上有非零整体截面，且被 $t$ 零化。因此 $t$ 在 $\\Gamma(X,\\F)$ 上的数乘不单射，尽管 $\\F$ 可逆。这里 $t$ 在零纤维上不逐茎正则。由（20.1.2.2），正确的检验是用逐茎正则的分母，等价地，在每个仿射开集上检验截面环的正则元。局部诺特时，（20.1.6）的必要性也可逐点看出。若 $x\\in\\Ass(\\F)$ 而 $x\\notin\\Ass(\\OO_X)$，在 $\\OO_{X,x}$ 中由素理想回避可选极大理想内的正则元。它零化 $\\F_x$ 的某个非零元，与无挠矛盾。这个正则元可在邻域上取为正则截面，因为在诺特仿射邻域上乘法的核凝聚。",
+    "length": 291,
+    "source": "56148f6d7661dcf02fa72e359119bb26e994f14f982d135f091c87ca1f28dee5",
+    "target": "c37edf0abd85f32ea88be1b1cc8830140159786783f0eeef9aa9ef2325487e04",
+    "edits": [
+      [
+        0,
+        291,
+        "在同一底空间上有非零整体截面，且被 $t$ 零化。因此 $t$ 在 $\\Gamma(X,\\F)$ 上的数乘不单射，尽管 $\\F$ 可逆。这里 $t$ 在零纤维上不逐茎正则。由（\\hyperref[eq:IV:20.1.2.2]{20.1.2.2}），正确的检验是用逐茎正则的分母，等价地，在每个仿射开集上检验截面环的正则元。局部诺特时，（\\hyperlink{new:IV-20:20.1.6}{20.1.6}）的必要性也可逐点看出。若 $x\\in\\Ass(\\F)$ 而 $x\\notin\\Ass(\\OO_X)$，在 $\\OO_{X,x}$ 中由素理想回避可选极大理想内的正则元。它零化 $\\F_x$ 的某个非零元，与无挠矛盾。这个正则元可在邻域上取为正则截面，因为在诺特仿射邻域上乘法的核凝聚。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\hypertarget{r41:stalk}{}\\textbf{译者补例（20.1.3 的茎）。}",
+    "length": 59,
+    "source": "7f68f2e1a19fdc6eb45421c5e9731b8d15f7c8dce1e5012daf1b12963077aec5",
+    "target": "b2e9031db50ff3ef8f06fc8fd18df807bd6adfb2b11ca4fdcdeebb50877b495d",
+    "edits": [
+      [
+        0,
+        59,
+        "\\noindent\\hypertarget{r41:stalk}{}\\textbf{译者补例（\\hyperlink{new:IV-20:20.1.3}{20.1.3} 的茎）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{49}{IV，20.2.13}\\hypertarget{err3b:49}{}",
+    "length": 45,
+    "source": "7292a1b94b50d6442fff4188d11641db062b844c6f4976e09403964a610e714c",
+    "target": "149c5fd2ff5fbc1718b64d5ef99e927971d0f8ee52c0a0f621cb312d12a01c7c",
+    "edits": [
+      [
+        0,
+        45,
+        "\\Corr{49}{IV，\\hyperlink{new:IV-20:20.2.13}{20.2.13}}\\hypertarget{err3b:49}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "在第236页第6行之后增入下文。",
+    "length": 16,
+    "source": "5730401092f3243b2327b446450c2ff4c79e4d48ec9b0c25e705e6a649c1f51c",
+    "target": "a5ef22e38378dbd45d82b6fca8d54efa4b89122c66a5c2e12a2c0b8384b1ef38",
+    "edits": [
+      [
+        0,
+        16,
+        "在第 \\hyperlink{orig:IV4:236}{236} 页第6行之后增入下文。"
+      ]
+    ]
+  },
+  {
+    "anchor": "特别地，若 $X$ 约化且只有有限个不可约分支，则（IV，20.1.5）所定义的无挠 $\\OO_X$-模的概念与（I，\\hyperlink{para:1:7.4.1}{7.4.1}）中的概念一致。\\transnote{第一章（7.4.1）的初印假设 $X$ 整。本条以同一典范同态的核来推广该定义。若 $X$ 约化且不可约分支有限，由（20.2.13，ii），$\\mathcal M_X$ 等同于有理函数层 $\\mathscr R(X)$。于是 $\\F\\to\\F\\otimes_{\\OO_X}\\mathcal M_X$ 与第一章所用同态一致，无挠的判据相同。}",
+    "length": 280,
+    "source": "61ff9d43fad4c8244b2b204a5796281af81ff46d2b9a581d95ce037c5a1ecad5",
+    "target": "95afe587ddc939736d1f85601c078ecf88a7c1c17370cdaddf280c5bfc41f639",
+    "edits": [
+      [
+        0,
+        280,
+        "特别地，若 $X$ 约化且只有有限个不可约分支，则（IV，\\hyperlink{new:IV-20:20.1.5}{20.1.5}）所定义的无挠 $\\OO_X$-模的概念与（I，\\hyperlink{para:1:7.4.1}{7.4.1}）中的概念一致。\\transnote{第一章（7.4.1）的初印假设 $X$ 整。本条以同一典范同态的核来推广该定义。若 $X$ 约化且不可约分支有限，由（\\hyperlink{new:IV-20:20.2.13}{20.2.13}，ii），$\\mathcal M_X$ 等同于有理函数层 $\\mathscr R(X)$。于是 $\\F\\to\\F\\otimes_{\\OO_X}\\mathcal M_X$ 与第一章所用同态一致，无挠的判据相同。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{50}{IV，20.2.14}\\hypertarget{err3b:50}{}",
+    "length": 45,
+    "source": "d5a253027cbe1bec3d9e739d746ea8c9d0a6efbf587d29392399536b254b5dcb",
+    "target": "f67be9eb7e095d4d5eedb483736aebcc3df40eae9ff6b979394ae66f0347aa6b",
+    "edits": [
+      [
+        0,
+        45,
+        "\\Corr{50}{IV，\\hyperlink{new:IV-20:20.2.14}{20.2.14}}\\hypertarget{err3b:50}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第236页第18行和第25行，删去“严格”（\\emph{strictement}）。\\transnote{在局部取正则分母 $s$ 写 $u=v/s$。对局部函数 $a$，有 $au\\in\\F$ 当且仅当 $av\\in s\\F$。因而分母理想是 $\\OO_X\\to\\F/s\\F$、$a\\mapsto a\\bar v$ 的核。此处的 $s$ 按（20.1.3）译注逐茎正则。}",
+    "length": 187,
+    "source": "97cc1746123c0e9ff91bd43cad6189f1b332e8f19d53c36c64e6676c8edc5a38",
+    "target": "a2d55d943aed4dda7bae208edd031bc48b74d38811ffdffb115238737d7f29ba",
+    "edits": [
+      [
+        0,
+        187,
+        "第 \\hyperlink{orig:IV4:236}{236} 页第18行和第25行，删去“严格”（\\emph{strictement}）。\\transnote{在局部取正则分母 $s$ 写 $u=v/s$。对局部函数 $a$，有 $au\\in\\F$ 当且仅当 $av\\in s\\F$。因而分母理想是 $\\OO_X\\to\\F/s\\F$、$a\\mapsto a\\bar v$ 的核。此处的 $s$ 按（\\hyperlink{new:IV-20:20.1.3}{20.1.3}）译注逐茎正则。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{51}{IV，20.6.2}\\hypertarget{err3b:51}{}",
+    "length": 44,
+    "source": "4bee4bd0c9c173c6facb475ed0fe9dd873d07fd8ed471771dddb885baf4c77ae",
+    "target": "30db6aee4a09527201d88075b6cd4b6d4b743f10aad873c44c159581a7524ce7",
+    "edits": [
+      [
+        0,
+        44,
+        "\\Corr{51}{IV，\\hyperlink{new:IV-20:20.6.2}{20.6.2}}\\hypertarget{err3b:51}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第252页倒数第13行，删去“严格”（\\emph{strictement}）。\\transnote{这里只改动绝对无挠的名称。“相对于 $S$ 无挠”仍有独立含义。例如取 $X=S=\\Spec k[t]$，结构态射为恒等。相对分母在每个剩余域上非零，故都是局部单位。于是 $\\OO_X/(t)$ 相对无挠，却被绝对正则截面 $t$ 零化。}",
+    "length": 170,
+    "source": "0c800aad79481cd1a5e1ddf7677c15ffa785530b6632d720607288383898ddb0",
+    "target": "d31e895fc6646213483c4fd98313b1132dec5f079b4b3a8ce13d49be98d36d4c",
+    "edits": [
+      [
+        0,
+        170,
+        "第 \\hyperlink{orig:IV4:252}{252} 页倒数第13行，删去“严格”（\\emph{strictement}）。\\transnote{这里只改动绝对无挠的名称。“相对于 $S$ 无挠”仍有独立含义。例如取 $X=S=\\Spec k[t]$，结构态射为恒等。相对分母在每个剩余域上非零，故都是局部单位。于是 $\\OO_X/(t)$ 相对无挠，却被绝对正则截面 $t$ 零化。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{52}{IV，20.6.4}\\hypertarget{err3b:52}{}",
+    "length": 44,
+    "source": "dd1dc25ee0a9390ac076db583017638a4bd0cae5308922562963289fd1b95bba",
+    "target": "cd4f028724f05af1d67e7b15424b162bea33d4d8e64940003b5e69e565e66d02",
+    "edits": [
+      [
+        0,
+        44,
+        "\\Corr{52}{IV，\\hyperlink{new:IV-20:20.6.4}{20.6.4}}\\hypertarget{err3b:52}{}"
+      ]
+    ]
+  },
+  {
+    "anchor": "第253页第23行和第22行，删去“严格”（\\emph{strictement}）。\\footnote{\\textbf{译者校记。}清单原印作“第23行和第22行”。核第253页，从命题首行数起，两处“严格”实在第2行（陈述）和第22行（证明），第23行不含此词。}",
+    "length": 133,
+    "source": "dd9b3813d4aad1a64b76a40c959578bf31e21fe3d71daef2397443af334d5420",
+    "target": "104ea3d00ea1afdaba6ca3fdd87cd1328cb8a9ef2038e1801e946f9f2270f688",
+    "edits": [
+      [
+        0,
+        133,
+        "第 \\hyperlink{orig:IV4:253}{253} 页第23行和第22行，删去“严格”（\\emph{strictement}）。\\footnote{\\textbf{译者校记。}清单原印作“第23行和第22行”。核第 \\hyperlink{orig:IV4:253}{253} 页，从命题首行数起，两处“严格”实在第2行（陈述）和第22行（证明），第23行不含此词。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\noindent\\textbf{译者补证（20.6.4 末段）。}",
+    "length": 34,
+    "source": "ad4c48d322fd0946cb9429700e11139458bf546384e024a5e4c6d2040b4fbeb3",
+    "target": "86eea2ed4ddec6491a77f9aa39d040be01237930f136c4b9de17bf1ceaaf4ff8",
+    "edits": [
+      [
+        0,
+        34,
+        "\\noindent\\textbf{译者补证（\\hyperlink{new:IV-20:20.6.4}{20.6.4} 末段）。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $S=\\Spec k$，$X=\\Spec k[T]$，$\\F=\\OO_X$，$\\varphi=1/T$，$x$ 为原点。分母理想是 $(T)$。$T$ 在纤维上正则，然而 $D(T)$ 不含 $x$。这说明第253页原证所说的 $x\\in U_t$ 未必成立。一般地，在原证构造的邻域 $U$ 上，$t\\in\\Gamma(U,\\mathcal J)$ 直接给出 $t\\varphi\\in\\Gamma(U,\\F)$，因为 $\\mathcal J$ 零化 $\\varphi$ 在商层中的像。记这个截面为 $u$。由于 $t$ 是相对分母，$u/t$ 属于 $\\Gamma(U,\\mathcal M_{X/S}(\\F))$，且在 $\\mathcal M_X(\\F)$ 中等于 $\\varphi|_U$。由（20.6.2.2）的单射性，各局部截面在交集上一致，因而能粘合。",
+    "length": 384,
+    "source": "564b3ad88edcaab78e6e30a7b54495d7a8dd712c470b13f9896976a05f473616",
+    "target": "757837bcddad02639f2d1a691de98eff2682e37a6f9e96839c8d4979f66ef53c",
+    "edits": [
+      [
+        0,
+        384,
+        "设 $S=\\Spec k$，$X=\\Spec k[T]$，$\\F=\\OO_X$，$\\varphi=1/T$，$x$ 为原点。分母理想是 $(T)$。$T$ 在纤维上正则，然而 $D(T)$ 不含 $x$。这说明第 \\hyperlink{orig:IV4:253}{253} 页原证所说的 $x\\in U_t$ 未必成立。一般地，在原证构造的邻域 $U$ 上，$t\\in\\Gamma(U,\\mathcal J)$ 直接给出 $t\\varphi\\in\\Gamma(U,\\F)$，因为 $\\mathcal J$ 零化 $\\varphi$ 在商层中的像。记这个截面为 $u$。由于 $t$ 是相对分母，$u/t$ 属于 $\\Gamma(U,\\mathcal M_{X/S}(\\F))$，且在 $\\mathcal M_X(\\F)$ 中等于 $\\varphi|_U$。由（\\hyperref[eq:IV:20.6.2.2]{20.6.2.2}）的单射性，各局部截面在交集上一致，因而能粘合。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\Corr{53}{IV，21.4}\\hypertarget{err3b:53}{}在第267页第23行之后加入下文。",
+    "length": 59,
+    "source": "ea228032e8b654e1e4e20c1a333f5b7c10d9089033f5de408acd0d851e72266f",
+    "target": "e95c20fc221da5d30ef5edde9df105b6fd4f8529294419790f8fe6fdee09e041",
+    "edits": [
+      [
+        0,
+        59,
+        "\\Corr{53}{IV，\\hyperref[toc:iv4:67]{21.4}}\\hypertarget{err3b:53}{}在第 \\hyperlink{orig:IV4:267}{267} 页第23行之后加入下文。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\hypertarget{orig:IV4:359}{}\\OrigPage{359}由于所考虑的态射全都平坦，条件的必要性由除子逆像的传递性（\\hyperlink{new:IV-21:21.4.4}{21.4.4}）显然可见。对 $Y$ 的每个开集 $U$，以 $f_U$ 表示 $f$ 的限制 $f^{-1}(U)\\to U$。由（\\hyperlink{new:IV-21:21.4.8}{21.4.8}），映射",
+    "length": 207,
+    "source": "8222d6c7b5d9a3371346cf6053417869d76c3faca8670d5c7c1c0a02f4e7a8e8",
+    "target": "dc9855b83ac719850c5687a68159e5fdbe3e7d834e9f2a0358b5a0e0c6b2bd1d",
+    "edits": [
+      [
+        0,
+        207,
+        "\\hypertarget{orig:IV4:359}{}\\OrigPage{359}由于所考虑的态射全都平坦，条件的必要性由除子逆像的传递性（\\hyperlink{new:IV-21:21.4.4}{21.4.4}）显然可见。\\transnote{这里 $Y_1\\to Y$ 为局部化态射，$X_1\\to X$ 是它的换底，二者与 $f$、$f_1$ 都平坦。下文第 \\hyperlink{orig:IV4:360}{360} 页再次用到传递性时，第二个态射为开浸入 $T\\to T_\\alpha$。参看（\\hyperlink{new:IV-21:21.4.4}{21.4.4}）后的译者说明。}对 $Y$ 的每个开集 $U$，以 $f_U$ 表示 $f$ 的限制 $f^{-1}(U)\\to U$。由（\\hyperlink{new:IV-21:21.4.8}{21.4.8}），映射"
+      ]
+    ]
+  },
+  {
+    "anchor": "依照（8.1.2，a）的方法，利用 $f$ 的拟紧性和（20.3.8），问题就归结为在命题的记号下（但暂不对 $\\operatorname{prof}(\\mathcal O_{Y,y})$ 作任何限制）证明 $D'_1$ 具有 $f_1^*(D_1)$ 的形式。若 $\\operatorname{prof}(\\mathcal O_{Y,y})\\le 1$，这正是题设。故设 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 2$。由于 $y$ 是 $Y-U$ 的极大点，$Y_1$ 的开集 $W=Y_1\\cap U$ 等于 $Y_1-\\{y\\}$，于是只须考虑 $Y=Y_1$、$U=Y-\\{y\\}$ 的情形。由假设，存在除子 $D_U\\in\\operatorname{Div}(U)$，使得 $f_U^*(D_U)=D'|_{f^{-1}(U)}$。这个 $D_U$ 是偶对 $(\\mathcal L_U,s)$ 的等价类，其中 $\\mathcal L_U$ 是可逆 $\\mathcal O_U$-模，$s$ 是 $\\mathcal L_U$ 在 $U$ 上的正则亚纯截面（\\hyperlink{new:IV-21:21.2.11}{21.2.11}）。因而由（\\hyperlink{new:IV-21:21.4.1}{21.4.1}），$D'|_{f^{-1}(U)}$ 是偶对 $(\\mathcal L'_U,s')$ 的等价类，其中",
+    "length": 637,
+    "source": "6b43fbf92a1521c4479bde40dd843259924af26099310b7baa2220e55b0b5029",
+    "target": "e39182fc8c614f632713022d4b84e8fa3ab5dbc39e1f4088739ced12c440950c",
+    "edits": [
+      [
+        0,
+        637,
+        "依照（\\hyperlink{new:IV-8:8.1.2}{8.1.2}，a）的方法，利用 $f$ 的拟紧性和（\\hyperlink{new:IV-20:20.3.8}{20.3.8}），问题就归结为在命题的记号下（但暂不对 $\\operatorname{prof}(\\mathcal O_{Y,y})$ 作任何限制）证明 $D'_1$ 具有 $f_1^*(D_1)$ 的形式。\\transnote{从局部谱推回开邻域的直接论证见正文（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）证明 I）末的译者补证。}若 $\\operatorname{prof}(\\mathcal O_{Y,y})\\le 1$，这正是题设。故设 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 2$。由于 $y$ 是 $Y-U$ 的极大点，$Y_1$ 的开集 $W=Y_1\\cap U$ 等于 $Y_1-\\{y\\}$，于是只须考虑 $Y=Y_1$、$U=Y-\\{y\\}$ 的情形。由假设，存在除子 $D_U\\in\\operatorname{Div}(U)$，使得 $f_U^*(D_U)=D'|_{f^{-1}(U)}$。这个 $D_U$ 是偶对 $(\\mathcal L_U,s)$ 的等价类，其中 $\\mathcal L_U$ 是可逆 $\\mathcal O_U$-模，$s$ 是 $\\mathcal L_U$ 在 $U$ 上的正则亚纯截面（\\hyperlink{new:IV-21:21.2.11}{21.2.11}）。因而由（\\hyperlink{new:IV-21:21.4.1}{21.4.1}），$D'|_{f^{-1}(U)}$ 是偶对 $(\\mathcal L'_U,s')$ 的等价类，其中"
+      ]
+    ]
+  },
+  {
+    "anchor": "以 $i:U\\to Y$、$j:f^{-1}(U)\\to X$ 表示典范单射，置 $\\mathcal L=i_*(\\mathcal L_U)$、$\\mathcal L'=j_*(\\mathcal L'_U)$。由于 $f$ 平坦，$f^*(\\mathcal L)$ 典范同构于 $\\mathcal L'$（2.3.1）。另一方面，仍由 $f$ 平坦，关系 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 2$ 蕴含对每个 $x\\in f^{-1}(y)$ 均有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$（6.3.1）。",
+    "length": 301,
+    "source": "3644eb8cf909e816bde6431054f79450dc73802bed75d6ab0521f8adad06bda9",
+    "target": "b2ff9ba3a18ef7f5f03d47afe09fa79951381588af320fff95addeb51add0c99",
+    "edits": [
+      [
+        0,
+        301,
+        "以 $i:U\\to Y$、$j:f^{-1}(U)\\to X$ 表示典范单射，置 $\\mathcal L=i_*(\\mathcal L_U)$、$\\mathcal L'=j_*(\\mathcal L'_U)$。由于 $f$ 平坦，$f^*(\\mathcal L)$ 典范同构于 $\\mathcal L'$（\\hyperlink{new:IV-2:2.3.1}{2.3.1}）。另一方面，仍由 $f$ 平坦，关系 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 2$ 蕴含对每个 $x\\in f^{-1}(y)$ 均有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$（\\hyperlink{new:IV-6:6.3.1}{6.3.1}）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "现在 $D'$ 是偶对 $(\\mathcal L'',s'')$ 的等价类，其中 $\\mathcal L''$ 是可逆 $\\mathcal O_X$-模，$s''$ 是 $\\mathcal L''$ 在 $X$ 上的正则亚纯截面。因此 $\\mathcal L'_U$ 同构于 $\\mathcal L''|_{f^{-1}(U)}$。由以上所说以及（5.9.8）和（5.10.5），可知 $\\mathcal L'$ 是同构于 $\\mathcal L''$ 的可逆 $\\mathcal O_X$-模。\\hypertarget{ray:primes}{}\\footnote{\\textbf{译者订正。}原印第359页本段依次作 $\\mathcal O_{X'}$、$X'$、$\\mathcal O_{X'}$。此处未另设 $X'$，且 $D'$ 是 $X$ 上的除子，$j$ 的目标为 $X$，故这三处均按 $X$ 读。}",
+    "length": 408,
+    "source": "8e585f89d5062b391f44b49aa58932047021e8f8c9dd4138f54cc4e0fa2e4ec6",
+    "target": "c6bdef184cccf9c7e42c1ac8a7fd7d38cedb96e2f071ed52eaa2f4da7943cc5b",
+    "edits": [
+      [
+        0,
+        408,
+        "现在 $D'$ 是偶对 $(\\mathcal L'',s'')$ 的等价类，其中 $\\mathcal L''$ 是可逆 $\\mathcal O_X$-模，$s''$ 是 $\\mathcal L''$ 在 $X$ 上的正则亚纯截面。因此 $\\mathcal L'_U$ 同构于 $\\mathcal L''|_{f^{-1}(U)}$。由以上所说以及（\\hyperlink{new:IV-5:5.9.8}{5.9.8}）和（\\hyperlink{new:IV-5:5.10.5}{5.10.5}），可知 $\\mathcal L'$ 是同构于 $\\mathcal L''$ 的可逆 $\\mathcal O_X$-模。\\hypertarget{ray:primes}{}\\footnote{\\textbf{译者订正。}原印第 \\hyperlink{orig:IV4:359}{359} 页本段依次作 $\\mathcal O_{X'}$、$X'$、$\\mathcal O_{X'}$。此处未另设 $X'$，且 $D'$ 是 $X$ 上的除子，$j$ 的目标为 $X$，故这三处均按 $X$ 读。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "由于 $f$ 忠实平坦且拟紧，遂知 $\\mathcal L$ 是可逆 $\\mathcal O_Y$-模（2.5.2）。又因 $Y$ 是局部概形，$\\mathcal L$ 便同构于 $\\mathcal O_Y$。此外，因 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 1$，$U=Y-\\{y\\}$ 在 $Y$ 中概形稠密（20.2.13，iv），从而 $\\mathcal L_U$ 在 $U$ 上的正则亚纯截面 $s$ 延拓为 $\\mathcal L$ 在 $Y$ 上的正则亚纯截面 $s_0$（20.2.11）。于是 $(\\mathcal L,s_0)$ 的等价类就是 $Y$ 上的一个除子 $D$。显然 $f^*(D)$ 和 $D'$ 在 $f^{-1}(U)=X-f^{-1}(y)$ 上诱导同一除子。但因对每个 $x\\in f^{-1}(y)$ 都有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$，由（\\hyperlink{new:IV-21:21.1.8}{21.1.8}）得 $D'=f^*(D)$。这就证明了这一情形的断言。",
+    "length": 509,
+    "source": "95bde4c9c988c768ff68b8d6f60be749681cebc5dea68cfd2d005442263d1267",
+    "target": "d5393c2248311cdf3f7aacb513a47e60dc3b6bb771f9500f9c97ccfc7a645be1",
+    "edits": [
+      [
+        0,
+        509,
+        "由于 $f$ 忠实平坦且拟紧，遂知 $\\mathcal L$ 是可逆 $\\mathcal O_Y$-模（\\hyperlink{new:IV-2:2.5.2}{2.5.2}）。又因 $Y$ 是局部概形，$\\mathcal L$ 便同构于 $\\mathcal O_Y$。此外，因 $\\operatorname{prof}(\\mathcal O_{Y,y})\\ge 1$，$U=Y-\\{y\\}$ 在 $Y$ 中概形稠密（\\hyperlink{new:IV-20:20.2.13}{20.2.13}，iv），从而 $\\mathcal L_U$ 在 $U$ 上的正则亚纯截面 $s$ 延拓为 $\\mathcal L$ 在 $Y$ 上的正则亚纯截面 $s_0$（\\hyperlink{new:IV-20:20.2.11}{20.2.11}）。于是 $(\\mathcal L,s_0)$ 的等价类就是 $Y$ 上的一个除子 $D$。显然 $f^*(D)$ 和 $D'$ 在 $f^{-1}(U)=X-f^{-1}(y)$ 上诱导同一除子。但因对每个 $x\\in f^{-1}(y)$ 都有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$，由（\\hyperlink{new:IV-21:21.1.8}{21.1.8}）得 $D'=f^*(D)$。这就证明了这一情形的断言。"
+      ]
+    ]
+  },
+  {
+    "anchor": "所要证明的是，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\\in\\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$。因此一开始就可以假设 $Y$ 仿射。由于 $f$ 为开态射，当 $W$ 遍历 $X$ 的仿射开集时，各像 $f(W)$ 构成 $Y$ 的一个开覆盖。于是由 $Y$ 拟紧，存在拟紧开集 $T\\subset X$，使得 $f(T)=Y$，且态射 $f|_T$ 拟紧（1.1.1）。自然，对 $X$ 的每个拟紧开集 $T_\\alpha\\supset T$，\\hypertarget{orig:IV4:360}{}\\OrigPage{360}都有 $f(T_\\alpha)=Y$ 且 $f|_{T_\\alpha}$ 拟紧。因而可以对 $f|_{T_\\alpha}$ 应用 I）的结果，得到 $Y$ 上的除子 $D_\\alpha$，使得",
+    "length": 409,
+    "source": "44fef081596c9c1a089507a841fd2d514a49da2240dcea9c52817ab722ac40b2",
+    "target": "82081897db5328676d474408eb1f7e1e8782654708dd0faafbe46c6fd96a13ab",
+    "edits": [
+      [
+        0,
+        409,
+        "所要证明的是，$y$ 在 $Y$ 中有一个开邻域 $V$，使得对某个 $D_V\\in\\operatorname{Div}(V)$ 有 $D'|_{f^{-1}(V)}=f_V^*(D_V)$。因此一开始就可以假设 $Y$ 仿射。由于 $f$ 为开态射，当 $W$ 遍历 $X$ 的仿射开集时，各像 $f(W)$ 构成 $Y$ 的一个开覆盖。于是由 $Y$ 拟紧，存在拟紧开集 $T\\subset X$，使得 $f(T)=Y$，且态射 $f|_T$ 拟紧（\\hyperlink{new:IV-1:1.1.1}{1.1.1}）。自然，对 $X$ 的每个拟紧开集 $T_\\alpha\\supset T$，\\hypertarget{orig:IV4:360}{}\\OrigPage{360}都有 $f(T_\\alpha)=Y$ 且 $f|_{T_\\alpha}$ 拟紧。因而可以对 $f|_{T_\\alpha}$ 应用 I）的结果，得到 $Y$ 上的除子 $D_\\alpha$，使得"
+      ]
+    ]
+  },
+  {
+    "anchor": "应用判据（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）。在 $Y$ 的极大点 $y$ 处，由于 $\\mathcal O_{Y,y}$ 是阿廷环，有 $\\operatorname{Div}(Y_1)=0$，因而（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $1^\\circ$ 等价于（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）在这样的点处的判据。还要证明，条件 $1^\\circ$ 和 $2^\\circ$ 在满足 $\\operatorname{prof}(\\mathcal O_{Y,y})=1$ 的点 $y\\in Y$ 处也蕴含（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）的条件。由于 $Y$ 正规，这些点也正是满足 $\\dim(\\mathcal O_{Y,y})=1$ 的点，亦即 $\\mathcal O_{Y,y}$ 为离散赋值环的点（5.8.6）。故只须考虑 $Y=\\operatorname{Spec}(\\mathcal O_{Y,y})$ 的情形。若 $t$ 是 $\\mathcal O_{Y,y}$ 的一个素元，则映射 $n\\mapsto\\operatorname{div}(t^n)$ 是 $\\mathbf Z$ 到 $\\operatorname{Div}(Y)$ 的同构。（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）的条件意谓对某个 $n\\in\\mathbf Z$ 有 $D'=\\operatorname{div}(t^n\\circ f)$。这立即表明该条件蕴含题述条件 $2^\\circ$。",
+    "length": 738,
+    "source": "6e8f16f1943e2eb48f58e32e7da8b83c87c93580322b55081968025f23c8e89c",
+    "target": "921bf8d742253a31c8bd7affb549be1de6cc2d6e5671d702809c8b81f02598bb",
+    "edits": [
+      [
+        0,
+        738,
+        "应用判据（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）。在 $Y$ 的极大点 $y$ 处，由于 $\\mathcal O_{Y,y}$ 是阿廷环，有 $\\operatorname{Div}(Y_1)=0$，因而（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $1^\\circ$ 等价于（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）在这样的点处的判据。还要证明，条件 $1^\\circ$ 和 $2^\\circ$ 在满足 $\\operatorname{prof}(\\mathcal O_{Y,y})=1$ 的点 $y\\in Y$ 处也蕴含（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）的条件。由于 $Y$ 正规，这些点也正是满足 $\\dim(\\mathcal O_{Y,y})=1$ 的点，亦即 $\\mathcal O_{Y,y}$ 为离散赋值环的点（\\hyperlink{new:IV-5:5.8.6}{5.8.6}）。故只须考虑 $Y=\\operatorname{Spec}(\\mathcal O_{Y,y})$ 的情形。若 $t$ 是 $\\mathcal O_{Y,y}$ 的一个素元，则映射 $n\\mapsto\\operatorname{div}(t^n)$ 是 $\\mathbf Z$ 到 $\\operatorname{Div}(Y)$ 的同构。（\\hyperlink{new:IV-21:21.4.9}{21.4.9}）的条件意谓对某个 $n\\in\\mathbf Z$ 有 $D'=\\operatorname{div}(t^n\\circ f)$。这立即表明该条件蕴含题述条件 $2^\\circ$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "反过来，设条件 $2^\\circ$ 和条件 $1^\\circ$ 成立。为简化记号，置 $n=n_y$，只须证明此时 $D'=\\operatorname{div}(t^n\\circ f)$。若 $\\eta$ 是 $Y$ 的泛点，则由 $1^\\circ$，$D'$ 和 $\\operatorname{div}(t^n\\circ f)$ 在 $X_\\eta$ 的任一点处的芽都为零。同样，由条件 $2^\\circ$，两者在 $X_y$ 的任一极大点处的芽相等。但若 $x\\in X_y$ 不是极大点，由于 $X_y$ 没有嵌入相伴素循环，便有 $\\operatorname{prof}(\\mathcal O_{X_y,x})\\ge 1$，因而由（6.3.1）又有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$。故由（\\hyperlink{new:IV-21:21.1.8}{21.1.8}）得 $D'=\\operatorname{div}(t^n\\circ f)$。",
+    "length": 452,
+    "source": "0ff69bb84c4725d9eb59c57bfcccb203e6da89696f753fda11d1f5248f9ddf3a",
+    "target": "f22922bd42fd62481093ec68b3552a9837f7af40bc1f8c90f3fdbafd9c19fa27",
+    "edits": [
+      [
+        0,
+        452,
+        "反过来，设条件 $2^\\circ$ 和条件 $1^\\circ$ 成立。为简化记号，置 $n=n_y$，只须证明此时 $D'=\\operatorname{div}(t^n\\circ f)$。若 $\\eta$ 是 $Y$ 的泛点，则由 $1^\\circ$，$D'$ 和 $\\operatorname{div}(t^n\\circ f)$ 在 $X_\\eta$ 的任一点处的芽都为零。同样，由条件 $2^\\circ$，两者在 $X_y$ 的任一极大点处的芽相等。但若 $x\\in X_y$ 不是极大点，由于 $X_y$ 没有嵌入相伴素循环，便有 $\\operatorname{prof}(\\mathcal O_{X_y,x})\\ge 1$，因而由（\\hyperlink{new:IV-6:6.3.1}{6.3.1}）又有 $\\operatorname{prof}(\\mathcal O_{X,x})\\ge 2$。故由（\\hyperlink{new:IV-21:21.1.8}{21.1.8}）得 $D'=\\operatorname{div}(t^n\\circ f)$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "只须验证（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $2^\\circ$ 此时自动成立。若 $\\dim(\\mathcal O_{Y,y})=1$ 且 $X_y$ 整，则在 $X_y$ 的唯一极大点 $x$ 处，由（6.1.3）有 $\\dim(\\mathcal O_{X,x})=1$。又因 $\\mathcal O_{Y,y}$ 为正则环而 $\\mathcal O_{X_y,x}$ 为域，$\\mathcal O_{X,x}$ 是正则环（6.5.1），因而是离散赋值环。若 $t$ 是 $\\mathcal O_{Y,y}$ 的一个素元，则它在 $\\mathcal O_{X,x}$ 中的像 $t_y$ 是 $\\mathcal O_{X,x}$ 的素元（0，17.3.3）。故 $D'$ 在 $\\operatorname{Div}(\\operatorname{Spec}(\\mathcal O_{X,x}))$ 中的逆像确实具有形式\\hypertarget{orig:IV4:361}{}\\OrigPage{361}$\\operatorname{div}(t_y^n)$。因 $X_y$ 只有一个极大点，这正是（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $2^\\circ$。",
+    "length": 578,
+    "source": "db5cac5aa0b8e7218c539e4409fd0d76ed8f58df16ef237b6a1fd9f4e803517c",
+    "target": "d349f25fa1ff802e0d847bf223754a608a3807e2979d80231bbd5ba096b50ff7",
+    "edits": [
+      [
+        0,
+        578,
+        "只须验证（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $2^\\circ$ 此时自动成立。若 $\\dim(\\mathcal O_{Y,y})=1$ 且 $X_y$ 整，则在 $X_y$ 的唯一极大点 $x$ 处，由（\\hyperlink{new:IV-6:6.1.3}{6.1.3}）有 $\\dim(\\mathcal O_{X,x})=1$。又因 $\\mathcal O_{Y,y}$ 为正则环而 $\\mathcal O_{X_y,x}$ 为域，$\\mathcal O_{X,x}$ 是正则环（\\hyperlink{new:IV-6:6.5.1}{6.5.1}），因而是离散赋值环。若 $t$ 是 $\\mathcal O_{Y,y}$ 的一个素元，则它在 $\\mathcal O_{X,x}$ 中的像 $t_y$ 是 $\\mathcal O_{X,x}$ 的素元（0，\\hyperlink{new:0-IV:17.3.3}{17.3.3}）。故 $D'$ 在 $\\operatorname{Div}(\\operatorname{Spec}(\\mathcal O_{X,x}))$ 中的逆像确实具有形式\\hypertarget{orig:IV4:361}{}\\OrigPage{361}$\\operatorname{div}(t_y^n)$。因 $X_y$ 只有一个极大点，这正是（\\hyperlink{new:IV-21:21.4.10}{21.4.10}）的条件 $2^\\circ$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "注意，$\\operatorname{Ass}(\\mathcal O_X)$ 的点都位于 $Y$ 的极大点之上（3.3.1）。由于 $Y$ 约化且局部诺特，$Y$ 有一个稠密开集 $V$，它是一族两两不交的仿射开集之并，每个仿射开集恰含 $Y$ 的一个极大点，并且 $f^{-1}(V)$ 在 $X$ 中概形稠密（5.10.2）。故只须考虑 $Y$ 仿射且整的情形。对 $Y$ 的唯一极大点 $\\eta$，由于此时 $X_\\eta$ 整，$\\operatorname{Ass}(\\mathcal O_X)$ 只含一个点 $z$，即 $X$ 的泛点。\\footnote{\\textbf{译者反例。}原印直接断言 $X_\\eta$ 整。（\\hyperlink{new:IV-21:21.4.11}{21.4.11}）只假设余维一处的纤维整。若 $Y=\\operatorname{Spec} k$，$X$ 为 $Y$ 的两个副本之不交并，$f$ 为各分支上的恒等态射，则所有假设均满足而 $X_\\eta$ 不整。这只否定了证明中的一步。下附译者补证。}",
+    "length": 472,
+    "source": "f0f2958f67e70ca68cebbc8f03e1c241ecf6ee904e6a8f2a1f3cca2d0975dc80",
+    "target": "e6565bc548c290c40412985a0900f6bc0596116d15381776481b9639521148dc",
+    "edits": [
+      [
+        0,
+        472,
+        "注意，$\\operatorname{Ass}(\\mathcal O_X)$ 的点都位于 $Y$ 的极大点之上（\\hyperlink{new:IV-3:3.3.1}{3.3.1}）。由于 $Y$ 约化且局部诺特，$Y$ 有一个稠密开集 $V$，它是一族两两不交的仿射开集之并，每个仿射开集恰含 $Y$ 的一个极大点，并且 $f^{-1}(V)$ 在 $X$ 中概形稠密（\\hyperlink{new:IV-5:5.10.2}{5.10.2}）。故只须考虑 $Y$ 仿射且整的情形。对 $Y$ 的唯一极大点 $\\eta$，由于此时 $X_\\eta$ 整，$\\operatorname{Ass}(\\mathcal O_X)$ 只含一个点 $z$，即 $X$ 的泛点。\\footnote{\\textbf{译者反例。}原印直接断言 $X_\\eta$ 整。（\\hyperlink{new:IV-21:21.4.11}{21.4.11}）只假设余维一处的纤维整。若 $Y=\\operatorname{Spec} k$，$X$ 为 $Y$ 的两个副本之不交并，$f$ 为各分支上的恒等态射，则所有假设均满足而 $X_\\eta$ 不整。这只否定了证明中的一步。下附译者补证。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "设 $s_\\eta$ 是 $\\mathcal L_\\eta$ 在 $X_\\eta$ 上的截面，它在同构下对应于 $\\mathcal O_{X_\\eta}$ 的单位截面。取点 $x\\in X_\\eta$ 在 $X$ 中的一个仿射开邻域 $U$，并取 $\\mathcal L$ 在 $U$ 上的截面 $s$，使它在 $x$ 处与 $s_\\eta$ 有相同的芽。由于 $U$ 在 $X$ 中概形稠密（20.2.13，iv），$s$ 可等同于 $\\mathcal L$ 在 $X$ 上唯一确定的正则亚纯截面。由（20.2.11）和（20.3.5）显然可知，$s$ 在 $X_\\eta$ 上诱导一个 $\\mathcal L_\\eta$ 的正则亚纯截面，它等于 $s_\\eta$，因而 $s$ 满足要求。\\footnote{\\textbf{译者订正。}原印第361页在给出 $s_\\eta$ 和最后说明 $s$ 所诱导的截面时，两处都作“在 $X$ 上”（\\emph{au-dessus de X}、\\emph{sur X}）。因所说的模均为 $\\mathcal L_\\eta$，这两处按 $X_\\eta$ 读。}",
+    "length": 501,
+    "source": "a1121d42efe19315d0e5520d5f8fe8c71fac4708415f426d6f10ca6752312845",
+    "target": "032b46add7b4d28c0b6f3e856240f38d275479c21cacdbad659a8ef8109f0513",
+    "edits": [
+      [
+        0,
+        501,
+        "设 $s_\\eta$ 是 $\\mathcal L_\\eta$ 在 $X_\\eta$ 上的截面，它在同构下对应于 $\\mathcal O_{X_\\eta}$ 的单位截面。取点 $x\\in X_\\eta$ 在 $X$ 中的一个仿射开邻域 $U$，并取 $\\mathcal L$ 在 $U$ 上的截面 $s$，使它在 $x$ 处与 $s_\\eta$ 有相同的芽。由于 $U$ 在 $X$ 中概形稠密（\\hyperlink{new:IV-20:20.2.13}{20.2.13}，iv），$s$ 可等同于 $\\mathcal L$ 在 $X$ 上唯一确定的正则亚纯截面。由（\\hyperlink{new:IV-20:20.2.11}{20.2.11}）和（\\hyperlink{new:IV-20:20.3.5}{20.3.5}）显然可知，$s$ 在 $X_\\eta$ 上诱导一个 $\\mathcal L_\\eta$ 的正则亚纯截面，它等于 $s_\\eta$，因而 $s$ 满足要求。\\footnote{\\textbf{译者订正。}原印第 \\hyperlink{orig:IV4:361}{361} 页在给出 $s_\\eta$ 和最后说明 $s$ 所诱导的截面时，两处都作“在 $X$ 上”（\\emph{au-dessus de X}、\\emph{sur X}）。因所说的模均为 $\\mathcal L_\\eta$，这两处按 $X_\\eta$ 读。}"
+      ]
+    ]
+  }
+]
