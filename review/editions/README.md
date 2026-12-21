@@ -3822,3 +3822,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R946 第四章第四分册亚纯函数与伪态射的定义域
 
 单排用 `python review/editions/build.py r946`。[对照记录和数学复核](R946.md)。
+
+## R947 法稿第 29 页的叠字与 Stein 分解的有限因子
+
+单排用 `python review/editions/build.py r947`。[对照记录和数学复核](R947.md)。
