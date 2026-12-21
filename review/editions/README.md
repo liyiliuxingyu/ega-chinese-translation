@@ -3782,3 +3782,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R936 第三卷第二分册 Euler–Poincaré 特征数的求和指标与奇次秩公式
 
 单排用 `python review/editions/build.py r936`。[对照记录和数学复核](R936.md)。
+
+## R937 第四章第一分册　相伴分次环与一元截断环的检验
+
+单排用 `python review/editions/build.py r937`。[对照记录和数学复核](R937.md)。
