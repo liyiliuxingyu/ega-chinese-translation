@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1030",
+    "length": 11,
+    "source": "0e0b0a82e54149cc1c6366ee9e2a08429f5f1b64d99cf6392da19cd95fd4bdbc",
+    "target": "95bf4ba376fcbfc01b84426405d363d19bfe6cd781279150a49f0e59b817c12c",
+    "edits": [
+      [
+        0,
+        11,
+        "% end r1030\n\n% begin r1042\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（分支泛点处普遍开与几何约化，待外审）。}\n对\\hyperlink{note:IV:12.2.3:vi}{原注的几何问题}，若另加纤维模几何约化的条件，则有如下肯定结论。设 $f\\colon X\\to Y$ 固有且有限表示，$\\F$ 为有限表示的拟凝聚模层，$\\Supp(\\F)=X$。底 $Y$ 任意。令 $E$ 为满足以下两条件的点 $y\\in Y$ 所成的集合。\n\n\\begin{enumerate}[label=\\alph*)]\n\\item $\\F_y$ 在 $k(y)$ 上几何约化。\n\\item $f$ 在 $X_y$ 的每个不可约分支的泛点处普遍开。\n\\end{enumerate}\n\n则 $E$ 在 $Y$ 中开，$f$ 在 $f^{-1}(E)$ 上普遍开。对任意整数 $k$，集合\n\\[\n \\{y\\in E\\mid l(y)\\le k\\}\n\\]\n在 $Y$ 中开，其中 $l(y)$ 在这里也等于 $X_y$ 的不可约分支的几何个数。特别是当 $f$ 普遍开时，只须在所考察的纤维上检验 a）和重数上界。\n\n事实上，置 $Y_0=Y_{\\mathrm{red}}$、$X_0=X\\times_Y Y_0$，以 $f_0,\\F_0$ 表示拉回。底与总空间的底空间均未改变，各纤维连同其模层也未改变。这里要保留 $X_0$ 的概形结构。取 $y\\in E$。条件 b）在这次换底后保持。对纤维的每个点应用下文（\\hyperlink{new:IV-13-15:15.2.2}{15.2.2}）后的\\hyperlink{note:IV:15.2.2:reduced}{任意约化底上的补证}，得到 $\\F_0$ 在整个该纤维上 $f_0$-平坦。其平坦点集 $W$ 由（\\hyperlink{new:IV-11:11.3.1}{11.3.1}）是开集，故\n\\[\n U=Y_0\\setminus f_0(X_0\\setminus W)\n\\]\n是 $y$ 的开邻域，因为 $f_0$ 固有。\n\n在 $U$ 上，$\\F_0$ 平坦且有满支集，故 $f_0$ 拟平坦，由（\\hyperlink{new:IV-2:2.4.6}{2.4.6}）知它普遍开。于是 $f$ 在 $Y$ 中相应开集上也普遍开。事实上，对任意换底 $T\\to Y$，$T\\times_Y Y_0\\to T$ 以及它在总空间上的拉回都是同胚，故可在这些同胚下检验开性。\n\n\\Needspace{7\\baselineskip}\n由（\\hyperlink{new:IV-12:12.2.1}{12.2.1}，viii），缩小 $U$ 后各纤维模均几何约化。这就证明 $E$ 是开集。在此邻域上各纤维模都没有嵌入相伴素循环，故由同一定理（xi）得所求开性。最后，扩到代数闭域后，纤维模仍约化且有满支集，各分支泛点处的长度都是一，故由（\\hyperlink{new:IV-4:4.7.12}{4.7.12}）得 $l(y)$ 的上述解释。空纤维时二者都为零。\n% end r1042"
+      ]
+    ]
+  }
+]

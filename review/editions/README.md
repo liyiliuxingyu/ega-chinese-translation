@@ -4202,3 +4202,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1041 第四章第一分册　相对 Frobenius 同态与指定像的提升
 
 单排用 `python review/editions/build.py r1041`。[对照记录和数学复核](R1041.md)。
+
+## R1042 第四章（12.2.3，vi）几何约化纤维模的肯定情形
+
+单排用 `python review/editions/build.py r1042`。[对照记录和数学复核](R1042.md)。
