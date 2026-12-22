@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r666",
+    "length": 10,
+    "source": "3eab642064064ace8e388c29484ed3965003d07c8bfb92ddec03cee0e5b36e26",
+    "target": "fba1323d6581467b0444a3d5287ef48e89bab8da46a289c51321125684b77f0e",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r666\n\n% begin r1126\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（仿射邻域的逆紧性与变元个数，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.4.3}{15.4.3}）中固定 $Y$ 和 $y$。若要求对于该点上方一切满足命题假设的 $f,\\F,x$，都能由 a）得到以整个 $Y[T_1,\\ldots,T_n]$ 为靶的 b），则其充要条件是\n\\[\n y\\text{ 在 }Y\\text{ 中有一个逆紧的仿射开邻域。}\n\\]\n事实上，若 $V$ 为这样的邻域，先以上面的局部形式对 $V$ 作构造。由（\\hyperlink{new:IV-1:1.1.2}{1.1.2}，iii），\n$V[T_1,\\ldots,T_n]\\to Y[T_1,\\ldots,T_n]$\n仍是拟紧开浸入，因而拟有限，且相应局部环不变。复合便得 b）。\n\n反过来，任取 $y$ 的仿射开邻域 $W$，用 $W\\to Y$、$\\OO_W$ 及 $y$ 本身检验。此时 a）成立。若 b）成立，则其中的 $U\\to Y$ 是拟有限态射与仿射空间投影的复合，故拟紧。再取 $y$ 在 $U$ 中的仿射开邻域 $V$。由于 $U$ 为仿射概形的开子概形，它拟分离，故 $V\\to U$ 拟紧（\\hyperlink{new:IV-1:1.2.7}{1.2.7}，b）。这样就得到了逆紧的 $V$。上述条件在 $Y$ 上处处成立，当且仅当 $Y$ 拟分离。必要性用这些仿射开集作覆盖，它们两两的交拟紧，即可用（\\hyperlink{new:IV-1:1.2.7}{1.2.7}）后的仿射覆盖判据。充分性仍由同条 b）得出。\n\n此外，凡 b）成立，即使只取局部形式，不定元的个数也必为\n\\[\n n=\\dim_x X_y=\\dim\\OO_{X_y,x}+\\operatorname{deg.tr}_{k(y)}k(x).\n\\]\n沿用原证 b）推 a）时的 $A,B,M$。由满支集及中山引理，$M$ 在 $\\Spec B$ 上支集为全体。它在 $A$ 上平坦，且模去 $A$ 的极大理想后长度有限。由原证的 Cohen--Macaulay 性及（\\hyperlink{new:IV-6:6.3.4}{6.3.4}，取底上的模为 $A$），\n\\[\n \\dim B=\\dim_B M=\\prof_B M=\\prof A=\\dim A.\n\\]\n又由拟有限性，$k(x)$ 是 $k(g(x))$ 的有限扩张。对 $X_y$ 和 $Y'_y$ 分别用（\\hyperlink{new:IV-5:5.2.3}{5.2.3}），便得所述公式。\\hfill\\mbox{\\textit{（补证完）}}\n% end r1126"
+      ]
+    ]
+  }
+]
