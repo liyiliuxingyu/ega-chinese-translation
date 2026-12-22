@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r736",
+    "length": 10,
+    "source": "13c43eb0fc60f76abfbb3ba07a00ebe9ae787cb075dbb2f00fcf9d71f9acd6bc",
+    "target": "f0a09610c23afaa402aa9ae55cfb066791a3ead63ae2b58e136b9830a9ba2812",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r736\n\n% begin r1058\n\\par\\smallskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（用纤维中有限多个点求维数之差，待外审）。}\n保留（\\hyperlink{new:IV-13-15:13.2.9}{13.2.9}）的记号，允许 $\\OO_{Y,y}$ 不普遍悬链。上面的完备化方法还可用于考察不等号严格时两端相差多少。\n\n令 $d=\\dim\\OO_{Y,y}$、$F=f^{-1}(y)$。对 $u\\in F$ 置\n\\[\n h(u)=\\dim\\OO_{X,u},\\qquad t(u)=\\operatorname{deg.tr}_{k(y)} k(u),\n \\qquad w(u)=h(u)+t(u).\n\\]\n以 $S$ 表示满足下述性质的 $v\\in F$ 所成的集合，即对 $v$ 在 $F$ 中的每个严格一般化点 $v'$ 都有 $w(v')<w(v)$。则 $S$ 有限，包含 $F$ 的各不可约分支的泛点，而且 $h(v)\\le d$（$v\\in S$）。若 $v\\rightsquigarrow u$ 表示 $u\\in\\overline{\\{v\\}}$，容许两点相等，则\n\\[\n d+\\dim\\OO_{F,u}-h(u)\n   =\\min_{\\substack{v\\in S\\\\v\\rightsquigarrow u}}\n        \\bigl((d-h(v))+(\\dim_u F-t(v))\\bigr).\n\\]\n括号中两项都非负。前一项只须逐个检验 $S$ 中的点，后一项只涉及纤维的维数。\n\n\\par\\noindent\\emph{证明。}\n沿用上面的完备化。取 $\\widetilde X$ 的每个遇到 $F$ 的不可约分支 $T$，赋以约化结构。令 $D_T$ 为其像的闭包，亦赋以约化结构。写 $e_T$ 为 $T\\to D_T$ 的泛纤维维数，置 $b_T=\\dim D_T+e_T$。因 $D_T$ 是完备诺特局部环的谱，由（\\hyperlink{new:IV-5:5.6.5}{5.6.5}）的等号情形，对 $u\\in T\\cap F$ 有\n\\[\n \\dim\\OO_{T,\\tilde u}+t(u)=b_T.\n\\]\n完备化前后的局部环维数相同。对经过该点的分支取最大值得到\n\\[\n w(u)=\\max_{T\\ni\\tilde u} b_T .\n\\]\n所以 $w$ 沿特化不减，且只取有限多个值。\n\n若 $u\\in S$，取一个达到最大值的 $T$，取 $T\\cap F$ 中经过 $u$ 的一个分支的泛点 $v$。则 $w(v)\\ge b_T=w(u)$，故 $u=v$。这样的泛点只有有限多个。又因 $u$ 是该分支的泛点，将（\\hyperlink{new:IV-13-15:13.2.7}{13.2.7}）用于 $T\\to D_T$ 得\n\\[\n h(u)=\\dim\\OO_{T,\\tilde u}\\le\\dim D_T\\le d .\n\\]\n反过来，给定任意 $u\\in F$，在 $w$ 值为 $w(u)$ 的各一般化点中，选 $t(v)$ 最大的一个 $v$。严格一般化使 $t$ 严格增加，故 $v\\in S$。这也表明 $w(u)$ 是各 $v\\in S$、$v\\rightsquigarrow u$ 的 $w(v)$ 的最大值。用 $\\dim\\OO_{F,u}=\\dim_u F-t(u)$ 即得所列公式。这里 $t(v)$ 是 $v$ 在 $F$ 中的闭包的维数，故不超过 $\\dim_u F$。\n\n\\par\\noindent\\emph{等号与严格不等号。}\n最小值为零恰当有一个 $v\\rightsquigarrow u$ 满足 $h(v)=d$ 且 $t(v)=\\dim_u F$。此时其闭包是纤维分支，故这正是条件 c）。在此分支上删去不经过 $u$ 的其余分支，余下的每一点仍可用同一 $v$ 使两项为零，即得 b）。\n\n若要求两端的差而不只问有无等号，一般不能把 $S$ 限于纤维分支的泛点。例如，在 $k$ 上取 $Y=\\mathbf A^d_k$，$d>r>0$，令\n\\[\n X=(Y\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbf A^r_k)\n     \\subseteq Y\\times\\mathbf A^r_k ,\n\\]\n赋以约化结构，用第一投影，取 $y=0$。此时 $F=\\mathbf A^r_k$，在原点 $u$ 有 $h(u)=d$，所求差为 $r$。若只取纤维的泛点 $v$，则 $h(v)=0$，$t(v)=r$，所得却是 $d$。这里 $S$ 恰由 $v$ 和 $u$ 组成，因在原点外 $w$ 恒为 $r$，在原点则为 $d$。\\hfill\\mbox{\\textit{（补证完）}}\n% end r1058"
+      ]
+    ]
+  }
+]
