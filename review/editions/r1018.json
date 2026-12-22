@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r632",
+    "length": 10,
+    "source": "d7e47fc1f118b49fa2b5f77c25118ad98d4d356077ab69d3e3b9dea3bda713c3",
+    "target": "b5512151bc5fdb00b7016e0bf421d0ca5d77987573ae89b0d813f7c3fd001cf5",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r632\n\n% begin r1018\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（平坦换底与逐点检验，待外审）。}\n设 $X$ 局部诺特。仍先取各 $f_\\lambda=1_X$，并设 $\\F,\\G_\\lambda$ 均拟凝聚，不要求凝聚。则下列三项等价。\n\n\\smallskip\\noindent\na）族 $(u_\\lambda)$ 经任意平坦态射 $X'\\to X$ 换底后都是分离族。\n\n\\smallskip\\noindent\nb）对每个 $x\\in X$，所有 $(u_\\lambda)_x$ 的核的交为零。\n\n\\smallskip\\noindent\nc）只对 $x\\in\\Ass(\\F)$，且只在 $\\F_x$ 中被 $\\OO_{X,x}$ 的极大理想消去的子空间上，作 b）的检验。\n\n\\smallskip\n由 a）可对平坦态射 $\\Spec(\\OO_{X,x})\\to X$ 取整体截面，得 b）。显然 b）蕴含 c）。\n\n\\par\\medskip\\noindent\\emph{由 c）推出 a）。}\n将 $X$ 限制到仿射开集 $\\Spec A$，设 $\\F$、$\\G_\\lambda$ 分别由 $A$-模 $M$、$N_\\lambda$ 给出。任取其逆像内的一个仿射开集 $\\Spec B$，则 $B$ 在 $A$ 上平坦。只须证明\n\\[\n K=\\bigcap_\\lambda\\Ker(M\\otimes_A B\\longrightarrow N_\\lambda\\otimes_A B)=0 .\n\\]\n若 $K\\ne0$，在 $K$ 中取非零元 $z$，使其在 $A$ 中的零化理想 $\\mathfrak p$ 在所有这类理想中为极大元。这只用 $A$ 诺特。于是 $\\mathfrak p$ 为素理想，因为若 $abz=0$ 而 $bz\\ne0$，则由极大性 $bz$ 的零化理想仍为 $\\mathfrak p$，故 $a\\in\\mathfrak p$。\n\n置 $R=A_{\\mathfrak p}$，$\\mathfrak m=\\mathfrak pR$，$k=R/\\mathfrak m$，$C=B\\otimes_A R$。则 $z/1$ 仍非零，且被 $\\mathfrak m$ 消去。对 $R$-模 $L$，记 $L[\\mathfrak m]$ 为被 $\\mathfrak m$ 消去的子模。有自然同构\n\\[\n (L\\otimes_R C)[\\mathfrak m]\n \\simeq L[\\mathfrak m]\\otimes_k(C/\\mathfrak m C).\n\\]\n事实上，取 $\\mathfrak m$ 的有限组生成元 $t_1,\\ldots,t_r$，左方就是将 $L\\to L^r$，$v\\mapsto(t_i v)_i$，与平坦模 $C$ 张量后的核。\n\n将上式用于 $L=M_{\\mathfrak p}$。由 $z/1\\ne0$，得 $M_{\\mathfrak p}[\\mathfrak m]\\ne0$，故 $\\mathfrak p\\in\\Ass(M)$。由 c），从这个子空间到各 $ (N_\\lambda)_{\\mathfrak p}[\\mathfrak m]$ 的映射的核的交为零。它们与 $k$-向量空间 $C/\\mathfrak m C$ 张量后仍然如此，因为取一组基便可逐坐标检验。这与 $z/1$ 的像全为零矛盾。这里先取了一个公共核中的元素，整个证明不要求无限交与局部化交换。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\emph{一般的 $f_\\lambda$。}\n在（\\hyperlink{new:IV-11:11.9.1}{11.9.1}）的情形，对每个仿射开集 $U=\\Spec A\\subset X$，用仿射开集 $V_{\\lambda i}$ 覆盖 $f_\\lambda^{-1}(U)$。将上述判据用于所有同态\n\\[\n \\Gamma(U,\\F)\\longrightarrow\\Gamma(V_{\\lambda i},\\G_\\lambda)\n\\]\n组成的族，其中靶均看作 $A$-模。这给出 a）的充要条件。事实上，每个 $V_{\\lambda i}\\to U$ 都是仿射态射，换底到 $U$ 上的仿射预概形只须张量相应的模。换底后的这些开集仍覆盖相应的逆像，因而在它们上面检验截面为零是充分且必要的（\\hyperlink{new:IV-11:11.9.3}{11.9.3}、\\hyperlink{new:IV-11:11.9.5}{11.9.5}）。这一表述也适用于 $f_\\lambda$ 不拟紧的情形，无须把整个直像的茎与局部谱换底后的截面等同。\n% end r1018"
+      ]
+    ]
+  }
+]
