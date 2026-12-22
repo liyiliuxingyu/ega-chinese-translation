@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "当 $M$ 无负次分量时，这正是上条乘法所诱导态射的限制。\\hfill$\\square$\n\\par\\smallskip",
+    "length": 59,
+    "source": "c950016cbf5b1216e31dcdab8d7ceb1f456ada0141945aefe99abf496a663ce4",
+    "target": "265476c4a42b3c186c63ccfdbcf863d22f3165a263e1c4cd7267e6193c966123",
+    "edits": [
+      [
+        59,
+        59,
+        "\n\n% begin r1024\n\\par\\smallskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（去顶点锥上同构的延拓，待外审）。}\n再问何时可以把（\\hyperref[eq:2:8.12.6.1]{8.12.6.1}）的\\emph{指定同构}延拓为（\\hyperref[eq:2:8.12.5.4]{8.12.5.4}）的态射。本项目的独立推演给出如下充要条件。对底的每个仿射开集，取相应的 $S,M$。对每个正次齐次元 $f\\in S_d$ 和每个负次齐次元 $m\\in M$，要求\n\\[\n                 f^a m=0\\quad\\text{对某个整数 }a\\geq0.\n\\]\n指数可随 $f,m$ 而变。若延拓存在，它是唯一的。\n\n仍在 $X_f$ 上置\n\\[\n  B=S_f^{\\geq},\\qquad N=M_f^{\\geq},\\qquad t=f/1,\\qquad\n  D=M\\otimes_S B.\n\\]\n由（\\hyperref[eq:2:8.12.2.1]{8.12.2.1}）的第一个同构及（\\hyperref[eq:2:8.12.4.1]{8.12.4.1}），在 $C_X$ 的这片仿射开集 $\\Spec B$ 上，所求的是一个 $B$-线性映射 $D\\to N$。它在去顶点部分的限制已经给定。事实上，$B$ 中任一正次齐次元 $b$ 的 $d$ 次幂都在 $tB$ 中，因为 $b^d/t$ 的次数非负。因此去顶点后所得正是 $t$ 可逆的基本开集。由上面的补证，在那里指定的映射是 $D_t=M_f=N_t$ 下的恒等。\n\n由于 $N\\subset M_f$，所求映射若存在，则与此包含复合必为\n\\[\n             D\\longrightarrow M_f,\\qquad m\\otimes b\\longmapsto (m/1)b.\n\\]\n特别是每个负次 $m$ 的像 $m/1$ 必须为零，这正是所列条件。反过来，若条件成立，上式的像就包含在 $N$ 中，因而给出所求映射。各片上的映射在缩小底开集及改用 $X_{fg}$ 时相容，因为局部化后的乘法相容，且映到局部化模中的包含均为单射。这样便在 $C_X$ 上得到延拓。将它与给定的同构沿 $E_X$ 粘合即可，因为 $C_X$ 和 $\\widehat E_X$ 覆盖 $\\widehat C_X$。这也证明了唯一性。\n\n\\par\\smallskip\\noindent\\emph{何时得到原文的两个同构。}\n在上述条件下，记所得乘法映射为 $\\mu\\colon D\\to N$。于是（\\hyperref[eq:2:8.12.5.1]{8.12.5.1}）及（\\hyperref[eq:2:8.12.5.2]{8.12.5.2}）的典范比较同时为同构，当且仅当在每一片上\n\\[\n D_i=0\\quad(i<0),\\qquad\n \\bar\\mu\\colon D/tD\\xrightarrow{\\sim}N/tN\n                  =\\bigoplus_{0\\leq i<d}(M_f)_i.\n\\]\n事实上，第一式的比较在这片上是 $\\mu$，第二式的是添加齐次化变量后的 $\\mu[z]$，令 $z=0$ 即由后者回到前者。又因 $t$ 在 $M_f$ 中作用可逆，乘以 $t$ 把 $N_i$ 同构地映到 $N_{i+d}$（$i\\geq0$），所以得到上面的商模公式及条件的必要性。反过来，对次数 $i$ 归纳。由 $\\bar\\mu$ 满射，$N_i$ 的任一元减去 $\\mu(D_i)$ 中的一个元后属于 $tN_{i-d}$，由归纳假设得满射。由 $\\bar\\mu$ 单射，核中的任一 $i$ 次元必为 $tu$，其中 $u\\in D_{i-d}$。乘 $t$ 在 $N$ 上单射，故 $\\mu(u)=0$，由归纳假设得 $u=0$。负次两边同为零，故归纳可以开始。\n\n若省去 $D$ 的负次条件，仅看模 $t$ 的比较就不够。取 $S=k[T]$，$\\deg T=1$，$M=k[T,T^{-1}]/k[T]$，$f=T$。此时每个元都被 $T$ 的某个幂消去，故 $N=0$，但 $D=M\\ne0$，且 $tD=D$。于是延拓存在，模 $t$ 的比较为同构，而 $\\mu$ 不是同构。\\nobreak\\hfill$\\square$\n\\par\\smallskip\n% end r1024"
+      ]
+    ]
+  }
+]

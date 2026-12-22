@@ -4130,3 +4130,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1023 线性截面与关联预概形
 
 单排用 `python review/editions/build.py r1023`。[对照记录和数学复核](R1023.md)。
+
+## R1024 第二卷去顶点锥上同构的延拓
+
+单排用 `python review/editions/build.py r1024`。[对照记录和数学复核](R1024.md)。
