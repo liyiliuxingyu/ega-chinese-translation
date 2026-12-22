@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1018",
+    "length": 11,
+    "source": "5b8321a50f5a0981cf9ae2e9f1ea6e8a734df7074f93751d9f3db960e6632b4f",
+    "target": "d08a0f2893c2f066d3246eadf305a37ed29ad43af0bd28fd01eb886ed285ac65",
+    "edits": [
+      [
+        0,
+        11,
+        "% end r1018\n\n% begin r1022\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（保持所有分离族的诺特底环，待外审）。}\n设 $A$ 为诺特环，$X=\\Spec A$。则下列条件等价。\n\n\\smallskip\\noindent\n（i）$X$ 只有有限多个点。\n\n\\smallskip\\noindent\n（ii）$X$ 上每个（\\hyperlink{new:IV-11:11.9.1}{11.9.1}）意义下的分离族，经任意平坦换底仍是分离族。\n\n\\smallskip\\noindent\n（iii）只考虑凝聚模间可数个商同态组成的分离族，并且只沿 $\\Spec B\\to X$ 换底，其中 $B$ 是作为 $A$-模自由且秩为可数无穷的 $A$-代数，所得的族仍总是分离族。\n\n\\smallskip\n若（i）成立，每个点都有最小开邻域，故取茎就是在这个开邻域上取截面。先如（\\hyperlink{new:IV-11:11.9.3}{11.9.3}）将各 $Z_\\lambda$ 以仿射开集覆盖，得到 $X$ 上拟凝聚模间的分离族。于是对每个点，茎上的核的交也为零。由上一补证即得（ii）。又（ii）显然蕴含（iii）。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\n\\noindent\\emph{从无限素谱取出一个分离族。}\n设 $X$ 无限。因底空间诺特，在所有含无穷多个点的闭集中可取一个极小者 $Y$。它的每个真闭子集都有限，所以 $Y$ 不可约。写 $Y=V(\\mathfrak p)$，其中 $\\mathfrak p$ 为素理想，置 $R=A/\\mathfrak p$。取 $Y$ 中两两不同且异于泛点的点 $\\mathfrak p_1,\\mathfrak p_2,\\ldots$。考虑商同态\n\\[\n R\\longrightarrow A/\\mathfrak p_i\\qquad(i\\ge1)\n\\]\n在 $X$ 上诱导的同态族。对每个主开集 $D(s)$，若 $s\\in\\mathfrak p$ 则源模局部化后为零。否则 $D(s)$ 含有所取诸点中除有限个以外的所有点。对 $R_s$ 的每个非零元，其分子的零集在 $Y$ 中也有限，故该元在某个 $(A/\\mathfrak p_i)_s$ 中的像非零。由（\\hyperlink{new:IV-11:11.9.4}{11.9.4}）这就是一个分离族。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\emph{自由换底。}\n对每个 $i$ 取 $a_i\\in\\mathfrak p_i-\\mathfrak p$。下面把（\\hyperlink{new:IV-11:11.9.8}{11.9.8}）后整数环的例子推广到这里。因 $a_i$ 在 $A$ 中可能是零因子，直接写出乘法，不在 $A$ 中作除法。令\n\\[\n B=\\bigoplus_{n\\ge0}Ae_n,\\qquad\n d_i(n)=\\left\\lfloor\\frac{n}{i+1}\\right\\rfloor ,\n\\]\n以 $e_0$ 为单位元，规定\n\\[\n e_m e_n=\n \\left(\\prod_{i\\ge1}a_i^{d_i(m+n)-d_i(m)-d_i(n)}\\right)e_{m+n}.\n\\]\n各指数非负，且只有有限个不为零，零次幂取为 $1$。这给出交换结合的乘法，因为在 $e_\\ell e_m e_n$ 的两种乘法次序中，第 $i$ 个指数均为\n$d_i(\\ell+m+n)-d_i(\\ell)-d_i(m)-d_i(n)$。\n\n置 $t=e_1$。由 $d_i(1)=0$，有\n\\[\n t^n=\\left(\\prod_{i\\ge1}a_i^{d_i(n)}\\right)e_n .\n\\]\n因 $R$ 是整环且各 $a_i$ 在其中非零，任何 $t^n$ 都不属于 $\\mathfrak pB$。故 $(B/\\mathfrak pB)_t$ 中的 $1$ 非零。但对每个 $i$ 都有 $t^{i+1}\\in\\mathfrak p_i B$，故 $(B/\\mathfrak p_i B)_t=0$。于是换底后的族在 $D(t)$ 上已不能分离截面，（iii）不成立。\n\n这个判据也解释了（\\hyperlink{new:IV-11:11.9.8}{11.9.8}）原注所举离散赋值环的情形。它的素谱只有两点。虽不能在每个主开集上都套用投射模的论证，分离性在此底上仍为一切平坦换底所保持。\n% end r1022"
+      ]
+    ]
+  }
+]
