@@ -1,0 +1,117 @@
+"""追踪第五章非超平面稿的页标和互引。与 R1068 待核表并用，原表及行号不变。"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+from check_nonh_gaps import BLANK, HERE, check_rows, check_tex, require, sha
+import delta
+import volumes
+
+ORIGINAL = '25d5386702d0620ac7f137f94cdf6a8ce4ec5fa027b8648032cc555610c7dd4a'
+
+
+def section(book):
+    start = book.index(r'\renewcommand{\newscope}{V-S}')
+    sep = book.index(r'\renewcommand{\newscope}{V-H}', start)
+    second = book.index(r'\renewcommand{\newscope}{V-L}', sep)
+    endmark = '% END continuations/v28_deleted_addenda.tex'
+    stop = book.index(endmark, second)
+    t = book[start:sep] + book[second:stop] + endmark + '\n'
+    return t
+
+
+def marker(key):
+    return r'\hypertarget{' + key + '}{}'
+
+
+def order(t):
+    return re.findall(r'\\hypertarget\{(leaf:[^{}]+|vl:coll:153)\}\{\}', t)
+
+
+def examine(book, initial, index, pairs, is_volume=False):
+    t = section(book)
+    require(order(initial) == order(t), '原页次序、数目及补录页标')
+    locations = {}
+    for k, row in index.items():
+        if k in BLANK:
+            continue
+        tag = marker(row['页标'])
+        require(t.count(tag) == 1, k + ' 页标')
+        if k in pairs:
+            require(tag + marker(index[pairs[k]]['页标']) in t, k + ' 同叶')
+        if row['另见页标']:
+            require(t.count(marker(row['另见页标'])) == 1, k + ' 补录')
+        locations[k] = 1 + t.count('\n', 0, t.index(tag))
+    dest = Counter(re.findall(r'\\hypertarget\{([^{}]+)\}', book))
+    labels = Counter(re.findall(r'\\label\{([^{}]+)\}', book))
+    piece = re.split(r'(?:\\renewcommand\{\\newscope\}|\\def\\newscope)\{([^}]+)\}', book)
+    for scope, data in zip(piece[1::2], piece[2::2]):
+        dest.update('new:' + scope + ':' + n for n in re.findall(r'\\ega[ps]\{([\d.]+)\}', data))
+    for n, a, b in ((2, 'text/ch2.tex', 'text/ch3_01_05.tex'),
+                    (3, 'text/ch3_01_05.tex', 'continuations/v28_iv1_intro_1_2.tex')):
+        if is_volume:
+            continue
+        part = book[book.index('% BEGIN ' + a):book.index('% BEGIN ' + b)]
+        dest.update('para:' + str(n) + ':' + k
+                    for k in re.findall(r'\\ega(?:par|statement)\{([\d.]+)\}', part))
+    dest.update('errIII:' + k for k in re.findall(r'\\errIII\{(\d+)\}', book))
+    checks = {'links': re.findall(r'\\hyperlink\{([^{}]+)\}', t),
+              'refs': re.findall(r'\\hyperref\[([^\]]+)\]', t),
+              'targets': re.findall(r'\\hypertarget\{([^{}]+)\}', t),
+              'labels': re.findall(r'\\label\{([^{}]+)\}', t)}
+    bad = [k for k in checks['links'] + checks['targets'] if dest[k] != 1]
+    bad += [k for k in checks['refs'] + checks['labels'] if labels[k] != 1]
+    require(not bad, bad)
+    checks['bad'] = bad
+    for env in ('tikzcd', 'tikzpicture'):
+        require(t.count(r'\begin{' + env + '}') == t.count(r'\end{' + env + '}')
+                == initial.count(r'\begin{' + env + '}'), env)
+    counts = {k: len(v) for k, v in checks.items()}
+    print('节选行数 %d，页标 %d，双扫 %d 对。' % (t.count('\n'), len(locations), len(pairs)), counts)
+    return dict(sha256=sha(t.encode()), lines=locations, references=counts)
+
+
+def check(stage, initial, raw, release=None):
+    require(sha(initial.encode()) == ORIGINAL, 'R1068 历史合并稿')
+    info = json.loads((HERE / 'nonh-gaps-1068.json').read_text('utf-8-sig'))
+    index, pairs = check_rows(HERE, info, HERE / 'nonh-coverage-822.csv')
+    check_tex(initial, index, pairs, info)
+    start = expected = section(initial)
+    changes = []
+    for step in range(1072, min(int(stage[1:]), 1188) + 1, 4):
+        name = 'r' + str(step)
+        expected = delta.apply(expected, name)
+        changes.append(name)
+    require(section(raw) == expected, '核定节选与各次校订不符')
+    result = dict(stage=stage, revisions=changes, raw=examine(raw, start, index, pairs))
+    if release is not None:
+        book = volumes.paginate(volumes.adjust(raw), stage)
+        for key, text in [('single', volumes.collection(book, stage)), ('EGA-V', dict(volumes.split(book, stage))['EGA-V'])]:
+            actual = (release / (key + '.tex')).read_text('utf-8-sig')
+            require(text == actual, key + ' 排印源码与复排不符')
+            result[key] = examine(actual, start, index, pairs, key == 'EGA-V')
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', help='如 r1088')
+    parser.add_argument('--base', type=Path, help='原始合并稿 R1068，省略时自行重建')
+    parser.add_argument('--raw', type=Path, help='本次原始合并稿，省略时自行重建')
+    parser.add_argument('--release', type=Path, help='含 single.tex 与 EGA-V.tex 的排印源码目录')
+    parser.add_argument('--out', type=Path, help='导出各稿节选行号及互引统计到新文件')
+    args = parser.parse_args()
+    require(args.stage in volumes.STAGES and int(args.stage[1:]) >= 1068, '版本')
+    def load(path, version):
+        return path.read_text('utf-8-sig') if path else volumes.assemble(version)[0]
+    report = check(args.stage, load(args.base, 'r1068'), load(args.raw, args.stage), args.release)
+    if args.out:
+        with args.out.open('x', encoding='utf-8', newline='\n') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+    print(args.stage, '逐次校订、同叶定位与互引通过。读法及缺损状态仍须据原件复查。')
+
+
+if __name__ == '__main__':
+    main()
