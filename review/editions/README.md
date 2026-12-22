@@ -4114,3 +4114,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1019 Grassmann 概形、线性子簇与极性
 
 单排用 `python review/editions/build.py r1019`。[对照记录和数学复核](R1019.md)。
+
+## R1020 第三卷秩不等式的两个检验模
+
+单排用 `python review/editions/build.py r1020`。[对照记录和数学复核](R1020.md)。
