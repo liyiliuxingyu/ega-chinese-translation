@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r678",
+    "length": 10,
+    "source": "aa61d6fcb2c9054e8bd57aedb3920df03768af593e8767ae45e7e535662bf464",
+    "target": "115f49a857da637b01a7486ebcaf8bff8cbd8cfdb030a7a200ab2a0f1e43a5db",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r678\n\n% begin r1122\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补证（泛纤维的幂等元与闭纤维，待外审）。}\n可直接证明（\\hyperlink{new:IV-13-15:15.5.6}{15.5.6}），并在离散赋值环的情形去掉局部有限型条件。记底环为 $V$，分式域为 $K$。因 $f$ 开，泛纤维稠密。用泛纤维的概形闭包代替 $X$，不改变底空间和泛纤维，也不改变闭纤维，因为诱导的闭浸入满射且原闭纤维约化。在每个仿射图上，这一步就是以坐标环在张量 $K$ 后的像代替原环。\n\n设 $t$ 为素元，$B$ 为替换后的仿射图的环。若 $e\\in B[1/t]$ 是幂等元，取最小的 $n\\geq0$ 使 $b=t^ne\\in B$。若 $n>0$，则\n\\[\n b^2=t^nb\\in tB .\n\\]\n因 $B/tB$ 约化，$b\\in tB$，与 $n$ 的最小性矛盾。故 $e$ 延拓为 $B$ 的幂等元。因 $B\\to B[1/t]$ 单射，延拓唯一，从而在交叠处相合。泛纤维若能分为两个非空开闭部分，相应的幂等元就给出 $X$ 的非平凡开闭分解。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\emph{任意赋值环上的闭包。}\n恢复局部有限型假设，准许 $V$ 为任意赋值环，仍假设 $f$ 开，闭纤维约化。设泛纤维是两个开闭部分的不交并。则这两部分的闭包不在闭纤维上相交。\n\n仍先取整个泛纤维的概形闭包。在一个仿射图上，将 $B\\otimes_V K$ 依所给分解写为 $C_K\\times D_K$，以 $C,D$ 分别表示 $B$ 在两个因子中的像。由（\\hyperlink{new:IV-13-15:15.6.6}{15.6.6}）后\\hyperlink{r694:valuation}{赋值环补证}，$B,C,D$ 都是平坦且有限表示的 $V$-代数。置\n\\[\n I=\\Ker(B\\to C),\\quad J=\\Ker(B\\to D),\\quad M=B/(I+J).\n\\]\n两个核均有限生成。事实上，以 $B$ 的一组有限代数生成元的像分别表示 $C,D$ 时，仍只需要有限个关系。故 $M$ 是有限表示的 $B$-模。因 $I\\cap J=0$，有正合列\n\\[\n 0\\longrightarrow B\\longrightarrow C\\oplus D\n   \\xrightarrow{\\ \\text{差}\\ }M\\longrightarrow0 .\n\\]\n设 $k$ 为 $V$ 的剩余域。取闭纤维后，$B\\otimes_V k$ 到两个因子的直和的同态仍单射，因为核中的元素的平方为零，且该纤维约化。由平坦性得\n$\\operatorname{Tor}_1^V(k,M)=0$。在 $B$ 中位于闭点上的每个素理想 $\\mathfrak p$ 处，此式局部化后仍成立。由（\\hyperlink{new:IV-11:11.3.12}{11.3.12}）后的判据，$M_{\\mathfrak p}$ 在 $V$ 上平坦。又 $M\\otimes_V K=0$，故 $M_{\\mathfrak p}=0$。这正是所求的不相交性。\n\n若 $V$ 的秩为一，谱中只有泛点和闭点，两闭包遂不相交。若 $f$ 固有，即使秩较高，两个闭包若相交，其交的像是非空闭集，必含闭点，也不可能。两种情形下，两闭包覆盖 $X$，故 $X$ 连通就蕴含泛纤维连通。\n\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者反例（秩二赋值环，待外审）。}\n取域 $k$，在 $k((u))((v))$ 上取先按 $v$ 的次数、再按首项系数的 $u$ 次数计算的赋值，值群为依字典序排列的 $\\Z^2$。设 $V$ 为其赋值环，置\n\\[\n B=V[T,Z]/\\bigl(Z(Z-v),(uT-1)Z\\bigr).\n\\]\n作为 $V$-模，$B=V[T]\\oplus V[1/u]Z$，因为先以首一多项式 $Z^2-vZ$ 作除法，第二个关系生成的理想就是 $(uT-1)V[T]Z$。故投影平坦且有限表示，因而普遍开（\\hyperlink{new:IV-2:2.4.6}{2.4.6}）。\n\n源是 $Z=0$ 与 $Z=v,\\ uT=1$ 所定的两个闭集的并。两者分别为仿射直线与 $\\Spec V[1/u]$，均连通，且交非空，因为 $v$ 在 $V[1/u]$ 中仍不可逆。闭纤维是仿射直线，几何约化。泛纤维却是仿射直线与一个有理点的不交并。两部分的闭包只在底的中间点上相交。\\hfill\\mbox{\\textit{（反例完）}}\n% end r1122"
+      ]
+    ]
+  }
+]
