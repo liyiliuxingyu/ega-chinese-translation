@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egas{15.2.3}{推论}",
+    "length": 17,
+    "source": "2ae923fa70662868ace5cd13a59e6f77e9554932b6355d6117cf4626d0b95e2e",
+    "target": "3b4c323b7d8ef4a022d78fc0f4db07c6b3319ad610523cd97b2f6a07d643de29",
+    "edits": [
+      [
+        0,
+        17,
+        "% begin r1034\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\hypertarget{note:IV:15.2.2:valued}{}\\textbf{译者补证（任意赋值环上的挠子模，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.2.2.1}{15.2.2.1}）中，$A$ 可取任意赋值环，$\\F$ 只须为有限型拟凝聚模层。保留 $f$ 局部有限型和（i）至（iii），甚至（ii）只须各该泛点都在泛纤维的闭包中。这从原来的（ii）即得，因为这些点的每个开邻域的像都是闭点的邻域，因而含有底的泛点。\n\n先证一个有限性断言。设 $\\mathfrak m$ 为 $A$ 的极大理想，$B$ 为有限型 $A$-代数，$M$ 为有限型 $B$-模，$T$ 为其中的 $A$-挠子模，$N=M/T$。则 $N$ 在 $A$ 上平坦，$T$ 在 $B$ 上有限生成。事实上，$N$ 的每个有限型 $A$-子模都自由。取极小生成组，若有非平凡关系，便用一个能整除所有系数的非零系数约去公因子。因无挠，所得仍是关系，其中一个系数为一，矛盾。取这些自由子模的滤过归纳极限便得平坦性。\n\n为证 $T$ 有限生成，取满射 $A[X_1,\\ldots,X_n]\\to B$ 及 $M$ 的一组 $r$ 个生成元。添一个变量 $X_0$，置 $S=A[X_0,\\ldots,X_n]$，赋予通常分次。对每个 $d\\ge0$，令\n\\[\n L_d=\\Ker\\bigl(S_d^r\\xrightarrow{X_0=1} A[X_1,\\ldots,X_n]^r\n                   \\longrightarrow M\\longrightarrow N\\bigr).\n\\]\n则 $L=\\bigoplus_d L_d$ 是 $S^r$ 的分次子模，而 $S_d^r/L_d$ 为有限型无挠 $A$-模，故自由。因此 $L_d$ 为直和项，特别是有限生成的，且 $L/\\mathfrak m L$ 嵌入 $(S/\\mathfrak m S)^r$。剩余域上的多项式环诺特，故可在 $L$ 中取有限个齐次元，使其像生成 $L/\\mathfrak m L$。令 $L'$ 为它们生成的 $S$-子模。逐次对 $L_d/L'_d$ 用中山引理，得 $L=L'$。任何映到 $T$ 的多项式向量，都能用 $X_0$ 齐次化到同一次数，得到 $L$ 的元素。因此上述有限个齐次元在 $X_0=1$ 时的像生成 $T$。\n\n\\Needspace{8\\baselineskip}\n现取 $x$ 的仿射开邻域 $\\Spec B$，以 $M$ 表示其上对应于 $\\F$ 的模。由 $N$ 在 $A$ 上平坦，模去 $\\mathfrak m$ 仍有正合列\n\\[\n 0\\longrightarrow T/\\mathfrak m T\n \\longrightarrow M/\\mathfrak m M\n \\longrightarrow N/\\mathfrak m N\\longrightarrow0 .\n\\]\n有限型模 $N$ 的支集闭，且由（i）包含泛纤维，因而包含闭纤维中过 $x$ 的每个分支的泛点 $z$。由中山引理，$(N/\\mathfrak m N)_z\\ne0$。由（iii）和（\\hyperlink{new:IV-3:3.2.2}{3.2.2}），$(M/\\mathfrak m M)_z$ 长度为一，故 $(T/\\mathfrak m T)_z=0$。又 $(M/\\mathfrak m M)_x$ 没有嵌入相伴素理想，因而其子模 $(T/\\mathfrak m T)_x$ 若非零，必在某个这样的 $z$ 处非零。故该子模为零。由 $T$ 的有限性再用中山引理，得 $T_x=0$，所以 $M_x=N_x$ 在 $A$ 上平坦。\n% end r1034\n\n\\egas{15.2.3}{推论}"
+      ]
+    ]
+  }
+]
