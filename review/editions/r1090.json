@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r710",
+    "length": 10,
+    "source": "0c6c299b9cad14fe27cf23b5275c30fee29743afd396c25af61fb99c71d9f54a",
+    "target": "5bdbb40057ea03e22e42f4352acf468104f120efe84ca1ddacdd235dbb9914c0",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r710\n\n% begin r1090\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补证（赋值环判据与开邻域，待外审）。}\\hypertarget{note:IV:15.7.5:valuation}{}\n如（\\hyperlink{new:IV-13-15:15.7.3}{15.7.3}）那样，把（\\hyperlink{new:IV-13-15:15.7.5}{15.7.5}，c）中的离散赋值环改为任意赋值环，则该推论对任意 $Y$ 成立。仍要求 $f$ 分离且有限型。以下称改过的条件为 c$'$）。要点是从局部谱上的固有性返回一个开邻域，不能预先假设 $f$ 有限表示。\n\na）显然推出 b），而 b）由（II，\\hyperlink{para:2:7.3.8}{7.3.8}）推出 c$'$），因为把闭点送至 $y$ 的态射经由 $S=\\Spec\\OO_{Y,y}$ 分解。\n\n\\par\\smallskip\\noindent\\textit{由指定中心到局部谱。}\n设 c$'$）成立。给定任意 $\\Spec V\\to S$ 及其泛点上的提升，其中 $V$ 是赋值环。若闭点未映至 $y$，记 $R$ 为 $\\OO_{Y,y}$ 在剩余域 $\\kappa(V)$ 中的像。这是一个不为域的局部整环。依（II，\\hyperlink{para:2:7.1.2}{7.1.2}）取 $\\kappa(V)$ 中支配 $R$ 的赋值环 $W$，令\n\\[\n V'=\\{v\\in V\\mid v\\bmod\\mathfrak m_V\\in W\\}.\n\\]\n这是与 $V$ 有相同分式域的赋值环。事实上，$V$ 的非单位都在 $V'$ 中，对于 $V$ 的单位只须在剩余域中判定它或其逆的像属于 $W$。原环映射经由 $V'$ 分解，且 $\\OO_{Y,y}\\to V'$ 是局部同态。对 $V'$ 用 c$'$），再沿 $V'\\subset V$ 换底，就得所需的延拓。故由（II，\\hyperlink{para:2:7.3.8}{7.3.8}）及有限型、分离性，$X_S\\to S$ 固有。\n\n\\par\\smallskip\\noindent\\textit{由局部谱到开邻域。}\n设 b）成立。取仿射底 $Y=\\Spec A$，设 $y$ 对应于 $\\mathfrak p$。反设对每个 $h\\in A\\setminus\\mathfrak p$，在 $D(h)$ 上均不固有。由（II，\\hyperlink{para:2:7.3.8}{7.3.8}），可取赋值环 $V_h$、分式域 $K_h$ 和相容的态射\n\\[\n \\Spec V_h\\longrightarrow D(h),\\qquad\n u_h\\colon\\Spec K_h\\longrightarrow X,\n\\]\n使 $u_h$ 不能延拓到 $\\Spec V_h$ 上。\n\n在指标集 $A\\setminus\\mathfrak p$ 上取一个超滤子 $\\mathcal U$，使对每个 $a\\notin\\mathfrak p$，$a$ 的倍数所成的指标子集属于 $\\mathcal U$。这可由超滤子引理得到，因为有限多个这样的集合总含相应的乘积。下称属于 $\\mathcal U$ 的集合为大集。取超积\n\\[\n V=\\prod\\nolimits_{\\mathcal U} V_h\\ \\subset\\\n K=\\prod\\nolimits_{\\mathcal U} K_h,\n\\]\n即两个序列在某个大集上相等时便加以等同。每个有限划分恰有一块是大集，故 $K$ 是域，且任一非零元素或其逆在 $V$ 中。这样 $V$ 就是 $K$ 的赋值环。又每个 $a\\notin\\mathfrak p$ 在一个大集上的 $V_h$ 中都是单位，故 $A\\to V$ 经由 $A_{\\mathfrak p}$ 分解。\n\n取 $X$ 的有限仿射开覆盖。在一个大集上，各 $u_h$ 均落入同一个仿射图 $U_i=\\Spec B_i$。取各坐标的超积即得 $B_i\\to K$，大集以外的取值无关紧要。由 b），所得点延拓为 $\\Spec V\\to X$。取覆盖中含闭点像的一块 $U_j=\\Spec B_j$，则整个延拓都落在 $U_j$ 中。\n\n在 $U_i$ 中取一个含上述 $K$-点且包含于 $U_j$ 的主开集 $D(b)$。因 $b$ 在 $K$ 中非零，原来的点在一个大集上也落入 $D(b)$。把 $B_j$ 的有限多个 $A$-代数生成元限制到 $D(b)$，写成 $(B_i)_b$ 中的分式。每个分式在 $K$ 中的值都属于 $V$，故在一个大集上其值属于 $V_h$。取这些大集的有限交，则对其中每个 $h$，给出 $u_h$ 的 $B_j\\to K_h$ 都取值于 $V_h$。这就给出了不可能存在的延拓。这里无需对 $B_j$ 的关系式作有限性假设，因为 $V_h\\to K_h$ 单射。由此得证 a）。\n\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者反例（只检验离散赋值环的局限，待外审）。}\n取域 $k$，在相容的根所给出的域塔中令\n\\[\n A=\\bigcup_{m\\geq 1} k[[t^{1/m!}]],\\qquad\n Y=\\Spec A,\\qquad X=Y\\amalg D(t).\n\\]\n$A$ 是赋值环，因为每个非零分式与其逆都在某一级的分式域中。取典范态射 $X\\to Y$ 和闭点 $y$。这是分离的有限表示态射。对每个把闭点映至 $y$ 的离散赋值环，$t$ 的像必为零。否则它的赋值是正整数，又被每个 $m!$ 整除。因而换底后只剩第一份，c）成立。然而第二份是 $X$ 的闭子集，像 $D(t)$ 含泛点而不含闭点，故 b）不成立。\\hfill\\mbox{\\textit{（反例完）}}\n% end r1090"
+      ]
+    ]
+  }
+]
