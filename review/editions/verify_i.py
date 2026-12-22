@@ -73,7 +73,7 @@ def table_rows(s, name, first, counts):
     return rows
 
 
-def check_tables(s, terms, headings):
+def check_tables(s, terms, headings, revision):
     with terms.open(encoding='utf-8-sig', newline='') as fh:
         rows = list(csv.reader(fh))
     require(rows[0] == ['法文', '中文', '所在条', '说明'], rows[0])
@@ -89,15 +89,34 @@ def check_tables(s, terms, headings):
         require(all(d == expected for d in re.findall(r'\\hyperlink\{para:(\d):', right)), pg, n, right)
     for (pg, n, left, right), (fr, zh, loc, note) in zip(indexed, glossary):
         require(fr and loc == f'I 原印 {pg} 第 {n} 项', pg, n, loc)
+        if (pg, n) == (223, 18):
+            require(fr == 'Radical d’un anneau', pg, n, fr)
+            if revision < 1373:
+                # An old TeX file can be checked with the current glossary.
+                require(zh in ('环的根', '环的雅各布森根'), pg, n, zh)
+                zh = '环的根'
+            else:
+                require(zh == '环的雅各布森根', pg, n, zh)
         require(zh == untex(left.split(r'\quad')[0]), pg, n, zh, left)
         require(note.split('。')[0] == '原引 '+untex(right), pg, n, note, right)
     contents = table_rows(s, 'original_contents', 225, [34, 43, 43, 8])
     order = ['orig:I:5', 'orig:I:11'] + headings[0] + ['orig:I:79'] + headings[1]
     order += ['orig:I:bibliography', 'orig:I:217', 'orig:I:219']
     require(len(contents) == len(order) == len(ORIGINAL_PAGES) == 128, '目录条数')
-    for (pg, n, left, right), key, page in zip(contents, order, ORIGINAL_PAGES):
-        links = re.findall(r'\\hyperlink\{([^{}]+)\}', left+right)
-        require(links == [key] and untex(right) == str(page), pg, n, key, page, left, right)
+    # Starting at row 53, R904, R908 and R912 paired the title with
+    # the heading and the page number with the facsimile anchor.
+    end = 104 if revision >= 912 else 95 if revision >= 908 else 66 if revision >= 904 else 52
+    for j, ((pg, n, left, right), key, page) in enumerate(zip(contents, order, ORIGINAL_PAGES)):
+        def links(t):
+            return re.findall(r'\\hyperlink\{([^{}]+)\}', t)
+        if 52 <= j < end:
+            expected = [key], [f'orig:I:{page}']
+        elif 52 <= j < 66:
+            expected = [key], []
+        else:
+            expected = [], [key]
+        require((links(left), links(right)) == expected and untex(right) == str(page),
+                pg, n, key, page, left, right)
         if key.startswith('heading:'):
             token = re.search(r'§?(\d+(?:\.\d+)?)\\quad', left)
             require(token and token[1] == key.split(':')[-1], pg, n, key, left)
@@ -182,7 +201,10 @@ def audit(tex, terms):
     require(set(cites) <= {k for _, k in bib}, '引文目标')
     require(not re.search(r'(?<!通)常层|典范函子同构', s), '旧译名仍在第一卷')
     require('通常层' in ch0 and '双函子同构' in ch0, '保留独立术语')
-    counts = check_tables(s, terms, headings)
+    edition = re.search(r'\\hypersetup\{pdftitle=\{代数几何基础·第一卷 R([0-9]+)\}', tex)
+    require(edition, '第一卷校订号缺失，请提供带校订号的独立源码')
+    revision = int(edition[1])
+    counts = check_tables(s, terms, headings, revision)
     return dict(paragraphs=len(entries), added=1, equations=len(tagged),
                 headings=sum(map(len, headings)), links=dict(links), bibliography=len(bib),
                 citations=len(cites), notation=counts[0], terminology=counts[1], contents=counts[2])
