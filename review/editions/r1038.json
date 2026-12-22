@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1034",
+    "length": 11,
+    "source": "afe369639bc97a074298b05ed06a523133f4c2445899043cfc9b9b8ad6b690f3",
+    "target": "747d378b447bd6e6233cfe7de196fa44d6df90a1ad9d4dfbf1d53dda380e461d",
+    "edits": [
+      [
+        0,
+        11,
+        "% end r1034\n\n% begin r1038\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\hypertarget{note:IV:15.2.2:reduced}{}\\textbf{译者补证（约化局部环与全体赋值环，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.2.2}{15.2.2}）中，可取任意底 $Y$，要求 $f$ 局部有限表示、$\\F$ 为有限表示拟凝聚模层，并保留（i）至（iv）。特别是局部环 $\\OO_y$ 仍须约化。说明这点，先须推广（\\hyperlink{new:IV-11:11.8.1}{11.8.1}）的赋值判据。\n\n设 $A=\\OO_y$ 为任意约化局部环。若检验的是\\emph{全体}赋值环，则该判据仍成立。必要性由换底即得。为证充分性，先如原证那样局部化到底 $\\Spec A$。令 $I$ 为 $A$ 的全体极小素理想，在\n\\[\n P=\\prod_{\\mathfrak p\\in I} A/\\mathfrak p\n\\]\n中视 $A$ 为子环，这用到了 $A$ 约化。对 $J\\subseteq I$，记 $e_J\\in P$ 为在 $J$ 上取一、在其余坐标取零的幂等元。置\n\\[\n B=A[e_J\\mid J\\subseteq I]\\subseteq P .\n\\]\n这是 $A$ 的整扩张，因每个生成元都满足 $Z^2-Z=0$。这里不要求 $I$ 有限，也不用假定整个直积对 $A$ 整。\n\n每个局部环 $B_{\\mathfrak q}$ 都是整环。事实上，若 $b,c\\in B$ 且 $bc=0$，取 $J$ 为 $b$ 的非零坐标集，则 $e_J b=b$ 且 $e_J c=0$。在局部环中 $e_J$ 只能为零或一，故 $b,c$ 中至少一个变成零。若乘积只在局部化后为零，则可先给其中一个分子乘上 $\\mathfrak q$ 外的一个元素，使两个分子的积在 $B$ 中为零，再用上述论证。\n\n\\Needspace{8\\baselineskip}\n沿 $A\\to B$ 换底，任取 $x$ 上方一点 $x_B$，记其底点为 $\\mathfrak q$。对每个到赋值环的局部同态 $B_{\\mathfrak q}\\to V$，复合 $A\\to B_{\\mathfrak q}\\to V$ 仍是局部同态。换底到 $V$ 后，投影到 $x_B$ 和 $V$ 的闭点的各点都在原假设检验的范围内。故由（\\hyperlink{new:IV-11:11.8.1}{11.8.1}）的整环情形，所拉回的模层在 $x_B$ 处平坦。再由（\\hyperlink{new:IV-11:11.5.5}{11.5.5}）沿整单射 $A\\hookrightarrow B$ 下降，得到 $\\F$ 在 $x$ 处 $f$-平坦。\n\n现在对（\\hyperlink{new:IV-13-15:15.2.2}{15.2.2}）应用这一判据。沿任一局部同态 $\\OO_y\\to V$ 换底，设 $x'$ 投影到 $x$ 及 $\\Spec V$ 的闭点。有限型模层的满支集在换底后保持，这可在各点取剩余域后用中山引理看出。闭纤维中过 $x'$ 的分支的泛点投影到原纤维中过 $x$ 的分支的泛点，因为扩域给出平坦态射，素理想可以下行。故换底态射在各该泛点都开。又由（\\hyperlink{new:IV-4:4.7.11}{4.7.11}），闭纤维模在 $x'$ 处几何约化。由\\hyperlink{note:IV:15.2.2:valued}{前面的赋值环补证}，拉回的模层在 $x'$ 处平坦，所需检验遂告完成。\n% end r1038"
+      ]
+    ]
+  }
+]
