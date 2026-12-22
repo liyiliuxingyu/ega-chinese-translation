@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r654",
+    "length": 10,
+    "source": "61fb2fab79fa89b14e3bdcb7166a774c4934b8c1ee5e43af31d7bfd396d44170",
+    "target": "69a28c794f8a9e4e199dc4b731ac533bf6eac661a42e0dd38e56154831331416",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r654\n\n% begin r1046\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\hypertarget{note:IV:15.1.4:normal}{}\\textbf{译者反例（正规底上的普通长度与几何长度，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.1.4}{15.1.4}，ii）中，即使底的局部环是二维整闭整环，态射有限自由且为普遍同胚，普通长度的不等式（\\hyperref[eq:IV:15.1.1.2]{15.1.1.2}）也能失效。固定素数 $p$，任取 $q=p^r$，$r\\ge1$。取两个独立的不定元 $a,b$，令\n\\[\n k=\\mathbf F_q(a,b),\\qquad \\ell=k(\\alpha,\\beta),\n \\qquad \\alpha^q=a,\\quad\\beta^q=b .\n\\]\n因 $\\alpha,\\beta$ 代数无关，$[\\ell:k]=q^2$，一组基为 $\\alpha^i\\beta^j$，$0\\le i,j<q$。取\n\\[\n A=\\bigl(k[R,S,T]/(R^q+aS^q+bT^q)\\bigr)_{(R,S,T)},\n \\qquad K=\\operatorname{Frac}(A).\n\\]\n事实上，$-aS^q-bT^q$ 在 $k(S,T)$ 中不是 $p$ 次幂，因为它对 $a$ 的偏导数非零。故它的 $q$ 次根 $-\\alpha S-\\beta T$ 的次数为 $q$，从而 $A$ 是二维局部整环，$K=k(S,T)(-\\alpha S-\\beta T)$。$A$ 是超曲面环，满足 $(S_2)$。在 $S$ 可逆处，先在 $\\mathbf F_q[a,b,R,S,T]$ 中用方程消去 $a$，再作其余局部化，便知该处正则。在 $T$ 可逆处同理消去 $b$。含 $S,T$ 的素理想只有极大理想，故由（\\hyperlink{new:IV-5:5.8.6}{5.8.6}）知 $A$ 正规。因方程没有一次项，嵌入维数为三，$A$ 不正则。\n\n\\Needspace{9\\baselineskip}\n取 $B=A\\otimes_k\\ell$，$f\\colon\\Spec B\\to\\Spec A$，$\\F=\\OO_{\\Spec B}$。这是秩 $q^2$ 的有限自由扩张，又是纯不可分域扩张所给的普遍同胚的换底。故源只有一个不可约分支，其约化到基底的态射也普遍开。闭纤维的环为 $\\ell$，长度为一。泛纤维的环为 $K\\otimes_k\\ell$，它是局部阿廷环。乘法映射到合成域 $\\ell(S,T)$ 是满射，因为像是域内的有限维 $K$-代数，故为域。该剩余域的次数为\n\\[\n [\\ell(S,T):K]=\\frac{[\\ell(S,T):k(S,T)]}{[K:k(S,T)]}\n              =\\frac{q^2}{q}=q .\n\\]\n故泛纤维的普通长度为 $q^2/q=q$。于是（\\hyperref[eq:IV:15.1.1.2]{15.1.1.2}）会要求 $1\\ge q$。但两纤维各自扩到代数闭域后仍只有一点，剩余域就是该代数闭域，故几何长度都是 $q^2$，在（\\hyperref[eq:IV:15.1.1.1]{15.1.1.1}）中取等号。即使固定特征，两个普通长度的比也没有统一上界。\n% end r1046"
+      ]
+    ]
+  }
+]
