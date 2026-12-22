@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1000",
+    "length": 11,
+    "source": "001f091a57187593978361d4e30ee5b35991571a4380bdaa7c89421a173ef12a",
+    "target": "019d16157a49f3416b487047d213b765a7b3df9df41b087555fe8a03a0792db7",
+    "edits": [
+      [
+        11,
+        11,
+        "\n\n% begin r1016\n\\par\\smallskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（有限覆盖上定义理想的构造，待外审）。}\n上例中两片之交不拟紧这一点有实质作用。设形式预概形 $\\frX$ 有有限仿射形式开覆盖 $U_i=\\Spf A_i$，各交 $W_{ij}=U_i\\cap U_j$ 都拟紧。则 $\\frX$ 有向下有向的定义理想基本系，因而可用（\\hyperlink{para:1:10.5.3}{10.5.3}）。以下是本项目的独立推演。\n\n在每一片任选 $A_i$ 的定义理想 $I_i$。对任意开集 $V$，令\n\\[\n \\J(V)=\\{s\\in\\Gamma(V,\\OO_{\\frX})\\mid\n s|_{V\\cap U_i}\\in I_i^\\Delta(V\\cap U_i)\\ \\text{对所有 }i\\}.\n\\]\n这给出满足 $\\J|_{U_i}\\subset I_i^\\Delta$ 的最大理想层。这里只要求包含关系，所选的 $I_i^\\Delta$ 在交上无须相等。\n\n固定 $j$。每个 $W_{ij}$ 可用 $U_j$ 中有限个基本开集 $\\frD(f)$ 覆盖。由（\\hyperlink{para:1:10.5.1}{10.5.1}、\\hyperlink{para:1:10.3.5}{10.3.5}），在这样的基本开集上，$I_i^\\Delta$ 由 $B_f=(A_j)_{\\{f\\}}$ 的定义理想 $H_{if}$ 给出。由（0，\\hyperlink{para:0:7.6.9}{7.6.9}），可取 $A_j$ 的定义理想 $P_{if}$，使 $(P_{if})_{\\{f\\}}\\subset H_{if}$。对所有这些有限多个条件，在 $A_j$ 中取一个同时包含于相应各定义理想及 $I_j$ 的定义理想 $K_j$（0，\\hyperlink{para:0:7.1.2}{7.1.2}）。于是\n\\[\n K_j^\\Delta|_{\\frD(f)}\n   =\\bigl((K_j)_{\\{f\\}}\\bigr)^\\Delta\n   \\subset H_{if}^\\Delta=I_i^\\Delta|_{\\frD(f)}\n\\]\n（\\hyperlink{para:1:10.3.1}{10.3.1} 及 0，\\hyperlink{para:0:7.6.11}{7.6.11}，i）。由截面条件即得 $K_j^\\Delta\\subset\\J|_{U_j}$。\n\n现以 $S_j=\\Spec(A_j/K_j)$ 表示 $U_j$ 上的通常概形，记商同态为 $\\rho_j\\colon\\OO_{U_j}\\to\\OO_{S_j}$。在 $S_j$ 的开集 $W_{ij}$ 上，\n\\[\n \\mathscr B_{ij}\n =\\bigl(I_i^\\Delta|_{W_{ij}}\\bigr)\n     \\big/\\bigl(K_j^\\Delta|_{W_{ij}}\\bigr)\n\\]\n是拟凝聚理想。事实上，在上述基本开集上它由模 $H_{if}/(K_j)_{\\{f\\}}$ 给出，而 $B_f/(K_j)_{\\{f\\}}=(A_j/K_j)_f$（\\hyperlink{para:1:10.3.2}{10.3.2}）。将 $\\mathscr B_{ij}$ 在 $\\OO_{S_j}$ 中作典范延拓，记作 $\\overline{\\mathscr B}_{ij}$。由交的拟紧性和（\\hyperlink{para:1:9.4.1}{9.4.1}、\\hyperlink{para:1:9.4.2}{9.4.2}），这是拟凝聚理想，且只以截面在 $W_{ij}$ 上的限制是否属于 $\\mathscr B_{ij}$ 为条件。逐个取逆像，便得到\n\\[\n \\J|_{U_j}=\\rho_j^{-1}\\left(\\bigcap_i\\overline{\\mathscr B}_{ij}\\right).\n\\]\n的确，$\\mathscr B_{ij}$ 在 $W_{ij}$ 上的逆像正是 $I_i^\\Delta|_{W_{ij}}$，而逆像保持交。\n\n括号内为有限交，仍拟凝聚，故由 $A_j/K_j$ 的某个理想 $L_j/K_j$ 给出。由（\\hyperlink{para:1:10.3.2}{10.3.2}）即有 $\\J|_{U_j}=L_j^\\Delta$。因 $K_j\\subset L_j\\subset I_j$，$L_j$ 开且其幂趋于零，故是 $A_j$ 的定义理想。这样就证明了 $\\J$ 是定义理想。这里仅用了开理想的商公式。\n\n令各 $I_i$ 任意变化。对两组选择，在每片取相应两个环理想的交，便得同时包含于原两理想层的一项。又在任何一片都能预先指定 $I_i$，故按（\\hyperlink{para:1:10.3.7}{10.3.7}、\\hyperlink{para:1:10.5.1}{10.5.1}），所得理想层构成所求的基本系。\\nobreak\\hfill$\\square$\n\\par\\smallskip\n% end r1016"
+      ]
+    ]
+  }
+]
