@@ -4310,3 +4310,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1068 奇异零点的二次关系和对光滑环境的独立性
 
 单排用 `python review/editions/build.py r1068`。[对照记录和数学复核](R1068.md)。
+
+## R1069 第四章第一分册　Cartier 等式与可容许域的最小次数
+
+单排用 `python review/editions/build.py r1069`。[对照记录和数学复核](R1069.md)。
