@@ -4278,3 +4278,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1060 除子线性系的退字与有限维条件
 
 单排用 `python review/editions/build.py r1060`。[对照记录和数学复核](R1060.md)。
+
+## R1061 第四章第一分册　代表元域及 Cohen 环的局部提升
+
+单排用 `python review/editions/build.py r1061`。[对照记录和数学复核](R1061.md)。
