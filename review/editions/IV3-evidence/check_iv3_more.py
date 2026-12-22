@@ -352,6 +352,8 @@ def audit(book):
     v = clean(prior.fascicle(book))
     # 与 layout.adjust 对应。指纹仍以合排前的源码为准，不放宽标题、引文和式图的校验。
     for old,new in (
+        (r'逆向论证末句所引',
+         r'\vspace{0pt minus 2pt}逆向论证末句所引'),
         (r'\hypertarget{leaf:IV.3:1}{}',
          r'\hypertarget{leaf:IV.3:1}{}\markboth{第四章第三分册}{第四章第三分册}'),
         (r'\subsection{预概形的射影极限上的有限表示预概形}\hypertarget{heading:IV:8.8}{}',

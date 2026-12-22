@@ -134,6 +134,12 @@ def typeset(tex,env):
     return dict(passes=counts,warnings=checks,tex_sha256=digest(tex.read_bytes()),pdf_sha256=digest(pdf.read_bytes()))
 
 def paginate(book,stage):
+    # In R1088 the page with IV (13.3.6) and IV (13.3.7) is 0.91 pt too tall in both editions.
+    # The natural gap stays unchanged. Allow up to 2 pt of vertical shrinkage here.
+    if 'r1088' in STAGES[:STAGES.index(stage)+1]:
+        pos=r'逆向论证末句所引'
+        if book.count(pos)!=1:raise ValueError(pos)
+        book=book.replace(pos,r'\vspace{0pt minus 2pt}'+pos)
     # Extra proof in R32 moves the two displays in III (4.5.1) to the
     # foot of a page. Let the space before the proposition shrink if needed.
     if 'r32' in STAGES[:STAGES.index(stage)+1]:
