@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r662",
+    "length": 10,
+    "source": "48c20899e6a90b0c35bcdfa2cb2128edc5b56e396f9c804f0edc18f39fe75a3e",
+    "target": "6b498e5466d3bfe826c5f0dd9b6e1a95ca77250c5279e4f789cb5d29324a3e11",
+    "edits": [
+      [
+        0,
+        10,
+        "% end r662\n\n% begin r1050\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\hypertarget{note:IV:15.3.4:many}{}\\textbf{译者反例（有限自由族的多个约化分支，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.3.4}{15.3.4}，ii）的末问中，即便另加 $f$ 有限平坦、$X$ 约化，仍不能保证分支唯一。以下例子也适用于特征二。\n\n沿用（\\hyperlink{new:IV-13-15:15.1.4}{15.1.4}，ii）后的\\hyperlink{note:IV:15.1.4:normal}{二维正规底的记号}，故 $q=p^r$、$k=\\mathbf F_q(a,b)$、$\\alpha^q=a$、$\\beta^q=b$，且 $\\ell=k(\\alpha,\\beta)$。在\n\\[\n C=\\ell[S,T]_{(S,T)}\n\\]\n中以 $R=-\\alpha S-\\beta T$ 嵌入 $A$。有 $C=A[\\alpha,\\beta]$，因为 $\\ell[S,T]$ 中常数项非零的多项式，其 $q$ 次幂在 $A$ 中可逆。故 $\\Spec C\\to\\Spec A$ 有限且满，又因 $C$ 的每个元素的 $q$ 次幂都在 $A$ 中，故为普遍同胚。\n\n取非空子集 $J\\subseteq\\mathbf F_q$，置 $m=|J|$。在按 $c\\in J$ 编号的直积 $C^J$ 中对角地嵌入 $A$，令\n\\[\n t=(\\alpha+cS^2)_{c\\in J},\\qquad u=(\\beta)_{c\\in J},\n \\qquad B_J=A[t,u].\n\\]\n所得环约化，且因 $A$ 诺特而有限于 $A$。记 $\\mathfrak m=(R,S,T)A$，则\n\\[\n d=R+St+Tu=(cS^3)_{c\\in J},\\qquad\n t^q-a=S^{2q-3}d,\\qquad u^q=b .\n\\]\n这里用了 $c^q=c$。因 $2q-3\\ge1$，模 $\\mathfrak m$ 后得到从域 $\\ell$ 到 $B_J/\\mathfrak mB_J$ 的满射。任一坐标投影再取剩余类给出逆映射。故闭纤维同构于 $\\Spec\\ell$，因而整，$B_J$ 也只有一个闭点 $x$。\n\n\\Needspace{9\\baselineskip}\n每个投影 $B_J\\to C$ 都满射。其核的积为零，且在泛纤维中 $d/S^3$ 的坐标是两两不同的常数，用插值多项式可取得各坐标的幂等元。于是\n\\[\n B_J\\otimes_A K\\simeq \\prod_{c\\in J}\\ell(S,T).\n\\]\n所以各核两两不可比，恰为全部极小素理想。过 $x$ 正好有 $m$ 个分支，每支到 $\\Spec A$ 都是普遍同胚。换底后这些闭子概形仍覆盖底空间，故整个态射普遍开。\n\n由 $[\\ell(S,T):K]=q$ 得泛秩 $mq$，而闭纤维的 $k$-维数为 $q^2$。若 $m<q$，两者不同，故不平坦。若 $J=\\mathbf F_q$，则两者相等。由中山引理有满射 $A^{q^2}\\to B_J$，其核在分式域上为零，作为自由模的子模又无挠，故核为零。这就给出有限自由的例子，过闭点的分支数为 $q$，在固定特征下可任意大。闭纤维虽整，却不几何约化，所以不违反（\\hyperlink{new:IV-13-15:15.3.3}{15.3.3}）。\n% end r1050"
+      ]
+    ]
+  }
+]
