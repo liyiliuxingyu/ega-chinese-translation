@@ -1,0 +1,265 @@
+[
+  {
+    "anchor": "投到第一因子即把这个核认同于 $P\\cap Q",
+    "length": 55,
+    "source": "a3981297a0eba2413dd76de41309daa3f40087dfa1310cafdbc8350d3a273655",
+    "target": "96fa9c401a744e963cf1d5135eabd816c7a09ef0f4f12da3ac9f0e30922a354d",
+    "edits": [
+      [
+        55,
+        55,
+        "\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{译者补证（图中符号，待外审）。}\n在短正合列的行列式同构中，先列子模的一组基，再列商模的一组基的提升。\n可逆模的张量因子用通常的交换同构，不另加符号。\n把向量 $x\\in P$ 看成从 $\\bigwedge^{p-1}P$ 到 $\\det P$ 的同态时，取 $w\\mapsto x\\wedge w$，对 $Q$ 也如此。\n令 $\\iota_P,\\iota_Q$ 为到 $M$ 的两个包含。依此约定，\n\\[\n \\iota_P a=(-1)^{(p-1)(q+1)}\\iota_Q b .\n\\]\n事实上，以所选各基的外积给 $L$ 定基。设 $C_{P,\\widehat i}$ 为删去第 $i$ 列后的 $C_P$，\n对 $Q$ 用同样记号。由上述约定，两个像向量在各自子模中的坐标为\n\\[\n \\begin{aligned}\n a_i&=(-1)^{i-1}\\det(C_Q\\ C_{P,\\widehat i})=(-1)^{q(p-1)}v_i,\\\\\n b_j&=(-1)^{j-1}\\det(C_P\\ C_{Q,\\widehat j})=(-1)^pv_{p+j}.\n \\end{aligned}\n\\]\n因为 $Cv=0$，合在一起便得到所说的符号。故只须按此符号调整 $b$ 即可使图交换。\n特别地，当 $p=q=2$ 时，按未调整的约定两边互为相反数。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿在“在这些点处”后有一段打叉退文。",
+    "length": 19,
+    "source": "2c73d2db47a63935c76db9769bd272b936de432e28b3fa314f00aef53ca1fd41",
+    "target": "1945d66ee6649bfce2834f942670b2be009ad740d0725bc6e8a364b9cded1e8e",
+    "edits": [
+      [
+        0,
+        1,
+        "第 25 号"
+      ],
+      [
+        2,
+        2,
+        "第 148 面把“在各点”改成“这些点”。"
+      ],
+      [
+        11,
+        12,
+        "打叉删去"
+      ],
+      [
+        14,
+        18,
+        "，开头可见“有”，接着似为 $a$，后读作“定义一个从……出发的同构”"
+      ],
+      [
+        19,
+        19,
+        "“同构”后只余介词和冠词，不能断定原拟接的源。按上面先列子模的行列式约定，可把 $\\Oa_{V'}$ 的基排在首位。此时 $a$ 的第一坐标恰是 $D$。若把它排在末位，坐标为 $(-1)^d D$，$L$ 的相应基也变了同一符号。"
+      ]
+    ]
+  },
+  {
+    "anchor": "末句为法稿手注，相对维数字形近 $n$，合订稿",
+    "length": 29,
+    "source": "338df0a681ab59861c9c779e42d6e3d468782e89a6b9b06eac5afc9db252d355",
+    "target": "1172d639bbe2d7e16eed8a9949cafe7a4c9074deba82b926583828f8e4e3eb45",
+    "edits": [
+      [
+        0,
+        0,
+        "第 25 号稿第 148 面在“可逆模层”后打叉删去“在”，移到 $K$ 后。"
+      ],
+      [
+        3,
+        5,
+        "两行"
+      ],
+      [
+        6,
+        7,
+        "写"
+      ],
+      [
+        8,
+        11,
+        "$u$ 的指"
+      ],
+      [
+        12,
+        12,
+        "与括号开头的"
+      ],
+      [
+        13,
+        13,
+        "母同"
+      ],
+      [
+        14,
+        14,
+        "，均"
+      ],
+      [
+        20,
+        20,
+        "括号末可读作“$X$ 在 $Y$ 上”。"
+      ],
+      [
+        23,
+        23,
+        "两处"
+      ],
+      [
+        28,
+        28,
+        "，这里统一为 $d$"
+      ]
+    ]
+  },
+  {
+    "anchor": "由此立即得出，若 $d\\ge3$，它就是",
+    "length": 20,
+    "source": "19e949cc933f1b0ae2f2e84e1967707573bc507ca6a392f408a27875e80a3632",
+    "target": "28c7a09a47d1354b7e8f64ec1b8ce5418b38402d178fec9354b9f2a92735bac8",
+    "edits": [
+      [
+        0,
+        0,
+        "例如，"
+      ]
+    ]
+  },
+  {
+    "anchor": "在“立即”前手写的缩写似为“例如”，合订稿录作",
+    "length": 43,
+    "source": "c3d94bcdd34ab2ce8dd073a4891334441817fe2f0f20ece5047bab46f89e7f9d",
+    "target": "909b10e33706b3c032dd833ab7ca07d04db6271d55ecb2943aee248ed951866b",
+    "edits": [
+      [
+        0,
+        0,
+        "在最后一句前打叉删去“从而”，改为“由此得出”，又"
+      ],
+      [
+        7,
+        9,
+        "补"
+      ],
+      [
+        11,
+        13,
+        "，依两份扫描暂读 \\textit{p. ex.}，即"
+      ],
+      [
+        17,
+        18,
+        "。下一面有同一缩写分两行打出。"
+      ],
+      [
+        39,
+        42,
+        "手写中间一笔仍可疑"
+      ]
+    ]
+  },
+  {
+    "anchor": "原稿未附证明。",
+    "length": 7,
+    "source": "de8505ab532e26fd19f30192752e74b888df917bc5ac58d78d1698bf6fc8c472",
+    "target": "b67d7e76db8dc12f4cc45b77779002e33cc6507059d57e0990f091f06ecb5d96",
+    "edits": [
+      [
+        7,
+        7,
+        "第 25 号稿第 149 面在 $x'$ 前打叉删去一个介词，刊录建议前另有退字“当……时”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "左下 $K$ 的指数首尾可见负号和末位 $1$",
+    "length": 35,
+    "source": "6da4b938baefc22c56a1ca9cad2e1bcf95929df53801975518d5570ae335ca7c",
+    "target": "7d70b903b1ba0de1eb46d8912d1b4c1200cb4d43515d996e19809972af9d7b43",
+    "edits": [
+      [
+        0,
+        0,
+        "两份扫描中"
+      ],
+      [
+        10,
+        14,
+        "均以"
+      ],
+      [
+        16,
+        17,
+        "开头，中间的重笔连向"
+      ],
+      [
+        24,
+        26,
+        "形似另"
+      ],
+      [
+        27,
+        29,
+        "短横"
+      ],
+      [
+        32,
+        32,
+        "只据笔形"
+      ],
+      [
+        33,
+        34,
+        "定全式"
+      ],
+      [
+        35,
+        35,
+        "参见\\hyperlink{leaf:VS:M25:168}{补稿第 2 页}之后的译者补证。"
+      ]
+    ]
+  },
+  {
+    "anchor": "这是对最大子式所定义的闭子预概形的断言。下文又",
+    "length": 35,
+    "source": "da055b527bf645795efd975771cc3923c122b9b7bcc1630dae32f73d5344b8a7",
+    "target": "a450ce33cf3b5f90e2bea33526c84f7a1a4e75c70e18dfb9c51119034293d44a",
+    "edits": [
+      [
+        20,
+        20,
+        "“在 $V^1$ 上”、$u$、$\\mu$ 及“零点预概形”中的“预”均为插字。“光滑 $S$-预概形”的底误重打一遍。"
+      ]
+    ]
+  },
+  {
+    "anchor": "这里秩至多为 $m-1$ 指第 $m$ 外幂作",
+    "length": 30,
+    "source": "b27048c4af22b17048c0e4f5f7770a9a4c027801ab792e993e961cace5744572",
+    "target": "7c526e85bf256506aa77d5a60deb5d1ad6e9c6f2dddbab5fa8b8e0fcd9165b77",
+    "edits": [
+      [
+        0,
+        0,
+        "第 25 号稿第 168 面第一式右端据下一式补张量积号。开括号前打叉删去“用它来……”，在下面的 $v$ 之后又写出这几个字。"
+      ]
+    ]
+  },
+  {
+    "anchor": "这里的 $u$ 是上页的 $P\\to M/Q$",
+    "length": 65,
+    "source": "fd95d106c386d4cf4e5532ff9cb12b9fe3ada0a8e1cfbda80ada25996a1427d8",
+    "target": "d57c21ee21e5f278c4b30d7ec2c16300cfaaa44c9ca9be3925ee7ba1ab6bfb7c",
+    "edits": [
+      [
+        65,
+        65,
+        "接着打叉删去的旧句可读作“也可解释为……”，改成“另一方面，须验证”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "若改变余法映射的符号约定，此理想仍不变。",
+    "length": 20,
+    "source": "e3ec006c12387e6ba18cdf8d380e3293dfcb8e65de9719561ca8372408e16679",
+    "target": "ca1d19eb984592c0871f3f109746ceeb0b8b64cae451980adb8b0b2c7135b8bc",
+    "edits": [
+      [
+        20,
+        20,
+        "\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{译者补证（由判别式恢复截面，待外审）。}\n仍取 $\\bar g\\mapsto d_{X/Y}g$，并用\\hyperlink{diag:VS:detPQ}{前稿行列式图}下所定的符号。\n这里可直接比较两个截面。记 $T=\\Omega^1_{X/Y}|_{V^1}=M/Q$，$P=\\mathscr N_{V^1/X}$，\n$J=\\operatorname{Im}v^1$，把 $E$ 限制到 $V^1$。由 $K=\\ker v^1$、$W=\\operatorname{Coker}v^1$ 和上列正合列得\n\\[\n \\begin{aligned}\n \\det E&\\simeq K\\otimes\\det J,\\qquad \\det T\\simeq\\det J\\otimes\\det W,\\\\\n \\det P&\\simeq\\det E\\otimes(\\det W)^{-1}\\otimes K^r,\\\\\n L&\\simeq\\det P\\otimes(\\det T)^{-1}\n   \\simeq K^{r+1}\\otimes(\\det W)^{-2}.\n \\end{aligned}\n\\]\n于是 $\\det\\mu'$ 是 $\\mathscr Hom(L,K)\\simeq K^{-r}\\otimes(\\det W)^2$ 的截面。\n把它看成同态 $D\\colon L\\to K$，则 $a=(i|_K)D$，包括在判别式为零的地方。\n\n事实上，局部先取 $K$ 的基，再取 $J$ 的基在 $E$ 中的提升，最后取\n$\\mathscr Hom(W,K)$ 的基在 $P$ 中的提升。靶 $T$ 中先列 $J$ 后列 $W$。\n于是 $\\mu$ 的第一列为零，余下方阵是对角块为单位矩阵和 $\\mu'$ 的分块上三角矩阵。\n故按第一列取出的带符号子式是 $D$，其余全为零。此论证也适用于秩为零的方块，空行列式取作 $1$。\n当 $V^0$ 由可逆模层 $\\mathcal A$ 的一个截面给出时，此处的 $K$ 就是 $\\mathcal A^{-1}|_{V^1}$，\n而 $W=T$、$r=d$。因而 $L$ 中 $\\mathcal A$ 的指数是 $-d-1$，\n与前稿图（\\hyperref[eq:V-S:DK]{$D'$}）的左下项相合。"
+      ]
+    ]
+  }
+]
