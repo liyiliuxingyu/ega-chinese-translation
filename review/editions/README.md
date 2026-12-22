@@ -4262,3 +4262,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1056 满同态的商层与完全线性系的旁记
 
 单排用 `python review/editions/build.py r1056`。[对照记录和数学复核](R1056.md)。
+
+## R1057 第四章第一分册　MacLane 判据的五个条件
+
+单排用 `python review/editions/build.py r1057`。[对照记录和数学复核](R1057.md)。
