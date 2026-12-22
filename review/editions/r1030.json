@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1026",
+    "length": 11,
+    "source": "fd4e3c3bca95b9ba318876575f5d87470aa4c0fc5fec42a2b6a1f4550363062e",
+    "target": "6aaf4cf66ab7123200c920be138a75696e96e50e657568f57b2045ec2a0258a9",
+    "edits": [
+      [
+        0,
+        11,
+        "% end r1026\n\n% begin r1030\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（一维分支的长度与交模，待外审）。}\n回到\\hyperlink{note:IV:12.2.3:vi}{原注所问的局部问题}。设 $(A,\\mathfrak m)$ 是诺特局部环，$M$ 是有限型模，$t\\in\\mathfrak m$。对有限型模 $B$，记 $H(B)$ 为被 $\\mathfrak m$ 的某个幂消去的元素所成的子模。置\n\\[\n D=\\{x\\in M\\mid \\Supp(Ax)\\cap V(t)\\subseteq\\{\\mathfrak m\\}\\},\n \\qquad C=(D\\cap tM)/tD .\n\\]\n则 $D$ 是子模，记 $N=M/D$。取其有限组生成元可知 $D/tD$ 有限长，故 $C$ 也有限长。记 $\\mathcal P=\\Supp(D)\\setminus\\{\\mathfrak m\\}$。对其中每个 $\\mathfrak p$ 有 $t\\notin\\mathfrak p$，而 $\\mathfrak p+(t)$ 的根为 $\\mathfrak m$，故由主理想定理 $\\dim(A/\\mathfrak p)=1$。于是这些素理想都是 $\\Supp(D)$ 的极小元，只有有限个。此时\n\\[\n \\begin{aligned}\n \\len H(M/tM)+\\len C\n   &=\\len H(N/tN)+\\len(0:_D t)\\\\\n   &\\quad+\\sum_{\\mathfrak p\\in\\mathcal P}\n     \\len_{A_{\\mathfrak p}}(D_{\\mathfrak p})\\,\n     \\len_A\\bigl(A/(\\mathfrak p+(t))\\bigr).\n \\end{aligned}\n\\]\n\n事实上，$M/tM\\to N/tN$ 的核是 $(D/tD)/C$，为有限长模。故 $H(N/tN)$ 的逆像有限长，恰是 $H(M/tM)$。只须计算 $\\len(D/tD)$。对 $D$ 的任一子商 $B$，乘以 $t$ 的核和余核的支集都至多只含闭点。对短正合列作乘以 $t$ 的交换图，由蛇引理，\n\\[\n B\\longmapsto \\len(B/tB)-\\len(0:_B t)\n\\]\n可加。在 $D$ 的一个素滤过中，因子 $A/\\mathfrak m$ 的贡献为零，因子 $A/\\mathfrak p$ 的贡献为 $\\len_A(A/(\\mathfrak p+(t)))$。在 $\\mathfrak p$ 处局部化可知后一因子恰出现 $\\len_{A_{\\mathfrak p}}(D_{\\mathfrak p})$ 次。这就证明了公式。\n\n\\Needspace{8\\baselineskip}\n若 $(0:_M t)$ 有限长，则 $tx\\in D$ 蕴涵 $x\\in D$，因为在 $V(t)$ 上除闭点外的各点，乘以 $t$ 为单射。故 $C=0$，这也可由（\\hyperlink{new:IV-3:3.4.1.4}{3.4.1.4}）看出。设 $\\mathfrak p\\in\\Supp(M)$，$\\dim(A/\\mathfrak p)=1$ 且 $t\\notin\\mathfrak p$。若 $\\mathfrak p\\in\\Ass(M)$，取零化理想恰为 $\\mathfrak p$ 的元素，便知 $\\mathfrak p\\in\\mathcal P$。因而 $H(M/tM)\\ne0$，即 $\\mathfrak m\\in\\Ass(M/tM)$。这把（\\hyperlink{new:IV-3:3.4.3}{3.4.3}）在这里的正则元假设放宽到核有限长。原注中若再要求 $M_{\\mathfrak p}\\ne0$，则 $\\mathfrak p$ 的极小性保证它属于 $\\Ass(M)$。\n\n在二重直线例中取 $A=M=R$，记 $S=K[t,u]_{(t,u)}$、$g=P(u,1)$。则作为 $S$-模有\n\\[\n R=S\\oplus v\\bigl(S/(tg)\\bigr).\n\\]\n这是因为先模去 $v^2-tv$ 再模去 $tvg$，所得有限 $S$-代数在闭纤维上只有一点，故已局部。$V(t)$ 中除闭点外只有 $(t,v)$。把 $S$ 在 $(t)$ 处局部化后，$g$ 可逆，故 $v^2=tv=0$，所得环已是 $R_{(t,v)}$。第一项仍单射，第二项的系数只保留模 $t$ 的像。于是 $D=(tv)$，\n\\[\n D\\simeq S/(g),\\qquad D\\subset tR,\\qquad\n C=D/tD\\simeq K[u]_{(u)}/(u^d).\n\\]\n故 $\\len C=d$，恰好抵消全部 $d$ 个截面的贡献。\n% end r1030"
+      ]
+    ]
+  }
+]
