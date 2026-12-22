@@ -4110,3 +4110,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1018 第四章（11.9.11）任意平坦换底下分离性的逐点判据
 
 单排用 `python review/editions/build.py r1018`。[对照记录和数学复核](R1018.md)。
+
+## R1019 Grassmann 概形、线性子簇与极性
+
+单排用 `python review/editions/build.py r1019`。[对照记录和数学复核](R1019.md)。
