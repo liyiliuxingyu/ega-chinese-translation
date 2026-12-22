@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% end r1046",
+    "length": 11,
+    "source": "bc66a6c8703d4a30ecf16e046692751a14f426836a9d382cbafbdc5125f1104b",
+    "target": "850059242d56ee1ada55e55af23d5a0d078cc3938f89f1487b201cb83784545d",
+    "edits": [
+      [
+        0,
+        11,
+        "% end r1046\n\n% begin r1130\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补证（离散赋值环的剩余域与长度上界，待外审）。}\n在（\\hyperlink{new:IV-13-15:15.1.1}{15.1.1}）中设 $y\\ne\\eta$，不要求 $\\OO_y$ 正则。置\n\\[\n A=\\OO_{Y_{\\mathrm{red}},y},\\qquad K=k(\\eta),\\qquad k=k(y),\\qquad L=k(z),\n\\]\n\\[\n m=\\operatorname{long}((\\F_y)_z),\\qquad\n m_i=\\operatorname{long}((\\F_\\eta)_{z_i}).\n\\]\n令 $V$ 遍历分式域为 $K$ 且支配 $A$ 的离散赋值环，记其剩余域为 $E$。对 $L\\otimes_k E$ 的每个极小素理想 $P$ 置\n\\[\n d(V,P)=\\operatorname{long}\\bigl((L\\otimes_k E)_P\\bigr),\n \\qquad d=\\min_{V,P}d(V,P).\n\\]\n由（II，\\hyperlink{para:2:7.1.7}{7.1.7}），这样的 $V$ 存在。又 $L$ 是 $k$ 上有限生成的域，故张量积是非零诺特环，其在 $P$ 处的局部环为阿廷环。因此 $d$ 是正整数。我们有\n\\[\n \\sum_{i=1}^n m_i\\ \\le\\ d\\,m\\ \\le\\ \\lambda_z(\\F_y).\n\\]\n\n先按（\\hyperlink{new:IV-13-15:15.1.1}{15.1.1}）证明开头的译注沿约化底换底，并以模层的零化子给支集赋予闭子预概形结构。再沿 $\\Spec V\\to Y$ 换底，记所得为 $X',\\F'$，闭点为 $y'\\in\\Spec V$。在闭纤维中，$P$ 给出 $z$ 上方的一点 $z'$。这是该纤维的极大点，因为它在闭纤维中的任一一般化点都映到 $z$，再用 $P$ 的极小性即可。闭纤维间的投影平坦，将 $(\\F_y)_z$ 的合成列拉到 $z'$ 处，所得各因子都是 $(L\\otimes_k E)_P$。故由（\\hyperlink{new:IV-4:4.7.9}{4.7.9}）及（\\hyperlink{new:IV-4:4.7.8}{4.7.8}）得\n\\[\n m\\,d(V,P)=\\operatorname{long}((\\F'_{y'})_{z'})\n \\le\\lambda_{z'}(\\F'_{y'})=\\lambda_z(\\F_y).\n\\]\n\n因分式域仍为 $K$，泛纤维不变。各 $X_i\\to Y$ 在 $z$ 处普遍开，故换底后 $z'$ 在每个 $X_i\\times_Y\\Spec V$ 中都可一般化到泛纤维，再一般化便到 $z_i$。于是 $z_i$ 的闭包是经过 $z'$ 的支集的不可约分支。若 $n>0$，则 $z'$ 本身不可能是支集的极大点。对 $V$ 的一致化元 $t$ 用（\\hyperlink{new:IV-3:3.4.1}{3.4.1}，ii），再从右边的和中只保留这些分支，便得 $m\\,d(V,P)\\ge\\sum_i m_i$。取最小值即得所求。$n=0$ 时此不等式显然。\n\n设 $n>0$，固定一对达到最小值的 $V,P$。因每个分支的贡献都严格为正，由（\\hyperlink{new:IV-3:3.4.1}{3.4.1}，iii），$\\sum_i m_i=d\\,m$ 当且仅当经过 $z'$ 的支集分支恰为上列各闭包，$t$ 是 $\\F'_{z'}$ 的正则元，且在这些闭包各自的约化结构下，$t$ 的像都生成 $z'$ 处局部环的极大理想。\n\n若有一个 $V$ 使 $E/k$ 可分，或 $L/k$ 可分，则相应张量积约化，其在极小素理想处的局部环都是域。故 $d=1$，即得（\\hyperref[eq:IV:15.1.1.2]{15.1.1.2}）。特别地，$k$ 完美时总有此结论。\n\n\\Needspace{8\\baselineskip}\n再看上面的\\hyperlink{note:IV:15.1.4:normal}{二维正规底反例}。沿用该例的字母，$L=\\ell$。置\n\\[\n u=S/T,\\qquad E=k(u,R/T)=k(u,-\\alpha u-\\beta).\n\\]\n因 $-au^q-b$ 对 $b$ 的偏导数为 $-1$，它在 $k(u)$ 中不是 $p$ 次幂，故 $[E:k(u)]=q$。有 $K=E(T)$，且 $V=E[T]_{(T)}$ 支配 $A$，因为 $R,S,T$ 都属于 $TV$，而 $k$ 嵌入其剩余域。$\\ell\\otimes_k E$ 是 $E$ 上维数为 $q^2$ 的局部阿廷环，其剩余域为 $\\ell(u)$，在 $E$ 上次数为 $q^2/q=q$。故 $d(V,P)=q$。又 $m=1$，$m_1=q$，前述不等式迫使 $d=q$，从而\n\\[\n m_1=d\\,m=q<q^2=\\lambda_z(\\F_y).\n\\]\n\\hfill\\mbox{\\textit{（补证完）}}\n% end r1130"
+      ]
+    ]
+  }
+]
