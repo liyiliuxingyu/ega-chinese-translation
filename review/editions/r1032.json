@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "但尚无从把 $f^*\\mathscr R(Y)$ 当作拟凝聚 $\\mathscr R(X)$-模。}",
+    "length": 50,
+    "source": "91fa0cc4723405b0421dd4b80eed0d643a6ad00027fcc12441db89eb10351985",
+    "target": "082a64c19f6b7743bfb0070ef057777436bd7891df1a141aa74ac58f9011aa24",
+    "edits": [
+      [
+        50,
+        50,
+        "\n\n% begin r1032\n\\par\\smallskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补证（有理函数层的拉回，待外审）。}\n以下由（\\hyperlink{para:1:7.3.3}{7.3.3}）作项目内独立推演。设 $X,Y$ 的不可约分支族各自局部有限，$G_X,G_Y$ 为各自所有分支的泛点集合。对态射 $f\\colon X\\to Y$，存在保单位元的 $\\OO_X$-代数同态\n\\[\n                 \\tau\\colon f^*\\mathscr R(Y)\\longrightarrow\\mathscr R(X)\n\\]\n的充要条件为 $f(G_X)\\subset G_Y$。它若存在便唯一，在 $G_X$ 的每个点处诱导同构。此时下列条件等价。\n\\begin{enumerate}[label=\\textup{(\\roman*)}]\n\\item $\\tau$ 满射。\n\\item $\\tau$ 为同构。\n\\item $f^{-1}(G_Y)=G_X$。\n\\item 对每个 $\\eta\\in G_Y$，纤维 $X_\\eta$ 为空或维数为零。\n\\end{enumerate}\n这里要求的是代数同态。对\\hyperlink{errata:I:7.3.8}{作者改文}中的整预概形和支配态射，忘去乘法后得到的正是改文所构造的模同态。\n\n\\par\\smallskip\\noindent\\emph{茎上的计算。}\n对只有有限个极小素理想的环 $A$，记这些素理想的集合为 $\\operatorname{Min}(A)$，置\n\\[\n S_A=A\\smallsetminus\\bigcup_{\\mathfrak p\\in\\operatorname{Min}(A)}\\mathfrak p.\n\\]\n则有典范同构\n\\[\n S_A^{-1}A\\simeq\\prod_{\\mathfrak p\\in\\operatorname{Min}(A)}A_{\\mathfrak p}.\n\\]\n事实上，与 $S_A$ 不交的素理想 $\\mathfrak q$ 必为极小素理想。否则它不包含在任何极小素理想中。对每个极小素理想 $\\mathfrak p$，取 $\\mathfrak q$ 中一个不属于 $\\mathfrak p$ 的元，再对每个其余极小素理想 $\\mathfrak p'$ 乘上一个 $\\mathfrak p'\\smallsetminus\\mathfrak p$ 中的元。将如此所得各积相加，便得到 $\\mathfrak q$ 与 $S_A$ 的一个公共元。这证明了断言。于是局部化环的谱为有限个闭点的离散并，取全截面即得公式。\n\n对 $x\\in X$，置 $y=f(x)$、$A=\\OO_{Y,y}$、$B=\\OO_{X,x}$。由局部有限性，取邻域后只须考虑经过相应点的有限个分支。由（\\hyperlink{para:1:7.3.3}{7.3.3}）和上述公式，所求同态在 $x$ 处的源和目标分别是\n\\[\n (f^*\\mathscr R(Y))_x=S_A^{-1}B,\\qquad\n \\mathscr R(X)_x=S_B^{-1}B.\n\\]\n左边用 $S_A$ 在 $B$ 中的像作分母。若 $x\\in G_X$，则右边为 $B$。若此时 $y\\notin G_Y$，$A$ 的极大理想不是极小素理想，故与 $S_A$ 相交。交中任一元在左边可逆，在 $B$ 中却属于极大理想。这排除了保单位元的 $B$-代数同态。\n\n反过来，若 $f(G_X)\\subset G_Y$，则 $Y$ 中每个稠密开集的逆像都包含 $G_X$，故稠密。对 $Y$ 的各开集及其逆像同理。把代表有理函数的截面拉回即得与限制相容的映射，因而在取伴随层、延长标量后得到 $\\tau$（\\hyperlink{para:1:7.3.1}{7.3.1}、\\hyperlink{para:1:7.3.2}{7.3.2}）。这时 $B$ 的每个极小素理想在 $A$ 中的原像都是极小素理想，故 $S_A$ 的像包含于 $S_B$，$\\tau_x$ 就是进一步局部化。这也证明唯一性和泛点处的同构。\n\n\\par\\smallskip\\noindent\\emph{整体同构。}\n局部化 $S_A^{-1}B$ 保留 $B$ 的全部极小素理想。因此 $\\tau_x$ 的核包含在 $S_A^{-1}B$ 的每个极小素理想中，核中各元均幂零。若 $\\tau_x$ 满射，则 $S_B$ 中的元已在 $S_A^{-1}B$ 中可逆，因为它们模去这个核后可逆，而 $1$ 加幂零元总可逆。故（i）蕴含（ii）。\n\n$S_A^{-1}B$ 的素理想对应于 $B$ 中收缩为 $A$ 的极小素理想的那些素理想，即对应于 $x$ 的映入 $G_Y$ 的一般化点。再按 $S_B$ 局部化，就只留下其中属于 $G_X$ 的点。若 $\\tau$ 为同构，取任意 $x\\in f^{-1}(G_Y)$，则 $x$ 本身也必须留下，故（iii）成立。反过来，若（iii）成立，则 $S_B$ 中每一元的像都避开 $S_A^{-1}B$ 的一切素理想，因而已经可逆，故（ii）成立。（ii）显然蕴含（i）。\n\n最后，位于 $\\eta\\in G_Y$ 上方的点的每个一般化仍位于 $\\eta$ 上方，因为 $\\eta$ 没有严格一般化。纤维中的一般化关系就是这些点在 $X$ 中的一般化关系，在仿射开集上由先局部化再取商即可看出。故（iii）与（iv）等价。\n\n若 $X$ 约化，由上述核的描述，$\\tau$ 总是单射。非约化时这点也会失败。例如取域 $k$，\n\\[\n X=\\Spec\\bigl(k[t,e]/(e^2,te)\\bigr),\\qquad Y=\\Spec k.\n\\]\n对结构态射，源层为 $\\OO_X$。在闭点 $(t,e)$ 处，$e$ 非零，因模去 $t$ 后它仍非零。但它在泛点 $(e)$ 处为零，因 $t$ 在那里可逆。故 $\\tau$ 在这个闭点的茎上有非零核。\\nobreak\\hfill$\\square$\n\\par\\smallskip\n% end r1032"
+      ]
+    ]
+  }
+]
