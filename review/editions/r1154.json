@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "（v）设 $Y$ 为正则整预概形，$X$ 为局部诺特正规预概形，$g\\colon X\\to Y$ 为局部有限型态射。",
+    "length": 58,
+    "source": "474eca844465056702955b290d8ecb122bd23ab865764c0510ef77358545b4d8",
+    "target": "02afbfe064b53ab8669373177e512fad685ac8e1878f4be143dfc5a196d56c6d",
+    "edits": [
+      [
+        0,
+        58,
+        "% begin r1154\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者反例（闭纤维条件不能推出条件（W），待外审）。}\n（\\hyperlink{new:IV-21:21.12.14}{21.12.14}，iv）的答案是否定的。仍取（\\hyperlink{new:IV-21:21.12.9}{21.12.9}）后译者反例中的二维诺特局部整环。为免与闭点 $y$ 混淆，把原来的变元 $y$ 改记为 $u$，即取\n\\[\n A=\\bigl(\\mathbf Q[x,u,s]/(u^2-x^2(1+x))\\bigr)_{(x,u,s-1)},\n \\qquad P=(x-s^2+1,u-sx)A .\n\\]\n记 $Y=\\Spec A$，$Y'=Y-\\{y\\}$。\n\n\\emph{条件（W）不成立。}\n令 $U=Y-V(P)$。因 $Y'$ 不可约，且 $P$ 是 $Y'$ 中不属于 $U$ 的一点，$U$ 不包含 $Y'$ 的任何不可约分支。又 $\\dim Y'\\le1$，因为其中的每条严格特殊化链都可在末尾添上 $y$。由（\\hyperlink{new:IV-21:21.12.6}{21.12.6}，i），$U$ 在 $Y'$ 上的仿射性缺陷为空，故开浸入 $U\\to Y'$ 仿射。\n\n可是 $U$ 本身不仿射。事实上，在\n$B=\\mathbf Q[t,s]_{(t+1,s-1)}$ 中代入 $x=t^2-1$、$u=t(t^2-1)$ 后，有\n\\[\n PB=(t-s)(t+s,t^2-1)B=(t+1,s-1)B .\n\\]\n故 $U$ 在仿射态射 $\\Spec B\\to Y$ 下的逆像是二维正则局部谱去掉闭点，由（\\hyperlink{new:IV-21:21.12.7}{21.12.7}）不仿射。这就直接违反（\\hyperlink{new:IV-21:21.12.8}{21.12.8}）的（W）。\n\n\\Needspace{9\\baselineskip}\n\\emph{仍满足原问的闭纤维条件。}\n任取题中的 $g\\colon X\\to Y$。假设闭纤维 $X_y$ 有不可约分支 $Z$，在 $X$ 中余维至少为二，并且除泛点 $z$ 外还含有另一点 $w$。取 $w$ 的仿射开邻域 $\\Spec C$。它含 $z$ 及其一切一般化点。由（\\hyperlink{new:IV-5:5.1.2}{5.1.2}），在 $C$ 中有严格素理想链\n\\[\n \\mathfrak p_0\\subsetneq\\mathfrak p_1\\subsetneq\n \\mathfrak p_2\\subsetneq\\mathfrak p_3 ,\n\\]\n其中 $\\mathfrak p_2,\\mathfrak p_3$ 分别对应于 $z,w$，且可取 $\\mathfrak p_0$ 为极小素理想。\n\n因 $\\mathfrak p_2$ 在含 $\\mathfrak m_y C$ 的素理想中极小，$\\mathfrak p_0$ 对应的点在 $X'=g^{-1}(Y')$ 内。由假设，$\\Spec C\\cap X'$ 同构于整预概形 $Y'$ 的一个非空开集。故 $\\mathfrak p_0$ 是这个开集的泛点，其剩余域为 $K=\\operatorname{Frac} A$。特别地，$C/\\mathfrak p_0$ 嵌入 $K$。而 $K=\\mathbf Q(t,s)$，其中 $t=u/x$，故它在 $\\mathbf Q$ 上的超越次数为二。\n\n另一方面，对 $i=1,2,3$，各取 $a_i\\in\\mathfrak p_i-\\mathfrak p_{i-1}$。三者在 $C/\\mathfrak p_0$ 中的像在 $\\mathbf Q$ 上代数独立。否则，在这个整环中的一个非零多项式关系里，约去 $a_1$ 的最低次幂，再模去 $\\mathfrak p_1$，便得 $a_2,a_3$ 在 $C/\\mathfrak p_1$ 中的一个非零多项式关系。依次对 $a_2,a_3$ 作同样的运算，竟得一个非零有理数在 $C/\\mathfrak p_3$ 中等于零，矛盾。\n\n因此凡余维至少为二的闭纤维分支都只含一点。这里对 $X$ 没有另加分离性或对 $g$ 另加有限型条件，所得结论也确是原问的单点条件。\n\n\\Needspace{4\\baselineskip}\n\\noindent\\textit{以下接原文。}\\par\\nopagebreak[4]\n% end r1154\n\n（v）设 $Y$ 为正则整预概形，$X$ 为局部诺特正规预概形，$g\\colon X\\to Y$ 为局部有限型态射。"
+      ]
+    ]
+  }
+]
