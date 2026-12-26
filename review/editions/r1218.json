@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egas{4.5.21}{命题}",
+    "length": 17,
+    "source": "b7cab9f465a4348c95ca8718848aa34edc075949b49f23b3df4babfef779fd7d",
+    "target": "7e9fe0718ebd074e304f52e3cc55bcd63671589d2584fb8f5566ec6693a5272c",
+    "edits": [
+      [
+        0,
+        17,
+        "% begin r1218\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者续校与补证（沿闭点粘合所得的概形，待外审）。}\n第 67 页注 1 系于（\\hyperlink{new:IV-4:4.5.20}{4.5.20}）的粘合一词。\n原注引 Serre 的书 [38] 第 68 至 71 页。尚未核见该版这四页。\n\\href{https://perso.imj-prg.fr/daniel-ferrand/wp-content/uploads/ferrand-pub/Conducteur.pdf}{Ferrand 的论文第 4.1 节}\n也追述了该书第 68 页起的构造，那里从代数闭域上的光滑固有曲线出发。\n本例在实数域上，公共点的剩余域为复数域。\n以下直接验证粘合的泛性质，可与该论文定理 5.1 的仿射情形对读。\n\n沿用上一补证的两个求值同态，另用 $U$ 表示 $A_1$ 中的变元 $T$，\n用 $V$ 表示 $A_2$ 中的变元 $T$。令\n\\[\n B=\\mathbb R[S,U,V]/(S^2+U^2+1).\n\\]\n则 $B/(V)=A_1$，而取 $S\\mapsto\\mathrm i$，得到 $B/(U)\\simeq A_2$。\n在多项式环 $B=A_1[V]$ 中，比较各项系数即得 $(U)\\cap(V)=(UV)$。\n因 $B/(U,V)\\simeq\\mathbb C$，有\n\\[\n A\\simeq B/(UV)\n    =\\mathbb R[S,U,V]/(S^2+U^2+1,UV).\n\\]\n这里 $S,U,V$ 的像依次为 $(S,\\mathrm i),(U,0),(0,V)$。\n事实上，两剩余类在 $B/(U,V)$ 中相等，就能改选代表元使之相同。\n这也直接说明 $X$ 在 $\\mathbb R$ 上有限型且约化。\n\n设 $j_i\\colon X_i\\to X$ 和 $e\\colon\\Spec\\mathbb C\\to X$ 分别为两分支及公共点的闭浸入。\n把上述环的正合列层化，得到\n\\[\n 0\\longrightarrow\\OO_X\\longrightarrow\n (j_1)_*\\OO_{X_1}\\oplus(j_2)_*\\OO_{X_2}\n \\longrightarrow e_*\\OO_{\\Spec\\mathbb C}\\longrightarrow0,\n\\]\n其中末一非零箭头取两个限制之差。\n给定从 $X_1,X_2$ 到同一概形的两个态射，若它们在 $\\Spec\\mathbb C$ 上一致，\n就因两分支构成有限闭覆盖，先得到从 $X$ 出发的唯一连续映射。\n再由正合列的核，对靶的每个开集唯一地粘合截面的逆像。\n所给的茎同态是局部同态，因为再投影到经过该点的任一分支的局部环后，\n所得同态是局部同态，而投影本身是局部满同态。\n故得唯一的概形态射。这就是所求并合和的泛性质。\n条件要求两个态射在公共闭子概形上相等，仅使公共点有同一像还不够。\n例如取靶为实仿射直线 $\\Spec\\mathbb R[t]$。\n在第一分支取 $t\\mapsto S$，在第二分支取 $t\\mapsto-\\mathrm i$。\n公共点的像同为 $(t^2+1)$，但在公共点上，$t$ 的两个像分别为\n$\\mathrm i$ 和 $-\\mathrm i$，故不能粘合。\n\n最后还可在公共点 $x$ 检验交叉情形。\n取常数项为 $1$ 的幂级数 $h(U)=(1+U^2)^{1/2}$。有同构\n\\[\n \\widehat{\\OO}_{X,x}\\simeq\\mathbb C[[U,V]]/(UV).\n\\]\n向右的同态把 $S$ 送到 $\\mathrm i h(U)$，并保持 $U,V$ 不变。\n它在模 $(U,V)$ 后给出指定的剩余域同构。\n逆同态令 $\\mathrm i$ 对应于 $S/h(U)$，这个元素的平方为 $-1$。\n这两个连续同态互逆。复化后公共点分成两个点，\n分别由 $S=\\mathrm i$ 和 $S=-\\mathrm i$ 给出。\n每个点都在两条分支上，能同时包含这两个点的分支却只有一条。\n这正是（\\hyperlink{new:IV-4:4.5.19}{4.5.19}）末句中相交与包含的区别。\n% end r1218\n\n\\egas{4.5.21}{命题}"
+      ]
+    ]
+  }
+]
