@@ -1,0 +1,115 @@
+[
+  {
+    "anchor": "合订稿两处作 $M$，这里统一为 $d$。",
+    "length": 21,
+    "source": "ba73b1d4477fdf6a61e2437d8c667085a6e65ccd9b5a631f1c62cea78fcc0a3c",
+    "target": "e9eef4ab7bb47535ee5477bc2b14903e225e6a9debf71d009c32c35702463b1e",
+    "edits": [
+      [
+        21,
+        21,
+        "IHÉS 第 3 组第 2 件第 8 面在“$u$ 为单位”处结束这一段，没有这两行。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿将“更是”改为“即是”。旧稿第二个正合列末",
+    "length": 23,
+    "source": "b2b6e1a4ef3f33819488413af249deb00b187b6897d7b35800eea5575df25c8b",
+    "target": "7cd587ad7e2ce42a14b3134f9d6d529ad315d99783c20f0ec8bb22e5ee1c80b6",
+    "edits": [
+      [
+        0,
+        0,
+        "旧"
+      ],
+      [
+        2,
+        2,
+        "和蒙彼利埃本"
+      ],
+      [
+        14,
+        14,
+        "IHÉS 本第 8 面保留“更是”，也还没有下文的“例如”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿及合订稿均写 $d\\ge2$。取 $S=\\",
+    "length": 30,
+    "source": "b492cf1b80a984d802011e1c91ad9a6a03b1f033d1e7503eae41583741b65f54",
+    "target": "563945ad1174f69a36cfe0457841df8bf13dd7a46f5b8df24a6f49cd559d8edf",
+    "edits": [
+      [
+        0,
+        0,
+        "旧"
+      ],
+      [
+        2,
+        3,
+        "、蒙彼利埃本和"
+      ],
+      [
+        17,
+        17,
+        "IHÉS 本在 $d$ 和 $2$ 之间留空，下页首行仍作 $X_y$，括号内已用 $V_y$。蒙彼利埃本在首行 $X$ 处有改为 $V$ 的两笔。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿手补“几何”“必”，把“验证”改为“看到”",
+    "length": 24,
+    "source": "9f2d6f026da84f3eb68017264ea5540ac88b6557d60a92fb89c09d4cafec039a",
+    "target": "35affab5cafbb15d266e2f749a1dafe1ebba30fb14d9a0ab64b61c43e8b110aa",
+    "edits": [
+      [
+        0,
+        0,
+        "旧"
+      ],
+      [
+        2,
+        3,
+        "和蒙彼利埃本用笔"
+      ],
+      [
+        7,
+        10,
+        ""
+      ],
+      [
+        24,
+        24,
+        "“必”是夹行打入。IHÉS 本第 9 面已有“必”，尚无“几何”，也未改“验证”。在 $\\dim_x X$ 与 $2$ 之间仍留空。"
+      ]
+    ]
+  },
+  {
+    "anchor": "合订稿作 $-1$。设 $V'$ 由一阶主部截",
+    "length": 29,
+    "source": "f9417a861765be2c210e5c6585d3e9464a437e31971799c6f01262c6abc90abb",
+    "target": "f2461026d8268f7ae61e8708ebb08d2465b2eebb2e87586c5b34e40f55522a82",
+    "edits": [
+      [
+        9,
+        9,
+        "。IHÉS 本第 9 面至仿射平面的例子而止。第 10 面另纸横书，图号也作（$D'$）。图的左下角有一组涂去的连线和符号，下方重写的式子以 $-2$ 为 $K$ 的指数。此数在一般情形不合，见下文补例"
+      ]
+    ]
+  },
+  {
+    "anchor": "无须假定变换后的 $Y_1$ 在 $S$ 上光",
+    "length": 25,
+    "source": "28512cf2086cda4dae99b755301786e5bd0e51aa3ff3cf22b5c8f620ab02ee9f",
+    "target": "9b9474d7eb72ca2c3d4bfe9c290effa91d04658f3a991da511bacfe7385d9325",
+    "edits": [
+      [
+        25,
+        25,
+        "\n\n\\par\\medskip\\Needspace{6\\baselineskip}\n\\noindent\\textbf{译者补例（图左下的指数，待外审）。}\n若 $d=1$，异本所记的 $-2$ 正是 $-(d+1)$。若 $d=2$，可把\\hyperlink{leaf:VS:F:102}{上面}的 $uv-t$ 一例放在非平凡的线丛上考察。\n取 $S=\\mathbf P^1_k$，$\\mathscr L=\\Oa_S(1)$，置\n\\[\n Y=\\operatorname{Spec}_S\\Sym(\\mathscr L^\\vee),\\qquad\n X=Y\\times_S\\mathbf A^1_S\\times_S Y .\n\\]\n用第一投影作 $X\\to Y$。记 $\\mathscr L$ 在 $X$ 上的拉回为 $K$，第一、三因子给出 $K$ 的截面 $t,v$，第二因子的坐标为 $u$。\n取 $\\varphi=uv-t$。局部由 $\\varphi=0$ 及 $v=u=0$ 得 $V'\\simeq S$，符合图（\\hyperref[eq:V-S:DK]{$D'$}）的光滑性与维数假设。\n二次型为双曲平面，极化矩阵的行列式为 $-1$。又有\n\\[\n \\omega_{X/Y}|_{V'}\\simeq\\mathscr L^{-1},\\qquad\n (\\omega_{X/Y}^{-2}\\otimes K^{-3})|_{V'}\\simeq\\mathscr L^{-1},\n\\]\n故图左下的箭头为同构。若将 $K^{-3}$ 换成 $K^{-2}$，则源为 $\\Oa_S$。\n但从它到 $\\mathscr L^{-1}$ 只有零同态，因为 $\\Gamma(S,\\Oa_S(-1))=0$。\n\n\\par\\medskip\\Needspace{12\\baselineskip}\n\\noindent\\textbf{异本小图的译者复核（待外审）。}\nIHÉS 本第 10 面的大图另记 $K=E^\\vee$，中间两项旁有 $N+d$ 和 $N-1$，与取 $N$ 为 $Y/S$ 的相对维数相合。\n右下另有一幅小图，斜虚线旁圈注“在 $V^1$ 上”。这里令 $V=V(\\varphi)$，沿用上文的 $V'$ 表示 $V^1$。\n小图的横行在 $V$ 上，和\\hyperlink{diag:VS:M25:167}{补稿的余法列}所用的闭浸入不同。\n为说明虚线的意义，把全部模层限制到 $V'$ 上，按微分的定义重排如下。\n\\[\n\\begin{tikzcd}[column sep=2.94em,row sep=1.52em]\n &&0\\\\\n &&\\Omega^1_{X/Y}|_{V'}\\arrow[u]\\\\\n 0\\arrow[r]&K^{-1}|_{V'}\\arrow[r,\"d_{X/S}\\varphi\"]\\arrow[ur,\"0\"]\\arrow[dr,dashed,\"\\lambda\"']&\n \\Omega^1_{X/S}|_{V'}\\arrow[u]\\arrow[r]&\\Omega^1_{V/S}|_{V'}\\arrow[r]&0\\\\\n &&\\Omega^1_{Y/S}|_{V'}\\arrow[u]\\\\\n &&0\\arrow[u]\n\\end{tikzcd}\n\\]\n在 $V$ 上换局部方程 $f$ 为 $u f$ 时，$d(uf)=u\\,df$，故横行中的余法映射有意义。\n在 $V'$ 上，$f$ 是一阶主部的各分量中的一个。由图（\\hyperref[eq:V-S:DK]{$D'$}）的横行在每个剩余域上仍然正合，\n$d_{X/S}f$ 处处非零。故小图横行在左端也正合。大图的横行末项取 $V'$ 在 $S$ 上的微分，\n小图则先取 $V$ 在 $S$ 上的微分，再限制到 $V'$。\n\n小图中斜向上的复合在 $V$ 上为相对微分 $d_{X/Y}\\varphi$，按 $V'$ 的定义，限制到 $V'$ 上便为零。\n因此由纵列正合性得到唯一的虚线箭头 $\\lambda$。它正是大图中从 $K^{-1}|_{V'}$ 出发的横箭头。"
+      ]
+    ]
+  }
+]
