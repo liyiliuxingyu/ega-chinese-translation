@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egapar{2.8.15}",
+    "length": 15,
+    "source": "cddf278c1cbd97f42ee9ec96d0d18aa62267326625c10e61569acf0cd493a07f",
+    "target": "4c324da85661cd03013c9ea135be38841ac73659a79d807b66fa31340a9d0819",
+    "edits": [
+      [
+        0,
+        15,
+        "% begin r1262\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（由分次同态的基变换判别平坦性，待外审）。}\n在（\\hyperlink{para:2:2.8.9}{2.8.9}）的假设下，下列条件等价，无须 $S'_+$ 由 $S'_1$ 生成。\n\\begin{enumerate}[label=(\\roman*)]\n\\item 态射 $\\Phi:X\\to X'$ 平坦。\n\\item 对每个有有限表示的分次 $S'$-模 $M'$ 及每个分次 $S'$-模 $N'$，\n（\\hyperref[eq:2:2.8.14.3]{2.8.14.3}）都是同构。\n\\item 取 $N'=S'$，对任意整数 $r\\geq1$ 和 $m\\geq0$，令 $M'$ 遍历下列零次同态的余核时，\n（\\hyperref[eq:2:2.8.14.3]{2.8.14.3}）都是满射。\n\\[\n S'(-m)\\longrightarrow (S')^r,\\qquad\n 1\\longmapsto (c_1,\\ldots,c_r),\\quad\n c_i\\in S'_m.\n\\]\n\\end{enumerate}\n\n取 $f'\\in S'_d$，$d>0$，令 $f$ 为其像，置\n$R'=S'_{f'}$，$R=S_f$，$B'=R'_0$，$B=R_0$。\n据（\\hyperlink{para:2:2.8.10}{2.8.10}），在 $D_+(f')$ 及其逆像上，\n$\\Phi$ 由 $B'\\to B=B'\\otimes_{A'}A$ 给出。\n条件（i）等价于对每个这样的 $f'$，$B$ 在 $B'$ 上平坦\n（0，\\hyperlink{para:0:6.7.1}{6.7.1}）。\n确实，若 $B$ 平坦，局部化即得各点的平坦性。\n反之，张量积同态的单射性可在 $B$ 的各素理想处检验，\n而在每处可先把 $B'$ 和所给的模单射在相应的素理想处局部化。\n\n对每个分次 $S'$-模 $P'$，令 $P=P'\\otimes_{A'}A$，则\n$P_f=P'_{f'}\\otimes_{B'}B$，其中 $B$ 放在零次。\n若 $M'$ 有有限表示，在 $D_+(f)$ 上，\n（\\hyperref[eq:2:2.8.14.3]{2.8.14.3}）对应于\n\\[\n \\Hom_{R'}^0(M'_{f'},N'_{f'})\\otimes_{B'}B\n \\longrightarrow \\Hom_R^0(M_f,N_f),\n\\]\n上标 $0$ 表示保持次数。事实上，先用有限个自由移次给出 $M'$ 的有限表示。\n对 $S'(j)$，将分次同态模在 $f'$ 处局部化再取零次，\n所得为 $(N'_{f'})_{-j}$，恰为局部化后的零次同态群。\n有限直和与取核均保持这一等同。扩张标量后，原表示仍给出 $M$ 的有限表示，同理可得右端。\n若（i）成立，与 $B$ 作张量积还保持上述核，故得（ii），从而得（iii）。\n\n反之，设（iii）成立。任取 $B'$ 中有限列元素，通分写成\n$a_i=c_i/(f')^\\ell$，其中 $c_i\\in S'_{d\\ell}$。\n在（iii）中取 $m=d\\ell$，以 $(f')^\\ell$ 为 $R'_m$ 在 $B'$ 上的基。\n上式就成为\n\\[\n \\ker\\bigl((B')^r\\xrightarrow{(a_i)} B'\\bigr)\\otimes_{B'}B\n \\longrightarrow \\ker\\bigl(B^r\\xrightarrow{(\\bar a_i)} B\\bigr),\n\\]\n其中 $\\bar a_i$ 是 $a_i$ 在 $B$ 中的像。两层均拟凝聚，故在此仿射开集上所得同态为满射。\n把 $B^r$ 除以左端在其中的像，依张量积的右正合性即得\n$(a_1,\\ldots,a_r)B'\\otimes_{B'} B$。于是这个模到 $B$ 的乘法映射单射。\n由（0，\\hyperlink{para:0:6.1.1}{6.1.1}）即得（i）。\n这里 $\\Phi$ 平坦并不要求 $\\Psi$ 平坦。例如取\n$A'=\\mathbf Z$，$A=\\mathbf Z/2\\mathbf Z$，$S'=A[x]$，$\\deg x=1$，\n则 $\\Phi$ 是同构。\n\n\\par\\smallskip\\noindent\\emph{末图第二行。}\n当 $\\Phi$ 平坦且 $\\wt{M'}$ 局部有有限表示时，\n在这样的表示上用同态层取核，因 $\\Phi^*$ 正合\n（0，\\hyperlink{para:0:6.7.2}{6.7.2}），第二行也是同构。\n只知分次模 $M'$ 有有限表示则不够。取域 $k$，\n$A'=k$，$A=k[t]$，令\n\\[\n S'=k[x]\\oplus\\bigoplus_{i\\geq1}k[x]e_i,\\qquad\n e_i e_j=0,\\qquad \\deg x=2,\\quad \\deg e_i=1.\n\\]\n此时 $X'=D_+(x)=\\Spec k$，$X=\\Spec A$，$\\Phi$ 平坦。\n取 $M'=S'(1)$，$N'=S'$，则 $\\wt{M'}$ 在这一点上对应于\n$\\bigoplus_{i\\geq1}k e_i$。由（I，\\hyperlink{para:1:1.3.8}{1.3.8}），\n第二行在整个 $X$ 上的截面同态就是\n\\[\n \\left(\\prod_{i\\geq1}k\\right)\\otimes_k A\\longrightarrow\n \\prod_{i\\geq1} A.\n\\]\n像中每个序列的各项次数有共同上界，故不含 $(t^i)_{i\\geq1}$。\n这已排除第二行为同构的可能，而第一行仍是同构。\n% end r1262\n\n\\egapar{2.8.15}"
+      ]
+    ]
+  }
+]
