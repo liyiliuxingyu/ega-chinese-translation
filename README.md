@@ -1,23 +1,23 @@
 # 《代数几何基础》中文译校稿
 
-## R1184 合订与分卷
+## R1216 合订与分卷
 
-[下载可重建六份排印稿的源码包](review/releases/r1184-source.zip) · [最新接续位置](review/CHECKPOINT.md) · [分段校样](review/pdf/) · [逐次校记](review/editions/INDEX.md)
+[下载可重建六份排印稿的源码包](review/releases/r1216-source.zip) · [最新接续位置](review/CHECKPOINT.md) · [分段校样](review/pdf/) · [逐次校记](review/editions/INDEX.md)
 
 | PDF | 排印页数 | 核验的内部链接 |
 | --- | ---: | ---: |
-| [中文合订工作稿](review/pdf/r1184-single.pdf) | 3,284 | 38,643 |
-| [第一卷](review/pdf/r1184-EGA-I.pdf) | 301 | 3,305 |
-| [第二卷](review/pdf/r1184-EGA-II.pdf) | 328 | 3,602 |
-| [第三卷](review/pdf/r1184-EGA-III.pdf) | 398 | 3,583 |
-| [第四卷](review/pdf/r1184-EGA-IV.pdf) | 1,811 | 20,162 |
-| [第五卷预备笔记（残稿）](review/pdf/r1184-EGA-V.pdf) | 444 | 2,923 |
+| [中文合订工作稿](review/pdf/r1216-single.pdf) | 3,322 | 38,810 |
+| [第一卷](review/pdf/r1216-EGA-I.pdf) | 301 | 3,305 |
+| [第二卷](review/pdf/r1216-EGA-II.pdf) | 328 | 3,602 |
+| [第三卷](review/pdf/r1216-EGA-III.pdf) | 398 | 3,583 |
+| [第四卷](review/pdf/r1216-EGA-IV.pdf) | 1,839 | 20,294 |
+| [第五卷预备笔记（残稿）](review/pdf/r1216-EGA-V.pdf) | 454 | 2,958 |
 
 全套仍在译校。页数只用于识别文件。第五卷存稿有重叠、缺文和未决读法，数学疑点和译者补证的状态见[问题清单](review/editions/QUESTIONS.md)。表外的新校样会先随各次校记发布。
 
-[逐页译校表](review/pages.csv) · [中法术语](review/editions/terms.csv) · [原件与编译说明](review/editions/README.md) · [六份文件核验结果](review/releases/r1184-check.json) · [PDF 校验值](review/pdf/SHA256SUMS) · [源码包校验值](review/releases/SHA256SUMS)
+[逐页译校表](review/pages.csv) · [中法术语](review/editions/terms.csv) · [原件与编译说明](review/editions/README.md) · [六份文件核验结果](review/releases/r1216-check.json) · [PDF 校验值](review/pdf/SHA256SUMS) · [源码包校验值](review/releases/SHA256SUMS)
 
-解压源码包后先读 `START.md`。Windows 可运行 `review/editions/rebuild.cmd`。命令行可在解压目录运行 `python review/editions/volumes.py r1184 --local-format`。请按包内说明准备 Python、XeLaTeX 和中文字体。
+解压源码包后先读 `START.md`。Windows 可运行 `review/editions/rebuild.cmd`。命令行可在解压目录运行 `python review/editions/volumes.py r1216 --local-format`。请按包内说明准备 Python、XeLaTeX 和中文字体。
 
 ## 历史底稿与旧版接续说明
 
