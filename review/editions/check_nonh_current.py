@@ -79,18 +79,23 @@ def check(stage, initial, raw, release=None):
     check_tex(initial, index, pairs, info)
     start = expected = section(initial)
     changes = []
-    for step in range(1072, min(int(stage[1:]), 1188) + 1, 4):
+    # R1072 起每四次校订轮到本节，须重放到所查版本，不能以 R1188 截止。
+    for step in range(1072, int(stage[1:]) + 1, 4):
         name = 'r' + str(step)
         expected = delta.apply(expected, name)
         changes.append(name)
     require(section(raw) == expected, '核定节选与各次校订不符')
-    result = dict(stage=stage, revisions=changes, raw=examine(raw, start, index, pairs))
+    # R1208 新增线丛补例的一幅交换图。保留原有图数检查，并对新增图作显式校验。
+    for env, count in [('tikzcd', 5 + int('r1208' in changes)), ('tikzpicture', 1)]:
+        require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
+    require(order(start) == order(expected), 'R1068 原页次序')
+    result = dict(stage=stage, revisions=changes, raw=examine(raw, expected, index, pairs))
     if release is not None:
         book = volumes.paginate(volumes.adjust(raw), stage)
         for key, text in [('single', volumes.collection(book, stage)), ('EGA-V', dict(volumes.split(book, stage))['EGA-V'])]:
             actual = (release / (key + '.tex')).read_text('utf-8-sig')
             require(text == actual, key + ' 排印源码与复排不符')
-            result[key] = examine(actual, start, index, pairs, key == 'EGA-V')
+            result[key] = examine(actual, expected, index, pairs, key == 'EGA-V')
     return result
 
 
