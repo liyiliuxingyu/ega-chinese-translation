@@ -4874,3 +4874,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1209 第四章第一分册　单支、几何单支及约化后的单射
 
 单排用 `python review/editions/build.py r1209`。[对照记录和数学复核](R1209.md)。
+
+## R1210 第四章（21.14.4，iv）与 Seshadri 关于乘积上除子的证明
+
+单排用 `python review/editions/build.py r1210`。[对照记录和数学复核](R1210.md)。
