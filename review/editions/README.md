@@ -5058,3 +5058,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1255 相切条件中的正负号
 
 单排用 `python review/editions/build.py r1255`。[对照记录和数学复核](R1255.md)。
+
+## R1256 标准型与平展覆盖
+
+单排用 `python review/editions/build.py r1256`。[对照记录和数学复核](R1256.md)。
