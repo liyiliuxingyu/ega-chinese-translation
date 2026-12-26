@@ -134,6 +134,13 @@ def typeset(tex,env):
     return dict(passes=counts,warnings=checks,tex_sha256=digest(tex.read_bytes()),pdf_sha256=digest(pdf.read_bytes()))
 
 def paginate(book,stage):
+    # R1216 Keep the lemma number and its link together across the footnoted page break.
+    if 'r1216' in STAGES[:STAGES.index(stage)+1]:
+        ref=r'\hyperlink{new:V-H:13.3}{13.3}'
+        line='因此可以应用 '+ref+' 的原有形式'
+        if line in book:
+            if book.count(line)!=1:raise ValueError(line)
+            book=book.replace(line,line.replace(ref,r'\mbox{'+ref+'}'))
     # At R1184 the link crosses a page break containing live footnote links.
     if 'r1184' in STAGES[:STAGES.index(stage)+1]:
         ref=r'\hyperlink{note:VH:12:connected}{分支连通性的证明}'
