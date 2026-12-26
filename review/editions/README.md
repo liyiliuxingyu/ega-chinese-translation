@@ -4902,3 +4902,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1216 命题 9 的自然同态与推论 10 的非零元
 
 单排用 `python review/editions/build.py r1216`。[对照记录和数学复核](R1216.md)。
+
+## R1217 第四章第一分册　Mori 命题中的有限中间环
+
+单排用 `python review/editions/build.py r1217`。[对照记录和数学复核](R1217.md)。
