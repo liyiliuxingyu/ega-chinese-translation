@@ -5074,3 +5074,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1259 十六目拟目与第 20 节旁记
 
 单排用 `python review/editions/build.py r1259`。[对照记录和数学复核](R1259.md)。
+
+## R1260 结构输运与逆像
+
+单排用 `python review/editions/build.py r1260`。[对照记录和数学复核](R1260.md)。
