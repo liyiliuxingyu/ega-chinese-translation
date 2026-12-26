@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\subsection{与分次 \\texorpdfstring{$\\SSS$}{S}-模相伴的层的补充}",
+    "length": 52,
+    "source": "4e10701efbb478f6d32fb7852646310f5305d5978c55e09c58b9c9c719994f01",
+    "target": "bbada23e4a23bcfb67afab30a9429190683fbb1a449f13af659c718dfe2ceec4",
+    "edits": [
+      [
+        0,
+        52,
+        "% begin r1254\n\\par\\medskip\n\\Needspace{6\\baselineskip}\n\\noindent\\textbf{译者补证（齐次化后何时仍为生成系，待外审）。}\n沿用（\\hyperlink{para:2:8.13.4}{8.13.4}，ii）的记号，\n并保留（\\hyperlink{para:2:8.13.2}{8.13.2}）规定的非负总次数。\n取 $N$ 的一组非零生成元 $x_j$，写 $x_{j,i}$ 为 $x_j$ 的 $i$ 次分量，置\n\\[\n e_j=\\max(0,d(x_j)),\\qquad\n H_j=\\sum_{i\\leq e_j}x_{j,i}z^{e_j-i},\\qquad\n E=\\sum_j S[z]H_j.\n\\]\n则 $\\overline N$ 是 $E$ 在 $\\widehat M_{\\geq0}$ 中关于 $z$ 的饱和，即\n\\[\n \\overline N=\\{F\\in\\widehat M_{\\geq0}\\mid\n              z^\\ell F\\in E\\text{ 对某个 }\\ell\\geq0\\text{ 成立}\\}.\n\\]\n确实，对 $n\\geq0$，令 $z=1$ 给出\n$\\widehat M_n\\simeq\\bigoplus_{i\\leq n}M_i$，\n并把 $\\overline N_n$ 和 $E_n$ 分别映为\n\\[\n N\\cap\\bigoplus_{i\\leq n}M_i,\\qquad\n \\sum_j S_{\\leq n-e_j}x_j,\\qquad\n S_{\\leq r}=\\bigoplus_{0\\leq i\\leq r}S_i .\n\\]\n因此 $E=\\overline N$ 当且仅当前两式对每个 $n\\geq0$ 相等。\n又若 $F\\in\\overline N_n$，把 $F(1)$ 写成有限和 $\\sum_j a_jx_j$。\n取 $\\ell\\geq0$ 使每个非零 $a_j$ 均有 $d(a_j)+e_j\\leq n+\\ell$，\n便得 $z^\\ell F\\in E$。反向令 $z=1$ 即知。\n对有限多个齐次分量取同一个充分大的 $\\ell$，即得饱和公式。\n\n若这组生成元是 $N$ 的一组\\emph{基}，则 $E=\\overline N$ 当且仅当\n对每个 $n>0$，同态\n\\[\n \\bigoplus_{e_j\\leq n} S_{n-e_j}\\longrightarrow M_n,\\qquad\n (a_j)_j\\longmapsto\\sum_j a_jx_{j,e_j}\n\\]\n为单射。事实上，若有非零核元，则 $\\sum_j a_jx_j$ 的次数至多为 $n-1$，\n而按基展开的唯一性，它不属于 $\\sum_j S_{\\leq n-1-e_j}x_j$。\n反之，给定非零 $x=\\sum_j b_jx_j$，令\n$m=\\max_{b_j\\ne0}(d(b_j)+e_j)$。\n若 $m>0$，按该单射性，取各 $b_j$ 的 $m-e_j$ 次分量代入，\n便知 $x$ 的 $m$ 次分量非零，故 $d(x)=m$。\n若 $m=0$，各系数已满足 $n=0$ 时的次数限制。\n这就验证了上面的逐次判别。\n\n特别地，当基只有一个元素 $t$ 时，有如下三种情形。\n\\begin{enumerate}[label=(\\roman*)]\n\\item $d(t)>0$ 时，条件是 $t_{d(t)}$ 在 $S$ 中的零化子为零。\n\\item $d(t)=0$ 时，条件是 $\\operatorname{Ann}_S(t_0)\\cap S_+=0$。\n这里不能要求整个零化子为零。例如取域 $k$，\n$S=k[T]\\times k$，$\\deg T=1$，第二因子放在零次。\n令 $M=k[T]e\\oplus kf$，两个因子分别作用于两个直和项，\n$\\deg e=0$，$\\deg f=-1$。则 $t=e+f$ 是 $M$ 的一组基，\n$\\operatorname{Ann}_S(t_0)=0\\times k$，而 $e+zf$ 仍生成 $\\overline M$。\n\\item $d(t)<0$ 时，$h(t,0)$ 不在非负次截断中。\n改用 $z^{-d(t)}h(t,0)$ 后，条件是 $S_+=0$，因为这时 $t_0=0$。\n\\end{enumerate}\n\n还须区别模相等与（\\hyperlink{para:2:8.13.3}{8.13.3}）中相伴层相等。\n前例 $k[T,z]$ 中的理想 $(T,z)$ 在齐次谱上给出单位理想层。\n但在 $S=k[T,U]$ 中取 $N=(U)$，$T,U$ 均为一次元，\n用 $TU,(T+1)U$ 生成 $N$，则\n\\[\n E=(TU,zU),\\qquad \\overline N=(U).\n\\]\n在射影平面上，$E$ 给出的闭子概形还含有无穷远点\n$[T:U:z]=[0:1:0]$，而真正的射影闭包不含此点。\\hfill$\\square$\n\\par\\smallskip\n% end r1254\n\n\\subsection{与分次 \\texorpdfstring{$\\SSS$}{S}-模相伴的层的补充}"
+      ]
+    ]
+  }
+]
