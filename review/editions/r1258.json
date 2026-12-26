@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egapar{3.1.12}",
+    "length": 15,
+    "source": "3981c718effdc375e4103af6cd7e63013b4036aadaa73c44550b1cf345406a76",
+    "target": "9d58c0b6fdbe59dae18396f7ca03366933a14474741abc1c9cc10617a1064fe0",
+    "edits": [
+      [
+        0,
+        15,
+        "% begin r1258\n\\par\\medskip\n\\Needspace{6\\baselineskip}\n\\noindent\\textbf{译者补证（由高次分量判别齐次谱的射影性，待外审）。}\n在（\\hyperlink{para:2:3.1.10}{3.1.10}）的假设下，若要求存在 $d>0$，\n使 $\\SSS^{(d)}$ 作为 $\\OO_Y$-代数由 $\\SSS_d$ 生成，\n则取零次分量便知 $\\OO_Y\\to\\SSS_0$ 须满射。前注已证此条件也充分。\n但（\\hyperlink{para:2:3.1.11}{3.1.11}）容许更换代数。\n令 $X=\\Proj(\\SSS)$，仍取命题所给的有限仿射覆盖。\n下列四个条件等价。\n\\begin{enumerate}[label=(\\roman*)]\n\\item 有该推论所说的表示，即 $X$ 在 $Y$ 上射影\n（\\hyperlink{para:2:5.5.1}{5.5.1}）。\n\\item $X$ 在 $Y$ 上固有。\n\\item 有 $n_0>0$，使每个 $n\\geq n_0$ 的 $\\SSS_n$ 都是有限型 $\\OO_Y$-模。\n\\item 有 $d>0$，使 $\\SSS_d$ 为有限型 $\\OO_Y$-模，且对上述覆盖中的每一片\n$U$，令 $S=\\Gamma(U,\\SSS)$，各 $D_+(f)$（$f\\in S_d$）覆盖 $\\Proj(S)$。\n\\end{enumerate}\n\n由（\\hyperlink{para:2:5.5.3}{5.5.3}，i），（i）蕴含（ii）。\n若有（iii），由（\\hyperlink{para:2:2.1.6}{2.1.6}，v）在各片上取公倍数\n$d\\geq n_0$，使 $S_{md}=S_d^m$（$m>0$）。于是每个正次齐次元的\n$d$ 次幂都在 $S_dS$ 中，故得（iv）。又由（\\hyperlink{para:2:3.1.8}{3.1.8}，i、ii），\n\\[\n X\\simeq\\Proj\\left(\\OO_Y\\oplus\\bigoplus_{m>0}\\SSS_{md}\\right).\n\\]\n右边的代数由新的一次分量 $\\SSS_d$ 生成，因为每个正次乘积的零次系数\n可以并入第一个因子，故得（i）。\n\n再证（ii）或（iv）都推出（iii）。在非空的一片 $U=\\Spec A$ 上工作。\n取 $S_0$ 的有限组 $A$-代数生成元及 $S$ 的有限组正次齐次\n$S_0$-代数生成元 $h_i$。只须对前一组的每个 $s$ 找首一多项式\n$P_s\\in A[T]$，使得\n\\[\n P_s(s)S_n=0\\qquad(n\\text{ 充分大}).\n\\]\n事实上，$S_0$ 模去所有 $P_s(s)$ 生成的理想后，是有限型 $A$-模。\n各 $S_n$ 原已是有限型 $S_0$-模（\\hyperlink{para:2:2.1.6}{2.1.6}，i）。\n对于充分大的 $n$，其作用经此商环分解。在有限个生成元及有限张图上\n取统一界即可。\n\n若有（ii），把 $s$ 看作 $\\Proj(S)$ 上的正则函数。\n它给出到 $\\mathbb A^1_A$ 再到 $\\mathbb P^1_A$ 的态射。\n此复合固有（\\hyperlink{para:2:5.4.3}{5.4.3}，i），故像闭且与无穷远截面不交。\n在无穷远图 $\\Spec A[v]$ 上，$v=1/T$，定义该闭像在此图上部分的理想\n与 $(v)$ 之和为全环，故其中有 $F(v)$ 满足 $F(0)=1$。\n写 $r\\geq\\deg F$，则首一多项式\n\\[\n P(T)=T^{r+1}F(1/T)\n\\]\n满足 $P(s)$ 在 $\\Proj(S)$ 每一点的剩余域中都为零，其中多乘的因子 $T$\n保证此断言也适用于 $s$ 取零值的点。在各 $D_+(h_i)$ 上，\n$P(s)/1$ 因而在 $S_{(h_i)}$ 中幂零。故可同时取 $a,b>0$，\n使 $P(s)^a h_i^b=0$ 对所有 $i$ 成立。\n次数大于 $\\sum_i(b-1)\\deg h_i$ 的单项式均有某个 $h_i^b$ 为因子，\n取 $P_s=P^a$ 即可。\n\n若有（iv），取 $S_d$ 的有限组 $A$-模生成元。\n用这组元表示它们各自乘以 $s$ 的结果，所得系数矩阵的特征多项式\n$P_s$ 满足 $P_s(s)S_d=0$，这由伴随矩阵公式即得，无须生成元线性无关。\n若 $S_d=0$ 可取 $P_s=T$。由（\\hyperlink{para:2:2.3.14}{2.3.14}），\n每个 $h_i$ 都有一个幂属于 $S_dS$，故仍由上述单项式估计得到所求。\n\n例如，取域 $k$，令 $S=k[z,t]/(zt)$，$\\deg z=0$，$\\deg t=1$。\n此时 $S_0=k[z]$，而 $S_n=kt^n$（$n>0$），$X\\simeq\\Spec k$。\n所以（i）并不要求 $k\\to S_0$ 满射。\n（iv）中的覆盖条件也有作用。对 $k[z,t]$ 取 $\\deg z=0$，$\\deg t=2$，\n则 $S_1=0$，但任一正偶次分量都在 $k$ 上无限维。\\hfill$\\square$\n\\par\\smallskip\n% end r1258\n\n\\egapar{3.1.12}"
+      ]
+    ]
+  }
+]
