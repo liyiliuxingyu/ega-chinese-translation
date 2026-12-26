@@ -5090,3 +5090,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1263 超平面与相对除子的参数
 
 单排用 `python review/editions/build.py r1263`。[对照记录和数学复核](R1263.md)。
+
+## R1264 轨道态射与泛点
+
+单排用 `python review/editions/build.py r1264`。[对照记录和数学复核](R1264.md)。
