@@ -1,0 +1,33 @@
+[
+  {
+    "anchor": "旧法稿第 151 页右侧若干字母被裁，原按接文",
+    "length": 41,
+    "source": "1e40c7e3f636aab09f2ac6ccf94d30bd076f1856b97f5158ac9d5260198d52a0",
+    "target": "dcd9d63d5e92e463c9f76f669457d407ecee0b15da23fc9c793813523aec49a3",
+    "edits": [
+      [
+        41,
+        41,
+        "\n\n\\par\\smallskip\\noindent\\textbf{另稿页下注。}另参见《Brauer I》。\\nobreak\\cmt{VL:0:ih5}{IHÉS 所藏第五章第 5 件第 1 面，下边手书，未署名。此份题头的 IV、21 上有改笔，首段把连打的两个介词中前一个划去，又划去“本章”的“本”，保留“第四章”。末段在“这些概形”之后及“除子的线性系”之后补逗号。“第六章”的数字上有浓笔，未据此另定章次。第 25 号稿第 138 面无此页下注。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "末行“推论”误打作 \\emph{coroall",
+    "length": 31,
+    "source": "e63d38c5d421905f07cdc0c139332cc666d116883072f7e2f35b51ac7eb5af06",
+    "target": "3c22251c7dd9eeef3ebea6b4ba991c647590c351f66d3bd0cf63a8ff392effe9",
+    "edits": [
+      [
+        30,
+        30,
+        "第 5 件第 2 面有一笔竖穿多出的那个 $a$。"
+      ],
+      [
+        31,
+        31,
+        "\n\n\\par\\medskip\\noindent\\textbf{译者补证（提要中的扭子）。}\n固定相对维数 $r\\geq0$，令 $m=r+1$，$E=\\OO_S^m$，$P=\\mathbf P(E)$。取平展拓扑。按（\\hyperlink{new:V-L:1.9}{1.9}），$G=\\underline{\\Aut}_S(P)$ 是射影群。若 $B$ 平展局部同构于 $P$，则同构层\n\\[\n T=\\underline{\\operatorname{Isom}}_S(P,B),\\qquad u\\cdot g=u\\circ g\n\\]\n局部有截面，且同一底上的任意两同构 $u,v$ 恰由 $g=u^{-1}v$ 联系，故 $T$ 为右 $G$-扭子。\n\n反过来，给定右扭子 $T$，取局部截面 $t_i$。在重叠处写 $t_j=t_i g_{ij}$，则 $g_{ij}g_{jk}=g_{ik}$。把第 $j$ 份 $P$ 由 $g_{ij}$ 映至第 $i$ 份。为说明这组下降数据确实给出预概形，考虑\n\\[\n W=\\Sym^m E\\otimes(\\det E)^\\vee .\n\\]\n标量在两因子上分别按 $m$ 次幂和负 $m$ 次幂作用，故在 $W$ 上的作用通过 $G$ 分解。把秩一商 $E\\to L$ 送到商 $W\\to L^{\\otimes m}\\otimes(\\det E)^\\vee$，便得到 $G$ 等变的 Veronese 闭浸入 $P\\hookrightarrow\\mathbf P(W)$。于是可先由 $g_{ij}$ 下降向量丛 $W$，再在所得射影丛上下降像的拟凝聚理想，便得到所求的 $B$。\n\n局部同构 $u_i\\colon P\\to B$ 满足 $u_j=u_i\\circ g_{ij}$，故 $t_i\\mapsto u_i$ 给出 $T$ 与同构层的同构。若从 $B$ 出发，局部的取值映射 $(u,p)\\mapsto u(p)$ 又把下降所得的对象与 $B$ 识别。两者均与换底及同构相容。这也说明论证中何以无须在底上选定一个定义 $B$ 的向量丛。"
+      ]
+    ]
+  }
+]
