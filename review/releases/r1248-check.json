@@ -1,0 +1,194 @@
+{
+  "stage": "R1248",
+  "source": "r1248-source.zip",
+  "source_sha256": "94eb7ee82d6237c95919f4c1c6774d257f72a6bf689819666b69dbff10a502cd",
+  "edition_check": "仅记录此时的排版、散列和 PDF 内链核验结果。逐页和数学复核另见校记。",
+  "outputs": {
+    "r1248-single.pdf": {
+      "passes": [
+        3326,
+        3344,
+        3344
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "6eecd13052570feffbc6998ccbad6b9be99614aba3a1e92f129b7f53f13b31ba",
+      "pdf_sha256": "931d040dd71530adae3b8edef211f0154bad573e199a7b0ddc946c0a4d50aafb",
+      "navigation": {
+        "pages": 3344,
+        "links": 38890,
+        "direct": 0,
+        "invalid": 0,
+        "iv4-references.csv": {
+          "occurrences": 100,
+          "distinct": 91,
+          "ordered_by_print_page": {
+            "334": 45,
+            "335": 55
+          }
+        },
+        "iv4-terms.csv": {
+          "occurrences": 181,
+          "distinct": 104,
+          "ordered_by_print_page": {
+            "336": 44,
+            "337": 53,
+            "338": 52,
+            "339": 32
+          }
+        }
+      }
+    },
+    "r1248-EGA-I.pdf": {
+      "passes": [
+        297,
+        301,
+        301
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "8876b9a1bc0386ef49bf69004a922f5082d1c117ec80b100e7c55f22f4ce150c",
+      "pdf_sha256": "2e2e22cac8c76048b4558244c75312ca25ad9c55ebe652fe58ac7e12cb7730a9",
+      "navigation": {
+        "pages": 301,
+        "links": 3305,
+        "direct": 0,
+        "invalid": 0
+      }
+    },
+    "r1248-EGA-II.pdf": {
+      "passes": [
+        334,
+        336,
+        336
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "23fa22e29adc10a3e22945d0095dceb7a44b0e77fbb0d46186917b8aebc5e399",
+      "pdf_sha256": "26414ea091e4aa2fb146c1f6f6fc1bce24c70c90f82e97ae47e2630fab13499c",
+      "navigation": {
+        "pages": 336,
+        "links": 3653,
+        "direct": 0,
+        "invalid": 0
+      }
+    },
+    "r1248-EGA-III.pdf": {
+      "passes": [
+        397,
+        398,
+        398
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "3579d87fbf0a6638654690340cbb9f19482260c8b31a66fb576f8a7bbf33bf6f",
+      "pdf_sha256": "2471139c36cacc1e4451c188636927689ebf9925704a9b79c906b7b4d0edfebb",
+      "navigation": {
+        "pages": 398,
+        "links": 3583,
+        "direct": 0,
+        "invalid": 0
+      }
+    },
+    "r1248-EGA-IV.pdf": {
+      "passes": [
+        1839,
+        1847,
+        1847
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "de8da43389811feed42f1965d96b006831e2fb4986d1213947deb89934228b27",
+      "pdf_sha256": "2bfcd1b57557e3b3b5a4e60a37165541b5286bb9cf9d8ae6dbc44b3843ed5ec6",
+      "navigation": {
+        "pages": 1847,
+        "links": 20305,
+        "direct": 0,
+        "invalid": 0,
+        "iv4-references.csv": {
+          "occurrences": 100,
+          "distinct": 91,
+          "ordered_by_print_page": {
+            "334": 45,
+            "335": 55
+          }
+        },
+        "iv4-terms.csv": {
+          "occurrences": 181,
+          "distinct": 104,
+          "ordered_by_print_page": {
+            "336": 44,
+            "337": 53,
+            "338": 52,
+            "339": 32
+          }
+        }
+      }
+    },
+    "r1248-EGA-V.pdf": {
+      "passes": [
+        460,
+        460,
+        460
+      ],
+      "warnings": {
+        "overflow": 0,
+        "missing": 0,
+        "undefined": 0,
+        "duplicate": 0,
+        "unstable": 0,
+        "underfull": 0,
+        "font": 0,
+        "conversion": 0
+      },
+      "tex_sha256": "366a63bf051e326d45ac733cde0e06d1eb2a900ccdda284a97604bb74a962e9d",
+      "pdf_sha256": "c33c01f7818d7436cfc73ccfc0982eb6258e71da0e97ed2db5e14afaac482eeb",
+      "navigation": {
+        "pages": 460,
+        "links": 2967,
+        "direct": 0,
+        "invalid": 0
+      }
+    }
+  }
+}
