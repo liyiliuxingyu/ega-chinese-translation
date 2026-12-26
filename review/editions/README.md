@@ -4726,3 +4726,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1172 命题 4.3、射影标架与逆转置
 
 单排用 `python review/editions/build.py r1172`。[对照记录和数学复核](R1172.md)。
+
+## R1173 第四章第一分册　Zariski 判据、正则点集和任意扩域
+
+单排用 `python review/editions/build.py r1173`。[对照记录和数学复核](R1173.md)。
