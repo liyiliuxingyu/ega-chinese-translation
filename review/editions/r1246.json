@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{8.8.6}{命题}",
+    "length": 24,
+    "source": "e7d1cdfe7b84c5ccd7fa3d4170da85b120b9a0de4b05e4e7190348f8d0451f04",
+    "target": "19386e70be1d76657bf70de3b571b72fc86376189d49cf35e571e847633e334b",
+    "edits": [
+      [
+        0,
+        24,
+        "% begin r1246\n\\par\\medskip\n\\Needspace{6\\baselineskip}\n\\noindent\\textbf{译者补证（用正次截面判别典范态射的固有性，待外审）。}\n沿用（\\hyperlink{para:2:8.8.5}{8.8.5}）的记号。\n设 $f$ 分离且拟紧，$\\LL$ 为任意可逆层。考虑下列条件。\n\\begin{quote}\n对每个 $x\\in X$，有 $f(x)$ 的开邻域 $U\\subset Y$、整数 $d>0$\n及 $s\\in\\Gamma(f^{-1}(U),\\LL^{\\otimes d})$，\n使 $s$ 在 $x$ 处的纤维中的值非零。\n\\end{quote}\n则 $g'$ 固有当且仅当 $f$ 固有且此条件成立。\n若 $Y$ 是拟紧概形，把此判别中两处“固有”同时改为“射影”，结论仍成立。\n\n由（\\hyperlink{para:2:1.5.6}{1.5.6}）作分解\n\\[\n V\\xrightarrow{\\,b=(\\pi,g')\\,}X\\times_Y C\n   \\xrightarrow{\\ \\operatorname{pr}_2\\ }C.\n\\]\n其中 $b$ 对应于（\\hyperref[eq:2:8.8.1.2]{8.8.1.2}）的 $\\tau$。\n若上述截面存在，可在 $f^{-1}(U)$ 中取 $x$ 的仿射开邻域\n$W=\\Spec A$，使 $\\LL$ 有基 $e$，且 $s|W=a e^{\\otimes d}$，\n$a\\in A^\\times$。于是 $W\\times_Y C$ 的坐标环在 $A[T]$ 中的像\n包含 $A$ 和 $aT^d$，因而包含 $A[T^d]$。\n故 $1,T,\\ldots,T^{d-1}$ 已生成 $A[T]$ 作为该坐标环上的模。\n这些图覆盖目标，所以 $b$ 有限（\\hyperlink{para:2:6.1.2}{6.1.2}）。\n\n反之，若在某个 $x$ 处条件不成立，$\\tau$ 在 $x$ 处取纤维后，\n所有正次分量均映为零。于是 $b$ 在顶点\n$(x,\\varepsilon(f(x)))$ 上的纤维是整条仿射直线\n$\\Spec(k(x)[T])$，故 $b$ 不固有。\n事实上，这条直线与另一仿射直线作积后，闭集 $Tu=1$\n在第二个因子上的像为非闭的 $D(u)$。\n这些计算同时表明，截面条件等价于\n$(g')^{-1}(\\varepsilon(Y))=j(X)$ 作为集合成立。\n若要求作为闭子预概形相等，则须且只须一次同态\n$f^*f_*\\LL\\to\\LL$ 满射。因为逆像理想由各正次分量的像生成，\n它等于 $(T)$ 当且仅当其一次分量为 $AT$。\n\n若 $g'$ 固有，由于 $\\operatorname{pr}_2$ 是分离态射 $f$ 的基变换，\n（\\hyperlink{para:2:5.4.3}{5.4.3}，i）给出 $b$ 固有，故有上述截面条件。\n又 $j,\\varepsilon$ 均为闭浸入，由（\\hyperref[eq:2:8.8.5.2]{8.8.5.2}）\n有 $\\varepsilon\\circ f=g'\\circ j$，同一推论给出 $f$ 固有。\n反过来，$f$ 固有时 $\\operatorname{pr}_2$ 固有，若再有截面条件，\n则 $b$ 有限，故 $g'$ 固有\n（\\hyperlink{para:2:6.1.11}{6.1.11}、\\hyperlink{para:2:5.5.3}{5.5.3}、\n\\hyperlink{para:2:5.4.2}{5.4.2}）。\n\n若 $Y$ 是拟紧概形，$C$ 在 $Y$ 上仿射，故也是拟紧概形。\n若 $g'$ 射影，则它固有，从而有截面条件，且 $g'\\circ j$ 射影，\n故 $f$ 射影。反之，若 $f$ 射影且有截面条件，$b$ 有限，因而射影，\n故 $g'$ 射影。这里用到（\\hyperlink{para:2:5.5.5}{5.5.5}，i、ii、iii、v）。\n\n特别地，$\\LL$ 为 $f$-丰沛时，\n（\\hyperref[eq:2:8.8.1.3]{8.8.1.3}）处处有定义，故有截面条件。\n当 $f$ 固有且 $Y$ 是拟紧概形时，$f$ 还是射影态射\n（\\hyperlink{para:2:5.3.1}{5.3.1}、\\hyperlink{para:2:5.5.3}{5.5.3}）。\n因 $g=g'$，这就另证了（\\hyperlink{para:2:8.8.4}{8.8.4}）中\n关于固有性及射影性的断言。该推论中去掉零截面后的同构还须另证。\n例如在域 $k$ 上取 $X=\\mathbb P^1_k$，$\\LL=\\OO_X$，$f$ 为结构态射。\n因 $\\Gamma(X,\\OO_X)=k$，$g'$ 是投影\n$\\mathbb P^1_k\\times_k\\mathbb A^1_k\\to\\mathbb A^1_k$。\n它射影且满足顶点的逆像等于零截面这一概形条件，\n但在 $1$ 上的纤维仍是整条射影直线。\\hfill$\\square$\n\\par\\smallskip\n% end r1246\n\n\\egastatement{8.8.6}{命题}"
+      ]
+    ]
+  }
+]
