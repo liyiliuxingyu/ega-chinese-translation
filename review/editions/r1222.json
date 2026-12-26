@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{6.5.8}{命题}",
+    "length": 24,
+    "source": "7e6fb21609c2bdea617171322011e5ba50c5b4e0f593447157edc6af16e26015",
+    "target": "f9fefc9875e0b661508c8bb37c6a15230dd851427bef242057dfa354d0e004ee",
+    "edits": [
+      [
+        0,
+        24,
+        "% begin r1222\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（由范数检验单位，待外审）。}\n在（\\hyperlink{para:2:6.5.1}{6.5.1}）的假设（II）下，令\n\\[\n \\mathscr T=\\ker\\bigl(\\B\\longrightarrow\\B\\otimes_\\A\\R(X)\\bigr).\n\\]\n在给定点 $x$，对一切 $b\\in\\B_x$ 都有\n\\[\n \\mathrm N(b)\\in\\A_x^\\times\\ \\Longrightarrow\\ b\\in\\B_x^\\times\n\\]\n的充要条件是 $\\mathscr T_x$ 包含在 $\\B_x$ 的雅各布森根中。\n特别地，若 $\\mathscr T=0$，此处不必加上（II~bis）。\n\n置 $A=\\A_x$，$B=\\B_x$，$K$ 为 $A$ 的全分式环，\n$C=B\\otimes_A K$，$\\bar B=B/\\mathscr T_x\\subset C$。\n先证若 $\\mathrm N(b)$ 在 $A$ 中可逆，则 $b$ 在 $\\bar B$ 中的像 $\\bar b$ 可逆。\n若 $C=0$，结论显然。否则以 $P(Z)$ 表示在有限秩自由 $K$-模 $C$ 上\n乘以 $\\bar b$ 的特征多项式。由（\\hyperlink{para:2:6.4.7}{6.4.7}），\n其各系数在 $A$ 上整。令 $D\\subset K$ 为这些系数生成的 $A$-代数。\n由 Cayley--Hamilton 定理，$P(\\bar b)=0$。因 $P(0)=\\pm\\mathrm N(b)$\n为单位，用这个等式即可在 $D[\\bar B]\\subset C$ 中写出 $\\bar b$ 的逆元。\n而 $D[\\bar B]$ 在 $\\bar B$ 上整，故由\n（\\hyperlink{para:2:6.4.5.1}{6.4.5.1}），$\\bar b$ 在 $\\bar B$ 中已经可逆。\n\n若 $\\mathscr T_x$ 包含在雅各布森根中，模该理想可逆便能推出在 $B$ 中可逆。\n反之，若有极大理想 $\\mathfrak n\\subset B$ 不包含 $\\mathscr T_x$，\n可取 $t\\in\\mathscr T_x$ 使 $t\\equiv1\\bmod\\mathfrak n$。\n此时 $1-t$ 不是单位，范数却为 $1$。\n\n要求上述判别在每一点成立，等价于要求 $\\mathscr T$ 局部幂零。\n充分性显然。为证必要性，在诺特仿射开集上取相应的有限代数。\n其每个素理想在沿底上对应素理想局部化后都成为极大理想，\n因为纤维环为阿廷环。故对应于 $\\mathscr T$ 的理想包含在每个素理想中，\n因而幂零。例如取 $A=k[u]$，$k$ 为域，\n$B=A[v]/(uv,v^2)$，则上述核为非零的平方零理想 $(v)$，范数为模 $v$ 的投影。\n再看（\\hyperlink{para:2:6.5.4}{6.5.4}）后的\\hyperlink{ii654:counter}{反例}。\n那里核为零，但元素 $(1,0)$ 的泛迹在两分支上分别为 $1,0$，在结点处不能粘合。\n故（II~bis）确可不成立。\n\n局部选定标架后，可逆模之间的同态就是乘以一个截面。\n因此在（\\hyperlink{para:2:6.5.3}{6.5.3}）、\n（\\hyperlink{para:2:6.5.6}{6.5.6}）和（\\hyperlink{para:2:6.5.7}{6.5.7}）中，\n用（II）和 $\\mathscr T$ 局部幂零代替（II~bis）和典范同态的单射性，\n同构的判别及零点集的等式仍成立。此处始终在给定的底上讨论，\n不涉及（\\hyperlink{para:2:6.5.8}{6.5.8}）的换底断言。\n\n在（\\hyperlink{para:2:6.6.1}{6.6.1}）及（\\hyperlink{para:2:6.6.2}{6.6.2}）中，\n保持其余假设，把（II~bis）改为（II）即可，连 $\\mathscr T$ 局部幂零也无须假设。\n事实上，依照下文的证明以 $\\B/\\mathscr T$ 代替 $\\B$。\n商代数的截面局部可提升，且在各泛点处代数不变，故（II）仍成立，\n过渡函数的范数也不变。相应的有限态射的像闭且包含底的各泛点，因而仍满射。\n原丰沛层在此闭子预概形上的限制仍丰沛。\n现在 $\\B/\\mathscr T\\to(\\B/\\mathscr T)\\otimes_\\A\\R(X)$ 为单射，\n故可用刚证明的零点集等式，照原证取得所需的开集基。\n% end r1222\n\n\\egastatement{6.5.8}{命题}"
+      ]
+    ]
+  }
+]
