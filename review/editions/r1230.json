@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egapar{2.8.9}",
+    "length": 14,
+    "source": "f1c6130c04e57be5c085c523ae06cd85b74ef8686aab91f454ff9ec34008833f",
+    "target": "d1f72d083e4f5e24fe0e30c5eb12b5e91f8f465e7312c6eb84aba4ca8bac8833",
+    "edits": [
+      [
+        0,
+        14,
+        "% begin r1230\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（固定环同态时的移次比较，待外审）。}\n固定（\\hyperlink{para:2:2.8.1}{2.8.1}）中的 $\\varphi:S'\\to S$。\n取一族正次齐次元 $f'\\in S'_d$，令 $f=\\varphi(f')$，\n使得各 $U=D_+(f)$ 覆盖 $G(\\varphi)$。次数 $d$ 可以随 $f'$ 改变。\n在每个这样的开集上置\n\\[\n R'=S'_{f'},\\qquad R=S_f,\\qquad B'=R'_0,\\qquad B=R_0.\n\\]\n则（\\hyperlink{para:2:2.8.8}{2.8.8}）的 $\\nu$ 对一切分次 $S'$-模 $M'$ 为同构，\n当且仅当对每个 $U$，映射\n\\[\n R'_i\\otimes_{B'}B\\longrightarrow R_i,\\qquad\n x'\\otimes b\\longmapsto\\varphi_f(x')b\n \\qquad (1\\leq i<d)\n\\]\n都是同构。这里 $\\varphi_f$ 是局部化后的同态。等价地，要求分次环同态\n$R'\\otimes_{B'}B\\to R$ 是同构。\n\n事实上，取 $M'=S'(i)$，由（\\hyperref[eq:2:2.1.2.1]{2.1.2.1}）可知，\n上述第 $i$ 次同态就是（\\hyperref[eq:2:2.8.8.1]{2.8.8.1}）对这个模的同态，\n即（\\hyperref[eq:2:2.8.8.2]{2.8.8.2}）取 $n=i$ 在 $U$ 上的截面同态。\n零次同态总是同构。对任意整数 $q$，两边分别乘以 $(f')^q$ 和 $f^q$，\n便把第 $i$ 次同态等同于第 $i+qd$ 次同态。\n这也说明对单个 $n$，在每一开集上只须检验 $n$ 所属的一类。\n\n为从全部移次推到任意 $M'$，以齐次生成元和齐次关系给出\n$P\\to Q\\to M'\\to0$，其中 $P,Q$ 各为若干 $S'(i)$ 的直和，\n不要求有限。局部化和取零次部分正合，扩张标量右正合，\n三者都与直和交换。故（\\hyperref[eq:2:2.8.8.1]{2.8.8.1}）两端的函子\n都与直和、余核交换。由函子性先得 $P,Q$ 的结论，\n再取余核即得 $M'$ 的结论。最后应用仿射开覆盖即可。\n特别地，若这些 $d$ 都不超过 $D$，只须在 $G(\\varphi)$ 上检验\n$n=1,\\ldots,D-1$。若 $G(\\varphi)$ 为空，当然无须检验。\n\n一般不能在上述局部判据中省去某一个非零剩余类。\n给定 $d\\geq2$ 及 $1\\leq i<d$，取域 $k$，令\n\\[\n S'=S=k[u,v]/(v^2),\\qquad\n \\deg u=d,\\qquad \\deg v=i,\n\\]\n并取固定 $k$ 和 $u$ 而将 $v$ 映为零的同态 $\\varphi$。\n由于 $v$ 幂零，有 $G(\\varphi)=X=X'=D_+(u)=\\Spec k$，\n$\\Phi$ 是恒等态射。事实上，局部化后第 $qd$ 次部分为 $ku^q$，\n第 $i+qd$ 次部分为 $ku^qv$，其余次数的部分均为零。\n所以仅在 $n\\equiv i\\bmod d$ 时比较同态失效。\n此时两端的层虽都是秩一自由层，所给的典范同态却是零。\n取同一环的恒等同态，所有次数的比较便都成立。\n% end r1230\n\n\\egapar{2.8.9}"
+      ]
+    ]
+  }
+]
