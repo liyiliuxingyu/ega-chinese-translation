@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\Needspace{4\\baselineskip}\n\\noindent\\textit{以下接原文。}\\par\\nopagebreak[4]\n% end r1162",
+    "length": 82,
+    "source": "2dfb0eb0ad63c382372b9a4bd60ebb810867452b0117bae85d588fc1e2612a16",
+    "target": "e46fd712e8d5f36b0e72c580182a80307dd5cb4b881784b0d83e1c14cca020b1",
+    "edits": [
+      [
+        0,
+        82,
+        "% begin r1206\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（对角点完备化的限制，待外审）。}\n（\\hyperlink{new:IV-7:7.5.4}{7.5.4}，ii）所写的是普通张量积。若上一补证中的 $R=D_\\Delta$ 不诺特，能否改在其极大理想 $\\mathfrak n$ 处完备化后检验原式？\n\n首先，$\\widehat R=\\varprojlim_j R/\\mathfrak n^j$ 诺特的充要条件是 $\\dim_K\\Omega^1_{K/F}<\\infty$。事实上，除去 $\\mathfrak cR$ 后是 $K\\otimes_F K$ 在乘法核处的局部环。因此有满射\n\\[\n \\mathfrak n/\\mathfrak n^2\\longrightarrow\\Omega^1_{K/F}\n\\]\n（$0_{\\mathrm{IV}}$，\\hyperlink{new:0-IV:20.4.3}{20.4.3}），核为 $\\mathfrak cR$ 的像，因 $\\mathfrak c$ 有限生成而有限维。若 $\\widehat R$ 诺特，其商 $R/\\mathfrak n^2$ 诺特，故左边有限维。反之，取左边一组有限基，提升为 $\\mathfrak n$ 中的 $t_1,\\ldots,t_h$。$R$ 含第二因子 $K$，它映到剩余域为同构。因 $t_i$ 的 $j$ 次单项式生成 $\\mathfrak n^j/\\mathfrak n^{j+1}$，逐次模 $\\mathfrak n^{j+1}$ 展开即得满射\n$K[[T_1,\\ldots,T_h]]\\to\\widehat R$，其中 $T_i\\mapsto t_i$。\n\n即使 $\\widehat R$ 是域，原式中的非零元也可能消失。取素数 $p$、不定元 $s$，置\n\\[\n F=\\mathbf F_p(s),\\qquad K=\\bigcup_{j\\ge0}\\mathbf F_p(s^{1/p^j}),\n \\qquad A=M=F,\\quad B=N=K[[u]] .\n\\]\n取相容的根。令 $F\\to B$ 送 $s$ 到 $s+u$，这有意义，因为非零多项式在 $s+u$ 处的值为单位。取 $y$ 为闭点，则 $C=B$，$E=D=C\\otimes_F K$。剩余域上的映射为通常的 $F\\subseteq K$。虽 $C$ 有常数域 $K$，却没有与给定的 $F$ 相容的剩余域截面，因为 $s$ 在 $K$ 中是 $p$ 次方，$s+u$ 在 $C$ 中却不是。\n\n对每个常数 $a\\in K$，差 $1\\otimes a-a\\otimes1$ 是同形的差的 $p^j$ 次方，对每个 $j$ 都如此，因 $K$ 完美。故它在 $R$ 中属于 $\\mathfrak n$ 的每个正次幂。又\n\\[\n u\\otimes1=1\\otimes s-s\\otimes1 .\n\\]\n这些差和 $u\\otimes1$ 生成 $\\mathfrak n$，只须模掉 $u$ 后用（$0_{\\mathrm{IV}}$，\\hyperlink{new:0-IV:20.4.4}{20.4.4}）。故 $\\mathfrak n=\\mathfrak n^2$，$\\widehat R=K$。但 $C\\to R$ 平坦局部，因而忠实平坦，故 $u\\otimes1$ 在 $R$ 中非零。于是 $C\\to\\widehat R$ 并不平坦。改取 $B=N=K[u]/(u^2)$，同一计算还使非零幂零元消失。\n\n这里若按两因子的拓扑取 $C\\widehat\\otimes_F K$（$\\OI$，7.7.5），则是对 $D$ 按 $u$ 的幂完备化，$u\\otimes1$ 在模 $u^2$ 时已非零，因为在 $F$ 上扩域忠实平坦。两因子的剩余域在 $F$ 上都不有限，不能援用（\\hyperlink{new:IV-7:7.5.5}{7.5.5}）。本例仅说明不能径以对角点的完备化代替原式。\n% end r1206\n\n\\Needspace{4\\baselineskip}\n\\noindent\\textit{以下接原文。}\\par\\nopagebreak[4]\n% end r1162"
+      ]
+    ]
+  }
+]
