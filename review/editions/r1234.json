@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{2.5.14}{推论}",
+    "length": 25,
+    "source": "5be1ea42b7814feee606e9cc307e3a0df44cb0592d6845e5f484d46eaf273f99",
+    "target": "2c4053ce947428622f6b542f0698e83f1ac8747bfac6f65eeedcfffc0079bad8",
+    "edits": [
+      [
+        0,
+        25,
+        "% begin r1234\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（同态层比较与有限表示，待外审）。}\n为辨明（\\hyperlink{para:2:2.5.13}{2.5.13}）中两项假设的作用，\n暂不设 $S_+$ 由 $S_1$ 生成。固定分次 $S$-模 $M$。\n对每个正次齐次元 $f$，置\n$R=S_f$，$A=R_0$，$L=M_f$，考察分次 $R$-模同态\n\\[\n c_f:R\\otimes_A L_0\\longrightarrow L,\\qquad r\\otimes x\\longmapsto rx.\n\\]\n这里 $L_0$ 放在零次。先比较以下两项条件。\n\\begin{enumerate}[label=(\\roman*)]\n\\item 对所有分次 $S$-模 $N$，（\\hyperref[eq:2:2.5.11.2]{2.5.11.2}）的 $\\lambda$ 是同构。\n\\item 对所有这样的 $f$，$c_f$ 是同构。\n\\end{enumerate}\n条件（i）与（ii）等价。若 $M$ 有有限表示，它们还等价于以下条件。\n\\begin{enumerate}[label=(\\roman*),start=3]\n\\item 对所有分次 $S$-模 $N$，（\\hyperref[eq:2:2.5.12.2]{2.5.12.2}）的 $\\mu$ 是同构。\n\\end{enumerate}\n\n事实上，取 $N=S(i)$，则在 $D_+(f)$ 上的 $\\lambda_f$ 是\n$L_0\\otimes_A R_i\\to L_i$，换序后恰为 $c_f$ 的第 $i$ 次分量。\n故（i）蕴含（ii）。反之，置 $T=N_f$。若（ii）成立，便有\n\\[\n (L\\otimes_R T)_0\n \\simeq \\bigl((R\\otimes_A L_0)\\otimes_R T\\bigr)_0\n \\simeq L_0\\otimes_A T_0,\n\\]\n这给出 $\\lambda_f$ 的逆同态。\n\n以 $\\Hom_R^0$ 表示保持次数的同态群。由（I，\\hyperlink{para:1:1.3.8}{1.3.8}），\n$\\mu$ 在 $D_+(f)$ 上的截面同态是（\\hyperref[eq:2:2.5.12.1]{2.5.12.1}）的 $\\mu_f$。\n依分式的作用公式，它分解为\n\\[\n \\begin{aligned}\n (\\Hom_S(M,N))_{(f)}\n &\\longrightarrow \\Hom_R^0(L,T)\\\\\n &\\xrightarrow{\\,c_f^*\\,} \\Hom_R^0(R\\otimes_A L_0,T)\n \\simeq\\Hom_A(L_0,T_0).\n \\end{aligned}\n\\]\n第一箭头是把同态局部化，再除以相应的 $f$ 的幂。\n若 $M$ 有有限表示，这一箭头为同构。对自由移次 $S(i)$，\n两边都是 $T_{-i}$，再用原证明中有限直和与取核的论证即可。\n因此当 $M$ 有有限表示且（ii）成立时，第二箭头也是同构，故在这个开集基上逐一检验就得（iii）。\n\n反之，假设（iii），任选分次 $R$-模 $T$，\n取 $N$ 为由 $T$ 限制标量得到的 $S$-模。此时 $N_f=T$，\n且即使 $M$ 没有有限表示，第一箭头仍是同构。\n诚然，$f$ 在 $N$ 上可逆，故在分次同态模上也可逆，\n而每个零次同态 $M\\to N$ 唯一延拓到 $L$。\n因此对一切 $T$，与 $c_f$ 预合成都给出双射。\n先取 $T=R\\otimes_A L_0$，得 $b:L\\to T$ 使 $bc_f=1$，\n再取 $T=L$，由 $(c_fb)c_f=c_f$ 得 $c_fb=1$。故（ii）成立。\n\n\\par\\smallskip\\noindent\\emph{有限生成未必够用。}\n即使 $S_+$ 由 $S_1$ 生成，若只要求 $M$ 有限生成，\n第一箭头虽是单射（只须对有限个生成元取共同的消去幂），却未必满射。\n设 $k$ 为域，$A=k[x_1,x_2,\\ldots]$，$S=A[t]$，$\\deg t=1$，令\n\\[\n M=S/(x_j\\mid j\\geq1),\\qquad N=S/(x_jt^j\\mid j\\geq1).\n\\]\n模 $M$ 单生成，但关系理想不可能由有限多个元素生成。\n对每个 $n\\geq0$，$N_n=(A/(x_1,\\ldots,x_n))t^n$，\n乘以 $x_{n+1}$ 在此模上单射。故 $N$ 中没有同时被所有 $x_j$ 消去的非零元，\n从而 $\\Hom_S(M,N)=0$。另一方面，$X=D_+(t)=\\Spec A$，\n$M_{(t)}=N_{(t)}=k$，故 $\\mu$ 的源为零，目标却有非零的恒等截面。\n\n若连有限生成也不假设，单射性也会失效。取 $S=k[t]$，$\\deg t=1$，令\n\\[\n M=\\bigoplus_{j\\geq1}S,\\qquad N=\\bigoplus_{j\\geq1}S/(t^j).\n\\]\n逐项取商给出零次同态，它不被 $t$ 的任何一个幂消去，\n故在 $(\\Hom_S(M,N))_{(t)}$ 中给出非零元，而 $N_t=0$。\n% end r1234\n\n\\egastatement{2.5.14}{推论}"
+      ]
+    ]
+  }
+]
