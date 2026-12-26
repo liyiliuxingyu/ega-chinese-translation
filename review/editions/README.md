@@ -5042,3 +5042,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1251 非空公理与任意扩域
 
 单排用 `python review/editions/build.py r1251`。[对照记录和数学复核](R1251.md)。
+
+## R1252 修正判别式的唯一性与直和公式
+
+单排用 `python review/editions/build.py r1252`。[对照记录和数学复核](R1252.md)。
