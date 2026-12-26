@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{3.4.4}{定理}",
+    "length": 24,
+    "source": "b5f2d6218be17a7f9306aa965bda65cb6d4b821d4051ac5e8704e2735cdb5907",
+    "target": "6ea2438f88fa8f014b9a83afff86e39606ab321554b76aafeec85411248b4b7a",
+    "edits": [
+      [
+        0,
+        24,
+        "% begin r1238\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（底空间与高次消失的统一界，待外审）。}\n固定预概形 $Y$。要使（\\hyperlink{para:2:3.4.3}{3.4.3}，ii）对所述的\n\\emph{所有} $\\SSS,\\M$ 成立，充要条件是 $Y$ 的每个可数开覆盖都有有限子覆盖。\n这里依（\\hyperlink{para:2:3.4.2}{3.4.2}），对每个 $\\M$ 要求在全底上有同一个界，\n这个界可以随 $\\SSS,\\M$ 改变。\n\n把开覆盖换成前若干项的并，所说的拓扑条件便可写为\n\\[\n U_0\\subseteq U_1\\subseteq\\cdots,\\qquad\n \\bigcup_{n\\geq0} U_n=Y\n \\quad\\Longrightarrow\\quad\n \\text{存在 }n\\text{ 使 }U_n=Y\n\\]\n（各 $U_n$ 都是开集）。假设此条件成立，且 $\\wt\\M=0$。\n令 $U_n$ 为一切满足 $\\M_k|W=0$（对所有 $k\\geq n$）的开集 $W$ 的并。\n每个 $U_n$ 本身也满足此条件。由上一补证在各仿射开集上的结论，\n它们递增且覆盖 $Y$，故有一个就是 $Y$。这便给出（TN）。\n\n反之，若有上述递增开覆盖而每个 $U_n\\ne Y$，令 $\\mathcal I_n$ 为\n闭集 $Y\\setminus U_n$ 上的约化闭子预概形在 $Y$ 中的理想层\n（I，\\hyperlink{para:1:5.2.1}{5.2.1}）。\n这些拟凝聚理想层递增，因为在仿射开集上它们是相应闭集的根理想。置\n\\[\n \\SSS=\\OO_Y[t],\\qquad \\deg t=1,\\qquad\n \\M=\\SSS\\Big/\\bigoplus_{n\\geq0}\\mathcal I_n t^n.\n\\]\n由 $\\mathcal I_n\\subseteq\\mathcal I_{n+1}$，分母是分次理想。\n模 $\\M$ 拟凝聚，由 $1$ 的像生成，故满足（TF）。\n在 $U_n$ 上，所有 $k\\geq n$ 都有 $\\mathcal I_k|U_n=\\OO_{U_n}$，\n所以 $\\M_k|U_n=0$。由此 $\\wt\\M=0$，但每个\n$\\M_n\\simeq\\OO_Y/\\mathcal I_n$ 都非零，因为其支集 $Y\\setminus U_n$ 非空。\n\n同一判别也适用于（\\hyperlink{para:2:8.14.11}{8.14.11}）中局部诺特的 $Y$，\n这次要求（\\hyperref[eq:2:8.14.5.4]{8.14.5.4}）的 $\\alpha$\n对该条所述的所有 $\\SSS,\\M$ 为（TN）-双射。事实上，\n在诺特仿射开集上应用（III，\\hyperlink{para:3:2.3.1}{2.3.1}），\n再取所有 $\\alpha_k$（$k\\geq n$）同时为同构的最大开集，\n便如前得到充分性。必要性仍用上例，因为在每个 $U_n$ 上\n$\\M$ 的任一移次均满足（TN），所以每个 $\\alpha_k$ 的目标都是零。\n\n这一覆盖条件在一般概形上严格弱于拟紧性。取域 $k$，\n以 $\\omega_1$ 表示第一个不可数序数，令\n\\[\n B=k[x_\\xi\\mid\\xi<\\omega_1]/\n (x_\\xi x_\\eta-x_\\xi\\mid\\xi<\\eta<\\omega_1),\\qquad\n Y=\\bigcup_{\\xi<\\omega_1}D(x_\\xi)\\subseteq\\Spec B.\n\\]\n这些仿射开集严格递增。事实上，对 $\\xi<\\eta$，\n将指标小于 $\\eta$ 的变量送到零，其余送到 $1$，\n就给出 $D(x_\\eta)\\setminus D(x_\\xi)$ 中的点。故 $Y$ 不拟紧。\n但若递增开覆盖 $U_n$ 中每一项都不等于 $Y$，逐一取\n$y_n\\in Y\\setminus U_n$。因可数多个可数序数有可数上界，\n所有 $y_n$ 都落在同一 $D(x_\\xi)$ 中。由此仿射开集的拟紧性，\n它包含在某个 $U_n$ 中，与 $y_n$ 的选取矛盾。\n% end r1238\n\n\\egastatement{3.4.4}{定理}"
+      ]
+    ]
+  }
+]
