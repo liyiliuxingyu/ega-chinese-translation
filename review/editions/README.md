@@ -5094,3 +5094,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1264 轨道态射与泛点
 
 单排用 `python review/editions/build.py r1264`。[对照记录和数学复核](R1264.md)。
+
+## R1265 第四章第一分册　有限表示与拟分离
+
+单排用 `python review/editions/build.py r1265`。[对照记录和数学复核](R1265.md)。
