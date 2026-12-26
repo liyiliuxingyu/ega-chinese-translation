@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{8.7.8}{注记}",
+    "length": 24,
+    "source": "53fe9320ba48c85e0823dd2d4449689045c615c0e070a19eea59a9e07daf1047",
+    "target": "35ea043aca72378ad4854731e6ab240feafd002dda962be85831309201d71197",
+    "edits": [
+      [
+        0,
+        24,
+        "% begin r1242\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（顶点的余法层与典范态射的定义域，待外审）。}\n在（\\hyperlink{para:2:8.7.5}{8.7.5}）逆向断言所用的有限性假设下，\n下列四个条件等价。\n\\begin{enumerate}[label=(\\roman*)]\n\\item 有（\\hyperref[eq:2:8.7.5.1]{8.7.5.1}）的高次递推式。\n\\item 在 $Y$ 的每个仿射开集上，写 $S$ 为相应的分次代数，\n则一次元的标准开集覆盖 $\\Proj(S)$。\n\\item （\\hyperref[eq:2:8.7.6.2]{8.7.6.2}）处处有定义，即 $G(\\iota)=C_X$。\n\\item $C_X$ 的顶点 $\\varepsilon_X(X)$ 是 $C$ 的顶点在 $r$ 下的逆像闭子预概形，\n且 $\\varepsilon_X(X)$ 在 $C_X$ 中的余法层按锥的分次集中在一次。\n\\end{enumerate}\n\n在仿射底上，若（i）成立，则每个正次齐次元都有一个幂属于 $S_1 S$，\n故得（ii）。反之，设正次齐次元 $h_j$（$1\\leq j\\leq s$）\n生成 $S_0$-代数 $S$。依（ii）及（\\hyperlink{para:2:2.3.14}{2.3.14}），\n可取 $m_j\\geq1$ 使 $h_j^{m_j}\\in S_1 S$。次数大于\n$\\sum_j(m_j-1)\\deg h_j$ 的单项式必含某个 $h_j^{m_j}$ 为因子。\n取齐次分量即得（i）的局部界。对有限仿射覆盖取最大值即可。\n这里用到的只是 $Y$ 拟紧且 $\\SSS$ 为有限型。\n\n其余条件的等价无需这些有限性假设。仍在仿射底上工作。由（\\hyperlink{para:2:8.7.3}{8.7.3}），\n对 $g\\in S_1$，$X_g$ 在 $C_X$ 中的逆像对应于 $D_+(g^\\natural)$。\n由于 $g^\\natural$ 属于 $\\iota$ 的像，（ii）蕴含（iii）。\n反向只须在顶点上检验。事实上，经上述等同，顶点嵌入由满同态\n\\[\n S^\\natural\\longrightarrow S,\\qquad\n S_{[n]}\\ni a=\\sum_{j\\geq n}a_j\\longmapsto a_n\n\\]\n给出。在 $D_+(f^\\natural)$ 上，$d=\\deg f>0$，这正是将\n$a/f^k$（$a\\in S_{[kd]}$）送到 $a_{kd}/f^k$，\n即取零次分量。于是 $\\iota$ 的第 $n$ 次部分 $(S_+)^n$\n在顶点上的像为 $S_1^n$。由（\\hyperlink{para:2:2.8.1}{2.8.1}），\n$G(\\iota)$ 在顶点上恰好截出所有 $X_g$（$g\\in S_1$）的并。\n\n再取 $f\\in S_d$（$d>0$），在 $X_f$ 上写\n$R=S_f$，$B=\\bigoplus_{n\\geq0}R_n$。\n由（\\hyperref[eq:2:8.6.2.1]{8.6.2.1}），在 $\\Spec B$ 上，\n顶点的理想是 $J=\\bigoplus_{n>0}R_n$，而逆像的理想是 $S_+B$。\n故（iv）在此处要求\n\\[\n J=S_+B,\\qquad (J/J^2)_n=0\\quad(n>1).\n\\]\n若有（ii），可取 $d=1$ 的这些图覆盖，而在这样的图上\n$B=R_0[f]$，$J=fB$，故得（iv）。\n反之，第一个等式在一次分量上给出 $R_1=S_1R_0$。\n第二个等式给出 $R_n=\\sum_{0<j<n}R_jR_{n-j}$（$n>1$），\n由归纳得 $R_d=R_1^d$。特别地 $f\\in S_1R$，\n所以任何不含 $f$ 的分次素理想都不能包含 $S_1$。这就得到（ii）。\n\n\\par\\smallskip\\noindent\\emph{两个条件各有作用。}\n前述二次分次的例子满足顶点的逆像条件，但余法层集中在二次。\n反过来，取域 $k$，令 $S=k[t^2,t^3]$，按 $t$ 的通常次数分次。\n由 $(t^2)^3=(t^3)^2$ 及 $t=t^3/t^2$，有\n$X=X_{t^2}=\\Spec k$，$S_{t^2}=k[t,t^{-1}]$，故 $B=k[t]$，$J=(t)$，\n余法层集中在一次，逆像的理想却是 $(t^2)$。\n\n最后，把（\\hyperlink{para:2:8.2.15}{8.2.15}）的原例用于（iii）。\n对 $S=k[x,y]/(y^2)$，$\\deg x=1$，$\\deg y=2$，\n有 $X=X_x$。两边都只须取 $x$ 对应的图。\n事实上，爆破由分次代数 $S[xT,yT]\\subset S[T]$ 给出，\n其中 $S$ 放在零次，$\\deg T=1$。因 $yT$ 幂零，\n所以 $D_+(xT)$ 已覆盖 $Z$。在此图上，爆破的坐标环是\n$S_x$ 中由 $S$ 和 $y/x$ 生成的子环。由此（\\hyperref[eq:2:8.7.6.2]{8.7.6.2}）\n对应于\n\\[\n k[x,w]/(w^2)\\longrightarrow k[x,z]/(z^2),\\qquad\n x\\longmapsto x,\\qquad w\\longmapsto xz,\n\\]\n这里 $w=y/x$，$z=y/x^2$。确实，$S_x$ 中每个元素唯一写成\n$a(x)+b(x)y$，其中 $a,b\\in k[x,x^{-1}]$。\n故两个坐标环分别以 $1,w$ 和 $1,z$ 为 $k[x]$-基，\n右边正是 $S_x$ 的非负次部分。\n模去 $x$ 后，$z$ 不在像中。因此处处有定义还不能推出\n（\\hyperlink{para:2:8.7.7}{8.7.7}）所说的同构。\n% end r1242\n\n\\egastatement{8.7.8}{注记}"
+      ]
+    ]
+  }
+]
