@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egapar{6.5.5}",
+    "length": 14,
+    "source": "fd929d11144d85020f6850d4faf718ce018b5f6eb186ed53350795b75e509fb1",
+    "target": "2e79e4f51bfd7febf7fa89290fd7dda6d21209872ed02b91ae0b286b6a4571ca",
+    "edits": [
+      [
+        0,
+        14,
+        "% begin r1266\n\\par\\medskip\n\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（剩余域的大小与两种有限平展换底，待外审）。}\n仍设（\\hyperlink{para:2:6.5.1}{6.5.1}）的（II）成立，局部地设泛秩恒为 $n$。\n若 $n=0$，则没有待检验的特征系数。若 $n=1$，唯一的初等对称函数就是范数。\n以下设 $n\\geq2$。\n\n\\par\\smallskip\\noindent\\emph{在原底上插值。}\n若 $x$ 的剩余域至少有 $n$ 个元素，则每个 $b\\in\\B_x$ 的各特征系数均属于 $\\A_x$。\n事实上，以 $P_b(T)$ 表示在全分式环上乘以 $b$ 的特征多项式\n（\\hyperlink{para:2:6.4.1}{6.4.1}）。\n取 $t_1,\\ldots,t_n\\in\\A_x$，使它们的剩余类两两不同。由（II），\n\\[\n P_b(t_i)=\\mathrm N(t_i-b)\\in\\A_x.\n\\]\n对次数小于 $n$ 的多项式 $P_b(T)-T^n$，范德蒙德行列式\n$\\prod_{i<j}(t_j-t_i)$ 是单位，故由这 $n$ 个值即得断言。\n若各点都满足此数目条件，便有（II~bis），从而适用上面的\\hyperlink{ii654:repair}{修正}。\n\n若只给定泛秩和剩余域的大小，这个界不能放宽。\n任给有限域 $k=\\mathbf F_q$ 和 $n>q$，\n沿用\\hyperlink{ii654:counter}{前例}中 $A$ 与 $D_{r,s}$ 的定义，改取\n\\[\n B=D_{1,q}\\times D_{q,1}\\times A^{\\,n-q-1},\n\\]\n末因子在指数为零时略去。它仍是约化的有限 $A$-代数，两支的泛秩同为 $n$。\n在结点处，若前两因子内各分量的共同剩余值分别为 $a,b$，\n则两支的范数在该点取值分别为 $ab^q c$ 与 $a^q b c$，\n其中 $c$ 为其余各因子的剩余值的乘积。两值相等，故与前例一样满足（II）。\n但对应于第一因子的幂等元 $(1,0,\\ldots,0)$ 在两支上的迹分别为 $1$ 与 $q=0$，\n故（II~bis）不成立。扩域到 $\\mathbf F_{q^2}$ 后，取\n$\\lambda\\in\\mathbf F_{q^2}\\setminus k$，则单位 $(\\lambda,1,\\ldots,1)$\n的范数在两支上的值为 $\\lambda$ 与 $\\lambda^q$，新底上的（II）也不成立。\n\n\\par\\smallskip\\noindent\\emph{用有限平展态射检验。}\n不论剩余域大小如何，要使（II~bis）成立，充要的是在常泛秩仿射开覆盖的\n每个成员 $\\Spec A$ 上，下列两种换底都保持（II）。\n\\[\n \\begin{array}{c|c|c}\n \\text{开集} & C & F(T)\\\\ \\hline\n D(n)   & A[1/n]     & T^n-1\\\\\n D(n-1) & A[1/(n-1)] & T^n-T\n \\end{array}\n \\qquad C\\longrightarrow E=C[T]/(F).\n\\]\n两开集覆盖 $\\Spec A$，其中空集无须检验。在每行中，$E$ 是秩 $n$ 的自由 $C$-模。\n在任一剩余域中，第一行的根满足 $T^n=1$，导数不为零。\n第二行的导数在零根处为 $-1$，在其余根处为 $n-1$，也都不为零。\n故两者都是有限平展换底（IV，\\hyperlink{new:IV-17:17.6.2}{17.6.2}，c$'$）。\n令 $K$ 是 $C$ 的全分式环。由自由性，$E$ 嵌入 $E\\otimes_C K$，\n后者是有限个域的直积。故 $E$ 约化，各极小素理想来自这些域，\n所得分支支配原底相应的分支。于是由上面的\\hyperlink{ii654:repair}{修正}得到必要性。\n\n反之，设 $B$ 为 $\\B$ 在 $\\Spec A$ 上的截面环，$b\\in B$，$t$ 为 $T$ 在 $E$ 中的像。\n每一行只须检验 $1\\otimes t-b\\otimes1\\in B\\otimes_A E$ 的泛范数属于 $E$。\n在 $E\\otimes_C K$ 上，这个范数正是 $P_b(t)$。\n而 $P_b(T)-F(T)$ 的次数小于 $n$，其在 $t$ 处的值仍是 $P_b(t)$。\n以 $1,t,\\ldots,t^{n-1}$ 为基比较坐标，得此差的各系数均在 $C$ 中。\n两开集合起来，便知 $P_b(T)$ 的各系数都在 $A$ 中。\n把 $b$ 换成分式 $b/s$ 时，第 $j$ 个初等对称函数只须再除以 $s^j$，\n故各局部截面均满足（II~bis）。\n% end r1266\n\n\\egapar{6.5.5}"
+      ]
+    ]
+  }
+]
