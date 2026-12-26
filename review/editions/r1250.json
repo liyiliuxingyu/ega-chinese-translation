@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "\\egastatement{8.11.8}{注记}",
+    "length": 25,
+    "source": "b81b99edf0d138e3c484736b3cbcdc112e60ec7d50e02a47efb1fd2cbda67725",
+    "target": "c30d51243ddc7b9cae5d3b2581887c0e2df629aba3eb7428e7586075721f4745",
+    "edits": [
+      [
+        0,
+        25,
+        "% begin r1250\n\\par\\medskip\n\\Needspace{6\\baselineskip}\n\\noindent\\textbf{译者补证（由补集上的同构推出收缩的唯一性，待外审）。}\n若借助第四章的主定理，在（\\hyperlink{para:2:8.11.7}{8.11.7}）明列的假设下，\n$u$ 为同构的充要条件是\n\\[\n q|_{V-j(X)}\\colon V-j(X)\\xrightarrow{\\ \\sim\\ } C-\\varepsilon(Y)\n\\]\n为到所示开子预概形的同构。此时 $q$ 自动固有。\n\n事实上，按（\\hyperlink{para:2:8.11.5}{8.11.5}），\n$p$ 满射，$q=u\\circ q'$，故 $u$ 将每个 $\\varepsilon'(y)$\n送到 $\\varepsilon(y)$。由（\\hyperlink{para:2:8.8.4}{8.8.4}）\n对 $q'$ 的结论，必要性及 $u$ 为同构时 $q$ 的固有性都已得证。\n反之，设有上述开集间的同构。于是 $u$ 在两顶点的补集间也给出同构，\n且在底空间上双射。因为 $C'$ 整，$C$ 不可约，又因 $C$ 正规，故 $C$ 整。\n两个开集均非空，所以 $u$ 双有理。\n\n问题在 $Y$ 上局部。设 $Y=\\Spec A$ 非空，并写\n\\[\n C'=\\Spec S',\\qquad\n S'=\\bigoplus_{n\\geq0}\\Gamma(X,\\LL^{\\otimes n})\n   =\\Gamma(V,\\OO_V)\n\\]\n（\\hyperlink{para:2:8.8.6}{8.8.6}）。先找一个有限型 $A$-子代数\n$B\\subset S'$，使 $S'$ 在 $B$ 上为整。由于 $\\LL$ 为 $p$-丰沛的，\n且 $X$ 拟紧，可取有限个正次齐次截面 $s_i$，使它们的非零开集覆盖 $X$\n（\\hyperlink{para:2:4.6.3}{4.6.3}）。\\par\\Needspace{5\\baselineskip}\n取 $B=A[s_1,\\ldots,s_r]$。则\n\\[\n V\\longrightarrow X\\times_Y\\Spec B\\longrightarrow\\Spec B\n\\]\n中第一态射有限。确实，在 $\\LL$ 平凡且 $s_i$ 处处非零的仿射开集\n$\\Spec D\\subset X$ 上，$D\\otimes_A B\\to D[T]$ 的像包含\n$D[T^{d_i}]$，其中 $d_i=\\deg s_i>0$。\n第二态射是 $p$ 的基变换，故复合固有。它还占优，因为\n$B\\to\\Gamma(V,\\OO_V)$ 单射。这里 $X$ 在仿射底上分离且整，\n故 $V$ 是整概形，$\\Spec B$ 也是整概形。\n于是（\\hyperlink{para:2:7.3.11}{7.3.11}）给出所需的整性。\n\n对 $C'$ 中任一点，取其像的仿射开邻域 $\\Spec R\\subset C$，\n再取此点的基本开邻域 $D(t)\\subset C'$ 使其映入 $\\Spec R$。\n在公共函数域 $K$ 中有\n\\[\n R\\ \\subset\\ H=R[B,t,t^{-1}]\\ \\subset\\ S'[1/t]\\ \\subset\\ K .\n\\]\n中间的 $H$ 为有限型 $R$-代数，因为 $u$ 是 $Y$-态射。\n又 $S'[1/t]$ 在 $H$ 上为整，故\n$D(t)\\to\\Spec H$ 满射（见（\\hyperlink{para:2:6.1.10}{6.1.10}）的证明）。\n因此 $u$ 的单射性表明 $\\Spec H\\to\\Spec R$ 的每条纤维至多有一个点。\n此态射为有限型，故拟有限（\\hyperlink{para:2:6.2.2}{6.2.2}、\n\\hyperlink{para:2:6.2.3}{6.2.3}）。它分离且双有理，靶又整且正规，\n由（IV，\\hyperlink{new:IV-8:8.12.10}{8.12.10}）知为开浸入。\n从而 $H$ 在 $K$ 中整闭，遂有 $H=S'[1/t]$。\n故 $u$ 在每个这样的开集上都是开浸入。因 $u$ 双射，这些局部逆粘成逆态射。\n\n条件中须写明整个补集。取 $X=Y=\\Spec k$，$\\LL=\\OO_X$，\n$C=\\mathbb P^1_k$，$\\varepsilon$ 为原点，$q$ 为标准开浸入\n$\\mathbb A^1_k\\to\\mathbb P^1_k$。去掉零截面后的像避开原点，\n却漏掉无穷远点，$u$ 也就不是同构。\\hfill$\\square$\n\\par\\smallskip\n% end r1250\n\n\\egastatement{8.11.8}{注记}"
+      ]
+    ]
+  }
+]
