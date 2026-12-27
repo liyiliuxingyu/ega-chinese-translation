@@ -5310,3 +5310,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1318 射影标架的指标和截面
 
 单排用 `python review/editions/build.py r1318`。[对照记录和数学复核](R1318.md)。
+
+## R1319 有理参数的选取和有限平展换底
+
+单排用 `python review/editions/build.py r1319`。[对照记录和数学复核](R1319.md)。
