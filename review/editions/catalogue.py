@@ -82,6 +82,8 @@ def main():
     parser.add_argument('--csv', type=Path, help='Export to a new CSV file')
     args = parser.parse_args()
     items = records(HERE)
+    from check_ihes import check_notes, inventory
+    check_notes(items, inventory())
     md = index(items)
     path = HERE / 'INDEX.md'
     if args.write:
