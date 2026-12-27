@@ -195,5 +195,28 @@
         "\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{译者补例（行列式看不出的粘合障碍，待外审）。}\n即使 $Q=E^\\vee$，商层的截面也未必能用一个整体自同构表示。事实上，若秩为 $r$，\n局部的满同态已是同构，取行列式只给出 $M^{\\otimes r}\\simeq\\OO_S$。下面取 $r=2$。\n\n在特征不为二的域 $k$ 上，令 $S\\subset\\PP^2_k$ 为直线 $C\\colon z=0$ 与圆锥曲线 $D\\colon xy=z^2$ 的并。\n两者的概形论交为两个不同的有理点 $a=[1:0:0]$、$b=[0:1:0]$。\n在 $\\OO_C\\oplus\\OO_D$ 中取子模 $M$，局部截面为满足下列条件的函数对（只在开集包含相应点时要求）\n\\[\n             u(a)=v(a),\\qquad u(b)=-v(b).\n\\]\n在 $S-\\{b\\}$ 上取基 $(1,1)$，在 $S-\\{a\\}$ 上取基 $(1,-1)$。\n这是因为 $\\OO_S$ 恰由在交上取值相同的函数对组成。逐项相乘给出 $M^{\\otimes2}\\simeq\\OO_S$。\n两条曲线上的整体函数都是常数，故 $M$ 无非零整体截面，特别地 $M\\not\\simeq\\OO_S$。\n\n置 $E^\\vee=\\OO_S\\oplus M$，取 $X=\\PP_S(E)$、$L=\\OO_X(1)$。由射影丛的一次部分及投影公式可取 $Q=E^\\vee$。\n利用上述平方的平凡化，交换两个直和项给出同构\n\\[\n          Q=\\OO_S\\oplus M \\ \\xrightarrow{\\ \\sim\\ }\\ M\\oplus\\OO_S\n                      \\simeq E^\\vee\\otimes M .\n\\]\n用两组局部基表示，矩阵均交换两个坐标。在交上两代表只差符号，因而确定参数射影丛上的同一个对合。\n若这个对合由一个整体线性自同构给出，局部比较时二者必差一个单位。实际上其商诱导恒等射影变换，\n分别固定两个坐标商和坐标之和的商，就知它是标量。于是商层的这个截面有整体代表，迫使 $M$ 平凡，矛盾。\n本例中局部矩阵的行列式却全是 $-1$。\\hfill\\textit{（补例完）}"
       ]
     ]
+  },
+  {
+    "anchor": "IHÉS 本反求 $L$ 的式子打作",
+    "length": 101,
+    "source": "393fffdfda24ec39cc65211c016b7d28eb9e2f116a42604911dfab072698a2a3",
+    "target": "00be38dd0dfaf6a26e06fce422a3c66a905f0bef919008afe5ab061338d0889b",
+    "edits": [
+      [
+        22,
+        25,
+        "\\operatorname{pr}"
+      ],
+      [
+        48,
+        51,
+        "\\operatorname{pr}"
+      ],
+      [
+        90,
+        93,
+        "\\operatorname{pr}"
+      ]
+    ]
   }
 ]
