@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 2.3\n\\p",
+    "length": 34,
+    "source": "b2a0b7875e47f516f8af36c8a4975a1ad6b7843f00f9318d87f295428d3aed96",
+    "target": "a1200454a9cb93d3c30ee2bb4a42a25308b052c679bfccbee693f453dd4d8368",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.3 1364\n\\par\\medskip\\Needspace{12\\baselineskip}\n\\noindent\\hypertarget{ih:res:3}{}\\textbf{〔第 3 面〕}\\transnote{IHÉS 档案第 2.3 件，第 3 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。本件译文依馆方所列 BY NC NA 条件署名、非商业使用并以相同条件分享。}\n计算多次数。在 $P\\times\\Phi$ 中，作下列各项的积\n\\[\n X\\times\\Phi,\\quad V_1,\\ldots,V_{n+1},\\quad\n \\Phi_{\\nu_1}\\times\\cdots\\times H_i\\times\\cdots\\times\\Phi_{\\nu_{n+1}}\n\\]\n在 $P\\times\\Phi_{\\nu_1}\\times\\cdots\\times\\Phi_{\\nu_{n+1}}$ 中……\\transnote{手稿两次写所在的空间，第二次写在式下。最后一项开头未重复 $P$。$H_i$ 处墨迹浓重，字下有小笔，未说明维数和重数。}\n\n关于有界族的引理（周）……\\transnote{周的名字由插号引到“引理”之后。末词可见高起的横划，试读作 \\emph{limitées}，也可能是 \\emph{limites}（极限族）。此处只有提示语，未见引理的陈述。余幅为背面透字。}\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（待外审）。从周氏除子的支集恢复底集合。}\n沿用上面的记号，在代数闭域上取 $P$ 中一点 $x$。记 $\\Phi_x\\subset\\Phi$ 为各型都在 $x$ 消失的参数组所成的积。记 $|R|$ 为公共零点关联族在 $\\Phi$ 中的像。则\n\\[\n                  x\\in|X|\\ \\Longleftrightarrow\\\n                  \\Phi_x\\subset |R|.\n\\]\n正向由定义即得。若 $x\\notin |X|$，让 $y$ 遍历 $X$，在 $\\Phi_x$ 中再要求各型都在 $y$ 消失。因正次数的完全线性系分离 $x$ 和 $y$，每个因子都再少一维，或变为空集。故这样的 $(y,\\text{参数组})$ 所成的族若非空，维数至多为\n\\[\n                 n+\\dim\\Phi_x-(n+1)=\\dim\\Phi_x-1.\n\\]\n其像不可能覆盖 $\\Phi_x$，即得逆向。取各个几何点便能判定支集，不能判定幂零结构。例如射影直线上一点和该点的二重加厚给出的参数支集相同。\n\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补算（待外审）。各组系数的次数。}\n再设 $X$ 整，令 $R$ 为概形论像。前面已验 $\\Sigma\\to R$ 一般非分歧，且一般的几何纤维只有一点。故函数域扩张有限可分且次数为一。在循环上，投影 $\\pi\\colon P\\times\\Phi\\to\\Phi$ 满足 $\\pi_*[\\Sigma]=[R]$。\n\n以 $h$ 和 $h_i$ 分别记 $P$ 和第 $i$ 个参数空间的超平面类，也用同一字母记其拉回。第 $i$ 个万有方程对点坐标为 $\\nu_i$ 次，对第 $i$ 组系数为一次。每加一个方程，都是在尚未使用的因子上截取一个相对超平面，局部换基后即令一个坐标为零。因此逐次相交给出\n\\[\n [\\Sigma]=[X\\times\\Phi]\\cdot\n            \\prod_{j=1}^{n+1}(\\nu_j h+h_j).\n\\]\n推出去时，$h$ 的指数小于 $n$ 的项仍有正维的纤维，指数大于 $n$ 的项在 $X$ 上为零。指数等于 $n$ 时，$X$ 上的交数为 $\\deg X$。所以\n\\[\n [R]=\\sum_{i=1}^{n+1}\n          \\left(\\deg X\\prod_{j\\ne i}\\nu_j\\right) h_i,\\qquad\n \\deg_i R=\\deg X\\prod_{j\\ne i}\\nu_j .\n\\]\n若用交数读出第 $i$ 项，就要再乘\n$h_i^{N_i-1}\\prod_{j\\ne i}h_j^{N_j}$，即在第 $i$ 个因子取一般直线，在其余因子各取一般点。故不宜把手稿中的一项不加说明地当作只乘一次超平面类。各 $\\nu_j$ 都为一时，各项都是 $\\deg X$。若次数不同，每个因子可各用相应次数的韦罗内塞嵌入把型写成线性式，但一般并非对 $X$ 作同一个嵌入。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者辨析（待外审）。上一面划掉的闭性。}\n若只让 $X$ 遍历整子簇，末句不能直接成立。在射影平面中取二次曲线\n\\[\n                   AB-tC^2=0\n\\]\n并取两组一次型。两条直线的系数向量的叉积记为 $(a,b,c)$。相异时它给出交点，相同时它为零，而直线总与二次曲线相交。因此公共点条件恰为 $ab-tc^2=0$。当 $t\\ne0$ 时曲线光滑且整，此式对两组系数均为二次，由上面的多次数及像的整性可知就是周氏方程，差一个非零常数。把 $t$ 置零，所得非零式 $ab$ 对应两条不同直线的并。按刚证的支集恢复法，它不能来自整曲线。这给出上述参数空间中的一个极限，说明陈述闭性时须说明准许哪些退化。这里不据退文代拟周的引理。\n% end ihes-2.3 1364\n"
+      ]
+    ]
+  }
+]
