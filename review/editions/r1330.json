@@ -1,0 +1,108 @@
+[
+  {
+    "anchor": "首面日期手书。",
+    "length": 7,
+    "source": "5a6f31bc1fa2e67227127f3e1f8d5d972337931798a71dc185728c5a92cfb745",
+    "target": "0e3d14ca395020a9b70ed17fbc9e8540d669138c348902ec1bc0fa9449d5f047",
+    "edits": [
+      [
+        7,
+        7,
+        "法稿称呼作 \\emph{Dieudonné}，英合订本信题与称呼均作 \\emph{Diéudonne}，尖音符由末尾移到第一个字母 $e$ 上。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\item[23.] 格拉斯曼概形。",
+    "length": 18,
+    "source": "ea1c68ef6b14dd3ea0e5ca0652ecd59973faf9c3beaaa38b14e1b8d081b3a7c9",
+    "target": "a41f9c8029785fc79b174942024af76e24b6ee169a703c19deda713fbda85d45",
+    "edits": [
+      [
+        18,
+        18,
+        "\\nobreak\\cmt{V28-086-23}{两种法稿影印此处均作 \\emph{Grassmaniennes}，即元音 $a$ 后只打了一个 $n$。英本用大写，作 \\emph{GRASSMANIANS}。}"
+      ]
+    ]
+  },
+  {
+    "anchor": "英本亦为三次方。无穷小扩张在此为第 27 节，",
+    "length": 25,
+    "source": "ec4025f0973cee848b6b6eb7649b7491f6fd2c37ea75868d1630ede541f0a668",
+    "target": "25c09c8118bd11e169aee9c5fb799390948dad4508730513072e6ff90b636ce6",
+    "edits": [
+      [
+        0,
+        0,
+        "这个等式是手写的，"
+      ]
+    ]
+  },
+  {
+    "anchor": "）证明中三处改作第 26 节（馆稿第",
+    "length": 18,
+    "source": "a39b3a2f770179e9697ccbbcbb490cbff3e48d797826a9ffdad5805bdb0d7af5",
+    "target": "17cc191138372b2c3c73e74ef1bdb002bbf1c8067133552a0aa30b2b7e0bf005",
+    "edits": [
+      [
+        6,
+        6,
+        "由第 23 节"
+      ]
+    ]
+  },
+  {
+    "anchor": "英合订本注 84。原稿从这里到末尾问候语之前都",
+    "length": 27,
+    "source": "e35c992b9dd76100cb4b7f12cb5f477abfd10635f28a4d0bfde0eaf8ea13044e",
+    "target": "3b4048db4bb7424ef55ff54850a037ad02a054c73dc6c599afb179f2735f1272",
+    "edits": [
+      [
+        15,
+        20,
+        "“祝好”"
+      ],
+      [
+        27,
+        27,
+        "〔英译者〕"
+      ]
+    ]
+  },
+  {
+    "anchor": "末句的 \\emph{qui revient} ",
+    "length": 31,
+    "source": "ff9a511963fb08133c01ea302fe10d42012e6b9bcc917e99f0818d2f98cfe9c8",
+    "target": "90e462e6345c49364b4052278a69a987493b3b7d712fac3dd24a0955a5693751",
+    "edits": [
+      [
+        0,
+        0,
+        "在“全体”之后标“法文”，将"
+      ],
+      [
+        23,
+        24,
+        ""
+      ],
+      [
+        31,
+        31,
+        "英本末行保留法文问候，省去介词的重音，括号内另附英译。"
+      ]
+    ]
+  },
+  {
+    "anchor": "而它们全都包含于 $U_\\mu$ 中。\n\\hf",
+    "length": 47,
+    "source": "d0a95513c844f3546f589a2ebe7696a466474f1f1be8dbb8529daa319dd36de9",
+    "target": "4bdfa5db924747614d040adefa8a4f2bf4f767b5ef7a93e0ffd3b8841105ee16",
+    "edits": [
+      [
+        47,
+        47,
+        "\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{译者补证（从逐纤维可构造到开，待外审）。}\n在上述假设下，$C_\\lambda$ 在 $Z_\\lambda$ 中开，当且仅当它在每条纤维的闭集内都局部可构造。\n必要性由纤维局部诺特即得。反过来，固定 $x\\in C_\\lambda$，记所在纤维的底域为 $k$。\n在该纤维中取 $x$ 的有限型仿射开邻域 $W$，记纤维上的模在此处的限制为 $M$。\n\n对第二投影 $W\\times_k W\\to W$、第一投影拉回的 $M$ 和对角线用\n（IV，\\hyperlink{new:IV-19:19.9.6}{19.9.6}）。\n这里对角线闭，所用的模由域上换底得到，故对第二因子平坦。\n对角线在 $w$ 处的纤维是 $W_{k(w)}$ 的一个有理点 $\\delta_w$。\n于是使拉回模在 $\\delta_w$ 处的纤维深度至少为 $n+1$ 的 $w$ 构成开集 $V\\subseteq W$。\n因扩域平坦，$x$ 处的正则序列拉回后仍正则，故 $x\\in V$，零茎的情形亦然。\n对 $W$ 的闭点 $w$，扩域 $k(w)/k$ 有限，$w$ 的逆像零维，\n故由（IV，\\hyperlink{new:IV-19:19.9.5}{19.9.5}）用于闭集 $\\{w\\}$，拉回前后的逐点深度相同。\n\n由此，$V\\cap Z_\\lambda$ 中一切在 $W$ 中闭的点都属于 $C_\\lambda$。\n若差集非空，则由假设，它在这个有限型仿射开片中局部可构造，\n必含有一个在 $W$ 中闭的点。事实上可先取非空局部闭子集，再用域上有限型代数的零点定理。\n这就得出矛盾。因此 $x$ 在同一纤维的闭集中的所有一般化点都属于 $C_\\lambda$。\n故 $C_\\lambda=U_\\lambda$，充分性得证。\\hfill\\mbox{\\textit{（补证完）}}\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{译者补证（逐点等式在哪一级成立，待外审）。}\n在（IV，\\hyperlink{new:IV-19:19.9.8}{19.9.8}）证明的仿射模型中，\n若先固定极限中的一点 $x$，则对一切充分大的 $\\lambda$，\n该点处的纤维深度确与其投影处的纤维深度相等。\n\n设 $s$ 是 $x$ 的像，$s_\\lambda$ 是 $s$ 的投影。\n$k(s)$ 是各 $k(s_\\lambda)$ 的并，因为剩余域中每一个分式的分子分母都来自某一级。\n在 $s$ 上的纤维环 $B_s$ 中，定义 $x$ 的素理想 $\\mathfrak p$ 有限生成。\n这些生成元的系数全可取自同一级的剩余域。\n于是从这一级起，$\\mathfrak p$ 就是它在相应纤维环中的收缩 $\\mathfrak p_\\lambda$ 的扩张。\n相应的平坦局部同态的闭纤维因而是域，其深度为零。\n由平坦局部同态的深度公式（IV，\\hyperlink{new:IV-6:6.3.1}{6.3.1}）即得等式。\n零茎的情形可由忠实平坦性直接看出。\n\n一般不能同时对所有点选定这一级。取 $K=\\mathbf Q(t_1,t_2,\\ldots)$，诸 $t_i$ 代数独立，\n取 $K$ 上的仿射空间，坐标为 $T,U_1,\\ldots,U_b$，$b=1$ 或 $2$，\n闭集由全部 $U_i=0$ 给出，模为结构层。闭集上各点处的深度都至少为 $b$。\n在任一有限型 $\\mathbf Q$-子代数所给的阶段，取在其分式域上超越的一个 $t_j$。\n闭集中 $T=t_j$ 的有理点投到相应纤维中这条直线的泛点。\n两处的局部环都正则，深度分别为 $b+1$ 与 $b$。\n故即使满足刊本所要求的整个闭集上的下界，逐点等式仍不能同时成立。\n\\hfill\\mbox{\\textit{（补证完）}}"
+      ]
+    ]
+  }
+]
