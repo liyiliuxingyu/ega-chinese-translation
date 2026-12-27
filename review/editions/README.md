@@ -5182,3 +5182,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1286 可逆模的次数和射影丛态射的次数
 
 单排用 `python review/editions/build.py r1286`。[对照记录和数学复核](R1286.md)。
+
+## R1287 两种 Grassmann 维数差与“通过指定点”的条件
+
+单排用 `python review/editions/build.py r1287`。[对照记录和数学复核](R1287.md)。
