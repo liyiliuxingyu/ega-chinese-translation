@@ -5342,3 +5342,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1326 线性系的成员和基准除子
 
 单排用 `python review/editions/build.py r1326`。[对照记录和数学复核](R1326.md)。
+
+## R1327 局部拟截面与有限平展多截面
+
+单排用 `python review/editions/build.py r1327`。[对照记录和数学复核](R1327.md)。
