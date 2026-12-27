@@ -5222,3 +5222,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1296 除子族的固定点与划去的旧引言
 
 单排用 `python review/editions/build.py r1296`。[对照记录和数学复核](R1296.md)。
+
+## R1297 第四章第一分册　Chevalley 正像定理与滤过极限
+
+单排用 `python review/editions/build.py r1297`。[对照记录和数学复核](R1297.md)。
