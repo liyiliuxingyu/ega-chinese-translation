@@ -91,6 +91,8 @@ def check(stage, initial, raw, release=None):
     # R1208 是线丛补例的交换图，R1286 是射影丛之间态射的手添三角形。
     # R1348 另稿命题 5 的页边手补有两个相接的笛卡尔方块，合成一图。
     diagrams = 5 + sum(name in changes for name in ('r1208', 'r1286', 'r1348'))
+    if 'r1352' in changes:
+        diagrams += 3  # 第 2.2 件的结构态射图、原图 D 与补正图。
     for env, count in [('tikzcd', diagrams), ('tikzpicture', 1)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
