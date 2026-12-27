@@ -97,6 +97,8 @@ def check(stage, initial, raw, release=None):
         diagrams += 2  # 第 2.2 件的图 D′ 及补正图。
     if 'r1362' in changes:
         diagrams += 1  # 第 2.3 件第 2 面及校记。
+    if 'r1366' in changes:
+        diagrams += 3  # 第 2.3 件第 4 面及校记。
     for env, count in [('tikzcd', diagrams), ('tikzpicture', 1)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
