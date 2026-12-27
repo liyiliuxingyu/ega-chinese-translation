@@ -1,0 +1,100 @@
+[
+  {
+    "anchor": "“2 b）”为删稿原编号。“一个族”改为“一个",
+    "length": 28,
+    "source": "8381694db82b532179a8db0e745a08aa11a46ea76820cd06b537ada66df2f0d0",
+    "target": "7de178ae42f5adab1a70e3b7201db5f578dd4829c67e7010a88ec8c1613b5783",
+    "edits": [
+      [
+        7,
+        11,
+        "旧"
+      ],
+      [
+        12,
+        12,
+        "。首行的 \\emph{myennant} 漏了 $o$，依 \\emph{moyennant}（加上）译"
+      ],
+      [
+        28,
+        28,
+        "括号中的附加条件在三份法稿中都打在行间。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 25 号稿第 123 面恢复了第一处行末的",
+    "length": 36,
+    "source": "1c91fb1dea0ee38c5afc824e8274c7a3211bd1c170375b645342cda90eb60293",
+    "target": "50bacb6653f73f33afb11aef62629f19658319667fef9da6bd961798201374e3",
+    "edits": [
+      [
+        14,
+        17,
+        "及 IHÉS 本第 27 面可见"
+      ]
+    ]
+  },
+  {
+    "anchor": "打字原作“无非是”，改作“典范同构于”。",
+    "length": 20,
+    "source": "72550325681a801aa0e571350645f3925015b788b494577295b02ba9ebc1443c",
+    "target": "1501d0ea7c57c6cd54f6537b5f3e6bbf972ed04006d7af9c9f518da355413c00",
+    "edits": [
+      [
+        0,
+        2,
+        ""
+      ],
+      [
+        10,
+        12,
+        "分别退去 \\emph{n'} 和 \\emph{autre que}，留下“是”，在它与“限制”之间从行间插入"
+      ]
+    ]
+  },
+  {
+    "anchor": "虽仍缺直像号，足以核定先要消去一个扭转。",
+    "length": 20,
+    "source": "996e64da330a39e3271072843bca6ae2c215b795679880a6167561c8d69f4102",
+    "target": "d020aadd10d0015657245d6578707c0d17deef731df85d6bd82e2babf6de34c4",
+    "edits": [
+      [
+        20,
+        20,
+        "第 25 号稿第 124 面和旧影本\\hyperlink{leaf:VL:F:137}{第 137 页}在等号上添曲笔，在下标 $1$ 右侧都补出了直像的星号。"
+      ]
+    ]
+  },
+  {
+    "anchor": "若改用有理映射的最大定义域 $X$，所对应的无",
+    "length": 71,
+    "source": "cc2b8ce6d16edea043d7494f11225a62cc81d1f654066ccdf1424cffc0a72c11",
+    "target": "7dbdc5891bc56c7f892c2044526fd73aefe29642b9f6ca5155d93a009b304510",
+    "edits": [
+      [
+        71,
+        71,
+        "\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{译者补证（基理想与图像闭包，待外审）。}\n仍记 $g\\colon X\\to S$，$P=\\PP_S(E)$。由给定的除子族恢复 $\\LL$ 后，\n把典范截面按（\\hyperlink{new:V-L:4.1}{4.1}）写成同态\n$v\\colon g^*E\\to\\LL$。令\n\\[\n I=\\operatorname{Im}(g^*E\\otimes\\LL^{-1}\\longrightarrow\\OO_X).\n\\]\n局部取基，若 $v$ 的各分量为 $a_i$，则族的方程为 $\\sum_i a_iT_i=0$。\n一个点是固定点，恰当这些系数在其剩余域中全为零。\n故 $V(I)$ 的底集就是 $Z$，理想 $I$ 还记录了单从点集看不出的信息。\n\n在沿 $I$ 的爆破 $\\pi\\colon B\\to X$ 上，有可逆商\n\\[\n (g\\pi)^*E\\twoheadrightarrow \\pi^*\\LL\\otimes I\\OO_B .\n\\]\n它给出延拓 $f$ 的态射 $h\\colon B\\to P$，\n因而 $h^*\\OO_P(1)\\simeq\\pi^*\\LL\\otimes I\\OO_B$。\n事实上，在仿射开集 $\\operatorname{Spec}A$ 上，爆破的第 $i$ 张图的环是\n$A[a_j/a_i]_j\\subset A[1/a_i]$，这里取 $A$ 的像。\n扩张理想由非零因子 $a_i$ 生成，商的坐标为 $a_j/a_i$，其中第 $i$ 个为一。\n这张图闭浸入 $X\\times_S P$ 的相应坐标图，它在 $a_i$ 可逆处恰为 $f$ 的图像。\n由上面的环嵌入，该开集概形稠密，故 $B$ 正是图像的概形闭包。\n\n在上例中 $I=\\OO_X(-m[a])$ 已可逆，爆破就是 $X$。\n消去固定部分后得到的商是 $\\OO_X(m+1)\\otimes I\\simeq\\OO_X(1)$，不再随 $m$ 改变。\n\\hfill\\textit{（补证完）}"
+      ]
+    ]
+  },
+  {
+    "anchor": "比较号的位置有横划，未见清楚的折笔，按上文应为",
+    "length": 28,
+    "source": "798b8004c9e873daa6887b95777e8e1575e83b16ec8fd9867384362a3c2eae1f",
+    "target": "2a237ad65f34766a68016b15e710bc2a6424a08fb210b8721e9d6b0a4fa4029b",
+    "edits": [
+      [
+        0,
+        0,
+        "第 25 号稿和旧影本中"
+      ],
+      [
+        17,
+        18,
+        "。IHÉS 本在右括号和 $2$ 之间留白。"
+      ]
+    ]
+  }
+]
