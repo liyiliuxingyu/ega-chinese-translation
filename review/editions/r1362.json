@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 2.3\n\\p",
+    "length": 34,
+    "source": "b2a0b7875e47f516f8af36c8a4975a1ad6b7843f00f9318d87f295428d3aed96",
+    "target": "985a70f239407670406b2762aa3ef6df82d0373b6bbb634966d30c19fe5f6cee",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.3 1362\n\\par\\medskip\\Needspace{12\\baselineskip}\n\\noindent\\hypertarget{ih:res:2}{}\\textbf{〔第 2 面〕结式。}\\transnote{IHÉS 档案第 2.3 件，第 2 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。本件译文依馆方所列 BY NC NA 条件署名、非商业使用并以相同条件分享。}\n\\[\n\\begin{tikzcd}[row sep=1.6em,column sep=1.65em]\n X\\subset\\PP(E)=P\\arrow[d]\\arrow[r,dash]\n  &X\\times\\Phi\\subset P\\times\\Phi\\arrow[d]\\\\\n S\\arrow[r,dash]&\n \\Phi_{\\nu_1}(E)\\times\\cdots\\times\\Phi_{\\nu_{n+1}}(E)=\\Phi\n\\end{tikzcd}\n\\]\n\\[\n       \\dim X=n,\\qquad\n       \\Phi_\\nu(E)=\\PP\\bigl((\\Sym^\\nu(E))^\\vee\\bigr).\n\\]\n\\noindent\\textit{〔图右〕}\\transnote{题字在右上，左方和下方有线。原图两条横线未明示方向，右上角的 $X\\times\\Phi$ 以淡笔写在行间，左下只见“维数 $n$”及交叉笔画。下标与幂的字形近 $\\nu$，和 $V_i$ 有别。图右的交在 $P\\times\\Phi$ 内取，$X$ 及各万有超曲面均须拉回。}\n$V_1,\\ldots,V_{n+1}$。\n\\[\n       X\\cap V_1\\cap\\cdots\\cap V_{n+1}=\\Sigma .\n\\]\n$X$ 上的多重射影丛。\n\\[\n       \\dim\\Sigma=\\dim\\Phi-1 .\n\\]\n\n为简便起见，可以假定 $\\nu_1=\\cdots=\\nu_{n+1}=1$〔……实际上并不减损一般性……〕。\\transnote{方括号内起首数笔待辨，末尾有一引线指向圈内小字，似为“是！”。这是提议作的简化。固定 $X$ 的原嵌入时，更改次数会改变参数空间和多次数。}\n\n\\[\n       \\Sigma\\longrightarrow\\Phi\n       \\qquad\\text{像是一个除子。}\n\\]\n若 $X$ 一般地光滑，则 $\\Sigma\\to\\Phi$ 在每个纤维上一般地非分歧。\\transnote{两个箭头分列两行。第二行在“每个”及“非分歧”附近有改字。修饰光滑的缩写以小圈引入。“每个纤维”按图中底 $S$ 的纤维读。}\n\n若 $X$ 几何整，则 $R$ 为一个几何整的除子。\\transnote{$R$ 在此处未另下定义。末一形容词下面有退字，依上行改字读作“整”。}\n\n周。知道除子 $\\Chow(X)$，甚至只知道 $\\Chow(X)$ 的底集合，就可以恢复 $X$ 的\\emph{底集合}（这里 $X$ 纯为 $n$ 维）。\\transnote{括号里的一句另有长框，引到第一次写 $X$ 的地方。除子名之前及“只”之前各有一团划字。句后圈去一整行，续行也已划掉，只能辨出若干笔画，疑及“族”。}\n\n\\par\\smallskip\\noindent\\textit{〔页末画叉的四行，试读〕}\n若 $X$ 的次数给定，则 $\\Chow_{\\nu}(X)$ 的多次数是确定的，当 $X$ 在次数为……的〔对象〕中变动时，诸 $\\Chow_{\\nu}(X)$ 遍历一个扎里斯基意义下的闭集……\\transnote{“次数”下有线，两个下标下也有短横。斜线穿过次数的限定和句末表示闭集的词，原稿末有省略号。此段是退文。}\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{译者补证（像的维数和一般点，待外审）。}\n只检验逐个几何纤维上的断言。设 $X$ 是代数闭域上射影空间 $P$ 的非空纯 $n$ 维闭子概形，$\\dim P\\ge1$，每个 $\\nu_i>0$，且取所有次数为 $\\nu_i$ 的型。置 $N_i=\\dim\\Phi_{\\nu_i}(E)$，$N=\\sum_iN_i$。在 $X$ 上，由于取值映射\n\\[\n (\\Sym^{\\nu_i}E)_X\\longrightarrow\\OO_X(\\nu_i)\n\\]\n满射，其核 $K_i$ 局部自由，秩为 $N_i$。通过指定点的型构成 $\\PP_X(K_i^\\vee)$。所以 $\\Sigma$ 是这些射影丛在 $X$ 上的积，纯维数为 $n+\\sum_i(N_i-1)=N-1$。\n\n在两个不同几何点处，取值给每个型加上两个独立的线性条件。事实上取通过其中一点而不通过另一点的线性型，再取 $\\nu_i$ 次幂即可。因此带两个不同公共点的关联族维数至多为\n\\[\n              2n+\\sum_i(N_i-2)=N-2 .\n\\]\n若某项参数空间在加上两个条件后为空，则双点关联族也空。忘掉第二个点，像的闭包在 $\\Sigma$ 的每个不可约分支中都是真闭子集。故 $\\Sigma$ 的每个分支到其像一般地只有一个几何点，特别是一般拟有限。投影是固有的，像为闭集，纯余维一。赋予约化结构便是光滑参数空间上的有效除子。对带幂零元的 $X$，此论证本身不规定应保留的重数。\n\n若 $X$ 一般地光滑，取其光滑点 $x$，通过 $x$ 的型在 $x$ 的一次项可任意指定。只须用线性型乘一个在 $x$ 非零的线性型的 $\\nu_i-1$ 次幂。在 $n+1$ 个型中可使 $n$ 个的一次项在 $X$ 上线性无关。此为开条件，且此时投影的相对余切空间为零。这就给出每个分支上的一般非分歧性。若 $X$ 几何整，则关联族几何整，其概形论像也几何整，因为取像与域扩张交换，且整概形的概形论像仍整。故在此解释下得到原稿关于 $R$ 的断言。\n% end ihes-2.3 1362\n"
+      ]
+    ]
+  }
+]
