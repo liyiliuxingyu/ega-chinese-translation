@@ -93,6 +93,8 @@ def check(stage, initial, raw, release=None):
     diagrams = 5 + sum(name in changes for name in ('r1208', 'r1286', 'r1348'))
     if 'r1352' in changes:
         diagrams += 3  # 第 2.2 件的结构态射图、原图 D 与补正图。
+    if 'r1354' in changes:
+        diagrams += 2  # 第 2.2 件的图 D′ 及补正图。
     for env, count in [('tikzcd', diagrams), ('tikzpicture', 1)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
