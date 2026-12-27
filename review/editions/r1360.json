@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% END continuations/v28_deleted",
+    "length": 43,
+    "source": "ab95d7c3cf8c43ef4fb7e37a632b270bbdbd60be41d5eabea9ad95780b316fac",
+    "target": "be5ed5ac359b921ec46ea8d8f565c94e110c9d9939b575ce3df328dc2a7d8441",
+    "edits": [
+      [
+        0,
+        0,
+        "% Begin extra IHES 2.3\n\\clearpage\\begingroup\n\\def\\newscope{V-Res}\\def\\OO{\\mathcal O}\\def\\PP{\\mathbf P}\\def\\AAf{\\mathbf A}\\def\\Sym{\\operatorname{Sym}}\\def\\GL{\\operatorname{GL}}\\def\\Tr{\\operatorname{Tr}}\\def\\Res{\\operatorname{Res}}\\def\\Spec{\\operatorname{Spec}}\\def\\Chow{\\operatorname{Chow}}\\def\\codim{\\operatorname{codim}}\\def\\rk{\\operatorname{rang}}\n\\markboth{第五章补充资料}{结式与判别式}\n% begin ihes-2.3 1360\n\\hypertarget{ih:res:1}{}\\subsection*{24\\quad 结式与判别式}\n\\noindent\\textbf{〔第 1 面〕}\\transnote{IHÉS 档案第 2.3 件，手稿。标题及节号原有下划线。以下照各面原号编排，未见号数处仅以文件面次标记。背透的反字未当作本面手稿。\\hyperlink{leaf:VL:F:123}{射影丛篇}和\\hyperlink{leaf:VL:F:148}{1965 年的信}所列的同题计划分别作第 25 和第 26 节。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。本件译文依馆方所列 BY NC NA 条件署名、非商业使用并以相同条件分享。}\n\n\\par\\noindent\\textbf{24.1。}\n与射影空间的一个闭子概形相伴的周氏除子。\\transnote{“子概形”中间一字头涂去，24.3 同。按现存字样读作 \\emph{schéma}。Chow 在此按姓氏译为“周”。}\n\n（可以试着稍作公理化……）\n\n应用。周的〔疑为“判据”〕……〔族，后数语待辨〕。\\transnote{“应用”之后原有一字被横划，上面新字近 \\emph{critère}。Chow 之后行上行下相叠，行末似有表示维数的缩写。不能据此补出完整命题。}\n\n〔要用到一点相交理论，通过多次数的确定……〕\\transnote{“多”写在“次数”的上方，原稿在表示“通过”的词下画线。}\n\n\\par\\noindent\\textbf{24.2。}\n特殊情形。$r$ 个变元的型的结式。\\transnote{在“型”之前涂去短短一组笔画，未据惯例补定型的个数。“变元”另起一行。}\n\n\\par\\noindent\\textbf{〔行间〕}除子与型。\\transnote{本句写在 24.2 与 24.3 之间，有下划线，左端弯至下一行。}\n\n\\par\\noindent\\textbf{24.3。}\n相对于射影空间的一个光滑子概形的判别式。\n\n\\par\\noindent\\textbf{24.4。}\n一个型的判别式。\n\n\\par\\noindent\\textbf{24.5。}\n与结式的关系。\n\n\\par\\noindent\\textbf{24.6。}\n特殊情形。$r=2$（与有限局部自由代数的判别式的关系）以及 $n=2$（与二次型的行列式的关系）。\\transnote{第一括号的名词字势紧缩，按下接的“有限局部自由”试读为“代数”。这里先后是 $r$ 与 $n$，不把两个条件并作一个。}\n\n\\par\\medskip\\noindent\\textbf{译者校记。三处节号。}\n在\\hyperlink{leaf:VL:M25:110}{第 25 号稿第 110 面}起首，求多重射影丛上的有效相对除子是为第 25 节作准备。该面\\hyperlink{new:V-L:2.10}{推论 2.10}的参数丛用来记录给定多次数的一个方程。\\hyperlink{leaf:VL:M25:135}{同稿第 135 面}的信另把光滑型与普通二次奇点列为第 24 节，超平面截面列在第 25 节，结式与判别式列在第 26 节。这里的第 24 节有独立题头和六项提纲。从编号差异本身不能排定三者写作的先后。\n\n\\par\\medskip\\Needspace{19\\baselineskip}\\noindent\\textbf{译者补例（24.6 两种情形的交集，待外审）。}\n在任意交换环 $A$ 上取二元二次型 $X^2+bXY+cY^2$。它的零点子概形不遇 $Y=0$，故由自由秩二代数 $B=A[t]/(t^2+bt+c)$ 给出。用基 $1,t$，由 $t^2=-bt-c$ 可算出迹配对的矩阵及其行列式\n\\[\n \\begin{pmatrix}2&-b\\\\-b&b^2-2c\\end{pmatrix},\n \\qquad \\det=b^2-4c .\n\\]\n极化双线性型的矩阵则为\n\\[\n \\begin{pmatrix}2&b\\\\ b&2c\\end{pmatrix},\n \\qquad \\det=4c-b^2 .\n\\]\n两种行列式在此相差一个负号。再依次数 $2,1$ 对一元方程和它的导数作结式，则\n\\[\n \\Res(t^2+bt+c,2t+b)\n =\\begin{vmatrix}1&b&c\\\\2&b&0\\\\0&2&b\\end{vmatrix}\n =4c-b^2 .\n\\]\n此处按给定次数写出的行列式可以在整系数多项式环上先算，再代入任意 $A$，即使导数的首项系数变为零也按此约定。若 $2$ 非可逆元，不能把交叉项系数先除以 $2$。特别地，在特征二时，迹判别式仍是 $b^2$，与一元方程的导数为 $b$ 相合。本例仅作两项含义的检验。\n% end ihes-2.3 1360\n% End extra IHES 2.3\n\\par\\endgroup\n"
+      ]
+    ]
+  }
+]

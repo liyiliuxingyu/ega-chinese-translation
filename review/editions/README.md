@@ -5480,3 +5480,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1359 法稿第 39 页的两种正合列图
 
 单排用 `python review/editions/build.py r1359`。[对照记录和数学复核](R1359.md)。
+
+## R1360 结式与判别式的六项提纲
+
+单排用 `python review/editions/build.py r1360`。[对照记录和数学复核](R1360.md)。
