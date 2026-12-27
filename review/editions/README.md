@@ -5186,3 +5186,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1287 两种 Grassmann 维数差与“通过指定点”的条件
 
 单排用 `python review/editions/build.py r1287`。[对照记录和数学复核](R1287.md)。
+
+## R1288 一次态射、射影丛同构与群的旁注
+
+单排用 `python review/editions/build.py r1288`。[对照记录和数学复核](R1288.md)。

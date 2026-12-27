@@ -1,0 +1,218 @@
+[
+  {
+    "anchor": "两英译另列“或 $\\LL\\otimes\\MM$",
+    "length": 46,
+    "source": "559915437ce00fccf58bfc7820af93c1c662e99c8dcd8d9cff0c120cb9652749",
+    "target": "eb187f1902cf1b810ebf5a81734810db275926e95f56dd894fd1e3bb219468d5",
+    "edits": [
+      [
+        24,
+        25,
+        "。旧"
+      ],
+      [
+        26,
+        26,
+        "稿和第 25 号"
+      ],
+      [
+        46,
+        46,
+        "IHÉS 第 5 件第 9 面此式的首因子涂黑，行上另写 $E$，下文说到满射时也明作 $\\EE$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿中两个模的有限型局部自由性是手写的，$\\M",
+    "length": 37,
+    "source": "128375885ea7554d68e62667e8540cf0f0ff2671069b7e8f2383a94ceeb2f482",
+    "target": "89cbc4444e75b01feaf96271bb003ace14dd3c35b57ecbae3d6dc1e9ea2ad574",
+    "edits": [
+      [
+        0,
+        0,
+        "旧"
+      ],
+      [
+        1,
+        1,
+        "稿和第 25 号"
+      ],
+      [
+        37,
+        37,
+        "IHÉS 本只有后一插句，在 $g$ 的源与靶之间未见箭头。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿补写“当然还可以假定”一语。",
+    "length": 16,
+    "source": "7a627d19f6b5ebd099e2a954c7cd68b525a385267b2631e8a38ddb4d6c8cffed",
+    "target": "b5b75255e99f78b2b40d26806e5de6266a1764881ff9066cf54a2948ca503e16",
+    "edits": [
+      [
+        0,
+        0,
+        "三份"
+      ],
+      [
+        2,
+        2,
+        "在行间"
+      ],
+      [
+        16,
+        16,
+        "IHÉS 本“丰沛”下有横线，$g$ 的右上却没有星号。依另两稿及逆像的定义补出。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿补写 $S$，原字明确是“同构”，靶处旧稿",
+    "length": 33,
+    "source": "e47ab7fe4ab59f802970d4fe664484287b637d84bfb4e942519f13871e60baa1",
+    "target": "31d95db2f97608dbcaeafbb1277f46dca37a04aa09575ce914e6c60ea691f737",
+    "edits": [
+      [
+        0,
+        0,
+        "旧"
+      ],
+      [
+        2,
+        2,
+        "和第 25 号稿在“同构”前手"
+      ],
+      [
+        3,
+        4,
+        ""
+      ],
+      [
+        8,
+        18,
+        ""
+      ],
+      [
+        33,
+        33,
+        "IHÉS 本没有所补的 $S$，但靶处可辨 $P'$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿在本条末行的 $I$ 上也向右添了一道横笔",
+    "length": 24,
+    "source": "e3f628fa0932cf17ac6674612fe70ef478058a8bb82d9dc0a7144659401fdf67",
+    "target": "3f8abd3309dec871aabe866d2fed52a3547eeb42cdabd63fb9e3ea63748ece79",
+    "edits": [
+      [
+        24,
+        24,
+        "IHÉS 本第 10 面在（1.7）末句有星号，在本条末句却没有。按另两稿补星。事实上，在正秩处，两个线性自同构若相差标量 $\\lambda$，则 $\\lambda$ 的秩次幂是两个行列式之比，故 $\\lambda$ 必为单位。秩零处可取单位 $1$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\egas{1.9}{评注}",
+    "length": 14,
+    "source": "bf2f186dce6a2f590863cf0b837372ae7c5cd231d3f2807f0a915e751da244d6",
+    "target": "da680be6ca2bb817eb7896a09dabf4772d2fbae338b06f4efcc96e43615e83da",
+    "edits": [
+      [
+        0,
+        0,
+        "\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者辨正（推论 \\hyperlink{new:V-L:1.7}{1.7}、\\hyperlink{new:V-L:1.8}{1.8}，待外审）。}\n若只取总空间的同构，甚至局部的结论也会失效。\n例如令 $S=\\mathbf A^1_k$，取 $P=P'=\\mathbf P^1_S$。\n令 $g$ 在射影坐标上不动而在底上作平移 $t\\mapsto t+1$，这是总空间的同构。\n任何由底上模同构给出的态射都把零点上方的纤维映入零点上方的纤维，\n$g$ 却把它送到 $1$ 上方。这也说明下一条的自同构函子为何须带下标 $S$。\n\n即使两个自同构都在 $S$ 上，也不能只在所有几何纤维上比较它们。\n例如令 $A=k[\\epsilon]/(\\epsilon^2)$，在 $\\mathbf P^1_A$ 上取\n$[X:Y]\\mapsto[X+\\epsilon Y:Y]$。它在每一条几何纤维上都诱导恒等，\n在 $Y\\ne0$ 的仿射开集上却把坐标 $X/Y$ 变成 $X/Y+\\epsilon$。\n相应的幺幂矩阵不是标量矩阵。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\n\\noindent\\textbf{原文续。}\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "末行“绝对”下有双线。",
+    "length": 11,
+    "source": "a9dd98a3f7adea68b3e1bf7a9c4f34b80491adc2862e1ada984b2b74d0062632",
+    "target": "e570152b02d11259d469638f08535c97b975e8c574118d190fd5a09039afae8c",
+    "edits": [
+      [
+        0,
+        0,
+        "旧法稿和第 25 号稿"
+      ],
+      [
+        11,
+        11,
+        "IHÉS 本已有同一行间插式和“预”字，不见上述两个名称下的线和末行双线。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\par\\noindent\\textbf{作者页边旁注。}",
+    "length": 29,
+    "source": "caf28cdc20bc7bfe240db53dfccafbc2e146d154775d76ee531ef1c5c527a53a",
+    "target": "38a0f7b5edf130feb492d120923fa1f8d6456327c20897c23b98cf20354aa1a1",
+    "edits": [
+      [
+        21,
+        25,
+        "法稿手写"
+      ]
+    ]
+  },
+  {
+    "anchor": "两英译把此注分列在下一页，从射影丛公式起转录。",
+    "length": 23,
+    "source": "be4b08dd86ba841d7c86592346a3123496874fbdb87faa81f7b831aea37e813c",
+    "target": "17a2c1fbc5dc07efceab57a83617bc30eb009f085972e9f9f69f976f2f5009c0",
+    "edits": [
+      [
+        23,
+        23,
+        "IHÉS 本第 10 面既未圈出“很容易推出”，左边也没有这条旁注。另两份的旁注没有署名，笔者待考。"
+      ]
+    ]
+  },
+  {
+    "anchor": "确定同一个$P",
+    "length": 7,
+    "source": "5204d0bbb97ad28b2bcd7c20b86de6b5baafb8cc034d85b6cff8d803db037d27",
+    "target": "4bb1c7ae66c1781604f4066c72fa47de6ee8085dcdc6475983eff55f80fb3127",
+    "edits": [
+      [
+        5,
+        5,
+        " "
+      ]
+    ]
+  },
+  {
+    "anchor": "特别地，有以下推论。\n\n\\egas{1.8}{",
+    "length": 26,
+    "source": "2b00928659c531825a263ec0564ce89bbb568fd012bc92dbcb449580d551c10a",
+    "target": "52f5b4d628cf338356b4e5d2844f97a6b164f685dab17b5369c75fb09037dde0",
+    "edits": [
+      [
+        0,
+        0,
+        "\\par\\Needspace{8\\baselineskip}\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "两英译在 $g$ 后标难辨，法稿箭头上有同构号",
+    "length": 24,
+    "source": "15e73a88d2cdd95a63d7b4a8304a8f3b4a028651a664ff65106fc6676279fc93",
+    "target": "66201dd78bd1fa6f3a5bc43ec63ba3e16260f028ecef3944a4a5f3592ebb5740",
+    "edits": [
+      [
+        14,
+        14,
+        "旧"
+      ],
+      [
+        16,
+        16,
+        "和第 25 号稿的"
+      ]
+    ]
+  }
+]
