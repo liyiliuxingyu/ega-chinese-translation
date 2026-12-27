@@ -1,0 +1,120 @@
+[
+  {
+    "anchor": "法稿和两英本在此写作“$X$ 上”，按限制的方",
+    "length": 39,
+    "source": "34472e6063a047a59f57a9104b1d92852fdf3762522b75f440badb8ecff81a9c",
+    "target": "cbd034748c1d76d7f666dcb15b5d017a8d081e9ae26db0822ae3bc17c0a73732",
+    "edits": [
+      [
+        0,
+        0,
+        "三份"
+      ],
+      [
+        8,
+        8,
+        "均"
+      ],
+      [
+        34,
+        34,
+        "两英本在假设中把深度记号排成了 \\textit{proof}（证明），漏掉下标 $x$，又将副题的 3.2 分开排。IHÉS 第 5 件第 26 面题为“引理的推论”，无条号，$x$ 的下标位置清楚，深度的比较号未填。另两份法稿的"
+      ],
+      [
+        36,
+        36,
+        "与所引的引理号均为"
+      ]
+    ]
+  },
+  {
+    "anchor": "a）项号、有限型限定及秩的充要条件是行间打字。",
+    "length": 23,
+    "source": "0b126c2eaf55dcfaf6f01a009cc9783aec84dfa6123901ed5422c7d277b583f7",
+    "target": "345f04085a8920286e1791cf70184d285f7a4af8eb5db8869040a78e7d8e040f",
+    "edits": [
+      [
+        23,
+        23,
+        "IHÉS 本已有这三处增补，未添引线，直像的下标星号、限制号及箭头尚空着。"
+      ]
+    ]
+  },
+  {
+    "anchor": "一个局部自由模 $L$ 要……”的字样。",
+    "length": 20,
+    "source": "54c2bb9e7731e3372e04bb687dd8cee84060cd549ffa6ceac8a7dc6ec10b092a",
+    "target": "d74f1ba85ad26abd603ea97557706939eef1e7fe024b6dc8190c6dd7f207e07f",
+    "edits": [
+      [
+        20,
+        20,
+        "其后又退去 \\textit{on a}（有）。IHÉS 本的左栏没有节号。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿在数处划去了“Cartier”。",
+    "length": 18,
+    "source": "5b22651f6b563974051b59465b0d0a824e83bcd192a31a0ff0db48a9de9933ab",
+    "target": "b05a198a6e1f1717bae12ea236094d07bd505356fd2c67c87e44deb2f3a1500f",
+    "edits": [
+      [
+        0,
+        4,
+        "IHÉS 本三"
+      ],
+      [
+        5,
+        5,
+        "都保留“Cartier”，已有“这时它是唯一的”一句行间打字，未见闭包语。另两本"
+      ],
+      [
+        7,
+        8,
+        "这三处"
+      ]
+    ]
+  },
+  {
+    "anchor": "最后的等价条件是在延拓已经存在的情形下说的。",
+    "length": 22,
+    "source": "55f637c06ace44dacc8a6b77a8fe4715a65d601db1aa6f8b262a9a93242f8505",
+    "target": "0e835e87cde1607a7506bee60bbd046d1a9bc47799ae36c9ae690e9d2b9cb686",
+    "edits": [
+      [
+        0,
+        0,
+        "IHÉS 本"
+      ],
+      [
+        2,
+        2,
+        "一行"
+      ],
+      [
+        3,
+        3,
+        "充要条件在 $D$ 前缺连词 \\emph{que}，另两本补于行间。这一"
+      ],
+      [
+        22,
+        22,
+        "证明中 IHÉS 本退去三个字位，末尾以五点代引理号。"
+      ]
+    ]
+  },
+  {
+    "anchor": "在原点不满。这里算的是张量积到 $A$ 的像，",
+    "length": 59,
+    "source": "780ea3658bb41bbc405f0e638ecb27d4d8c17c575c85e8304e3b096db0b3d1db",
+    "target": "19113ef0a9df71d47ce1155af4676e2bcb8a4d4facf42019c6874801fe69c4be",
+    "edits": [
+      [
+        59,
+        59,
+        "\n\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补算（换底同态的核与余核，待外审）。}\n沿用上例的 $R,J,A$。记 $\\mathfrak m=(x,y,z)A$，$I=(x,y)A$。对 $n\\ge1$，置\n$L_n=\\widetilde{J^n}|_U$，其换底同态为\n\\[\n \\beta_n\\colon (i_*L_n)|_{X_0}\\longrightarrow(i_0)_*(L_n|_{U_0}).\n\\]\n下面证明它是单射，余核在顶点的长度恰为 $\\lfloor n^2/4\\rfloor$。\n\n先按 $J$ 的幂滤过。令 $X_1,Y_1$ 为 $x,y$ 的初形，则\n\\[\n \\operatorname{gr}_J R=k[t,z][X_1,Y_1]/(zX_1+tY_1).\n\\]\n事实上，商前多项式环中按 $x,y$ 的最低总次取初形与乘法相容，故主理想的初形理想由关系式的初形生成。\n所得环为整环，因为线性式本原且在分式域上不可约。\n于是乘 $z$ 和乘 $t$ 在 $R/J^n$ 的每个相继层上都单射，故在 $R/J^n$ 上也都单射。\n任一 $L_n$ 的截面在 $U$ 上视为正则函数，可唯一延拓到 $X$。所得元素在 $D(z)$ 上属于 $J^n$，\n由乘 $z$ 单射可知它已在 $J^n$ 中。因此 $i_*L_n=\\widetilde{J^n}$。\n又由乘 $t$ 单射得 $J^n\\cap tR=tJ^n$，所以 $J^n/tJ^n$ 确实同构于 $I^n$。\n\n由 $I^2=x\\mathfrak m$，对相应的 $r$ 有\n\\[\n I^{2r}=x^r\\mathfrak m^r,\\qquad I^{2r+1}=x^r\\mathfrak m^r I .\n\\]\n在 $U_0$ 上 $\\mathfrak m$ 给出单位理想。按前两例对结构层及 $\\widetilde I$ 的计算，\n$\\beta_{2r}$ 和 $\\beta_{2r+1}$ 分别由上述理想到 $x^r A$ 和 $x^r I$ 的包含给出。\n消去 $x^r$，余核分别对应于 $A/\\mathfrak m^r$ 和 $I/\\mathfrak m^r I$。\n\n取通常的分次。由唯一的表示 $a(x,z)+yb(x,z)$ 得 $\\dim_k A_d=2d+1$，\n再由 $A/I=k[z]$ 得 $\\dim_k I_d=2d$。因 $I$ 由一次元生成，两个长度分别为\n\\[\n \\sum_{d=0}^{r-1}(2d+1)=r^2,\\qquad\n \\sum_{d=1}^{r}2d=r(r+1).\n\\]\n这就证明了公式。特别地，$\\beta_1$ 是同构，然而 $i_*L_1$ 并不可逆，否则其限制 $\\widetilde I$ 也会可逆。\n因此单独这次换底相容不足以反推直像可逆。\\hfill\\textit{（补算完）}"
+      ]
+    ]
+  }
+]
