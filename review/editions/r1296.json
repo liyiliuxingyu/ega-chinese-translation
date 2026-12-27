@@ -1,0 +1,236 @@
+[
+  {
+    "anchor": "旧题上面左端有一处涂抹，横线接到“第 3、4 ",
+    "length": 29,
+    "source": "21cdd87283333f41c8067db6f54fc1c460e981a9adbb01092ad48f6ea62973f5",
+    "target": "ef2cc708dc250055fa6f5a090567b0f927d5240d80d6f900558f22203761b4c5",
+    "edits": [
+      [
+        29,
+        29,
+        "IHÉS 第 5 件第 17 面在此明写“IV 20”，无此框。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿在 $D$ 后手添",
+    "length": 11,
+    "source": "b5d10f65dc513fa4879661c6d167187294db26b70f4a0086bdeb41a17311c02f",
+    "target": "a7a3ee3cac7f9e549b22cb89acf1cb63dd8f354b809f8da8af5a4e6bbbbfd93b",
+    "edits": [
+      [
+        0,
+        1,
+        "旧扫描及第 25 号"
+      ]
+    ]
+  },
+  {
+    "anchor": "本页末行 $Z$ 也是手添。三本在推论中都多取",
+    "length": 29,
+    "source": "bb169bfa50877608c3097608f7dd0394e1ad0346d3364b6b3ea4c9ebe89f4749",
+    "target": "7cda426b832a4968fe07e3d82cafc89dbccb1ad0e9ee45b15b632e32b33ac015",
+    "edits": [
+      [
+        14,
+        14,
+        "IHÉS 本这两处还没有插字，行间已经打入“在 $X/S$ 上”。"
+      ],
+      [
+        15,
+        15,
+        "份法稿和两种英"
+      ]
+    ]
+  },
+  {
+    "anchor": "法稿在“除子”后划去“Cartier”，又在“",
+    "length": 54,
+    "source": "b0348a99469fdcd8388488533348b6c814a84aad5bf05951f16386cb9f1e7704",
+    "target": "0a0ecd8ab0d25f52010ae45af607f1f0000cac70d6253ff46ad9e7771b6a14ca",
+    "edits": [
+      [
+        0,
+        1,
+        "旧扫描和第 25 号"
+      ],
+      [
+        20,
+        21,
+        "IHÉS 本第 18 面在这里和末段均仍作“Cartier 除子”。三份法稿"
+      ],
+      [
+        30,
+        30,
+        "均已"
+      ]
+    ]
+  },
+  {
+    "anchor": "上文“一个族”前另覆打了“一个态射”。",
+    "length": 19,
+    "source": "7283870c5537c66d4137b35c3cb0bca57569ae2b2e2e6ca84ac04c9e307d4377",
+    "target": "9a297a55bf9ab0a3fc0bc5578f4e8cb9347328911365e5084d2c6fd0ba9d8d8b",
+    "edits": [
+      [
+        19,
+        19,
+        "IHÉS 本也有插入后再打叉的 $X-Z$，横贯后半句的线呈波状。"
+      ]
+    ]
+  },
+  {
+    "anchor": "在“将 $X$ 换成”处三本均作 $X-T$，",
+    "length": 46,
+    "source": "decc281c233f4bad4204e0d0f3e0d993388a79311c5775dcda25005735efc8f9",
+    "target": "eb66ef13817ce07aa1d1f03b0b519d568f39487a9f8407a50108d3f2a09843a8",
+    "edits": [
+      [
+        13,
+        13,
+        "份法稿和两种英"
+      ],
+      [
+        22,
+        22,
+        "。IHÉS 本上方两式还没有箭头"
+      ],
+      [
+        24,
+        39,
+        "二式的源已是"
+      ],
+      [
+        43,
+        44,
+        "Z"
+      ],
+      [
+        45,
+        46,
+        "。"
+      ]
+    ]
+  },
+  {
+    "anchor": "“使它的对称像”补在行间，",
+    "length": 13,
+    "source": "297874059113aadbf34665731feefc2feac2f766bf56fc699ec0b96be766f39d",
+    "target": "f3c1e3131c3a8ea96edd7e7242910c97da0c75fc3a4f0fca892345d4b2e440cf",
+    "edits": [
+      [
+        0,
+        0,
+        "IHÉS 本已有行间打字 $U$ 和"
+      ],
+      [
+        8,
+        12,
+        ""
+      ],
+      [
+        13,
+        13,
+        "没有引线及转置符。另两本的"
+      ]
+    ]
+  },
+  {
+    "anchor": "所以 $F$ 为空。\\hfill\\textit",
+    "length": 30,
+    "source": "080463c7264abbcc8e766b5a2d1cb0f14b29aa09b10b1d6ad59b4315d1c15abc",
+    "target": "7a9ab1af5f2c80f62fbd110e3791e8c99165b7dd2b842c030e46668b3ac465ab",
+    "edits": [
+      [
+        30,
+        30,
+        "\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（待外审）。}\n在有限局部自由的情形，即使纤维不约化，也可以用方程给出原定义的固定点集。在秩为 $d>0$ 的开闭部分上取\n\\[\n F_d=V\\bigl(p_*(s_D^{\\otimes d})\\bigr)\\subseteq X,\\qquad\n p_*(s_D^{\\otimes d})\\in\\Gamma(X,p_*\\OO_Y(dD)).\n\\]\n这里先在 $Y$ 上取张量幂，再取直像。断言 $|F_d|=Z$。事实上，对 $x\\in X$，纤维环 $B_x$ 是 $k(x)$ 上维数为 $d$ 的阿廷代数。它是有限个局部环的积，故纤维上的可逆模自由。选基后，典范截面对应于 $b\\in B_x$。纤维的每一点都在支集中当且仅当 $b$ 幂零。此时从 $B_x$ 到零的各个不同的理想 $(b^i)$ 组成严格降链，若相邻两项相等，以后就都相等。按维数可知 $b^d=0$。反向显然。由上面直像与换底的相容性即得断言。秩为零的部分上每个点都是固定点，取整个相应开闭部分即可。\n\n这个统一指数一般不能减小。在上例中改用 $k[\\varepsilon]/(\\varepsilon^d)$，仍取方程 $x-\\varepsilon$。在原点纤维上，$(-\\varepsilon)^{d-1}\\ne0$。当 $d=2$ 时，$F_2$ 的理想为 $(x^2,2x)$，故在特征二时得到双重点，其余特征下得到约化点。这不表示凡底空间映入 $Z$ 的态射都经 $F_2$ 分解。例如 $\\Spec k[x]/(x^3)\\to X$ 的像只有原点，$x^2$ 的拉回却非零。"
+      ]
+    ]
+  },
+  {
+    "anchor": "法文物理第126页：除子族的旧引入",
+    "length": 17,
+    "source": "abb2163ece4e9cca7c802972e312bf76f71e741abf25559b5ea52d5452a1399d",
+    "target": "81f476c3c69411e23b0b6bc7ff1846f74cb11085e869669c18c6644a7bf4f081",
+    "edits": [
+      [
+        1,
+        4,
+        "稿"
+      ],
+      [
+        5,
+        5,
+        " "
+      ],
+      [
+        8,
+        8,
+        " "
+      ],
+      [
+        9,
+        10,
+        "\\quad "
+      ],
+      [
+        16,
+        17,
+        "言"
+      ]
+    ]
+  },
+  {
+    "anchor": "“相对于 $T$ 的 Cartier 除子，也",
+    "length": 35,
+    "source": "80ff1ab61522447958e75cf4da9d04c3198f515d81c056bca8786a8986b39fdb",
+    "target": "651350d0c033429774de4953fbc4dc3fcac34fd788ec7ffc9c87eea493110a9b",
+    "edits": [
+      [
+        35,
+        35,
+        "IHÉS 本第 17 面也印 $S$，有前一个插语而没有后一个。"
+      ]
+    ]
+  },
+  {
+    "anchor": "下行“除子”一词的开头两个字母 \\textit",
+    "length": 33,
+    "source": "cd7f6ab7b1694ea94862cb2400ce2e13cad1c5eac049476e8a3650c35104cf25",
+    "target": "a19c0925bbfa2657c9809d8be81cfb8bb4f2f70263a068cdc8676a638663648c",
+    "edits": [
+      [
+        33,
+        33,
+        "IHÉS 本这四处均已打入，未画引线。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 25 号稿第 113 页可辨 $\\math",
+    "length": 56,
+    "source": "34b5d3ccedc286ed5c65b0f81408000ddcb410c964e4bdb8c6f38b2fa2acfa5e",
+    "target": "67e1850fab48e10a86549104602ab2d3367f199fc68eea1bed2ed8a139b6880e",
+    "edits": [
+      [
+        14,
+        14,
+        "及 IHÉS 本"
+      ]
+    ]
+  },
+  {
+    "anchor": "“参见第 2 号”为手写补记。",
+    "length": 15,
+    "source": "f013bd43b482b1cb343980843d729e4c3f469c5a412b7d5280164b6792f7de0c",
+    "target": "56b2553557ff72793539bdd5738208bdf4f53c7779200208f1292e240d4a2e71",
+    "edits": [
+      [
+        15,
+        15,
+        "IHÉS 本未见此注。三份法稿此段开头都作 $X=\\PP(E)$，下文写 $\\Div_{P/S}$，故在首式补记 $P$。"
+      ]
+    ]
+  }
+]
