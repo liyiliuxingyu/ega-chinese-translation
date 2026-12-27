@@ -79,14 +79,18 @@ def check(stage, initial, raw, release=None):
     check_tex(initial, index, pairs, info)
     start = expected = section(initial)
     changes = []
-    # R1072 起每四次校订轮到本节，须重放到所查版本，不能以 R1188 截止。
-    for step in range(1072, int(stage[1:]) + 1, 4):
+    # 自 R1278 起，射影丛稿另在 4k+2 的阶段校订。两组增量须按原次序交错重放。
+    last = int(stage[1:])
+    regular = range(1072, last + 1, 4)
+    projective = range(1278, min(last, 1382) + 1, 4)
+    for step in sorted((*regular, *projective)):
         name = 'r' + str(step)
         expected = delta.apply(expected, name)
         changes.append(name)
     require(section(raw) == expected, '核定节选与各次校订不符')
-    # R1208 新增线丛补例的一幅交换图。保留原有图数检查，并对新增图作显式校验。
-    for env, count in [('tikzcd', 5 + int('r1208' in changes)), ('tikzpicture', 1)]:
+    # R1208 是线丛补例的交换图，R1286 是射影丛之间态射的手添三角形。
+    diagrams = 5 + sum(name in changes for name in ('r1208', 'r1286'))
+    for env, count in [('tikzcd', diagrams), ('tikzpicture', 1)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
     result = dict(stage=stage, revisions=changes, raw=examine(raw, expected, index, pairs))
