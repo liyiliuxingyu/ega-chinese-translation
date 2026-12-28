@@ -82,8 +82,9 @@ def check(stage, initial, raw, release=None):
     # 自 R1278 起，射影丛稿另在 4k+2 的阶段校订。两组增量须按原次序交错重放。
     last = int(stage[1:])
     regular = range(1072, last + 1, 4)
-    projective = range(1278, min(last, 1382) + 1, 4)
-    for step in sorted((*regular, *projective)):
+    # 第 2.3 件续页沿用同一间隔，R1386 起继续核对有序集引理等段。
+    supplementary = range(1278, last + 1, 4)
+    for step in sorted((*regular, *supplementary)):
         name = 'r' + str(step)
         expected = delta.apply(expected, name)
         changes.append(name)
