@@ -1261,7 +1261,7 @@ module plat,平坦模,0 10.1.3,与该模的张量积函子正合
 critère local de platitude,平坦性的局部判别准则,0 10.2,涉及底环理想及模的逐阶商
 idéalement séparé,理想分离,0 10.2.1,任一理想与该模的张量积对给定预进拓扑分离
 topologie préadique,预进拓扑,0 10.2.1,以给定理想的各次幂乘模作零邻域基
-radical,根基,0 10.2.2,这里指所有极大理想的交
+radical,雅各布森根,0 10.2.2,这里指 B 的所有极大理想的交
 séparé complété,分离完备化,0 10.2.3,按给定拓扑取各阶商的射影极限
 homothétie,数乘同态,0 10.2.7,这里指模上乘以固定标量
 anneau de valuation discrète,离散赋值环,0 10.2.8,用其上的标量扩张检验约化诺特环上有限型模的平坦性
@@ -7684,3 +7684,5 @@ filtration localement finie,局部有限的滤过,第 2.3 件第 17 面,在每�
 opérations itérées,迭代运算,第 2.3 件第 17 面,在同构意义下取复合和交。
 catégorie fibrée,纤维范畴,第 2.3 件第 17 面,原例中只使用换底的笛卡尔方块。
 notation fonctionnelle,函子记号,第 2.3 件第 17 面,用 Jᵢ(X) 表示 Xᵢ。
+radical de A,环 A 的雅各布森根,0 10.1.2,诺特且模有限型时对理想的包含假设
+radical de B,环 B 的雅各布森根,0 10.2.2 与 10.2.7,先用于扩张理想再用于局部环中定义乘法的元素
