@@ -106,6 +106,9 @@ def check(stage, initial, raw, release=None):
         # 第 2.3 件第 14 面的换底图、无字草图、两幅行间小图及补证方块。
         diagrams += 4
         illustrations += 1
+    if 'r1382' in changes:
+        # 第 2.3 件第 16 面的共同表示、满同态三角及补证的直和分解图。
+        diagrams += 3
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
