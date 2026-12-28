@@ -5512,3 +5512,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1367 定理 8.7 证明中的两幅图
 
 单排用 `python review/editions/build.py r1367`。[对照记录和数学复核](R1367.md)。
+
+## R1368 判别式的权和方程的直线
+
+单排用 `python review/editions/build.py r1368`。[对照记录和数学复核](R1368.md)。
