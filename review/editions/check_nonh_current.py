@@ -101,7 +101,12 @@ def check(stage, initial, raw, release=None):
         diagrams += 3  # 第 2.3 件第 4 面及校记。
     if 'r1376' in changes:
         diagrams += 4  # 第 2.3 件第 11、13 面的关联图、嵌入与两组正合列。
-    for env, count in [('tikzcd', diagrams), ('tikzpicture', 1)]:
+    illustrations = 1
+    if 'r1378' in changes:
+        # 第 2.3 件第 14 面的换底图、无字草图、两幅行间小图及补证方块。
+        diagrams += 4
+        illustrations += 1
+    for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
     result = dict(stage=stage, revisions=changes, raw=examine(raw, expected, index, pairs))

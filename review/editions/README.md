@@ -5552,3 +5552,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1377 第一卷　进拓扑与预进拓扑
 
 单排用 `python review/editions/build.py r1377`。[对照记录和数学复核](R1377.md)。
+
+## R1378 雅可比理想的定义与换底
+
+单排用 `python review/editions/build.py r1378`。[对照记录和数学复核](R1378.md)。
