@@ -113,6 +113,9 @@ def check(stage, initial, raw, release=None):
     if 'r1390' in changes:
         # 第 2.3 件第 20 面的浸入三角图和相对微分图。
         diagrams += 2
+    if 'r1394' in changes:
+        # 第 3.4 件第 1 面的线性束与奇异点关联图。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
