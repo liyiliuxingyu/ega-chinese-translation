@@ -5672,3 +5672,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1407 末面的笛卡尔态射与覆盖族
 
 单排用 `python review/editions/build.py r1407`。[对照记录和数学复核](R1407.md)。
+
+## R1408 信中所问的平移与谱序列
+
+单排用 `python review/editions/build.py r1408`。[对照记录和数学复核](R1408.md)。

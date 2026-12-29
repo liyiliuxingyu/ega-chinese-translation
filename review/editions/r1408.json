@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% END continuations/v28_deleted",
+    "length": 43,
+    "source": "ab95d7c3cf8c43ef4fb7e37a632b270bbdbd60be41d5eabea9ad95780b316fac",
+    "target": "61d54a540813690a3046f1d7b222858c1a1195b0c73a7bc26f5d26e42e919000",
+    "edits": [
+      [
+        0,
+        0,
+        "% Begin extra IHES 3.6\n\\clearpage\\begingroup\n\\def\\newscope{V-Shift}\\def\\OO{\\mathcal O}\\def\\PP{\\mathbf P}\\def\\AAf{\\mathbf A}\\def\\Sym{\\operatorname{Sym}}\\def\\GL{\\operatorname{GL}}\\def\\Tr{\\operatorname{Tr}}\\def\\Res{\\operatorname{Res}}\\def\\Spec{\\operatorname{Spec}}\\def\\Chow{\\operatorname{Chow}}\\def\\codim{\\operatorname{codim}}\\def\\rk{\\operatorname{rang}}\n\\markboth{第五章补充资料}{谱序列平移的问句}\n% begin ihes-3.6 1408\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:ltr:52}{}\\textbf{〔第 3.6 件　关于两处参考和一个练习的信〕}\\transnote{IHÉS 档案第 3.6 件，第 1 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。角号 $52$。本件只有一面。地名照原拼写。来信与第五章的正文分列，信中第四章、第三章未明言出自哪一部书。}\n\\par\\smallskip\\hfill Melle，1969 年 8 月 23 日\n\\par\\noindent 亲爱的格罗滕迪克，\n\\par 我随这次邮件给你寄去一个包裹，里面有\nSGA 4，\\underline{IV}，10 至 16，以及 SGA 4，\\underline{V}，0 和 1。\n\\transnote{首个缩写的第一个字母有重笔，按同一行后半和次行暂读 SGA。各罗马数字下的横线依原件保留。}\n果然如我所料，SGA 4 的\\underline{V} 相当糟。我打算在九月份完成\\underline{V}，着手写\\underline{VI}。从 9 月 8 日起我会在巴黎，届时可以谈谈这些事。\n\\par 你问的那些参考出处，一个函子的超上同调正合列见第\\underline{IV} 章。复合函子的谱序列见第\\underline{III} 章第 4 节。我没有研究过平移对谱序列的影响。要不要把它写进去？这也许可以作一道练习。\n\\transnote{章次均在行末，第二个罗马数字的各竖画相连，暂按 III 读。第 4 节在次行开头。末尾有手写签名和横笔，连写未确，不据笔形补姓名。}\n\\par\\hfill 祝好\n\\par\\hfill 〔签名〕\n\\par\\medskip\\noindent\\textbf{〔译者校记　引文的范围〕}\n本书第零章（\\hyperlink{coh:0:12.2.4}{12.2.4}）在赋环空间上对两个直像函子写出\n$E_2^{pq}=\\mathrm R^pg_*(\\mathrm R^qf_*(\\mathcal F))$，而\n（\\hyperlink{coh:0:12.4.1}{12.4.1}）对一个复形列出两套求直像函子超上同调的谱序列。两处只供核对术语和次数。信中第一处说的是正合列，不能据此将上述两条当作信中指定的章、节。\n\\par\\medskip\\Needspace{19\\baselineskip}\\noindent\\textbf{〔译者试解　固定滤过指标时的平移〕}\n来信没有指定平移的是哪一个复形或哪一道滤过。以下取有有限递减滤过 $F$ 的上链复形 $K$，令\n\\[\n (K[m])^n=K^{n+m},\\qquad d_{K[m]}=(-1)^m d_K,\\qquad\n F^p(K[m])^n=F^pK^{n+m}.\n\\]\n取 $E_0^{p,q}=F^pK^{p+q}/F^{p+1}K^{p+q}$。在代表元的恒等识别下，对每个 $r\\geq0$ 有\n\\[\n \\begin{aligned}\n E_r^{p,q}(K[m])&=E_r^{p,q+m}(K),\\\\\n d_r^{p,q}(K[m])&=(-1)^m d_r^{p,q+m}(K).\n \\end{aligned}\n\\]\n事实上，代表元 $z\\in F^pK^{p+q+m}$ 所受的条件是\n$d_Kz\\in F^{p+r}K^{p+q+m+1}$。变号不改变此条件，也不改变商去的边界子群。取 $d_r$ 时用 $d_{K[m]}z$ 作代表，故这时须计入符号，靶的双次数为 $(p+r,q-r+1)$。逐页取上同调所得的识别仍由原代表元给出。总次数 $n$ 的终项相应为 $\\mathrm H^{n+m}(K)$，滤过指标仍为 $p$。\n\\par 取两项复形 $\\mathbf Z\\xrightarrow{1}\\mathbf Z$，次数为 $0,1$，按次数作截去低次项的递减滤过。其 $d_0=0$，$d_1^{0,0}$ 是恒等。按上法平移 $1$ 后，$d_1^{0,-1}$ 是负恒等。对应的两行可写成\n\\[\n\\begin{array}{rclcl}\n E_1^{0,0}(K)&=&\\mathbf Z&\\xrightarrow{\\;1\\;}&\\mathbf Z=E_1^{1,0}(K),\\\\[3pt]\n E_1^{0,-1}(K[1])&=&\\mathbf Z&\\xrightarrow{\\;-1\\;}&\\mathbf Z=E_1^{1,-1}(K[1]).\n\\end{array}\n\\]\n两者的第二页都是零，所以只看第二页不能检验这个符号。若将滤过也平移，改取 $F^p(K[m])=(F^{p+m}K)[m]$，则原复形对应的双次数变为 $(p+m,q)$。此例仅说明两种约定的区别。\n% end ihes-3.6 1408\n% End extra IHES 3.6\n\\par\\endgroup\n"
+      ]
+    ]
+  }
+]
