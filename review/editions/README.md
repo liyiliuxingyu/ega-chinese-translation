@@ -5620,3 +5620,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1394 Lefschetz 线性束、关联图与爆破中心
 
 单排用 `python review/editions/build.py r1394`。[对照记录和数学复核](R1394.md)。
+
+## R1395 （8.18）纸背划销稿及两处例外集
+
+单排用 `python review/editions/build.py r1395`。[对照记录和数学复核](R1395.md)。
