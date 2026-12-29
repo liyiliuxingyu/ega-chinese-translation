@@ -5724,3 +5724,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1420 从局部解到整体解的障碍
 
 单排用 `python review/editions/build.py r1420`。[对照记录和数学复核](R1420.md)。
+
+## R1421 第三卷　各阶商层与零化理想
+
+单排用 `python review/editions/build.py r1421`。[对照记录和数学复核](R1421.md)。
