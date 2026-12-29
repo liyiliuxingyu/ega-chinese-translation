@@ -48,7 +48,9 @@ def examine(book, initial, index, pairs, is_volume=False):
     piece = re.split(r'(?:\\renewcommand\{\\newscope\}|\\def\\newscope)\{([^}]+)\}', book)
     for scope, data in zip(piece[1::2], piece[2::2]):
         dest.update('new:' + scope + ':' + n for n in re.findall(r'\\ega[ps]\{([\d.]+)\}', data))
-    for n, a, b in ((2, 'text/ch2.tex', 'text/ch3_01_05.tex'),
+    for n, a, b in ((0, 'text/ch0_01_07.tex', 'text/ch1.tex'),
+                    (1, 'text/ch1.tex', 'text/ch2.tex'),
+                    (2, 'text/ch2.tex', 'text/ch3_01_05.tex'),
                     (3, 'text/ch3_01_05.tex', 'continuations/v28_iv1_intro_1_2.tex')):
         if is_volume:
             continue
