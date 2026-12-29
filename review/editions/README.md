@@ -5664,3 +5664,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1405 第三卷　同态模与各次 Ext 的完备化
 
 单排用 `python review/editions/build.py r1405`。[对照记录和数学复核](R1405.md)。
+
+## R1406 斜划稿中的三种函子与有限积
+
+单排用 `python review/editions/build.py r1406`。[对照记录和数学复核](R1406.md)。
