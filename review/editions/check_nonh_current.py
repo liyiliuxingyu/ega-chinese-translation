@@ -119,6 +119,9 @@ def check(stage, initial, raw, release=None):
     if 'r1400' in changes:
         # 第 3.4 件第 4 面的两次闭浸入。
         diagrams += 1
+    if 'r1402' in changes:
+        # 第 3.4 件第 2 面上方的上同调图。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
