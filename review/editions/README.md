@@ -5660,3 +5660,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1404 几何点的重数与不同的雅可比公式
 
 单排用 `python review/editions/build.py r1404`。[对照记录和数学复核](R1404.md)。
+
+## R1405 第三卷　同态模与各次 Ext 的完备化
+
+单排用 `python review/editions/build.py r1405`。[对照记录和数学复核](R1405.md)。
