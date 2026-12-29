@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 4.2\n\\p",
+    "length": 34,
+    "source": "847222f0230aee1e072e0627bbbcd5fa884232b4277d898c2a021340d95312ab",
+    "target": "6d052573ea72bd6160be3d6f2814a0c754cccd6ef18309420ea5a8d2cdc845b4",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-4.2 1418\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:diff:6}{}\\textbf{〔第 6 面　应用于商的延拓〕}\\transnote{IHÉS 档案第 4.2 件，第 6 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。角号 $8$。首行插入的一串等式一直写到纸边。左缘旁注须转九十度读。两图分列，保留各自的箭头标记。}\n\\par 将这些结果应用于我们所关心的情形。取\\transnote{首行下有一处划去的短语。“$A'$”的撇有墨团，$B''$ 后的字形很像 $M$，但贴边而不全，依下面两图试排 $N$。}\n\\[\n \\begin{gathered}\n A=F,\\quad A'=F_0,\\quad A''=M,\\\\\n B'=G_0,\\quad B''=N,\\quad u'=u_0 .\n \\end{gathered}\n\\]\n设有 $u''=u_1$，使前已考虑的图交换。若我们有一个容许的 $(D)$，那么［……］由下图的交换性（依假设）\n\\transnote{“那么”下划，随后有改写。被划去的字中可见“满射的”及“它存在”的残笔。假设一语由曲线接入。}\n\\[\n \\begin{tikzcd}[column sep=5.6em,row sep=2.05em]\n F_0\\otimes J\\arrow[r,\"{u_0\\otimes\\mathrm{id}_J}\"]\\arrow[d,\"\\varphi\"']&\n G_0\\otimes J\\arrow[d,\"\\psi\"]\\\\\n M\\arrow[r,\"u_1\"']&N\n \\end{tikzcd}\n\\]\n［……］下图的交换性［……］\n\\transnote{此行开头的动词及右端添词未能连读。第二图的竖标清楚地是扩张类的函数值。}\n\\[\n \\begin{tikzcd}[column sep=5.6em,row sep=2.05em]\n F_0\\otimes J\\arrow[r,\"{u_0\\otimes\\mathrm{id}_J}\"]\\arrow[d,\"\\beta(\\xi)\"']&\n G_0\\otimes J\\arrow[d,\"\\beta(\\eta)\"]\\\\\n M\\arrow[r,\"u_1\"']&N\n \\end{tikzcd}\n\\]\n我们看到，既然 $\\beta(\\xi)=\\varphi$，且 $u_0\\otimes\\mathrm{id}_J$ 为满态射，就\\underline{必有} $\\beta(\\eta)=\\psi$。因此，求图 $D$ \\underline{相当于}求 $F$ 的商 $G$，使它延拓 $F_0$ 的商 $G_0$。再者，［……］\n\\transnote{“延拓”处有重线，右下方有小字。最后的 D'ailleurs 一词紧靠下缘，试与旁注合读，未添连词。}\n\\par\\medskip\\noindent\\textbf{〔左旁〕}\n由于 $M\\to N$ 是一个满态射，其核 $P$ 含有 $JH_0$，而 $E$ 正是 $F$ 的一个子层 $H$（$H_0\\subset F_0$ 的逆像）模 $P$ 所得的商，因此可见 $J$ 零化 $E$。［……］\n\\transnote{开头 $M$ 前一符号改过。“核”“商”之间有若干轻笔，$JH_0$ 依图的乘法像理解。旁注末端有删笔及一小段残字。}\n\n\\par\\medskip\\Needspace{10\\baselineskip}\\noindent\\textbf{〔译者补证　为何可以消去上方的箭头〕}\n使用次面的记号，令 $J^2=0$，$\\OO_0=\\OO_X/J$。下文张量积取在 $\\OO_0$ 上，$M=JF$，$H_0=\\ker(u_0)$。若 $T,U$ 是 $\\OO_0$-模，则对 $\\OO_X$-模扩张\n\\[\n e\\colon\\quad 0\\longrightarrow U\\longrightarrow L\\longrightarrow T\\longrightarrow0\n\\]\n定义 $\\beta(e)\\colon T\\otimes J\\to U$，在局部把 $t\\otimes a$ 送到 $a\\tilde t$，其中 $\\tilde t$ 提升 $t$。因 $JT=JU=0$，积落在 $U$ 中且与提升无关。由于 $J^2=0$，$J$ 本身也是 $\\OO_0$-模，见第零章（\\hyperlink{new:0-IV:18.2.1}{18.2.1}）。上述局部映射因而能粘合，并且只依赖扩张的等价类。\n\\par 对扩张的态射，先乘 $a$ 再映射，等于先映射提升再乘 $a$。这是第二图交换的理由。第一图和 $\\beta(\\xi)=\\varphi$ 于是给出\n\\[\n (\\beta(\\eta)-\\psi)(u_0\\otimes\\mathrm{id}_J)=0.\n\\]\n张量积右正合，故可从右消去这个满态射。此处不要求 $J$ 平坦。\n\\par 具体地，$\\varphi$ 是到 $M$ 的乘法满射，$\\psi$ 是预先指定的商映射。第一图蕴含 $u_1$ 满。图 $(D)$ 的两端皆满，所以 $F\\to G$ 满。又由 $\\beta(\\eta)=\\psi$ 得 $JG=N$，因而 $G/JG=G_0$，并且在 $G_0\\otimes J$ 上给出原定的商。反向从有这些相容标识的商出发，取乘法像和模 $J$ 的商，即得 $(D)$。这里须记住指定的 $N$ 和商映射。\n\\par 最后，对 $P=\\ker u_1$ 及 $H$ 如旁注所述，$H$ 含 $M$。在 $M$ 上推出等于将 $F$ 模掉 $P$，再沿 $H_0\\hookrightarrow F_0$ 拉回便得 $E=H/P$。乘法像 $JH$ 等于 $H_0\\otimes J\\to M$ 的像，因第一图交换而包含于 $P$。故 $JE=0$。这一论证也解释了旁注中 $JH_0$ 的歧义。若解释成 $J$ 直接作用于 $H_0$，该作用本就为零，不能代替上面的论证。\n% end ihes-4.2 1418\n"
+      ]
+    ]
+  }
+]

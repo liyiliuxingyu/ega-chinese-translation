@@ -147,6 +147,9 @@ def check(stage, initial, raw, release=None):
     if 'r1416' in changes:
         # 第 4.2 件第 4 面的核与虚线提升图。
         diagrams += 1
+    if 'r1418' in changes:
+        # 第 4.2 件第 6 面的指定乘法商方块和扩张类方块。
+        diagrams += 2
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
