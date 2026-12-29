@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 3.5\n\\p",
+    "length": 34,
+    "source": "5c56186eda739ae87f28d24a5350c9f0030c417ed588b28063faaf06f114eca6",
+    "target": "7b52adad453640a0687be563eeda8c27f16ef2bb084d8fa16ef5a955d127012c",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.5 1407\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:diff:siteB}{}\\textbf{〔末面　笛卡尔态射与拓扑〕}\\transnote{IHÉS 档案第 3.5 件，第 5 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。无角号，三道长线自上而下穿过正文。页内有删笔、跨行大括号和补入的括注。字母 $S$ 与 $S_0$ 的撇号、若干下标及括注末词未能全辨。省略点标示残读。}\n\\par\\smallskip\\noindent\n现在引进 $M,M_0$（参看花括号中的文字）。我们用 $M'$ 表示 $D$ 中……的态射，它们是笛卡尔的，并且在 $S$ 中的像属于 $M$\n［这蕴含它们在 $S'_0$ 中的像属于 $M_0$］。\n\\transnote{“用……表示”前旧动词划去。$D$ 右上有一条引线，旁添的小括号中可见 plus 和 $M$，其间有删字。方括号中“蕴含”之后也划去一个词。}\n$D$ 中这一态射集对于复合是稳定的，……与纤维积交换。除去终对象这一点，它因而具有 $M$ 在 $S$ 中和 $M'_0$ 在 $S'_0$ 中所具有的同样的性质。\n\\transnote{此处 $M'_0$ 上似有一撇。行右有下括线，插注中见 $\\pi_1$，末词下划，整句未定。}\n\\par 此外，要使 $S_0$ 的一个态射（……嵌入 $D$……）属于 $M'$，只须且必须（因为它自动是笛卡尔的）它满足\n$\\pi_1(u_0)\\in M$，或者，等价地，满足 $u_0\\in M_0$。\n［因而，$M_0$ 用 $M$ 来定义，……作为……的纤维……$M$……］。\n\\transnote{“嵌入”一语依行间插笔试读。原文括号转入方括号，末两行的字迹和右括号都受长线遮挡。}\n\\par 假设在 $S$ 上给定一个拓扑，使得可以用属于 $M$ 的态射来定义覆盖族。我们定义一个拓扑……\n\\transnote{底范畴字母旁有覆笔。“覆盖族”有改写。“拓扑”以后的词划去，所见纸面至此而止。}\n\\par\\medskip\\noindent\\textbf{〔译者核验　复合和纤维积〕}\n这里没有给出 $D$ 的定义。以下只核一个能把两种稳定性分开的模型。设范畴 $\\mathcal C$ 有纤维积。以箭头 $X\\to S$ 为对象，以交换方块为态射，投影 $\\pi$ 取每个箭头的靶。设 $M$ 是 $\\mathcal C$ 中对复合与换底稳定的态射类。取那些方块为笛卡尔方块且底边在 $M$ 中的态射，记为 $M'$。看下图。\n\\[\n \\begin{tikzcd}\n X''\\arrow[r]\\arrow[d]&X'\\arrow[r]\\arrow[d]&X\\arrow[d]\\\\\n S''\\arrow[r,\"v\"']&S'\\arrow[r,\"u\"']&S\n \\end{tikzcd}\n\\]\n若两格均为笛卡尔方块，则\n\\[\n X''\\simeq S''\\times_{S'}(S'\\times_S X)\n       \\simeq S''\\times_S X .\n\\]\n若再有 $u,v\\in M$，就有 $uv\\in M$，故复合属于 $M'$。第二个同构可按第一章（\\hyperlink{para:1:3.2.1}{3.2.1}）的泛性质验证，比较（\\hyperlink{para:1:3.3.9}{3.3.9}）。\n\\par 再将右格沿箭头间任一态射 $(Y\\to T)\\longrightarrow(X\\to S)$ 拉回。箭头范畴的纤维积逐项计算，所得方块的左上角为\n\\[\n X'\\times_X Y\\simeq S'\\times_S Y\n   \\simeq(S'\\times_S T)\\times_T Y .\n\\]\n故它仍是笛卡尔的，底边 $S'\\times_S T\\to T$ 由换底稳定性属于 $M$。\n\\par 把 $\\mathcal C$ 通过 $T\\mapsto(1_T:T\\to T)$ 嵌入箭头范畴。此嵌入所给的每个方块都是笛卡尔的，因而它属于 $M'$ 当且仅当底边属于 $M$。若改取任意交换方块，这句话就会失效。在集合范畴中取 $M$ 为所有同构，以单点集上的恒等为底边，以空集到单点集的映射为上边。底边虽为同构，此格却不是纤维积。因而稿中“自动”一语涉及所用嵌入。这个模型不能确定原稿中的嵌入，也不能恢复末行所说的拓扑。\n% end ihes-3.5 1407\n"
+      ]
+    ]
+  }
+]

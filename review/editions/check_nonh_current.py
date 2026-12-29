@@ -133,6 +133,9 @@ def check(stage, initial, raw, release=None):
     if 'r1406' in changes:
         # 第 3.5 件第 3 面的三箭头图、双竖图及框内图。
         diagrams += 3
+    if 'r1407' in changes:
+        # 第 3.5 件第 5 面补证中的连续换底方块。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
