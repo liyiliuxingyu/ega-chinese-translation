@@ -84,7 +84,9 @@ def check(stage, initial, raw, release=None):
     regular = range(1072, last + 1, 4)
     # 第 2.3 件续页沿用同一间隔，R1386 起继续核对有序集引理等段。
     supplementary = range(1278, last + 1, 4)
-    for step in sorted((*regular, *supplementary)):
+    # 自 R1403 起，补充手稿也使用 4k+3 的批次，按提交次序合并复验。
+    manuscripts = range(1403, last + 1, 4)
+    for step in sorted((*regular, *supplementary, *manuscripts)):
         name = 'r' + str(step)
         expected = delta.apply(expected, name)
         changes.append(name)
@@ -121,6 +123,9 @@ def check(stage, initial, raw, release=None):
         diagrams += 1
     if 'r1402' in changes:
         # 第 3.4 件第 2 面上方的上同调图。
+        diagrams += 1
+    if 'r1403' in changes:
+        # 第 3.5 件第 2 面的四角连线图。
         diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
