@@ -5720,3 +5720,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1419 商层无穷小延拓的两个条件
 
 单排用 `python review/editions/build.py r1419`。[对照记录和数学复核](R1419.md)。
+
+## R1420 从局部解到整体解的障碍
+
+单排用 `python review/editions/build.py r1420`。[对照记录和数学复核](R1420.md)。
