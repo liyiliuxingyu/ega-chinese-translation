@@ -1,0 +1,13 @@
+[{"anchor":"设 $A$ 为一个左阿廷环，它对其根基 $\\mathfrak m$ 的商是一个域 $k$。设 $T$ 为从 $\\mathbf{Ab}_A$ 到 $\\mathbf{Ab}$ 的协变加性函子，且与直和交换","length":147,"source":"fde20c1a1813aef162b8373270d56e805564fdc082bbad63b909e6d5505d6bad","target":"9b75e2becf477b8ef9e35cc5a62cd6bc145c59ee1f34fd0da1c165f19ab220b6","edits":[[17,17,"雅各布森"],
+[18,19,""]]},{"anchor":"这里的根基是 Jacobson 根基。因 $A$ 左阿廷，根基的幂稳定于一个双边理想 $J$，有 $J^2=J$。若 $J\\ne0$，在满足 $JI\\ne0$ 的左理想中取极小者 $I$。于是 $J(","length":249,"source":"86648bff7bdcdeef69b57a2d2d178a629d38a35f1c1c9547f2ee5bf206827260","target":"fdc9e29957e4b813e318569f8f7f510ebc5e9e7172768042b10358e6de9fc914","edits":[[0,19,""],
+[29,29,"雅各布森"],
+[30,31,""],
+[33,33,"所成的降链"]]},{"anchor":"设 $A$ 为一个左阿廷环，它对其根基 $\\mathfrak m$ 的商为域 $k$。则（\\hyperlink{cov:3:7.3.3}{7.3.3}）中的条件还与下列每个条件等价。","length":91,"source":"d33e8a109d1f94b14935e08cd23e94c84f7b07380dcb3294652f0ba6990f24a1","target":"1ca31eefc1e32b119c5e0ec22b3c284b8951b853c240b823a015a02029572688","edits":[[17,17,"雅各布森"],
+[18,19,""]]},{"anchor":"关于 h)，即使 $A$ 不交换，平坦右模 $L$ 也自由。取 $L/L\\mathfrak m$ 的一组右 $k$-基并提升，得到自由右模 $F$ 到 $L$ 的同态，模掉根基后为同构。其余核 $C$","length":244,"source":"d9d00fb15911c34fe3ce4f278636a544a81f3ede4ac9118012fc792b15105cfb","target":"6de51df5b9a83c7f9ed99de12422c0a12593ae8f7c5bfee49f69b77038e9f086","edits":[[86,88," $\\mathfrak m$ "],
+[156,156,"的雅各布森"],
+[157,158,"的"],
+[160,160,"性"],
+[180,182," $\\mathfrak m$ "]]},{"anchor":"在 i)、j) 中，由（\\hyperlink{cov:3:7.1.2}{7.1.2}）可取 $A$-模值函子来计算长度。$A$ 本身的根基幂滤过有限，各层是满足降链条件的 $k$-向量空间，故为有限维","length":306,"source":"bc62f5ee123b2aa9ce6691afb60afacc03ff4bae4efa357684a742360fe86957","target":"34dec02fa4d3dc40ba725bd6e8b41195966475a8a48180a4c54baf4c6c4c14e6","edits":[[67,67,"雅各布森"],
+[68,69,"的"],
+[70,70,"所给的"],
+[292,292,"\n\n还可直接算出长度不等式两边的差。由中项正合，把两端分别按核和像分解，得\n\\[\n\\begin{aligned}\n &\\len F(E')+\\len F(E'')-\\len F(E)\\\\\n &\\qquad=\\len\\Ker(F(u))+\\len\\Coker(F(v)).\n\\end{aligned}\n\\]\n例如取域 $k$ 上的环 $A=k[t]/(t^2)$，令 $F=k\\otimes_A-$。\n对短正合列 $0\\to(t)\\to A\\to k\\to0$，所得的三个模均同构于 $k$。\n第一支映射为零，第二支为同构。故左端为 $1+1-1=1$，全来自第一支映射的核。\n这也说明仅有右正合性时，长度不等式可以严格。"]]}]
