@@ -5752,3 +5752,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1427 商概形的切空间及光滑性疑点
 
 单排用 `python review/editions/build.py r1427`。[对照记录和数学复核](R1427.md)。
+
+## R1428 局部完全交的延拓与法层
+
+单排用 `python review/editions/build.py r1428`。[对照记录和数学复核](R1428.md)。
