@@ -5796,3 +5796,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1438 由图的理想判定态射的提升
 
 单排用 `python review/editions/build.py r1438`。[对照记录和数学复核](R1438.md)。
+
+## R1439 Plücker 公式与正规化的直像
+
+单排用 `python review/editions/build.py r1439`。[对照记录和数学复核](R1439.md)。
