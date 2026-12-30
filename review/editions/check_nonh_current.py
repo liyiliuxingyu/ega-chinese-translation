@@ -182,6 +182,9 @@ def check(stage, initial, raw, release=None):
     if 'r1439' in changes:
         # 第 6.1 件第 1 面左侧的正规化态射以及两列结构层。
         diagrams += 1
+    if 'r1443' in changes:
+        # 第 6.1 件第 4 面框中公式及从分支数修正项垂下的引线。
+        illustrations += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
