@@ -5780,3 +5780,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1434 对数微分和两行谱序列
 
 单排用 `python review/editions/build.py r1434`。[对照记录和数学复核](R1434.md)。
+
+## R1435 二项复形的两种滤过和一个问号
+
+单排用 `python review/editions/build.py r1435`。[对照记录和数学复核](R1435.md)。
