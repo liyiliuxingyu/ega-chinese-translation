@@ -1,0 +1,10 @@
+[{"anchor":"第 7 节第 5 目定义 1 一致（见同处命题 7 的推论）。一般情形下两定义有别，因为一个 $k$-代数即使是整环，其根基也可能非零。\\transnote{末句的“根基”指 Jacobson 根基。","length":226,"source":"94aa4a722cadb1a80f3a8d299546c8bd4888af8f4c258b94fd698184359453a5","target":"eed64206efb7920ea52237d4e4fb01d419b8aeabc2485b48bfc736a92151f3fc","edits":[[60,60,"雅各布森"],
+[61,62,""],
+[79,87,"原印作"],
+[88,89,"r"],
+[90,90,"di"],
+[91,99,"al"],
+[121,131,"雅各布森"],
+[132,133,""],
+[145,146,""]]},{"anchor":"现设 $X=\\Spec(A)$，其中 $A$ 为有限型 $k$-代数，并令 $\\Omega$ 为 $k$ 的一个代数闭包。以 $\\mathfrak N'$ 记 $A\\otimes_k\\Omega$ 的","length":551,"source":"08b692c1ff3138eccad03149d4cf3d1d4f5e46936c1cc69eb0b173cf6f6c1100","target":"0a9822ce7b73dd369bc7d124d7a1d06fbff2971bf63fe8c240ad6877a3374e56","edits":[[103,104,""],
+[540,541,""]]},{"anchor":"现设 $K/k$ 准伽罗瓦，取 $G=\\operatorname{Aut}_k(K)$，置 $k'=K^G$。由正规性，$k'$ 中元素的所有 $k$-共轭元都等于该元素，故 $k'/k$ 纯不可分。","length":280,"source":"cf99b06b81a7df9cd2216c4fb75ac40a44b04a03015ec372605060ee207f92f7","target":"456760a629bf50c451ffcdbe087f0130f872586d6102b80eaf3ca7988d3f2781","edits":[[280,280,"\n\n\\noindent\\textbf{译者例（先扩域再取约化）。}\n令 $k=\\mathbf F_p(T)$，取整数 $r\\ge1$，置 $q=p^r$，并令 $\\alpha^q=T$。\n多项式 $U^q-T$ 对素元 $T$ 满足 Eisenstein 判据，故 $L=k(\\alpha)$ 在 $k$ 上的次数为 $q$。\n设 $X=\\Spec L$。它已经约化，但\n\\[\n L\\otimes_k L\\simeq L[U]/((U-\\alpha)^q),\n\\]\n故在 $k$ 上并不几何约化。以 $L$ 为新基域后再取约化，所得正是 $\\Spec L$，这时它在新基域上几何约化。\n\n更一般地，对任意扩域 $K/k$，在 $K$ 的代数闭包内取 $T$ 的唯一 $q$ 次根 $\\alpha$。\n因 $U^q-T$ 只有这一个根，它在 $K[U]$ 中只有一个首一不可约因子，故\n$(L\\otimes_k K)_{\\mathrm{red}}\\simeq K(\\alpha)$。\n若 $\\alpha\\notin K$，则 $\\alpha$ 在 $K$ 上的极小多项式次数大于一，在代数闭包上有重根。\n再扩域到代数闭包便出现非零幂零元。反之，若 $\\alpha\\in K$，约化所得就是 $K$。\n所以此例中使约化后几何约化的扩域必须包含 $L$ 的一个 $k$-同构像，有限扩域的最小次数恰为 $p^r$。\\par"]]}]
