@@ -165,6 +165,9 @@ def check(stage, initial, raw, release=None):
     if 'r1430' in changes:
         # 第 4.2 件第 18 面左侧铅笔图。按可见线段重绘，上部淡字以省略号标出。
         illustrations += 1
+    if 'r1431' in changes:
+        # 第 4.3 件第 2 面。乘积、截面、扭子三组图，各有结构图和复形图。
+        diagrams += 6
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
