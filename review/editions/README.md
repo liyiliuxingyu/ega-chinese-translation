@@ -5808,3 +5808,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1441 第四章第二分册　几何约化与纯不可分扩域
 
 单排用 `python review/editions/build.py r1441`。[对照记录和数学复核](R1441.md)。
+
+## R1442 Plücker 公式与分支交项
+
+单排用 `python review/editions/build.py r1442`。[对照记录和数学复核](R1442.md)。

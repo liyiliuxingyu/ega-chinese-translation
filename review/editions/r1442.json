@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.1\n\\p",
+    "length": 34,
+    "source": "6d4029c66b87f582b132d0b2fe7421dc1d53966e7fb84d2f2f255a9263074eea",
+    "target": "3508dabdfff2d18cac5f37a776469c26fb75aa38f308d4e9961eda2b73b5a78f",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.1 1442\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:pl:3}{}\\textbf{〔第 3 面　Plücker 公式和按分支求和〕}\\transnote{IHÉS 档案第 6.1 件，第 3 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $2$。上端有手画方框，右上为档号。第一行的第一个 $D_X$ 前有墨团，以下依折痕下方的展开式试读为负号。}\n\\[\n \\boxed{\\displaystyle\n -\\chi(\\widehat X)=\\chi(-D_X)-\\chi(V)\n    -\\sum_{\\substack{x\\text{ 为 }X\\\\\\text{的奇点}}}\\delta(x)}\n\\]\n\\par 当我们研究画在 $V$ 上的曲线 $X$ 的几何时，问题因而归结为对一个给定的除子类 $D$，计算\n$\\chi(D)-\\chi(V)$。例如可以这样来做，在 Plücker 公式中，以一条特别简单的、定义除子类 $D$ 的曲线代替 $X$。把公式写开，就得到\n\\transnote{此处的 $\\chi(D)$ 未见负号。“定义”是行末删字上的改笔，“类”在下一行行间。下式方括号之前另有一个涂去的字形，$h$ 前的加号加粗。}\n\\[\n g=\\bigl[\\chi(-D_X)-\\chi(V)\\bigr]+h-\\sum\\delta(x),\n\\]\n其中 $g$ 是 $X$ 的总亏格，$h$ 是 $X$ 的不可约分支数。\n\\transnote{“总”所译的字头有两道横笔，较近 total。与\\hyperlink{ih:pl:1}{第 1 面}行间所加的小字可能是同一个词。两处的量都是各分支亏格之和。}\n\\par 还可把它写成\n\\transnote{下式的 $D$ 左边只见一弯笔，下标 $X$ 旁似另有一个 $i$。右端字母的写法近 $W$。均照笔画试排，见下文。末行到“亏格”为止。}\n\\[\n \\sum_i\\bigl(g_i-1-\\chi(D_{X_i})\\bigr)\n     =-\\sum\\delta(x)-\\chi(W),\n\\]\n其中 $X_i$ 是 $X$ 的不可约分支，$g_i$ 是它们的亏格。\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{〔译者校记　总除子与分支〕}\n令 $\\chi(D)=\\chi(V,\\OO_V(D))$，沿用\\hyperlink{ih:pl:2}{第 2 面}校记的条件。由 $\\chi(\\widehat X)=h-g$，\n\\[\n g-h=-\\chi(\\widehat X)=\\chi(-D_X)-\\chi(V)-\\sum_x\\delta(x).\n\\]\n故框式和展开式相符。若正文的 $D$ 表示曲线所定的正除子类，计算差数时须在 $D$ 前加负号。若 $D$ 表示其理想层的类，便可直接用 $\\chi(D)$。无论如何，由展开式直接得到的是\n\\[\n \\sum_i(g_i-1)-\\chi(-D_X)=-\\sum_x\\delta(x)-\\chi(V).\n\\]\n这里求和只及于 $g_i-1$。不能把总除子对应的特征数径直换成各分支相应特征数的和。\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{〔译者补证　两组分支相交时的项〕}\n设 $X=A\\cup B$，其中 $A,B$ 各为若干分支的约化并，二者没有公共分支。置 $Z=A\\cap B$，交按概形取。由两个理想的交及和，得\n\\[\n 0\\to\\OO_X\\to\\OO_A\\oplus\\OO_B\n       \\xrightarrow{(a,b)\\mapsto a|_Z-b|_Z}\\OO_Z\\to0 .\n\\]\n记 $m=\\dim_k H^0(Z,\\OO_Z)$。代入各曲线的理想层正合列，得\n\\[\n \\chi(-D_X)=\\chi(-D_A)+\\chi(-D_B)-\\chi(V)+m.\n\\]\n由于 $\\widehat X$ 是 $\\widehat A$ 和 $\\widehat B$ 的不交和，若用 $\\delta(C)$ 表示曲线 $C$ 的局部项总和，同一正合列又给出\n$\\delta(X)=\\delta(A)+\\delta(B)+m$。把分支合起来时，这两式中的交项相消。单改其中一式会留下多余的项。\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{〔译者辨疑　三条直线〕}\n取 $V=\\PP^2_k$，$X$ 为三条不共点的直线之并。各 $g_i=0$，有三个普通二重点，各有 $\\delta(x)=1$。由第三章（\\hyperlink{para:3:2.1.12}{2.1.12}）、（\\hyperlink{para:3:2.1.13}{2.1.13}），\n\\[\n \\chi(V)=1,\\quad\\chi(\\OO(1))=3,\\quad\n \\chi(\\OO(-1))=0,\\quad\\chi(\\OO(-3))=1 .\n\\]\n末一数来自二次上同调，唯一的指标为 $(1,1,1)$。框式给出 $-3=1-1-3$。末式若取 $W=V$，右边为 $-4$，左边照正号算得 $-12$，即使把各 $D_{X_i}$ 改取负号，左边也只是 $-3$。故按这种分项读法末式不成立。原稿中求和号应管到何处、下标旁的小笔为何，仍存疑。\n% end ihes-6.1 1442\n"
+      ]
+    ]
+  }
+]
