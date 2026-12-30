@@ -5800,3 +5800,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1439 Plücker 公式与正规化的直像
 
 单排用 `python review/editions/build.py r1439`。[对照记录和数学复核](R1439.md)。
+
+## R1440 局部余维之和与曲面上的理想层
+
+单排用 `python review/editions/build.py r1440`。[对照记录和数学复核](R1440.md)。
