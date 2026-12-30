@@ -176,6 +176,9 @@ def check(stage, initial, raw, release=None):
         # 第 4.3 件第 5 面。两排箭头、框内配对、上部与下部的坐标图。
         diagrams += 2
         illustrations += 2
+    if 'r1436' in changes:
+        # 第 4.3 件第 6 面上部的两投影、对角及下部的扩张图。
+        diagrams += 2
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
