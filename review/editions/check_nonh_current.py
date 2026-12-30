@@ -185,6 +185,9 @@ def check(stage, initial, raw, release=None):
     if 'r1443' in changes:
         # 第 6.1 件第 4 面框中公式及从分支数修正项垂下的引线。
         illustrations += 1
+    if 'r1444' in changes:
+        # 第 6.1 件第 5 面双次数公式的方框和指向框外批语的箭头。
+        illustrations += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')

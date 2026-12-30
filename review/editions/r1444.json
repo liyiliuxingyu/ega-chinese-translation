@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.1\n\\p",
+    "length": 34,
+    "source": "6d4029c66b87f582b132d0b2fe7421dc1d53966e7fb84d2f2f255a9263074eea",
+    "target": "c71b63c8ac212fa1adc38fd7e28aa602a110e1d469bd68729bcaa39ff85edbd5",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.1 1444\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:pl:5}{}\\textbf{〔第 5 面　母线之并和局部计算〕}\\transnote{IHÉS 档案第 6.1 件，第 5 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $3$。框下引线旁的两行小字压在折痕上，横线下另起短题，余白较多。}\n\\par ［承上页］$n_1,n_2$ 的这个函数明确写出来。只要取下面这个特殊情形，取 $n_1$ 条互异的母线\n$a_i\\times\\mathbf P_1$（$1\\le i\\le n_1$）和\n$n_2$ 条互异的母线 $\\mathbf P_1\\times b_j$（$1\\le j\\le n_2$）。这时有\n\\transnote{“特殊情形”后有删笔。第一个乘号前的字母描重。第一组母线式后又删去两个短词，指标上下界依两组母线的数目读。$\\delta$ 旁有一短笔。}\n\\[\n \\begin{aligned}\n g&=0,\\qquad h=n_1+n_2,\\\\\n \\delta&=\\text{这些直线两两相交的交点数}=n_1n_2.\n \\end{aligned}\n\\]\n从而\n\\[\n \\begin{aligned}\n P(n_1,n_2)&=0-(n_1+n_2)+n_1n_2\\\\\n           &=(n_1-1)(n_2-1)-1,\n \\end{aligned}\n\\]\n所以\n\\[\n \\begin{tikzpicture}[baseline=(m.base)]\n  \\node[inner sep=0pt] (m) at (0,0) {$(h-1)$};\n  \\node[anchor=base east,inner sep=0pt] (a) at (m.base west)\n   {$\\displaystyle g=(n_1-1)(n_2-1)+{}$};\n  \\node[anchor=base west,inner sep=0pt] (b) at (m.base east)\n   {$\\displaystyle {}-\\sum\\delta(x)$};\n  \\draw ([xshift=-1.6mm,yshift=2.3mm]a.north west)\n     rectangle ([xshift=1.6mm,yshift=-1.6mm]b.south east);\n  \\draw[->] ([yshift=-.6mm]m.south) -- ++(0,-.71)\n     node[below] {$X$ 不可约时为零};\n \\end{tikzpicture}\n\\]\n\\par\\noindent\\rule{.32\\linewidth}{.4pt}\n\\par\\noindent\\underline{$\\delta(x)$ 的计算方法}　计算是局部的，为此可以假设 $X$ 是一条仿射曲线（若愿意的话，［……］奇点）。\n\\transnote{“曲线”写在被涂去的词上方。括号中“奇点”前的几个字母近 sans，若这样读则是“没有奇点”。这一读法和这里要作的计算未能相合，故留缺。}\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{〔译者补证　为什么按交点计数〕}\n沿用\\hyperlink{ih:pl:4}{第 4 面}的次序。两族母线内部彼此不交，异族每两条只交于 $(a_i,b_j)$，没有第三条经过此点。取两个因子在相应点的局部参数 $u,v$。并在交点的方程是 $uv=0$，\\hyperlink{ih:pl:1}{第 1 面}的函数对计算给出 $\\delta(a_i,b_j)=1$。其余各点正则。每个分支都是射影直线，故正规化的总亏格为零。由\\hyperlink{ih:pl:3}{第 3 面}的框式，$P$ 是同一除子类上不变的差数 $\\chi(-D_X)-\\chi(V)$，所以由这个例子就能求出一般式。\n\\par 当 $n_1,n_2$ 中有一个是零时，只取另一族，令另一族有 $r>0$ 条线。此时没有交点，公式右端为\n$-(r-1)+(r-1)=0$，与不交和相符。二者同为零只给出空的并，未用作非空曲线的例子。\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{〔译者复算　双次数的两个差分〕}\n设 $F(a,b)=\\chi(V,\\OO_V(a,b))$。将 $\\OO_V(a,b)$ 限制到第一投影的一条纤维，核为 $\\OO_V(a-1,b)$，限制所得为射影直线上的 $\\OO(b)$。第二投影同理。第三章（\\hyperlink{para:3:2.1.12}{2.1.12}）给出 $\\chi(\\PP^1,\\OO(m))=m+1$，故\n\\[\n \\begin{aligned}\n F(a,b)-F(a-1,b)&=b+1,\\\\\n F(a,b)-F(a,b-1)&=a+1.\n \\end{aligned}\n\\]\n函数 $(a+1)(b+1)$ 有相同的两个差分，差因而在 $\\mathbf Z^2$ 上为常数。常数在相减时消去，得到\n\\[\n P(n_1,n_2)=F(-n_1,-n_2)-F(0,0)\n             =(1-n_1)(1-n_2)-1 .\n\\]\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　末段的局部化〕}\n由\\hyperlink{ih:pl:2}{第 2 面}知，$\\delta(x)$ 由局部环和整闭包决定。在含 $x$ 的开邻域里取正规化，所得是原正规化的限制。故可先删去其余有限多个奇点，再取含 $x$ 的仿射开集。若 $x$ 是奇点，不能靠缩小这样的邻域使它成为正则点。上述论证只说明可以去掉其余奇点，未据此在原稿括号中补入“其余”二字。\n% end ihes-6.1 1444\n"
+      ]
+    ]
+  }
+]
