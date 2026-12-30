@@ -5732,3 +5732,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1422 局部完全交的方程与延拓
 
 单排用 `python review/editions/build.py r1422`。[对照记录和数学复核](R1422.md)。
+
+## R1423 余法层、法层与逐阶延拓的核
+
+单排用 `python review/editions/build.py r1423`。[对照记录和数学复核](R1423.md)。

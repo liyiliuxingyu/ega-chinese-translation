@@ -153,6 +153,9 @@ def check(stage, initial, raw, release=None):
     if 'r1419' in changes:
         # 第 4.2 件第 7 面定理中第一条件的交换方块。
         diagrams += 1
+    if 'r1423' in changes:
+        # 第 4.2 件第 11 面余法层与局部自由性的两条引线。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
