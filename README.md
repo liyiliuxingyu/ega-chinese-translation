@@ -1,23 +1,23 @@
 # 《代数几何基础》中文译校稿
 
-## R1408 合订与分卷
+## R1440 合订与分卷
 
-[下载可重建六份排印稿的源码包](review/releases/r1408-source.zip) · [最新接续位置](review/CHECKPOINT.md) · [分段校样](review/pdf/) · [逐次校记](review/editions/INDEX.md)
+[下载可重建六份排印稿的源码包](review/releases/r1440-source.zip) · [最新接续位置](review/CHECKPOINT.md) · [分段校样](review/pdf/) · [逐次校记](review/editions/INDEX.md)
 
 | PDF | 排印页数 | 核验的内部链接 |
 | --- | ---: | ---: |
-| [中文合订工作稿](review/pdf/r1408-single.pdf) | 3,500 | 39,462 |
-| [第一卷](review/pdf/r1408-EGA-I.pdf) | 301 | 3,306 |
-| [第二卷](review/pdf/r1408-EGA-II.pdf) | 344 | 3,689 |
-| [第三卷](review/pdf/r1408-EGA-III.pdf) | 398 | 3,583 |
-| [第四卷](review/pdf/r1408-EGA-IV.pdf) | 1,861 | 20,371 |
-| [第五卷预备笔记（残稿）](review/pdf/r1408-EGA-V.pdf) | 593 | 3,363 |
+| [中文合订工作稿](review/pdf/r1440-single.pdf) | 3,560 | 39,711 |
+| [第一卷](review/pdf/r1440-EGA-I.pdf) | 301 | 3,306 |
+| [第二卷](review/pdf/r1440-EGA-II.pdf) | 344 | 3,689 |
+| [第三卷](review/pdf/r1440-EGA-III.pdf) | 400 | 3,584 |
+| [第四卷](review/pdf/r1440-EGA-IV.pdf) | 1,861 | 20,371 |
+| [第五卷预备笔记（残稿）](review/pdf/r1440-EGA-V.pdf) | 652 | 3,573 |
 
 全套仍在译校。页数只用于识别文件。第五卷存稿有重叠、缺文和未决读法，数学疑点和译者补证的状态见[问题清单](review/editions/QUESTIONS.md)。表外的新校样会先随各次校记发布。
 
-[逐页译校表](review/pages.csv) · [中法术语](review/editions/terms.csv) · [原件与编译说明](review/editions/README.md) · [六份文件核验结果](review/releases/r1408-check.json) · [PDF 校验值](review/pdf/SHA256SUMS) · [源码包校验值](review/releases/SHA256SUMS)
+[逐页译校表](review/pages.csv) · [中法术语](review/editions/terms.csv) · [原件与编译说明](review/editions/README.md) · [六份文件核验结果](review/releases/r1440-check.json) · [PDF 校验值](review/pdf/SHA256SUMS) · [源码包校验值](review/releases/SHA256SUMS)
 
-解压源码包后先读 `START.md`。Windows 可运行 `review/editions/rebuild.cmd`。命令行可在解压目录运行 `python review/editions/volumes.py r1408 --local-format`。请按包内说明准备 Python、XeLaTeX 和中文字体。
+解压源码包后先读 `START.md`。Windows 可运行 `review/editions/rebuild.cmd`。命令行可在解压目录运行 `python review/editions/volumes.py r1440 --local-format`。请按包内说明准备 Python、XeLaTeX 和中文字体。
 
 ## 历史底稿与旧版接续说明
 
