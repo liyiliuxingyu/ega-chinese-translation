@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.2\n\\p",
+    "length": 34,
+    "source": "56ac517db88331a74f576f6b1b25710d5d812b43e5d3fb9f101e0cee4a11c1e6",
+    "target": "8a562b59d4ae0e96d109310eaed3641bbd41959dacad35d257f2b7fe7ae26b92",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.2 1450\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:low:2}{}\\textbf{〔第 2 面　平面曲线，圆锥曲线与三次曲线〕}\\transnote{IHÉS 档案第 6.2 件，第 2 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。顶端横删“从而 $\\ell(D)=3$，故……”一行。标题和右侧的推论各有框。式（6）写在左旁，由下向上读。下半面有两处圈起的删稿，末行未完。}\n\\par\\noindent A）\\fbox{不退化为一条直线的平面曲线}\n\\quad\\fbox{$\\dim S=2$，从而 $\\ell(D)\\geq3$}\n\\par 由（5 bis）可见［……］。\n\\transnote{维数式中的等号有重笔。题框下有一行局部被删，其中“$d=1$ 不可能”与右框相压。以下依边线读入左旁。}\n\\[\n \\text{(6)}\\qquad\n \\left\\{\\begin{aligned}\n &d\\leq3\\ \\text{或}\\ g\\leq1\\quad\\text{蕴含}\\\\\n &g\\leq d-2\\quad(\\text{等号成立}\\ \\Longleftrightarrow\\ \\ell(D)=3).\n \\end{aligned}\\right.\n\\]\n这就表明 $d\\ne1$。\n\n\\par\\noindent 1）$d=2$。于是（6）给出 $g=0$。\n\\transnote{“于是”之后一行用波线删去，有 $g=0$、$\\ell(K-D)=0$。式号（6）左边划去另一记号，再下一行的末尾可辨“圆锥曲线”。}\n\\par 再者，亏格为零的 $C$ 上所有二次除子都等价（并且没有固定点），所以看出，\\underline{平面上所有圆锥曲线都射影等价}。它们是\\underline{亏格为零的非奇异曲线}（非奇异是因为由（3）可见 $\\delta=0$）。\n\\transnote{“并且没有固定点”末几个字按缩写和上下文读。段末横删“此外”及含 $g=0\\Longleftrightarrow d=2$、（5 bis）的一行。}\n\n\\par\\noindent 2）$d=3$。平面三次曲线。公式（5 bis）给出 $g\\leq1$。\n\\transnote{不等号涂改。横折痕下的两段有斜线和大波线，分列如下，不能与随后带下划线的结论合读。}\n\\par\\noindent\\textbf{〔原稿删段一〕}　［……］若 $g=0$，则公式［……］给出 $d=2$。圆锥曲线是仅有的［……］亏格为 $0$ 的平面曲线［……］。\n\\par\\noindent\\textbf{〔原稿删段二〕}　［……］$g=1$，［……］由（5 bis）［……］。平面三次曲线［……］亏格为 $1$ 的平面曲线。\n\\par\\noindent\\textbf{〔续正文〕}　由（3）看出，\\underline{平面三次曲线的亏格为 $0$ 或 $1$}。一条平面三次曲线的亏格为 $1$ 的充要条件是它非奇异。\n\\par 若 $g=0$，则 $\\ell(D)=4$，所以须在射影空间 $|D|$ 中选一个射影超平面（这个空间是［接下页］\n\\transnote{“射影超平面”前原有“线性系”等字，后删。末行右端另涂去一词。}\n\n\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{〔译者复算　何时有等号〕}\n仍在代数闭域上考虑不可约曲线，$C$ 取为平面像的正规化。设 $L=\\OO_C(D)$。平面坐标所给的三个独立截面张成 $W\\subset H^0(C,L)$。由\\hyperlink{ih:low:1}{前面的（0）和（5 bis）}，在（6）的任一条件之下，\n\\[\n 0\\leq\\operatorname{codim}_{H^0(C,L)}W\n     =\\ell(D)-3=d-2-g .\n\\]\n因此等号当且仅当所用的线性系完全。若 $d=2$，必有 $g=0$ 且取等号。若 $d=3$，则 $g=0$ 时余维为一，$g=1$ 时才为零。故删段中从 $g=0$ 推出 $d=2$ 少了完全性条件。上页的尖点三次曲线正好落在余维为一的情形。\n\n\\par\\medskip\\Needspace{9\\baselineskip}\\noindent\\textbf{〔译者补证　圆锥曲线的射影等价〕}\n亏格零时，任取 $P\\in C$，黎曼--罗赫公式给出 $\\ell(P)=2$。因而有一个恰在 $P$ 有一阶极点的有理函数，它给出到射影直线的次数一映射。两曲线光滑且射影，故此映射为同构。在射影直线上任意两点之差都是两个线性式之比的主除子，遂知任意两个二次除子线性等价。二次完全线性系没有固定点，因在每个点都有一个不消失的线性式的平方。\n\\par 取基 $s^2,st,t^2$，像的方程为 $XZ=Y^2$。在 $X\\ne0$ 和 $Z\\ne0$ 上，分别由 $Y/X$ 和 $Y/Z$ 得到参数，故这是同构，特征二时也成立。另选一组基仅使像相差射影变换。这里的“所有”承题头的不可约条件。若底域不代数闭，实圆锥曲线 $X^2+Y^2+Z^2=0$ 无实点，与有实点的上述曲线不可能在实数域上射影等价。\n\n\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{〔译者校记　射影超平面〕}\n次数三而亏格零时，$V=H^0(C,L)$ 为四维，$|D|$ 的点是 $V$ 中的一维子空间。原稿所选的是其中的一个射影平面，由 $V$ 中的三维子空间 $W$ 给出。按第二章（\\hyperlink{para:2:4.2.4}{4.2.4}）、（\\hyperlink{para:2:4.2.6}{4.2.6}）的商空间约定，$|D|=\\PP(V^\\vee)$，而 $W$ 作为一维商的核确定 $\\PP(V)$ 的一点。下页对系数施加的条件正是要让 $W$ 无公共零点。\n% end ihes-6.2 1450\n"
+      ]
+    ]
+  }
+]
