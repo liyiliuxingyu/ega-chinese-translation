@@ -168,6 +168,10 @@ def check(stage, initial, raw, release=None):
     if 'r1431' in changes:
         # 第 4.3 件第 2 面。乘积、截面、扭子三组图，各有结构图和复形图。
         diagrams += 6
+    if 'r1434' in changes:
+        # 第 4.3 件第 4 面。中部折角、右侧同态和小图、左下双线与坐标、右下折列。
+        diagrams += 5
+        illustrations += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
