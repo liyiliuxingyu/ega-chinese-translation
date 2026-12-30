@@ -162,6 +162,9 @@ def check(stage, initial, raw, release=None):
     if 'r1427' in changes:
         # 第 4.2 件第 16 面左旁图。保留两处包含号、粗斜箭头及右边两竖线。
         diagrams += 1
+    if 'r1430' in changes:
+        # 第 4.2 件第 18 面左侧铅笔图。按可见线段重绘，上部淡字以省略号标出。
+        illustrations += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
