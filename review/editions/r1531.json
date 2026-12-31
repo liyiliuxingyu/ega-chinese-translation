@@ -1,0 +1,129 @@
+[
+  {
+    "anchor": "\\subsection*{法稿第 20 页划去",
+    "length": 33,
+    "source": "3d748692bd8e3c30126a03aa6caa2e6d1a1a555dc4f99ba1d528cbede9ba65f1",
+    "target": "6bcf19b454adf57830b71269e4777a60f4fa4ab4e6b645e7165954629b68afb4",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.2 1531\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "IHÉS 本（a）只说“$Y$ 上的模 $\\G",
+    "length": 189,
+    "source": "8a780a7ba6a474f25bb563ba64d287be00e61efcd66827c25aa3e7f22bde7b8d",
+    "target": "fc7f0a10cca93fced76d4672506e022f4dd618c5e7f9555243aa46cdb15d579d",
+    "edits": [
+      [
+        0,
+        4,
+        "旧扫描与第"
+      ],
+      [
+        5,
+        15,
+        "25"
+      ],
+      [
+        16,
+        45,
+        ""
+      ],
+      [
+        46,
+        65,
+        ""
+      ],
+      [
+        99,
+        99,
+        "，又在 $P$ 上添对偶号"
+      ],
+      [
+        124,
+        154,
+        ""
+      ],
+      [
+        189,
+        189,
+        "\n\n\\par\\medskip\\noindent\\textbf{IHÉS 第 2.1.2 件第 18 面末两行。}\\transnote{右下角号 20。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。两行均在划销段内。（a）的 $\\GG$ 与 $Y$ 各有下划线。（b）的性质符号后覆打三格，试读 \\emph{est}（是），下文仍作 \\emph{suivantes}（下列）。末尾 \\emph{pour un module de} 的 \\emph{de} 所接限定语及下文均缺。}\n\\par\\noindent a）$Y$ 上的模 $\\GG$ 相对于 $P$ 平坦。\n\\par\\noindent b）设 $\\calP$ 为关于一个模的下列性质之一……〔本面止于介词。〕\n\\par\\medskip"
+      ]
+    ]
+  },
+  {
+    "anchor": "条号据（\\hyperlink{new:V-H:",
+    "length": 84,
+    "source": "8a010052a2c745c865361d2f107f313ad737179a94b096ef48f278ed67d1413c",
+    "target": "3c097489a3da033f4ad9b091258df51f0b0470b663def2ad9a49b44a229c38cb",
+    "edits": [
+      [
+        0,
+        1,
+        "第 25 "
+      ],
+      [
+        2,
+        3,
+        "稿第 22 面行间可辨 \\emph{de} 前的（i）和（viii）。对读\\hyperlink{leaf:VH:F:23}{法稿第 23 页}"
+      ],
+      [
+        33,
+        33,
+        "，那里在退去"
+      ],
+      [
+        34,
+        34,
+        "旧表上方重打了"
+      ],
+      [
+        35,
+        38,
+        "样的两端项号，后接（12.1.1）。本处条号据此"
+      ],
+      [
+        40,
+        44,
+        "。"
+      ],
+      [
+        46,
+        48,
+        "（IV，\\hyperlink{new:IV-"
+      ],
+      [
+        50,
+        58,
+        ":12.1.1}{12.1.1}）的"
+      ],
+      [
+        60,
+        60,
+        "及作者勘误见\\hyperlink{note:VH:5:correction}{下文}"
+      ],
+      [
+        61,
+        74,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "按\\hyperlink{heading:VH:1}{第 1 目",
+    "length": 57,
+    "source": "de59e3707f1b111ed1b720591c5b258d9d4b878eabe97ea256d1782ecdbcda43",
+    "target": "af26f77a4305c5d2125408a08974f3642a6322de5b3d6f7efcd205d0e1b22213",
+    "edits": [
+      [
+        57,
+        57,
+        "\n\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{〔译者补证，待外审〕从截面上的点到截面的参数。}\n以行间所引八项中的（viii）为例。依（\\hyperlink{new:V-H:5.6}{5.6}）及其\\hyperlink{note:VH:5:correction}{订正}，在截面模的支集上，纤维模几何逐点整的点构成开集。若要每个点都满足条件，便要从参数空间中去掉坏点的像。支集固有时，由（\\hyperlink{new:V-H:5.7}{5.7}）得到开集。只凭旧（a）和原来的维数等式却没有这一保证。\n\n取代数闭域 $k$，以 Segre 嵌入把 $\\PP^1_k\\times_k\\PP^1_k$ 看成 $\\PP^3_k$ 中的光滑二次曲面。以 $[u_0:u_1]$、$[v_0:v_1]$ 为两组坐标。删去点 $p=([1:0],[1:0])$，所得开集记为 $X$，取 $\\FF=\\OO_X$。每个超平面在原曲面上截出纯一维的非空除子，删去一点以后仍然如此。于是旧（a）的假设成立，截面模平坦，且各纤维都是 Cohen--Macaulay 的。\n\n取仿射直线上的参数 $t$，使超平面在曲面上的方程为\n\\[\n                    (u_1-tu_0)v_1=0 .\n\\]\n两个分支交于 $([1:t],[1:0])$。当 $t\\ne0$ 时，交点仍在 $X$ 上，那里局部方程为 $(u_1/u_0-t)(v_1/v_0)=0$，局部环不是整环。当 $t=0$ 时，所删的恰是交点，截面是两条仿射直线的不交并，几何逐点整，尽管它不整。因此所求参数集在这条仿射直线上的逆像是单点集 $\\{0\\}$，并不开。这里专为检验从局部到全纤维这一步举例，未据此拟补旧（b）。\n% end ihes-2.1.2 1531"
+      ]
+    ]
+  }
+]
