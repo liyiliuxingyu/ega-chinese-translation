@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 1.2\n\\p",
+    "length": 34,
+    "source": "ec8eea7070e4320726f2a4b532ef8c4b2c97b1e9efc4f964107241c84cca2cca",
+    "target": "e3752da577163a0bd50959ee91a67e5862aab64060a235bd510e7ba6f44ba95e",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-1.2 1512\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:newed:3}{}\\textbf{〔第 3 面　第六节与锥顶的局部上同调〕}\\transnote{IHÉS 档案第 1.2 件，第 3 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $13$，本件末面。题意承本件\\hyperlink{ih:newed:1}{首面}。}\n\\par 说到《代数几何基础》第三章的重版，我还要指出另外两处需要下点功夫的地方。\n\\par\\medskip a）把现有的第 6 节整理一下。说老实话，这一节现在的样子实在不行。希望到需要的时候，会有 Illusie 的一篇讲稿可用。\\transnote{原作 \\emph{un tapis Illusie}，这里暂按一篇铺陈这个题目的文字理解。原稿未列篇名。}\n\\par\\medskip b）找个地方把射影概形的上同调，同它们的锥上以顶点为支集的局部上同调之间的确切关系写出来。\n\\par\\medskip 请尽快把诸位的意见寄给我。即使对我提出的工作计划没有异议，也请给我来信，好让我向 Wimmers（North Holland 的）把情况说清楚。\n\\par\\medskip\\hspace*{6em}谨致亲切的问候\\transnote{末行 \\emph{Bien cordialement}。下方大片留白，未见签名及日期。}\n\n\\par\\bigskip\\begingroup\\small\\Needspace{8\\baselineskip}\\noindent\\textbf{〔译者补证　锥顶的次数移位〕}\n原印第三章\\hyperlink{heading:3:6}{第 6 节}讨论局部与整体的 Tor 和 Ext 函子以及 Künneth 公式。b 项的关系在同章\\hyperlink{orig:III.1:81}{提要}中另见第 10 节的题目。手稿这里没有写公式。以下只说明一个常用情形。\n\\par 设 $S$ 是域 $k$ 上由有限个一次元 $x_0,\\ldots,x_r$ 生成的分次代数，$S_0=k$，$M$ 为有限生成分次 $S$-模。记 $X=\\operatorname{Proj}S$、$C=\\operatorname{Spec}S$，$v$ 为 $S_+$ 对应的锥顶。记 $M$ 在 $C$ 上给出的层为 $\\mathcal G$，在 $X$ 上给出的层为 $\\mathcal F$。对每个 $n\\in\\mathbf Z$ 有正合列\n\\[\n 0\\longrightarrow H^0_v(C,\\mathcal G)_n\n \\longrightarrow M_n\\longrightarrow H^0(X,\\mathcal F(n))\n \\longrightarrow H^1_v(C,\\mathcal G)_n\\longrightarrow0 ,\n\\]\n而对 $i\\geqslant1$ 有典范同构\n\\[\n H^i(X,\\mathcal F(n))\\simeq H^{i+1}_v(C,\\mathcal G)_n .\n\\]\n\\par 事实上，$U=C-\\{v\\}$ 由各 $D(x_j)$ 覆盖，$X$ 由各 $D_+(x_j)$ 覆盖。若 $f$ 是取出的一组 $x_j$ 的积，相应交集都是仿射的。由第二章\\hyperlink{para:2:2.5.2}{（2.5.2）}和\\hyperlink{para:2:2.5.14}{（2.5.14）}，在射影一侧有\n\\[\n \\Gamma(D_+(f),\\mathcal F(n))=(M_f)_n .\n\\]\n两边限制都是局部化，故 $U$ 上 $\\mathcal G$ 的 Čech 复形取 $n$ 次齐次部分，就得到 $X$ 上 $\\mathcal F(n)$ 的 Čech 复形。参看第三章\\hyperlink{orig:III.1:96}{原印第 96 页}的分次计算。因 $C$ 仿射，$\\Gamma(C,\\mathcal G)=M$，且 $\\mathcal G$ 在 $C$ 上的高次上同调为零。对闭集 $\\{v\\}$ 与补集 $U$ 的支集长正合列取 $n$ 次齐次部分，即得两式。\n\\par 若 $S=M=k[T]$，则 $(M_T)_n=kT^n$。负次时 $M_n=0$，故 $H^1_v(C,\\mathcal G)_n$ 为一维。但 $n=0$ 时 $H^0(X,\\mathcal F)=k$，而 $H^1_v(C,\\mathcal G)_0=0$，可见高次同构不能用于 $i=0$。\\par\\endgroup\n% end ihes-1.2 1512\n"
+      ]
+    ]
+  }
+]
