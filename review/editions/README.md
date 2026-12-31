@@ -6036,3 +6036,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1498 第七章中的阿贝尔概形与对偶性
 
 单排用 `python review/editions/build.py r1498`。[对照记录和数学复核](R1498.md)。
+
+## R1499 经典群的扭子、Picard 概形及留数与对偶性
+
+单排用 `python review/editions/build.py r1499`。[对照记录和数学复核](R1499.md)。
