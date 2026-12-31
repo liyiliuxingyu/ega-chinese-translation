@@ -197,6 +197,9 @@ def check(stage, initial, raw, release=None):
     if 'r1459' in changes:
         # 第 6.3 件第 4 面译者补证中的右乘方块。
         diagrams += 1
+    if 'r1464' in changes:
+        # 第 6.4 件第 4 面的除子和循环次数三角图。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
