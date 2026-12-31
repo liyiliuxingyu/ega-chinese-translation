@@ -209,6 +209,9 @@ def check(stage, initial, raw, release=None):
     if 'r1470' in changes:
         # 第 6.4 件第 8 面左边两圈批语与折线箭头。
         illustrations += 1
+    if 'r1474' in changes:
+        # 第 6.4 件第 11 面旁批的约化、各分支及正规化箭头。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
