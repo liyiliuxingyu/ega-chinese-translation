@@ -6116,3 +6116,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1518 讨论班单行本与第三章重版的时间
 
 单排用 `python review/editions/build.py r1518`。[对照记录和数学复核](R1518.md)。
+
+## R1519 有多少工作值得重做
+
+单排用 `python review/editions/build.py r1519`。[对照记录和数学复核](R1519.md)。
