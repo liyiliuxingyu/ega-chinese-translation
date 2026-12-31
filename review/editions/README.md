@@ -6024,3 +6024,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1495 数值等价与一族正除子
 
 单排用 `python review/editions/build.py r1495`。[对照记录和数学复核](R1495.md)。
+
+## R1496 全书计划与第七章的范围
+
+单排用 `python review/editions/build.py r1496`。[对照记录和数学复核](R1496.md)。
