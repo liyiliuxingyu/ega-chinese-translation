@@ -218,6 +218,9 @@ def check(stage, initial, raw, release=None):
     if 'r1487' in changes:
         # 第 6.5 件第 8 面补证中关联簇的两投影。
         diagrams += 1
+    if 'r1491' in changes:
+        # 第 6.6 件第 2 面相交曲线与两份椭圆曲线上标点的认同。
+        illustrations += 2
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')

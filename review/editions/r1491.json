@@ -1,0 +1,33 @@
+[
+  {
+    "anchor": "次面分别说到相对于底的射影性和局部射影性，故依",
+    "length": 27,
+    "source": "3d7eede33b014b17c45b98621cd078f5c12fb0abed08ccf6bdb3f3648b68dd56",
+    "target": "d49628cc631af5d1af6840cd7f464aea91e47041cce8bd783b5bc77655ed92e9",
+    "edits": [
+      [
+        0,
+        0,
+        "\\hyperlink{ih:curveproj:2}{"
+      ],
+      [
+        2,
+        2,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 6.6\n\\p",
+    "length": 34,
+    "source": "3eb830949c4fbdc9f9bf5d6c0f9ec7539015ba0f9d88ce36a1e090d4de513c6c",
+    "target": "8b637137de8c09cf5d3db4a7e67e1574185e92afb3308772181e469a4cc31571",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.6 1491\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:curveproj:2}{}\\textbf{〔第 2 面　相伴的椭圆曲线丛与取商问题〕}\\transnote{IHÉS 档案第 6.6 件，第 2 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $26$，旁有一斜笔。标题左有一道竖线。承\\hyperlink{ih:curveproj:1}{题签}。}\n\\par\\noindent 一例。一个维数为 $1$ 的诺特局部整环上的一条简单、〔涂去数笔〕固有且连通的曲线，在这个环上却并不射影。\\transnote{simple 字面作“简单”，用法见下。propre 之后行上补一词，暂读作 connexe。local 与 de dim 之间插入的两词似为 noeth.、intègre。末词暂读作 ledit。}\n\\par 从熟知的、以 $\\mathbf Z$ 为群的局部平凡主纤维丛出发，底为\\transnote{表示“局部平凡”的缩写分两行。等号右侧是手绘的两条相交曲线，原图没有点名。}\n\\[\n Y=\\quad\n \\begin{tikzpicture}[baseline=-.35ex]\n  \\draw (0,.34) .. controls (1,-.18) and (3,-.27) .. (4,.31);\n  \\draw (0,-.32) .. controls (.92,.48) and (3,.49) .. (4,-.18);\n \\end{tikzpicture}\n\\]\n让 $\\mathbf Z$ 在椭圆曲线 $E$ 上作用，以一个 $a\\in E(k)$ 作平移，其中 $a$ 的\\underline{阶为无穷}。\\transnote{“以一个”之前有涂笔。d’ordre 与 infini 分在两行，各有下划线。}于是得到一个以 $E$ 为纤维的相伴局部平凡丛，记为 $X$。它在 $Y$ 上局部射影，却不在 $Y$ 上射影。\\transnote{“相伴的”在行间添入，暂读作 associé。}\n\\par 再者，群 $\\mathbf Z/2\\mathbf Z$ 作用在这整个情形 $(X\\xrightarrow{f}Y)$ 上。能否取商呢？并非总能。不过，若 $Y$ 由两个分支 $E,E$ 组成，把它们如图所示粘起来，则可以取商（$2b=a$）。\\transnote{“若”之后的 $Y$ 有重笔。图左另有一大环笔。两条曲线都在左标 $-b$，右标 $b$。括号左端与 $2$ 连写，按下文认同两条纤维的平移量读出。}\n\\[\n \\begin{tikzpicture}\n  \\draw (-1.95,.35) .. controls (-1.20,.96) and (.7,.96) .. (1.95,.70);\n  \\draw (-1.95,-.57) .. controls (-.65,-.79) and (1.2,-.62) .. (1.95,-.27);\n  \\fill (-1.36,.651) circle(1.6pt) node[above=2pt] {$-b$};\n  \\fill (1.30,.804) circle(1.6pt) node[above=2pt] {$b$};\n  \\fill (-1.36,-.641) circle(1.6pt) node[below=2pt] {$-b$};\n  \\fill (1.30,-.476) circle(1.6pt) node[below=2pt] {$b$};\n  \\draw[<->](-1.36,.511)--(-1.36,-.501);\n  \\draw[<->](1.3,.664)--(1.3,-.336);\n \\end{tikzpicture}\n\\]\n\\par 事实上，在 $E\\times E$ 中，按平移 $a$ 把 $(-b)\\times E$ 和 $b\\times E$ 认同。可是〔划去数词〕$E\\times E-\\mathrm{diag}$ 在 $E$ 上是\\underline{仿射的}，而它和一个平移像便覆盖……\\transnote{涂去处未读定。diag 的末笔有改写。沿纸边的末行暂读为 et ceci et un translaté recouvrent，以下有几点，未见所覆盖的对象。}\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　旧称和两个底〕}\n第三章（\\hyperlink{cov:3:7.8.10}{7.8.10}，ii）原印亦用 \\emph{simple}，后由作者在\\hyperlink{err3b:4}{清单三 B 第 4 项}改作 \\emph{lisse}，即光滑。此条订正针对第三章。这里保留稿上的旧称，下面按光滑曲线来检验。\n\\par 两图所画的底都有两个分支。题头的底却是局部整环的谱。局部环的谱中，含闭点的任何开集就是全空间。因此若“局部”取底上的扎里斯基拓扑，则局部射影在这个底上已经蕴涵射影。原稿在两图之间提出取商问题，没有写出全部粘合映射和对合，须把取商前后的叙述分开。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　末行的仿射开集〕}\n把第二图之后的认同具体读成 $(-b,z)\\sim(b,z+a)$。作保持第一坐标的自同构\n\\[\n (x,z)\\longmapsto(x,z-x).\n\\]\n对角线变成 $E\\times\\{0\\}$。它的补集在第一因子上仿射，因为 $E$ 去掉一点是仿射曲线。把对角线在第二坐标上平移一个非零常数，两个补集便覆盖 $E\\times E$。又因 $a=2b$，两点的新坐标满足 $z+b=z+a-b$，两个补集都与认同相容。若只作这一个认同，新的纤维坐标就使粘合成为恒等粘合，从而在把 $-b,b$ 粘成一点的曲线上得到乘积。故从这几行本身还推不出题头的非射影性。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者补例　局部整环上的构造〕}\n以下另取有理曲线作正规化，保留无限阶平移，以说明题头要求的例子如何实现。取 $k=\\mathbf C$，$E/k$ 为椭圆曲线，$a\\in E(k)$ 为无限阶点。置\n\\[\n P=k[s]_{(s)},\\qquad\n R=P[t]/(t^2-t-s),\\qquad A=P+sR\\subset R.\n\\]\n把 $s$ 换成 $t(t-1)$，便见 $R$ 是仿射直线上在 $0,1$ 两点处的半局部环。它在 $P$ 上以 $1,t$ 为基，$A=P\\oplus Pst$ 正是两点取值相等的函数环。$A$ 在 $P$ 上有限，且 $A/sA\\simeq k[w]/(w^2)$，这里 $w$ 是 $st$ 的类。故 $A$ 是一维诺特局部整环，极大理想为 $sR$。记 $T=\\Spec R$，$S=\\Spec A$。\n\\par 在 $T\\times E$ 上按 $(0,z)\\sim(1,z+a)$ 认同两条闭纤维，所得概形记为 $W$。具体地，把两条闭纤维的不交并一边嵌入 $T\\times E$，另一边映到 $E$，分别用恒等和 $z\\mapsto z-a$，取这两个箭头的推出。\\transnote{参看 \\textit{The Stacks Project}，Tag 0ECH，命题 37.67.3。此处往 $E$ 的映射有限，每一纤维的两个点在 $T\\times E$ 中有共同的仿射开邻域。例如从第二因子删去一个异于这两个点的投影的闭点即可。}\n两条闭纤维在 $S$ 上都映到闭点，故得到 $W\\to S$。\n\\par 以 $P\\to k[[s]]$ 作忠实平坦换底。模 $s$ 的两个单根 $0,1$ 都能提升，因而\n\\[\n R'=k[[s]]\\times k[[s]],\\qquad\n A'=k[[s]]\\times_k k[[s]].\n\\]\n上面的推出可在仿射开集上用环的纤维积计算。平坦张量保持给出纤维积的核，故与这一换底可交换。现在两条分支已经分开，只在第二支上把坐标改成 $z-a$，便得\n\\[\n W\\times_S\\Spec A'\\simeq\\Spec A'\\times_k E.\n\\]\n事实上，作了这个代换，所粘的两份乘积在闭纤维上按恒等识别，取 $E$ 的任一仿射开集就可验算。由忠实平坦下降，$W\\to S$ 光滑且固有，几何纤维为连通曲线。总空间也连通，因为一个开闭分解的两部分在 $S$ 中的像既开又闭，且由纤维连通性知这两个像不相交。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　没有相对甚丰沛层〕}\n假设 $W\\to S$ 射影，将相对甚丰沛层拉回到 $T\\times E$。它在两条闭纤维上限制为正次数的线丛 $M_0,M_1$，且有 $M_0\\simeq\\tau_a^*M_1$，其中 $\\tau_a$ 表示平移 $a$。\n\\par 另一方面，$T\\times E$ 上每个线丛在这两条纤维上的限制都同构。为此，可用有理截面写出除子，并把各素除子在 $\\PP^1\\times E$ 中取闭包。这里 $T$ 来自直线的局部化，故闭包仍是余维一的，光滑曲面上所得除子是 Cartier 除子。对投影 $\\PP^1\\times E\\to E$ 的泛纤维，减去第一因子适当次数的扭转后，限制的次数为零，所以为主除子。减去相应有理函数的除子，余下的各项都是整条 $\\PP^1$ 纤维，因而来自 $E$。这就证明了 $M_0\\simeq M_1$。\n\\par 令 $d=\\deg M_1>0$。由 $E\\simeq\\operatorname{Pic}^0(E)$，把代表 $M_1$ 的除子的各点平移 $-a$，可知 $\\tau_a^*M_1\\otimes M_1^{-1}$ 对应于 $-da$。上面的两个同构迫使 $da=0$，与 $a$ 的阶无穷矛盾。由第二章（\\hyperlink{para:2:5.5.2}{5.5.2}）之后所述，$W$ 不在 $S$ 上射影。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　和第一幅图的关系〕}\n取两份 $T_1,T_2$，把 $0_1$ 同 $1_2$、$0_2$ 同 $1_1$ 分别粘合，得 $Y$。可对照第四章（\\hyperlink{new:IV-6:6.5.5}{6.5.5}，ii）的交叉粘合。交换两份的对合作用无不动点。$Y\\to S$ 在上面 $P\\to k[[s]]$ 的换底后成为两份 $\\Spec A'$ 的不交并，对合交换这两份。故原来已是二重平展覆盖，商为 $S$。\n\\par 将 $W$ 拉回到 $Y$，得到 $X$。在两个接点处分别有 $(0_i,z)\\sim(1_{3-i},z+a)$。去掉其中任一接点，在余下接点的一侧作平移便得平凡丛。在两个开集的交上，过渡映射都是 $a$ 的整数倍平移，故确是以 $\\mathbf Z$ 为群的主丛所给的相伴丛。若 $X$ 在 $Y$ 上射影，两分支上的纤维线丛 $M,N$ 同理须满足 $M\\simeq\\tau_a^*N$、$N\\simeq\\tau_a^*M$，导致 $2(\\deg M)a=0$。故此丛局部射影而不射影。在这个例子中，对合在 $X$ 上的作用来自 $Y$，取商回到 $W$。\n% end ihes-6.6 1491\n"
+      ]
+    ]
+  }
+]
