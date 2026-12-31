@@ -6056,3 +6056,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1503 如何处理同已有文献重复的内容
 
 单排用 `python review/editions/build.py r1503`。[对照记录和数学复核](R1503.md)。
+
+## R1504 导出范畴与第三章续稿
+
+单排用 `python review/editions/build.py r1504`。[对照记录和数学复核](R1504.md)。
