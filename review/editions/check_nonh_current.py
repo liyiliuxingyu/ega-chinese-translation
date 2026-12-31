@@ -206,6 +206,9 @@ def check(stage, initial, raw, release=None):
     if 'r1468' in changes:
         # 第 6.4 件第 7 面删稿中的次数同态和除子类映射。
         diagrams += 2
+    if 'r1470' in changes:
+        # 第 6.4 件第 8 面左边两圈批语与折线箭头。
+        illustrations += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
