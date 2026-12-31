@@ -6084,3 +6084,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1510 重版与另行出版的取舍
 
 单排用 `python review/editions/build.py r1510`。[对照记录和数学复核](R1510.md)。
+
+## R1511 有支集上同调与射影对偶的取舍
+
+单排用 `python review/editions/build.py r1511`。[对照记录和数学复核](R1511.md)。
