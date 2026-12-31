@@ -6008,3 +6008,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1491 相伴的椭圆曲线丛与取商问题
 
 单排用 `python review/editions/build.py r1491`。[对照记录和数学复核](R1491.md)。
+
+## R1492 丰沛性的判据，从（ii）到（iii）再到（i）
+
+单排用 `python review/editions/build.py r1492`。[对照记录和数学复核](R1492.md)。
