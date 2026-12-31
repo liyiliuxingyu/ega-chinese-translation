@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.5\n\\p",
+    "length": 34,
+    "source": "a263949b564a9916684e2e8e60febf689056c8ef652bfc582ab5b41ef2da32e0",
+    "target": "4667d5ddb8d6e195041de57eea4754751d76247407a6e4503acea844ede98d09",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.5 1487\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:vgen:8}{}\\textbf{〔第 8 面　曲线束与曲面的欧拉示性数〕}\\transnote{IHÉS 档案第 6.5 件，第 8 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。本面未见角号。上半面的两色正字合为一段，下半面的淡色反字从题头、定理左边的竖线直到页脚问题均与\\hyperlink{ih:vgen:7}{第 7 面}相应。}\n\\par $X$ 为一代数曲面，赋有一个曲线束（维数为 $1$ 的线性系）。设 $g$ 为束中泛曲线的亏格，$n$ 为基点数，$\\Delta$ 为束中例外曲线的条数（即奇点比通常的多的那些曲线），则有\\transnote{“奇点比通常的多”处暂读作 ayant plus de points singuliers que de raison。基点用缩写 pts bases。}\n\\par （据 Andreotti 告诉我）\\transnote{原稿在式子上方另起一行加括号，暂读作 me dit Andreotti。第一式左下有缩写 car. d’Euler--Poincaré，右边减号和 $2g$ 之间有涂笔，依末式读出。}\n\\[\n \\underbrace{\\chi(X)}_{\\text{欧拉--庞加莱示性数}}\n   =\\Delta+2(2-2g)-n.\n\\]\n\\par 特别地，若 $n=0$，亦即有一个满的正则态射 $X\\to\\PP^1$，就有\\transnote{末行的示性数字母，左笔向下长伸，沿用第一式的读法。}\n\\[\n \\chi(X)=\\Delta+2(2-2g).\n\\]\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者校记　这里的 $\\chi$〕}\n第一式的旁书指明了示性数。本面没有再说是哪一种上同调。以下在复数域上以拓扑欧拉示性数解释，记为 $e$，以便与\\hyperlink{ih:vgen:5}{第 5 面}的凝聚层欧拉示性数区别。束中的“例外曲线”指特殊成员，和爆破的例外曲线含义不同。“亦即”就所给的束而言，指这个束本身无基点，从而定义到 $\\PP^1$ 的态射。\n\\par 在特征零时，关于充分一般的超平面截面线性束，参看第五章（\\hyperlink{new:V-H:8.12}{8.12}，a）中“至多只有一个”普通奇点的说明，另见\\hyperlink{ih:lef:47}{第 3.4 件第 1 面}。本面本身没有写出这项限制。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者补证　基点项与奇异纤维〕}\n取光滑射影曲面 $X$，以同一线丛的两个线性无关截面 $s_0,s_1$ 给出曲线束，设它们的公共零点集 $B$ 有 $n$ 个点。假定一般成员是光滑连通的亏格 $g$ 曲线。置\n\\[\n Z=\\{(x,[u:v])\\in X\\times\\PP^1\\mid us_0(x)+vs_1(x)=0\\}.\n\\]\n\\[\n \\begin{tikzcd}[column sep=large]\n X & Z\\arrow[l,\"a\"']\\arrow[r,\"b\"] & \\PP^1 .\n \\end{tikzcd}\n\\]\n以下对非紧部分用紧支集欧拉示性数。$a$ 在 $X\\setminus B$ 上为同构，在每个基点上有纤维 $\\PP^1$。于是\n\\[\n e(Z)=e(X)-n+2n=e(X)+n.\n\\]\n这里仅计不同的基点，无须假定每个基点只须爆破一次便能消解。\n\\par 记 $C_t=b^{-1}(t)$，令 $S\\subset\\PP^1$ 为奇异成员的参数集。在 $\\PP^1\\setminus S$ 上，$b$ 固有且处处微分满射，因而是局部平凡的光滑纤维丛。事实上，可用度量取纤维切空间的正交补，把小圆盘内的径向路提升，固有性保证提升可延续到端点。按底空间的胞腔分解作加法，便有\n\\[\n \\begin{aligned}\n e(Z)&=(2-\\#S)(2-2g)+\\sum_{t\\in S}e(C_t),\\\\\n e(X)&=2(2-2g)-n+\\sum_{t\\in S}\\bigl(e(C_t)-(2-2g)\\bigr).\n \\end{aligned}\n\\]\n若每个奇异成员都约化且仅有一个普通二重点，则和式中每项等于 $1$。事实上，各成员线性等价，故算术亏格都是 $g$。若这样的成员有 $s$ 个不可约分支，正规化后各亏格之和为 $g+s-2$，因为在结点将两个原像粘合，结构层正合列的余核长为 $1$。拓扑上粘合使示性数减 $1$，所以\n\\[\n e(C_t)=2s-2(g+s-2)-1=(2-2g)+1.\n\\]\n此时恰得原稿两式。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者验算　一个成员可贡献三次〕}\n取 $\\PP^2$ 中的三次曲线束\n\\[\n x^3+y^3+z^3-3txyz=0,\\qquad C_\\infty\\colon xyz=0.\n\\]\n三条坐标直线上各有三个不同的基点，共九个。对有限的 $t$，奇点处须有 $x^2=tyz,\\ y^2=tzx,\\ z^2=txy$，从而 $xyz\\ne0$，三式相乘得 $t^3=1$。反之当 $t^3=1$ 时，取新坐标 $z'=tz$ 即化为 $t=1$ 的情形。取本原三次单位根 $\\zeta$，有\n\\[\n x^3+y^3+z^3-3xyz\n =(x+y+z)(x+\\zeta y+\\zeta^2z)(x+\\zeta^2y+\\zeta z).\n\\]\n因此这三个成员和 $C_\\infty$ 都是由三条直线组成的三角形。各有示性数 $3\\cdot2-3=3$。一般成员的亏格是 $1$（\\hyperlink{ih:vgen:4}{第 4 面}的伴随公式）。故 $e(\\PP^2)=4\\cdot3-9=3$。若只按例外成员的条数置 $\\Delta=4$，就会得到 $4-9=-5$。\n% end ihes-6.5 1487\n"
+      ]
+    ]
+  }
+]
