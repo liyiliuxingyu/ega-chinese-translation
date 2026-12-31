@@ -1,0 +1,142 @@
+[
+  {
+    "anchor": "\\egas{8.7}{定理}\\hypertar",
+    "length": 44,
+    "source": "0ec2dd7cab90ee7172eab8736ad4e3d0f978ffe786c3b67bd7d95e5684b5ad32",
+    "target": "0b7c5db66e1572585f5fe6c68caf6702b00fffc6c3b4f79fd4728ed28da02835",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.4 1538\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "下行九格覆打，前五格可读 \\emph{ferm",
+    "length": 138,
+    "source": "dbfe593dc4c97ecc56ca35f205688bbd28f76ae2c1bc5df36d7177b80b24f97a",
+    "target": "abda0eebf5cf3343902eea41a3ef38a6a27297892475a4720b0e279bf865c03a",
+    "edits": [
+      [
+        7,
+        9,
+        "现试读 \\emph{formé des}（由……组成）。第二"
+      ],
+      [
+        10,
+        11,
+        "在叉笔右侧仍似有圆弧。和上文 \\emph{pinceaux formés de} 及末三格的 \\emph{des} 对读，较像 $o$，尚不能排除旧"
+      ],
+      [
+        29,
+        33,
+        "。最"
+      ],
+      [
+        34,
+        93,
+        "三"
+      ],
+      [
+        95,
+        95,
+        "末字母似"
+      ],
+      [
+        99,
+        104,
+        "，"
+      ],
+      [
+        105,
+        107,
+        "作"
+      ],
+      [
+        119,
+        126,
+        " "
+      ],
+      [
+        137,
+        137,
+        "，不补出宾语"
+      ]
+    ]
+  },
+  {
+    "anchor": "三种英本此字均作“难辨”。〔英本注 40 及藏",
+    "length": 44,
+    "source": "3410738279179de0ec5ecc9112d6de482ab0b44f492acfa2a60efe384e817289",
+    "target": "8a9f4fc2fef590a62f001371850ea4ff54bdddfda9cdfe67020d842c98df2418",
+    "edits": [
+      [
+        14,
+        14,
+        "打字英稿第 49 面页脚星注〕问 AG。〔两排印"
+      ],
+      [
+        20,
+        36,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "关于“普通”的旧义及由 $f(x)$ 恢复 $",
+    "length": 37,
+    "source": "4c4ba4ad1d456ddf77c7966d4d31923a2fcc6f4896ab5ff20731e8282e71978c",
+    "target": "1876aa3187bb8ab98b566503aa875ace6f9251ee9003cd0745f6014474d34f1a",
+    "edits": [
+      [
+        9,
+        10,
+        "见\\hyperlink{note:VH:8:polar}{对极化型的讨论}。"
+      ],
+      [
+        11,
+        11,
+        "切像恢复"
+      ],
+      [
+        19,
+        19,
+        "与"
+      ],
+      [
+        26,
+        31,
+        "要分开"
+      ],
+      [
+        33,
+        33,
+        "\\hyperlink{note:VH:8:two-projections}{"
+      ],
+      [
+        35,
+        35,
+        "辨析}"
+      ],
+      [
+        37,
+        37,
+        "\n% end ihes-2.1.4 1538"
+      ]
+    ]
+  },
+  {
+    "anchor": "若 $f$ 是浸入，也就能恢复 $x$。",
+    "length": 20,
+    "source": "1f8898bd10bad9e3f5b48b657e5d4271e752709902183306150f518fe3a13d70",
+    "target": "cd87ed1ab478ca9ef8cc85bc617903122fdf78d2cc90e1fd277c0901514399b3",
+    "edits": [
+      [
+        20,
+        20,
+        "\n\n% begin vh-second-1538\n\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{译者辨析（待外审）。第一投影和切像。}\\hypertarget{note:VH:8:two-projections}{}\n在（\\hyperlink{new:V-H:8.7}{8.7}，c）中，$x$ 是 $y$ 在 $X$ 中的投影。\n当 $\\dim H'=r-1$ 时，$H'=f(x)^\\perp$ 由射影对偶唯一确定的是 $f(x)$。\n若只假设 $f$ 非分歧，则须留意给出的是 $H'$，还是连同 $\\xi$ 一起给出的 $H'$。\n\n例如，在特征异于 $2$ 的域上取 $P=\\mathbf P^2_k$，用 $A,B,C$ 作齐次坐标。\n令 $X$ 为下列两条光滑二次曲线的不交并，$f$ 在各分支上为自然嵌入，\n\\[\n C_1\\colon AC=B^2,\\qquad C_2\\colon AB=C^2.\n\\]\n点 $a=[1:0:0]$ 有两个原像 $x_1,x_2$。在图 $A=1$ 内，第一条曲线以 $B$ 为参数，\n第二条以 $C$ 为参数。各自的切线为 $C=0$ 和 $B=0$，在相应分支上截出的方程分别为\n$B^2=0$ 和 $C^2=0$。两者极化都非退化，故两处切像都是同一条对偶直线 $a^\\perp$。\n单给这条直线便不能判明是 $x_1$ 还是 $x_2$。\n\n若还给定 $\\xi$ 对应于 $C=0$，则第二条曲线上的截面方程是参数 $C$ 本身，\n在 $x_2$ 处的一阶微分不为零。这一条件排除 $x_2$，只余 $x_1$。\n即便同时给出 $\\xi$，这种唯一性一般也不成立，见\\hyperlink{note:VH:8:immersion}{下文二次平展覆盖的例子}。\n\\hfill\\textit{（辨析完）}\n% end vh-second-1538"
+      ]
+    ]
+  }
+]
