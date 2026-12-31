@@ -191,6 +191,9 @@ def check(stage, initial, raw, release=None):
     if 'r1456' in changes:
         # 第 6.3 件第 2 面中央的单箭头及译者补证中左右作用的两个方块。
         diagrams += 3
+    if 'r1458' in changes:
+        # 第 6.3 件第 3 面页首的次数同态。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
