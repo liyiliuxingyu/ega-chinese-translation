@@ -1,0 +1,33 @@
+[
+  {
+    "anchor": "末行停在 notes，接次面首行。",
+    "length": 17,
+    "source": "19780dde6d3c3d15fb53247eeb9e7f5c7a664b96e0a8d7693e72f2efd2ae40b1",
+    "target": "7d9ab6d374bd464f35e667e77cf0d61320208b030829e44d39c69c6029eb6c37",
+    "edits": [
+      [
+        12,
+        12,
+        "\\hyperlink{ih:plan:4}{"
+      ],
+      [
+        16,
+        16,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 1.1\n\\p",
+    "length": 34,
+    "source": "7de8c930bab420f7c58037775b34f3d7bfa6bded06ba95b6ca5cbff663bedcea",
+    "target": "42a1471a1cc3e7af6555a8301fbcc68276961df589bd30c8763e83deb93e1af2",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-1.1 1500\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:plan:4}{}\\textbf{〔第 4 面　平展上同调、基本群与拟增列的章节〕}\\transnote{IHÉS 档案第 1.1 件，第 4 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。上方打字页码和右下角号均为 $4$。第一行接\\hyperlink{ih:plan:3}{前面}的 Il y aura des notes。}\n\\par\\noindent ……载于 SGA 1966/67。\n\\par\\medskip\\noindent XI\\quad 本章将收入的内容之一，是 SGA 1960 和 1961 关于基本群的结果。不过，自从引进平展拓扑和非交换一次上同调以后，方法已经灵活得多了（参看 SGAA，特别是第 XII 至 XV 讲）。因此有必要从这个观点出发，把全部理论重新讲一遍。既然如此，看来最好像 SGAA 中已经做过的那样，在证明任意次数的交换上同调的关键技术定理（换底定理、有限性定理、特殊化定理……）的同时，也把这里相应的定理一并证明。\n\\par 拟写的这一章大致涵盖 SGAA 第 I 至 XVII 讲。此外还要专设几节讲基本群，其中大部分是把已经用非交换一次上同调表述的结果改用基本群的语言来表述。\n\\par 到那时，Verdier 的第 I 至 VI 讲大概会收入一本系统论述拓扑斯的书里（Giraud？）。这本书还会收进一系列有关“可构造”层的一般命题，从而使 SGAA 第 IX 讲的一部分得以简化。\\transnote{SGAA 照原缩写。Giraud 后的问号和 constructibles 的引号均见本面。}\n\\par\\medskip\\noindent XII\\quad 本章包含平展上同调中更专属于交换情形的部分，如对偶性、对 \\mbox{Lefschetz} 公式的应用……（SGAA 第 XVIII 讲及 SGA 1964/65 和 1965/66 的报告）。\n\\par\\bigskip\\Needspace{6\\baselineskip}\\noindent \\S\\,2.\\quad 其他一些原则上也该在《代数几何基础》这样一部奠基性著作中占有一席之地的章节\n\\par\\medskip\\noindent $1^\\circ$）继续讲上同调理论，专设一章讨论 de Rham 上同调，也可能讨论特殊化到特征 $p$ 时，de Rham 上同调同 $p$ 进上同调的联系。另有一章……\\transnote{打字作 De Rham、p-adique。末尾为 Un autre，次面首词 chapitre 已在此接译。}\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　讲次和章次〕}\n本面开头的年度承接第十章的相交理论。第十一章所说的 SGAA 第 I 至 XVII 讲是大致的范围，第 XII 至 XV 讲、第 I 至 VI 讲以及第 IX 讲都在其内。第十八讲则见于第十二章的说明。作者在\\hyperlink{ih:plan:1}{计划首面}以两行列出这两章，本面又说明了怎样安置基本群的材料。第四章第三分册\\hyperlink{orig:IV.3:116}{原印第 116 页脚注}也提到赋环拓扑斯可充当概形族的参数空间。\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者补释　非交换一次上同调〕}\n这里两处的 $1$ 都指上同调次数。对照第四章（\\hyperlink{new:IV-16:16.5.15}{16.5.15}），在拓扑空间 $Z$ 上，群层 $\\mathcal G$ 的左扭子的同构类对应于一次上同调集 $H^1(Z,\\mathcal G)$。若在各开集 $U_i$ 上取局部截面 $p_i$，则在相交处有唯一的 $g_{ij}$ 使 $g_{ij}p_j=p_i$。因此\n\\[\n g_{ij}g_{jk}=g_{ik},\\qquad\n p'_i=b_ip_i\\ \\Longrightarrow\\ g'_{ij}=b_i g_{ij} b_j^{-1}.\n\\]\n第一式在三重交上成立，第二式由代入 $p'_i=g'_{ij}p'_j$ 得到。次序不可随意交换。平凡扭子给出基点，一般没有由逐项相乘得到的群结构。\n\\par 例如在三个有公共点的开集上取值于常群 $S_3$ 的两个余循环。令 $x=(12)$、$y=(23)$，规定\n\\[\n (g_{12},g_{23},g_{13})=(1,x,x),\\qquad\n (h_{12},h_{23},h_{13})=(y,1,y).\n\\]\n反向下标处取逆，对角处取单位元。这两组都满足余循环条件。但若令 $k_{ij}=g_{ij}h_{ij}$，就有\n\\[\n k_{12}k_{23}=yx\\ne xy=k_{13}.\n\\]\n\\par 第四章该条用开覆盖，本面讨论平展拓扑时，局部截面要在相应的平展覆盖上取。交叠处也相应地用纤维积来写。\n% end ihes-1.1 1500\n"
+      ]
+    ]
+  }
+]
