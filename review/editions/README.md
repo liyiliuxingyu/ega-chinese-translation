@@ -6120,3 +6120,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1519 有多少工作值得重做
 
 单排用 `python review/editions/build.py r1519`。[对照记录和数学复核](R1519.md)。
+
+## R1520 两种谱的记号和拟收入的讨论班
+
+单排用 `python review/editions/build.py r1520`。[对照记录和数学复核](R1520.md)。

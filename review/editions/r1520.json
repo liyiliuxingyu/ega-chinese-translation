@@ -1,0 +1,33 @@
+[
+  {
+    "anchor": "次面首词 \\emph{soulèvera} 后",
+    "length": 28,
+    "source": "5010f3584ab2ff68e4b6d8563594c9287c01175852176755f2d49aa2bf2c2de5",
+    "target": "74fce2e8af89602b5d116542cb8b18814b2bd222dbb421a50d35e9026ac74f97",
+    "edits": [
+      [
+        0,
+        0,
+        "\\hyperlink{ih:noted:3}{"
+      ],
+      [
+        2,
+        2,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 1.5\n\\p",
+    "length": 34,
+    "source": "678a8611f4d5ef591e3c561168ef2bcbcabcd0d554e0531bf61266d2ac6b2a1f",
+    "target": "ebdcee439a94229b41bb3bbe84753172438dd44150ff0a7e8e5b732b4b6e258d",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-1.5 1520\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:noted:3}{}\\textbf{〔第 3 面　两种谱的记号和拟收入的讨论班〕}\\transnote{IHÉS 档案第 1.5 件，第 3 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $19$。行首 \\emph{soulèvera} 接\\hyperlink{ih:noted:2}{前面}末词，原有右括号。}\n\\par\\noindent ……），同它在数学上能带来的好处比起来，在我看来就已经太费事了。\n\\par 再说，你所提出的异议，说是“要读者动不动就去查另一部书，那里的记号通常不同，有时连定义也不同，实在叫读者非常不痛快”，我看也没有那么严重。\\transnote{对读\\hyperlink{ih:noteg:1}{来信}。来信作 \\emph{pour un lecteur}，这里引作 \\emph{au lecteur}。右端 \\emph{ouvrage} 的末尾贴纸边。}说到底，SGA 是《代数几何基础》的作者之一写的（有时同人合写）。凡是有人同我合作，我一向很坚持〔删一短词〕术语要前后一贯，要同《代数几何基础》相合。最重要的记号也是这样，例如\n\\[\n \\operatorname{Spec}(A),\\quad\\operatorname{Spec}(\\underline A),\\quad\n \\operatorname{Proj}(\\underline S),\\quad\n \\mathrm P(\\underline E),\\quad\\mathrm V(\\underline E)\n\\]\n等等。想来你在 SGA 里找不出什么严重离经叛道的地方吧！同样，倘若哈茨霍恩写成了计划中那本讲对偶与留数的书，我想到了时候，引用它也不会有什么不便，因为他一贯采用《代数几何基础》的术语和记号，而且随处都引这部书（自然是有道理的）。\\transnote{原件 \\emph{collaborateurs} 后有叠打删字。人名分行作 \\emph{Hartshor}、\\emph{ne}。后文简称 H.，\\emph{utilise} 末有改笔。}\n\\par 具体说，我觉得 SGA 1960--61 迟早必须全部编进《代数几何基础》，因为基本群理论得从“平展拓扑”的观点重写（这里既关乎文体，也关乎内容和方法）。\\transnote{“和方法”据行间补打的 \\emph{et de méthode}。原打 \\emph{théorie de groupe fondamental}，后接 \\emph{réécrit}。}把 SGA 1962 的相当一部分，甚至全部编进《代数几何基础》，也还说得过去。这个讨论班有很大一部分，无论如何本来就该放在第三章里，何况写得尤其不尽如人意。\n\\par 可是〔删一词〕，我看要说连以后的讨论班（从 SGAD 和 SGAA 起）也该考虑编进去，可能性极小。这样一来，我们……\\transnote{在 \\emph{puisque} 之后、\\emph{la rédaction} 之后和 \\emph{Mais} 之后都有叠打删字。末一处似为 \\emph{par}。“编进去”据末行上方补打的 \\emph{à incorporer}。此面止于 \\emph{et que nous}。}\n\n\\par\\medskip\\begingroup\\small\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　五个记号〕}\n原打首个 $A$ 无下划线，后四个括号内的字母都有下划线。头一个是环 $A$ 的谱。设 $\\mathcal A$ 为预概形 $Y$ 上的拟凝聚代数。据第二章\\hyperlink{para:2:1.3.1}{（1.3.1）}，在每一仿射开集 $U\\subset Y$ 上，相对谱有典范同构\n\\[\n  (\\operatorname{Spec}_Y\\mathcal A)|_U \\simeq\\operatorname{Spec}(\\Gamma(U,\\mathcal A)).\n\\]\n另据\\hyperlink{para:2:3.1.3}{（3.1.3）}，分次代数 $\\mathcal S$ 的齐次谱也可相对于底 $Y$ 来取。\n\\par\\noindent\\textbf{〔译者补证〕}\n给定拟凝聚模 $\\mathcal E$，置 $\\mathcal S=\\operatorname{Sym}_{\\mathcal O_Y}\\mathcal E$。按\\hyperlink{para:2:1.7.8}{（1.7.8）}和\\hyperlink{para:2:4.1.1}{（4.1.1）}，$\\mathbf V(\\mathcal E)$ 取此代数的谱，$\\mathbf P(\\mathcal E)$ 取其齐次谱。设 $q:X\\to Y$。给出到前者的 $Y$-态射，就是给出 $q^*\\mathcal S\\to\\mathcal O_X$ 的代数同态。由对称代数的泛性质，这恰好给出线性映射 $q^*\\mathcal E\\to\\mathcal O_X$。到后者的 $Y$-态射则由可逆商 $q^*\\mathcal E\\twoheadrightarrow\\mathcal L$ 的同构类给出，见\\hyperlink{para:2:4.2.3}{（4.2.3）}。\\par\\endgroup\n% end ihes-1.5 1520\n"
+      ]
+    ]
+  }
+]
