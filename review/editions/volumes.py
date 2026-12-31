@@ -134,6 +134,13 @@ def typeset(tex,env):
     return dict(passes=counts,warnings=checks,tex_sha256=digest(tex.read_bytes()),pdf_sha256=digest(pdf.read_bytes()))
 
 def paginate(book,stage):
+    # R1504 The link in the last footnote of IHES 1.1, leaf 3, spans
+    # a page break and overlaps the first link of the following page.
+    if 'r1504' in STAGES[:STAGES.index(stage)+1]:
+        ref=r'\hyperlink{ih:plan:4}{次面首行}'
+        line='末行停在 notes，接'+ref+'。'
+        if book.count(line)!=1:raise ValueError(line)
+        book=book.replace(line,line.replace(ref,r'\mbox{'+ref+'}'))
     # R1216 Keep the lemma number and its link together across the footnoted page break.
     if 'r1216' in STAGES[:STAGES.index(stage)+1]:
         ref=r'\hyperlink{new:V-H:13.3}{13.3}'
