@@ -1,0 +1,46 @@
+[
+  {
+    "anchor": "\\begingroup\n结合（\\hyperli",
+    "length": 53,
+    "source": "30563e9f083b8168e5e4f15e659e3d18bc71667236cf91c59fcdc872a269d7fa",
+    "target": "7223a742234f9fbbfc0f3469cded2d226e1729cc9851cf89ba35d5b4da31f9cc",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.5 1530\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\subsection*{译者补证。由现有各条",
+    "length": 30,
+    "source": "fb573e5fdd5b63ed861f179cbb9fd759cbe2808f84657fa389c0a4452253c8a3",
+    "target": "bd59c3aa2094766338f3e19f312d5959072284b52f9e5528964549813a478f07",
+    "edits": [
+      [
+        0,
+        0,
+        "\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{〔异文〕（9.5）的打字稿。}\\transnote{IHÉS 第 2.1.5 件第 3 面，右下角号 56。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。题名有下划线。末行 $2$ 前的角形笔画与下方短斜笔合读为 $\\ge$。}\n\\par\\noindent\\underline{推论} 9.5。（当 $X$ 在 $k$ 上光滑且固有，而 $f\\colon X\\to P$ 非分歧，维数 $\\ge2$ 时）。〔本面至此。〕\n\n\\par\\medskip\\noindent\\textbf{〔译者校记〕}\n这句中 \\emph{de dimension} 紧接在 \\emph{non ramifié} 后的逗号之后。第 25 号稿在二者之间手写 $X$，从而明指维数的主语。又在 \\emph{propre} 和 \\emph{sur} 之间用引线插入“且几何整”。第 24 号稿第 67 面的英译已把几何整性与维数的主语一并收入正文，在 $2$ 后打句点，接着另起括号写“问问格罗滕迪克”，再下便是第十节。三个稿本在（9.4）题后均未给出断言。\n\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "上面的判据仍适用。\n\\par\\endgroup",
+    "length": 60,
+    "source": "48eb3c37b3bc55c716c8abcd27355f46be48b35cf6140447e68191408c471614",
+    "target": "8f136e582accdfbca5238b1d1c1b91d74b5877c548c1139a37cde684cfaf496a",
+    "edits": [
+      [
+        8,
+        8,
+        "。\n\n\\par\\medskip\\Needspace{18\\baselineskip}\n\\noindent\\textbf{〔译者补证，待外审〕几何整性这处插字的作用。}\n若希望像上文那样得到截面的几何不可约性，则即使 $f$ 是闭浸入，也不能只把打字稿中的光滑、固有加强为光滑、固有且整。令\n\\[\n k=\\mathbf R,\\qquad\n X=\\Spec(\\mathbf C)\\times_{\\mathbf R}\\mathbf P^2_{\\mathbf R}.\n\\]\n第一因子在 $\\mathbf R$ 上有限平展，故 $X$ 光滑、固有，维数为二。它作为概形就是 $\\mathbf P^2_{\\mathbf C}$，所以是整的。以方程 $U^2+V^2=0$ 将第一因子嵌入 $\\mathbf P^1_{\\mathbf R}$，再用 Segre 嵌入得到闭浸入\n\\[\n f\\colon X\\hookrightarrow\n \\mathbf P^1_{\\mathbf R}\\times_{\\mathbf R}\\mathbf P^2_{\\mathbf R}\n \\hookrightarrow\\mathbf P^5_{\\mathbf R}.\n\\]\n扩域到 $\\mathbf C$ 后，二次方程给出两个不同的点 $[1:i]$、$[1:-i]$。相应的两个平面互不相交。对任意 $n\\ge3$，$f_n$ 的每个几何超平面截面在这两个平面上分别由一个 $n$ 次齐次式给出。零式留下整个平面，非零式也必有射影零点。因此截面总分为两个非空开闭部分，连几何连通性也没有。在这个例子中，删去余维至少为二的参数集无济于事。这只检验上文补证的假设，不能据以补出（9.5）的原结论"
+      ],
+      [
+        23,
+        23,
+        "\n% end ihes-2.1.5 1530"
+      ]
+    ]
+  }
+]
