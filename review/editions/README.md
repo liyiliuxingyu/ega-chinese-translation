@@ -5848,3 +5848,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1451 三次线性系与两种奇点
 
 单排用 `python review/editions/build.py r1451`。[对照记录和数学复核](R1451.md)。
+
+## R1452 无固定点、分离点与射影嵌入
+
+单排用 `python review/editions/build.py r1452`。[对照记录和数学复核](R1452.md)。
