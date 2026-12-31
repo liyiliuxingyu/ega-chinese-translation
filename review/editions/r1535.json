@@ -1,0 +1,41 @@
+[
+  {
+    "anchor": "\\egap{8.1}\n在前面各目，特别是\\hy",
+    "length": 44,
+    "source": "672acab2c9037b23e4dbdd2d5d23d67ee4f02bd9388c1b500305ed6918608492",
+    "target": "4e6a5c6d52e523bc15954d6380f8a8afa6e2b44c035e27b8107312f93490d87e",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.4 1535\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "在 $Y_\\xi$ 前退去的几格中可辨括号和 ",
+    "length": 42,
+    "source": "dbf1ba6645578e7bc8873b156f836550ac4b26efc46a37598a00d7c20ee7883c",
+    "target": "a386ace47ba78df2a52d05bc93fdc16b2d43308251cca196c7ec7ef0cda52f8d",
+    "edits": [
+      [
+        42,
+        42,
+        "三份法稿在 \\emph{qui} 后都有一格退字，似在 \\emph{sont} 的首字母上打叉，余下的 \\emph{ont} 与后面的 \\emph{la propriété} 相接，译作“具有”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\subsection*{法稿第 30 页划销",
+    "length": 32,
+    "source": "594b572dce9a3a67eaae819058c75f95d23ec75fb891b86113260e70f9d5389e",
+    "target": "0dac6e60444cf22829a1ea756fc3912a479d615ca15a02080c72bbd4ff58a08b",
+    "edits": [
+      [
+        0,
+        0,
+        "\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{译者补证（线性束的定义域，待外审）。}\n设 $\\dim P=r\\ge2$。原稿两种写法的关系是\n\\[\n \\dim\\overline{Z_{\\mathcal P}}\\le r-2\n \\quad\\Longleftrightarrow\\quad\n \\operatorname{codim}_{P^\\vee}\\overline{Z_{\\mathcal P}}\\ge2.\n\\]\n因此改用余维时须取下界。前一个式子这里写的是足够的界，不能据此断定原笔迹的等号。\n\n“若 $k$ 无限”关系到能否在 $k$ 上选取这样的束。下面算一个例子。\n令 $k=\\mathbf F_q$，$P=\\mathbf P^r_k$，以 $X$ 为所有在 $k$ 上有定义的射影直线的\n不交并，$f\\colon X\\to P$ 在各分支上为自然嵌入。要求截面不包含任何一个分支。\n对每条这样的直线，包含它的超平面构成 $P^\\vee$ 中余维二的线性子空间。\n故例外集为这些子空间的有限并，余维恰是二。\n\n在 $K=\\mathbf F_{q^m}$ 上，存在一条参数直线 $D$，其每个几何点都避开例外集，\n当且仅当 $m\\ge r+1$。为证此，取齐次坐标，令 $V=k^{r+1}$。\n以 $K$ 上的两个线性形式 $A,B$ 张成 $D$。向量 $x,y\\in V$ 若在 $k$ 上线性无关，\n便确定一条上述射影直线。束中某个几何成员包含这条直线，当且仅当存在不全为零的\n$\\lambda,\\mu\\in\\overline K$，使 $\\lambda A+\\mu B$ 同时在 $x,y$ 上为零，即\n\\[\n A(x)B(y)-A(y)B(x)=0.\n\\]\n所以若 $D$ 合乎要求，$[x]\\mapsto[A(x):B(x)]$ 给出从 $P(k)$ 到\n$\\mathbf P^1(K)$ 的单射。它处处有定义，因为每个非零 $x$ 都能配上一个与之无关的 $y$。\n于是\n\\[\n  1+q+\\cdots+q^r\\le q^m+1,\n\\]\n从而 $m\\ge r+1$。\n\n反之，若 $m\\ge r+1$，取 $k$-线性单射 $a\\colon V\\to K$。\n将 $x\\mapsto a(x)$ 与 $x\\mapsto a(x)^q$ 这两个 $k$-线性映射分别延拓为\n$V\\otimes_k K$ 上的 $K$-线性形式 $A,B$。上述行列式若为零，则\n$a(y)/a(x)$ 为 $q$ 次幂映射的不动点，属于 $k$，与 $x,y$ 线性无关矛盾。\n故两形式独立，所张的束即合乎要求。此例在平面上须作三次扩域才能首次选到所求的束。\n\\hfill\\textit{（补证完）}\n\n% end ihes-2.1.4 1535\n"
+      ]
+    ]
+  }
+]
