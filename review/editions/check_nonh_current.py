@@ -224,6 +224,9 @@ def check(stage, initial, raw, release=None):
     if 'r1507' in changes:
         # 第 1.1 件第 9 面译者校记所附章际依存图。
         illustrations += 1
+    if 'r1526' in changes:
+        # 第 4.2 件第 13 面两支满射的核及乘法像交换图，译者补证。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')

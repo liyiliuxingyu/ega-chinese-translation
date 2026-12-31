@@ -1,0 +1,79 @@
+[
+  {
+    "anchor": "以下两式的底环下标形似 $Y$，圈线内又似 $",
+    "length": 40,
+    "source": "46c4398ec30eb7cad0438834eccedbbeb9a30645e244a2fdd46ccfc4eb64c838",
+    "target": "84f45d6a03f805112f1cec9667c01ce3e74303e702a5a138fcdc0631a5d34a21",
+    "edits": [
+      [
+        19,
+        21,
+        "的第一项下标末尾另有一个小圈，暂排"
+      ],
+      [
+        27,
+        27,
+        "。两处均照字形"
+      ],
+      [
+        28,
+        34,
+        "参"
+      ],
+      [
+        35,
+        39,
+        "\\hyperlink{ih:diff:13:kernels}{下文补证}"
+      ]
+    ]
+  },
+  {
+    "anchor": "转纸读。旁注有勾线接回正文。方括号中 $X$ ",
+    "length": 29,
+    "source": "8244dedfac720299bec4b5711799a1d6eee11bc9595f99015fcf0dfaa17cc83e",
+    "target": "5db5c884a21e0efaa57b95736b9dd554da4d6099d908fa73e66c3ab2288a3fa2",
+    "edits": [
+      [
+        0,
+        7,
+        "左侧斜记以"
+      ],
+      [
+        14,
+        14,
+        "起首似为 \\emph{Nous supposerons cette condition}，末段可读 \\emph{p. ex. si} 及 \\emph{plat sur S}。中间数笔较淡，"
+      ],
+      [
+        17,
+        18,
+        "内"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\par\\noindent\\underline{附录}　若干类",
+    "length": 58,
+    "source": "79ca5aefac40a6fba9508a9352216e2afb632e80a76d9f27a58d7e104570fc8c",
+    "target": "b2008fa20331874223f76a35622d92c592c559857ec734c796ec1205c1b886c8",
+    "edits": [
+      [
+        58,
+        58,
+        "\n\\par\\smallskip\\centerline{\\texttt{-:-:-:-:-:-:-:-:-:-:-:-}}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% end ihes-4.2 1424",
+    "length": 19,
+    "source": "ca815aebb50412b5b52c398cfaa5af4c9fa37df35bcb66e9220be2af85d4fd93",
+    "target": "c8624e3ffc3930ea68b77271b34b94117fc99ce93100a9d28529022d643356d0",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-4.2 1526\n\\par\\medskip\\Needspace{10\\baselineskip}\\noindent\\hypertarget{ih:diff:13:kernels}{}\\textbf{〔译者补证　分别计算两个核〕}\n\\hyperlink{ih:diff:12}{第 12 面}用 $S$ 表示底空间，且 $J_i=I_i\\OO_X$。以下把\\hyperlink{ih:diff:13}{第 13 面}的圈注和\\hyperlink{ih:diff:14}{第 14 面}的条件 a）按这一约定解释。在一点及其像处取茎，省略茎的下标。设 $n\\ge1$，记\n\\[\n R=\\OO_{S_n},\\quad C=\\OO_{X_n},\\quad\n D=I_n/I_{n+1},\\quad K=J_n/J_{n+1}=DC .\n\\]\n置 $R_0=\\OO_{S_0}$，$C_0=\\OO_{X_0}$，$G=G_n$，$G_0=G\\otimes_R R_0$。由于 $I_1D=J_1K=0$，有\n\\[\n \\begin{aligned}\n U&=G\\otimes_R D=G_0\\otimes_{R_0} D,\\\\\n V&=G\\otimes_C K=G_0\\otimes_{C_0} K,\\qquad W=DG=KG.\n \\end{aligned}\n\\]\n右边两个张量积的底环由此确定。把原图的两支满射记为 $U\\xrightarrow{\\alpha}V\\xrightarrow{\\beta}W$。前者由 $C\\otimes_R D\\twoheadrightarrow K$ 诱导，后者由乘法给出。\n\\par 令 $T_R=\\operatorname{Tor}_1^R(G,R/D)$，$T_C=\\operatorname{Tor}_1^C(G,C/K)$。用 $G$ 分别张量以 $D\\hookrightarrow R$ 和 $K\\hookrightarrow C$ 起头的短正合列。将乘法的靶限于像，得到行正合的交换图。\n\\[\n \\begin{tikzcd}[column sep=1.7em,row sep=1.5em]\n 0\\arrow[r]&T_R\\arrow[r,hook]\\arrow[d,\"\\rho\"']&\n U\\arrow[r,\"\\beta\\alpha\"]\\arrow[d,\"\\alpha\"']&\n W\\arrow[r]\\arrow[d,equal]&0\\\\\n 0\\arrow[r]&T_C\\arrow[r,hook]&V\\arrow[r,\"\\beta\"]&W\\arrow[r]&0\n \\end{tikzcd}\n\\]\n左边的 $\\rho$ 是 $\\alpha$ 在核上的限制。任取 $v\\in\\ker\\beta$，取 $u$ 使 $\\alpha(u)=v$，立即有 $\\beta\\alpha(u)=0$。故 $\\rho$ 为满射，并有短正合列\n\\[\n 0\\longrightarrow\\ker\\alpha\\longrightarrow\n T_R\\xrightarrow{\\rho} T_C\\longrightarrow0.\n\\]\n这里 $\\ker\\beta=T_C$。若已知 $G/DG$ 在 $R/D$ 上平坦，因 $D^2=0$，按第零章\\hyperlink{flat:0:10.2.1}{（10.2.1）}，$G$ 在 $R$ 上平坦等价于 $T_R=0$，也就是两个核同时为零。\n\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{〔译者例　各检验一支〕}\n取 $R=k[\\epsilon]/(\\epsilon^2)$，$k$ 为域，$D=(\\epsilon)$，$G=k$。两例里 $G/DG$ 都是 $k$ 上的一维空间。\n\\par 若 $C=k$，则 $K=0$，两支箭头为 $k\\to0\\to0$，只有第二支是同构。若 $C=R$，则 $K=D$，两支箭头为 $k\\xrightarrow{\\sim}k\\to0$，只有第一支是同构。两例中 $T_R$ 都是一维的，但前一例 $T_C=0$，后一例 $T_C\\simeq k$。\n% end ihes-4.2 1526\n"
+      ]
+    ]
+  }
+]
