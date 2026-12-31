@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.5\n\\p",
+    "length": 34,
+    "source": "a263949b564a9916684e2e8e60febf689056c8ef652bfc582ab5b41ef2da32e0",
+    "target": "461d13f46f43304497b968de96bbb384bd086cfb3f5d513b9b07c41ec4d5d50a",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.5 1479\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:vgen:2}{}\\textbf{〔第 2 面　除子函数的刻画与推论〕}\\transnote{IHÉS 档案第 6.5 件，第 2 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。右下角号 $20$。题下有横线。灰色反字与下一面相应，不把透印重录为本面正文。}\n\\begin{center}\n \\underline{虚亏格与黎曼--罗赫定理}\n\\end{center}\n\\par 设 $X$ 是非奇异射影簇，给定一个由射影嵌入导出的〔删去“层 $\\OO(1)$”〕超平面截面 $E$。\\transnote{“非奇异”下有波线，左边斜批上有相仿的波线。横删处似为 faisceau $\\OO(1)$，行上改作 section hyperplane $E$。}\n\\par\\noindent 〔左旁〕推广这个假设……\\transnote{首词暂读作 généraliser，中间一词有重笔。}\n\\par\\medskip\\noindent\\underline{命题}\\quad 在 $X$ 上的除子全体所成的集合上，可以找到唯一一个整数值函数 $\\chi$，满足下列条件。\\transnote{命题、随后两个带撇条款和推论的左边分别有竖线。单自变量的函数记号有时向左下拖长，按本面各式及次面（1）暂以 $\\chi$ 排出。}\n\\par （i）$D\\sim D'$ 蕴含 $\\chi(D)=\\chi(D')$。\n\\par （ii）$\\chi(D+nE)$ 是 $n$ 的多项式函数。\n\\par （iii）若 $D$ 是嵌入 $X$ 中的不可约非奇异超曲面，则\\transnote{条号有涂笔。irréductible 写在“非奇异”上面，用折线插入。}\n\\[\n \\chi(D)=\\chi(D,\\OO_D).\n\\]\n\\par 于是这个函数还有下列性质。\\transnote{这句写在折痕上。alors 似为添字，下有一段横删。两处“任意”都有下划线。}\n\\par （ii$'$）对\\underline{任意}两个除子 $D,D'$，$\\chi(D+nD')$ 是 $n$ 的多项式。\n\\par （iii$'$）若 $D$ 是嵌入 $V$ 中的\\underline{任意}超曲面，则\\transnote{本行在“嵌入”一词之后写作 $V$。上文用 $X$，此处照原笔。}\n\\[\n \\chi(D)=\\chi(D,\\OO_D).\n\\]\n\\par\\medskip\\noindent\\underline{推论}\\quad 这个函数 $\\chi(D)$ 不依赖于所选的超平面截面 $E$，也不依赖于所选的射影嵌入。\\transnote{“也不”处有重描。下文括号中在“刻画”之后有一处改笔，底字未定。}\n\\par （这是因为条件（i）、（ii$'$）和（iii$'$）刻画了这个函数，并且不依赖于嵌入。）\n\\par\\medskip\\noindent\\underline{证明}\\quad 我们\\underline{按定义}置\\ldots\\transnote{原文至此，所置的式子在下一面。}\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　两组条件的区别〕}\n以下按线性等价解释 $\\sim$，把嵌入的超曲面理解为有效 Cartier 除子。（iii）右边的两个自变量分别是概形和层，所取的是第三章（\\hyperlink{para:3:2.5.1}{2.5.1}）的欧拉示性数。左边则是要刻画的除子函数。\n\\par 若不限制维数，仅凭（i）至（iii）不能保证唯一。取代数闭域上的 $X=\\PP^1$，用二次嵌入，故 $\\deg E=2$。置 $d=\\deg D$，试取两个函数\n\\[\n f(D)=d,\\qquad\n h(D)=\\begin{cases}\n d & d\\text{ 为奇数},\\\\\n 2d & d\\text{ 为偶数}.\n \\end{cases}\n\\]\n它们只依赖次数。次数 $d+2n$ 的奇偶性不随 $n$ 变化，故两者都满足（ii）。在这条曲线上，不可约非奇异超曲面只能是单个约化点 $P$，其结构层的欧拉示性数为 $1$，两函数在该点的值也都是 $1$。即使要求零除子处取值为零，两者仍均满足。可是 $h(2P)=4$，而 $f(2P)=2$。\n\\par 这里 $h(nP)$ 在奇数上等于 $n$，在非零偶数上却不等于 $n$，故不能由一个多项式给出。又取两个不同点组成的有效除子，结构层的欧拉示性数为 $2$，$h$ 的值却是 $4$。所以（ii$'$）、（iii$'$）都不能单由上列三条在此例中推出。原稿的波线是否还表示另有范围限制，未能确定。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　推论所用的唯一性〕}\n设 $X$ 为域上的射影整概形，$D$ 为 Cartier 除子。若两个函数都满足（i）、（ii）和（iii$'$），则它们相等。由第二章（\\hyperlink{para:2:4.5.5}{4.5.5}），对一切充分大的 $n$，$\\OO_X(D+nE)$ 由整体截面生成。取非零截面，它在泛点非零，故给出线性等价于 $D+nE$ 的有效 Cartier 除子。由（i）及（iii$'$），两函数在 $D+nE$ 上相等。由（ii），两个多项式在所有充分大的整数上相同，所以取 $n=0$ 仍相同。\n\\par 对两个不同嵌入所得的函数，若都满足（i）、（ii$'$）、（iii$'$），就在（ii$'$）中同取第一个嵌入的超平面截面为 $D'$，用上面的证明即可。这就说明了括号内所用的推理。若只给（iii），上述论证还须保证能选到不可约而非奇异的代表。\n% end ihes-6.5 1479\n"
+      ]
+    ]
+  }
+]
