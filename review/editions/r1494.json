@@ -1,0 +1,51 @@
+[
+  {
+    "anchor": "陈述和归纳开头写在次面。",
+    "length": 12,
+    "source": "09ffc7d0e4c362abc7d6b28a26ae155be73c07795e8db92e8f774cb5ef69f506",
+    "target": "621585060a9ef23a50833c0ebc619b8c8eef39a010d5ed2eda0d683d3f50bb04",
+    "edits": [
+      [
+        9,
+        9,
+        "\\hyperlink{ih:amplecrit:2}{"
+      ],
+      [
+        11,
+        11,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "定理的条件（ii）须限于正维整闭子概形，理由见",
+    "length": 26,
+    "source": "49dcccdc5ff08d816021acc34aee4b64f211cee46bd49ec39b6cd39bcd4d7281",
+    "target": "fc5bdabec21aa1fa26a2a60b3d9a4015061c8431efe7fa4fff2ed86c07722ab6",
+    "edits": [
+      [
+        23,
+        23,
+        "\\hyperlink{ih:amplecrit:2}{"
+      ],
+      [
+        25,
+        25,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 6.7\n\\p",
+    "length": 34,
+    "source": "908bb177475e8385eebab02a0e62109e30dcbb3beef84f2eed9b7d8b63ba26a7",
+    "target": "bec26bc4373baf16478259e6b8bbcb3a96239f7feceb6f23deab192344a15c50",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.7 1494\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:amplecrit:2}{}\\textbf{〔第 2 面　丰沛性的三个等价条件〕}\\transnote{IHÉS 档案第 6.7 件，第 2 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。第 1 面背面。上半部可见正面的反透字迹。下半部正向打字，无独立角号。证明见\\hyperlink{ih:amplecrit:1}{第 1 面}。}\n\\par\\noindent\\underline{定理}\\quad 设 $X$ 是域 $k$ 上的固有概形，$\\mathcal L$ 是 $X$ 上的可逆层。以下各条件等价。\n\\par\\smallskip\\noindent （i）$\\mathcal L$ 丰沛。\n\\par\\smallskip\\noindent （ii）对于 $X$ 的每个整闭子概形\\transnote{integral 一词上有铅笔圈记。左旁另有斜写两行，首行似为法文 peut-être（也许），次行开头或为 aussi bien，余未读定。此项未见打出正维的限制。} $Y$，当 $n\\to+\\infty$ 时，\n\\[\n \\chi(\\mathcal L_Y^{\\otimes n})\\longrightarrow +\\infty.\n\\]\n\\par\\smallskip\\noindent （iii）对于 $X$ 的每个不只是一点的整闭子概形 $Y$，$\\mathcal L_Y$ 的某个幂 $\\mathcal L_Y^{\\otimes n}$（$n>0$）有一个截面，不恒为零，却在某一点为零（即 $\\mathcal L_Y$ 不是平凡层）。\\transnote{integral 前有一个被打叉的词，似为 closed。some power 和 $n>0$ 及层的张量幂上标是笔添的。括号内仍写 $\\mathcal L_Y$。}\n\\par （当然，用交数表述的“数值”判据是（i）和（ii）等价的直接推论。要说得确切，只需再留心几处，这里就略去了。）\n\\par （i）推出（ii）是已知的。对于（ii）推出（iii）以及（iii）推出（i），我们对 $\\dim X$ 用归纳法。若 $\\dim X\\leq0$，定理是平凡的。\\transnote{三处蕴涵箭头及末行的小于等于号有描笔。}\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　点的情形〕}\n只要 $X$ 非空，就能取一个闭点 $y$。令 $Y=\\Spec\\kappa(y)$，则对每个 $n$ 都有\n\\[\n \\chi(\\mathcal L_Y^{\\otimes n})=[\\kappa(y):k].\n\\]\n故原样的（ii）甚至在 $X=\\Spec k$、$\\mathcal L=\\OO_X$ 时也不成立。以下给（ii）加上和（iii）相同的限制 $\\dim Y>0$。这同末行的归纳起点相合。零维固有概形在域上有限，因而仿射，任何可逆层都丰沛。此项限制作译者校正，手稿左批的用意未定。\n\\par （iii）末尾的括注也须连同前面的非零截面读。固有整概形上非零的全局正则函数可逆。一个可逆层有非零截面时，该截面处处不为零恰好对应于这个层平凡。若它的某个正幂有这样的截面并在某处为零，则该正幂及原层都不平凡。单有原层不平凡并不够。例如在 $\\PP^1_k$ 上，$\\OO(-1)$ 的任何正幂都没有非零截面。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者补证　欧拉示性数与交数〕}\n取整闭子概形 $Y$，写 $d=\\dim Y$、$L=\\mathcal L_Y$、$P(n)=\\chi(Y,L^{\\otimes n})$。先说明 $P$ 是次数至多为 $d$ 的有理系数多项式，不需假设 $L$ 丰沛。对凝聚层而言，固有性保证各上同调空间有限维，欧拉示性数对短正合列可加。零维已知。仿照\\hyperlink{ih:amplecrit:1}{前面}在 $Y$ 上取理想 $\\mathcal J,\\mathcal J'=\\mathcal J L$，分别定义 $Z,Z'$。用 $\\mathcal J'(n)\\simeq\\mathcal J(n+1)$ 消去两正合列中理想的贡献，得到\n\\[\n P(n+1)-P(n)=\n \\chi(Z,L_Z^{\\otimes(n+1)})-\\chi(Z',L_{Z'}^{\\otimes n}).\n\\]\n右端涉及的维数至多为 $d-1$。即使闭子概形带有幂零元，维数归纳也适用。事实上，对支集在其中的凝聚层 $\\mathcal F$，使 $\\chi(\\mathcal F(n))$ 为次数至多 $d-1$ 的多项式这一性质在短正合列的三项中由两项推出第三项。对支集内的每个不可约闭子集，取相应约化闭子概形的结构层。它满足所需的次数界，且在泛点处是一维剩余域向量空间。由第三章（\\hyperlink{para:3:3.1.2}{3.1.2}）的分解引理即得所需结论。于是一次差分为次数至多 $d-1$ 的多项式。利用\n\\[\n \\binom{n+1}{j+1}-\\binom n{j+1}=\\binom nj\n\\]\n及 $P(0)$ 就得到断言。\n\\par 现在设 $\\mathcal L$ 丰沛，$d>0$。取 $e>0$ 使 $L^{\\otimes e}$ 甚丰沛（第二章，\\hyperlink{para:2:4.6.11}{4.6.11}）。取一个在泛点不为零的坐标截面 $s_0$。其余坐标与它的比生成函数域 $k(Y)$，可从中选出 $d$ 个在 $k$ 上代数无关的比 $s_i/s_0$（第四章，\\hyperlink{new:IV-4:4.1.1}{4.1.1}）。故 $s_0,\\ldots,s_d$ 的总次数为 $m$ 的单项式线性无关。当 $m$ 充分大时，由第三章（\\hyperlink{para:3:2.2.1}{2.2.1}）有\n\\[\n P(em)=\\dim_k H^0(Y,L^{\\otimes em})\\ \\geq\\ \\binom{m+d}{d}.\n\\]\n所以 $P$ 的次数恰为 $d$，首项系数为正。这就证明了对\\emph{所有}充分大的指数所需的增长。\n\\par 以 $d$ 次差分即 $d!$ 乘 $n^d$ 的系数表示顶自交数 $(L^d\\cdot Y)$。若每个正维整闭子概形上这个数都正，则（ii）成立，从而由原稿的证明得（i）。反过来，上面的估计已经给出其正性。这里从丰沛性推出的是次数恰为 $d$，单凭一个多项式趋于正无穷还不能断定这件事。曲线情形可对照\\hyperlink{ih:deg:3}{第 6.3 件第 3 面}和\\hyperlink{ih:divman:8}{第 6.4 件第 8 面}。\n% end ihes-6.7 1494\n"
+      ]
+    ]
+  }
+]
