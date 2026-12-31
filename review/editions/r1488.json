@@ -1,0 +1,28 @@
+[
+  {
+    "anchor": "原式在 $s=1$ 时与上式相合。",
+    "length": 17,
+    "source": "09edae6056368b52bf58394da14c2b9c640f7770054df5badc5165092a5ade22",
+    "target": "3a98eacec1bcf5c4d1dbb4b8913e6853399c6180dacc179898feb91680dba5f1",
+    "edits": [
+      [
+        17,
+        17,
+        "对照\\hyperlink{ih:vgen:9}{第 9 面}的（2），那里已在每个分支的亏格上减去 $1$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 6.5\n\\p",
+    "length": 34,
+    "source": "a263949b564a9916684e2e8e60febf689056c8ef652bfc582ab5b41ef2da32e0",
+    "target": "efecf3fdf3a4f24182008bfb09858499a22aaca4caf2846c1f72cb3af0816c6a",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.5 1488\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:vgen:9}{}\\textbf{〔第 9 面　虚亏格与曲面上的黎曼–罗赫公式〕}\\transnote{IHÉS 档案第 6.5 件，第 9 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。左上 $3$ 旁有弧线，右下角号 $24$。原纸横置，中有竖折。上段在左列写公式，右列分行说明。这里依式号把相应的说明接排在各式之后。}\n\\begin{equation}\n \\pi'(F)=\\tfrac12(F^2+KF)+1.\n \\tag{1}\n\\end{equation}\n线丛的“虚亏格”的定义。\\transnote{原稿用英文 line bundle。前两式的编号字迹紧缩，参照右栏引用的式号及后面的（$2'$）排作（1）、（2）。}\n\\begin{equation}\n \\pi'(C)=\\sum_\\nu\\bigl(\\pi(C_\\nu)-1\\bigr)+1+\\tfrac12\\deg(\\mathfrak L).\n \\tag{2}\n\\end{equation}\n\\par\\noindent 〔从 $\\pi$ 向下引箭头〕$\\widetilde C$ 的亏格。\\transnote{这是较浅的添字，$C$ 后未辨出下标。这里的 $\\pi(C_\\nu)$ 按上下文是第 $\\nu$ 个分支的正规化的亏格。}\n\\par 由定义（1）和公式\n\\[\n k_{\\widetilde C}=K_{\\widetilde C}+[C]_{\\widetilde C}-\\mathfrak L\n\\]\n即得，因为取两边的次数便有\\transnote{所引定义的编号有改笔，导子字母外有淡圈，旁有一点。下接的一词写到右缘，暂读作 \\mbox{impliquant}。}\n\\[\n 2\\sum\\bigl(\\pi(C_\\nu)-1\\bigr)=(K\\cdot C+C^2)-\\deg(\\mathfrak L).\n\\]\n\\par 〔涂去一行〕\\transnote{（$2'$）号写在删行左边。原式重涂，隐约见 $\\pi'$。新式下移一行，等号复描。}\n\\begin{equation}\n \\chi(\\widetilde C)=1-\\pi'(C)+\\tfrac12\\deg(\\mathfrak L).\n \\tag{$2'$}\n\\end{equation}\n这就是（2），因为\\transnote{右栏此式在求和号前没有负号，括号内确为亏格减一。}\n\\[\n \\chi(\\widetilde C)=\\sum\\bigl(\\pi(C_\\nu)-1\\bigr).\n\\]\n\\begin{equation}\n \\chi(C)=1-\\pi'(C).\n \\tag{3}\n\\end{equation}\n\\par 这由\n\\[\n \\chi(C)=\\chi(\\widetilde C)-\\sum\\delta_i\n\\]\n（对 $C$ 的各奇点求和）和\\underline{戈伦斯坦定理}得出。\\transnote{“$C$ 的”在行下添入。右栏这一段左边有一条斜线，伸向“由此”两字。}该定理给出\n\\[\n \\delta_i=\\tfrac12\n \\sum_{\\substack{\\widetilde x\\text{ 为 }\\widetilde C\\text{ 上的点}\\\\\n                    \\widetilde x\\text{ 在 }x_i\\text{ 之上}}}c_{\\widetilde x},\n \\qquad\\text{由此}\\qquad\n \\tfrac12\\deg(\\mathfrak L)=\\sum\\delta_i .\n\\]\n\\par\\Needspace{11\\baselineskip}更一般地，有\n\\begin{equation}\n \\chi(C,F_C)=1-\\pi'(C)+F\\cdot C .\n \\tag{$3'$}\n\\end{equation}\n这是因为\\transnote{圆括号中的 $(F_{\\widetilde C})$ 沿用手稿，表示它的次数。}\n\\[\n \\begin{aligned}\n \\chi(C,F_C)\n &=\\chi(\\widetilde C,F_{\\widetilde C})-\\sum\\delta_i\\\\\n &=\\chi(\\widetilde C)+(F_{\\widetilde C})-\\sum\\delta_i\\\\\n &=1-\\pi'(C)+(F_{\\widetilde C})=1-\\pi'(C)+F\\cdot C .\n \\end{aligned}\n\\]\n于是，借助正合列\\transnote{正合列越过折痕写在右侧。首个非零项和其后的箭头划去重写在上面。$F$ 下面两处有短横。}\n\\[\n 0\\longrightarrow\\underline F(-C)\\longrightarrow\\underline F\n \\longrightarrow\\OO_C(F_C)\\longrightarrow0\n\\]\n得到公式\n\\begin{equation}\n \\chi(V,F)-\\chi(V,F-[C])=1-\\pi'(C)+F\\cdot C .\n \\tag{4}\n\\end{equation}\n由此〔划去一词〕容易得到\\transnote{划去处似作 remplaçant。首行等号后涂改，上写 $(D^2)$，下面有两段横括线。次行分数线向左伸出。末行 $\\pi'(-D)$ 后为一墨块，暂依上行排作减号。}\n\\begin{equation}\n \\begin{aligned}\n \\chi(V,F+[D])\n  &=(D^2)-\\pi'(D)+1+(FD)+\\chi(V,F)\\\\\n  &=\\tfrac12[D^2-KD]+FD+\\chi(V,F)\\\\\n  &=\\pi'(-D)-1+(FD)+\\chi(V,F).\n \\end{aligned}\n \\tag{5}\n\\end{equation}\n\\par\\noindent （黎曼--罗赫定理。）\\transnote{右下写作 th. de R.-R.。另有一行淡字写在（5）右半上方，括号中 $K$ 的字形近小写，后面两笔不甚分明，暂读如下。}\n\\par\\noindent 〔淡笔〕\n\\[\n \\tfrac12D[D-(K+F)]+\\chi(V,F).\n\\]\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者校记　两道求和与（$2'$）的旁文〕}\n这里 $V$ 指曲面。沿用\\hyperlink{ih:vgen:7}{第 7 面}的假设和记号。$k_{\\widetilde C}$ 是正规化的典范类，$K_{\\widetilde C}$ 是曲面典范类的拉回。（2）把每一分支的亏格都先减去 $1$ 才求和。故分支数为 $s$ 时，右边含常数 $1-s$，正好与第 7 面的校记相合。\n\\par 记 $g_\\nu=\\pi(C_\\nu)$。正规化为各光滑射影曲线的不交并，每一分支的结构层给出 $h^0=1$、$h^1=g_\\nu$，故应有\n\\[\n \\chi(\\widetilde C)=\\sum_\\nu(1-g_\\nu).\n\\]\n代入（2）恰得（$2'$）。错号出在右栏解释（$2'$）的单行中。例如一条射影直线的结构层欧拉示性数为 $1$，该行按原笔给出 $-1$。\n\\par\\Needspace{6\\baselineskip}设 $\\mu$ 为正规化态射，$\\delta_i$ 为 $(\\mu_*\\OO_{\\widetilde C}/\\OO_C)_{x_i}$ 的长度。由\\hyperlink{ih:vgen:6}{第 6 面}的局部计算，张量以可逆层不改变这个长度。由有限态射的上同调比较及正合列的可加性（第三章，\\hyperlink{para:3:1.3.3}{1.3.3}、\\hyperlink{para:3:2.5.2}{2.5.2}），对正规化的每一分支用曲线的黎曼--罗赫公式，便得（$3'$）。将 $\\OO_C(F_C)$ 视作闭浸入的直像，原稿的正合列即给出（4）。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　从（4）到（5）〕}\n先令 $D$ 是约化的有效除子。在（4）中取 $C=D$，并把 $F$ 改为 $F+[D]$。因 $(F+D)\\cdot D=FD+D^2$，即得（5）首行。由（1），\n\\[\n D^2+1-\\pi'(D)=\\tfrac12(D^2-KD)=\\pi'(-D)-1.\n\\]\n这里 $\\pi'(-D)$ 仍有定义，并不要求 $-D$ 有效。\n\\par 要对任意 Cartier 除子 $D$ 作此计算，可将它写成 $D\\sim A-B$，其中 $A,B$ 均为光滑超平面截面，允许取不同嵌入。事实上，取甚丰沛的 $H$，对充分大的 $m$，$mH$ 及 $D+mH$ 均甚丰沛（第二章，\\hyperlink{para:2:4.4.8}{4.4.8}、\\hyperlink{para:2:4.5.5}{4.5.5}），再如\\hyperlink{ih:vgen:5}{第 5 面}补证那样选取光滑成员。写\n\\[\n Q(T)=\\tfrac12(T^2-KT).\n\\]\n以 $F-[B]$ 为共同起点，对 $A$ 和 $B$ 分别用已证的（5），相减得\n\\[\n \\begin{aligned}\n \\chi(V,F+[D])-\\chi(V,F)\n &=Q(A)-Q(B)+(F-B)\\cdot(A-B)\\\\\n &=Q(D)+FD.\n \\end{aligned}\n\\]\n\\par 因此若合写成一个乘积，应是 $\\tfrac12D[D-(K-2F)]$。若淡笔确为 $K+F$，则它与（5）不合。例如在 $\\PP^2$ 上取 $D=F=H$ 为直线类，$K=-3H$。此时 $\\chi(V,F)=3$，$\\chi(V,F+[D])=6$，可直接数一次式和二次式的单项式（第三章，\\hyperlink{para:3:2.1.12}{2.1.12}、\\hyperlink{para:3:2.1.13}{2.1.13}）。正文给出 $2+1+3=6$，淡笔若依上述读法则给出 $\\tfrac32+3=\\tfrac92$。\n% end ihes-6.5 1488\n"
+      ]
+    ]
+  }
+]
