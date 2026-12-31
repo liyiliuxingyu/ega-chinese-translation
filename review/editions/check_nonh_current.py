@@ -188,6 +188,9 @@ def check(stage, initial, raw, release=None):
     if 'r1444' in changes:
         # 第 6.1 件第 5 面双次数公式的方框和指向框外批语的箭头。
         illustrations += 1
+    if 'r1456' in changes:
+        # 第 6.3 件第 2 面中央的单箭头及译者补证中左右作用的两个方块。
+        diagrams += 3
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
