@@ -6132,3 +6132,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1522 写到第八章以后
 
 单排用 `python review/editions/build.py r1522`。[对照记录和数学复核](R1522.md)。
+
+## R1523 合著者、编写责任和新结果的归属
+
+单排用 `python review/editions/build.py r1523`。[对照记录和数学复核](R1523.md)。
