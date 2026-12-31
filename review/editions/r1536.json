@@ -1,0 +1,112 @@
+[
+  {
+    "anchor": "\\egap{8.2}\\hypertarget{",
+    "length": 38,
+    "source": "bc99dd2495d2f7a6997394cdcf2acd0ec2a342b79dbb07e8757c76b970b2e3ef",
+    "target": "93217c04435bb54cbaaba2703ed413e2dda05499b4d944d2f4d43c5baebff4c5",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.4 1536\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "三种英本将“过大”译作“最大”。",
+    "length": 16,
+    "source": "243fa05339da77db638c46120ac03d8a52777240c333a9631b3c425043563dae",
+    "target": "55709a86ed0d956419dd3023760c7c177f5b86b60ccb7097a21a0dd1f97a9da5",
+    "edits": [
+      [
+        16,
+        16,
+        "打字英稿这里写的是 \\emph{the greatest dimension}，但法稿作 \\emph{dimension trop grande}，须对所取的分支单独比较。"
+      ]
+    ]
+  },
+  {
+    "anchor": "IHÉS 本没有外框和贯穿全段的删线，已有两处",
+    "length": 75,
+    "source": "61721d8fb1086899023f910e7b44a9f3a507fa66827805085860215c7153aba5",
+    "target": "d05e821dca4a639acc99b96acf9df65499b3d3edaee9c3d025e90625cc4cf7f9",
+    "edits": [
+      [
+        18,
+        18,
+        "。依纸上位置"
+      ],
+      [
+        19,
+        21,
+        "先后可录作 $T\\ \\mathord{/}\\ T'$ 和 $T_i\\ \\mathord{/}\\ T'$。斜线仅摹原笔，"
+      ],
+      [
+        23,
+        25,
+        "都没有可辨"
+      ],
+      [
+        26,
+        28,
+        "横弧"
+      ],
+      [
+        31,
+        31,
+        "的"
+      ],
+      [
+        32,
+        33,
+        "个"
+      ],
+      [
+        35,
+        37,
+        "也未填"
+      ],
+      [
+        45,
+        45,
+        "了"
+      ],
+      [
+        49,
+        50,
+        "中的否定语。第 25 号稿在 \\emph{ait} 前有退去的一格，在其后可辨 \\emph{pas l'inclusion}（"
+      ],
+      [
+        56,
+        58,
+        "）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\subsection*{（8.2）续文}\n\\",
+    "length": 50,
+    "source": "9981636c2d3b4e1fb3e6ab5c07013e7f4ff8edc4ea96698f8abdd3ba6b2f8ee2",
+    "target": "8e197d1eba5f9d178a562868d93ebe49aee06b1471291de087a14bf242d035b6",
+    "edits": [
+      [
+        0,
+        0,
+        "\\par\\medskip\\Needspace{7\\baselineskip}\\noindent\\textbf{译者补证（从斜笔到一种可能的读法，待外审）。}\n把第一道斜笔试读作 $T_\\eta\\nsubseteq T'_\\eta$。因为逆像保持有限并，\n对 $T$ 的每个不可约分支应用（\\hyperlink{new:V-H:2.4}{2.4}）中关于包含的断言，就得到\n\\[\n T_\\eta\\nsubseteq T'_\\eta\n \\quad\\Longleftrightarrow\\quad\n \\text{存在 }T_i\\text{ 使 }f(T_i)\\text{ 无限且 }T_i\\nsubseteq T'.\n\\]\n这说明第二道斜笔为何也可读作不包含。以下讨论一种推测，即后来所说的例外参数使包含关系成立。\n原稿在该处留白，未给出这个条件。\n\n扩域到代数闭包，在点集的意义下写\n\\[\n D=f(T\\setminus T'),\\qquad W=\\overline D,\\qquad\n B=\\{\\xi\\in P^\\vee\\mid T_\\xi\\subseteq T'_\\xi\\}.\n\\]\n则 $B$ 恰由避开 $D$ 的超平面组成。依上面的假设，$W$ 有正维分支。\n记 $p^\\vee$ 为过点 $p$ 的超平面所成的参数超平面。\n\\emph{$\\overline B$ 的余维一分支恰为那些 $p^\\vee$，其中 $p\\notin D$，\n且 $W$ 的每一个正维不可约分支都是过 $p$ 的直线。}\n\n事实上，由\\hyperlink{note:VH:8:common-span}{下文关于线性张成空间的估计}，\n若有余维一分支，则 $W$ 的每个正维分支均张成直线，因而本身是直线。\n记这些直线为 $L_1,\\ldots,L_s$。由于 $D$ 可构造且在 $W$ 中稠密，\n每个 $L_i\\setminus D$ 都只有有限多个点。\n避开 $D$ 的超平面不能包含 $L_i$，故与它交于这有限个点中的一个。因此\n\\[\n \\overline B\\ \\subseteq\\ \\bigcap_{i=1}^s\n       \\ \\bigcup_{p\\in L_i\\setminus D}p^\\vee.\n\\]\n每个余维一分支对每个 $i$ 都须等于其中的某个 $p^\\vee$。由对偶性，这些 $p$ 必为同一点。\n反过来，若有这样的 $p$，则经过 $p$ 的一般超平面不包含任何 $L_i$，\n并避开 $W$ 的有限多个孤立点，故与 $D$ 不交。这证明了断言。\n\n\\begin{center}\n\\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,font=\\small]\n\\begin{scope}\n\\draw[thick] (-2,-.75)--(2,.75) node[right] {$L_1$};\n\\draw[thick] (-2,.75)--(2,-.75) node[right] {$L_2$};\n\\draw[densely dashed] (-.55,-1.14)--(.55,1.14) node[right] {$H$};\n\\filldraw[fill=white] (0,0) circle (2pt);\n\\node[below right] at (0,-.04) {$p$};\n\\node at (0,-1.64) {$P$};\n\\end{scope}\n\\begin{scope}[xshift=6.2cm]\n\\draw[line width=.8pt] (-2.15,0)--(2.15,0) node[right] {$p^\\vee$};\n\\filldraw[fill=white] (-1.45,0) circle (2pt) node[above] {$[L_1]$};\n\\filldraw[fill=white] (1.45,0) circle (2pt) node[above] {$[L_2]$};\n\\fill (.28,0) circle (1.8pt) node[below] {$[H]$};\n\\node at (0,-1.64) {$P^\\vee$};\n\\end{scope}\n\\end{tikzpicture}\n\\end{center}\n图中 $P$ 是平面，$T=L_1\\cup L_2$，$T'=\\{p\\}$，$f$ 是嵌入。\n左图的虚线只在 $p$ 处遇到 $T$。右图中从直线 $p^\\vee$ 删去两个空心点便得到 $B$。\n此时 $B$ 不闭，且其闭包的余维为一。\\hfill\\textit{（补证完）}\n\n% end ihes-2.1.4 1536\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\textbf{译者补证（待审）\\quad 例",
+    "length": 38,
+    "source": "71e06143308748aecfed3ae732790fb5995771a586e9f8956e671021ed4d99b3",
+    "target": "2f3a19432452a420a7d35cc0ffea5c7ffecca2e9fe97d0469106e0157351c6ff",
+    "edits": [
+      [
+        38,
+        38,
+        "\\hypertarget{note:VH:8:common-span}{}"
+      ]
+    ]
+  }
+]
