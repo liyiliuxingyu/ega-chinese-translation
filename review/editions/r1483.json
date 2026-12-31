@@ -1,0 +1,97 @@
+[
+  {
+    "anchor": "可是当 $n$ 充分大时，确实……",
+    "length": 17,
+    "source": "9632cd57ea09a410a44503279f385b500c221e215cbd2ef1e73091f04e47fe6d",
+    "target": "80d8176749192a19603d54463f18f90d242204ec4356194e25b95822020aa8b2",
+    "edits": [
+      [
+        2,
+        2,
+        "，"
+      ],
+      [
+        13,
+        15,
+        "大家都"
+      ]
+    ]
+  },
+  {
+    "anchor": "原句止于纸边，末几字似作 il est bie",
+    "length": 43,
+    "source": "b1b34c3f58be3b65bf0d4ee1b5e81da639aece68541f1a7cac5d93decc2ae451",
+    "target": "f09c464123217d1964e19cbb472e30fe8a1a6a749c1e5bbf82bd9ad675233c79",
+    "edits": [
+      [
+        0,
+        4,
+        "本面写到"
+      ],
+      [
+        6,
+        12,
+        "的"
+      ],
+      [
+        24,
+        24,
+        "，接\\hyperlink{ih:vgen:5}{第 5 面}首词 connu"
+      ],
+      [
+        37,
+        42,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "关于未完的唯一性论证，见\\hyperlink{",
+    "length": 42,
+    "source": "8a2a396c373fc5c14db3d6116bbd5134333b1bb15f0989da60b8403e8f999d58",
+    "target": "4249bc74398cddaa40cea307fa99845bc0fb9e92af7a92f3433171678465fe17",
+    "edits": [
+      [
+        2,
+        5,
+        ""
+      ],
+      [
+        41,
+        41,
+        "及\\hyperlink{ih:vgen:5}{第 5 面}的续文与补证"
+      ]
+    ]
+  },
+  {
+    "anchor": "通式（2）及（2 bis）见馆藏第 5 面。",
+    "length": 22,
+    "source": "499826028889ce7ff22fc4ac494853cbbffeebbdf0d905a55775b2f13cd286e1",
+    "target": "fe056d2ba7b35cc3a63eb7a3ae2d0a573cc74d6c58678eb8f731d6237592fce8",
+    "edits": [
+      [
+        16,
+        16,
+        "\\hyperlink{ih:vgen:5}{"
+      ],
+      [
+        21,
+        21,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 6.5\n\\p",
+    "length": 34,
+    "source": "a263949b564a9916684e2e8e60febf689056c8ef652bfc582ab5b41ef2da32e0",
+    "target": "2782eea39a567549758c82e97dcf912cd7da55716e2c9bf03a441905ee91aa4a",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.5 1483\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:vgen:5}{}\\textbf{〔第 5 面　唯一性证明的续文与弱黎曼–罗赫定理〕}\\transnote{IHÉS 档案第 6.5 件，第 5 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。本面未见角号。首词 connu 承\\hyperlink{ih:vgen:3}{第 3 面}末的 il est bien。行文在本面末尾接到\\hyperlink{ih:vgen:4}{第 4 面}的“特殊情形”，排印仍按馆藏次序。}\n\\par ……知道，$D+nE$ 等价于 $X$ 的一个不可约非奇异子簇 $D'$。因此，由（i）有\n\\[\n \\chi(D+nE)=\\chi(D'),\n\\]\n而 $\\chi(D')$ 由（iii）完全确定。证明完毕。\\transnote{首行最右一词的头几个字母有重笔，暂读作 sous-variété。等式右端的 $D'$ 有改笔。}\n\\par 〔附记。也可以引进一个虚示性数 $\\chi(D,\\mathcal E)$，其中 $\\mathcal E$ 是 $X$ 上的一个代数向量丛。参看 Hirzebruch〔涂去数笔〕。再说，为了定义一个除子的“虚亏格”，$X$ 非奇异这一点原也无关紧要。〕\\transnote{原稿以方括号圈起这段话，开头作 N.B.。人名后的小墨团未读定。“无关紧要”处似作 \\mbox{n’était pas essentiel}，词尾经改写。}\n\\par 把 $D$ 换成 $-D$，便得到下面的\n\\par\\noindent\\underline{推论}\\quad （弱黎曼--罗赫定理）\\transnote{推论标题下有横线。框式左边 $\\OO_X$ 及紧跟的左括号有重笔，参照下两式读出。}\n\\begin{equation}\n \\boxed{\\chi(X,\\OO_X(D))=\\chi(X)-\\chi(-D)}\n \\tag{2}\n\\end{equation}\n\\par 用经典的记号来写，就是\\transnote{第一行 $p_a(X)$ 之前的指数有重笔。下行和框式（2 bis）均为 $n$。}\n\\[\n \\begin{aligned}\n \\chi(X,\\OO_X(D))\n   &=1+(-1)^n p_a(X)-\\bigl(1+(-1)^{n-1}p_a(-D)\\bigr)\\\\\n   &=(-1)^n\\bigl[p_a(X)+p_a(-D)\\bigr].\n \\end{aligned}\n\\]\n\\[\n \\begin{gathered}\n n=\\dim X,\\\\[-2pt]\n \\left\\{\\begin{aligned}\n p_a(X)&=X\\text{ 的算术亏格},\\\\\n p_a(D)&=D\\text{ 的虚算术亏格}.\n \\end{aligned}\\right.\n \\end{gathered}\n\\]\n\\begin{equation}\n \\boxed{\\chi(X,\\OO_X(D))=(-1)^n\\bigl[p_a(X)+p_a(-D)\\bigr]}\n \\tag{2 bis}\n\\end{equation}\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者校记　接读与换号〕}\n\\hyperlink{ih:vgen:3}{第 3 面}式（1）中所用的 $\\chi(-D)$ 是除子函数在 $-D$ 的值，代入便得到（2）。若 $n=\\dim X$，除子的亏格以 $n-1$ 为指数。由于 $-(-1)^{n-1}=(-1)^n$，两项便同号。令 $n=1$ 时，$p_a(-D)=-\\deg D-1$，故得 $\\deg D-g+1$。令 $n=2$ 时，右边为 $p_a(X)+p_a(-D)$。这与\\hyperlink{ih:vgen:4}{第 4 面}框式（4）前的等式相符。\n\n\\par\\medskip\\Needspace{6\\baselineskip}\\noindent\\textbf{〔译者补证　不可约非奇异的代表〕}\n原稿此处用（iii）而非（iii$'$）。在代数闭域 $k$ 上，设 $X$ 是光滑射影整簇，$d=\\dim X\\geq2$。取 $m$ 充分大，置 $L=\\OO_X(D+mE)$。第二章（\\hyperlink{para:2:4.5.5}{4.5.5}）使 $L(-E)$ 由整体截面生成，故由（\\hyperlink{para:2:4.4.8}{4.4.8}），$L$ 甚丰沛。以之把 $X$ 嵌入 $\\PP^N_k$。\n\\par 在对偶射影空间中，含给定点 $x$ 处的嵌入射影切空间的超平面，组成维数为 $N-d-1$ 的线性子空间（$N=d$ 时为空）。让 $x$ 在 $X$ 中变动，这些点与超平面所成的闭关联集至多有维数 $N-1$。它在对偶射影空间里的像是闭的，不能充满该空间。取像外的超平面，截得光滑的 $D'\\in|L|$。\n\\par 再由对偶和第三章（\\hyperlink{para:3:2.2.1}{2.2.1}）的消失定理，对 $i=0,1$ 都有\n\\[\n H^i(X,L^{-1})^\\vee\n \\simeq H^{d-i}(X,\\omega_X\\otimes\\OO_X(D)\\otimes\\OO_X(mE))=0,\n\\]\n因为 $d-i>0$。由 $0\\to L^{-1}\\to\\OO_X\\to\\OO_{D'}\\to0$，得到 $H^0(D',\\OO_{D'})=k$。故 $D'$ 非空且连通。它光滑，各点的局部环都是整环，各不可约分支互不相交，因而它不可约。这样对每个充分大的 $m$ 都可用原稿的论证。若 $d=1$，上述 $i=1$ 的消失已无此根据，参看\\hyperlink{ih:vgen:2}{第 2 面}的反例。\n\n\\par\\medskip\\Needspace{5\\baselineskip}\\noindent\\textbf{〔译者补证　附记中的虚示性数〕}\n附记只写出记号。一种与（1）相容的定义是\n\\[\n \\chi(D,\\mathcal E)=\\chi(X,\\mathcal E)-\\chi(X,\\mathcal E(-D)).\n\\]\n这里 $X$ 可为域上的固有概形，$D$ 为 Cartier 除子。若 $D$ 有效，则把它的理想正合列张量以局部自由层 $\\mathcal E$，所得列仍正合。由第三章（\\hyperlink{para:3:1.3.3}{1.3.3}）和（\\hyperlink{para:3:2.5.2}{2.5.2}）的可加性论证，上式正是 $\\chi(D,\\mathcal E|_D)$。取 $\\mathcal E=\\OO_X$ 便回到（1）。这一定义不以 $X$ 非奇异为条件。\n% end ihes-6.5 1483\n"
+      ]
+    ]
+  }
+]
