@@ -1,4 +1,4 @@
-"""追踪第五章非超平面稿的页标和互引。与 R1068 待核表并用，原表及行号不变。"""
+"""追踪第五章非超平面稿的页标和互引，自 R1528 起兼核超平面稿。与 R1068 待核表并用，原表及行号不变。"""
 import argparse
 from collections import Counter
 import json
@@ -21,6 +21,11 @@ def section(book):
     return t
 
 
+def hyperplanes(book):
+    a = book.index(r'\renewcommand{\newscope}{V-H}')
+    return book[a:book.index(r'\renewcommand{\newscope}{V-L}', a)]
+
+
 def marker(key):
     return r'\hypertarget{' + key + '}{}'
 
@@ -29,8 +34,8 @@ def order(t):
     return re.findall(r'\\hypertarget\{(leaf:[^{}]+|vl:coll:153)\}\{\}', t)
 
 
-def examine(book, initial, index, pairs, is_volume=False):
-    t = section(book)
+def examine(book, initial, index, pairs, is_volume=False, extract=section):
+    t = extract(book)
     require(order(initial) == order(t), '原页次序、数目及补录页标')
     locations = {}
     for k, row in index.items():
@@ -70,7 +75,10 @@ def examine(book, initial, index, pairs, is_volume=False):
         require(t.count(r'\begin{' + env + '}') == t.count(r'\end{' + env + '}')
                 == initial.count(r'\begin{' + env + '}'), env)
     counts = {k: len(v) for k, v in checks.items()}
-    print('节选行数 %d，页标 %d，双扫 %d 对。' % (t.count('\n'), len(locations), len(pairs)), counts)
+    if extract is hyperplanes:
+        print('超平面稿行数 %d，页标 %d。' % (t.count('\n'), len(order(t))), counts)
+    else:
+        print('节选行数 %d，页标 %d，双扫 %d 对。' % (t.count('\n'), len(locations), len(pairs)), counts)
     return dict(sha256=sha(t.encode()), lines=locations, references=counts)
 
 
@@ -88,8 +96,27 @@ def check(stage, initial, raw, release=None):
     supplementary = range(1278, last + 1, 4)
     # 自 R1403 起，补充手稿也使用 4k+3 的批次，按提交次序合并复验。
     manuscripts = range(1403, last + 1, 4)
+    # R1528 起同一批次序列也用于超平面稿。先从同一核定本重放该稿的历次修改。
+    vh_changes = []
+    if last >= 1528:
+        vh = hyperplanes(initial)
+        for step in range(1071, 1400, 4):
+            name = 'r' + str(step)
+            vh = delta.apply(vh, name)
+            vh_changes.append(name)
+        vh_order = order(vh)
+        require(len(vh_order) == 388 and len(set(vh_order)) == 388, '超平面稿原页标')
     for step in sorted((*regular, *supplementary, *manuscripts)):
         name = 'r' + str(step)
+        if step >= 1528:
+            patches = json.loads((HERE / (name + '.json')).read_text('utf8'))
+            require(patches, name + ' 无校订记录')
+            anchor = patches[0]['anchor']
+            require(vh.count(anchor) + expected.count(anchor) == 1, name + ' 起点须唯一')
+            if anchor in vh:
+                vh = delta.apply(vh, name)
+                vh_changes.append(name)
+                continue
         expected = delta.apply(expected, name)
         changes.append(name)
     require(section(raw) == expected, '核定节选与各次校订不符')
@@ -231,12 +258,19 @@ def check(stage, initial, raw, release=None):
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
     result = dict(stage=stage, revisions=changes, raw=examine(raw, expected, index, pairs))
+    if vh_changes:
+        require(hyperplanes(raw) == vh, '超平面稿与各次校订不符')
+        require(order(vh) == vh_order, '超平面稿原页次序')
+        result['hyperplanes'] = dict(revisions=vh_changes,
+                                     raw=examine(raw, vh, {}, {}, extract=hyperplanes))
     if release is not None:
         book = volumes.paginate(volumes.adjust(raw), stage)
         for key, text in [('single', volumes.collection(book, stage)), ('EGA-V', dict(volumes.split(book, stage))['EGA-V'])]:
             actual = (release / (key + '.tex')).read_text('utf-8-sig')
             require(text == actual, key + ' 排印源码与复排不符')
             result[key] = examine(actual, expected, index, pairs, key == 'EGA-V')
+            if vh_changes:
+                result['hyperplanes'][key] = examine(actual, vh, {}, {}, key == 'EGA-V', hyperplanes)
     return result
 
 
