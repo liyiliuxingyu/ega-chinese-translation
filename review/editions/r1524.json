@@ -1,0 +1,68 @@
+[
+  {
+    "anchor": "［……］对于一个伴随分次［模］局部自由的滤过，",
+    "length": 86,
+    "source": "527f2d52456a1db8613c39ac59961eccc23add4af32d9cafa0694d43f88da631",
+    "target": "7cddc17e96b7aaf717abb5e684f4daeb2d5cbaea32c572251d269a4655a7052d",
+    "edits": [
+      [
+        27,
+        27,
+        "一个"
+      ],
+      [
+        46,
+        46,
+        "左下"
+      ],
+      [
+        47,
+        50,
+        "记。中间可连读为 \\emph{pour une filtration où le gradué associé est loc. libre}，"
+      ],
+      [
+        51,
+        53,
+        "末有逗号。与\\hyperlink{ih:diff:11}{次面}划线的 \\emph{loc. libres} 对读。下"
+      ],
+      [
+        55,
+        63,
+        "暂读 \\emph{une condition}。开头及最末两行仍有疑"
+      ],
+      [
+        64,
+        66,
+        ""
+      ],
+      [
+        68,
+        69,
+        "词"
+      ],
+      [
+        70,
+        71,
+        "有"
+      ],
+      [
+        75,
+        84,
+        "之意"
+      ]
+    ]
+  },
+  {
+    "anchor": "% end ihes-4.2 1422",
+    "length": 19,
+    "source": "a59e956357b7ba7bd567f6d3bdffa281b12e5c443476a75a953a3a47e83c9eea",
+    "target": "02d0b803a7674c87b4204f4be2eb8c745aa5d5e6a3465cb6230021f79343be9c",
+    "edits": [
+      [
+        0,
+        0,
+        "\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\hypertarget{ih:diff:10:separation}{}\\textbf{〔译者补证　从有限阶回到原环〕}\n左下旁记提到滤过。以下分辨有限阶与原环上两种结论，不据此推补旁记。设局部环 $A$ 有递降的理想滤过\n\\[\n A=J_0\\supset J_1\\supset J_2\\supset\\cdots,\\qquad J_1J_a\\subset J_{a+1}.\n\\]\n设 $B=A/J_1$，各 $D_a=J_a/J_{a+1}$ 在 $B$ 上平坦。取 $B$ 中的正则序列 $g_1,\\ldots,g_m$，任取其提升 $f_i\\in A$。记\n\\[\n I_r=(g_1,\\ldots,g_r),\\qquad Q_r=A/(f_1,\\ldots,f_r)\n \\quad (0\\le r\\le m).\n\\]\n其中 $I_0=0$，$Q_0=A$。则每个 $A/J_n$（$n\\ge1$）中的提升都是正则序列，且对每个 $r,a$ 有\n\\[\n J_a Q_r/J_{a+1}Q_r\\simeq D_a/I_rD_a.\n\\]\n若另有 $\\bigcap_{a\\ge0}J_a Q_r=0$ 对 $0\\le r<m$ 都成立，则 $f_1,\\ldots,f_m$ 在 $A$ 中也是正则序列。\n\n\\par 证明。分次同构对 $r=0$ 成立。设已证到 $r<m$，记 $Q=Q_r$，$f=f_{r+1}$。乘 $f$ 在 $Q$ 的每一分次项上单射，因为这是将 $B/I_r$ 上乘 $g_{r+1}$ 的单射与 $D_a$ 张量。若 $fz\\in J_n Q$，依次在第 $0$ 至第 $n-1$ 个分次项上考察 $z$ 的像，就有 $z\\in J_n Q$。因而\n\\[\n fQ\\cap J_nQ=fJ_nQ,\\qquad\n Q/J_nQ\\xrightarrow{\\ \\cdot f\\ }Q/J_nQ\\ \\text{为单射。}\n\\]\n前一式表明，取商 $Q/fQ$ 时各分次项也恰好模去 $f$ 的倍数，故分次同构对 $r+1$ 成立。后一式给出各有限阶的结论。若 $fz=0$，则 $z$ 落在所有 $J_nQ$ 中，分离性这时才用上。可比较第零章\\hyperlink{new:0-IV:15.1.9}{（15.1.9）}对各中间商的要求，那里取的是由序列生成的理想的幂滤过。\n\n\\par\\medskip\\Needspace{8\\baselineskip}\\noindent\\textbf{〔译者反例　只有原环分离〕}\n在域 $k$ 上置\n\\[\n R=k[[t,x,y]],\\qquad A=k[t]_{(t)}+(x,y)R\\subset R,\\qquad J_n=t^nA.\n\\]\n在 $x=y=0$ 处取值，得到 $A\\to k[t]_{(t)}$。若值为单位，在 $R$ 中取逆后其值仍属于 $k[t]_{(t)}$，故逆元属于 $A$。这就说明 $A$ 是局部环。它对 $t$ 的幂滤过分离，而且\n\\[\n A/t^nA\\simeq R/t^nR\\simeq(k[t]/(t^n))[[x,y]]\\qquad(n\\ge1).\n\\]\n的确，模 $t^n$ 时常数项（对 $x,y$ 而言）可用多项式代替。又 $A\\cap t^nR=t^nA$，因为该常数项若在 $k[[t]]$ 中被 $t^n$ 整除，它在 $k[t]_{(t)}$ 中也被 $t^n$ 整除。因此各 $D_a$ 均为秩一自由 $B=k[[x,y]]$-模，且 $x,y$ 在每个有限阶上都正则。\n\\par 取 $u=\\sum_{j\\ge1}t^{j!}$。它不在 $k[t]_{(t)}$ 中。否则取常数项非零的分母 $p$，在充分大的 $j$ 处，$pu$ 的 $t^{j!}$ 项系数仍为 $p(0)$，故 $pu$ 不可能是多项式。于是 $xu\\in A$，但 $xu\\notin xA$，否则在整环 $R$ 中约去 $x$ 即得 $u\\in A$。另一方面\n\\[\n y(xu)=x(yu)\\in xA .\n\\]\n所以 $y$ 在 $A/xA$ 上不是正则元。将 $u$ 截断到次数小于 $n$，还看出 $xu\\in xA+t^nA$ 对每个 $n$ 都成立。正是 $A/xA$ 中这个非零的类使第一个中间商不分离。\n"
+      ]
+    ]
+  }
+]
