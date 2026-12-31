@@ -1,0 +1,15 @@
+[
+  {
+    "anchor": "% End extra IHES 6.2\n\\p",
+    "length": 34,
+    "source": "56ac517db88331a74f576f6b1b25710d5d812b43e5d3fb9f101e0cee4a11c1e6",
+    "target": "962a60680cf5ab85ecaefb6e647165f751b151e10ce2281e2d2fe0ed5f2da259",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-6.2 1454\n\\par\\medskip\\Needspace{12\\baselineskip}\n\\noindent\\hypertarget{ih:low:5}{}\\textbf{〔第 5 面　空间三次曲线〕}\\transnote{IHÉS 档案第 6.2 件，第 5 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。页首一行有波形删线。左段似为“$d=4$”，下有短横，右端似为“从而 $g\\leq$”，中间未辨，不补界值。右上有档号，右下角似写 $7$。}\n\\par\\noindent B\\quad\\fbox{$\\PP^3$ 中的非平面曲线}\\quad 于是有 $\\ell(D)\\geq4$，从而\n\\[\n \\left\\{\\begin{aligned}\n &d\\leq3\\ \\text{或}\\ g\\leq1\\quad\\text{蕴含}\\quad g\\leq d-3\\\\\n &\\hspace{4em}(\\text{等号成立}\\ \\Longleftrightarrow\\ \\ell(D)=4).\n \\end{aligned}\\right.\n\\]\n这已经表明，$d=1$、$d=2$ 都不可能。因此我们来研究 $d=3$ 的情形，即一条\\underline{非平面三次曲线}。\n\\par \\underline{非平面三次曲线的亏格为零，而且它们都射影等价。}\n\\underline{它们是非奇异的}，因为它们对应于亏格为零的曲线 $C$ 上的三次\\underline{完全}线性系，而\\mbox{$3\\geq2g+1$。}\n\\transnote{原稿的 B 在框外。题中 gauches 与第 2 面的平面情形相对。两行条件左侧有大括号，未见式号。结论下有长横线，“完全”另有短横线。末式紧贴横折痕，以下大半面留白。本件至此。}\n\n\\par\\medskip\\Needspace{10\\baselineskip}\\noindent\\textbf{〔译者复算　完全性与次数〕}\n在代数闭域 $k$ 上，设 $Y\\subset\\PP^3$ 是不在任何平面内的整射影曲线，$C$ 为它的正规化。将超平面截面拉回到 $C$ 上得 $D$。正规化是双有理的，故 $\\deg D=\\deg Y=d$，见\\hyperlink{ih:low:1}{第 1 面 a）校记}。由第二章（\\hyperlink{para:2:4.2.3}{4.2.3}），四个坐标给出 $\\OO_C(D)$ 的生成截面。若它们有非平凡的线性关系，$Y$ 便在相应的平面内。因而它们张成的空间 $W$ 维数恰为四。\n\\par 在所列的两个条件中有一个成立时，由\\hyperlink{ih:low:1}{第 1 面（5 bis）}得\n\\[\n d-3-g=\\ell(D)-4=\\dim\\bigl(L(D)/W\\bigr)\\geq0 .\n\\]\n等号正好说明这四个截面张成全部截面空间。与\\hyperlink{ih:low:2}{第 2 面（6）}相比，这里多用了一个独立截面。\n\n\\par 对 $d\\leq3$，还可不经平面投影来核对。选取超平面截面使 $D$ 有效。每次减去一个点，截面空间的维数至多降一。把 $D$ 的点按重数逐个减尽，末了 $\\ell(0)=1$，故\n\\[\n 4\\leq\\ell(D)\\leq d+1\\leq4 .\n\\]\n于是 $d=3$，且每步恰降一。减到只剩一点 $P$ 时，$\\ell(P)=2$，故有非常值函数只在 $P$ 有一个一阶极点。它给出到 $\\PP^1$ 的一次态射，因而是同构。特别地 $g=0$。\n\n\\par\\medskip\\Needspace{12\\baselineskip}\\noindent\\textbf{〔译者补证　射影等价和像的方程〕}\n在 $C\\simeq\\PP^1$ 上，$\\OO_C(D)\\simeq\\OO_{\\PP^1}(3)$。四个截面构成一组基。更换此基只在目标上作射影变换，所以可以把映射写成\n\\[\n \\nu\\colon[s:t]\\longmapsto[s^3:s^2t:st^2:t^3].\n\\]\n由\\hyperlink{ih:low:4}{第 4 面的补证}，这是闭浸入。也可由坐标直接核对，包括正特征的情形。将目标坐标记为 $X_0,\\ldots,X_3$，令 $J$ 为矩阵\n\\[\n \\begin{pmatrix}X_0&X_1&X_2\\\\X_1&X_2&X_3\\end{pmatrix}\n\\]\n的三个二阶子式所生成的理想。代入可知 $J$ 中的式子均在像上消失。\n\n\\par 反过来，模 $J$ 可将 $X_iX_j$（$j-i\\geq2$）换为 $X_{i+1}X_{j-1}$。每次替换都保持下标的和，并使下标的平方和严格减小。因此每个 $m$ 次单项式最后只用到相邻的两个变量。若下标和为 $a$，则这样的单项式唯一，因为这 $m$ 个下标就是尽量均匀地分配 $a$ 所得的整数。取 $m>0$，写 $a=mq+r$，$0\\leq r<m$，它便是\n\\[\n X_q^{m-r}X_{q+1}^{r}\\quad(r>0),\\qquad X_q^m\\quad(r=0).\n\\]\n当 $a$ 取遍 $0,\\ldots,3m$ 时，它们的像为互异的单项式 $s^{3m-a}t^a$，故线性无关。由此得到分次同构\n\\[\n k[X_0,X_1,X_2,X_3]/J\\simeq\\bigoplus_{m\\geq0} k[s,t]_{3m}.\n\\]\n右端的 $3m$ 次部分改记为 $m$ 次。由第二章（\\hyperlink{para:2:2.4.7}{2.4.7}，i），其射影谱仍是 $\\PP^1$。这就按概形确定了像，且希尔伯特多项式为 $3m+1$，与次数三、算术亏格零相合。\n\n\\par 具体说，在 $X_0\\ne0$ 与 $X_3\\ne0$ 上，逆映射分别是 $[X_0:X_1]$ 与 $[X_2:X_3]$。中间的子式保证二者在交集上一致。若 $X_0=X_3=0$，其余两个子式又迫使 $X_1^2=X_2^2=0$，故这两个开集覆盖全曲线。这也直接说明非奇异性。\n% end ihes-6.2 1454\n"
+      ]
+    ]
+  }
+]
