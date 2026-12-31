@@ -1,0 +1,33 @@
+[
+  {
+    "anchor": "下接 \\emph{donner comme r",
+    "length": 44,
+    "source": "df9a26835e26305685e80be26eca91f75a1088571abcea81ae57954e7ac1e760",
+    "target": "c46125192466b4c8cb9fae96ba9a7a99ceb634f411c1604fa46cb584a98d2a45",
+    "edits": [
+      [
+        0,
+        0,
+        "\\hyperlink{ih:plan:9}{"
+      ],
+      [
+        2,
+        2,
+        "}"
+      ]
+    ]
+  },
+  {
+    "anchor": "% End extra IHES 1.1\n\\p",
+    "length": 34,
+    "source": "7de8c930bab420f7c58037775b34f3d7bfa6bded06ba95b6ca5cbff663bedcea",
+    "target": "9c44269a08a35ce6c7aca006faecbd87ffaceb8aa47bbb5dca1ecf7ebdf2109f",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-1.1 1507\n\\par\\medskip\\Needspace{10\\baselineskip}\n\\noindent\\hypertarget{ih:plan:9}{}\\textbf{〔第 9 面　各章的依存关系和次序〕}\\transnote{IHÉS 档案第 1.1 件，第 9 面。Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026。上方打字页码与右下角号均为 $9$。开头续\\hyperlink{ih:plan:8}{前面}末行括注。}\n\\par\\noindent ……举出 SGA 1966/67 供辅助参考）。给《代数几何基础》预定的各章合编一份详细的阅读指南，应该就能让读者相信，这里没有循环论证。无论如何，在第十章以前，我们只是偶尔才会用到相交，牵不出一连串的后果。\n\n\\par\\bigskip\\Needspace{6\\baselineskip}\\noindent\\S\\,5.\\quad\\underline{对所提计划的评议}\n\\par 从第六章起，章次在一定程度上可以随意安排，因为这些章在很大程度上彼此独立。例如第七、八章都要用第六章（的一部分），彼此却几乎没有依赖关系。\n\\par 第九、十章用不到第六至八章，甚至用不到第四至八章，直接接在第三章上。两章彼此也独立，只有一点例外。要建立同代数循环相伴的上同调类（霍奇或德拉姆意义下的上同调类）的一套形式体系，就得有相交理论。\\transnote{\\emph{cohomologie} 的首字母有重笔。原稿括号内作 \\emph{au sens Hodge, ou De Rham}。}\n\\par 所以，按预定的计划，这套形式体系要放在第十章相交理论里用一节来讲，不放在论凝聚层对偶性的第九章。这样看来，或许可以把第九、十章的次序颠倒一下。我仔细想过，倒觉得这样更合理，因为说到底，相交理论比留数与对偶性那一大块更为基本。再说，假如对偶性由 Hartshorne 来写，《代数几何基础》里的那个“空缺”也可以再推迟一章才出现！\n\\par 至于第十一章，在前面第六至十章的内容中，它只用到第六章所证明的希尔伯特概形的存在性。（还要用到局部 Lefschetz 理论，原则上这将列入……\\transnote{末行作 \\emph{figure-}，次面首行以 \\emph{ra} 续成将来时。}\n\n\\par\\medskip\\Needspace{10\\baselineskip}\\noindent\\textbf{〔译者校记　手稿中几处直接的依存关系〕}\n以下按\\hyperlink{ih:plan:1}{第 1 面}的章号，箭头从供给结果的一章指向使用结果的一章。只画本面明说的几项。\n\\begin{center}\n\\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\\small}]\n \\node (a) at (0,0) {III};\n \\node (b) at (1.95,.51) {IX};\n \\node (c) at (1.95,-.51) {X};\n \\node (d) at (3.28,0) {VI};\n \\node (e) at (5.31,.8) {VII};\n \\node (f) at (5.31,0) {VIII};\n \\node (g) at (8.52,-.8) {XI};\n \\draw[->] (a)--(b);\n \\draw[->] (a)--(c);\n \\draw[->] (d)--(e);\n \\draw[->] (d)--(f);\n \\draw[->] (d) |- (g) node[pos=.76,fill=white,inner sep=2pt,font=\\footnotesize]{希尔伯特概形的存在性};\n\\end{tikzpicture}\n\\end{center}\n\\noindent \\hyperlink{orig:I:6}{第一章导言}中留数与对偶性、相交理论依次在第十、十一章。这份手稿先排作第九、十章，本面又提议对调。\\hyperlink{ih:plan:3}{第 3 面}说到 Hartshorne 的讲义尚未论及循环的上同调类。本面把这部分划入相交理论，故图中没有从第十章指向第九章的箭头。\n% end ihes-1.1 1507\n"
+      ]
+    ]
+  }
+]
