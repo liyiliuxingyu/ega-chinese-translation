@@ -1,0 +1,95 @@
+[
+  {
+    "anchor": "若事先没有 $\\xi_0$，但 $k(s)$ ",
+    "length": 27,
+    "source": "9c4ce06cba1a0edede583b94510d30df80826479a53a195c01f8e51c08d58ad2",
+    "target": "d5f21eff7a05daea700ebb2234accdbe0283bf300821cfefa66df527e15367bb",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-2.1.3 1532\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "另两稿再加引线、下标和箭头，并改写两处引文。",
+    "length": 22,
+    "source": "3b6eb8b5b9bc4ca138d6d588483d93888d847166c7ed27a234d6be9d435a2e85",
+    "target": "ffbbe749f9c75b1dde028fcd7b44c09809781814327e1cf22a0807b73b5503ac",
+    "edits": [
+      [
+        22,
+        22,
+        "IHÉS 本在 \\emph{telle} 后退去一格，疑为复数词尾 $s$，$S'$ 与 $U$ 之间未填箭头。"
+      ]
+    ]
+  },
+  {
+    "anchor": "IHÉS 本已从行间添入“有限”和 $S'$，",
+    "length": 47,
+    "source": "005a2142b6722c31e857d4386d799e342eedc37a447b22fedbb2a6d7b6853c52",
+    "target": "64ee19c0eb674858adec77b7a63d332461788f570773d1d3de2505e4d5d35d5d",
+    "edits": [
+      [
+        0,
+        0,
+        "在“$U$ 的一个闭点”之后，IHÉS 第 2.1.3 件第 7 面（角号 27，Source : Les archives de l’IHES （omeka.ihes.fr），提取日 22/12/2026）作 \\emph{dont un point à valeurs dans}，第 25 号稿第 29 面的 \\emph{don} 后有重笔，$t$ 上似叠打 $c$。第 24 号稿第 33 面译作 \\emph{thus a point with values in}。此处依文义读作 \\emph{donc}（从而）。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 25 号稿第 29 面和 IHÉS 本都可",
+    "length": 54,
+    "source": "1ab849b4a8bd24c22ed717eb64410fd452eaeb60dd39323cc7b10a568a2957ff",
+    "target": "ec029926bf7ac5188c458e009e9d0ee3cdf26b6719cc7eeedbd5bfb7d5a097c3",
+    "edits": [
+      [
+        36,
+        36,
+        "。IHÉS 本末行在 $P$ 上还没有对偶号"
+      ],
+      [
+        37,
+        37,
+        "逗号后另退去两格。"
+      ],
+      [
+        39,
+        41,
+        "面径从“不过我首先应当指出”"
+      ],
+      [
+        42,
+        44,
+        "，回到（4.2）和（4.3）"
+      ]
+    ]
+  },
+  {
+    "anchor": "这里所得的交未必平展。例如在域 $k$ 上取 ",
+    "length": 93,
+    "source": "21b953ca3aaab3edca36d7f65498aa07b451236441ba74a3c390a2071c19636a",
+    "target": "297ff02e2711d60f6a46773e42e9f6f1eab2ba2a70c38737a8a29fe995fa849a",
+    "edits": [
+      [
+        93,
+        93,
+        "\n\n\\par\\medskip\\Needspace{11\\baselineskip}\n\\noindent\\textbf{〔译者补证，待外审〕两处 $S'$ 的区别。}\n在（\\hyperlink{new:V-H:7.1}{7.1}）中，先说逐次截出的多截面，后说为选取参数所作的换底。两者都记为 $S'$。若两步都要用，把有限平展换底记为 $e\\colon T\\to U$，在 $X_T$ 内逐次截得的多截面记为 $D$。右方为笛卡尔方块。\n\\[\n\\begin{tikzcd}[column sep=large,row sep=2.2em]\n D\\arrow[r,hook,\"j\"]\\arrow[dr,\"p\"']&\n X_T\\arrow[d,\"\\pi\"]\\arrow[r,\"q\"]&X_U\\arrow[d]\\\\\n &T\\arrow[r,\"e\"']&U .\n\\end{tikzcd}\n\\]\n若 $e$ 与 $p$ 分别有限局部自由且秩恒为 $a,b$，则 $ep$ 有限局部自由，秩为 $ab$。事实上，局部写成环同态 $A\\to B\\to C$，则 $C$ 作为 $B$-模是某个 $B^m$ 的直和因子，而 $B^m$ 作为 $A$-模有限投射，故 $C$ 也是有限投射的 $A$-模。再在一个几何点上计算，$T$ 的纤维由 $a$ 个点组成，$D$ 在每一点上的纤维长为 $b$。\n\n然而 $qj$ 未必是闭浸入。取 $U=\\Spec\\mathbf F_2$，$T=\\Spec\\mathbf F_{16}$，$X_U=\\PP^1_U$。在 $\\mathbf F_{16}$ 中取 $\\alpha$ 满足 $\\alpha^2+\\alpha+1=0$，用 $z=\\alpha$ 截出 $D\\subset\\PP^1_T$。此时 $p$ 是同构，$D$ 在 $U$ 上次数为四，而 $qj$ 的概形论像只有次数二。确实，在仿射图内，$\\mathbf F_2[z]\\to\\mathbf F_{16}$ 的像为 $\\mathbf F_2[\\alpha]=\\mathbf F_4$，故此环同态不是满射。"
+      ]
+    ]
+  },
+  {
+    "anchor": "\\par\\medskip\\noindent\\textbf{译者补充。所需的最小",
+    "length": 45,
+    "source": "7e86471bd1accc55fe36f8e2c3dc24c3da51b8ba8e68a771c62690f056026ff9",
+    "target": "ca88bcb9c50ef12cbf1bff6eb8b96b4f3cff569dedeb3995d394d2972dcf0d9c",
+    "edits": [
+      [
+        0,
+        0,
+        "% end ihes-2.1.3 1532\n"
+      ]
+    ]
+  }
+]
