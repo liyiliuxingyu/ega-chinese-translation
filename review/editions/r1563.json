@@ -1,0 +1,193 @@
+[
+  {
+    "anchor": "\\egas{16.5}{引理}\n设 $n$ 为",
+    "length": 28,
+    "source": "3ce0d6b4aca57b32b9e860afd78949880e0b08e3e462f6d4b37c5a41b49d45b5",
+    "target": "63ba7778c55756e3303a3148a5f593891df56df497d7a1b4beca885c0bdab13b",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1563\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "先证明这个含量是 $2$ 的倍数。事实上，这也",
+    "length": 70,
+    "source": "e8de27f84f7e258fa78a77d05f1e561e6573ff847f9c057207f453e2ef56f303",
+    "target": "97eec5e130b79ed826e76307a206e31b2b0de7822c42074c67ebc37c7dd41351",
+    "edits": [
+      [
+        2,
+        3,
+        ""
+      ],
+      [
+        17,
+        21,
+        ""
+      ],
+      [
+        28,
+        30,
+        ""
+      ],
+      [
+        33,
+        34,
+        "的系数约"
+      ],
+      [
+        61,
+        63,
+        "中"
+      ],
+      [
+        64,
+        65,
+        "所得多项式"
+      ]
+    ]
+  },
+  {
+    "anchor": "“不恒等于零”的否定只划去前半，仍留 \\tex",
+    "length": 32,
+    "source": "68a2b087ca1deff9e8f62cf04fb2cf57cc37db574a7df4b52f3a6370edc833fb",
+    "target": "1c483c9e22d349d90fec30189ef7b9681f5ce5744c3014481879d8280916d062",
+    "edits": [
+      [
+        0,
+        7,
+        "原来"
+      ],
+      [
+        8,
+        8,
+        " \\emph{il n'est pas identiquement nul} 只在 \\emph{est} 前覆去"
+      ],
+      [
+        10,
+        13,
+        "词的"
+      ],
+      [
+        16,
+        19,
+        ""
+      ],
+      [
+        20,
+        21,
+        ""
+      ],
+      [
+        22,
+        26,
+        "mph"
+      ],
+      [
+        31,
+        31,
+        " 仍在"
+      ]
+    ]
+  },
+  {
+    "anchor": "正文取肯定，依下句论证及英译。",
+    "length": 15,
+    "source": "41ea01fdf10531995b4e4a2d77f8b5edd660d83cd3324c36c55e7a955d39f514",
+    "target": "4ce0186397c0226d2aac0e574f194b0fc145dd15105674d08e8b2937f79bac78",
+    "edits": [
+      [
+        0,
+        0,
+        "据下句的论证和英译，"
+      ],
+      [
+        5,
+        5,
+        "。若仍取否定"
+      ],
+      [
+        6,
+        14,
+        "便与“含量是 $2$ 的倍数”直接抵触"
+      ]
+    ]
+  },
+  {
+    "anchor": "它仍为整系数多项式，因而把 $a_i,b_{i",
+    "length": 85,
+    "source": "43f1fc242ba0602190ab43d83c758875b5059f9edcafa156c958cc86b82ff473",
+    "target": "74f76a02977a4003fe2da2a1034ce79968bebad93d68a9367f2c3a2582247403",
+    "edits": [
+      [
+        0,
+        4,
+        "这是 $Q$ 的"
+      ],
+      [
+        6,
+        6,
+        "的"
+      ],
+      [
+        10,
+        10,
+        "系数仍为整数。"
+      ],
+      [
+        12,
+        12,
+        "，"
+      ],
+      [
+        39,
+        40,
+        ""
+      ],
+      [
+        62,
+        64,
+        "元"
+      ],
+      [
+        71,
+        73,
+        ""
+      ],
+      [
+        74,
+        78,
+        "就得到"
+      ]
+    ]
+  },
+  {
+    "anchor": "在“多项式”与“判别式”两道下划线之间的上方有",
+    "length": 29,
+    "source": "6bdb594541f44dcbfa2281c7af1f3c5687508203ccb94c3b65083b15a8808b5d",
+    "target": "8e2461b2109a40ddc1010abe9bd4d8fab3e4da666ffe8288a7a84bf17184cfee",
+    "edits": [
+      [
+        0,
+        0,
+        "初次命名处三个法文本均打作 \\emph{On appela}，下一次用将来时 \\emph{sera appelé}，两处中译均作“称为”。"
+      ]
+    ]
+  },
+  {
+    "anchor": "% end 1562 coefficient",
+    "length": 22,
+    "source": "e7820dc5f0b79d4678fec7d6d4124e7d42630cb5005ba83b9d6c911aa9983aa7",
+    "target": "dc97e7117494f15e76d47f12a8871453c9a797bbdcece52ef8eea44c41191150",
+    "edits": [
+      [
+        22,
+        22,
+        "\n\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\textbf{译者补证（二挠系数与修正判别式，待外审）。}\n仍设 $n$ 为奇数，$B$ 为 $q$ 的极化矩阵。在任意环 $A$ 上，若\n\\[\n q'=q+\\sum_{i=1}^n t_i X_i^2,\\qquad 2t_i=0,\n\\]\n则两型有同一个极化矩阵，却有\n\\[\n \\widetilde d(q')-\\widetilde d(q)\n       =\\sum_{i=1}^n t_i\\det B_{\\widehat i},\n\\]\n其中 $B_{\\widehat i}$ 是删去第 $i$ 行和第 $i$ 列的矩阵，空行列式取 $1$。\n\n\\par\n为证明此式，先把 $q$ 的系数和所有 $t_i$ 看作整数环上的不定元，暂不加 $2t_i=0$ 的关系。按改变过的对角元展开\n$\\det(B+2\\operatorname{diag}(t_i))$，再减去 $\\det B$ 并除以二，所得为\n\\[\n \\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,n\\}}\n 2^{|I|-1}\\Bigl(\\prod_{i\\in I} t_i\\Bigr)\\det B_{\\widehat I}.\n\\]\n这里删去的是指标在 $I$ 中的行和列。现在特化到 $A$，凡 $|I|\\ge2$ 的项都消失，即得结论。\n\n\\par\n例如 $q_c=XY+cZ^2$ 的判别式为 $-2c$，修正判别式为 $-c$。在 $\\mathbb Z/4\\mathbb Z$ 中令 $c$ 分别等于 $1$ 和 $3$，两个极化矩阵相同，行列式同为 $2$，修正判别式却分别是 $3$ 和 $1$。若在这个环内只解 $2u=2$，无法辨出应取哪一个解。\n\n\\par\n再取 $A=\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)$。令 $c=1$ 和 $c=1+\\varepsilon$，两型在剩余域上的像相同，且在 $A$ 上都光滑，但它们在 $A$ 上不同构。事实上，换基时修正判别式乘以换基矩阵行列式的平方（见下文\\hyperlink{new:V-Q:16.6}{命题 16.6}的证明），而 $A$ 中每个单位的平方都是 $1$。\n% end ihes-3.3 1563"
+      ]
+    ]
+  }
+]

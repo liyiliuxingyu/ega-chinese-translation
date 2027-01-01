@@ -6292,3 +6292,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1562 标准二次型与判别式的含量
 
 单排用 `python review/editions/build.py r1562`。[对照记录和数学复核](R1562.md)。
+
+## R1563 修正判别式　先除以二再特化
+
+单排用 `python review/editions/build.py r1563`。[对照记录和数学复核](R1563.md)。
