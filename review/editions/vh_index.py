@@ -97,6 +97,38 @@ def load_starts(path, expected, strict):
     return starts
 
 
+def revised_starts(tex, starts):
+    """按译稿中实际收入的修订取页首。旧稿仍严格使用原表。"""
+    text = tex.read_text(encoding='utf-8-sig')
+    revised = starts.copy()
+    seen = set()
+    for row in read_csv(HERE / 'vh-starts-1568.csv'):
+        if None in row or not all(row.values()):
+            stop('Incomplete V-H page-start revision')
+        tag = 'ihes-' + row['section'] + ' ' + row['revision']
+        left, right = '% begin ' + tag, '% end ' + tag
+        begin, end = text.find(left + '\n'), text.find(right + '\n')
+        active = begin >= 0 or end >= 0
+        if active and not (0 <= begin < end and
+                           text.count(left + '\n') == text.count(right + '\n') == 1):
+            stop(f'Invalid V-H revision boundary: {tag}')
+        for key in ('first', 'second'):
+            dest = 'leaf:VH:' + row[key]
+            old = starts.get(dest)
+            if (dest in seen or not old or old['offset'] != '0' or
+                    old['needle'] != row['before'] or len(row['after']) > 132):
+                stop(f'Invalid V-H page-start revision: {dest}')
+            seen.add(dest)
+            if active:
+                anchor = r'\hypertarget{' + dest + '}{}'
+                if text.find(anchor, begin, end) < 0:
+                    stop(f'{dest} outside revision {tag}')
+                revised[dest] = dict(old, needle=row['after'], description=row['description'])
+    if len(seen) != 10:
+        stop('Missing R1568 page-start records')
+    return revised
+
+
 def find_tex(path):
     src = path.read_text(encoding='utf-8-sig')
     left = src.find(r'\renewcommand{\newscope}{V-H}')
@@ -171,6 +203,8 @@ def index(args):
     source, context = find_tex(args.tex)
     expected = {f'leaf:VH:{key}:{n}' for key, ns in RANGES.items() for n in ns}
     starts = load_starts(args.starts, expected, args.strict)
+    if args.starts.resolve() == (HERE / 'vh-starts.csv').resolve():
+        starts = revised_starts(args.tex, starts)
     proof = find_pages(args.pdf) if args.pdf else {}
     if args.pdf and set(source) != set(proof):
         stop('TeX/PDF destinations differ ' + str(sorted(set(source) ^ set(proof))))
