@@ -6308,3 +6308,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1566 正交直和的修正判别式
 
 单排用 `python review/editions/build.py r1566`。[对照记录和数学复核](R1566.md)。
+
+## R1567 光滑二次型的四个等价条件
+
+单排用 `python review/editions/build.py r1567`。[对照记录和数学复核](R1567.md)。
