@@ -1,0 +1,155 @@
+[
+  {
+    "anchor": "现在引入 $\\Qsp(E)$ 的开集",
+    "length": 18,
+    "source": "9b8e8f4f0898acbaca1020a3b1ad458a17276409905510da042192a7580fdcc8",
+    "target": "24d47a4532d5aa93aa755add0bd1346fb5fcb190ca7f175a99d805131cfe513a",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1572\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "它对应于修正判别式可逆的二次型（表出把 $S'",
+    "length": 67,
+    "source": "5dad25b3a3cfb7a10607473e0b0910d69ef92ed5bc7bc7fa6d27640fe6f87b35",
+    "target": "dc3334ed00db2c8789da6bbf85555543c3fce88c03bc3bc4aa9347087d82c5af",
+    "edits": [
+      [
+        15,
+        16,
+        "，也就是说，它"
+      ],
+      [
+        18,
+        19,
+        "函子\n\\[\n"
+      ],
+      [
+        20,
+        21,
+        ""
+      ],
+      [
+        23,
+        24,
+        "\\longmapsto\n"
+      ],
+      [
+        25,
+        29,
+        "\\{\\,Q'\\in\\Gamma(S',"
+      ],
+      [
+        43,
+        44,
+        ")\\mid\n"
+      ],
+      [
+        45,
+        51,
+        "     \\widetilde d(Q')\\text{ "
+      ],
+      [
+        53,
+        67,
+        "}\\,\\}.\n\\]"
+      ]
+    ]
+  },
+  {
+    "anchor": "关于 $1$ 的符号，见上注。",
+    "length": 15,
+    "source": "2b34c71ca34ad466265bebae1781594f3dc4a2992d56ff49feef07899e253d66",
+    "target": "60e3de83edd8e266583068ff14b192921c1960c43e3ba3bce00233d4669d7ea1",
+    "edits": [
+      [
+        0,
+        2,
+        "三个法文本和英译在这里都写"
+      ],
+      [
+        6,
+        6,
+        "。按（\\hyperlink{new:V-Q:16.4}{16.4}）的基和（\\hyperlink{new:V-Q:16.8}{16.8}）第"
+      ],
+      [
+        7,
+        10,
+        "a 项"
+      ],
+      [
+        11,
+        14,
+        "应为 $(-1)^{\\lfloor n/2\\rfloor}$"
+      ],
+      [
+        15,
+        15,
+        "此处只用它可逆，仍录原数。"
+      ]
+    ]
+  },
+  {
+    "anchor": "用上面的记号（须重述），态射",
+    "length": 14,
+    "source": "6a5e72e3c5d5aa3dccc0db2f0721f13d3abba621d7f3d73a41489562b5fae01d",
+    "target": "30974a41bea2c97e082638ba52c3fc7f2578cc3cf2351716b37f9b35f2447dca",
+    "edits": [
+      [
+        0,
+        0,
+        "沿"
+      ],
+      [
+        1,
+        1,
+        "以"
+      ],
+      [
+        2,
+        4,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "三份法稿都把“引理”改作“命题”，括注“须重述",
+    "length": 30,
+    "source": "936288e6a0bca539119eb7f3ded27dd96bd62c65ad58bf920f10b3662116860f",
+    "target": "e82b40ee294896feaef2212cdae105d76bdd56641c3d0147bab6b7ea8292c999",
+    "edits": [
+      [
+        5,
+        6,
+        "在行首删去"
+      ],
+      [
+        10,
+        10,
+        "，"
+      ],
+      [
+        17,
+        17,
+        "并在“忠实平坦”下画线。"
+      ]
+    ]
+  },
+  {
+    "anchor": "此时（i）和（ii）的等价尚待下文。}",
+    "length": 19,
+    "source": "3b52702ac7d73f4481e299e7d2f97e23ba6a414fa23c65ea980e1585cb6533f3",
+    "target": "24a69886c4bfe96d6a22be0b90e045038594a1f40a7da58bd9fb20cd06cb4adf",
+    "edits": [
+      [
+        19,
+        19,
+        "\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者另证（把行列式一并记下，待外审）。}\n原证明见下文。记 $X=\\Isom(E_0,E)$，$Y=\\Qsp(E)^*$，$f\\colon X\\to Y$ 为（\\hyperref[eq:V-Q:starstar]{$**$}）。每个几何纤维上的光滑型都能化为标准型，这里只用（\\hyperlink{new:V-Q:16.9}{16.9}）另证中在代数闭域上逐次分出双曲平面的构造。因此 $f$ 满射。\n\n以下用（IV，\\hyperlink{new:IV-17:17.11.1}{17.11.1}）的 c$'$）。源 $X$ 在 $S$ 上光滑，所用的靶在 $S$ 上均局部有限表示。只须在各几何点验证相对切映射满射，就能断定相应态射光滑，因为这正是该款中微分同态在扩域后单射的对偶说法。若 $n$ 为偶数，上面关于（\\hyperref[eq:V-Q:star]{$*$}）的计算已给出满射，故 $f$ 光滑。\n\n设 $n=2m+1$。用标准基识别 $\\det E_0$ 与 $\\OO_S$，在 $Y$ 上给普遍型 $q'$ 配备一个行列式向量 $z$，要求\n\\[\n z\\in\\det E,\\qquad z^2=(-1)^m\\widetilde d(q').\n\\]\n各模已拉回到相应的底上。记所得空间为 $Z$。由（\\hyperlink{new:V-Q:16.6}{16.6}），有交换图\n\\[\n \\begin{tikzcd}[column sep=huge,row sep=large]\n X \\arrow[rr,\"{u\\mapsto(f(u),\\det u)}\"] \\arrow[dr,\"f\"'] &&\n Z \\arrow[dl,\"p\"]\\\\\n & Y &\n \\end{tikzcd}\n\\]\n其中 $p$ 忘掉 $z$。局部取基后定义式为首一二次式，故 $p$ 有限局部自由、秩为二且忠实平坦。上方的态射也满射。事实上，给定 $Z$ 的几何点，先把标准型送到 $q'$。所得行列式如不等于指定的根，就与它互为相反数，此时将标准基的末向量变号即可。\n\n在 $X$ 的一个几何点用 $u$ 取基，使 $q'=Q_0$，$z=1$。在 $Y$ 的各系数中，单独记 $X_n^2$ 的系数为 $a$。只改变这一项时，有\n\\[\n (-1)^m\\widetilde d\\Bigl(\\sum_{i=1}^m X_{2i-1}X_{2i}+aX_n^2\\Bigr)=a.\n\\]\n这是（\\hyperlink{new:V-Q:16.8}{16.8}）第 a 项，$m=0$ 时直接由一元式得出。因而定义 $Z$ 的方程对 $a$ 的偏导数为单位。相对切向量可由其余系数的变化及 $z$ 的变化任意且唯一地指定。\n\n上方态射的切映射给出 $D(H)$ 中除末一平方项外的系数及 $\\operatorname{Tr}(H)$。前一组可由各双曲对任意给出。再单改 $H_{nn}$，不动这一组而能把迹调到指定值。所以切映射满射，上方态射光滑。与 $p$ 合成即证 $f$ 忠实平坦。这里从未将 $2$ 约去。\\hfill\\mbox{\\textit{（另证完）}}\n% end ihes-3.3 1572"
+      ]
+    ]
+  }
+]
