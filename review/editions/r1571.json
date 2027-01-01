@@ -1,0 +1,138 @@
+[
+  {
+    "anchor": "为简便起见，置\n\\hypertarget{le",
+    "length": 35,
+    "source": "2c8bd0cc90a260e1f4dbb8d8ef16133fbbc839985381d045f252b630a6fc15bf",
+    "target": "8cf7452b38ef2e9a75341ca58a3032a47a0cfb3cd4efbf63144f9d49c580546f",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1571\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "同样定义 $\\Qsp(E_0)$。于是由“结构",
+    "length": 34,
+    "source": "d3150d7b79b7ee56384102dbfd04e9f52252b51292f9e05bde558bef11617ee9",
+    "target": "eaa5e3e1fcaae9fbf239b94e4097f4fe116317a80cf2569c45988eafa111c8e2",
+    "edits": [
+      [
+        26,
+        30,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "再利用 $\\Qsp(E_0)$ 中与 $Q_0",
+    "length": 42,
+    "source": "d1ae60e6e251e5772b4eba0e42e8e9ce7cfe3f8856304a4aba2ab0ea6b01fe5f",
+    "target": "348975bf22845b18f7935848c44736d7d66e450a5f701b087af027688e6a2fc3",
+    "edits": [
+      [
+        1,
+        3,
+        "取"
+      ],
+      [
+        37,
+        37,
+        "在此截面上求值，"
+      ]
+    ]
+  },
+  {
+    "anchor": "后一格右下有小圈和向右的尾笔，较像下标 $0$",
+    "length": 33,
+    "source": "e734f11c8cb2730f8b91656012ac7e1ec07022f66fea59fd0b3dc9873a44299e",
+    "target": "29bc31df467997753ef879947ee0305cc2f8ff15cfc542f6b58af54f81a81c77",
+    "edits": [
+      [
+        0,
+        0,
+        "旧法稿和此稿"
+      ],
+      [
+        5,
+        5,
+        "都"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 166 页在 $Q$ 后划去“在 $E$ ",
+    "length": 42,
+    "source": "a6c12be152fa657a321035f9d5da09a4f9addc3b7fc2aaceaace17b365dbe021",
+    "target": "4d4c1746f2456e05560ad91d57ec4ab006bea5535b3497bc808a69e9c3228753",
+    "edits": [
+      [
+        0,
+        6,
+        "次"
+      ],
+      [
+        14,
+        17,
+        "用叉号盖住数格，依残笔暂读为 \\textit{sur} $E$（"
+      ],
+      [
+        24,
+        25,
+        "）。法稿把 \\textit{type} 划去"
+      ],
+      [
+        26,
+        27,
+        "上方打入 \\textit{prés}，"
+      ],
+      [
+        41,
+        41,
+        "，末字也用阴性"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 25 号稿第 180 面可见连接这两笔的弧",
+    "length": 41,
+    "source": "461c6c8efc625ce83c380b95ba8b7fad192cecc0b38c7f0760ff0559e9d5e61e",
+    "target": "83d43dfaf79e6f393c62b26df6157a3a71d7c87edfd6572c756b3bdb40d0b5d5",
+    "edits": [
+      [
+        41,
+        41,
+        "IHÉS 本此处墨迹与左右两字相连。"
+      ]
+    ]
+  },
+  {
+    "anchor": "各箭头依另两法本。}",
+    "length": 10,
+    "source": "1b7114afbe07bb6ae91d1d94584be347c55b7cdf3d8d33b9d40cdab6debb168f",
+    "target": "f7e348ddf5ea1e47f04f1fe15276961f29517d4d4ca90dc4c36d2473a50b9a2b",
+    "edits": [
+      [
+        0,
+        1,
+        "两处元素对应依旧法稿和蒙本的波形"
+      ],
+      [
+        3,
+        3,
+        "，两处态射"
+      ],
+      [
+        4,
+        8,
+        "直箭头，分别排作 $\\mapsto$ 和 $\\to$"
+      ],
+      [
+        10,
+        10,
+        "\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（星号态射的一阶变化，待外审）。}\n这里有两个不同的运算。第一个把 $u$ 送到二次型空间的线性同构 $\\Sym^2(u)$，第二个才在 $q_0$ 处求值。因而（\\hyperref[eq:V-Q:star]{$*$}）在 $q$ 上的逆像须按概形来取，特别要检验有幂零元的试验代数。\n\n在任一底环 $A$ 上给定一个同构 $u$。用它识别两个自由模，在 $A[t]/(t^2)$ 上把 $u$ 改为 $u(1+tH)$，其中 $H$ 为任意方阵。记 $X$ 为坐标列向量，$B_0$ 为标准型的极化型。将结果用 $u$ 运回，得\n\\[\n Q_0(X+tH^{\\mathrm t}X)=Q_0(X)+tB_0(X,H^{\\mathrm t}X).\n\\]\n故微分是 $D\\colon H\\mapsto B_0(X,H^{\\mathrm t}X)$。写 $H^{\\mathrm t}X=(\\ell_i)_i$，则各 $\\ell_i$ 可独立取遍所有一次齐次式。由（\\hyperlink{new:V-Q:16.4}{16.4}），每一双曲对给出\n\\[\n X_{2i-1}\\ell_{2i}+X_{2i}\\ell_{2i-1}.\n\\]\n这就得到一切至少含一个配对变量的二次单项式。偶秩时 $D$ 满射。奇秩时还须加上 $2X_n\\ell_n$，所以有正合列\n\\[\n \\operatorname{End}_A(A^n)\\xrightarrow{D}\n \\Sym^2(A^n)\\xrightarrow{\\ \\rho\\ }A/2A\\longrightarrow0,\n\\]\n其中 $\\rho$ 取 $X_n^2$ 的系数再模 $2$。这个计算在任何换底后都成立。\n\n在域上，若 $u$ 是 $P$ 的一个有理点，$P$ 在该点的切空间就是 $\\ker D$。它的维数通常为 $n(n-1)/2$，只在特征为 $2$ 且 $n$ 为奇数时多一维。这一维可取只把末一变量乘以 $1+t$ 的变换。它的确保持 $Q_0$，却不能提升为模 $t^3$ 保持 $Q_0$ 的变换。事实上，若 $e_n$ 是末一坐标向量，提升后它的像必为\n\\[\n (1+t)e_n+t^2w.\n\\]\n因为 $e_n$ 在 $B_0$ 的根基中，此向量的型值模 $t^3$ 为 $1+t^2$，不等于 $1$。这也说明为何型本身光滑，保持该型的自同构概形却可能不光滑。\\hfill\\mbox{\\textit{（补证完）}}\n% end ihes-3.3 1571"
+      ]
+    ]
+  }
+]
