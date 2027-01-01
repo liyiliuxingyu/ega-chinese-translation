@@ -1,0 +1,153 @@
+[
+  {
+    "anchor": "最后，若 $\\operatorname{cha",
+    "length": 64,
+    "source": "8c2e12712aab6a575d566339ef79faabd2cc1d2cc951fa670bf84387257d2826",
+    "target": "4636bc07c6a762a33c922fb28e7a170281bc42f059269f8cdc16412e4a020ddd",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1560\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "又 $Q|_N$ 的极化为零，在代数闭域上是某",
+    "length": 54,
+    "source": "ab2cb5da2eaaa16f9241b2b581e3b7c0c2e72d1d8bbdd257fa92a9106f9ccc87",
+    "target": "894da21386d19013d769305745df91b1f9f5ec1b7fa7aa4f39848d8337a68643",
+    "edits": [
+      [
+        54,
+        54,
+        "这里要接上面补写的“代数闭”。在 $k=\\mathbb F_2(a)$（$a$ 为不定元）上，$X^2+aY^2$ 的极化为零，却没有非零的 $k$-有理零点。扩到代数闭包后，它是 $(X+\\sqrt a\\,Y)^2$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "这样诉诸坐标，实在有失我们的体面。应该只用坐标",
+    "length": 38,
+    "source": "1b213f6de7e5e1b1bbaacf75ffdaed55138b37e4b49c24b4f90b9f2548b36ac1",
+    "target": "d56fb6f47c161caad057a6af7078d5441ad8f4b73d2fbcd312339413032d8d00",
+    "edits": [
+      [
+        17,
+        18,
+        "我们只"
+      ],
+      [
+        19,
+        20,
+        ""
+      ],
+      [
+        24,
+        25,
+        "简便地证明"
+      ],
+      [
+        30,
+        37,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "三个法文本和英译均作 $Q(x,x)$、$\\r",
+    "length": 69,
+    "source": "8896e42267633459f836956af032710feb4e0e391a3f83bd9e429515eb4d0f08",
+    "target": "6bc37de6b6f857adb93f4b009e4746c20c821fc03963f330462fb5c936f5b29c",
+    "edits": [
+      [
+        18,
+        18,
+        "=0"
+      ],
+      [
+        21,
+        21,
+        "\\dim="
+      ],
+      [
+        34,
+        37,
+        "时"
+      ],
+      [
+        44,
+        47,
+        "在“当且仅当”后只打了"
+      ],
+      [
+        52,
+        53,
+        "右上无撇。这同"
+      ],
+      [
+        56,
+        60,
+        "“在"
+      ],
+      [
+        66,
+        66,
+        "处光滑”的撇笔"
+      ]
+    ]
+  },
+  {
+    "anchor": "正文从 IHÉS 本，前两处据数学意义订正。特",
+    "length": 56,
+    "source": "ac3455c3303b1d05afd745f966ef815e07786a602a861f7495e77d391b28af8a",
+    "target": "27a7d8d90c982f6a6a10c030c7682d852f9b9d67e9e63a56fc8accb13ce46d4a",
+    "edits": [
+      [
+        0,
+        0,
+        "论核时"
+      ],
+      [
+        10,
+        15,
+        "。上面的零点条件和维"
+      ],
+      [
+        16,
+        19,
+        "由译者分别"
+      ],
+      [
+        20,
+        21,
+        "为 $Q(x)=0$ 和 $\\dim=\\rk E-2$"
+      ]
+    ]
+  },
+  {
+    "anchor": "特别地，秩一时只要存在题设的 $x$ 就有 $",
+    "length": 37,
+    "source": "a7c028edfbe655640989677ab283e8a3709189de3a34e5c58a907142b4ca5da9",
+    "target": "ec23b71ab15012db5cdd41b8cb0876d811021c0d3acfa998ff771bb03dd2c090",
+    "edits": [
+      [
+        37,
+        37,
+        "\n\n\\par\\smallskip\\noindent\\textbf{译者例（核对维数）。}\n令 $Q=UV$，取 $x=(1,0)$。这时 $B(x,-)$ 是第二个坐标函数，在仿射图 $U=1$ 上方程为 $V=0$。所以 $[1:0]$ 处光滑，维数为 $0$。原稿的 $\\rk E-1=1$ 是环境射影直线的维数。反过来，若把 $Q$ 换成零型，整个射影直线仍光滑，维数恰为 $1$，极化同态却为零。"
+      ]
+    ]
+  },
+  {
+    "anchor": "% end 1559 verification",
+    "length": 23,
+    "source": "335fea495786956f77f281bd9e2ec3bc565d7fbf67b2dd91b12be21d6b5404ec",
+    "target": "99161bf255d171d4e824783e448fee03753d79343dc5e13c9421b47d8e3ab500",
+    "edits": [
+      [
+        23,
+        23,
+        "\n\n\\par\\medskip\\Needspace{7\\baselineskip}\n\\noindent\\textbf{译者补证（族的雅可比子概形，待外审）。}\n在任意底 $S$ 上设 $E$ 局部自由且秩为 $n\\ge2$。仍记 $Z=V(Q)\\subset\\mathbb P(E)$，$b\\colon E^\\vee\\to E$ 为极化同态，置 $C=\\operatorname{Coker} b$。在 $Z$ 上由 $\\Omega^1_{Z/S}$ 的第 $n-2$ 个 Fitting 理想截出的闭子概形为\n\\[\n Z\\times_{\\mathbb P(E)}\\mathbb P(C).\n\\]\n这里 $\\mathbb P(C)$ 按（II，\\hyperlink{para:2:4.1.1}{4.1.1}、\\hyperlink{para:2:4.1.2}{4.1.2}）由对称代数取射影谱，不要求 $C$ 局部自由。\n\n\\par\n局部取基，在 $X_j=1$ 的图上把 $Q$ 写成 $f$。相对微分模有 $n-1$ 个生成元，关系由 $df$ 给出，所以所求理想由各 $\\partial f/\\partial X_i$（$i\\ne j$）生成。在 $Z$ 上，由 $2Q=\\sum X_i\\partial Q/\\partial X_i$，漏去的第 $j$ 个齐次偏导数在此图上也属于该理想。而这些齐次偏导数正是 $b$ 的像给出的线性方程，故得到上式。取余核、对称代数和这里的闭子概形都与任意换底相容。\n\n\\par\n在域上 $C$ 自然同构于 $(\\ker b)^\\vee$，这就回到引理后的公式。在上述两个整数例子中，第一例的 $\\mathbb P(C)$ 只有特征二纤维上的点 $[1:0:0]$，它与 $Z$ 不交。第二例的 $\\mathbb P(C)$ 为 $\\mathbb P^1_{\\mathbb F_2}$，交出的正是那个二重点。若某一纤维上 $Q$ 恒为零，公式仍成立，但此时它检验的是预期维数 $n-2$ 的条件，不能据此说整个射影空间不光滑。\n% end ihes-3.3 1560"
+      ]
+    ]
+  }
+]
