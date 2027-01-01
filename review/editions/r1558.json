@@ -1,0 +1,178 @@
+[
+  {
+    "anchor": "若 $A$ 是一个局部环，当\\hypertar",
+    "length": 44,
+    "source": "8712aaad59232ee94693184783b11a6ece42af4a3e2a5d1325ef20ed7a8bb2ce",
+    "target": "e656d829c0a01927bd3a687b354a09fee0c4aaea8d9d828fd2d734a0421e6880",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1558\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "“术语”前划去“概念”。旧稿在 Samuel ",
+    "length": 29,
+    "source": "baa6b432641cac4a68273ca29580b853de01ab7c048f1069ce28721d56c6a34c",
+    "target": "a9514b20eafd57226b3796fcdab52a89ea1040e5002662c2793297991793c069",
+    "edits": [
+      [
+        10,
+        10,
+        "”。括注起首的 \\emph{Signaler en remarque} 是给执笔人的提示，英本改作“我们指出"
+      ],
+      [
+        23,
+        26,
+        "所在的括注末尾"
+      ]
+    ]
+  },
+  {
+    "anchor": "对域 $k$ 上局部有限型的 $X$，也按照通",
+    "length": 160,
+    "source": "f5d36f6d74550217b561ed99cf1fb59b25e7a31ffb5587b74f45bc7db1b2b802",
+    "target": "e283821417a3758cbb63653f63593cd475a8c30444e3a16f470888bd0ce75020",
+    "edits": [
+      [
+        0,
+        0,
+        "按照通常的用法，"
+      ],
+      [
+        19,
+        26,
+        "同样"
+      ],
+      [
+        40,
+        41,
+        ""
+      ],
+      [
+        49,
+        61,
+        ""
+      ],
+      [
+        77,
+        78,
+        "位于"
+      ],
+      [
+        88,
+        94,
+        " "
+      ],
+      [
+        124,
+        124,
+        "（或者，等价地，对某个这样的扩域和某个这样的点有此性质）"
+      ]
+    ]
+  },
+  {
+    "anchor": "三法文本都在行间打入 $X$ 和 $z$。旧法",
+    "length": 81,
+    "source": "7159f5127a083733ea474e815d796b74feade0481942930f598a669a2f1f87f1",
+    "target": "7dadb3dd541af6bd3953ca7c080b817bdb4bb637551dc0ddaa1b43998b02ea73",
+    "edits": [
+      [
+        0,
+        0,
+        "法稿先说“在一个域上”，至下行“$k$ 的扩域 $K$”才给出域名。"
+      ],
+      [
+        1,
+        3,
+        ""
+      ],
+      [
+        4,
+        10,
+        "的"
+      ],
+      [
+        15,
+        17,
+        "都打在行间，"
+      ],
+      [
+        20,
+        20,
+        " 则略高于“点”字的行身"
+      ],
+      [
+        30,
+        32,
+        "给 $X$ 补上"
+      ],
+      [
+        39,
+        40,
+        "和"
+      ],
+      [
+        50,
+        51,
+        "还没有。原文"
+      ],
+      [
+        52,
+        58,
+        "处"
+      ],
+      [
+        63,
+        65,
+        "分别紧跟“每个”，要合起来读，即"
+      ],
+      [
+        81,
+        81,
+        "只取一个上方没有有理点的扩域无从检验。"
+      ]
+    ]
+  },
+  {
+    "anchor": "条件既上升又下降。}\n\n\\medskip\n\\N",
+    "length": 48,
+    "source": "a5fd170b810dfc306e66b68639f611faa1e8384614e4f97bab0d851aca547e29",
+    "target": "c6a0df7ba6445cee27226d16cdaa2763373614a97d2aa9995e9431f3ea624122",
+    "edits": [
+      [
+        8,
+        8,
+        "。对不可分剩余域，还可由此限制 $n$ 和维数，见\\hyperlink{vs:inseparable}{下文补证}"
+      ]
+    ]
+  },
+  {
+    "anchor": "这包括 $d=1$ 时长度为 $n$ 的情形。",
+    "length": 23,
+    "source": "75c87d214c18abe916f0cea5413307e5af0948f5a9af7d3a4bbd722c13eb811c",
+    "target": "0c9f2a730836b0025fc3037a399aaa59e758ed4228aaf1d5e459e9dfc82e77c9",
+    "edits": [
+      [
+        23,
+        23,
+        "\n% end ihes-3.3 1558"
+      ]
+    ]
+  },
+  {
+    "anchor": "% end 1556 check",
+    "length": 16,
+    "source": "991a317c31757ebda5a1699103c18c2eab9877b37d98b803fedd88c765ca3b8f",
+    "target": "30eb67194ae5072c7174caa9211cb974512c389a7bd31cd91e08447b73fb436a",
+    "edits": [
+      [
+        16,
+        16,
+        "\n\n% begin 1558 verification\n\\par\\medskip\\Needspace{8\\baselineskip}\n\\noindent\\hypertarget{vs:inseparable}{}\\textbf{译者补证（不可分剩余域，待外审）。}\n设 $X$ 在 $k$ 上局部有限型，$x$ 是重数 $n\\ge2$ 的几何初等奇点。这里记 $d=\\dim_x X$。由（\\hyperlink{new:V-S:15.7}{15.7}）的\\hyperlink{v-s:15.7:geometric}{补证}，$L=k(x)$ 在 $k$ 上有限。设 $L/k$ 不可分，记 $L_s$ 为其中的最大可分子扩张，$e=[L:L_s]$。\n\n\\par\n先看 $X_L\\to X$。在 $x$ 上方的典范有理点 $z$ 处，纤维的局部环为\n\\[\n C=(L\\otimes_k L)_{\\ker(\\mathrm{mult})}=L\\otimes_{L_s}L .\n\\]\n因为 $L_s/k$ 可分，局部化选出了乘法对应的直因子。剩下的纯不可分张量积是局部环，因为各 $a\\otimes1-1\\otimes a$ 都幂零。故 $C$ 的长度为 $e$。\n\\par\n若 $d=0$，则 $n=e\\,\\operatorname{length}(\\OO_{X,x})$。事实上，把 $\\OO_{X,x}$ 的组成列沿平坦局部映射扩张至 $\\OO_{X_L,z}$，每个因子都变为 $C$，而总长度就是 $n$。\n\n\\par\n若 $d>0$，则必有\n\\[\n \\operatorname{char} k=2,\\qquad n=2,\\qquad\n d\\ \\text{为偶数},\\qquad e=2.\n\\]\n此时 $x$ 处的原局部环正则。为证明这些断言，仍用（\\hyperlink{new:V-S:15.7}{15.7}）的光滑环境 $X'$ 和方程 $\\varphi$。令 $B=\\OO_{X',x}$，$B'=\\OO_{X'_L,z}$，$\\m'=\\m_{B'}$，$V=\\m'/\\m'^2$。在 $\\gr B'=\\Sym_L V$ 中，$\\varphi$ 的首项 $q$ 是 $n$ 次光滑型。\n\n\\par\n任一 $k$-导子 $D\\colon L\\to L$ 都在 $B'$ 上给出导子 $1\\otimes D$。它使 $\\m'^j$ 落入 $\\m'^{j-1}$（$j\\ge1$），因而在分次环上诱导一个次数为 $-1$ 的 $L$-线性导子。它在一次分量上的值是向量 $v_D\\in V^\\vee$。映射 $D\\mapsto v_D$ 是单射。确实，对 $a\\in L$ 取提升 $b\\in B$，则 $b\\otimes1-1\\otimes a$ 的类在 $v_D$ 下取值为 $-D(a)$。因 $\\varphi$ 来自 $B$，$q$ 沿 $v_D$ 的方向导数恒为零。\n\n\\par\n取非零的 $D$，存在性由 $\\Omega^1_{L/k}\\ne0$ 可知。取坐标 $U_0,\\ldots,U_d$ 使这一方向导数为 $\\partial/\\partial U_0$，置 $q_i=\\partial q/\\partial U_i$。于是 $q_0=0$。由光滑性，$q,q_1,\\ldots,q_d$ 在代数闭包上没有射影公共零点。因此在多项式环的原点局部环中，它们构成参数系，按任意次序都是正则序列（0，\\hyperlink{new:0-IV:17.1.3}{17.1.3}、\\hyperlink{new:0-IV:16.5.6}{16.5.6}）。由 Euler 等式\n\\[\n n q=\\sum_{i=1}^d U_i q_i\n\\]\n先把 $q$ 排在最后，得到 $n\\cdot1_L=0$。再把 $q_d$ 排在最后，得到 $U_d\\in(q,q_1,\\ldots,q_{d-1})$。若 $n>2$，右边包含在极大理想的平方中，矛盾。故 $n=2$，特征为二。\n\n\\par\n二次型 $q$ 的极化双线性型是交替的，其根空间含有所有 $v_D$。这个根空间只有一维。否则扩张到代数闭包后，$q$ 在根空间内必有非零零点，而那里所有一阶偏导数都消失。于是 $d$ 是交替型的秩，故为偶数，且 $q(v_D)\\ne0$。\n\n\\par\\Needspace{9\\baselineskip}\n最后，$B'\\to C$ 是满射，$C$ 的余切空间为 $\\Omega^1_{L/k}$，其对偶为 $k$-导子空间。由单射 $D\\mapsto v_D$ 及根空间的维数，这个对偶由上述非零导子 $D$ 张成。因而 $C$ 的极大理想 $\\mathfrak n$ 为主理想，且 $q$ 到 $\\Sym_L^2(\\mathfrak n/\\mathfrak n^2)$ 的像非零，这是因为 $v_D$ 来自 $C$ 的切向量。但 $\\varphi$ 在 $C$ 中为零，故这个像在 $\\mathfrak n^2/\\mathfrak n^3$ 中为零。后一个空间因此为零，从而 $\\mathfrak n^2=0$，$e=2$。又由\\hyperlink{note:VS:resfield}{上面的重数比较}，$\\varphi$ 在 $B$ 中的阶小于二，只能是一，故 $\\OO_{X,x}$ 正则。\n% end 1558 verification"
+      ]
+    ]
+  }
+]
