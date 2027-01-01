@@ -1,0 +1,171 @@
+[
+  {
+    "anchor": "\\hypertarget{leaf:VQ:F:161}{}\\h",
+    "length": 89,
+    "source": "9cbf0856b6fe8349d8601276839cecabf9e8d5cb168a5d48710abc1989045673",
+    "target": "68cf7b2d308c2ccde854cf139696ca2878343ba1d562f9ac4cd7bb5d49c580c9",
+    "edits": [
+      [
+        0,
+        0,
+        "% begin ihes-3.3 1559\n"
+      ]
+    ]
+  },
+  {
+    "anchor": "转到行列式模，便得到 $\\det(E^\\vee",
+    "length": 45,
+    "source": "e6dca398567eba9964bf479fb65abdbd1bed8df6f86f06fd9d065746261bc8b2",
+    "target": "464493875ceb6146bc8f66f890643a0c93c3b39d45fbd3b4caff3ac6e20d8b7f",
+    "edits": [
+      [
+        0,
+        2,
+        "取"
+      ],
+      [
+        35,
+        37,
+        ""
+      ],
+      [
+        38,
+        39,
+        "后"
+      ],
+      [
+        41,
+        43,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "二次型 $Q$ 的\\emph{判别式}。当 $",
+    "length": 110,
+    "source": "ff52cb67a0fd66facac5ca7e66a4b83d1a4eba44d6c9ebc8b004fd6065af4497",
+    "target": "89b2542b8a40c9df315bf78bd01ae9623a6abd1fdbefae7d4bf4c091e1e6d17d",
+    "edits": [
+      [
+        0,
+        0,
+        "\\emph{"
+      ],
+      [
+        9,
+        15,
+        ""
+      ],
+      [
+        36,
+        37,
+        "它"
+      ],
+      [
+        54,
+        55,
+        "由"
+      ],
+      [
+        63,
+        63,
+        "矩阵取行列式而得。该矩阵有"
+      ],
+      [
+        75,
+        81,
+        ""
+      ],
+      [
+        82,
+        86,
+        ""
+      ]
+    ]
+  },
+  {
+    "anchor": "惟该本尚无四处对偶号及两支箭头。按前句，",
+    "length": 20,
+    "source": "bd51035de355cc442220f3ad93e0e9950904fd1b4d6c2d01d178f19e478efa34",
+    "target": "4107cf33b787995b8345304f4978a9f7e34785008c7b5f85d382fd5d57bc9a53",
+    "edits": [
+      [
+        16,
+        16,
+        "在 $d(Q)$ 后和矩阵系数所在的环前，IHÉS 本两处都只打出形如大写 I 的字。蒙本在两个字的上横右端都添笔作 $\\Gamma$，在第一处前另补 $\\in$。英稿把后一处简作 $\\OO_S$。"
+      ]
+    ]
+  },
+  {
+    "anchor": "原注印作 \\textit{taut desui",
+    "length": 58,
+    "source": "ae362d2c4401f4f9d18e3d808e1dde9a9ba5d4ce268974fc4674e43606e9949e",
+    "target": "f53b5a77336a3befc0ed5fe910be63d829f1ad11f5b81394566ecaea7352f0c6",
+    "edits": [
+      [
+        26,
+        30,
+        "。法稿的"
+      ],
+      [
+        43,
+        43,
+        "}"
+      ],
+      [
+        44,
+        44,
+        "在行末，下一行起首为 \\textit{"
+      ],
+      [
+        53,
+        54,
+        "，合读为“"
+      ],
+      [
+        56,
+        57,
+        "”"
+      ]
+    ]
+  },
+  {
+    "anchor": "三个法文本都特意在“或”下划线。",
+    "length": 16,
+    "source": "9bc9e74dc51f7d6277f572c816b5dbe46c471e93c726ca37aea997319496498d",
+    "target": "a399b55ca7b8ec87d41eb2ba9da6f7264c3e5ad8bd144ec67da7776a840cdc17",
+    "edits": [
+      [
+        16,
+        16,
+        "这个“或”在“对每个 $s$”的范围之内。"
+      ]
+    ]
+  },
+  {
+    "anchor": "第 $j,i$ 个元均为 $b_{ij}$，恰",
+    "length": 34,
+    "source": "757d9f66300708ea0df4398a02fb4c449efa99c678567c9a77a45f9395f30e25",
+    "target": "2288155e624c1a1e16ea188054a0afadd6bab8633cb121a5cd82b7b2994d7949",
+    "edits": [
+      [
+        34,
+        34,
+        "\n% end ihes-3.3 1559"
+      ]
+    ]
+  },
+  {
+    "anchor": "得到长度为二的点。只看属于核的几何点便看不出这",
+    "length": 27,
+    "source": "ec7b9f14c4717ec876c716e37e6c7b28eb1c0f55a0902c7112d802600e5d8f23",
+    "target": "465e71eba93afb54d2bc844a95f521653970172b4b524e23d77d699ac7624dc6",
+    "edits": [
+      [
+        27,
+        27,
+        "\n\n% begin 1559 verification\n\\par\\medskip\\Needspace{9\\baselineskip}\n\\noindent\\textbf{译者补证（判别式与换底）。}\n记 $V=E^\\vee$。极化同态是 $b\\colon V\\to V^\\vee$，取其行列式便得到\n\\[\n \\det b\\in\\Gamma\\bigl(S,\\mathcal{H}om(\\det V,\\det V^\\vee)\\bigr)\n          =\\Gamma\\bigl(S,(\\det E)^{\\otimes2}\\bigr).\n\\]\n局部取 $V$ 的基 $v=(v_1,\\ldots,v_n)$，记对偶基为 $e_1,\\ldots,e_n$，置 $H=(B(v_i,v_j))$。则\n\\[\n d(Q)=\\det(H)\\,(e_1\\wedge\\cdots\\wedge e_n)^{\\otimes2}.\n\\]\n由 $v$ 换到 $vP$ 时，$H$ 换成 $P^{\\mathrm t}HP$，其行列式乘以 $(\\det P)^2$。对偶基的外积则乘以 $(\\det P)^{-1}$，故上式确实与基无关。这里不曾把极化除以二。\n\n\\par\n极化同态和判别式都与任意换底相容，极化同态的核却未必如此。以 $\\operatorname{Spec}\\mathbb Z$ 为底，取\n\\[\n Q=X^2+YZ,\\qquad\n H=\\begin{pmatrix}2&0&0\\\\0&0&1\\\\0&1&0\\end{pmatrix},\n \\qquad \\det H=-2 .\n\\]\n原来的核为零。在特征二的纤维上，核是 $X$ 轴，$Q$ 在这条轴上的限制为 $X^2$，因此核内没有非零的几何零点。其余纤维的极化都非退化，故 $Q$ 光滑。直接看也一样，$Y\\ne0$ 与 $Z\\ne0$ 两个开集覆盖射影零集，每一片都可以解去一个变量。\n\n\\par\n再看 $Q'=X^2+Y^2$。它的极化矩阵是 $2I_2$，在整数上核也为零，模二却得到方程 $(X+Y)^2=0$，即射影直线上的二重点。这说明（\\hyperlink{new:V-Q:16.2}{16.2}）的逐点检验须先取纤维再求核。\n% end 1559 verification"
+      ]
+    ]
+  }
+]
