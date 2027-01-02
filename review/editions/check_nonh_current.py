@@ -260,6 +260,9 @@ def check(stage, initial, raw, release=None):
     if 'r1574' in changes:
         # 第 3.3 件第 14 面边批所指引理的等变平移方块，译者补图。
         diagrams += 1
+    if 'r1587' in changes:
+        # 第 3.3 件第 18 面奇秩行列式约化的笛卡儿方块，译者补图。
+        diagrams += 1
     for env, count in [('tikzcd', diagrams), ('tikzpicture', illustrations)]:
         require(expected.count(r'\begin{' + env + '}') == expected.count(r'\end{' + env + '}') == count, env + ' 图数')
     require(order(start) == order(expected), 'R1068 原页次序')
