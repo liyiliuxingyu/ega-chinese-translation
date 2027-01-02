@@ -6404,3 +6404,7 @@ R10 末遍合订与五份分排本都未见缺字、越界、未解析引用或�
 ## R1590 奇异零点与超奇异零点的定义
 
 单排用 `python review/editions/build.py r1590`。[对照记录和数学复核](R1590.md)。
+
+## R1591 附注 4 的纤维判据与换基
+
+单排用 `python review/editions/build.py r1591`。[对照记录和数学复核](R1591.md)。
